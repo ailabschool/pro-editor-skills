@@ -1,0 +1,67 @@
+---
+name: transiciones-de-impacto
+description: Úsala para elegir, programar o revisar transiciones y acentos de corte rápido por código — cuadro blanco, negativo, retícula de losetas 8×4, empuje exponencial, inserciones de 1–2 cuadros, pixelado, tinta, barrido — con los valores medidos cuadro por cuadro.
+---
+
+# Transiciones de impacto
+
+Regla base: **todo es corte seco**. Lo que sigue son recursos que marcan un cambio de sección cada 1.5–3 s; nunca más de 3 cuadros de destello seguidos. Valores medidos en `DgseSddIpQy`.
+
+## Tabla de decisión
+
+| Quiero… | Recurso | EDL |
+|---|---|---|
+| Abrir una frase nueva con golpe | Blanco 1 cuadro + negativo 1 cuadro del plano entrante | `"accent": ["white","invert"]` |
+| Golpe más corto | Solo negativo total 1 cuadro | `"accent": ["invert"]` |
+| Unir dos planos por contraste de color | Negativo solo del material: 1 cuadro antes del corte y 1–4 después | `fx.inv_tail: 1` en A, `fx.inv_head: 1` en B |
+| Cambio de sección grande | Negativo → gris liso `#cbc7c8` → negro, 1 cuadro cada uno | `"accent": ["invert","grey","black"]` |
+| Cambio de mundo (de datos a espacio, etc.) | Retícula de losetas | abajo |
+| Zambullirse en un detalle | Empuje exponencial con desenfoque radial | abajo |
+| Energía entre planos sin relación | Inserción de 1–2 cuadros de textura abstracta | un plano de `dur` 1–2 |
+| Salir de un plano oscuro | Tinta a negro en 4 cuadros + 2 de negro | `"tout": {"type":"ink","frames":4}` |
+| Pasar de un objeto a otro parecido | Disolvencia con desenfoque, 4 cuadros | `"tin": {"type":"blurfade","frames":4}` |
+| Cortar a un gráfico | Barrido horizontal de 1 cuadro (~150 px) | `"tin": {"type":"streak","frames":1}` |
+| Romper un plano de siluetas | Pixelado: mosaico 128 px → negativo → 50 % negativo → mosaico 16 px → limpio | `"tout": {"type":"pixel"}` |
+| Antes de cortar a oscuro | Rampa de exposición y 2 cuadros sobreexpuestos | `fx.gain [0.2,1]`, `fx.blowout 2` |
+
+## Destello blanco y negativo
+
+- Blanco: `#fdfdfd`, 1 cuadro, cubre también el subtítulo. Sin rampa.
+- Negativo que sigue: `255 − cuadro` ya etalonado y levantado (×0.85 + 40). El azul petróleo se vuelve salmón.
+- Frecuencia: uno cada ~6 s, siempre al arrancar una frase.
+
+## Retícula de losetas (la firma del estilo)
+
+Siempre **8 columnas × 4 filas**, losetas de 239.5 × 269.5 px en 1916×1078, costuras oscuras de 1–2 px, color plano `#b7b6af`–`#bbb9b3`. La viñeta general va **encima** de las losetas.
+
+| Modo | Qué hace | Cuadros | EDL |
+|---|---|---|---|
+| `cream` | Losetas tapan el plano entrante y se abren al azar, centro primero; cada una 100 % → 40 % → fuera; en el cuadro 2 todas bajan a 62 % | 6 | `"tin":{"type":"tiles","frames":6,"mode":"cream"}` |
+| Entrada + salida | Entran sobre el plano saliente hasta ~85 % (4, 14, 20, 27 de 32; nunca 100 %), 1–2 cuadros de espera, corte debajo, las que quedan bajan a 55 % y se van en 4–5 cuadros | 4+2 / 5 | `"tout":{"type":"tiles_in","frames":6}` en A + `"tin":{"type":"tiles","mode":"cream","frames":5,"alpha":0.55,"open0":0.3}` en B |
+| `black` | El plano aparece por losetas sobre negro, de golpe (6, 25, 25, 28, 32) y las costuras se quedan | 5 | `"mode":"black","seams":0.3` |
+| `swap` | Mismo clip pasa a su versión regraduada por losetas, centro primero | 3 | `"mode":"swap"` |
+| `read` | 4×3 losetas cuadradas llenan una ventana 4:3 en orden de lectura, ~1 por cuadro, con líneas blancas al 45 % | 11 | `"window":{"ar":1.333,"h":0.84,"grid":[4,3]}`, `"tin":{"type":"tiles","mode":"read","frames":11}` |
+
+Una palabra nueva del subtítulo cae en el primer cuadro de la retícula o en el corte de debajo.
+
+## Empuje exponencial
+
+- Zambullida: escala por cuadro 1.05 → 1.39 en ~12 cuadros (acelera), giro que crece +1°/cuadro² hasta 8°/cuadro, desenfoque radial proporcional. `"cam":{"s":[1.14,7],"rz":[0,30],"ease":"in_expo"}`.
+- Aterrizaje sobre textura: empieza a ≥1.39 por cuadro y frena (1.31, 1.27, 1.22, 1.19). `"cam":{"s":[1,4.5],"ease":"out_expo"}`.
+- Antes del aterrizaje: 20 cuadros casi quietos y oscuros. Sin ese respiro el empuje no pega.
+- Salto de escala de 1 cuadro (+13–14 %) dentro del mismo plano = corte hacia dentro sin cambiar de fuente.
+
+## Ráfaga de un cuadro por clip
+
+12–16 clips, 1 cuadro cada uno, sin transición, todos llevados al mismo look. Cada uno con una etiqueta mono `\ nombre-de-archivo \` al 60 % detrás del subtítulo. `"burst":[...], "tags":[...]`.
+
+## Corte por coincidencia de círculos
+
+Un aro fijo (ocular) y dentro una imagen circular distinta por cuadro (12), con la abertura cerrándose de 77 % a 59 % del alto con ease-out; se sostiene 6 cuadros en la última y sale hacia abajo. `"burst":[...]`, `"fx":{"iris":[0.77,0.585]}`. Elige imágenes cuyo círculo principal llene la abertura.
+
+## Errores ya vistos
+
+- Fundidos cruzados largos: el estilo no tiene ninguno de más de 4 cuadros.
+- Invertir el subtítulo en el negativo «solo material»: debe quedarse blanco.
+- Losetas que tapan el 100 %: deja 4–6 huecos.
+- Repetir el mismo recurso dos veces seguidas.
