@@ -1,0 +1,96 @@
+---
+name: motion-tipografia-retro-editorial
+description: Úsala para editar por código un video de motion typography retro editorial, con tarjetas de color plano y textura de escaneo, texto redondeado que se arma palabra por palabra en esquinas opuestas, palabra clave dorada, línea, óvalo, corchetes e imágenes pop recortadas.
+---
+
+# Motion tipografía retro editorial
+
+Estilo medido cuadro por cuadro del reel de Instagram Dgkd_jJS0pW (46.5 s, 4:3, 30 fps). Solo lo visual. Se reconstruye con
+el motor `proedit` y el plugin `re_retro_editorial.py` (escena única `re_card`). Mediciones completas en
+`references/analisis.md`; una ficha por técnica con su JSON en `references/escenas.md`; el motor en `references/EDL.md`.
+
+## Reglas medidas (no las cambies sin motivo)
+
+1. **Todo cambio es corte seco.** Entre tarjetas y entre palabras. Cada palabra aparece entera en 1 cuadro y en su lugar
+   final. Nada de fundidos, desliz ni rebote en el texto. El único fundido es la marca del cierre (10 cuadros).
+2. **Una tarjeta = una idea**, 1.0–2.9 s (mediana 1.5 s). Una palabra cada 4–13 cuadros a 30 fps, al ritmo de la voz.
+3. **Esquinas opuestas**: bloque chico arriba-izquierda (x 0.048, y 0.15–0.20, altura de mayúscula 0.043–0.061 del alto) y
+   remate abajo-derecha alineado a la derecha (x 0.92–0.95, y 0.50–0.81). El centro queda vacío.
+4. **Palabra clave**: dorada `#f2cc52`, altura 0.07–0.118, con una etiqueta blanca de 0.027–0.047 encima. Interlineado
+   1.27 × en bloques chicos, 1.16 × en la palabra grande, 1.4 × entre etiqueta y palabra.
+5. **Rojo `#d02022` siempre en cursiva** (12°) y solo sobre blanco, crema o negro liso.
+6. **Empuje lento**: toda la tarjeta crece lineal 5.5 % en total (tope 3 %/s) y se reinicia en cada corte.
+7. **Textura**: 48 líneas finas por alto (periodo alto/48, 2.4 px a 1080) que no se mueven; guías doradas apagadas en
+   y 0.419 y 0.835 y pegadas a los bordes; grano fino. Rojo y crema: papel moteado sin líneas. Blanco y cierre: lisos.
+8. **Fondos**: negro (la mayoría), azul rey `#0938c8` / `#1f29d6`, rojo `#d11d1a`, crema `#e9e0b1`, blanco. Alterna: nunca
+   dos tarjetas de color seguidas del mismo color.
+9. **Imágenes**: entran con la tarjeta; la foto pop sube en 9 cuadros y luego cambia de foto cada 3–5 cuadros; círculos y
+   marcos de puntos cambian cada 3 cuadros. Una sola pieza de imagen por tarjeta (dos como máximo).
+10. Tipografía: **Fredoka** (OFL) peso 540, ancho 102, mayúsculas, tracking 0.
+
+## Técnicas → item de `re_card`
+
+| Técnica | `type` | Claves principales |
+|---|---|---|
+| Bloque en esquina palabra por palabra | `block` | `x`, `y`, `align` l/r/c, `size`, `gap`, `lines` → `[[texto, cuadro, {color, italic}]]` |
+| Etiqueta + palabra clave | `block` | líneas con `size` y `color` propios |
+| Línea que une dos palabras | `link` | `x0`, `y0`, `x1`, `dur` 11 |
+| Óvalo a mano | línea con `"oval": {"dur": 6}` o `oval` | se ajusta solo a la línea |
+| Corchetes | línea con `"brackets": {}` o `brackets` | se ajustan solos |
+| Destello | `sparkle` | `x`, `y`, `size`, `dur` 8 |
+| Imagen pop con sombra desfasada | `pop_image` | `w`, `h`, `rz`, `rise`, `srcs`, `every`, `swap_from`, `shadow` |
+| Recorte circular tipo lupa | `circle` | `r`, `srcs`, `every`, `slide` |
+| Foto con marco de puntos | `dots_image` | `x0..y1`, `color`, `dot`, `srcs` |
+| Calcomanía | `sticker` | `x`, `y`, `r` |
+| Ilustración recortada con borde | `cutout` | `art: "bulb"` o `src` PNG con alfa, `paper`, `star` |
+| Columna de iconos | `icons` | `x`, `r`, `pitch` |
+| Tarjeta pop que cambia de paleta | `pop_tile` | `size`, `every`, `palettes` |
+| Paréntesis, disco, cierre | `parens`, `disc`, `brand` | ver `references/escenas.md` |
+| Fondo y textura | claves del plano | `bg`, `tex` vhs/paper/paint/none, `guides`, `push`, `face` |
+
+Funciones Python reutilizables del plugin: `re_background`, `re_text`, `re_block`, `re_link`, `re_oval`, `re_brackets`,
+`re_sparkle`, `re_pop_image`, `re_circle`, `re_dots_image`, `re_cutout`, `re_icons`, `re_pop_tile`, `re_brand`.
+
+## Receta
+
+1. Parte el guion en tarjetas de 1–3 s. A cada tarjeta dale: fondo, bloque de arranque (2–6 palabras) y remate (1–2
+   palabras clave). Marca qué palabra lleva óvalo, corchetes, rojo o línea: una sola marca por tarjeta.
+2. Saca los cuadros de cada palabra de la voz (cuadro = segundo × 30 − inicio de la tarjeta).
+3. Copia `scripts/examples/retro_editorial/build_edl.py`, cambia textos, cuadros e imágenes y genera el EDL:
+   `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 80 prueba.png`.
+4. Revisa stills de cada tarjeta en su último cuadro (ahí el empuje es máximo) y luego renderiza una sola vez:
+   `nice python3 ../../kit/proedit.py edl.json salida.mp4 --crf 20` (≈ 0.17 s por cuadro a 1440×1080).
+5. Vertical 9:16: `W, H = 1080, 1920`; baja los tamaños a ~0.6 (son fracción del alto) y revisa que ningún bloque pase de
+   0.9 del ancho.
+6. Material: solo dominio público (Met Open Access, grabados, ilustración científica) o gráficos por código; anótalo en
+   `CREDITS.md`. No uses fotos de actores, carteles ni marcas.
+
+## QA
+
+- Cada palabra aparece en un solo cuadro y no mueve a las demás.
+- En el último cuadro de cada tarjeta ningún texto toca el borde (x ≥ 0.047 al inicio).
+- Las líneas de escaneo se ven finas y parejas, sin muaré al reducir a 540 px.
+- Óvalo y corchetes abrazan la palabra sin taparla; la línea no cruza letras.
+- No hay dos destellos al mismo tiempo ni más de dos por tarjeta.
+- Los círculos no usan imágenes casi negras.
+- Comparación con HyperFrames contra el original: energy r ≥ 0.9 con lag 0; los cortes de tarjeta en el mismo cuadro.
+
+## Versión AI Lab School
+
+`python3 build_edl.py --ailab` genera `edl_ailab.json`:
+
+- Tipografía Montserrat ExtraBold (`"face": "Montserrat-ExtraBold"`), mayúsculas.
+- Naranja `#ff7a1a` en lugar del dorado y del rojo; fondos solo negro, blanco y naranja; guías y líneas se conservan.
+- Fotos pop en blanco y negro con sombra naranja.
+- El título grande en pantalla va solo en el gancho (primera tarjeta); después, bloques chicos y una palabra clave por tarjeta.
+- Sin zooms repetidos: se conserva únicamente el empuje lento de 5.5 %; no añadas golpes de escala.
+- Cierre: marca «AI LAB SCHOOL» pequeña centrada y debajo el CTA «COMENTA «PALABRA»» en naranja y «Y SÍGUENOS PARA MÁS» en
+  blanco (`brand` con `cta`).
+- Textos en español de México, sobre aprender IA.
+
+## Límites conocidos
+
+- Las tomas de producto con paneles de color del original (f880–1084) no están reconstruidas.
+- Fredoka no trae cursiva: se inclina 12° por código. La J de la original lleva barra; la de Fredoka no.
+- Ilustración, iconos, calcomanía y tarjeta pop son gráficos por código más simples que los del original; para más detalle
+  pasa un PNG con alfa a `cutout` o fotos a `pop_image`.
