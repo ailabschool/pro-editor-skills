@@ -1,0 +1,2959 @@
+{
+ "w": 1620,
+ "h": 1080,
+ "fps": 25,
+ "finish": {
+  "vignette": 0.45,
+  "grain": 0.045,
+  "bloom": 0.12,
+  "soft": 0.35,
+  "ca": 0.0015,
+  "cap": 0.92,
+  "contrast": 1.55,
+  "pivot": 8,
+  "saturation": 0.86
+ },
+ "shots": [
+  {
+   "src": "src/consola.mp4",
+   "in": 7.1,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.15,
+     1.15
+    ],
+    "x": [
+     -0.05,
+     -0.05
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "tg_hicon",
+     "pre": true,
+     "lente": true,
+     "lo": 60,
+     "hi": 200
+    }
+   ],
+   "dur": 2
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 7.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#0b0a09"
+     ],
+     [
+      0.5,
+      "#77736c"
+     ],
+     [
+      1,
+      "#ebe6dc"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.3
+    ],
+    "x": [
+     -0.08,
+     -0.08
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "dur": 5
+  },
+  {
+   "src": "src/consola.mp4",
+   "in": 7.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.2,
+     1.35
+    ],
+    "x": [
+     0.04,
+     -0.02
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "fx": {
+    "gain": 1.1
+   },
+   "post": [
+    {
+     "type": "tg_latigo",
+     "pre": true,
+     "amt": [
+      0.12,
+      0
+     ],
+     "ang": 10,
+     "ca": 0.0
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "src": "src/imprenta.mp4",
+   "in": 3.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#0b0a09"
+     ],
+     [
+      0.5,
+      "#77736c"
+     ],
+     [
+      1,
+      "#ebe6dc"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "cam": {
+    "s": [
+     1.9,
+     1.9
+    ],
+    "x": [
+     0.1,
+     0.1
+    ],
+    "y": [
+     0.15,
+     0.15
+    ]
+   },
+   "dur": 3
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "timeline",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.6
+    }
+   ],
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 1
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "timeline",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.6
+    },
+    {
+     "type": "tg_latigo",
+     "pre": true,
+     "amt": 0.1,
+     "ang": 0,
+     "ca": 0.0
+    }
+   ],
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 1
+  },
+  {
+   "src": "src/consola.mp4",
+   "in": 2.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.25
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "fx": {
+    "gain": 0.75
+   },
+   "dur": 4
+  },
+  {
+   "src": "src/consola.mp4",
+   "in": 2.16,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.25
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "tg_pop",
+     "pre": true
+    }
+   ],
+   "finish": {
+    "vignette": 0,
+    "grain": 0.02,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "dur": 1
+  },
+  {
+   "src": "src/consola.mp4",
+   "in": 2.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.25
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "fx": {
+    "gain": 0.75
+   },
+   "dur": 1
+  },
+  {
+   "src": "src/consola.mp4",
+   "in": 2.24,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.25
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "fx": {
+    "gain": 0.8
+   },
+   "post": [
+    {
+     "type": "tg_latigo",
+     "pre": true,
+     "amt": 0.18,
+     "ang": 70,
+     "ca": 0.0
+    }
+   ],
+   "dur": 1
+  },
+  {
+   "src": "src/manos_cheque.mp4",
+   "in": 1.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.1,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "fx": {
+    "gain": 0.85
+   },
+   "hold": 2,
+   "dur": 10
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "nodos",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.55
+    }
+   ],
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 3
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "dock",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.6
+    },
+    {
+     "type": "tg_latigo",
+     "pre": true,
+     "amt": 0.12,
+     "ang": 0,
+     "ca": 0.0
+    }
+   ],
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 1
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "dock",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.6
+    }
+   ],
+   "cam": {
+    "s": [
+     1.15,
+     1.15
+    ],
+    "rx": [
+     8,
+     8
+    ]
+   },
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 4
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "nodos",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.5
+    }
+   ],
+   "seed": 5,
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 1
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "vectorscopio",
+   "fx": {
+    "dof": {
+     "strength": 1.0,
+     "axis": "x",
+     "focus": 0.45,
+     "width": 0.4
+    }
+   },
+   "dur": 2
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 1.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.8,
+     1.8
+    ],
+    "x": [
+     0.1,
+     0.1
+    ],
+    "y": [
+     0.1,
+     0.1
+    ]
+   },
+   "fx": {
+    "gain": 0.7
+   },
+   "dur": 2
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "nodos",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.5
+    }
+   ],
+   "seed": 8,
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 3
+  },
+  {
+   "scene": "tg_reloj",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "post": [
+    {
+     "type": "tg_pop",
+     "pre": true
+    }
+   ],
+   "finish": {
+    "vignette": 0,
+    "grain": 0.02,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "dur": 1
+  },
+  {
+   "scene": "tg_reloj",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.02
+    ]
+   },
+   "dur": 4
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 0.5,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0.02,
+     0.02
+    ]
+   },
+   "post": [
+    {
+     "type": "tg_pop",
+     "pre": true
+    }
+   ],
+   "finish": {
+    "vignette": 0,
+    "grain": 0.02,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "dur": 1
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 0.54,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0.02,
+     0.02
+    ]
+   },
+   "fx": {
+    "gain": 0.8
+   },
+   "dur": 2
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 0.62,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#06070c"
+     ],
+     [
+      0.5,
+      "#5a5e70"
+     ],
+     [
+      1,
+      "#d8dbe8"
+     ]
+    ],
+    "mix": 0.9,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0.02,
+     0.02
+    ]
+   },
+   "fx": {
+    "gain": 0.9
+   },
+   "dur": 1
+  },
+  {
+   "scene": "tg_ojo",
+   "ojo": {
+    "cx": 0.45,
+    "cy": 0.47,
+    "r_iris": 0.08,
+    "x0": 0.18,
+    "x1": 0.7,
+    "hu": 0.13,
+    "hl": 0.12
+   },
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     0,
+     -0.004
+    ]
+   },
+   "fx": {
+    "gain": 1.0
+   },
+   "post": [
+    {
+     "type": "tg_hicon",
+     "pre": true,
+     "blue": 1.6
+    }
+   ],
+   "dur": 2
+  },
+  {
+   "scene": "tg_ojo",
+   "ojo": {
+    "cx": 0.45,
+    "cy": 0.47,
+    "r_iris": 0.08,
+    "x0": 0.18,
+    "x1": 0.7,
+    "hu": 0.13,
+    "hl": 0.12
+   },
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020000"
+     ],
+     [
+      0.35,
+      "#2a0c03"
+     ],
+     [
+      0.7,
+      "#8a3a14"
+     ],
+     [
+      1,
+      "#e9a46a"
+     ]
+    ],
+    "mix": 0.95,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0,
+     -0.004
+    ]
+   },
+   "fx": {
+    "gain": 1.0
+   },
+   "dur": 14
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 0.9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0.02,
+     0.02
+    ]
+   },
+   "post": [
+    {
+     "type": "tg_pop",
+     "pre": true
+    }
+   ],
+   "finish": {
+    "vignette": 0,
+    "grain": 0.02,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "dur": 1
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 0.94,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0.02,
+     0.02
+    ]
+   },
+   "fx": {
+    "gain": 0.72
+   },
+   "dur": 36
+  },
+  {
+   "src": "src/exterior_bosque.mp4",
+   "in": 1.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020000"
+     ],
+     [
+      0.35,
+      "#2a0c03"
+     ],
+     [
+      0.7,
+      "#8a3a14"
+     ],
+     [
+      1,
+      "#e9a46a"
+     ]
+    ],
+    "mix": 0.95,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.1,
+     1.1
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "fx": {
+    "gain": 0.6
+   },
+   "dur": 6
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 2.4,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0.02,
+     0.02
+    ]
+   },
+   "fx": {
+    "gain": 0.85
+   },
+   "dur": 20
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 4.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0.02,
+     0.02
+    ]
+   },
+   "fx": {
+    "gain": 0.8
+   },
+   "dur": 5
+  },
+  {
+   "scene": "tg_noche",
+   "seed": 3,
+   "dur": 7
+  },
+  {
+   "src": "src/exterior_bosque.mp4",
+   "in": 3.3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#15160f"
+     ],
+     [
+      0.5,
+      "#6c6d5f"
+     ],
+     [
+      0.85,
+      "#c6c8b8"
+     ],
+     [
+      1,
+      "#e0dfd0"
+     ]
+    ],
+    "mix": 0.82,
+    "gamma": 0.9
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.36
+    ],
+    "x": [
+     -0.03,
+     0.02
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "fx": {
+    "gain": 0.9
+   },
+   "dur": 14
+  },
+  {
+   "src": "src/exterior_lago.mp4",
+   "in": 4.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#15160f"
+     ],
+     [
+      0.5,
+      "#6c6d5f"
+     ],
+     [
+      0.85,
+      "#c6c8b8"
+     ],
+     [
+      1,
+      "#e0dfd0"
+     ]
+    ],
+    "mix": 0.82,
+    "gamma": 0.9
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.3
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "fx": {
+    "gain": 1.25
+   },
+   "dur": 1
+  },
+  {
+   "src": "src/exterior_lago.mp4",
+   "in": 4.1,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#15160f"
+     ],
+     [
+      0.5,
+      "#6c6d5f"
+     ],
+     [
+      0.85,
+      "#c6c8b8"
+     ],
+     [
+      1,
+      "#e0dfd0"
+     ]
+    ],
+    "mix": 0.82,
+    "gamma": 0.9
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.35
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "dur": 2
+  },
+  {
+   "scene": "tg_noche",
+   "seed": 9,
+   "n": 4,
+   "dur": 1
+  },
+  {
+   "scene": "tg_noche",
+   "seed": 11,
+   "dur": 11
+  },
+  {
+   "src": "src/exterior_venados.mp4",
+   "in": 0.4,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#15160f"
+     ],
+     [
+      0.5,
+      "#6c6d5f"
+     ],
+     [
+      0.85,
+      "#c6c8b8"
+     ],
+     [
+      1,
+      "#e0dfd0"
+     ]
+    ],
+    "mix": 0.82,
+    "gamma": 0.9
+   },
+   "cam": {
+    "s": [
+     1.15,
+     1.2
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "dur": 11
+  },
+  {
+   "src": "src/exterior_edificio.mp4",
+   "in": 2.5,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#15160f"
+     ],
+     [
+      0.5,
+      "#6c6d5f"
+     ],
+     [
+      0.85,
+      "#c6c8b8"
+     ],
+     [
+      1,
+      "#e0dfd0"
+     ]
+    ],
+    "mix": 0.82,
+    "gamma": 0.9
+   },
+   "cam": {
+    "s": [
+     1.2,
+     1.22
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "dur": 3
+  },
+  {
+   "src": "src/consola.mp4",
+   "in": 7.3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000000"
+     ],
+     [
+      0.45,
+      "#6a0802"
+     ],
+     [
+      0.8,
+      "#e0300c"
+     ],
+     [
+      1,
+      "#ff8a50"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.3
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "dur": 3
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 6.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0.02,
+     0.02
+    ]
+   },
+   "fx": {
+    "gain": 0.8
+   },
+   "dur": 3
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 6.1,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0.02,
+     0.02
+    ]
+   },
+   "post": [
+    {
+     "type": "tg_pop",
+     "pre": true
+    }
+   ],
+   "finish": {
+    "vignette": 0,
+    "grain": 0.02,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "dur": 1
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 6.15,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0.02,
+     0.02
+    ]
+   },
+   "fx": {
+    "gain": 0.8
+   },
+   "dur": 2
+  },
+  {
+   "src": "src/consola.mp4",
+   "in": 7.5,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.3
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "tg_latigo",
+     "pre": true,
+     "amt": 0.2,
+     "ang": 20,
+     "ca": 0.0
+    }
+   ],
+   "dur": 2
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 7.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.28
+    ],
+    "x": [
+     -0.06,
+     -0.06
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "fx": {
+    "gain": 0.8
+   },
+   "post": [
+    {
+     "type": "tg_latigo",
+     "pre": true,
+     "amt": 0.15,
+     "ang": 20,
+     "start": 0,
+     "dur": 1
+    }
+   ],
+   "dur": 11
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 7.45,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.25,
+     1.25
+    ],
+    "x": [
+     -0.06,
+     -0.06
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "tg_hicon",
+     "pre": true,
+     "blue": 1.8
+    }
+   ],
+   "dur": 1
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "rueda",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.5
+    }
+   ],
+   "vals": [
+    0,
+    0,
+    0
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "rz": [
+     0,
+     -2
+    ]
+   },
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 3
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "scopes",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.55
+    }
+   ],
+   "cam": {
+    "s": [
+     1.1,
+     1.1
+    ],
+    "rx": [
+     10,
+     10
+    ]
+   },
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 4
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "timeline",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.5
+    }
+   ],
+   "cam": {
+    "s": [
+     1.3,
+     1.3
+    ],
+    "x": [
+     0.1,
+     0.1
+    ],
+    "rx": [
+     12,
+     12
+    ]
+   },
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 3
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "ruedas",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.6
+    },
+    {
+     "type": "tg_pop",
+     "pre": true,
+     "gain": [
+      1.6,
+      1.6,
+      1.6
+     ],
+     "off": 0,
+     "post": 0
+    }
+   ],
+   "sat": 1.0,
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "finish": {
+    "vignette": 0,
+    "grain": 0.02,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "dur": 1
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "ruedas",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.55
+    }
+   ],
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 3
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "vectorscopio",
+   "seed": 4,
+   "dur": 2
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "scopes",
+   "post": [
+    {
+     "type": "tg_latigo",
+     "pre": true,
+     "amt": 0.2,
+     "ang": 30,
+     "ca": 0.02
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "curva",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.5
+    }
+   ],
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 1
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "herramientas",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.6
+    }
+   ],
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 6
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "herramientas",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.6
+    },
+    {
+     "type": "tg_latigo",
+     "pre": true,
+     "amt": 0.16,
+     "ang": 35,
+     "ca": 0.0
+    }
+   ],
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 2
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "timeline",
+   "post": [
+    {
+     "type": "tg_lente",
+     "pre": true,
+     "r": 0.5
+    }
+   ],
+   "tc": true,
+   "cabezal": 0.5,
+   "fx": {
+    "dof": {
+     "strength": 1.4,
+     "axis": "y",
+     "focus": 0.5,
+     "width": 0.35
+    }
+   },
+   "dur": 2
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "celular",
+   "abrir": true,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020000"
+     ],
+     [
+      0.35,
+      "#2a0c03"
+     ],
+     [
+      0.7,
+      "#8a3a14"
+     ],
+     [
+      1,
+      "#e9a46a"
+     ]
+    ],
+    "mix": 0.95,
+    "gamma": 1.1
+   },
+   "fx": {
+    "gain": 1.1
+   },
+   "dur": 8
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "celular_lista",
+   "post": [
+    {
+     "type": "tg_hicon",
+     "pre": true,
+     "blue": 1.8
+    }
+   ],
+   "look": "none",
+   "dur": 1
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "celular_lista",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020000"
+     ],
+     [
+      0.35,
+      "#2a0c03"
+     ],
+     [
+      0.7,
+      "#8a3a14"
+     ],
+     [
+      1,
+      "#e9a46a"
+     ]
+    ],
+    "mix": 0.95,
+    "gamma": 1.1
+   },
+   "post": [
+    {
+     "type": "tg_latigo",
+     "pre": true,
+     "amt": 0.25,
+     "ang": 30,
+     "ca": 0.025
+    }
+   ],
+   "dur": 1
+  },
+  {
+   "scene": "tg_ui",
+   "modo": "celular_lista",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020000"
+     ],
+     [
+      0.35,
+      "#2a0c03"
+     ],
+     [
+      0.7,
+      "#8a3a14"
+     ],
+     [
+      1,
+      "#e9a46a"
+     ]
+    ],
+    "mix": 0.95,
+    "gamma": 1.1
+   },
+   "fx": {
+    "gain": 1.2
+   },
+   "dur": 8
+  },
+  {
+   "scene": "tg_ojo",
+   "ojo": {
+    "cx": 0.45,
+    "cy": 0.47,
+    "r_iris": 0.08,
+    "x0": 0.18,
+    "x1": 0.7,
+    "hu": 0.13,
+    "hl": 0.12
+   },
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020000"
+     ],
+     [
+      0.35,
+      "#2a0c03"
+     ],
+     [
+      0.7,
+      "#8a3a14"
+     ],
+     [
+      1,
+      "#e9a46a"
+     ]
+    ],
+    "mix": 0.95,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.03,
+     1.05
+    ],
+    "x": [
+     0,
+     -0.004
+    ]
+   },
+   "fx": {
+    "gain": 1.0
+   },
+   "dur": 8
+  },
+  {
+   "scene": "tg_ojo",
+   "ojo": {
+    "cx": 0.45,
+    "cy": 0.47,
+    "r_iris": 0.08,
+    "x0": 0.18,
+    "x1": 0.7,
+    "hu": 0.13,
+    "hl": 0.12,
+    "reflejo": false,
+    "iris_bgr": [
+     50,
+     100,
+     140
+    ]
+   },
+   "look": {
+    "stops": [
+     [
+      0,
+      "#1a0e08"
+     ],
+     [
+      0.5,
+      "#9c6c4a"
+     ],
+     [
+      1,
+      "#ffeedd"
+     ]
+    ],
+    "mix": 0.85,
+    "gamma": 0.8
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.25
+    ],
+    "x": [
+     0,
+     -0.004
+    ]
+   },
+   "fx": {
+    "gain": 1.25
+   },
+   "dur": 2
+  },
+  {
+   "scene": "tg_ojo",
+   "ojo": {
+    "cx": 0.45,
+    "cy": 0.47,
+    "r_iris": 0.08,
+    "x0": 0.18,
+    "x1": 0.7,
+    "hu": 0.13,
+    "hl": 0.12,
+    "reflejo": false
+   },
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020000"
+     ],
+     [
+      0.35,
+      "#2a0c03"
+     ],
+     [
+      0.7,
+      "#8a3a14"
+     ],
+     [
+      1,
+      "#e9a46a"
+     ]
+    ],
+    "mix": 0.95,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.25
+    ],
+    "x": [
+     0,
+     -0.004
+    ]
+   },
+   "fx": {
+    "gain": 1.0
+   },
+   "post": [
+    {
+     "type": "tg_portada",
+     "pre": true
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "scene": "tg_ojo",
+   "ojo": {
+    "cx": 0.45,
+    "cy": 0.47,
+    "r_iris": 0.08,
+    "x0": 0.18,
+    "x1": 0.7,
+    "hu": 0.13,
+    "hl": 0.12,
+    "reflejo": false,
+    "iris_bgr": [
+     90,
+     90,
+     80
+    ]
+   },
+   "look": {
+    "stops": [
+     [
+      0,
+      "#0c0b0b"
+     ],
+     [
+      0.5,
+      "#6d6460"
+     ],
+     [
+      1,
+      "#e2dcd6"
+     ]
+    ],
+    "mix": 0.9,
+    "gamma": 0.9
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.3
+    ],
+    "x": [
+     0,
+     -0.004
+    ]
+   },
+   "fx": {
+    "gain": 1.1
+   },
+   "dur": 2
+  },
+  {
+   "src": "src/manos_cheque.mp4",
+   "in": 5.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.4,
+     1.4
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "fx": {
+    "gain": 0.9
+   },
+   "dur": 2
+  },
+  {
+   "scene": "tg_ojo",
+   "ojo": {
+    "cx": 0.45,
+    "cy": 0.47,
+    "r_iris": 0.08,
+    "x0": 0.18,
+    "x1": 0.7,
+    "hu": 0.13,
+    "hl": 0.12,
+    "reflejo": false
+   },
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02050c"
+     ],
+     [
+      0.5,
+      "#27467a"
+     ],
+     [
+      1,
+      "#a9c3ea"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.32
+    ],
+    "x": [
+     0,
+     -0.004
+    ]
+   },
+   "fx": {
+    "gain": 1.0
+   },
+   "dur": 6
+  },
+  {
+   "src": "src/consola.mp4",
+   "in": 7.6,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.2,
+     1.2
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "tg_pop",
+     "pre": true
+    }
+   ],
+   "finish": {
+    "vignette": 0,
+    "grain": 0.02,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "dur": 1
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 7.3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.2,
+     1.24
+    ],
+    "x": [
+     -0.06,
+     -0.04
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "fx": {
+    "gain": 0.8
+   },
+   "dur": 10
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 7.7,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.2,
+     1.2
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "tg_velo",
+     "pre": true
+    }
+   ],
+   "dur": 1
+  },
+  {
+   "src": "src/oficina.mp4",
+   "in": 5.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030100"
+     ],
+     [
+      0.3,
+      "#401204"
+     ],
+     [
+      0.6,
+      "#b04614"
+     ],
+     [
+      0.85,
+      "#e8843c"
+     ],
+     [
+      1,
+      "#ffd09a"
+     ]
+    ],
+    "mix": 0.92,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.6,
+     1.62
+    ],
+    "x": [
+     0.12,
+     0.12
+    ],
+    "y": [
+     0.05,
+     0.05
+    ]
+   },
+   "fx": {
+    "gain": 0.9
+   },
+   "dur": 12
+  },
+  {
+   "src": "black",
+   "dur": 1
+  }
+ ],
+ "gfx": [
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "¿Y",
+   "start": 74,
+   "dur": 4
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "SI",
+   "start": 78,
+   "dur": 3
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "HOY",
+   "start": 81,
+   "dur": 3
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "POR",
+   "start": 84,
+   "dur": 4
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "FIN",
+   "start": 88,
+   "dur": 5
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "APRENDES",
+   "start": 93,
+   "dur": 5
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "A",
+   "start": 99,
+   "dur": 3
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "USAR",
+   "start": 102,
+   "dur": 5
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "LA",
+   "start": 107,
+   "dur": 4
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "IA?",
+   "start": 111,
+   "dur": 6
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "LA",
+   "start": 137,
+   "dur": 5
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "IA",
+   "start": 142,
+   "dur": 3
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "TRABAJA",
+   "start": 145,
+   "dur": 7
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "CONTIGO",
+   "start": 152,
+   "dur": 8
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "SOLO",
+   "start": 160,
+   "dur": 3
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "SI",
+   "start": 164,
+   "dur": 2
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "TÚ",
+   "start": 167,
+   "dur": 3
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "PRACTICAS",
+   "start": 170,
+   "dur": 7
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "CADA",
+   "start": 177,
+   "dur": 5
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "DÍA",
+   "start": 182,
+   "dur": 7
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "EMPIEZA",
+   "start": 190,
+   "dur": 5
+  },
+  {
+   "type": "tg_palabra",
+   "color": "#fe0300",
+   "top": 0.0,
+   "bottom": 0.992,
+   "xscale": 0.37,
+   "tracking": -0.05,
+   "maxw": 0.985,
+   "over_finish": true,
+   "w": "HOY",
+   "start": 195,
+   "dur": 6
+  }
+ ]
+}
