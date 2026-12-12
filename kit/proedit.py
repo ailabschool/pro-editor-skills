@@ -18,6 +18,31 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "fonts")
 
+# ----------------------------------------------------------------------------- plugins
+# Cada archivo kit/fx/*.py puede definir:
+#   GFX    = {"nombre": fn(frame, g, lf, W, H, seed, R)}        -> dibuja sobre frame (in place)
+#   SHOTS  = {"nombre": fn(R, s, i, k) -> frame BGR uint8}       -> escena completa generada ("scene": "nombre")
+#   TRANS  = {"nombre": fn(A, B, i, n, p, seed) -> frame}        -> transición de entrada (tin.type)
+#   POST   = {"nombre": fn(frame, p, i, s, R) -> frame}          -> efecto por plano ("post": [{"type": ...}])
+# El módulo recibe PE = este módulo (helpers: grade, text_rgba, blit, zoom_blur, rot_blur, dir_blur, quad, warp, EASE...).
+PLUGIN_GFX, PLUGIN_SHOTS, PLUGIN_TRANS, PLUGIN_POST = {}, {}, {}, {}
+_plugins_loaded = False
+def load_plugins():
+    global _plugins_loaded
+    if _plugins_loaded:
+        return
+    _plugins_loaded = True
+    import importlib.util, glob
+    for p in sorted(glob.glob(os.path.join(HERE, "fx", "*.py"))):
+        if os.path.basename(p).startswith("_"):
+            continue
+        spec = importlib.util.spec_from_file_location("proedit_fx_" + os.path.basename(p)[:-3], p)
+        m = importlib.util.module_from_spec(spec)
+        m.PE = sys.modules[__name__]
+        spec.loader.exec_module(m)
+        for attr, reg in (("GFX", PLUGIN_GFX), ("SHOTS", PLUGIN_SHOTS), ("TRANS", PLUGIN_TRANS), ("POST", PLUGIN_POST)):
+            reg.update(getattr(m, attr, {}))
+
 # ----------------------------------------------------------------------------- utilidades
 def hex2bgr(h):
     h = h.lstrip("#")
@@ -240,7 +265,15 @@ _font_cache, _text_cache = {}, {}
 def font(weight, px):
     key = (weight, px)
     if key not in _font_cache:
-        p = os.path.join(FONTS, f"Montserrat-{weight}.ttf")
+        # weight puede ser un peso de Montserrat ("Medium") o la ruta a cualquier .ttf/.otf (p. ej. Inter para el subtítulo)
+        w = str(weight)
+        if w.startswith("Inter"):       # "Inter-Medium", "Inter-SemiBold"...: Inter variable (OFL), la más parecida al subtítulo del original
+            f = ImageFont.truetype(os.path.join(FONTS, "Inter-var.ttf"), px)
+            wt = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700, "ExtraBold": 800, "Black": 900}.get(w.split("-")[-1], 500)
+            f.set_variation_by_axes([32 if px >= 32 else 14, wt])
+            _font_cache[key] = f
+            return f
+        p = w if w.lower().endswith((".ttf", ".otf")) else os.path.join(FONTS, f"Montserrat-{w}.ttf")
         _font_cache[key] = ImageFont.truetype(p, px)
     return _font_cache[key]
 
@@ -464,6 +497,8 @@ def rgb_split(img, px):
 def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
     """lf: cuadro local dentro del elemento (0 = primer cuadro visible)."""
     t = g["type"]
+    if t in PLUGIN_GFX:
+        return PLUGIN_GFX[t](frame, g, lf, W, H, seed, R)
     dur = g.get("dur", 24)
     p = clamp(lf / max(dur - 1, 1))
     fin = clamp((lf + 1) / max(g.get("fade_in", 2), 1))
@@ -765,6 +800,14 @@ class Finish:
             Mb = np.float32([[1 - ca, 0, ca * W / 2], [0, 1 - ca, ca * H / 2]])
             f = cv2.merge([cv2.warpAffine(b, Mb, (W, H), borderMode=cv2.BORDER_REFLECT_101), g_,
                            cv2.warpAffine(r, Mr, (W, H), borderMode=cv2.BORDER_REFLECT_101)])
+        ct = s.get("contrast", 1.0)   # contraste alrededor del gris medio (HyperFrames midió que faltaba ~20-30 %)
+        if ct != 1.0:
+            f = cv2.convertScaleAbs(f, alpha=ct, beta=-(ct - 1) * s.get("pivot", 90))
+        sat = s.get("saturation", 1.0)
+        if sat != 1.0:
+            hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
+            hsv[..., 1] = cv2.convertScaleAbs(hsv[..., 1], alpha=sat)
+            f = cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
         cap = s.get("cap", .84)       # altas luces topadas: solo subtítulo y destellos llegan a blanco
         if cap < 1:
             f = cv2.convertScaleAbs(f, alpha=cap)
@@ -780,6 +823,7 @@ class Finish:
 # ----------------------------------------------------------------------------- render
 class Render:
     def __init__(self, edl, base):
+        load_plugins()
         self.e = edl
         self.W, self.H, self.fps = edl.get("w", 1920), edl.get("h", 1080), edl.get("fps", 24)
         self.base = base
@@ -791,6 +835,7 @@ class Render:
             st += s["dur"]
         self.total = st
         self.fin = Finish(self.W, self.H, edl.get("finish", {}))
+        self._fins = {}
         self.cap_style = {"size": .064, "weight": "SemiBold", "color": "#ecf5fa", "tracking": -0.04, "shadow": .03,
                           "x": .5, "y": .505}
         self.cap_style.update(edl.get("caption_style", {}))
@@ -823,9 +868,9 @@ class Render:
         s = self.shots[k]
         dur = s["dur"]
         W, H = self.W, self.H
-        if s.get("step"):                 # cadencia escalonada (~18 fps): se repite 1 de cada N cuadros
+        if s.get("step") and not s.get("scene"):                 # cadencia escalonada (~18 fps): se repite 1 de cada N cuadros
             i = i - i // s["step"]
-        if s.get("hold"):                 # impresión a pasos: cada imagen dura N cuadros (2 = 12 fps)
+        if s.get("hold") and not s.get("scene"):                 # impresión a pasos: cada imagen dura N cuadros (2 = 12 fps)
             i = i // s["hold"] * s["hold"]
         if s.get("burst"):                # ráfaga: un clip distinto por cuadro
             b = s["burst"]
@@ -864,7 +909,29 @@ class Render:
             q = (i - (dur - tout["frames"]) + 1) / tout["frames"]
             extra *= 1 + tout.get("amt", .9) * q ** 3
             zb = max(zb, tout.get("blur", .4) * q)
-        if s.get("wall"):
+        if s.get("scene"):
+            if s["scene"] not in PLUGIN_SHOTS:
+                raise SystemExit(f"escena desconocida: {s['scene']} (¿falta kit/fx/*.py?)")
+            f = PLUGIN_SHOTS[s["scene"]](self, s, i, k)
+            if s.get("cam"):                    # cámara del motor también sobre escenas generadas
+                cam = s["cam"]; pc = EASE[cam.get("ease", "linear")](p)
+                q = quad(W, H, W, H, kf(cam.get("s", 1), pc) * extra, kf(cam.get("x", 0), pc), kf(cam.get("y", 0), pc),
+                         kf(cam.get("rz", 0), pc), kf(cam.get("rx", 0), pc), kf(cam.get("ry", 0), pc))
+                f = warp(f, q, W, H)
+            f = grade(f, s.get("look", "none"))
+            fx_ = s.get("fx", {})
+            if fx_.get("dof"):
+                d = fx_["dof"]; f = tilt_dof(f, d.get("strength", 1), d.get("axis", "y"), d.get("focus", .5), d.get("width", .3))
+            if fx_.get("gain") is not None:
+                f = cv2.convertScaleAbs(f, alpha=kf(fx_["gain"], p))
+            if fx_.get("blowout") and i >= dur - fx_["blowout"]:
+                f = cv2.addWeighted(f, .45, np.full_like(f, 255), .55, 0)
+            if fx_.get("matte"):
+                m = np.zeros((H, W), np.uint8)
+                pts = (np.array(fx_["matte"], np.float32) * [W, H]).astype(np.int32)
+                cv2.fillPoly(m, [pts], 255, cv2.LINE_AA)
+                f = cv2.bitwise_and(f, cv2.merge([m, m, m]))
+        elif s.get("wall"):
             # muro de tarjetas en 3 profundidades con retroceso de cámara (1 -> 0.22, casi todo en 8 cuadros)
             w = s["wall"]
             rnd = random.Random(k)
@@ -953,6 +1020,10 @@ class Render:
                     f = np.concatenate([top, cv2.flip(top, 0)], 0)
         if s.get("fx", {}).get("scan"):        # líneas de barrido (periodo 5 px, ~8 %)
             f[::5] = cv2.convertScaleAbs(f[::5], alpha=1 - s["fx"]["scan"])
+        if s.get("scene"):                      # negativos también en escenas de plugin
+            fx_ = s.get("fx", {})
+            if fx_.get("inv_tail") and i >= dur - fx_["inv_tail"] or fx_.get("inv_head") and i < fx_["inv_head"] or fx_.get("invert") is True:
+                f = cv2.bitwise_not(f)
         f = zoom_blur(f, zb)
         # tarjetas (imagen dentro de imagen)
         for c in s.get("cards", []):
@@ -1005,7 +1076,7 @@ class Render:
             self._phr, cur = [], None
             for c in self.caps:
                 if c.get("clear"):
-                    if cur: cur["end"] = c["f"]
+                    if cur: cur["end"] = c["f"] + c.get("fade_out", 0); cur["fade_from"] = c["f"] if c.get("fade_out") else None
                     cur = None
                     continue
                 if c.get("new") or cur is None:
@@ -1033,7 +1104,10 @@ class Render:
             sc = lerp(ph["grow"][0], ph["grow"][1], t ** 2.6 if t < .8 else .8 ** 2.6 + (1 - .8 ** 2.6) * EASE["out"]((t - .8) / .2))
         cx, cy = (ph["x"] or cs["x"]) * W, (ph["y"] or cs["y"]) * H
         x0 = cx - rg_full.shape[1] * sc / 2
-        blit(f, rg, x0, cy, 1.0, sc, anchor="l")
+        a_ = 1.0
+        if ph.get("fade_from") is not None and g >= ph["fade_from"]:
+            a_ = 1 - (g - ph["fade_from"] + 1) / max(ph["end"] - ph["fade_from"], 1)
+        blit(f, rg, x0, cy, a_, sc, anchor="l")
 
     def frame(self, g):
         k = 0
@@ -1047,6 +1121,10 @@ class Render:
         n = tin.get("frames", 0)
         ty = tin.get("type")
         needA = ("glitch", "dip", "fade", "blurfade", "streak")
+        if k > 0 and i < n and ty in PLUGIN_TRANS:
+            A = self.shot(k - 1, self.shots[k - 1]["dur"] + i)
+            f = PLUGIN_TRANS[ty](A, f, i, n, tin, k)
+            ty = "_done"
         if k > 0 and i < n and ty in ("tiles", "glitch", "flash", "dip", "fade", "blurfade", "streak"):
             A = self.shot(k - 1, self.shots[k - 1]["dur"] + i) if ty in needA or tin.get("mode") == "swap" else f
             if ty == "tiles" and tin.get("mode") == "read":
@@ -1096,9 +1174,6 @@ class Render:
                 f = cv2.GaussianBlur(cv2.bitwise_not(f), (0, 0), 3)
             elif j == 2:
                 f = cv2.GaussianBlur(cv2.addWeighted(f, .5, cv2.bitwise_not(f), .5, 0), (0, 0), 3)
-        if ty == "slide" and i < n:      # entrada deslizada con ease-out (~170 px en 8 cuadros)
-            off = int(tin.get("px", 170) * (1 - EASE["out"]((i + 1) / n)))
-            f = np.roll(f, off, 1); f[:, :off] = 0
         win = s.get("window")            # ventana 4:3 (u otra) sobre negro con bordes difuminados
         if win:
             ww = int(self.H * win.get("h", 1.0) * win.get("ar", 4 / 3)); hh = int(self.H * win.get("h", 1.0))
@@ -1123,16 +1198,40 @@ class Render:
                 for r_ in range(rows + 1):
                     cv2.line(ov, (x0w, y0w + r_ * hh // rows), (x0w + ww, y0w + r_ * hh // rows), (255, 255, 255), 1)
                 cv2.addWeighted(ov, .45, f, .55, 0, f)
+        if ty == "slide" and i < n:      # entrada deslizada con ease-out (~170 px en 8 cuadros)
+            off = int(tin.get("px", 170) * (1 - EASE["out"]((i + 1) / n)))
+            f = np.roll(f, off, 1); f[:, :off] = 0
+        for pp in s.get("post", []):            # POST con "pre": true corre antes de los gráficos (no atenúa logos)
+            if pp.get("pre") and pp.get("start", 0) <= i < pp.get("start", 0) + pp.get("dur", 10 ** 6):
+                f = PLUGIN_POST[pp["type"]](f, pp, i, s, self)
+        over = []                               # gráficos con "over_finish": se dibujan después del acabado (blanco puro)
         for gx in s.get("gfx", []):
             st = gx.get("start", 0)
             gx.setdefault("dur", s["dur"] - st)
             if st <= i < st + gx["dur"]:
-                gfx_draw(f, gx, i - st, self.W, self.H, k, self)
+                if gx.get("over_finish"):
+                    over.append((gx, i - st, k))
+                else:
+                    gfx_draw(f, gx, i - st, self.W, self.H, k, self)
         for gx in self.e.get("gfx", []):
             if gx["start"] <= g < gx["start"] + gx.get("dur", 24):
-                gfx_draw(f, gx, g - gx["start"], self.W, self.H, 99, self)
+                if gx.get("over_finish"):
+                    over.append((gx, g - gx["start"], 99))
+                else:
+                    gfx_draw(f, gx, g - gx["start"], self.W, self.H, 99, self)
+        for pp in s.get("post", []):
+            if not pp.get("pre") and pp.get("start", 0) <= i < pp.get("start", 0) + pp.get("dur", 10 ** 6):
+                f = PLUGIN_POST[pp["type"]](f, pp, i, s, self)
         if not s.get("clean"):
-            f = self.fin.apply(f, g)
+            fin = self.fin
+            if s.get("finish"):                 # acabado propio del plano (útil al unir EDLs)
+                key = json.dumps(s["finish"], sort_keys=True)
+                if key not in self._fins:
+                    self._fins[key] = Finish(self.W, self.H, s["finish"])
+                fin = self._fins[key]
+            f = fin.apply(f, g)
+        for gx, lf_, kk in over:
+            gfx_draw(f, gx, lf_, self.W, self.H, kk, self)
         # acentos de 1 cuadro. "white": blanco puro sin subtítulo; "invert": negativo total (subtítulo incluido)
         acc = s.get("accent")           # p. ej. ["white", "invert"] = cuadro 0 blanco, cuadro 1 negativo
         if acc and i < len(acc) and acc[i] == "white":
@@ -1142,6 +1241,8 @@ class Render:
         self.caption(f, g)
         if acc and i < len(acc) and acc[i] == "invert":
             f = cv2.convertScaleAbs(cv2.bitwise_not(f), alpha=.85, beta=40)   # negativo levantado, subtítulo incluido
+        elif acc and i < len(acc) and acc[i] == "invert_pure":
+            f = cv2.bitwise_not(f)                                             # negativo puro 255 - x
         return f
 
 def main():

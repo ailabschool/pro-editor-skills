@@ -66,3 +66,30 @@ Look propio: `{"stops":[[0,"#000"],[0.5,"#296b6a"],[1,"#b1afa0"]],"mix":1,"gamma
 {"f": 300, "w": "nunca", "new": true, "grow": [1, 1.62]}, {"f": 340, "clear": true}
 ```
 `new` abre frase (borra la anterior en el mismo cuadro). `grow` hace crecer la frase entera. `big`, `x`, `y` por frase.
+
+## Escenas de plugin (`kit/fx/*.py`)
+
+Cada archivo de `kit/fx/` (los que empiezan con `_` no se cargan) puede registrar:
+
+| Registro | Firma | Cómo se usa en el EDL |
+|---|---|---|
+| `SHOTS` | `fn(R, s, i, k) -> cuadro BGR` | plano `{"scene": "nombre", "dur": N, ...}`; sobre él aplican `look`, `cam`, `fx` (`dof`, `gain`, `blowout`, `matte`, `inv_head`, `inv_tail`, `invert`), `cards`, `gfx`, `post`, `accent`, `tin`, `tout` |
+| `GFX` | `fn(frame, g, lf, W, H, seed, R)` | `{"type": "nombre", ...}` en `gfx` del plano o global |
+| `TRANS` | `fn(A, B, i, n, p, seed) -> cuadro` | `"tin": {"type": "nombre", "frames": n}` |
+| `POST` | `fn(frame, p, i, s, R) -> cuadro` | `"post": [{"type": "nombre", "start": 0, "dur": 4, "pre": false}]`; `pre: true` corre antes de los gráficos |
+
+El cargador inyecta `PE` (este módulo) con los helpers: `grade`, `text_rgba`, `blit`, `zoom_blur`, `rot_blur`, `dir_blur`, `tilt_dof`, `quad`, `warp`, `EASE`, `font`, `hex2bgr`…
+En el plano de una escena no uses claves llamadas `hold` ni `step` para tus parámetros. Plantilla: `kit/fx/_ejemplo.py`.
+Catálogo de escenas existentes: `skills/escenas-hipercorte-catalogo`.
+
+## Opciones añadidas tras la prueba de paridad
+
+| Opción | Dónde | Qué hace |
+|---|---|---|
+| `"weight": "Inter-Medium"` | `caption_style`, `title` | Inter (OFL, `kit/fonts/Inter-var.ttf`), la más cercana al subtítulo del original. También acepta la ruta a cualquier `.ttf`. Subtítulo del original: `{"size": 0.064, "weight": "Inter-Medium", "color": "#ffffff", "tracking": -0.02, "shadow": 0}` |
+| `finish.contrast`, `finish.pivot`, `finish.saturation` | `finish` | Contraste alrededor del gris medio y saturación. HyperFrames midió que faltaban: usa `contrast` 1.2, `saturation` 1.12 como punto de partida |
+| `"finish": {...}` en un plano | plano | Acabado propio de ese plano (al unir tramos con acabados distintos) |
+| `"over_finish": true` | gráfico | Se dibuja después del acabado: llega a blanco puro (títulos grandes, logotipos) |
+| `"accent": ["invert_pure"]` | plano | Negativo puro 255 − x (el `invert` normal es levantado ×0.85 + 40) |
+| `{"f": N, "clear": true, "fade_out": 6}` | `captions` | La frase se desvanece en 6 cuadros en lugar de cortarse |
+| `tin.slide` + `window` | plano | Ahora se desliza la ventana completa, no la imagen dentro de ella |
