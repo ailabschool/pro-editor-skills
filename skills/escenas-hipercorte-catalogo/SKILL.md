@@ -64,7 +64,7 @@ npx hyperframes measure energy ref.mp4 mio.mp4 --start A --yours-start 0 --secon
 npx hyperframes measure look ref.mp4 --from A --to B --compare mio.mp4 --compare-start 0  # luma, contraste, saturación, calidez
 npx hyperframes measure cuts mio.mp4 --json                                             # cortes en los cuadros del original
 ```
-Lo que midieron todos los tramos: el movimiento coincide; faltaba **contraste (×0.66–0.88) y saturación (×0.57–0.88)**. Se corrige en el acabado: `"finish": {"contrast": 1.2, "saturation": 1.12}` (o más, según la medición).
+Lo que midieron todos los tramos: el movimiento coincide; faltaba **contraste (×0.66–0.88) y saturación (×0.57–0.88)**. Se corrigió en el acabado con `"finish": {"contrast": 1.35, "saturation": 1.12}`: el video completo quedó en movimiento r = 0.919 (desfase 0), luma ×0.99, saturación ×0.99, contraste ×0.88, `same_look: true`.
 
 ## Reglas al usar estas escenas
 
