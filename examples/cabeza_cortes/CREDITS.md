@@ -24,3 +24,6 @@ Todo es de dominio público o generado por código. Nada del reel original (DbDy
 | Fuentes | Inter (OFL), Great Vibes (OFL, `kit/fonts/GreatVibes-OFL.txt`), PT Serif (OFL, `kit/fonts/PTSerif-OFL.txt`) | Google Fonts | SIL OFL 1.1 | https://github.com/google/fonts |
 
 Textos en pantalla: escritos para este ejemplo (español, tema IA/aprendizaje). El conferencista de 1950s se colorea en cálido por código; no es la persona del reel.
+
+
+> **Nota del repo público:** `src/conferencista_grand_design.mp4` sale de "The Grand Design", cuya ficha en archive.org no trae una marca explícita de dominio público. Si vas a publicar con este ejemplo, cámbialo por un clip con marca PD explícita.
