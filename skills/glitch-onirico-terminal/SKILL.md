@@ -1,0 +1,115 @@
+---
+name: glitch-onirico-terminal
+description: Úsala para editar por código una pieza experimental «glitch onírico con terminal»: franja apaisada sobre negro en vertical, estrobo de 4 Hz de paisajes en blanco y negro quemados u oscuros con fallas digitales, columna de texto diminuto que se escribe sola, plataforma luminosa y contorno arcoíris.
+---
+
+# Glitch onírico con terminal
+
+Estilo medido cuadro por cuadro en un reel de referencia (43.5 s, 1080×1920, 60 fps) y reconstruido en 15.2 s con sus
+tiempos exactos. Solo visual. Mediciones completas en `references/analisis.md`; una ficha por técnica en `references/escenas.md`.
+
+**La idea**: no hay planos ni cortes, hay un **estrobo**. Cada cuarto de segundo aparece 0.13 s un paisaje casi sin color
+(quemado, brumoso, en negativo o muy oscuro, roto por fallas digitales) y luego 0.12 s de negro. Lo único que nunca se
+apaga es una columna de texto diminuto que se escribe sola, unas etiquetas numéricas sueltas y una «plataforma»
+luminosa abajo a la derecha. Sirve para sueño, memoria, máquina que piensa, error, aprendizaje de una IA.
+
+## Qué hay en la skill
+
+| Pieza | Dónde |
+|---|---|
+| Motor de edición (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
+| Plugin del estilo | `scripts/kit/fx/gt_glitch_terminal.py`: escenas `gt_escena` y `gt_cierre`; funciones `gt_aberracion`, `gt_bloques`, `gt_barrido`, `gt_mosh`, `gt_halo`, `gt_lineas`, `gt_contorno`, `gt_destello` |
+| Ejemplo (15.2 s, paridad con el original) | `scripts/examples/glitch_terminal/build_edl.py` → `edl.json` |
+| Versión AI Lab School (10.6 s con cierre) | el mismo `build_edl.py` → `edl_ailab.json` |
+| Material | `scripts/examples/glitch_terminal/src/` (17 fotos de dominio público, 2.6 MB) y `CREDITS.md` |
+
+```bash
+pip install opencv-python numpy pillow            # y ffmpeg en el PATH
+cd <skill>/scripts/examples/glitch_terminal
+python3 build_edl.py
+python3 ../../kit/proedit.py edl.json --still 3 prueba.png      # un cuadro
+python3 ../../kit/proedit.py edl.json salida.mp4 --crf 20       # ~3 min en 2 núcleos
+```
+
+## Reglas medidas
+
+1. **Franja**: la imagen vive solo entre y = 0.2948 y 0.7047 del alto (1080×787, casi 4:3). Lo demás es negro puro.
+2. **Estrobo**: periodo de 15 cuadros a 60 fps (0.25 s): **8 de imagen + 7 de negro**, el primero empieza en el cuadro 4.
+   El 91.5 % del original lo cumple. A 30 fps son 4 cuadros de imagen y 3 o 4 de negro alternados.
+3. **Dentro de cada destello, tres exposiciones: 4 + 3 + 1 cuadros.** La segunda es el negativo, la versión quemada
+   o la foto siguiente moshada. Sin esto se ve como diapositivas.
+4. **Una foto distinta por destello** (170 en 43.5 s); de vez en cuando repite la anterior con otra exposición.
+5. **Exposición repartida**: 12 % muy oscuro, 28 % medio-bajo, 44 % brumoso, 12 % quemado, 4 % blanco total.
+   Negros levantados ~30 % del brillo medio y halo; viñeta fuerte salvo en las quemadas.
+6. **Casi sin color**: saturación media 6/255. El color va solo en el filo de aberración rosa/verde (6–14 px) y en
+   anillos rosa y menta en las altas luces. Un único momento de color pleno (0.6 s) y el contorno arcoíris al final.
+7. **Texto**: columna en x = 0.520–0.662 del ancho, primer renglón a 0.151 del alto de la franja; cuerpo ~7 px a
+   1080 de ancho, interlínea 0.0075 del ancho, ≤ 40 caracteres. Se escribe a **11.5 renglones/s**, llega a 34 y
+   **se borra y reinicia cada 2.875 s**. Blanco sobre lo oscuro, gris (resta) sobre lo quemado. Tiene forma de
+   código, pero la letra del original es una sans proporcional, no monoespaciada.
+8. **Rupturas del estrobo** (lo que evita la monotonía): un sostenido de 1.6 s sin negro donde la imagen cambia cada
+   0.25 s; negros de 0.6–0.7 s solo con texto; golpes de blanco total de 1–4 cuadros; un destello de lente.
+   En 43.5 s hay 9. Pon una cada 4–6 s.
+9. **Plataforma**: caja en x = 0.522–0.928, y = 0.812–0.881 de la franja; losa rayada + relieve que cambia cada ciclo.
+10. **Cierre del original**: contorno luminoso con filo arcoíris que en 0.6 s se derrite y queda en manchas de color.
+
+## Técnica → cómo se pide
+
+Un plano `{"scene": "gt_escena", "clean": true, "dur": N, "t0": cuadro@60, "eventos": [...], "lineas": [...]}`.
+Los eventos van en **cuadros del original (60 por segundo)** relativos al plano; lo que no cae en un evento es negro.
+
+| Técnica | Clave del evento | Valores medidos |
+|---|---|---|
+| Foto con exposición | `"src"`, `"expo": {"gan","piso","gamma"}` | usa `expo(foto, brillo)` de `build_edl.py` con brillo 30–215 |
+| Blanco total | `"tipo": "blanco", "nivel": 244` | 1–16 cuadros@60 |
+| Negativo / umbral | `"neg": true` · `"umbral": 150` | |
+| Halo / viñeta | `"halo": 0.3–1.0` · `"vineta": 0.55` (0.3 en quemadas) | |
+| Aberración | `"ab": 6–14` | px en total |
+| Falso color | `"tinte": 0.15–0.9` · `"color": ["#ffd9ea", 0.22]` | |
+| Bloques | `"bloques": [2–9, 40–160]` | cantidad, px máximos |
+| Barrido vertical | `"barrido": 0.2–0.7` | |
+| Datamosh | `"mosh": {"src": otra, "amp": 220–520}` | |
+| Contorno arcoíris | `"tipo": "contorno", "derrite": [a, b], "sat": 0–0.9, "lleno": 0.3` | derrite 0 → 1 en 0.6 s |
+| Destello de lente | `"tipo": "destello", "bruma": 38` | |
+| Texto | plano: `"texto": {"fuente": "sans"\|"mono", "acento": "#hex"}` + `"lineas"` | renglón con `*` = acento |
+| Etiquetas / plataforma | plano: `"etiquetas": {}` · `"plataforma": {"tintes": [...]}` | `null` las quita |
+| Tirón, grano, líneas en negro | plano: `"tiron": 0.25`, `"grano": 5`, `"lineas_negro": 5` | |
+
+## Receta
+
+1. **Material**: 15–20 paisajes sin gente (niebla, cuevas, nubes, volcanes, ruinas, árboles solos), de dominio
+   público. Pásalos a gris y recórtalos a 1080×788. Anota cada fuente en `CREDITS.md`. Fotos fijas bastan.
+2. **Texto**: escribe 60–70 renglones propios con forma de código o bitácora (sangrías, renglones en blanco,
+   ≤ 40 caracteres). Marca con `*` los 6–8 que llevan la idea.
+3. **Ritmo**: parte de la tabla `EVENTOS` de `build_edl.py` (tiempos y brillos del original) o genera la tuya:
+   destellos `(4 + 15n, 12 + 15n)` partidos en 4 + 3 + 1, con brillos repartidos como en la regla 5.
+4. **Rupturas**: mete una cada 4–6 s (sostenido, negro largo, blanco, destello) y el contorno al final.
+5. **Stills primero**: `--still` en un destello, un negro, un quemado, el sostenido y el contorno. Luego un solo render.
+6. Si el video va a 60 fps pon `FPS = 60` en `build_edl.py`: los eventos no cambian.
+
+## QA
+
+- Cuenta cuadros: a 30 fps, 4 con imagen y 3–4 negros. Si ves 8 y 7, pusiste los tiempos en cuadros de salida.
+- En un negro deben verse el texto, la plataforma y nada más que unas etiquetas tenues.
+- El texto se lee (gris) sobre un cuadro quemado. Si desaparece, falta la resta sobre claro.
+- Saturación media de los destellos ≤ 8/255. Si se ve «arcoíris» todo el tiempo, baja `tinte` y `ab`.
+- Brillo medio de los destellos entre 105 y 125; al menos un destello muy oscuro y uno quemado cada 2 s.
+- Ningún texto ni falla fuera de la franja.
+- Mide contra la referencia: `npx hyperframes measure energy REF.mp4 TUYO.mp4` (el ejemplo da r = 0.875, desfase 0).
+- Aviso de fotosensibilidad: es un estrobo de 4 Hz con golpes de blanco. Avísalo en el copy y no lo uses a pantalla
+  completa más de 15–20 s.
+
+## Versión AI Lab School
+
+`edl_ailab.json` (sale del mismo `build_edl.py`):
+
+- **Texto terminal con acento naranja #ff7a1a**: `"texto": {"fuente": "mono", "acento": "#ff7a1a", "px": 0.0062}`.
+  Solo los renglones con `*` van en naranja (6–8 de 60); el resto blanco. Aquí sí IBM Plex Mono, para que se lea «terminal».
+- **Plataforma naranja y blanca**: `"plataforma": {"tintes": ["#ff7a1a", "#ffffff", "#ff7a1a"]}`.
+- Paleta: negro, blanco y naranja. Quita `tinte` y `color` rosa de los eventos si quieres que el naranja sea el único color.
+- **Montserrat solo en el cierre**: escena `gt_cierre` (3.2 s) dentro de la misma franja: pregunta en ExtraBold blanca,
+  «Coméntalo aquí abajo» en naranja, «y síguenos para más IA» en blanco, marca en gris. Entra con 0.2 s de
+  aberración y bloques y se queda quieta.
+- No hay título en pantalla más que el del cierre; el gancho es el primer destello. Sin zooms.
+- Duración recomendada: 8–12 s de estrobo + cierre. El texto del terminal cuenta la idea (un registro de lo que la IA
+  aprendió hoy); el copy del post la explica.
