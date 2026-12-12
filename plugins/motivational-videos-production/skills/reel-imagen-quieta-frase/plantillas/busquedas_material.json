@@ -1,0 +1,226 @@
+[
+ {
+  "escena": "Luz moteada / sombras de hojas",
+  "fuente": "commons",
+  "q": "leaf shadow wall",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Luz moteada / sombras de hojas",
+  "fuente": "commons",
+  "q": "dappled sunlight",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Luz moteada / sombras de hojas",
+  "fuente": "commons",
+  "q": "window light shadow wall interior",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Luz entre árboles / rayos",
+  "fuente": "commons",
+  "q": "incategory:\"Crepuscular rays\" forest",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Luz entre árboles / rayos",
+  "fuente": "commons",
+  "q": "incategory:Fog forest sunlight",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Luz entre árboles / rayos",
+  "fuente": "commons",
+  "q": "sunlight through trees",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Agua oscura",
+  "fuente": "commons",
+  "q": "incategory:Ripples",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Agua oscura",
+  "fuente": "commons",
+  "q": "dark water surface night reflection",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Agua oscura",
+  "fuente": "commons",
+  "q": "water surface waves",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Agua oscura",
+  "fuente": "archive",
+  "q": "collection:prelinger AND (waves OR ocean OR lake)",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Atardecer con silueta",
+  "fuente": "commons",
+  "q": "incategory:Sunsets silhouette person",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Atardecer con silueta",
+  "fuente": "commons",
+  "q": "incategory:\"Silhouettes of people\" sunset",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Silueta mirando el paisaje (Rückenfigur)",
+  "fuente": "commons",
+  "q": "incategory:\"Paintings by Caspar David Friedrich\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Silueta mirando el paisaje (Rückenfigur)",
+  "fuente": "artic",
+  "q": "figure looking at landscape",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Silueta mirando el paisaje (Rückenfigur)",
+  "fuente": "artic",
+  "q": "moonlight landscape",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Silueta mirando el paisaje (Rückenfigur)",
+  "fuente": "met",
+  "q": "Friedrich landscape",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Interior tenue / lectura",
+  "fuente": "commons",
+  "q": "Hammershøi interior",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Interior tenue / lectura",
+  "fuente": "commons",
+  "q": "incategory:\"Women at windows in art\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Interior tenue / lectura",
+  "fuente": "artic",
+  "q": "woman reading interior",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Interior tenue / lectura",
+  "fuente": "met",
+  "q": "interior with woman reading",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Super 8 / montaje relámpago",
+  "fuente": "archive",
+  "q": "collection:home_movies AND (beach OR lake OR picnic)",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Super 8 / montaje relámpago",
+  "fuente": "archive",
+  "q": "collection:home_movies AND (road trip OR car OR highway)",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Super 8 / montaje relámpago",
+  "fuente": "archive",
+  "q": "collection:home_movies AND (sunset OR sky OR clouds)",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Costa / paisaje / franjas panorámicas",
+  "fuente": "commons",
+  "q": "incategory:Coasts filew:>6000",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Costa / paisaje / franjas panorámicas",
+  "fuente": "commons",
+  "q": "panorama landscape mountains filew:>8000",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Costa / paisaje / franjas panorámicas",
+  "fuente": "loc",
+  "q": "panoramic photograph coast",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Noche azul / cielo",
+  "fuente": "commons",
+  "q": "incategory:\"Night sky\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Noche azul / cielo",
+  "fuente": "commons",
+  "q": "incategory:\"Full moon\" clouds",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Noche azul / cielo",
+  "fuente": "nasa",
+  "q": "moon",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Macro de ojo",
+  "fuente": "commons",
+  "q": "incategory:\"Human eyes\" macro iris",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Interior de coche al atardecer",
+  "fuente": "commons",
+  "q": "incategory:Dashboards",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Interior de coche al atardecer",
+  "fuente": "commons",
+  "q": "incategory:\"Steering wheels\" sunset",
+  "tipo": "imagen",
+  "n": 12
+ }
+]

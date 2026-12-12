@@ -1,0 +1,147 @@
+{
+ "salida": {
+  "ancho": 1080,
+  "alto": 1920,
+  "fps": 30,
+  "video_mudo": "video_mudo.mp4"
+ },
+ "ritmo": {
+  "bpm": 90
+ },
+ "marco": {
+  "tipo": "completo"
+ },
+ "ancla": {
+  "cx": 0.5,
+  "cy": 0.46,
+  "tam": 0.62
+ },
+ "relleno": "reflejar",
+ "look": {
+  "grano": 0.035,
+  "vineta": 0.25,
+  "negros": 0.03,
+  "calidez": 0.02
+ },
+ "planos": [
+  {
+   "imagen": "material/hilo/hilo_00.png",
+   "dur": "12f",
+   "simbolo": {
+    "metodo": "linea",
+    "color": "#C8141E"
+   }
+  },
+  {
+   "rafaga": [
+    "material/hilo/hilo_0[1-9].png",
+    "material/hilo/hilo_1*.png"
+   ],
+   "dur": "4f",
+   "simbolo": {
+    "metodo": "linea",
+    "color": "#C8141E"
+   }
+  },
+  {
+   "imagen": "material/taza/taza_hilo.png",
+   "dur": "16f",
+   "simbolo": {
+    "metodo": "igual_que",
+    "imagen": "material/taza/taza.png",
+    "simbolo": {
+     "metodo": "circulo",
+     "r_min": 0.2,
+     "r_max": 0.32
+    }
+   }
+  },
+  {
+   "rafaga": [
+    "material/circulos/c_0[02-9].png"
+   ],
+   "dur": "4f",
+   "simbolo": {
+    "metodo": "objeto"
+   }
+  },
+  {
+   "imagen": "material/circulos/c_01.png",
+   "dur": "4f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.12,
+    "r_max": 0.4
+   }
+  },
+  {
+   "secuencia": "material/latte/l_*.png",
+   "fps_secuencia": 20,
+   "dur": 4.8,
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.2,
+    "r_max": 0.32
+   },
+   "detectar": "primero"
+  },
+  {
+   "imagen": "material/logo.png",
+   "dur": 4.0,
+   "simbolo": {
+    "metodo": "alfa"
+   },
+   "fondo": "#6E4430",
+   "final": true,
+   "zoom": [
+    1.0,
+    1.04
+   ]
+  }
+ ],
+ "textos": [
+  {
+   "inicio": 0.1,
+   "fin": "p13+0.45",
+   "texto": "todo está conectado",
+   "mayusculas": true,
+   "tracking": 0.35,
+   "tam": 0.021,
+   "y": 0.2,
+   "fuente": "InstrumentSerif-Regular.ttf",
+   "fundido": 0.15,
+   "sombra": 0.85,
+   "color": "#F4EEE2"
+  },
+  {
+   "inicio": "p24+0.4",
+   "fin": "p25-0.15",
+   "texto": "lo pequeño también cuenta",
+   "tam": 0.036,
+   "y": 0.2,
+   "fuente": "CormorantGaramond-Italic.ttf",
+   "fundido": 0.3
+  },
+  {
+   "inicio": "p25+0.3",
+   "fin": "fin",
+   "texto": "QUIETO",
+   "tracking": 0.45,
+   "tam": 0.034,
+   "y": 0.72,
+   "fuente": "Oswald.ttf",
+   "fundido": 0.3,
+   "sombra": 0
+  },
+  {
+   "inicio": "p25+0.6",
+   "fin": "fin",
+   "texto": "café de barrio",
+   "tam": 0.03,
+   "y": 0.765,
+   "fuente": "CormorantGaramond-Italic.ttf",
+   "fundido": 0.3,
+   "sombra": 0
+  }
+ ]
+}

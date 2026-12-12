@@ -1,0 +1,109 @@
+{
+ "preset": "vertical-frase-fija",
+ "salida": "prueba.mp4",
+ "seed": 11,
+ "planos": [
+  {
+   "fuente": "gen:moteado",
+   "dur": 1.9,
+   "seed": 3,
+   "params": {
+    "densidad": 0.55
+   },
+   "mov": {
+    "zoom": [
+     1.0,
+     1.03
+    ]
+   }
+  },
+  {
+   "fuente": "gen:moteado",
+   "dur": 1.6,
+   "seed": 8,
+   "params": {
+    "densidad": 0.5,
+    "pared": "#E4DCCD",
+    "viento": 1.4
+   },
+   "mov": {
+    "zoom": [
+     1.04,
+     1.0
+    ]
+   }
+  },
+  {
+   "fuente": "gen:contraluz",
+   "dur": 1.7,
+   "look": "dorado",
+   "mov": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "params": {
+    "cielo": "#7FA3C4",
+    "sol": [
+     0.6,
+     0.62
+    ]
+   }
+  },
+  {
+   "fuente": "gen:agua",
+   "dur": 1.6,
+   "look": "dorado",
+   "params": {
+    "color": "#4A4F52",
+    "brillo": "#FFE2B0"
+   }
+  },
+  {
+   "fuente": "gen:atardecer",
+   "dur": 3.2,
+   "look": "dorado",
+   "mov": {
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "pan": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      -0.01
+     ]
+    ]
+   }
+  }
+ ],
+ "texto": [
+  {
+   "modo": "fija",
+   "texto": "la luz de las cinco ya sabe dónde vivo",
+   "t0": 0,
+   "t1": 10,
+   "estilo": {
+    "y": 0.14,
+    "tam": 0.02
+   }
+  }
+ ],
+ "audio": {
+  "musica": {
+   "tipo": "piano",
+   "bpm": 60,
+   "nivel_db": -6
+  },
+  "ambiente": {
+   "tipo": "hojas",
+   "nivel_db": -22
+  },
+  "fade_out": 1.5
+ }
+}

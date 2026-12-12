@@ -1,0 +1,106 @@
+{
+ "_nota": "Lo FIJO de la serie: figura, paleta, tipografías, cabecera, pie, duración, tiempos y motivo sonoro. No se toca de semana a semana.",
+ "W": 1080,
+ "H": 1920,
+ "fps": 30,
+ "duracion": 15.0,
+ "silueta": {
+  "tipo": "perfil",
+  "caja": [
+   0.13,
+   0.2,
+   0.74,
+   0.52
+  ],
+  "giro": -8,
+  "espejo": false
+ },
+ "figura": {
+  "fuente": "AnonymousPro-Bold.ttf",
+  "tam_letra": 0.0128,
+  "interlineado": 1.06,
+  "mayusculas": true,
+  "separador": " · ",
+  "luz": [
+   0.75,
+   -0.65
+  ],
+  "color_tinta": null
+ },
+ "nebulosa": {
+  "paleta": {
+   "fondo": "#07061A",
+   "nube1": "#3B2A8C",
+   "nube2": "#B5487F",
+   "filamento": "#5FB3E8"
+  },
+  "estrellas": 900,
+  "deriva_px_s": 6
+ },
+ "color_halo": "#6B5BD6",
+ "color_acento": "#FFD27A",
+ "brillo": 1.0,
+ "grano": 0.02,
+ "fuente_frase": "CrimsonText-SemiBold.ttf",
+ "color_frase": "#C9C2FF",
+ "y_frase": 0.785,
+ "tiempos": {
+  "condensa": [
+   0.0,
+   2.6
+  ],
+  "revela": 9.6,
+  "pie": 12.5
+ },
+ "cabecera": {
+  "serie": "SEÑAL",
+  "sub": "una frase para esta semana",
+  "y": 0.055,
+  "tam": 0.0165,
+  "color": "#E9E4FF"
+ },
+ "pie": "guárdala para el lunes",
+ "audio": {
+  "bpm": 66,
+  "tonalidad": "E",
+  "modo": "mayor",
+  "progresion": [
+   1,
+   4,
+   6,
+   4
+  ],
+  "piano": true,
+  "densidad_piano": 0.35,
+  "volumen_musica_db": -8,
+  "reverb": 0.42,
+  "motivo": {
+   "notas": [
+    76,
+    83,
+    81,
+    88
+   ],
+   "t": [
+    0.2,
+    9.4
+   ],
+   "db": -10
+  },
+  "eventos": [
+   {
+    "t": 0.0,
+    "tipo": "brillo",
+    "dur": 2.4,
+    "db": -18
+   },
+   {
+    "t": 9.4,
+    "tipo": "campana",
+    "db": -13
+   }
+  ]
+ },
+ "primer_numero": 1,
+ "color_remate": "#FFE7A3"
+}

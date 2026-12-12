@@ -1,0 +1,106 @@
+{
+ "_nota": "Sub-variantes de la familia. Cada clave se puede usar como \"preset\" en un proyecto; lo que pongas en el proyecto pisa al preset. Tamaños de texto en fracción de la ALTURA del lienzo; x/y en fracción del ÁREA de imagen.",
+
+ "vertical-frase-fija": {
+  "_ref": "F1-04, F1-08: 9:16 completo, una frase de principio a fin",
+  "formato": {"tipo": "vertical"},
+  "look": "moteado",
+  "estilo_texto": {"fuente": "serif", "tam": 0.019, "color": "#FFFFFF", "opacidad": 0.92, "y": 0.16, "sombra": 0.3, "sombra_px": 5, "fade_in": 0.0, "fade_out": 0.0},
+  "audio": {"musica": {"tipo": "piano", "bpm": 60, "nivel_db": -6}, "ambiente": {"tipo": "hojas", "nivel_db": -22}}
+ },
+
+ "banda-horizontal": {
+  "_ref": "F1-02, F1-03, F1-05, F1-06: archivo 4:3/16:9 que la app muestra entre barras; en 9:16 se monta como banda",
+  "formato": {"tipo": "banda", "aspecto": "4:3", "y": 0.5},
+  "look": "dorado",
+  "estilo_texto": {"fuente": "sans", "tam": 0.016, "color": "#F3E6C4", "y": 0.5, "sombra": 0.35, "fade_in": 0.0, "fade_out": 0.0},
+  "audio": {"musica": {"tipo": "pad", "nivel_db": -6}}
+ },
+
+ "super8-relampago": {
+  "_ref": "F1-01: ventanilla Super 8 redondeada, montaje de 4–8 cuadros, frase fija diminuta, loop",
+  "formato": {"tipo": "marco", "aspecto": "5:4", "ancho": 0.88, "radio": 0.05, "borde": 0.007, "y": 0.5},
+  "look": "super8",
+  "estilo_texto": {"fuente": "maquina", "tam": 0.0125, "tracking": 6, "color": "#EDEDED", "opacidad": 0.85, "y": 0.5, "sombra": 0.25, "fade_in": 0.0, "fade_out": 0.0},
+  "audio": {"musica": {"tipo": "pad", "acordes": ["Am7", "Fmaj7", "Cmaj7", "Em7"], "nivel_db": -6}, "ambiente": {"tipo": "proyector", "nivel_db": -26}}
+ },
+
+ "cuadrado-palabra-montaje": {
+  "_ref": "F1-12: cuadrado 1:1, frase palabra por palabra en serif display y luego montaje relámpago; la música sube al terminar la frase",
+  "formato": {"tipo": "cuadrado", "ancho": 0.65, "y": 0.5},
+  "look": "noche-azul",
+  "estilo_texto": {"fuente": "display", "tam": 0.045, "color": "#F3EBD8", "y": 0.42, "sombra": 0.25, "fade_in": 0.0, "fade_out": 0.0},
+  "audio": {"musica": {"tipo": "pad", "nivel_db": -4}, "subida": {"t": 2.8, "db": 8}}
+ },
+
+ "gratitud-voz-subtitulos": {
+  "_ref": "F1-07: ventanilla 4:3 sepia, voz en off con lista de gratitud, subtítulos amarillos frase a frase",
+  "formato": {"tipo": "marco", "aspecto": "4:3", "ancho": 0.93, "radio": 0.04, "borde": 0.006, "y": 0.5},
+  "look": "sepia",
+  "estilo_texto": {"fuente": "sans", "tam": 0.0145, "color": "#EDE35A", "y": 0.88, "sombra": 0.5, "sombra_px": 4},
+  "audio": {"musica": {"tipo": "piano", "bpm": 56, "nivel_db": -10}, "voz": {"archivo": null, "nivel_db": -3, "duck_db": 9}}
+ },
+
+ "palabra-voz": {
+  "_ref": "F1-13: una palabra a la vez al centro, sincronizada con la voz, fondo único hipnótico",
+  "formato": {"tipo": "banda", "aspecto": "16:9"},
+  "look": "limpio",
+  "estilo_texto": {"fuente": "redondeada", "tam": 0.032, "color": "#E8C64A", "y": 0.5, "sombra": 0.3},
+  "audio": {"musica": {"tipo": "pad", "nivel_db": -12}, "voz": {"archivo": null, "nivel_db": -3, "duck_db": 8}}
+ },
+
+ "cinetico-voz": {
+  "_ref": "F1-10: subtítulo cinético palabra por palabra en fuente casual amarilla, colocado libre sobre el paisaje",
+  "formato": {"tipo": "banda", "aspecto": "4:3"},
+  "look": "limpio",
+  "estilo_texto": {"fuente": "casual", "tam": 0.026, "color": "#F2E24A", "sombra": 0.5, "sombra_px": 4, "rot_aleatoria": 3, "ancho_max": 0.62},
+  "audio": {"musica": {"tipo": "pad", "nivel_db": -12}, "voz": {"archivo": null, "nivel_db": -3, "duck_db": 8}}
+ },
+
+ "tarjeta-negra-voz": {
+  "_ref": "F1-11: tarjeta negra con frase incompleta → paisajes de 5–6 s con subtítulos temáticos → tarjeta negra final que se desvanece",
+  "formato": {"tipo": "banda", "aspecto": "16:9"},
+  "look": "limpio",
+  "estilo_texto": {"fuente": "pixel", "tam": 0.024, "color": "#E8E86A", "y": 0.88, "sombra": 0.0},
+  "audio": {"musica": {"tipo": "piano", "bpm": 58, "nivel_db": -8}, "voz": {"archivo": null, "nivel_db": -3, "duck_db": 8}}
+ },
+
+ "podcast-broll": {
+  "_ref": "F1-15, F1-16: clip hablado 5–10 s y luego b-roll de figuras de espaldas; subtítulo pequeño en caja translúcida",
+  "formato": {"tipo": "banda", "aspecto": "16:9"},
+  "look": "dorado",
+  "estilo_texto": {"fuente": "sans", "tam": 0.0135, "color": "#FFFFFF", "y": 0.86, "caja": 0.45, "caja_pad": [7, 13], "sombra": 0.0},
+  "audio": {"musica": {"tipo": "piano", "nivel_db": -10}, "voz": {"archivo": null, "nivel_db": -3, "duck_db": 8}}
+ },
+
+ "palabra-definicion": {
+  "_ref": "F1-06: «aprendí una palabra» → título-definición 3 s → catálogo de superficies sin texto",
+  "formato": {"tipo": "banda", "aspecto": "4:3"},
+  "look": "dorado",
+  "estilo_texto": {"fuente": "sans", "tam": 0.013, "color": "#FFFFFF", "y": 0.5, "sombra": 0.4},
+  "audio": {"musica": {"tipo": "pad", "nivel_db": -6}}
+ },
+
+ "orbita-cumplido": {
+  "_ref": "F1-09: macro sobre fondo oscuro, palabras que aparecen alrededor del sujeto con la voz",
+  "formato": {"tipo": "banda", "aspecto": "16:9"},
+  "look": "16mm",
+  "estilo_texto": {"fuente": "serif", "tam": 0.02, "color": "#F4F1EA", "sombra": 0.3, "fade_in": 0.2},
+  "audio": {"musica": {"tipo": "pad", "nivel_db": -10}, "voz": {"archivo": null}}
+ },
+
+ "franjas-apiladas": {
+  "_ref": "F1-17 (formato): 2–3 franjas panorámicas 2.39:1 apiladas, cada una con su plano",
+  "formato": {"tipo": "franjas", "franjas": 3, "aspecto": "2.39:1", "sep": 0.006},
+  "look": "dorado",
+  "estilo_texto": {"fuente": "cormorant-italica", "tam": 0.026, "color": "#F6EBD9", "y": 0.5, "sombra": 0.4},
+  "audio": {"musica": {"tipo": "pad", "nivel_db": -6}}
+ },
+
+ "ambiente-sin-texto": {
+  "_ref": "F1-05: planos fijos de ~3 s, sin texto, sonido tonal tipo campanitas; la frase va en el pie de foto",
+  "formato": {"tipo": "banda", "aspecto": "5:4"},
+  "look": "moteado",
+  "audio": {"musica": {"tipo": "campanas", "nivel_db": -6}, "ambiente": {"tipo": "hojas", "nivel_db": -24}}
+ }
+}

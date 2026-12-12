@@ -1,0 +1,128 @@
+[
+ {
+  "escena": "Círculos",
+  "fuente": "nasa",
+  "q": "sun",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Círculos",
+  "fuente": "nasa",
+  "q": "full moon",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Círculos",
+  "fuente": "commons",
+  "q": "incategory:\"Full moon\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Círculos",
+  "fuente": "commons",
+  "q": "incategory:\"Solar eclipses\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Círculos",
+  "fuente": "met",
+  "q": "coin",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Círculos",
+  "fuente": "met",
+  "q": "mirror",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Círculos",
+  "fuente": "commons",
+  "q": "incategory:Circles",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Hilo / línea",
+  "fuente": "commons",
+  "q": "incategory:Threads",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Hilo / línea",
+  "fuente": "commons",
+  "q": "red string",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Espirales y patrones concéntricos",
+  "fuente": "commons",
+  "q": "incategory:Spirals",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Espirales y patrones concéntricos",
+  "fuente": "commons",
+  "q": "incategory:\"Concentric circles\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Espirales y patrones concéntricos",
+  "fuente": "commons",
+  "q": "spiral staircase from below",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Espirales y patrones concéntricos",
+  "fuente": "commons",
+  "q": "nautilus shell",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Café cenital / latte art",
+  "fuente": "commons",
+  "q": "incategory:\"Latte art\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Café cenital / latte art",
+  "fuente": "commons",
+  "q": "incategory:\"Coffee cups\" top view",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Naturaleza que lleva a una forma",
+  "fuente": "commons",
+  "q": "flower top view radial",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Naturaleza que lleva a una forma",
+  "fuente": "artic",
+  "q": "botanical",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Naturaleza que lleva a una forma",
+  "fuente": "commons",
+  "q": "honeycomb",
+  "tipo": "imagen",
+  "n": 12
+ }
+]
