@@ -1,0 +1,81 @@
+{
+ "lienzo": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 10.5
+ },
+ "escenas": [
+  {
+   "inicio": 0,
+   "fin": 10.5,
+   "fondo": {
+    "tipo": "color",
+    "color": "#000000"
+   },
+   "capas": [
+    {
+     "tipo": "rejilla",
+     "desde": 1.9,
+     "intervalo": 1.1,
+     "celdas": [
+      {
+       "src": "../../assets/ejemplo/jardin.jpg",
+       "pie": "todo / el amor"
+      },
+      {
+       "src": "../../assets/ejemplo/bosque.jpg",
+       "pie": "el esfuerzo"
+      },
+      {
+       "src": "../../assets/ejemplo/interior_ventana.jpg",
+       "pie": "lo bueno"
+      },
+      {
+       "src": "../../assets/ejemplo/bosque_osos.jpg",
+       "pie": "tu sueño"
+      },
+      {
+       "src": "../../assets/ejemplo/manos.jpg",
+       "pie": "la luz"
+      },
+      {
+       "src": "../../assets/ejemplo/interior_mujer.jpg",
+       "pie": "ser / elegida"
+      },
+      {
+       "src": "../../assets/ejemplo/jardin.jpg",
+       "pie": "todo lo / que pides"
+      },
+      {
+       "src": "../../assets/ejemplo/bosque.jpg",
+       "pie": "ser valiosa"
+      }
+     ],
+     "tam_pie": 0.034
+    },
+    {
+     "tipo": "texto",
+     "texto": "mereces",
+     "caja": [
+      0.34,
+      0.34,
+      0.32,
+      0.32
+     ],
+     "alinear": "centro",
+     "vertical": "centro",
+     "fuente": "sans",
+     "tam": 0.05,
+     "aparicion": {
+      "tipo": "palabra",
+      "modo": "lista",
+      "tiempos": [
+       0.0
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

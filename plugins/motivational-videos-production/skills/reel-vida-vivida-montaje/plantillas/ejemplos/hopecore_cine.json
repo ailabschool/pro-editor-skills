@@ -1,0 +1,28 @@
+{
+ "preset": "hopecore_cine",
+ "orden": "lista",
+ "musica": "pista_emotiva.mp3",
+ "salida": "hope.mp4",
+ "voz": {
+  "ruta": "voz.wav",
+  "estilo": "normal",
+  "inicio": 0.3
+ },
+ "medios": [
+  {
+   "ruta": "clips/a.mp4",
+   "texto": "un día|vas a comer"
+  },
+  {
+   "ruta": "clips/b.mp4",
+   "texto": "tu última comida"
+  }
+ ],
+ "cierre": {
+  "tipo": "foto_grupal",
+  "medio": "clips/final.jpg",
+  "pulsos": 6,
+  "texto": "filma tu vida",
+  "y": 0.28
+ }
+}

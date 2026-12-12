@@ -1,0 +1,131 @@
+{
+ "lienzo": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 8.0
+ },
+ "escenas": [
+  {
+   "inicio": 0,
+   "fin": 4.0,
+   "marco": {
+    "tipo": "banda",
+    "alto": 0.32
+   },
+   "fondo": {
+    "tipo": "color",
+    "color": "#000000"
+   },
+   "capas": [
+    {
+     "tipo": "texto",
+     "texto": "Nada cambia mirando el futuro {it}llegar.",
+     "caja": [
+      0.06,
+      0.4,
+      0.88,
+      0.2
+     ],
+     "alinear": "centro",
+     "vertical": "centro",
+     "fuente": "garamond",
+     "tam": 0.04,
+     "estilos": {
+      "it": {
+       "fuente": "garamond_it"
+      }
+     },
+     "aparicion": {
+      "tipo": "palabra",
+      "modo": "uniforme",
+      "intervalo": 0.3
+     }
+    },
+    {
+     "tipo": "imagen",
+     "secuencia": [
+      "../../assets/ejemplo/manos.jpg",
+      "../../assets/ejemplo/interior_mujer.jpg",
+      "../../assets/ejemplo/bosque_osos.jpg"
+     ],
+     "intervalo": 0.25,
+     "caja": [
+      0.62,
+      0.3,
+      0.1,
+      0.25
+     ],
+     "filtro": {
+      "bn": true
+     },
+     "visible": [
+      0,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 4.0,
+   "fin": 8.0,
+   "marco": {
+    "tipo": "banda",
+    "alto": 0.32
+   },
+   "fondo": {
+    "tipo": "textura",
+    "clase": "papel",
+    "color": "#F4F2EE"
+   },
+   "capas": [
+    {
+     "tipo": "pila",
+     "caja": [
+      0.55,
+      0.22,
+      0.24,
+      0.6
+     ],
+     "intervalo": 0.35,
+     "fotos": [
+      "../../assets/ejemplo/interior_ventana.jpg",
+      "../../assets/ejemplo/bosque.jpg",
+      "../../assets/ejemplo/manos.jpg"
+     ],
+     "filtro": {
+      "bn": true
+     }
+    },
+    {
+     "tipo": "texto",
+     "texto": "{it}constrúyelo.",
+     "caja": [
+      0.5,
+      0.45,
+      0.34,
+      0.15
+     ],
+     "alinear": "centro",
+     "vertical": "centro",
+     "fuente": "serif",
+     "tam": 0.04,
+     "color": "#FFFFFF",
+     "estilos": {
+      "it": {
+       "fuente": "serif_it"
+      }
+     },
+     "sombra": {
+      "blur": 4,
+      "opacidad": 0.6
+     },
+     "aparicion": {
+      "tipo": "todo",
+      "desde": 1.1
+     }
+    }
+   ]
+  }
+ ]
+}

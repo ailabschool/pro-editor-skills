@@ -1,0 +1,31 @@
+{
+ "preset": "film_your_life",
+ "medios": "mi_carpeta/",
+ "orden": "fecha",
+ "musica": "cancion.mp3",
+ "musica_inicio": 32.0,
+ "duracion": 18,
+ "salida": "film.mp4",
+ "textos": [
+  {
+   "texto": "filma tu vida.",
+   "fuente": "sans_bold",
+   "alto_pct": 1.5,
+   "x": 0.5,
+   "y": 0.5,
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "sombra": 0.35
+  }
+ ],
+ "cierre": {
+  "tipo": "foto_grupal",
+  "medio": "mi_carpeta/foto_grupal.jpg",
+  "pulsos": 6,
+  "pregunta": "¿Qué momento volverías a vivir?",
+  "pregunta_y": 0.8
+ }
+}

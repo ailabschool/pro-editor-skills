@@ -1,0 +1,111 @@
+{
+ "lienzo": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 8.0
+ },
+ "words": "words_ejemplo.json",
+ "escenas": [
+  {
+   "inicio": 0,
+   "fin": 4.6,
+   "fondo": {
+    "tipo": "color",
+    "color": "#000000"
+   },
+   "capas": [
+    {
+     "tipo": "texto",
+     "modo": "justificado",
+     "texto": "QUIEN SABE CAER SABE QUE ANTES",
+     "caja": [
+      0.04,
+      0.06,
+      0.92,
+      0.6
+     ],
+     "fuente": "condensada",
+     "tam": 0.15,
+     "espacio": 0.22,
+     "aparicion": {
+      "tipo": "palabra",
+      "modo": "words",
+      "adelanto": 0.03
+     }
+    }
+   ]
+  },
+  {
+   "inicio": 4.6,
+   "fin": 8.0,
+   "fondo": {
+    "tipo": "color",
+    "color": "#000000"
+   },
+   "capas": [
+    {
+     "tipo": "imagen",
+     "src": "../../assets/ejemplo/manos.jpg",
+     "caja": [
+      0.1,
+      0.25,
+      0.8,
+      0.5
+     ],
+     "radio": 0.04,
+     "kenburns": [
+      1.0,
+      1.05
+     ],
+     "filtro": {
+      "bn": true
+     }
+    },
+    {
+     "tipo": "texto",
+     "texto": "*voló*",
+     "caja": [
+      0.1,
+      0.44,
+      0.8,
+      0.12
+     ],
+     "alinear": "centro",
+     "vertical": "centro",
+     "fuente": "serif_bold",
+     "tam": 0.13,
+     "sombra": {
+      "blur": 8,
+      "opacidad": 0.6
+     },
+     "aparicion": {
+      "tipo": "palabra",
+      "modo": "words",
+      "adelanto": 0.03
+     },
+     "clave": {
+      "ciclo": 0.2,
+      "vueltas": 2,
+      "parar_en": 1,
+      "variantes": [
+       {
+        "fuente": "gotica",
+        "mayus": false
+       },
+       {
+        "fuente": "serif_bold",
+        "mayus": true
+       },
+       {
+        "fuente": "mano",
+        "mayus": false,
+        "tam": 0.15
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "lienzo": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 9.0
+ },
+ "acabado": {
+  "grano": 0.07,
+  "vineta": 0.55,
+  "parpadeo": 0.04
+ },
+ "escenas": [
+  {
+   "inicio": 0,
+   "fin": 4.2,
+   "marco": {
+    "tipo": "banda",
+    "alto": 0.42
+   },
+   "fondo": {
+    "tipo": "color",
+    "color": "#15161D"
+   },
+   "capas": [
+    {
+     "tipo": "texto",
+     "texto": "{it}¿Cuándo fue / la última vez que / conociste a alguien?",
+     "caja": [
+      0.08,
+      0.25,
+      0.84,
+      0.5
+     ],
+     "alinear": "centro",
+     "vertical": "centro",
+     "fuente": "display",
+     "tam": 0.07,
+     "interlineado": 1.15,
+     "color": "#C9D3DA",
+     "halo": 6,
+     "estilos": {
+      "it": {
+       "fuente": "display_it"
+      }
+     },
+     "aparicion": {
+      "tipo": "todo"
+     }
+    }
+   ]
+  },
+  {
+   "inicio": 4.2,
+   "fin": 9.0,
+   "marco": {
+    "tipo": "banda",
+    "alto": 0.42
+   },
+   "fondo": {
+    "tipo": "color",
+    "color": "#15161D"
+   },
+   "capas": [
+    {
+     "tipo": "rect",
+     "caja": [
+      0.4,
+      0.3,
+      0.2,
+      0.4
+     ],
+     "radio": 0.008,
+     "fondo": {
+      "tipo": "textura",
+      "clase": "papel",
+      "color": "#DDE3E6"
+     }
+    },
+    {
+     "tipo": "texto",
+     "modo": "disperso",
+     "texto": "si te quedaran 24h de vida ¿qué harías?",
+     "caja": [
+      0.1,
+      0.05,
+      0.8,
+      0.9
+     ],
+     "fuente": "sans",
+     "tam": 0.04,
+     "color": "#F4E87A",
+     "aparicion": {
+      "tipo": "palabra",
+      "modo": "uniforme",
+      "intervalo": 0.35,
+      "desde": 0.3
+     }
+    }
+   ]
+  }
+ ]
+}

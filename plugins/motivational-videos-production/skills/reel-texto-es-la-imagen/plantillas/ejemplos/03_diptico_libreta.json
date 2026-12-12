@@ -1,0 +1,68 @@
+{
+ "lienzo": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 5.2
+ },
+ "escenas": [
+  {
+   "inicio": 0,
+   "fin": 5.2,
+   "fondo": {
+    "tipo": "textura",
+    "clase": "papel",
+    "color": "#ECE9E2"
+   },
+   "capas": [
+    {
+     "tipo": "patron",
+     "texto": "TODOS PUEDEN COPIAR      NO TODOS PUEDEN CREAR",
+     "caja": [
+      0.05,
+      0.02,
+      0.9,
+      0.33
+     ],
+     "tam": 0.024,
+     "color": "#262626"
+    },
+    {
+     "tipo": "libreta",
+     "caja": [
+      0.08,
+      0.365,
+      0.84,
+      0.27
+     ],
+     "intervalo": 0.13,
+     "izq": [
+      "../../assets/ejemplo/interior_mujer.jpg",
+      "../../assets/ejemplo/bosque.jpg",
+      "../../assets/ejemplo/manos.jpg"
+     ],
+     "der": [
+      "../../assets/ejemplo/jardin.jpg",
+      "../../assets/ejemplo/interior_ventana.jpg",
+      "../../assets/ejemplo/bosque_osos.jpg"
+     ],
+     "filtro": {
+      "bn": true
+     }
+    },
+    {
+     "tipo": "patron",
+     "texto": "TODOS PUEDEN COPIAR      NO TODOS PUEDEN CREAR",
+     "caja": [
+      0.05,
+      0.655,
+      0.9,
+      0.33
+     ],
+     "tam": 0.024,
+     "color": "#262626"
+    }
+   ]
+  }
+ ]
+}

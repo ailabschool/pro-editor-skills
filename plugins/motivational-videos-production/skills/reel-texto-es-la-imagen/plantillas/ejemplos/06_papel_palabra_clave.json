@@ -1,0 +1,126 @@
+{
+ "lienzo": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 7.2
+ },
+ "escenas": [
+  {
+   "inicio": 0,
+   "fin": 3.6,
+   "fondos": [
+    {
+     "tipo": "textura",
+     "clase": "doblado",
+     "color": "#EFE59A"
+    },
+    {
+     "tipo": "textura",
+     "clase": "arrugado",
+     "color": "#E98A99",
+     "semilla": 5
+    }
+   ],
+   "alternar": 1.2,
+   "capas": [
+    {
+     "fuente": "garamond",
+     "tam": 0.115,
+     "interlineado": 0.95,
+     "color": "#F3D9A6",
+     "alinear": "izq",
+     "tipo": "texto",
+     "texto": "¿Por qué / esto me / *genera* / algo?",
+     "caja": [
+      0.12,
+      0.22,
+      0.8,
+      0.6
+     ],
+     "color_por_fondo": [
+      "#E58E9C",
+      "#F6E3A1"
+     ],
+     "aparicion": {
+      "tipo": "palabra",
+      "modo": "beat",
+      "bpm": 107,
+      "subdivision": 2
+     },
+     "clave": {
+      "espera": 0.5,
+      "ciclo": 0.28,
+      "vueltas": 1,
+      "parar_en": 0,
+      "variantes": [
+       {
+        "fuente": "garamond"
+       },
+       {
+        "fuente": "sans_black",
+        "mayus": true,
+        "tam": 0.09
+       },
+       {
+        "fuente": "garamond_it"
+       },
+       {
+        "fuente": "mano"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "inicio": 3.6,
+   "fin": 7.2,
+   "fondo": {
+    "tipo": "imagen",
+    "src": "../../assets/ejemplo/jardin.jpg",
+    "kenburns": [
+     1.0,
+     1.04
+    ]
+   },
+   "capas": [
+    {
+     "tipo": "rect",
+     "caja": [
+      0.27,
+      0.2,
+      0.46,
+      0.34
+     ],
+     "fondo": {
+      "tipo": "textura",
+      "clase": "arrugado",
+      "color": "#E98A99",
+      "semilla": 5
+     }
+    },
+    {
+     "fuente": "garamond",
+     "tam": 0.055,
+     "interlineado": 0.95,
+     "color": "#F6E3A1",
+     "alinear": "centro",
+     "tipo": "texto",
+     "texto": "¿Por qué / esto me / genera / algo?",
+     "caja": [
+      0.29,
+      0.22,
+      0.42,
+      0.3
+     ],
+     "vertical": "centro",
+     "aparicion": {
+      "tipo": "todo",
+      "desde": 0
+     }
+    }
+   ]
+  }
+ ]
+}

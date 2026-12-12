@@ -1,0 +1,114 @@
+{
+ "lienzo": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 8.0
+ },
+ "acabado": {
+  "grano": 0.03
+ },
+ "escenas": [
+  {
+   "inicio": 0,
+   "fin": 4.2,
+   "marco": {
+    "tipo": "banda",
+    "alto": 0.32
+   },
+   "alternar": "palabra",
+   "fondos": [
+    {
+     "tipo": "imagen",
+     "src": "../../assets/ejemplo/interior_mujer.jpg",
+     "foco": [
+      0.5,
+      0.35
+     ],
+     "filtro": {
+      "tinte": "#7A1E2C",
+      "tinte_fuerza": 0.62
+     }
+    },
+    {
+     "tipo": "textura",
+     "clase": "rayado",
+     "color": "#F8ECEF"
+    }
+   ],
+   "capas": [
+    {
+     "tipo": "texto",
+     "texto": "¿VALIÓ / LA PENA / INTENTARLO?",
+     "caja": [
+      0.08,
+      0.15,
+      0.55,
+      0.8
+     ],
+     "fuente": "serif_bold",
+     "tam": 0.068,
+     "interlineado": 1.0,
+     "color_por_fondo": [
+      "#FFFFFF",
+      "#9B1B30"
+     ],
+     "aparicion": {
+      "tipo": "palabra",
+      "modo": "beat",
+      "bpm": 100,
+      "subdivision": 2,
+      "desde": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "inicio": 4.2,
+   "fin": 8.0,
+   "marco": {
+    "tipo": "banda",
+    "alto": 0.32
+   },
+   "alternar": "palabra",
+   "fondos": [
+    {
+     "tipo": "textura",
+     "clase": "acuarela",
+     "color": "#A23A4C",
+     "semilla": 4
+    },
+    {
+     "tipo": "textura",
+     "clase": "rayado",
+     "color": "#F8ECEF"
+    }
+   ],
+   "capas": [
+    {
+     "tipo": "texto",
+     "texto": "Aunque / no saliera / como pensabas?",
+     "caja": [
+      0.08,
+      0.25,
+      0.7,
+      0.6
+     ],
+     "fuente": "sans",
+     "tam": 0.066,
+     "color_por_fondo": [
+      "#FFFFFF",
+      "#9B1B30"
+     ],
+     "aparicion": {
+      "tipo": "palabra",
+      "modo": "beat",
+      "bpm": 100,
+      "subdivision": 2,
+      "desde": 0.0
+     }
+    }
+   ]
+  }
+ ]
+}

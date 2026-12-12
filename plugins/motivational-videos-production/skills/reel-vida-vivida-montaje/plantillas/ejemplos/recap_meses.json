@@ -1,0 +1,24 @@
+{
+ "preset": "recap_meses",
+ "medios": "recap_2026/",
+ "orden": "nombre",
+ "musica": "cancion.mp3",
+ "musica_inicio": 12.0,
+ "salida": "recap.mp4",
+ "_nota": "subcarpetas 01_ene-feb, 02_mar-abr... o un medios.json con {archivo:{periodo:...}}",
+ "tablero": {
+  "titulo": [
+   "cómo cambiaron las cosas",
+   "o no tanto"
+  ],
+  "anio": "2026",
+  "periodos": [
+   "enero – febrero",
+   "marzo – abril",
+   "mayo – junio",
+   "julio – agosto",
+   "septiembre – octubre",
+   "noviembre – diciembre"
+  ]
+ }
+}

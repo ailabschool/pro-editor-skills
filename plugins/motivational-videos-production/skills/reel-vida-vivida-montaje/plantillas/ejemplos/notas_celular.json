@@ -1,0 +1,34 @@
+{
+ "preset": "notas_celular",
+ "orden": "aleatorio",
+ "semilla": 4,
+ "musica": "cancion.mp3",
+ "salida": "notas.mp4",
+ "voz": {
+  "ruta": "nota_de_voz.m4a",
+  "estilo": "nota_celular",
+  "inicio": 0.0
+ },
+ "chat": {
+  "pulsos_por_linea": 2,
+  "lineas": [
+   {
+    "de": "yo",
+    "texto": "Hola. Quiero cancelar."
+   },
+   {
+    "de": "app",
+    "texto": "¿Motivo?"
+   },
+   {
+    "de": "yo",
+    "texto": "Siento que solo veo la vida de los demás."
+   },
+   {
+    "de": "app",
+    "texto": "Solo podemos pausar tu cuenta."
+   }
+  ]
+ },
+ "medios": "mi_carpeta/"
+}
