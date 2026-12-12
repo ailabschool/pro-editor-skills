@@ -4,7 +4,7 @@ Skills para que un agente edite video **por código** con el nivel de los mejore
 Cada estilo sale de la ingeniería inversa, cuadro por cuadro, de un video de referencia: se mide (cortes, curvas de
 cámara, colores, retículas, tipografía), se reconstruye en el motor `kit/proedit.py` y se guarda como skill.
 
-Solo lo visual. Voz, música y efectos de sonido viven en otras skills.
+Las skills de hipercorte son solo de imagen: la voz, la música y los efectos viven en otras skills. Las de videos motivacionales traen también su receta de sonido.
 
 ## Qué hay
 
@@ -13,7 +13,7 @@ Solo lo visual. Voz, música y efectos de sonido viven en otras skills.
 | `kit/proedit.py` | Motor: lee un EDL en JSON y escribe el MP4. Python + OpenCV + Pillow + ffmpeg. 16:9 y 9:16. |
 | `kit/EDL.md` | Referencia completa del EDL: planos, cámara, looks, transiciones, gráficos, subtítulo. |
 | `kit/fonts/` | Montserrat (licencia OFL incluida). |
-| `dist/*.skill` | **Skills listas para instalar**: `montaje-documental-hipercorte.skill` (editar con este montaje; trae motor, plugins, fuentes, ejemplos y referencias) e `ingenieria-inversa-video-a-skill.skill` (convertir otro video de referencia en skills). |
+| `dist/*.skill` | **Skills listas para instalar**: `montaje-documental-hipercorte.skill` (editar con este montaje; trae motor, plugins, fuentes, ejemplos y referencias) , `ingenieria-inversa-video-a-skill.skill` (convertir otro video de referencia en skills) y las 10 de videos motivacionales (sin sus ejemplos). |
 | `skills/montaje-documental-hipercorte` | La skill de montaje empaquetada (su `scripts/` es este `kit/` + `examples/`). |
 | `skills/pro-editor-router` | Empieza aquí: qué skill cargar según lo que se pida. |
 | `skills/ingenieria-inversa-video-a-skill` | El método para convertir un video de referencia en skills nuevas. |
@@ -27,17 +27,43 @@ Solo lo visual. Voz, música y efectos de sonido viven en otras skills.
 | `examples/paridad/` | Los 7 tramos del video de referencia rehechos con contenido propio; `unir.py` los junta en un EDL de 75.7 s. |
 | `skills/graficos-contador-marca-datos` | Contador, tablero de fechas, marca con puntos, HUD, tablero de datos, cierre de marca. |
 | `references/<id>/` | Análisis medido de cada video de referencia (sin el video). |
+| `references/motivacionales/` | Análisis de los 83 reels motivacionales: diagnóstico, técnicas y EDL de cada video. |
 | `examples/demo-hipercorte/` | EDL de demostración con material de dominio público y sus créditos. |
+
+## Videos motivacionales (10 skills, con sonido)
+
+Salen de la ingeniería inversa de 83 reels motivacionales, agrupados en 8 familias más un anexo de guion. Cada skill trae su plantilla por código (Python + ffmpeg), scripts de render, mezcla a −14 LUFS y QA, además de sus ejemplos visuales en `skills/<skill>/ejemplos/`. Estas skills sí incluyen la receta de sonido y usan sus propias plantillas, no `kit/proedit.py`. El análisis de cada reel (diagnóstico, técnicas con tiempos y EDL) está en [`references/motivacionales/`](references/motivacionales/README.md), y los paquetes listos para instalar, en `dist/`.
+
+<table>
+<tr><td align="center" width="33%"><img src="skills/comercial-deportivo-ritmo/ejemplos/prueba.webp" width="220"><br><a href="skills/comercial-deportivo-ritmo/SKILL.md"><code>comercial-deportivo-ritmo</code></a></td><td align="center" width="33%"><img src="skills/efecto-just-start/ejemplos/prueba.webp" width="220"><br><a href="skills/efecto-just-start/SKILL.md"><code>efecto-just-start</code></a></td><td align="center" width="33%"><img src="skills/reel-imagen-quieta-frase/ejemplos/prueba.webp" width="220"><br><a href="skills/reel-imagen-quieta-frase/SKILL.md"><code>reel-imagen-quieta-frase</code></a></td></tr>
+<tr><td align="center" width="33%"><img src="skills/reel-texto-es-la-imagen/ejemplos/prueba.webp" width="220"><br><a href="skills/reel-texto-es-la-imagen/SKILL.md"><code>reel-texto-es-la-imagen</code></a></td><td align="center" width="33%"><img src="skills/reel-simbolo-match-cut/ejemplos/prueba.webp" width="220"><br><a href="skills/reel-simbolo-match-cut/SKILL.md"><code>reel-simbolo-match-cut</code></a></td><td align="center" width="33%"><img src="skills/reel-ritual-comunidad/ejemplos/prueba.webp" width="220"><br><a href="skills/reel-ritual-comunidad/SKILL.md"><code>reel-ritual-comunidad</code></a></td></tr>
+<tr><td align="center" width="33%"><img src="skills/reel-vida-vivida-montaje/ejemplos/prueba.webp" width="220"><br><a href="skills/reel-vida-vivida-montaje/SKILL.md"><code>reel-vida-vivida-montaje</code></a></td><td align="center" width="33%"><img src="skills/reel-flat-lay-producto/ejemplos/prueba.webp" width="220"><br><a href="skills/reel-flat-lay-producto/SKILL.md"><code>reel-flat-lay-producto</code></a></td><td align="center" width="33%"><img src="skills/reel-animacion-ilustrada/ejemplos/prueba.webp" width="220"><br><a href="skills/reel-animacion-ilustrada/SKILL.md"><code>reel-animacion-ilustrada</code></a></td></tr>
+</table>
+
+| Skill | Qué hace |
+|---|---|
+| [`comercial-deportivo-ritmo`](skills/comercial-deportivo-ritmo/SKILL.md) | F8 · comercial deportivo de ritmo: cortes a una rejilla de beats, flash invertido, split, match cut de movimiento, diseño sonoro y tagline. |
+| [`efecto-just-start`](skills/efecto-just-start/SKILL.md) | F1 · plano fijo con una palabra que cambia en el pulso, clic, respiro y remate centrado; variante de silueta sobre color. |
+| [`reel-imagen-quieta-frase`](skills/reel-imagen-quieta-frase/SKILL.md) | F1 · imagen casi quieta + frase breve: 13 presets (banda entre barras, Super 8, marco, gratitud con voz…) y 9 looks de película. |
+| [`reel-texto-es-la-imagen`](skills/reel-texto-es-la-imagen/SKILL.md) | F2 · la frase es la imagen: serif sobre pared, texto escalonado, palabra por palabra con words.json, palabra clave que cambia de fuente, collage, díptico. |
+| [`reel-simbolo-match-cut`](skills/reel-simbolo-match-cut/SKILL.md) | F3 · símbolo al centro, alineado por código plano a plano hasta un match cut al logo u objeto final. |
+| [`reel-ritual-comunidad`](skills/reel-ritual-comunidad/SKILL.md) | F4 · pieza semanal numerada: figura de palabras en una nebulosa, tarjetita del día, poema de borrado. |
+| [`reel-vida-vivida-montaje`](skills/reel-vida-vivida-montaje/SKILL.md) | F5 · montaje con fotos y clips propios cortado al golpe de cualquier canción (film your life, recap, día con horas, hopecore, notas del celular). |
+| [`reel-flat-lay-producto`](skills/reel-flat-lay-producto/SKILL.md) | F6 · cenital sobre color sólido: objetos que entran uno a uno, texto secuencial, logo ancla y mosaico. |
+| [`reel-animacion-ilustrada`](skills/reel-animacion-ilustrada/SKILL.md) | F7 · animación 2D por código: boceto que pasa a óleo, personaje luminoso, doodle con línea que hierve, texto manuscrito. |
+| [`guion-reels-motivacionales`](skills/guion-reels-motivacionales/SKILL.md) | Anexo · guion para cualquier familia: gancho de 0–3 s, reenganche antes de ~25 s, de identificable a compartible, 5 pasos y verificador. |
+
+Todas enlazan a `guion-reels-motivacionales` para el texto. Los ejemplos están hechos con material generado por código o de dominio público; para publicar, cambia ese material por tomas reales.
 
 ## Uso rápido
 
 ```bash
-pip install opencv-python numpy pillow        # y ffmpeg en el PATH
+pip install opencv-python numpy pillow # y ffmpeg en el PATH
 cd examples/demo-hipercorte
-python3 build_edl.py                                   # escribe edl.json
-python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 4   # hoja de contacto (segundos)
-python3 ../../kit/proedit.py edl.json --still 262 cuadro.png       # un cuadro a tamaño real
-python3 ../../kit/proedit.py edl.json demo.mp4                     # render (~25 cuadros/s en 2 núcleos)
+python3 build_edl.py # escribe edl.json
+python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 4 # hoja de contacto (segundos)
+python3 ../../kit/proedit.py edl.json --still 262 cuadro.png # un cuadro a tamaño real
+python3 ../../kit/proedit.py edl.json demo.mp4 # render (~25 cuadros/s en 2 núcleos)
 ```
 
 El material de la demo no va en el repo: `examples/demo-hipercorte/CREDITS.md` dice de dónde bajar cada clip.
