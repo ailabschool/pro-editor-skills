@@ -15,6 +15,8 @@ Las skills de hipercorte son solo de imagen: la voz, la música y los efectos vi
 | `kit/fonts/` | Montserrat (licencia OFL incluida). |
 | `dist/*.skill` | **Skills listas para instalar**: `montaje-documental-hipercorte.skill` (editar con este montaje; trae motor, plugins, fuentes, ejemplos y referencias) , `ingenieria-inversa-video-a-skill.skill` (convertir otro video de referencia en skills) y las 10 de videos motivacionales (sin sus ejemplos). |
 | `skills/montaje-documental-hipercorte` | La skill de montaje empaquetada (su `scripts/` es este `kit/` + `examples/`). |
+| `dist/montaje-relleno-fractal.skill.part*` | **Skill lista para instalar** del relleno fractal, partida en 3 para subirla por la web: `cat dist/montaje-relleno-fractal.skill.part* > montaje-relleno-fractal.skill`. |
+| `skills/montaje-relleno-fractal` | Estilo «relleno fractal en máscara» (referencia DdRkI5hMu64): ojo, perfil, persona, manos, halo y caminante rellenos de texturas que cambian cada cuadro; reglas medidas, plantilla de 8 s y paleta de marca (`"paleta": true`). Plugins `kit/fx/relleno_fractal.py` y `kit/fx/texturas_fractales.py`; ejemplo en `examples/relleno_fractal/`; análisis en `references/DdRkI5hMu64/`. |
 | `skills/pro-editor-router` | Empieza aquí: qué skill cargar según lo que se pida. |
 | `skills/ingenieria-inversa-video-a-skill` | El método para convertir un video de referencia en skills nuevas. |
 | `skills/edit-documental-hipercorte` | Estilo completo «documental de hipercorte» (referencia `DgseSddIpQy`). |
