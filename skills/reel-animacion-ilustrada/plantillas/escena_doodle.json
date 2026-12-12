@@ -1,0 +1,158 @@
+{
+ "_nota": "Variante B: doodle en loop sobre papel con frase de identidad fija. 3 ciclos de 3.3 s; el último cuadro empata con el primero.",
+ "W": 1080,
+ "H": 1920,
+ "fps": 30,
+ "draw_fps": 12,
+ "duracion": 10.0,
+ "papel": "#F4ECDD",
+ "grano": 0.03,
+ "vineta": 0.25,
+ "bloques": [
+  {
+   "tipo": "doodle_loop",
+   "t0": 0.0,
+   "t1": 10.0,
+   "fondo": "papel",
+   "x": 0.5,
+   "y": 0.66,
+   "altura_personaje": 0.3,
+   "ciclos_por_s": 0.3,
+   "hervor": 2.0,
+   "relleno": "#E58FB5",
+   "tinta": "#1A1414",
+   "props": [
+    {
+     "tipo": "linea",
+     "puntos": [
+      [
+       0.0,
+       0.8
+      ],
+      [
+       1.0,
+       0.8
+      ]
+     ],
+     "grosor": 5
+    },
+    {
+     "tipo": "rect",
+     "x": 0.18,
+     "y": 0.79,
+     "w": 0.64,
+     "h": 0.025,
+     "relleno": "#6FB5AE",
+     "grosor": 5
+    },
+    {
+     "tipo": "circulo",
+     "x": 0.14,
+     "y": 0.76,
+     "r": 0.025,
+     "relleno": "#F2D64B",
+     "grosor": 4
+    },
+    {
+     "tipo": "rect",
+     "x": 0.72,
+     "y": 0.18,
+     "w": 0.18,
+     "h": 0.22,
+     "relleno": "#BFD9E8",
+     "grosor": 5
+    }
+   ],
+   "poses": [
+    {
+     "torso": 0,
+     "cabeza": 0,
+     "brazo_i": [
+      10,
+      5
+     ],
+     "brazo_d": [
+      -10,
+      -5
+     ],
+     "pierna_i": [
+      6,
+      0
+     ],
+     "pierna_d": [
+      -6,
+      0
+     ],
+     "rebote": 0.0
+    },
+    {
+     "torso": 0,
+     "cabeza": -8,
+     "brazo_i": [
+      165,
+      5
+     ],
+     "brazo_d": [
+      -165,
+      -5
+     ],
+     "pierna_i": [
+      6,
+      0
+     ],
+     "pierna_d": [
+      -6,
+      0
+     ],
+     "rebote": -0.02
+    },
+    {
+     "torso": 18,
+     "cabeza": -5,
+     "brazo_i": [
+      100,
+      0
+     ],
+     "brazo_d": [
+      80,
+      0
+     ],
+     "pierna_i": [
+      55,
+      -80
+     ],
+     "pierna_d": [
+      45,
+      -80
+     ],
+     "rebote": 0.12
+    }
+   ]
+  }
+ ],
+ "textos": [
+  {
+   "texto": "yo, intentando ser constante",
+   "t0": 0.0,
+   "t1": 10.0,
+   "modo": "fijo",
+   "fuente": "Poppins-Bold.ttf",
+   "tam": 0.024,
+   "y": 0.41,
+   "color": "#1A1414",
+   "brillo": false,
+   "sombra": false,
+   "salida": 0.0
+  }
+ ],
+ "audio": {
+  "bpm": 124,
+  "tonalidad": "A",
+  "modo": "mayor",
+  "piano": true,
+  "pulso": true,
+  "densidad_piano": 0.9,
+  "volumen_musica_db": -6,
+  "eventos": []
+ }
+}

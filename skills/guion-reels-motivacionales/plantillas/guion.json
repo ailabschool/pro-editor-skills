@@ -1,0 +1,23 @@
+{
+  "titulo": "[tema corto]",
+  "familia": "F1",
+  "duracion_s": 12.0,
+  "con_voz": false,
+  "ficha": {
+    "para_quien": "[una persona concreta en un momento concreto]",
+    "momento_identificable": "[la escena que esa persona ya vivió]",
+    "se_lo_mandaria_a": "[quién + con qué mensaje]",
+    "tipo_envio": "somos-nosotras | esto-eres-tu | necesitas-oir-esto | vamos-manana | asi-me-siento",
+    "promesa_gancho": "[qué pregunta abre el segundo 0]",
+    "pago": "[en qué segundo se responde y cómo]",
+    "emocion_final": "calma | fuerza | ternura | orgullo | ganas-de-empezar",
+    "mecanismo_gancho": "G1"
+  },
+  "tarjetas": [
+    {"inicio": 0.0, "fin": 3.0, "rol": "gancho", "texto": "[momento identificable en 3-6 palabras]", "clave": "[palabra]", "sonido": "[GOLPE]", "imagen": "[qué se ve]"},
+    {"inicio": 3.0, "fin": 7.0, "rol": "confirmacion", "texto": "[lo difícil, en una escena]", "clave": null, "sonido": null, "imagen": "[qué se ve]"},
+    {"inicio": 7.0, "fin": 8.5, "rol": "tropiezo", "texto": "[giro]", "clave": "[palabra]", "sonido": "[SILENCIO 0.5]", "imagen": "[cambio de plano]", "reenganche": true},
+    {"inicio": 8.5, "fin": 10.5, "rol": "climax", "texto": "[respuesta a la pregunta del gancho]", "clave": null, "sonido": "[MÚSICA VUELVE]", "imagen": "[qué se ve]"},
+    {"inicio": 10.5, "fin": 12.0, "rol": "resolucion", "texto": "[verdad corta o CTA del mismo tono]", "clave": null, "sonido": null, "imagen": "[qué se ve]"}
+  ]
+}

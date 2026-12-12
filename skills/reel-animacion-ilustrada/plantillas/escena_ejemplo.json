@@ -1,0 +1,258 @@
+{
+ "_nota": "Escena de ejemplo: boceto→óleo de un paisaje nocturno (0–5 s) y personaje luminoso que sube la colina con texto manuscrito (5–15 s). Edita textos, tiempos y paleta.",
+ "W": 1080,
+ "H": 1920,
+ "fps": 30,
+ "draw_fps": 12,
+ "duracion": 15.0,
+ "papel": "#F1E8D8",
+ "grano": 0.03,
+ "vineta": 0.35,
+ "paisaje": {
+  "semilla": 3,
+  "cima": [
+   0.68,
+   0.42
+  ],
+  "luna": [
+   0.8,
+   0.25,
+   0.045
+  ],
+  "paleta": {
+   "cielo_alto": "#0A0E2E",
+   "cielo_bajo": "#5A4E9E",
+   "colina_lejos": "#2A2F6E",
+   "colina": "#0F1636",
+   "camino": "#7C7FC4",
+   "luna": "#F6E7B8"
+  }
+ },
+ "bloques": [
+  {
+   "tipo": "boceto_a_oleo",
+   "t0": 0.0,
+   "t1": 5.0,
+   "semilla": 2,
+   "radios": [
+    34,
+    17,
+    9,
+    5
+   ],
+   "umbral_error": 0.045,
+   "fases": [
+    0.0,
+    0.36,
+    0.46,
+    0.92,
+    1.0
+   ],
+   "relieve": 0.75,
+   "zoom": 0.05
+  },
+  {
+   "tipo": "colina_nocturna",
+   "t0": 5.0,
+   "t1": 15.0,
+   "fundido_entrada": 0.5,
+   "fondo": "pintado",
+   "oscurecer": 0.82,
+   "recorrido": [
+    0.04,
+    0.965
+   ],
+   "llega_en": 0.82,
+   "pasos_por_s": 1.7,
+   "altura_personaje": 0.11,
+   "inclinacion": 14,
+   "hervor": 1.2,
+   "color_nucleo": "#FFF7DF",
+   "color_brillo": "#FFC46B",
+   "chispas": 16,
+   "carga": true,
+   "estrella": true,
+   "tam_carga": 1.45,
+   "color_carga": "#1C1520"
+  }
+ ],
+ "textos": [
+  {
+   "texto": "todo empezó\ncon una línea",
+   "t0": 0.25,
+   "t1": 4.6,
+   "modo": "escritura",
+   "fuente": "Caveat.ttf",
+   "tam": 0.062,
+   "y": 0.075,
+   "color": "#3A332C",
+   "color_sobre_oscuro": "#FFF1D2",
+   "cps": 11,
+   "brillo": false,
+   "hervor": 1.0,
+   "salida": 0.35
+  },
+  {
+   "modo": "palabras",
+   "t0": 5.4,
+   "t1": 8.9,
+   "tam": 0.04,
+   "y": 0.085,
+   "color": "#FFE9A8",
+   "fuente": "Kalam.ttf",
+   "hervor": 1.0,
+   "color_brillo": "#FFB45E",
+   "eventos": [
+    {
+     "t": 5.4,
+     "txt": "no",
+     "linea": 0
+    },
+    {
+     "t": 5.8,
+     "txt": "tienes que",
+     "linea": 0
+    },
+    {
+     "t": 6.2,
+     "txt": "ver",
+     "linea": 1
+    },
+    {
+     "t": 6.6,
+     "txt": "toda",
+     "linea": 2
+    },
+    {
+     "t": 7.0,
+     "txt": "la colina",
+     "linea": 2,
+     "fuente": "CormorantGaramond.ttf",
+     "escala": 1.45
+    }
+   ]
+  },
+  {
+   "modo": "palabras",
+   "t0": 9.1,
+   "t1": 11.2,
+   "tam": 0.04,
+   "y": 0.085,
+   "color": "#FFE9A8",
+   "fuente": "Kalam.ttf",
+   "hervor": 1.0,
+   "color_brillo": "#FFB45E",
+   "eventos": [
+    {
+     "t": 9.1,
+     "txt": "solo",
+     "linea": 0
+    },
+    {
+     "t": 9.5,
+     "txt": "el siguiente",
+     "linea": 1
+    },
+    {
+     "t": 9.9,
+     "txt": "PASO",
+     "linea": 2,
+     "fuente": "Caveat.ttf",
+     "escala": 1.5
+    }
+   ]
+  },
+  {
+   "modo": "palabras",
+   "t0": 11.2,
+   "t1": 15.0,
+   "tam": 0.04,
+   "y": 0.085,
+   "color": "#FFE9A8",
+   "fuente": "Kalam.ttf",
+   "hervor": 1.0,
+   "color_brillo": "#FFB45E",
+   "eventos": [
+    {
+     "t": 11.2,
+     "txt": "aunque sea",
+     "linea": 0
+    }
+   ]
+  },
+  {
+   "modo": "ruleta",
+   "t0": 11.6,
+   "t1": 15.0,
+   "tam": 0.046,
+   "y": 0.135,
+   "color": "#FFE9A8",
+   "hervor": 0,
+   "color_brillo": "#FFB45E",
+   "palabras": [
+    "pequeño",
+    "lento",
+    "chueco",
+    "torpe",
+    "a medias",
+    "con miedo",
+    "de noche",
+    "valiente",
+    "tuyo"
+   ],
+   "fuentes": [
+    "Kalam.ttf",
+    "Poppins-Bold.ttf",
+    "CormorantGaramond.ttf",
+    "Caveat.ttf",
+    "Poppins-Light.ttf",
+    "Poppins-Bold.ttf",
+    "Kalam.ttf",
+    "CormorantGaramond.ttf",
+    "Caveat.ttf"
+   ],
+   "intervalos": [
+    0.42,
+    0.26
+   ]
+  }
+ ],
+ "audio": {
+  "bpm": 72,
+  "tonalidad": "D",
+  "modo": "mayor",
+  "piano": true,
+  "volumen_musica_db": -8,
+  "tics_texto": true,
+  "eventos": [
+   {
+    "t": 0.0,
+    "tipo": "lapiz",
+    "dur": 1.7,
+    "db": -14
+   },
+   {
+    "t": 1.7,
+    "tipo": "pincel",
+    "dur": 2.9,
+    "db": -16
+   },
+   {
+    "t": 4.7,
+    "tipo": "campana",
+    "db": -14
+   },
+   {
+    "t": 13.0,
+    "tipo": "brillo",
+    "dur": 0.9,
+    "db": -16
+   },
+   {
+    "t": 14.4,
+    "tipo": "campana",
+    "db": -12
+   }
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "titulo": "30 mañanas caminando",
+ "familia": "F5",
+ "duracion_s": 36.0,
+ "con_voz": false,
+ "ficha": {
+  "para_quien": "quien siempre dice que no tiene tiempo para moverse antes del trabajo",
+  "momento_identificable": "apagar la alarma de las 6 y prometer 'mañana sí'",
+  "se_lo_mandaria_a": "a su compañera de oficina: 'mañana a las 6:30 en la esquina, ¿va?'",
+  "tipo_envio": "vamos-manana",
+  "promesa_gancho": "¿se puede sostener 30 días seguidos?",
+  "pago": "26 s: día 30, sin faltar, con la vecina",
+  "emocion_final": "orgullo",
+  "mecanismo_gancho": "G3"
+ },
+ "tarjetas": [
+  {
+   "inicio": 0,
+   "fin": 3,
+   "rol": "gancho",
+   "texto": "30 mañanas caminando antes del trabajo",
+   "clave": "30",
+   "sonido": "[GOLPE]",
+   "imagen": "tenis en la puerta a oscuras, 6:12 en el reloj"
+  },
+  {
+   "inicio": 3,
+   "fin": 5.5,
+   "rol": "confirmacion",
+   "texto": "Día 1 · 6:12 · cero ganas",
+   "clave": "cero ganas",
+   "sonido": null,
+   "imagen": "calle vacía, celular con alarma pospuesta 2 veces"
+  },
+  {
+   "inicio": 5.5,
+   "fin": 8.3,
+   "rol": "confirmacion",
+   "texto": "Día 4 · me dolían hasta las ganas",
+   "clave": null,
+   "sonido": null,
+   "imagen": "planos de 0.8 s al beat"
+  },
+  {
+   "inicio": 8.3,
+   "fin": 11.1,
+   "rol": "confirmacion",
+   "texto": "Día 7 · ya saludo al del pan",
+   "clave": "pan",
+   "sonido": null,
+   "imagen": "panadería abriendo"
+  },
+  {
+   "inicio": 11.1,
+   "fin": 15,
+   "rol": "tropiezo",
+   "texto": "Día 9 · lluvia. Casi me regreso.",
+   "clave": "Casi",
+   "sonido": "[MÚSICA BAJA]",
+   "imagen": "ventana con lluvia, tenis mojados",
+   "reenganche": true
+  },
+  {
+   "inicio": 15,
+   "fin": 18.3,
+   "rol": "confirmacion",
+   "texto": "Salí 10 minutos. Contó.",
+   "clave": "Contó",
+   "sonido": "[MÚSICA VUELVE]",
+   "imagen": "paraguas, charco"
+  },
+  {
+   "inicio": 18.3,
+   "fin": 22.3,
+   "rol": "confirmacion",
+   "texto": "Día 18 · mi vecina me alcanzó en la esquina",
+   "clave": "vecina",
+   "sonido": null,
+   "imagen": "dos sombras caminando",
+   "reenganche": true
+  },
+  {
+   "inicio": 22.3,
+   "fin": 25.8,
+   "rol": "climax",
+   "texto": "Día 29 · una más y ya",
+   "clave": null,
+   "sonido": "[SILENCIO 0.5]",
+   "imagen": "amanecer, respiración"
+  },
+  {
+   "inicio": 25.8,
+   "fin": 29.8,
+   "rol": "climax",
+   "texto": "Día 30 · 6:12 · sin pensarlo",
+   "clave": "sin pensarlo",
+   "sonido": "[DROP]",
+   "imagen": "mismo encuadre del día 1, ahora con luz y dos personas"
+  },
+  {
+   "inicio": 29.8,
+   "fin": 36,
+   "rol": "resolucion",
+   "texto": "No me sobraba tiempo. Me faltaba la esquina. ¿Quién va contigo?",
+   "clave": "¿Quién va contigo?",
+   "sonido": null,
+   "imagen": "foto de las dos en la esquina"
+  }
+ ]
+}

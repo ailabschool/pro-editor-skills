@@ -1,0 +1,22 @@
+{
+  "entrada": "../../../03-pruebas/efecto-just-start/material/escena_demo.mp4",
+  "salida": "../../../03-pruebas/efecto-just-start/prueba.mp4",
+  "inicio_clip": 0.0,
+  "formato": {"w": 1080, "h": 1920, "fps": 30, "encuadre": "llenar", "centro_x": 0.5},
+  "texto": {
+    "fija": "empieza",
+    "variables": ["chiquito", "con dudas", "con miedo", "torpe", "lento"],
+    "remate": ["solo", "empieza"],
+    "orden": "fija_primero",
+    "fuente_bold": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf",
+    "fuente_regular": "/usr/share/fonts/opentype/inter/InterDisplay-Regular.otf",
+    "tam_rel_ancho": 0.05,
+    "color": "#FFFFFF",
+    "x_ancla": null,
+    "y_base": 0.6
+  },
+  "ritmo": {"bpm": 70, "primer_cambio": 0.75, "ultima_palabra_pulsos": 1.0, "remate_pulsos_tras_caida": 1.75,
+            "dur_remate_pulsos": 3.25, "cola_s": 4.8, "fundido_salida_cuadros": 2},
+  "look": {"modo": "natural", "grade": "tarde", "contraste": 1.12, "saturacion": 1.08, "grano": 0.03},
+  "audio": {"musica": "generada", "semilla": 3}
+}

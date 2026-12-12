@@ -1,0 +1,112 @@
+{
+ "salida": {
+  "ancho": 1080,
+  "alto": 1920,
+  "fps": 30
+ },
+ "marca": {
+  "nombre": "KARVO",
+  "acento": "#E3131B"
+ },
+ "ritmo": {
+  "bpm": 120,
+  "inicio": 0.0
+ },
+ "semilla": 5,
+ "clips": [
+  {
+   "src": "material/ol_2695.mp4",
+   "in": 6.5,
+   "out": 15.5,
+   "etiqueta": "retrato"
+  },
+  {
+   "src": "material/ol_10135.mp4",
+   "etiqueta": "boxeo"
+  },
+  {
+   "src": "material/ol_9655.mp4",
+   "etiqueta": "boxeo"
+  },
+  {
+   "src": "material/ol_9895.mp4",
+   "etiqueta": "boxeo"
+  },
+  {
+   "src": "material/ol_1010.mp4",
+   "etiqueta": "lucha"
+  },
+  {
+   "src": "material/ol_1495.mp4",
+   "out": 10.5,
+   "etiqueta": "atletismo"
+  },
+  {
+   "src": "material/ol_3415.mp4",
+   "etiqueta": "atletismo"
+  },
+  {
+   "src": "material/ol_3655.mp4",
+   "etiqueta": "atletismo"
+  },
+  {
+   "src": "material/ol_3895.mp4",
+   "etiqueta": "atletismo"
+  },
+  {
+   "src": "material/ol_4135.mp4",
+   "out": 11.0,
+   "etiqueta": "atletismo"
+  },
+  {
+   "src": "material/ol_4375.mp4",
+   "etiqueta": "atletismo"
+  },
+  {
+   "src": "material/ol_7735.mp4",
+   "etiqueta": "esgrima"
+  },
+  {
+   "src": "material/ol_3175.mp4",
+   "in": 6.0,
+   "etiqueta": "atletismo"
+  }
+ ],
+ "estructura": [
+  {
+   "seccion": "split",
+   "beats": 8,
+   "corte": 1,
+   "mitades": true,
+   "intensidad": 0.8,
+   "etiqueta": "atletismo"
+  },
+  {
+   "seccion": "silencio",
+   "beats": 1,
+   "tipo": "negro",
+   "sonido": "silencio"
+  },
+  {
+   "seccion": "tagline",
+   "beats": 3,
+   "tipo": "tagline",
+   "tarjetas": [
+    "NO PARES."
+   ]
+  }
+ ],
+ "textos": [],
+ "estilo": {
+  "grade": "oscuro_acento",
+  "acento_modo": "luz_lateral",
+  "negro": 0.08,
+  "gamma": 1.35,
+  "contraste": 1.45,
+  "grano": 0.05,
+  "vineta": 0.5,
+  "luz_lateral": 0.75,
+  "tinte_sombras": "#0A1418",
+  "tagline_tam": 0.055
+ }
+}

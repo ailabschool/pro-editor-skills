@@ -1,0 +1,249 @@
+{
+ "salida": {
+  "ancho": 1080,
+  "alto": 1920,
+  "fps": 30,
+  "duracion": 13.5,
+  "video_mudo": "video_mudo.mp4"
+ },
+ "ritmo": {
+  "bpm": 96,
+  "desfase": 0.0,
+  "stopmotion": true,
+  "fps_animacion": 12,
+  "hervor_px": 1.2
+ },
+ "fondo": {
+  "color": "#B7C4AE",
+  "textura": "papel",
+  "ruido": 0.02,
+  "vineta": 0.1
+ },
+ "luz": {
+  "angulo": 120,
+  "distancia": 0.01,
+  "blur": 0.01,
+  "opacidad": 0.42,
+  "contacto": 0.5,
+  "tono": 0.3
+ },
+ "objetos": {
+  "taza": "objetos_demo/taza.png",
+  "limon": "objetos_demo/limon.png",
+  "galleta": "objetos_demo/galleta.png",
+  "hoja": "objetos_demo/hoja.png",
+  "lata": "objetos_demo/lata.png",
+  "miel": "objetos_demo/miel.png",
+  "bolsita": "objetos_demo/bolsita.png",
+  "cuchara": "objetos_demo/cuchara.png"
+ },
+ "escenas": [
+  {
+   "nombre": "acumular",
+   "inicio": 0,
+   "fin": "b10",
+   "modo": "acumular",
+   "objetos": [
+    {
+     "id": "taza",
+     "x": 0.63,
+     "y": 0.26,
+     "ancho": 0.55,
+     "rot": -8,
+     "entra": "b4",
+     "entrada": "pop"
+    },
+    {
+     "id": "limon",
+     "x": 0.22,
+     "y": 0.39,
+     "ancho": 0.3,
+     "rot": 0,
+     "entra": "b5",
+     "entrada": "deslizar",
+     "desde": "izquierda"
+    },
+    {
+     "id": "galleta",
+     "x": 0.72,
+     "y": 0.69,
+     "ancho": 0.32,
+     "rot": 12,
+     "entra": "b6",
+     "entrada": "caer"
+    },
+    {
+     "id": "hoja",
+     "x": 0.28,
+     "y": 0.75,
+     "ancho": 0.17,
+     "rot": 35,
+     "entra": "b7",
+     "entrada": "pop"
+    },
+    {
+     "id": "cuchara",
+     "x": 0.9,
+     "y": 0.45,
+     "ancho": 0.06,
+     "rot": 14,
+     "entra": "b8",
+     "entrada": "deslizar",
+     "desde": "derecha",
+     "z": -1
+    }
+   ]
+  },
+  {
+   "nombre": "uno por tiempo",
+   "inicio": "b10",
+   "fin": "b19",
+   "modo": "uno_por_tiempo",
+   "paso": "b1",
+   "y_objeto": 0.47,
+   "fondo": {
+    "color": "#C2683F",
+    "textura": "papel",
+    "ruido": 0.02,
+    "vineta": 0.14
+   },
+   "transicion": {
+    "tipo": "mosaico",
+    "dur": 0.8,
+    "columnas": 8,
+    "semilla": 5,
+    "sesgo": [
+     0.7,
+     -0.5
+    ],
+    "reticula_alfa": 0.25
+   },
+   "secuencia": [
+    {
+     "id": "lata",
+     "ancho": 0.5,
+     "tiempos": 2
+    },
+    {
+     "id": "bolsita",
+     "ancho": 0.3,
+     "rot": -6
+    },
+    {
+     "id": "miel",
+     "ancho": 0.42
+    },
+    {
+     "id": "taza",
+     "ancho": 0.56,
+     "rot": 10
+    },
+    {
+     "id": "galleta",
+     "ancho": 0.36
+    },
+    {
+     "id": "limon",
+     "ancho": 0.34
+    },
+    {
+     "id": "lata",
+     "ancho": 0.5,
+     "rot": 8,
+     "tiempos": 2
+    }
+   ]
+  },
+  {
+   "nombre": "tarjeta final",
+   "inicio": "b19",
+   "fin": 13.5,
+   "modo": "tarjeta",
+   "fondo": {
+    "color": "#C2683F",
+    "textura": "papel",
+    "ruido": 0.02,
+    "vineta": 0.14
+   },
+   "textos": [
+    {
+     "texto": "té de hojas enteras",
+     "y": 0.46,
+     "tam": 0.05,
+     "color": "#FFF6EA"
+    },
+    {
+     "texto": "PEDIDOS EN EL PERFIL",
+     "y": 0.53,
+     "tam": 0.018,
+     "fuente": "Oswald.ttf",
+     "tracking": 0.2,
+     "color": "#FFF6EA",
+     "sombra": 0
+    }
+   ]
+  }
+ ],
+ "textos": [
+  {
+   "inicio": 0,
+   "fin": "b2",
+   "texto": "no estaba cansada",
+   "y": 0.5,
+   "tam": 0.038,
+   "color": "#26301F",
+   "sombra": 0
+  },
+  {
+   "inicio": "b2",
+   "fin": "b4",
+   "texto": "solo me faltaba",
+   "y": 0.5,
+   "tam": 0.038,
+   "color": "#26301F",
+   "sombra": 0
+  },
+  {
+   "inicio": "b4",
+   "fin": "b5",
+   "texto": "una taza",
+   "y": 0.5,
+   "tam": 0.038,
+   "color": "#26301F",
+   "sombra": 0
+  },
+  {
+   "inicio": "b5",
+   "fin": "b6",
+   "texto": "un limón",
+   "y": 0.5,
+   "tam": 0.038,
+   "color": "#26301F",
+   "sombra": 0
+  },
+  {
+   "inicio": "b6",
+   "fin": "b7",
+   "texto": "algo dulce",
+   "y": 0.5,
+   "tam": 0.038,
+   "color": "#26301F",
+   "sombra": 0
+  },
+  {
+   "inicio": "b7",
+   "fin": "b10",
+   "texto": "y una pausa",
+   "y": 0.5,
+   "tam": 0.038,
+   "color": "#26301F",
+   "sombra": 0
+  }
+ ],
+ "logo": {
+  "png": "objetos_demo/logo.png",
+  "ancho": 0.22,
+  "y": 0.9,
+  "inicio": 7.1
+ }
+}
