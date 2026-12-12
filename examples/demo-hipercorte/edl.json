@@ -1,0 +1,800 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "shots": [
+  {
+   "src": "black",
+   "color": "#000002",
+   "dur": 44,
+   "gfx": [
+    {
+     "type": "textfield",
+     "words": [
+      "∫ f(x) dx",
+      "E = mc²",
+      "Δv = ve · ln(m0/m1)",
+      "π",
+      "∑",
+      "1957",
+      "1969",
+      "F = ma",
+      "λ",
+      "2 3 5 7 11 13"
+     ]
+    },
+    {
+     "type": "title",
+     "text": "La",
+     "size": 0.045,
+     "weight": "SemiBold",
+     "x": 0.052,
+     "y": 0.5,
+     "anchor": "l",
+     "start": 2,
+     "fade_in": 1
+    },
+    {
+     "type": "title",
+     "text": "carrera",
+     "size": 0.135,
+     "weight": "SemiBold",
+     "x": 0.05,
+     "y": 0.585,
+     "anchor": "l",
+     "start": 4,
+     "fade_in": 1
+    },
+    {
+     "type": "title",
+     "text": "espacial",
+     "size": 0.055,
+     "weight": "SemiBold",
+     "x": 0.23,
+     "y": 0.665,
+     "anchor": "l",
+     "start": 14,
+     "fade_in": 1
+    }
+   ],
+   "cards": [
+    {
+     "src": "src/clip_02_earth.mp4",
+     "w": 0.2,
+     "s": [
+      1,
+      2.4
+     ],
+     "x": 0.12,
+     "y": 0,
+     "border": 0,
+     "shadow": 0,
+     "pop": 1,
+     "look": "cream"
+    }
+   ]
+  },
+  {
+   "src": "src/clip_02_earth.mp4",
+   "dur": 24,
+   "look": "cream",
+   "cam": {
+    "s": [
+     1.14,
+     7
+    ],
+    "rz": [
+     0,
+     30
+    ],
+    "ease": "in_expo"
+   }
+  },
+  {
+   "src": "src/clip_03_clouds.mp4",
+   "dur": 26,
+   "look": "teal",
+   "cam": {
+    "s": [
+     1.0,
+     1.12
+    ]
+   }
+  },
+  {
+   "src": "src/clip_10_ocean.mp4",
+   "dur": 38,
+   "look": "night",
+   "step": 4,
+   "accent": [
+    "white"
+   ],
+   "cam": {
+    "s": [
+     1.25,
+     1.1
+    ],
+    "rz": [
+     0,
+     8
+    ]
+   },
+   "fx": {
+    "zblur": 0.12
+   },
+   "cards": [
+    {
+     "src": "src/clip_06_office.mp4",
+     "w": 0.46,
+     "x": -0.22,
+     "y": -0.2,
+     "rz": [
+      -14,
+      -6
+     ],
+     "look": "night"
+    },
+    {
+     "src": "src/clip_09_computers.mp4",
+     "w": 0.46,
+     "x": 0.24,
+     "y": -0.12,
+     "rz": [
+      -14,
+      -6
+     ],
+     "look": "green",
+     "start": 1
+    },
+    {
+     "src": "src/clip_07_printing.mp4",
+     "w": 0.5,
+     "x": 0.0,
+     "y": 0.3,
+     "rz": [
+      -14,
+      -6
+     ],
+     "look": "cream",
+     "start": 2
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "dur": 20,
+   "accent": [
+    "invert"
+   ],
+   "gfx": [
+    {
+     "type": "flip",
+     "per": 1.5,
+     "values": [
+      [
+       "ENE",
+       "02"
+      ],
+      [
+       "FEB",
+       "05"
+      ],
+      [
+       "MAR",
+       "08"
+      ],
+      [
+       "MAY",
+       "13"
+      ],
+      [
+       "JUN",
+       "14"
+      ],
+      [
+       "AGO",
+       "19"
+      ],
+      [
+       "SEP",
+       "21"
+      ],
+      [
+       "OCT",
+       "25"
+      ],
+      [
+       "NOV",
+       "29"
+      ],
+      [
+       "DIC",
+       "31"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "dur": 17,
+   "clean": true,
+   "gfx": [
+    {
+     "type": "wordbuild",
+     "text": "AI LAB",
+     "size": 0.3,
+     "color": "#ff7a1a"
+    }
+   ]
+  },
+  {
+   "src": "src/clip_05_factory.mp4",
+   "dur": 14,
+   "look": "teal",
+   "fx": {
+    "inv_tail": 1
+   }
+  },
+  {
+   "src": "src/clip_08_bank.mp4",
+   "dur": 7,
+   "look": "cream",
+   "cam": {
+    "s": [
+     1.3,
+     1.36
+    ],
+    "x": [
+     -0.05,
+     0.05
+    ],
+    "rz": [
+     -6,
+     -2
+    ]
+   },
+   "fx": {
+    "mblur": 0.012,
+    "inv_head": 1,
+    "dof": {
+     "strength": 1
+    }
+   }
+  },
+  {
+   "src": "src/clip_07_printing.mp4",
+   "dur": 8,
+   "look": "cream",
+   "cam": {
+    "s": [
+     1.05,
+     1.12
+    ]
+   }
+  },
+  {
+   "src": "src/clip_06_office.mp4",
+   "dur": 7,
+   "look": "night"
+  },
+  {
+   "src": "src/clip_02_earth.mp4",
+   "dur": 21,
+   "look": "night",
+   "cam": {
+    "s": [
+     0.42,
+     0.42
+    ]
+   },
+   "fit": "cover",
+   "tin": {
+    "type": "tiles",
+    "frames": 6,
+    "mode": "cream"
+   }
+  },
+  {
+   "src": "src/clip_03_clouds.mp4",
+   "dur": 11,
+   "look": "teal",
+   "cam": {
+    "s": [
+     1,
+     4.5
+    ],
+    "ease": "out_expo"
+   },
+   "in": 2
+  },
+  {
+   "burst": [
+    "src/clip_05_factory.mp4",
+    "src/clip_11_crowd.mp4",
+    "src/clip_09_computers.mp4",
+    "src/clip_12_horses.mp4",
+    "src/clip_01_rocket.mp4",
+    "src/clip_08_bank.mp4",
+    "src/clip_10_ocean.mp4",
+    "src/clip_06_office.mp4",
+    "src/clip_07_printing.mp4",
+    "src/clip_03_clouds.mp4",
+    "src/clip_02_earth.mp4",
+    "src/clip_12_horses.mp4"
+   ],
+   "tags": [
+    "Fabrica-1952",
+    "Multitud-plaza",
+    "Radar-consola",
+    "Rodeo-archivo",
+    "Despegue-STS",
+    "Cheque-banco",
+    "Portaaviones",
+    "Oficina-jefe",
+    "Rotativa",
+    "Huracan-orbita",
+    "Tierra-limbo",
+    "Rodeo-2"
+   ],
+   "dur": 12,
+   "look": "teal"
+  },
+  {
+   "src": "src/clip_11_crowd.mp4",
+   "dur": 10,
+   "look": "teal",
+   "tin": {
+    "type": "tiles",
+    "frames": 5,
+    "mode": "black",
+    "seams": 0.3
+   }
+  },
+  {
+   "src": "src/clip_11_crowd.mp4",
+   "dur": 17,
+   "look": "bw",
+   "tin": {
+    "type": "tiles",
+    "frames": 3,
+    "mode": "swap"
+   },
+   "gfx": [
+    {
+     "type": "boxes",
+     "n": 60
+    }
+   ],
+   "in": 0.4166666666666667
+  },
+  {
+   "src": "black",
+   "color": "#010306",
+   "dur": 26
+  },
+  {
+   "src": "src/clip_01_rocket.mp4",
+   "dur": 8,
+   "look": "rocket",
+   "accent": [
+    "white",
+    "invert"
+   ],
+   "cam": {
+    "s": [
+     1,
+     1.03
+    ]
+   }
+  },
+  {
+   "src": "src/clip_01_rocket.mp4",
+   "dur": 8,
+   "look": "rocket",
+   "cam": {
+    "s": [
+     1.9,
+     1.96
+    ],
+    "y": [
+     0.25,
+     0.22
+    ]
+   },
+   "in": 2
+  },
+  {
+   "src": "src/clip_01_rocket.mp4",
+   "dur": 9,
+   "look": "amber",
+   "cam": {
+    "s": [
+     1.3,
+     1.34
+    ],
+    "y": [
+     -0.1,
+     -0.14
+    ]
+   },
+   "in": 4
+  },
+  {
+   "src": "src/clip_12_horses.mp4",
+   "dur": 22,
+   "look": "maroon",
+   "cam": {
+    "s": [
+     1.05,
+     1.1
+    ]
+   },
+   "tout": {
+    "type": "pixel"
+   }
+  },
+  {
+   "split": [
+    {
+     "src": "src/clip_06_office.mp4",
+     "cam": {
+      "s": [
+       1.6,
+       1.64
+      ],
+      "x": [
+       0.2,
+       0.2
+      ]
+     }
+    },
+    {
+     "src": "src/clip_09_computers.mp4",
+     "look": "night"
+    }
+   ],
+   "dur": 24,
+   "look": "teal",
+   "gfx": [
+    {
+     "type": "title",
+     "text": "inteligencia",
+     "size": 0.2,
+     "weight": "Bold",
+     "y": 0.56,
+     "start": 6,
+     "fade_in": 1
+    },
+    {
+     "type": "band",
+     "y0": 0.3,
+     "y1": 0.45,
+     "thick": 0.12,
+     "alpha": 0.35
+    }
+   ]
+  },
+  {
+   "src": "src/clip_10_ocean.mp4",
+   "dur": 12,
+   "look": "bw",
+   "fx": {
+    "barrel": 0.15
+   }
+  },
+  {
+   "src": "src/clip_05_factory.mp4",
+   "dur": 14,
+   "look": "amber",
+   "fx": {
+    "matte": [
+     [
+      0.42,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.78
+     ],
+     [
+      0.62,
+      0.9
+     ],
+     [
+      0.36,
+      0.62
+     ],
+     [
+      0.3,
+      0.2
+     ]
+    ],
+    "gain": [
+     0.3,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "black",
+   "color": "#010003",
+   "dur": 28,
+   "tin": {
+    "type": "streak",
+    "frames": 1
+   },
+   "gfx": [
+    {
+     "type": "bars",
+     "values": [
+      0.92,
+      0.62,
+      0.81,
+      0.52,
+      0.92,
+      0.56
+     ],
+     "colors": [
+      "#bfbdbb",
+      "#b16403"
+     ],
+     "static": true,
+     "scanlines": 0.04,
+     "split": 5,
+     "gap": 0,
+     "x0": 0.3,
+     "x1": 0.5,
+     "base": 0.98,
+     "height": 0.6
+    },
+    {
+     "type": "telemetry",
+     "x": 0.56,
+     "y": 0.45,
+     "lines": [
+      "alumnos activos  {a}",
+      "empresas  {w}",
+      "horas ahorradas  {b}",
+      "{p}%  00:00:{s:02d}  {f}fps"
+     ]
+    },
+    {
+     "type": "hud",
+     "x": 0.72,
+     "y": 0.25,
+     "w": 0.26,
+     "h": 0.3,
+     "color": "#d08040"
+    }
+   ]
+  },
+  {
+   "src": "src/clip_01_rocket.mp4",
+   "dur": 42,
+   "look": "teal",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ]
+   },
+   "tout": {
+    "type": "fadeout",
+    "frames": 8,
+    "to": 0.3
+   },
+   "in": 1
+  },
+  {
+   "src": "src/clip_02_earth.mp4",
+   "dur": 27,
+   "look": "night",
+   "fx": {
+    "gain": [
+     0.7,
+     0.0
+    ]
+   }
+  },
+  {
+   "src": "black",
+   "dur": 13,
+   "clean": true
+  }
+ ],
+ "captions": [
+  {
+   "f": 95,
+   "w": "La",
+   "new": true
+  },
+  {
+   "f": 101,
+   "w": "IA"
+  },
+  {
+   "f": 109,
+   "w": "tardó"
+  },
+  {
+   "f": 133,
+   "w": "doce",
+   "new": true
+  },
+  {
+   "f": 141,
+   "w": "meses"
+  },
+  {
+   "f": 152,
+   "clear": true
+  },
+  {
+   "f": 169,
+   "w": "en",
+   "new": true
+  },
+  {
+   "f": 174,
+   "w": "cambiar"
+  },
+  {
+   "f": 187,
+   "w": "tu",
+   "new": true
+  },
+  {
+   "f": 192,
+   "w": "oficina"
+  },
+  {
+   "f": 205,
+   "w": "Pero",
+   "new": true
+  },
+  {
+   "f": 208,
+   "w": "casi"
+  },
+  {
+   "f": 213,
+   "w": "nadie"
+  },
+  {
+   "f": 226,
+   "w": "lo",
+   "new": true
+  },
+  {
+   "f": 232,
+   "w": "notó"
+  },
+  {
+   "f": 249,
+   "w": "Porque",
+   "new": true
+  },
+  {
+   "f": 255,
+   "w": "aprender"
+  },
+  {
+   "f": 277,
+   "w": "nunca",
+   "new": true,
+   "grow": [
+    1,
+    1.62
+   ]
+  },
+  {
+   "f": 283,
+   "w": "fue"
+  },
+  {
+   "f": 291,
+   "w": "suficiente"
+  },
+  {
+   "f": 303,
+   "w": "Hay",
+   "new": true
+  },
+  {
+   "f": 308,
+   "w": "que"
+  },
+  {
+   "f": 313,
+   "w": "construir"
+  },
+  {
+   "f": 349,
+   "w": "con",
+   "new": true
+  },
+  {
+   "f": 355,
+   "clear": true
+  },
+  {
+   "f": 401,
+   "w": "Es",
+   "new": true
+  },
+  {
+   "f": 405,
+   "w": "lo"
+  },
+  {
+   "f": 409,
+   "w": "que"
+  },
+  {
+   "f": 414,
+   "w": "enseñamos"
+  },
+  {
+   "f": 427,
+   "w": "Comenta",
+   "new": true
+  },
+  {
+   "f": 432,
+   "w": "IA"
+  },
+  {
+   "f": 445,
+   "w": "y",
+   "new": true
+  },
+  {
+   "f": 449,
+   "w": "síguenos"
+  },
+  {
+   "f": 463,
+   "clear": true
+  }
+ ],
+ "gfx": [
+  {
+   "type": "counter",
+   "start": 53,
+   "dur": 41,
+   "from": 1,
+   "step": 2.4,
+   "to": 66,
+   "label": "años",
+   "label_at": 27,
+   "y": 0.48,
+   "fade_in": 1
+  },
+  {
+   "type": "sting",
+   "start": 461,
+   "dur": 48,
+   "fade_out": 13,
+   "frames": 11,
+   "color": "#ff7a1a",
+   "x": 0.36
+  },
+  {
+   "type": "title",
+   "text": "AI Lab School",
+   "size": 0.09,
+   "weight": "Bold",
+   "x": 0.42,
+   "anchor": "l",
+   "start": 467,
+   "dur": 42,
+   "fade_in": 6,
+   "fade_out": 13
+  }
+ ]
+}

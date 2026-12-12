@@ -1,0 +1,26 @@
+# Credits (public-domain demo footage)
+
+"License statement" is what the archive.org item metadata shows (field `licenseurl` or `rights`). Clips are trimmed, re-encoded H.264, 24 fps, no audio, native resolution (no upscaling). Item URL = https://archive.org/details/<identifier>
+
+| file | archive.org identifier | title | source / creator | license statement as shown in item metadata | URL |
+|---|---|---|---|---|---|
+| clip_01_rocket.mp4 | SpaceShuttleLaunchAndLandingHighlights | Space Shuttle Launch and Landing Highlights (src 00:53-01:01) | NASA (JSC video collection) | licenseurl: creativecommons.org/publicdomain/mark/1.0/ (Public Domain Mark) | https://archive.org/details/SpaceShuttleLaunchAndLandingHighlights |
+| clip_02_earth.mp4 | NASAEarthObservations (file Earth-View_HDEV_Beauty Shots_299739.mp4, src 00:33-00:41) | NASA Earth Observations | NASA JSC (jsc-pao-video-collection) | licenseurl: creativecommons.org/publicdomain/mark/1.0/ | https://archive.org/details/NASAEarthObservations |
+| clip_03_clouds.mp4 | HurricaneFlorence180912 (src 01:40-01:48) | Space Station Cameras Capture Stark View of Hurricane Florence | NASA Johnson Space Center | licenseurl: creativecommons.org/publicdomain/mark/1.0/ | https://archive.org/details/HurricaneFlorence180912 |
+| clip_04_city_night.mp4 | Arteries1941 (src 02:32.4-02:35.5, slowed 2x to 3.1 s) | Arteries of New York City (1941) | Encyclopaedia Britannica Films, Prelinger Archives | licenseurl: creativecommons.org/licenses/publicdomain/ | https://archive.org/details/Arteries1941 |
+| clip_05_factory.mp4 | Achievem1955 (src 03:15-03:23) | Achievement USA (1955) | Sound Masters (General Motors), Prelinger Archives | licenseurl: creativecommons.org/licenses/publicdomain/ | https://archive.org/details/Achievem1955 |
+| clip_06_office.mp4 | Usingthe1947 (src 03:42-03:50) | Using the Bank (1947) | Encyclopaedia Britannica Films, Prelinger Archives | licenseurl: creativecommons.org/licenses/publicdomain/ | https://archive.org/details/Usingthe1947 |
+| clip_07_printing.mp4 | MakingBo1947 (src 06:40-06:48) | Making Books (1947) | Encyclopaedia Britannica Films, Prelinger Archives | licenseurl: creativecommons.org/licenses/publicdomain/ | https://archive.org/details/MakingBo1947 |
+| clip_08_bank.mp4 | Usingthe1947 (src 06:53-07:01) | Using the Bank (1947) | Encyclopaedia Britannica Films, Prelinger Archives | licenseurl: creativecommons.org/licenses/publicdomain/ | https://archive.org/details/Usingthe1947 |
+| clip_09_computers.mp4 | OnGuard1956 (src 04:30-04:38) | On Guard! The Story of SAGE (1956) | IBM Corporation, Military Products Division, Prelinger Archives | licenseurl: creativecommons.org/licenses/publicdomain/ | https://archive.org/details/OnGuard1956 |
+| clip_10_ocean.mp4 | navy_initiation_at_sea (src 02:27-02:35) | Amateur Film: Navy Initiation at Sea | Prelinger Archives (home movies) | licenseurl: creativecommons.org/licenses/publicdomain/ | https://archive.org/details/navy_initiation_at_sea |
+| clip_11_crowd.mp4 | Achievem1955 (src 09:45-09:53) | Achievement USA (1955) | Sound Masters (General Motors), Prelinger Archives | licenseurl: creativecommons.org/licenses/publicdomain/ | https://archive.org/details/Achievem1955 |
+| clip_12_horses.mp4 | RenoRode1950 (src 00:31-00:39) | [Reno Rodeo] | Universal-International Newsreel, Prelinger Archives | licenseurl: creativecommons.org/licenses/publicdomain/ | https://archive.org/details/RenoRode1950 |
+| still_01_document.jpg | BostonGazetteCountryJournalMarch1217702 (file [3]) | Boston Gazette & Country Journal, March 12, 1770 (inner page with text) | Boston Gazette & Country Journal (1770 newspaper scan) | licenseurl: creativecommons.org/publicdomain/mark/1.0/ | https://archive.org/details/BostonGazetteCountryJournalMarch1217702 |
+| still_02_engraving_portrait.jpg | clevelandart-1916.351-portrait-of-napoleon | Portrait of Napoleon I, Emperor of the French (NOTE: a miniature portrait set in a jeweled box, not an engraving) | Jean-Baptiste Isabey, Cleveland Museum of Art | licenseurl: creativecommons.org/publicdomain/zero/1.0/ (CC0) | https://archive.org/details/clevelandart-1916.351-portrait-of-napoleon |
+| still_03_moon_earthrise.jpg | as08-14-2383 | Apollo 8 Mission image, Earth over the horizon of the moon | NASA (JSC media archive) | rights: "Public Domain" | https://archive.org/details/as08-14-2383 |
+| still_04_blueprint.jpg | MSFC-0100980 | Diagram of Saturn V Launch Vehicle (1971) | NASA / Marshall Space Flight Center | rights: "Public Domain" | https://archive.org/details/MSFC-0100980 |
+| still_05_newspaper.jpg | BostonGazetteCountryJournalMarch1217702 (file [1]) | Boston Gazette & Country Journal, March 12, 1770 (front page) | Boston Gazette & Country Journal | licenseurl: creativecommons.org/publicdomain/mark/1.0/ | https://archive.org/details/BostonGazetteCountryJournalMarch1217702 |
+| still_06_map.jpg | mapa-urbano-monte-hd | Map Urbano Monte (1587) | Urbano Monte | licenseurl: creativecommons.org/publicdomain/mark/1.0/ | https://archive.org/details/mapa-urbano-monte-hd |
+
+Notes: Prelinger items rest on the archive's own public-domain license label (rights not independently verified per film). Stills 05 and 01 are two pages of the same item; stills 05/06 were downscaled to 2400 px wide.
