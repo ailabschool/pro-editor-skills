@@ -1,0 +1,78 @@
+---
+name: montaje-collage-papel
+description: Úsala para editar por código un video estilo «collage sobre papel»: fondo crema con motas, fotos y videos en marcos que cambian por corte, palabra por palabra en sans negrita, letra a mano, garabatos y manchas a 12 fps, recortes rasgados, personajes de papel y frases apiladas.
+---
+
+# Montaje «collage sobre papel» (referencia: reel DfsWa0dpXb5)
+
+Todo el plano lo dibuja UNA escena de plugin: `scene: "cp_collage"` (`scripts/kit/fx/cp_collage_papel.py`), con
+una lista `capas` que se pinta en orden (fondo → marcos → dibujos → textos). El motor `proedit.py` sólo arma los
+planos y exporta. Mediciones completas: `references/analisis.md`; fichas por técnica: `references/escenas.md`.
+
+## Reglas medidas (no las cambies sin motivo)
+- Cuadro 1080x1080, 24 fps. Cortes SIEMPRE secos; plano mediano 31 cuadros (1.3 s), media 38.
+- Papel #f0eeeb, grano finísimo; sólo las motas grises se reacomodan cada **5 cuadros** (no hagas hervir todo el papel).
+- Marcos sin borde ni sombra, centrados (cx 0.50, cy 0.48-0.51). Tamaños: 0.90x0.72 (base), 0.87x0.49, 0.82x0.555,
+  0.714x0.788, vertical 0.40-0.45 x 0.71-0.79, dividida 2 x 0.402x0.712 (hueco 0.013), a sangre 1x1.
+- Movimiento del marco dentro del plano: lineal y suave a 24 fps, de −1.3 %/cuadro a +1.4 %/cuadro (p. ej. `s:[1,.65]` en
+  22 cuadros, `s:[.57,1]` en 31, `s:[1,.76]` en 38). La mayoría de los planos: fijos.
+- Todo lo dibujado a mano (garabatos, manchas, personajes, letra a mano, vaso) hierve a **12 fps** (`i//2`).
+- Parpadeo de fotos: una foto distinta cada 2 cuadros bajo la misma palabra (sólo en el gancho).
+- Subtítulo ~4 palabras/s, una palabra o frase corta a la vez; Inter Bold tracking −0.045.
+  Blanco con sombra 0.045 sobre foto; negro #111 sin sombra sobre papel.
+  Tamaños: 0.145 H palabra grande, 0.07 mediana, 0.062 frase chica, 0.18 palabra sola en papel.
+- Letra a mano 0.12-0.27 H: `font: "marcador"` (Covered By Your Grace, `grosor: 2`) o `"fino"` (Shadows Into Light);
+  negro, blanco o morado #8c0083.
+- Colores de garabato: rojo #ce625f, azul #89bdd4, amarillo #d6cb4c, blanco; kraft #b88c6f; fieltro #536470.
+
+## Técnicas → capa del EDL
+| Técnica | Capa / clave |
+|---|---|
+| Foto o video en marco | `{"tipo":"marco","src","in","x","y","w","h","s":[a,b],"zoom","cx","cy","push"}` |
+| Parpadeo de fotos por palabra | `marco` con `"srcs":[[src,seg],...]`, `"cada":2` |
+| Foto en blanco y negro / con falla / estática de cinta | `"bw":true` (`bw_contraste`), `"glitch":true`, `"ruido":true` |
+| Foto rota en paneles con palabras en los huecos | `"celdas":[{"f0","f1","r":[x0,y0,x1,y1]}]`, `"hueco":14` |
+| Recorte de papel rasgado + tiras repetidas | `"rasgado":{"f0":N,"tiras":[x,y,w,h]}` |
+| Mancha de color, halo de puntos, espiral | `"extras":[{"d":"mancha"|"puntos"|"espiral","x","y","r","color","f0","f1"}]` (coordenadas del marco) |
+| Manchas blancas que tapan caras y cuerpos | `"extras":[{"d":"tapar","caras":[[x,y,r]],"crece":[2,14],"cuerpos":[...],"f_cuerpos":17,"bandas_desde":26}]` |
+| Palabra / frase | `{"tipo":"texto","t","x","y","size","color","font":"sans|marcador|fino","anchor":"c|l","f0","f1"}` |
+| Frase apilada x3 | `{"tipo":"apilado","t","x","y","size","n":3,"cada":3,"dx":.009,"dy":.045}` |
+| Personaje ilustrado (propio) | `{"tipo":"personaje","cual":"claqueta|sudadera","x","y","s":[a,b],"ease"}` |
+| Arbustos de papel recortado | `{"tipo":"arbustos","y":1.0,"f0"}` |
+| Vaso de kraft que se llena/vacía | `{"tipo":"vaso","x","y","h","s":[1,.9],"nivel":[[f,v],...]}` + `fondo:"fieltro"` |
+| Trozo de papel suelto | `{"tipo":"recorte","x","y","r","color","mov":[dx,dy]}` |
+| Texto detrás de un personaje | pon la capa de texto ANTES del personaje; repítela después para que pase delante |
+
+Plano base: `{"scene":"cp_collage","dur":N,"look":"none","fondo":"papel"|"fieltro"|"ruta.mp4","capas":[...]}`.
+Acabado global casi nulo: `"finish":{"vignette":0,"grain":0.012,"bloom":0,"soft":0,"ca":0,"cap":1.0}`.
+
+## Receta
+1. Guion propio → lista de palabras con cuadro de entrada (≈4 por segundo; las palabras clave duran 8-14 cuadros).
+2. Un plano por idea visual (1-2 s). Alterna: marco grande con palabra blanca / palabra negra sola en papel /
+   marco que se rompe / dibujo sobre papel. Cambia el tamaño del marco en cada corte.
+3. Material de dominio público (`public-domain-footage-sourcing`): archive.org Prelinger/NASA, Met Open Access.
+   Nunca copies personas, textos ni dibujos de la referencia. Registra todo en `CREDITS.md` con rutas relativas.
+4. Copia `scripts/examples/collage_papel/build_edl.py` y edita las capas. Ejecuta:
+   `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 8` y luego
+   `python3 ../../kit/proedit.py edl.json salida.mp4`.
+
+## QA
+- Hoja de contacto cada 8 cuadros: ningún texto blanco sobre papel (no se lee), ningún texto negro sobre foto oscura.
+- Stills en los cortes: el marco cambia de tamaño/posición en cada corte; nada de disolvencias.
+- Revisa 6 cuadros seguidos de un garabato: debe cambiar cada 2 (no cada 1, no fijo).
+- Caras tapadas (`tapar`): ajusta `caras` con un still del cuadro 0 del marco (no hay detección automática).
+- HyperFrames contra la referencia: `measure energy REF TUYO` (r ≥ 0.8, mean_ratio 0.8-1.25) y `measure look`.
+  Archivo B/N sube `bw_share`: mezcla material a color.
+
+## Versión AI Lab School
+- Subtítulo en Montserrat (`PE.text_rgba(..., "Bold")`: cambia `SANS = "Bold"` en el plugin o pasa `font` con la ruta
+  a `kit/fonts/Montserrat-Bold.ttf`); palabra clave en naranja #ff7a1a; negro #111 y blanco.
+- Garabatos y letra a mano en naranja #ff7a1a, negro o blanco (no morado/azul/amarillo).
+- Título en pantalla (letra a mano grande) SOLO en el gancho (primeros 3 s); después sólo subtítulo.
+- Sin zooms repetidos: máximo un marco que se encoge o crece cada ~5 s; el resto, fijos.
+- Cierre: último plano en papel con CTA «Comenta AGENTE y sígueme» (sans negro + flecha a mano naranja).
+
+## Archivos
+- `scripts/kit/proedit.py` (motor), `scripts/kit/fx/cp_collage_papel.py` (escena), `scripts/kit/fonts/` (OFL).
+- `scripts/examples/collage_papel/` (build_edl.py, CREDITS.md, src/ 1.6 MB).
+- `references/analisis.md` (mediciones + tabla de paridad), `references/escenas.md`, `references/EDL.md`.
