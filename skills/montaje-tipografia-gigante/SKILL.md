@@ -1,0 +1,86 @@
+---
+name: montaje-tipografia-gigante
+description: Úsala para editar por código un montaje cinematográfico rápido en tungsteno con palabras rojas gigantes que llenan el cuadro una por golpe, detalles macro (ojo con reflejo, manos, pantallas de editor), destellos quemados de 1 cuadro, negativos y barridos.
+---
+
+# Montaje cinematográfico con tipografía gigante
+
+Estilo medido cuadro por cuadro en un reel de referencia (12.44 s, 311 cuadros a 25 fps, 1620×1080) y reconstruido completo con los mismos tiempos. HyperFrames: movimiento r 0.75 con desfase 0 y misma cantidad de movimiento (mean_ratio 1.12); look igual (luma 0.93, contraste 1.03, saturación 1.09, `same_look: true`); 64 de 64 cortes caen a ±1 cuadro de un corte del original. Solo visual.
+
+**La idea**: una ráfaga de planos de detalle cálidos (un corte cada ~4 cuadros) y, en el centro, una frase dicha **una palabra por golpe** en rojo puro que ocupa todo el alto del cuadro, encima de planos generales que cambian por debajo sin esperar a la palabra. Destellos quemados de 1 cuadro marcan los golpes.
+
+## Qué hay en la skill
+
+| Pieza | Dónde |
+|---|---|
+| Motor (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
+| Plugin del estilo | `scripts/kit/fx/tg_tipografia_gigante.py` |
+| Reconstrucción completa (71 planos, 22 palabras) | `scripts/examples/tipografia_gigante/build_edl.py` (material Prelinger en `src/`, créditos en `CREDITS.md`) |
+| Medición y paridad | `references/analisis.md`, fichas por técnica en `references/escenas.md` |
+
+```bash
+pip install opencv-python numpy pillow          # y ffmpeg en el PATH
+cd <skill>/scripts/examples/tipografia_gigante
+python3 build_edl.py
+python3 ../../kit/proedit.py edl.json --still 100 prueba.png      # un cuadro
+python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 4  # hoja de contacto
+python3 ../../kit/proedit.py edl.json salida.mp4                  # ~35 s de render en 2 núcleos
+```
+
+## Reglas medidas
+
+**Palabra gigante**
+- Color **#FE0300** (rojo puro), opaco, sin sombra, sin mezcla; encima del acabado (`over_finish: true`): ni grano ni viñeta.
+- Alto: línea de mayúsculas en y = 0.000, base en y = 0.992 → ocupa todo el alto. Centrada en x = 0.5.
+- Ancho = ancho natural × 0.37 (Inter Bold, tracking −0.05 em): la letra queda ~2.8× más alta que ancha. Palabras de 5+ letras topan a **0.985 del ancho** y se aprietan más.
+- **Una sola palabra en pantalla**, corte seco, **2–8 cuadros por palabra (media 4.6 = 5.4 palabras/s)**. Huecos de 1 cuadro sin texto entre frases; un hueco largo (~20 cuadros, 0.8 s) parte la frase en dos.
+- El fondo corta **debajo** de la palabra (no sincronizar cortes con palabras) y la primera palabra entra sobre un destello quemado.
+- Tildes, ¿ y Ñ caben: la palabra se encoge para que la tilde no se salga (`acentos: true`).
+
+**Montaje**
+- Un corte cada **4.3 cuadros** de media (0.17 s). Planos de 1 cuadro para destellos, negativos y barridos; los más largos: 10–14 cuadros (manos escribiendo, ojo macro, exteriores) y un respiro de 20 cuadros en el plano general.
+- Orden: ráfaga de detalles (≈3 s) → frase en palabras gigantes (≈5 s) → ráfaga de pantallas/celular (≈2.5 s) → ojos en tres tonos y cierre en una persona trabajando (≈2 s).
+- Cámara casi fija: empuje corto (escala 1.2→1.35 en 4 cuadros) solo en un plano; deriva ≤ 4 % en el ojo; cámara en mano en exteriores.
+
+**Etalonaje** (sin el texto)
+- Tungsteno: Y50 33–76, Y95 90–138, saturación alta (HSV 180–206), Lab b +17..+34, negros aplastados. Look `TUNG` / `TUNG_OSC`.
+- Pantallas: casi negras (Y50 10–22), neutras, **viñeta circular de lente** (esquinas al 25–38 %).
+- Exteriores: desaturados (sat 48–64), luces topadas en ~221. Look `EXT`.
+- Un ojo en azul frío (b −16) contra los cálidos; B/N solo en 2 planos cortos.
+- Acabado: viñeta 0.45, grano 0.045, ca 0.0015, cap 0.92, contraste 1.55 con pivote 8, saturación 0.86.
+
+## Técnicas → función / EDL
+
+| Técnica | Cómo | Duración |
+|---|---|---|
+| Palabra roja gigante | GFX global `{"type":"tg_palabra","w":"HOY","start":195,"dur":6,"color":"#fe0300","xscale":0.37,"tracking":-0.05,"over_finish":true}` | 2–8 cuadros |
+| Destello quemado (rojo→amarillo→blanco) | plano de 1 cuadro + `post tg_pop` (ganancia B,G,R 4.5/6.5/8) + `finish` con `cap 1` y sin viñeta (helper `pop()`) | 1 cuadro |
+| Negativo de alto contraste con bordes de color | `post tg_hicon` (`lo`, `hi`, `blue`, `px`, `lente`) + `look none` (helper `hicon()`) | 1–2 cuadros |
+| Barrido con desenfoque / aberración | `post tg_latigo` (`amt` 0.1–0.25, `ang`, `ca` 0.02) o solo el primer cuadro con `start`/`dur` | 1–3 cuadros |
+| Velo claro | `post tg_velo` (`a` 0.6) | 1 cuadro |
+| Interfaces de editor (originales) | escena `tg_ui` con `modo` timeline/nodos/dock/vectorscopio/rueda/ruedas/scopes/curva/herramientas/celular/celular_lista + `post tg_lente` + `fx.dof` + `cam.rx` (helper `ui()`) | 1–8 cuadros |
+| Ojo macro con reflejo de pantalla | escena `tg_ojo` (`ojo:{cx,cy,r_iris,reflejo,iris_bgr}`), tono con `look` | 2–14 cuadros |
+| Portada de libro con un ojo | `post tg_portada` sobre un plano `tg_ojo` | 3 cuadros |
+| Reloj sobre la mesa / noche con luces | escenas `tg_reloj`, `tg_noche` | 4–11 cuadros |
+| Etalonaje por plano | looks `TUNG`, `TUNG_OSC`, `EXT`, `BW`, `FRIO`, `AZUL`, `CLARO`, `NEUTRO`, `ROJO` en `build_edl.py` + `fx.gain` | — |
+
+## Receta para un video nuevo
+1. Escribe la frase (8–25 palabras, propias). Palabras cortas en golpes de 3 cuadros, largas en 5–8; parte la frase con un hueco de ~20 cuadros.
+2. Elige 15–25 planos de detalle con el mismo tema (manos, pantalla, reloj, objeto, ojo, persona trabajando). Personas reales solo de dominio público o propias.
+3. Copia `build_edl.py`, cambia la tabla `P` (duración, plano) y `FRASE` (cuadro, duración, palabra). El `assert` comprueba el total.
+4. Pon un destello `pop()` al entrar a la frase y 3–5 más en golpes; 2–4 negativos `hicon()`; barridos en los cambios de bloque.
+5. Revisa con `--still` y `--sheet` antes del render completo.
+
+## QA
+- Ninguna palabra con tilde cortada; rojo medido en pantalla ≈ (254, 3, 0) en RGB.
+- Ninguna palabra dura menos de 2 ni más de 8 cuadros; nunca dos palabras a la vez.
+- `npx hyperframes measure cuts|energy|look` contra la referencia: energía r ≥ 0.7 con lag 0; luma 0.85–1.15; `same_look: true`.
+- Los destellos deben llegar a blanco (Y95 255): si salen naranjas, sube la ganancia de G/B o usa un plano más claro.
+- Sin logotipos ni interfaces reales de marcas (las pantallas son dibujadas).
+
+## Versión AI Lab School
+- Tipografía **Montserrat ExtraBold/Black** en lugar de Inter (`palabra_mascara` acepta otra fuente cambiando `_inter` por `PE.font("ExtraBold", px)`; recalibra `xscale` con 3 palabras), en **naranja #ff7a1a** sobre planos negro/blanco; acentos en blanco.
+- La frase gigante solo en el **gancho** (primeros 3–5 s); el resto, planos de detalle sin texto o con subtítulo pequeño.
+- Sin zooms repetidos: un solo empuje por video; el resto, cortes secos.
+- Etalonaje: tungsteno más neutro (look `ailab` del motor) y pantallas de herramientas de IA dibujadas (sin marcas).
+- Cierre con CTA: “Comenta APRENDER y sígueme para más” en Montserrat, 2–3 s, sobre negro.
