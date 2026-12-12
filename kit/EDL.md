@@ -93,3 +93,5 @@ Catálogo de escenas existentes: `skills/escenas-hipercorte-catalogo`.
 | `"accent": ["invert_pure"]` | plano | Negativo puro 255 − x (el `invert` normal es levantado ×0.85 + 40) |
 | `{"f": N, "clear": true, "fade_out": 6}` | `captions` | La frase se desvanece en 6 cuadros en lugar de cortarse |
 | `tin.slide` + `window` | plano | Ahora se desliza la ventana completa, no la imagen dentro de ella |
+| `"skip": N` | plano | Salta los primeros N cuadros del plano (al empalmar tramos que comparten un cuadro) |
+| `PROEDIT_MEDIA` | variable de entorno | Carpeta del material en tu máquina; reescribe las rutas `/home/claude/demo/src/...` de los ejemplos |

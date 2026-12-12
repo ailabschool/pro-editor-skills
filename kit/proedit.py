@@ -18,6 +18,21 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "fonts")
 
+# ----------------------------------------------------------------------------- material
+# Los ejemplos se hicieron con el material en /home/claude/demo/src. En otra máquina define PROEDIT_MEDIA
+# con la carpeta donde pusiste ese material (ver CREDITS.md) y las rutas se reescriben solas.
+MEDIA_ORIG = "/home/claude/demo/src"
+def media(path):
+    m = os.environ.get("PROEDIT_MEDIA")
+    if m and isinstance(path, str) and path.startswith(MEDIA_ORIG) and not os.path.exists(path):
+        return m.rstrip("/\\") + path[len(MEDIA_ORIG):]
+    return path
+
+_imread = cv2.imread
+def _imread_media(p, *a, **k):
+    return _imread(media(p), *a, **k)
+cv2.imread = _imread_media          # los plugins que leen imágenes directo también se reescriben
+
 # ----------------------------------------------------------------------------- plugins
 # Cada archivo kit/fx/*.py puede definir:
 #   GFX    = {"nombre": fn(frame, g, lf, W, H, seed, R)}        -> dibuja sobre frame (in place)
@@ -135,6 +150,7 @@ def grade(img, look):
 # ----------------------------------------------------------------------------- fuentes de imagen
 class Source:
     def __init__(self, path, fps):
+        path = media(path)
         self.path, self.fps = path, fps
         ext = os.path.splitext(path)[1].lower()
         self.is_img = ext in (".jpg", ".jpeg", ".png", ".webp", ".bmp")
@@ -843,6 +859,7 @@ class Render:
         self.caps = sorted(edl.get("captions", []), key=lambda c: c["f"])
 
     def source(self, path):
+        path = media(path)
         if path not in self.src:
             p = path if os.path.isabs(path) else os.path.join(self.base, path)
             self.src[path] = Source(p, self.fps)
@@ -1115,7 +1132,7 @@ class Render:
             if s["_start"] <= g:
                 k = j
         s = self.shots[k]
-        i = g - s["_start"]
+        i = g - s["_start"] + s.get("skip", 0)      # "skip": N salta los primeros N cuadros del plano (al empalmar tramos)
         f = self.shot(k, i)
         tin = s.get("tin", {})
         n = tin.get("frames", 0)
