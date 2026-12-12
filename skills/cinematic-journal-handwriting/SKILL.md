@@ -1,0 +1,87 @@
+---
+name: cinematic-journal-handwriting
+description: Úsala para editar por código un reel vertical tipo «diario cinematográfico»: etalonaje monocromo rojo-ámbar, una palabra roja en mayúsculas por golpe, frase en columna, letra manuscrita que se escribe sola, firma sobre negro, macros de hojas, látigos y fallas de color.
+---
+
+# Diario cinematográfico con letra manuscrita
+
+Estilo medido cuadro por cuadro en un reel de referencia (Instagram DXFPWGTkXUW: 40.6 s, 1080×1920, 29.97 fps, 37 planos) y reconstruido en 22.9 s (687 cuadros a 30 fps) con los tiempos exactos de 7 tramos. Solo visual. Paridad con HyperFrames: movimiento r 0.66 con desfase 0 (mean_ratio 0.88); look igual (luma 1.14, contraste 1.14, saturación 1.01, `same_look: true`); 19 de 24 cortes detectados a ±1 cuadro (los otros 5 están en el EDL pero son hoja contra hoja o negro de 2 cuadros).
+
+**La idea**: planos oscuros de un solo color (rojo, ámbar) sobre el acto de escribir, y encima tres voces de texto que nunca se mezclan: **una palabra roja en mayúsculas** que cambia en cada corte, una **frase blanca en columna** que se arma de arriba abajo y **letra manuscrita blanca** que se escribe sola, siempre precedida por un garabato. Lo manuscrito va «a doses» (cambia cada 2 cuadros), lo que le da el temblor de animación a mano.
+
+## Qué hay en la skill
+
+| Pieza | Dónde |
+|---|---|
+| Motor (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
+| Plugin del estilo | `scripts/kit/fx/jw_diario_escritura.py` |
+| Tipografías manuscritas (OFL) | `scripts/kit/fonts/jw/` (La Belle Aurore, Reenie Beanie, Mrs Saint Delafield) |
+| Reconstrucción (25 planos, 7 tramos) | `scripts/examples/diario_escritura/build_edl.py` (material Prelinger en `src/`, créditos en `CREDITS.md`) |
+| Medición y paridad | `references/analisis.md`; fichas por técnica en `references/escenas.md` |
+
+```bash
+pip install opencv-contrib-python numpy pillow scikit-image   # y ffmpeg en el PATH
+cd <skill>/scripts/examples/diario_escritura
+python3 build_edl.py                 # o: python3 build_edl.py --ailab
+python3 ../../kit/proedit.py edl.json --still 80 prueba.png        # un cuadro
+python3 ../../kit/proedit.py edl.json --range 455:500 tramo.mp4    # un tramo corto
+python3 ../../kit/proedit.py edl.json salida.mp4                   # 3–15 min según la carga de la máquina
+```
+El esqueleto de la letra usa `cv2.ximgproc.thinning` (opencv-contrib) y, si no está, `skimage.morphology.skeletonize`.
+
+## Reglas medidas
+
+1. **30 fps, vertical.** Todo el montaje se cuenta en cuadros; el original es 29.97.
+2. **Palabra roja**: MAYÚSCULAS, negrita, alto de mayúscula **0.0344 H** (66 px), centrada en (0.5, 0.5), **#f3380b** con halo propio. Una palabra por plano, cambia en el corte (28–56 cuadros por palabra). Dentro de un plano: 6–21 cuadros por palabra. Nunca dos palabras a la vez.
+3. **Columna**: una palabra por renglón, alto 0.0208 H, primer renglón en y 0.084 y **paso 0.1385 H**; 7 renglones llenan el cuadro. Entradas: +33, +39, +45, +52, +62, +73, +79 cuadros; se va en el corte (+100). Plano largo y quieto debajo.
+4. **Subtítulo blanco**: alto 0.024–0.027 H en y 0.666. O se acumula con el borde izquierdo fijo (+0, +10, +18, +25) o es una palabra sola de 8–19 cuadros.
+5. **Manuscrita**: blanca, trazo de 3–4 px, ~20 letras por segundo; antes de cada palabra, 2–4 cuadros de garabato; sale con fundido de 6 cuadros o deshecha en garabatos (5 cuadros). Sobre el cuaderno: 0.63 W de ancho en y 0.34.
+6. **A doses**: manuscrita, firma, garabatos y chispas cambian cada 2 cuadros. La palabra roja y la columna no tiemblan.
+7. **Firma sobre negro texturizado** (#0c0c0c): garabato 4 → fina 15 → ráfaga de variantes de 2 cuadros (gruesa, gruesa con rojo, tenue, gruesa, media, gruesa, gigante) → fina 22 → palabras chicas de 6 cuadros.
+8. **Color**: cada plano es de un solo tono. Rojo (negro → #8a1602 → #cf3a0a), ámbar (p50 #522202, p95 #c07a23), y de vez en cuando un plano natural frío o cálido para respirar. Sombras a negro. Halación rojo-naranja, grano, viñeta.
+9. **Ritmo**: gancho de 4 cortes en 24 cuadros (8, 8, 2 de negro, 6), luego un plano largo (4 s) para la primera frase; ráfagas de hojas en látigo (9, 4, 2, 19 cuadros) entre bloques de texto.
+10. **Transiciones**: corte seco, látigo de hoja, negro de 2–4 cuadros con la palabra ya puesta, tinta residual de 12 cuadros, falla de color de 1–3 cuadros. Sin disolvencias.
+
+## Técnicas → función / EDL
+
+| Técnica | En el EDL | Notas |
+|---|---|---|
+| Palabra roja por golpe | GFX `jw_palabra` `{"palabras": [[0, "DUDAS"]]}` | `color`, `cap`, `y`, `halo`; global en la raíz para cruzar cortes |
+| Subtítulo que se acumula | GFX `jw_palabra` `"modo": "acumula"` | `""` en la lista vacía la frase |
+| Columna vertical | GFX `jw_columna` `{"palabras": [...], "entradas": [...]}` | `y0`, `paso`, `cap` |
+| Manuscrita que se escribe | GFX `jw_manuscrita` `{"texto", "fuente", "alto", "vel", "garabato"}` | `modo: "reemplaza"`, `subraya`, `tachar`, `fade_out`, `grosor` |
+| Firma con variantes | GFX `jw_firma` sobre escena `jw_negro` | `guion: [[variante, cuadros], ...]` |
+| Garabatos finos / gordos | GFX `jw_garabatos` | `region`, `n`, `gordo`, `color` |
+| Chispas del cierre | GFX `jw_chispas` | `frames`, `n` |
+| Cuaderno sobre rojo | escena `jw_cuaderno` | `zoom`, `destello`, `fondo` |
+| Macro de hoja + látigo | escena `jw_hojas` | `latigo`, `latigo_ang`, `foco`, `texto`, `papel`, `tinta` |
+| Tinta residual | GFX `jw_residuo` | `hoja`: parámetros del plano anterior |
+| Número digital | escena `jw_velocimetro` | `valor`, `rotulo` |
+| Barrido de barras | escena `jw_barras` | `colores`, `vel` |
+| Viñeta elíptica | POST `jw_vineta` (`pre: true`) | `x`, `y`, `rx`, `ry` |
+| Falla de color | POST `jw_falla` | `sec`: `estirado`, `falso`, `banda`, `rojo` |
+| Halación | POST `jw_halacion` (`pre: true`) | `fuerza` 0.3 |
+| Etalonaje | `look` del plano: dicts `ROJO`, `ROJO_OSC`, `AMBAR`, `FRIO`, `CALIDO` de `build_edl.py` | LUT sobre luminancia |
+
+Desde Python: `escritura(texto, fuente, px)` devuelve la máscara y el mapa de orden; `dibuja_escritura(frame, E, cx, cy, p, color)` revela hasta la fracción `p`.
+
+## Receta para un video nuevo
+
+1. Escribe tres listas: 5–7 **palabras rojas** (emociones o conceptos, una por plano), una **frase de 7 palabras** para la columna y 2–4 **frases cortas manuscritas** (3–4 palabras; la última es el cierre).
+2. Consigue 6–8 planos de manos escribiendo, libros, lámparas, teclas o siluetas (dominio público; en blanco y negro sirven: el etalonaje los unifica). Anótalos en `CREDITS.md`.
+3. Copia `build_edl.py`, cambia textos y `src`. Mantén las duraciones por tramo; si alargas, repite el tramo 2 (palabra roja por corte).
+4. Revisa con `--still` un cuadro por técnica; luego tramos con `--range`; el render completo, una sola vez.
+
+## QA
+
+- La palabra roja mide 66 px de alto de mayúscula a 1920 y cambia en el mismo cuadro del corte.
+- En la columna caben los 7 renglones; el último queda en y ≈ 0.915.
+- Ninguna palabra manuscrita aparece completa de golpe: antes hay garabato y luego avanza de izquierda a derecha.
+- Pausa en dos cuadros seguidos de la firma: deben ser iguales por pares (a doses).
+- El blanco del texto no se tiñe de rojo: la halación va con `pre: true`.
+- Negros en negro: p5 de luminancia por debajo de 12 en los planos rojos.
+- Ningún texto, persona ni marca del reel de referencia.
+
+## Versión AI Lab School
+
+`python3 build_edl.py --ailab` cambia: palabra y etalonaje al naranja **#ff7a1a** (negro y blanco para lo demás), Montserrat en toda la sans, **título en pantalla solo en el gancho** («TU DIARIO DE IA», 80 cuadros sobre el cuaderno), y cierre manuscrito con CTA de **comentar y seguir** («comenta diario / y síguenos...»). Reglas de marca: no repitas el empuje de cámara en planos seguidos (aquí solo el cuaderno lo lleva), una idea por palabra roja, texto en español de México.
