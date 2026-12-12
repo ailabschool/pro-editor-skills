@@ -1,0 +1,29 @@
+{
+ "preset": "dia_timestamps",
+ "orden": "lista",
+ "musica": "cancion.mp3",
+ "salida": "dia.mp4",
+ "medios": [
+  {
+   "ruta": "clips/01.mp4",
+   "texto": "Un solo outfit para 10 cosas distintas…"
+  },
+  {
+   "ruta": "clips/02.mp4",
+   "texto": "7:00 am – llevar a los niños"
+  },
+  {
+   "ruta": "clips/03.mp4",
+   "texto": "7:00 am – llevar a los niños"
+  },
+  {
+   "ruta": "clips/04.mp4",
+   "texto": "9:30 am – pilates",
+   "inicio": 2.0
+  },
+  {
+   "ruta": "clips/05.mp4",
+   "texto": "8:00 pm – por fin, tiempo para mí"
+  }
+ ]
+}

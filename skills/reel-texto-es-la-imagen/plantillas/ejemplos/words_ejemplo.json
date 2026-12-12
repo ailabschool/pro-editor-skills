@@ -1,0 +1,49 @@
+{
+ "schema": "words@1",
+ "language": "es",
+ "note": "ejemplo",
+ "words": [
+  {
+   "w": "Quien",
+   "start": 0.3,
+   "end": 0.6,
+   "p": 1
+  },
+  {
+   "w": "sabe",
+   "start": 0.75,
+   "end": 1.05,
+   "p": 1
+  },
+  {
+   "w": "caer",
+   "start": 1.2,
+   "end": 1.5,
+   "p": 1
+  },
+  {
+   "w": "sabe",
+   "start": 2.0,
+   "end": 2.3,
+   "p": 1
+  },
+  {
+   "w": "que",
+   "start": 2.4,
+   "end": 2.6999999999999997,
+   "p": 1
+  },
+  {
+   "w": "antes",
+   "start": 2.8,
+   "end": 3.0999999999999996,
+   "p": 1
+  },
+  {
+   "w": "voló.",
+   "start": 4.9,
+   "end": 5.2,
+   "p": 1
+  }
+ ]
+}
