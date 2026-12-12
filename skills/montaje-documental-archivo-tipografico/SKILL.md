@@ -1,0 +1,94 @@
+---
+name: montaje-documental-archivo-tipografico
+description: Úsala para editar por código un mini-documental de archivo (foto y película de los 50–60) con virado por plano (rojo, sepia, menta, crema), una palabra que cambia con la voz en tipografías mezcladas, número serif que se completa, frase cursiva detrás del sujeto, letrero, TV CRT y documento.
+---
+
+# Montaje «documental de archivo tipográfico»
+
+Referencias medidas: Instagram `DfhzVs8q9NH` (73.7 s) y `DgLsl-oOTR_` (92.9 s), ambos 1916×1078 a 29.97 fps.
+Mediciones en `references/analisis.md`, una ficha por técnica en `references/escenas.md`, motor en `references/EDL.md`.
+Motor: `scripts/kit/proedit.py` (EDL JSON → MP4) + plugin `scripts/kit/fx/da_archivo_tipografico.py`.
+Ejemplo con todas las técnicas: `scripts/examples/archivo_tipografico/` (`edl.json` 18.3 s, `edl_tv.json` 11.4 s, `edl_ailab.json`).
+Solo cubre lo visual. La voz y el sonido van con otra skill.
+
+## Reglas medidas
+
+1. **30 fps. Plano mediano de 20 cuadros (0.67 s)**; la mitad dura entre 15 y 26. Máximo 73. Unos 100 planos por minuto y medio.
+2. **Un virado por plano**, construido como LUT sobre la luma (el negro también se tiñe), nunca como filtro encima.
+   Rojo `#1c0506 → #e20508`, oro `#19110c → #e9b85d`, menta, rosa, frío, b/n crema, gris lavado. Alterna: no repitas virado en planos seguidos.
+3. **Nada llega a blanco puro.** Blanco = crema `#fbece0`, negro = `#1b1718`. El texto «blanco» es crema `#fcede2`.
+4. **Una palabra por golpe de voz**: 3.1 palabras/s, 9 cuadros de mediana por palabra (3–20). La palabra cruza los cortes; no cambia con el plano.
+5. **80 % de las palabras al centro exacto** (x .50, y .50). El resto: fila que se suma, arriba, o a un lado.
+6. **Tipografía mezclada por función**, no al azar: conector = sans fina pequeña (.034–.04 del alto); énfasis = sans negrita cursiva (.058);
+   palabra clave = la misma en rojo `#f83e21` (.062); nombre, lugar o remate = serif (.10); objeto = serif cursiva (.11–.17).
+   Máximo una palabra roja cada 4–6 palabras.
+7. **Entradas:** corte en el 90 %. Fundido de 3 cuadros solo en serif roja. Desenfoque → nítido en 5 cuadros en palabras de más de .15 del alto.
+8. **Todo blando:** desenfoque 1–2 px, viñeta .42, grano .045, halación .3, aberración cromática de 3–4 px en los bordes.
+9. **Empuje lento** 3–6 % por plano. Un solo golpe de acercamiento (×1.55 en 3 cuadros con desenfoque) por minuto, en el momento del título.
+10. **Destello crema** de 2–5 cuadros entre bloques, no en cada corte (13 en 73 s).
+
+## Técnicas → función
+
+| Técnica | Función | Claves del EDL |
+|---|---|---|
+| Archivo con virado | escena `da_plano` | `src`, `in`, `virado` (nombre, stops o rampa `[[3,"bn"],[22,"rojo"]]`), `sat`, `zoom [a,b]`, `x`, `y`, `desenfoque`, `barrido`, `destello [cuadro, largo]`, `alto_contraste` |
+| Palabra con estilo y posición | gráfico global `da_palabras` | `items: [{f, t, e, size, x, y, ent, mas, color, brillo, partes}]`, `{f, fin: true}` |
+| Número que se completa | gráfico `da_numero` | `text`, `inicial` 2, `pasos [0,12,17]`, `size` .215 |
+| Recorte sobre color con texto detrás | escena `da_recorte` | `fondo` (rojo, crema, blanco, hex), `virado`, `alto`, `cx`, `cy`, `desenfoque` (claves `[[cuadro, valor]]`), `grano_sujeto`, `textos [{..., detras: true, start, ent}]` |
+| Frase cursiva compuesta | `da_recorte` con `fondo: "crema"` | piezas de `textos` con tamaños .034 y .17, unas `detras` y otras delante |
+| Letrero de archivo | escena `da_letrero` | `lineas [grande, mediana]`, `sub`, `zoom`, `desenfoque` |
+| Televisor CRT | escena `da_tv` | `src`, `escala`, `cx`, `cy`, `encendido`, `virado: "tv_calido"`, `pila` |
+| Documento con resaltado | escena `da_documento` | `sobre`, `titulo`, `parrafos`, `entrada` 12, `corte` 40, `resalta [38,73]` |
+| Etiquetas de esquina | gráfico `da_esquinas` | `textos [4]`, `size` .027 |
+| Palabra en lugar de logotipo | gráfico `da_logo` | `text`, `size` .13, `linea`, `ent` |
+| Destello entre bloques | plano del motor | `{"src":"black","color":"#f6e7db","dur":2-5,"look":"none","clean":true}` |
+
+Estilos de `e`: `sans`, `sans_negra`, `sans_cursiva`, `roja`, `roja_fina`, `serif`, `serif_cursiva`, `serif_negra`, `serif_titulo`,
+`serif_roja`, `versalitas`, `espaciada`, `etiqueta`, `logo`. Virados: `bn`, `rojo`, `oro`, `menta`, `rosa`, `frio`, `gris_lavado`,
+`sepia`, `tv_calido`, `naranja`, `sujeto_rojo`, `color`.
+
+Acabado del EDL: `{"vignette": .42, "grain": .045, "bloom": .3, "soft": 1.0, "ca": .0028, "cap": 1.0}` y `"look": "none"` en cada plano
+(el virado lo hace el plugin).
+
+## Receta
+
+1. **Guion a palabras.** Parte la voz en palabras con su cuadro (transcripción con tiempos × 30). Agrupa conectores de 2–3 palabras cortas.
+2. **Marca función por palabra**: conector, énfasis, clave (roja), nombre o remate (serif), objeto (serif cursiva). Aplica la tabla de tamaños.
+3. **Elige 3–4 momentos grandes por minuto**: un número (`da_numero`), una palabra gigante detrás del sujeto (`da_recorte` rojo),
+   una frase compuesta sobre crema, un letrero o documento. Lo demás es palabra pequeña al centro.
+4. **Material.** Dominio público con la skill `public-domain-footage-sourcing` (Prelinger: laboratorios, oficinas, computadoras; NASA).
+   Un plano por cada 0.5–0.9 s de voz. Anota cada fuente en `CREDITS.md`.
+5. **Planos.** Copia `scripts/examples/archivo_tipografico/build_edl.py`, cambia `shots` y `palabras`. Asigna virado alternando;
+   rojo para el conflicto, crema o b/n para lo neutro, color lavado para paisaje y número.
+6. **Marcas y personas.** Letreros, logotipos y páginas se dibujan por código con texto genérico. Personas: archivo de dominio público, sin nombrar a nadie real con el rostro de otro.
+7. **Valida con stills**: `python3 ../../kit/proedit.py edl.json --still N out.png`, uno por plano y uno por palabra grande.
+8. **Un render final**: `nice python3 ../../kit/proedit.py edl.json salida.mp4` (≈1 s por cuadro en 2 núcleos).
+
+```bash
+cd scripts/examples/archivo_tipografico
+python3 build_edl.py
+python3 ../../kit/proedit.py edl.json --still 160 /tmp/prueba.png
+```
+
+`da_recorte` usa MediaPipe con `scripts/models/selfie_segmenter.tflite` (o la variable `DA_MODELS`). Sin MediaPipe avisa y usa un óvalo.
+
+## QA
+
+- Ninguna palabra dura menos de 3 cuadros ni más de 20, salvo el número y las gigantes.
+- La palabra chica se lee sobre su fondo: si el plano es claro, baja `alto_contraste` o usa rojo.
+- No hay dos planos seguidos con el mismo virado, salvo el par b/n → rojo de la rampa.
+- El texto `detras` queda tapado por la cabeza entre 20 y 40 %, no más: se tiene que leer.
+- En el recorte no se ve el fondo original (halo gris alrededor del pelo = máscara mala: cambia `in` o de clip).
+- Blancos en crema: mide un still, el máximo debe rondar `#fbece0`.
+- Cero logotipos, marcas o textos del reel de referencia.
+
+## Versión AI Lab School
+
+- `python3 build_edl.py` ya escribe `edl_ailab.json`: clave raíz `"da_estilo": {"acento": "#ff7a1a", "sans": "Montserrat"}`.
+  La sans pasa a Montserrat (Medium y Bold; la cursiva se inclina por código) y todo rojo de texto pasa a naranja `#ff7a1a`.
+- Serif cursiva (Instrument Serif Italic) solo para la palabra-objeto y la frase compuesta. Número en Playfair Display.
+- Fondo liso del recorte en naranja `#ff7a1a` con sujeto en virado `[[0,"#2a1204"],[.5,"#b84a08"],[1,"#ffb060"]]`; rampa b/n → `naranja`.
+  Resto de planos en b/n crema o negro; blanco para el texto.
+- Título en pantalla solo en el gancho (primeros 3 s, la palabra `sans_negra` de .135). Después, palabra pequeña.
+- Sin zooms repetidos: un solo golpe de acercamiento en todo el video; los demás planos con empuje de 3 % o fijos.
+- Cierre: dos palabras al centro, «comenta» en naranja y «síguenos» en blanco, sobre negro, 45 cuadros cada una. Sin logotipos de terceros.
