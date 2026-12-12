@@ -5,7 +5,9 @@ description: Úsala cuando den un video de referencia (enlace o archivo) y pidan
 
 # Ingeniería inversa de un video a skills
 
-Convierte un video de referencia en (a) un análisis medido, (b) técnicas que funcionan en `kit/proedit.py` y (c) skills. Tiempo de pared medido en el primer caso (reel de 76 s): ~35 min.
+Convierte un video de referencia en (a) un análisis medido, (b) técnicas que funcionan en el motor de edición y (c) skills.
+
+**Motor y repo.** El motor es `scripts/kit/proedit.py` de la skill `montaje-documental-hipercorte` (EDL JSON → MP4, con plugins en `scripts/kit/fx/`). Trabaja en una copia de esa carpeta `scripts/` como «repo» (o en el repo privado `ailabschool/pro-editor-skills`): ahí viven `kit/`, `examples/` y `references/`. En esta skill, `kit/...` quiere decir esa carpeta. Tiempo de pared medido en el primer caso (reel de 76 s): ~35 min.
 
 ## Pasos
 
@@ -23,8 +25,8 @@ Convierte un video de referencia en (a) un análisis medido, (b) técnicas que f
    - `npx hyperframes measure cuts suyo.mp4 --json` contra los cortes del original; `measure curve` para curvas; `measure ink` para tamaño y posición de texto.
    Cada escena queda IGUAL / CASI / FALTA en `references/<id>/escenas/<grupo>.md`. Las escenas difíciles de hacer en numpy (3D real con perspectiva, tipografía letra por letra, interfaces falsas) se arman en HyperFrames (HTML + CSS 3D + GSAP), se renderizan y entran al EDL como `src`.
 9. **Síntesis**: `references/<id>/SINTESIS.md` (ficha, gramática, línea de tiempo, catálogo sin duplicados, paleta, ritmo, lo no medido) y los segmentos, sin nombres de personas ni marcas.
-10. **Skills**: una de estilo completo (`edit-<estilo>`) que orquesta, y amplía las de técnica existentes en vez de duplicarlas. Añade la fila del estilo en `pro-editor-router`.
-11. **Guardar**: commit al repo con el id de referencia en el mensaje.
+10. **Skills**: empaqueta el estilo nuevo como skill propia (`montaje-<estilo>`) con el mismo esqueleto que `montaje-documental-hipercorte`: `SKILL.md` con gramática, curva de ritmo, flujo y control de calidad; `references/` con catálogo de escenas y técnicas; `scripts/kit` con el motor y los plugins nuevos. Si las técnicas sirven a varios estilos, súmalas al motor compartido en vez de duplicarlas.
+11. **Guardar**: commit al repo `ailabschool/pro-editor-skills` con el id de referencia en el mensaje.
 
 ## Qué se le pide medir a cada analista
 
