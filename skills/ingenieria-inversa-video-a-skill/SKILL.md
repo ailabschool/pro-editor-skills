@@ -1,0 +1,49 @@
+---
+name: ingenieria-inversa-video-a-skill
+description: Úsala cuando den un video de referencia (enlace o archivo) y pidan «editar exactamente así» o «crear skills para este estilo»: baja el video, lo mide cuadro por cuadro con analistas en paralelo, reconstruye las técnicas en el motor proedit y las guarda como skills en PRO EDITOR SKILLS. Solo visual.
+---
+
+# Ingeniería inversa de un video a skills
+
+Convierte un video de referencia en (a) un análisis medido, (b) técnicas que funcionan en `kit/proedit.py` y (c) skills. Tiempo de pared medido en el primer caso (reel de 76 s): ~35 min.
+
+## Pasos
+
+0. **Herramientas**: `rea-video` (desarme automático: cortes, tipo de material, ritmo, cuadros clave; `rea-video --lang en decompose ref.mp4 -o rea`) y HyperFrames (`npm i hyperframes`; `npx hyperframes measure ...`, `diff`, `render`). Úsalas como segunda y tercera opinión junto a los analistas.
+1. **Preparar** (2 min): `scripts/re_prepare.sh <url|archivo> <id>` baja el video, guarda `probe.txt`, saca hojas de contacto a 12 cuadros/s con el tiempo quemado (30 cuadros = 2.5 s por hoja) y una lista de cortes por detección de escena.
+2. **Mirar tú 2–3 hojas** repartidas para saber qué pedir: qué recursos se ven, si hay texto, gráficos, pantallas partidas.
+3. **Repartir analistas** (8–10 min, en paralelo): uno por cada 15 s de video, con `scripts/BRIEF-analista.md` y una línea de «pon atención a…» con lo que viste en ese tramo. Cada uno escribe `analysis/segN.md` con seis secciones: tabla de planos, catálogo de transiciones, subtítulo, gráficos, ritmo, reglas. Modelo fuerte: aquí se decide la precisión.
+4. **Mientras tanto**: consigue material libre para la demo (un agente ligero) y revisa qué técnicas ya existen en `kit/EDL.md`.
+5. **Resolver conflictos**: cuando dos analistas se contradicen, decide con píxeles (un cuadro a tamaño real), no por mayoría. Ejemplo real: uno dijo que el subtítulo se recentra; las posiciones medidas mostraron que las palabras nacen en su sitio final.
+6. **Añadir al motor** solo lo que falta: una función por técnica, parámetros con los valores medidos como predeterminados, y su fila en `kit/EDL.md`.
+7. **Demo**: un `build_edl.py` de 15–25 s con material libre y texto propio que use cada técnica nueva. Revisa con `--sheet` y `--still`; renderiza.
+8. **Paridad escena por escena** (el paso que más sube el nivel, ~35 min): reparte el video en 6–8 tramos y lanza un agente por tramo con `scripts/BRIEF-paridad.md`. Cada uno reconstruye **cada escena** de su tramo con la misma duración en cuadros, encuadre, posiciones, curvas, color y transiciones, con contenido propio, en su plugin `kit/fx/<grupo>.py` (no tocan el núcleo; así trabajan en paralelo). Comparan lado a lado (original | suya) y además **miden** con HyperFrames:
+   - `npx hyperframes measure look ref.mp4 --from A --to B --compare suyo.mp4 --compare-start 0` (brillo, contraste, saturación, calidez)
+   - `npx hyperframes measure energy ref.mp4 suyo.mp4 --start A --yours-start 0 --seconds D` (¿se mueven en los mismos momentos?)
+   - `npx hyperframes measure cuts suyo.mp4 --json` contra los cortes del original; `measure curve` para curvas; `measure ink` para tamaño y posición de texto.
+   Cada escena queda IGUAL / CASI / FALTA en `references/<id>/escenas/<grupo>.md`. Las escenas difíciles de hacer en numpy (3D real con perspectiva, tipografía letra por letra, interfaces falsas) se arman en HyperFrames (HTML + CSS 3D + GSAP), se renderizan y entran al EDL como `src`.
+9. **Síntesis**: `references/<id>/SINTESIS.md` (ficha, gramática, línea de tiempo, catálogo sin duplicados, paleta, ritmo, lo no medido) y los segmentos, sin nombres de personas ni marcas.
+10. **Skills**: una de estilo completo (`edit-<estilo>`) que orquesta, y amplía las de técnica existentes en vez de duplicarlas. Añade la fila del estilo en `pro-editor-router`.
+11. **Guardar**: commit al repo con el id de referencia en el mensaje.
+
+## Qué se le pide medir a cada analista
+
+- Cortes exactos por diferencia cuadro a cuadro; duración de cada plano en cuadros.
+- Curvas de cámara: escala por cuadro, giro, desplazamiento.
+- Colores en hex muestreados: sombra, medio, luz; viñeta (esquina contra centro).
+- Retículas: columnas × filas, tamaño de loseta, orden y cuadros.
+- Texto: altura en píxeles y % del alto, posición, peso, tracking, cuándo entra cada palabra.
+- Cada transición descrita cuadro por cuadro y una receta en pseudocódigo.
+
+## Reglas
+
+- No guardes el video de referencia en el repo ni copies su texto, personas, marcas o logotipos.
+- Lo que no se pudo medir se escribe como estimación, no como dato.
+- Si el video es vertical, las hojas van a 10×3 (el script lo detecta).
+- Audio fuera de alcance salvo que lo pidan.
+
+## Archivos
+
+- `scripts/re_prepare.sh` — descarga, sondeo, hojas de contacto y cortes.
+- `scripts/BRIEF-analista.md` — encargo para cada analista (cambia las rutas y la descripción de una línea del video).
+- `scripts/BRIEF-paridad.md` — encargo para los agentes de paridad escena por escena (sustituye `<trabajo>`, `<repo>`, `<material>`, `<hyperframes>`).
