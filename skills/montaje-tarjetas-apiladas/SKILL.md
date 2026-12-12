@@ -1,0 +1,113 @@
+---
+name: montaje-tarjetas-apiladas
+description: Úsala para editar por código una ráfaga de match cuts con la cara alineada (MediaPipe) y texto serif fijo a dos columnas, o una ráfaga de tarjetas que aparecen una tras otra en seco y se acomodan sobre la cabeza parlante o en collage sobre negro.
+---
+
+# Ráfaga de match cuts por cara + ráfaga de tarjetas que se acomodan
+
+Dos técnicas medidas cuadro por cuadro en los primeros 7.75 s de un reel vertical (1080×1920, 24 fps) y reconstruidas con
+material CC0/PD. La reconstrucción da en HyperFrames **energía r = 0.911 con lag 0** y el mismo look (luma 0.99, contraste 0.94,
+saturación 0.98); los 46 eventos visuales del original caen en el mismo cuadro. Solo visual.
+
+1. **Ráfaga de match cuts por cara**: 15 retratos en 1.6 s, todos con los ojos en el mismo punto y la cara del mismo tamaño
+   (el del presentador), mientras una frase serif blanca se arma palabra por palabra en posiciones FIJAS a los dos lados.
+2. **Ráfaga de tarjetas**: 16 imágenes entran en seco cada 2 cuadros, cada una en otro lugar de la mitad inferior, se tapan y
+   terminan en un mosaico que se queda mientras habla la cabeza parlante; variante sobre negro con recortes de una sola pintura.
+
+## Qué hay en la skill
+
+| Pieza | Dónde |
+|---|---|
+| Motor (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
+| Plugin de las dos técnicas | `scripts/kit/fx/tc_tarjetas_cabeza.py`: escena `tc_rafaga_caras`, GFX `tc_tarjetas`, `tc_palabras`, `tc_subtitulo`, función `reparte()` |
+| Ejemplo: los 186 cuadros del reel con sus tiempos exactos | `scripts/examples/tarjetas_cabeza/build_edl.py` (+ `--auto` para el reparto automático) |
+| Mediciones y fichas | `references/analisis.md` (tablas de tiempos, posiciones, paridad), `references/escenas.md` |
+| Fuentes | Instrument Serif (OFL) para el texto serif, Inter para el subtítulo, Montserrat para la versión AI Lab |
+
+```bash
+pip install opencv-python numpy pillow mediapipe          # y ffmpeg en el PATH
+cd <skill>/scripts/examples/tarjetas_cabeza
+python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 30 s.png      # revisa stills primero
+python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 4
+nice python3 ../../kit/proedit.py edl.json salida.mp4                                # 186 cuadros ≈ 20 s de CPU
+```
+Las caras ya detectadas se guardan en `_cache_caras.json` junto al EDL (el ejemplo corre sin MediaPipe). Con imágenes nuevas el
+plugin usa `face_landmarker.task` de `PROEDIT_MODELS`, de `scripts/models/` o lo baja una vez (Google, Apache-2.0).
+
+## Reglas medidas
+
+### Técnica 1 · match cuts por cara (cuadros 5–42 del reel)
+1. **Ritmo**: imágenes de 12 fps; duraciones `3,2,3,2,3,2,3,2,2,3,2,3,2,1,5` cuadros = 15 imágenes en 38 cuadros (9.5/s). La
+   última se queda 5 y corta en seco a la cabeza parlante.
+2. **Cara**: punto medio de los ojos en **(0.49, 0.288)**, alto frente→barbilla **0.155 H** (±0.015). Es la cara del presentador:
+   antes de la ráfaga sus ojos están en (0.52, 0.30) con alto 0.146. El giro de cada retrato NO se endereza (−12…+12°).
+3. **Imagen como tarjeta**: el retrato ocupa un rectángulo de 0.72–1.0 de ancho, de y≈0.12 a y≈0.78 (±10 % por imagen), borde suave
+   ~8 px. Fuera se ve la imagen anterior **entera**, girada ±10° y ampliada 12 % alrededor de la cara (espiral), y bajo ella la de
+   antes. Grano 0.05, nitidez 0.6.
+4. **Cuadros fantasma**: 50/50 con la imagen vecina (+4 % de zoom) en los cuadros locales 2, 7, 12, 17, 22, 28, 29, 32, 33, 34
+   (uno cada ~5).
+5. **Variedad**: alterna claro/oscuro y color/BN (en el reel la 2.ª y la 7.ª son fotos en BN). Todas del mismo tono = los cortes
+   no se ven (la energía cae a la mitad).
+6. **Texto**: serif condensada blanca pura (Instrument Serif), cuerpo 0.064 H, interlineado 0.058 H (0.91 em). Columna izquierda
+   alineada a la izquierda en x 0.124; derecha alineada a la derecha en x 0.870; línea base 1 en y 0.480 (franja del pecho, bajo la
+   barbilla). 6 palabras alternando izq/der en los cuadros **0, 5, 14, 23, 25, 32**; la primera ya aparece sobre la cabeza
+   parlante; todo se borra en el 39. Las palabras entran en seco y no se mueven aunque cambie la imagen.
+
+### Técnica 2 · ráfaga de tarjetas (cuadros 43–185 del reel)
+7. **Ritmo**: una tarjeta nueva **cada 2 cuadros (12/s)**, corte seco (sin escala ni desliz), sin borde ni sombra. 16 tarjetas en
+   1.3 s; luego la composición se queda fija ~2 s.
+8. **Posiciones**: mitad inferior (y 0.50–1.0), la cara libre. Cada tarjeta cae lejos de la anterior. **Dos fases**: 8 chicas
+   (0.26×0.19 del cuadro, BN) y 8 grandes (0.36×0.27, color) que las tapan; final ≈ mosaico 2×3 con restos de las chicas en las
+   rendijas. Rectángulos exactos en `references/analisis.md`.
+9. **Capas**: sobre la cabeza parlante cada nueva va encima. En el collage sobre negro el tercer golpe entra **detrás** (`z` menor).
+10. **Collage sobre negro**: 6 recortes de UNA pintura a distinto zoom, en 4 golpes en 5 cuadros (1, 1, 2, 2) y quietos 57 cuadros.
+    Frase serif blanca de 3 líneas: x 0.12, base y 0.648, paso 0.037, cuerpo 0.036, espacio ancho entre palabras (0.4 em),
+    palabras en los cuadros 0, 5, 14, 25, 33, 39, 46 (~3/s), encima de las tarjetas.
+11. **Subtítulo** de la cabeza parlante: sans Medium negra (#0b0b0b), cuerpo 0.023 H, 1–2 líneas de 2–4 palabras, centrada en
+    x 0.26 (a la izquierda de la cabeza), base y 0.418, paso 0.0234; cambia por frase (cada 20–35 cuadros) y puede entrar ya sobre
+    la última imagen de la ráfaga.
+
+## Técnica → EDL
+
+| Técnica | Cómo se pide |
+|---|---|
+| Ráfaga de caras | plano `{"scene":"tc_rafaga_caras","dur":38,"imgs":[...],"durs":[3,2,...],"ojos":[0.49,0.288],"alto_cara":0.155,"fantasma":[2,7,...],"fondo":{"giro":20,"zoom":0.12},"fondo_inicial":{"src":"cabeza.mp4","in":0.6},"ventana":{"ancho":0.82,"arriba":0.16,"abajo":0.48},"looks":[null,"bw"],"grano":0.05,"nitidez":0.6}` |
+| Texto fijo a dos columnas | GFX global `{"type":"tc_palabras","modo":"columnas","start":0,"dur":39,"over_finish":true,"palabras":[{"w":"Con","f":0,"col":0,"lin":0},...],"x_izq":0.124,"x_der":0.870,"y0":0.480,"paso":0.0585,"size":0.064}` |
+| Tarjetas en posiciones medidas | GFX del plano `{"type":"tc_tarjetas","tarjetas":[{"src","f","x","y","w","h","z","look":"bw","recorte":[cx,cy,zoom]}]}` |
+| Tarjetas repartidas solas | `{"type":"tc_tarjetas","auto":{"srcs":[...],"n":16,"cada":2,"zona":[0,0.5,1,1],"evitar":[x0,y0,x1,y1],"tam":[[0.26,0.19],[0.37,0.27]],"fases":2,"looks":["bw",...]}}` |
+| Collage sobre negro | plano `{"src":"black"}` + `tc_tarjetas` con la misma pintura y `recorte` distinto por tarjeta + `tc_palabras` `"modo":"parrafo","lineas":[[["Porque",0],["querer",5]],...]` |
+| Subtítulo junto a la cabeza | GFX global `{"type":"tc_subtitulo","start":39,"frases":[{"t":"línea 1\nlínea 2","f":0,"hasta":35}],"x":0.26,"y0":0.418}` |
+| Opcionales (no son del reel) | `tc_tarjetas`: `"entrada":"escala"`, `"borde":0.004`, `"sombra":0.006`; `tc_rafaga_caras`: `"enderezar":1` |
+
+`reparte(n, zona, evitar, tam, semilla, fases)` también se puede importar en `build_edl.py` para fijar el reparto y retocarlo a mano.
+
+## Receta
+
+1. **Cabeza parlante** vertical (plano medio, sentado). Mide sus ojos y alto de cara con MediaPipe (o usa los valores de la regla 2)
+   y pásalos como `ojos`/`alto_cara`: así la ráfaga «sale» de su cara.
+2. **Ráfaga**: 15 retratos de frente o 3/4 (Met / Cleveland CC0 / Rijksmuseum / Wikimedia PD), caras ≥ 120 px. Ordénalos
+   alternando claro/oscuro; 2 en BN. Texto: frase propia de 6 palabras repartida izq/der.
+3. **Pila**: 8 fotos BN + 8 color; rectángulos medidos (`PILA` del ejemplo) o `auto` con `evitar` = caja de la cara.
+4. **Collage negro**: una pintura con varias zonas legibles y 6 `recorte` distintos (detalle con zoom 3–4, general con 1.2).
+5. Stills en 0, 7, 20, 41, 58, 74, 126, 185; luego hoja de contacto; un solo render con `nice`.
+
+## QA
+
+- Ojos de todas las caras en el mismo punto (hoja `--every 1` del tramo): si una salta, revisa `_cache_caras.json` (borra su
+  entrada para volver a detectar) o cambia la imagen; sin cara detectada el plugin la centra sin alinear y lo avisa.
+- Ningún texto encima de la cara; el serif de la ráfaga no se mueve entre cortes.
+- La pila no tapa la cara; la composición final es legible (6 imágenes grandes, sin huecos grandes de fondo).
+- HyperFrames: `measure energy REF.mp4 TUYO.mp4` (r ≥ 0.85, lag 0) y `measure look --compare`.
+- Créditos de cada imagen en `CREDITS.md`; nada de fotogramas de películas con copyright ni personas reales del reel.
+
+## Versión AI Lab School
+
+- Texto de la ráfaga en **Montserrat** (`"fuente": "Montserrat-ExtraBold.ttf"` en `tc_palabras`), blanco con UNA palabra
+  clave en naranja **#ff7a1a** (pon esa palabra en un `tc_palabras` aparte con `"color":"#ff7a1a"`). Es el único título en pantalla
+  y solo va en el gancho.
+- Retratos: pinturas y fotos PD de personas trabajando, aprendiendo, inventando; la última cara de la ráfaga corta al presentador
+  (Hugo o Erick) con su cara en el mismo punto.
+- Pila: capturas de herramientas de IA, cursos y resultados de alumnos (propias), fondo negro o la cabeza parlante; sin zooms
+  repetidos (las tarjetas entran en seco).
+- Subtítulo en Montserrat SemiBold negro o blanco según el fondo.
+- Cierre: CTA de **comentar** una palabra clave y **seguir** la cuenta.
