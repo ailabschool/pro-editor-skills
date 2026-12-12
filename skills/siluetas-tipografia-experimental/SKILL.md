@@ -1,0 +1,99 @@
+---
+name: siluetas-tipografia-experimental
+description: Úsala para editar por código un video musical/ensayo experimental de siluetas y tipografía gigante: una palabra por golpe con video dentro de las letras, siluetas de color plano delante o detrás del texto, figuras luminosas, bocetos técnicos, HUD fijo en las esquinas y negativos de 1–2 cuadros.
+---
+
+# Siluetas + tipografía experimental
+
+Estilo medido cuadro por cuadro en dos reels del mismo creador (Instagram Dfph8HIJt_d, 25.6 s, y DXB-_QLCAEs, 13.9 s; 1916×1078, 30 fps) y
+reconstruido con los mismos tiempos: 20.6 s del primero (cuadros 35–497 y el cierre 648–766) y 7.4 s del segundo (cuadros 23–245).
+HyperFrames: movimiento r 0.876 (Dfph) y 0.974 (DXB) con desfase 0 y la misma cantidad de movimiento (0.89 / 0.92); el look sale algo más claro y con menos contraste (tabla en `references/analisis.md`). Solo visual: sin voz ni audio.
+
+**La idea**: un collage de golpes. Cada palabra de la frase llena el cuadro durante 4–19 cuadros y mientras dura cambia lo que hay **dentro** o
+**detrás** de las letras. Entre palabras: una silueta recortada de color plano, figuras humanas que flotan (luminosas sobre negro o de tinta sobre
+blanco), un boceto técnico o una cuadrícula con farol, casi siempre 1–5 cuadros. Un HUD pequeño en las esquinas no se mueve nunca y da la unidad.
+
+## Qué hay en la skill
+
+- `scripts/kit/proedit.py` + `scripts/kit/fx/sx_siluetas_tipo.py`: motor y plugin (escenas `sx_palabra`, `sx_figuras`, `sx_boceto`, `sx_cuadricula`,
+  `sx_cono`; gráficos `sx_hud`, `sx_frase`, `sx_fade`, `sx_bokeh`; post `sx_rgb`, `sx_smear`).
+- `scripts/examples/siluetas_tipo/`: `build_edl.py` (genera `edl.json`, `edl_b.json`, `edl_ailab.json`), `hacer_matte.py`, `src/` y `CREDITS.md`.
+- `references/analisis.md` (mediciones y paridad), `references/escenas.md` (todas las claves), `references/EDL.md` (motor).
+
+## Reglas medidas
+
+1. **30 fps, 16:9.** Corte seco siempre; ninguna disolvencia. 3 cortes por segundo en el tramo de palabras; planos de relleno de 1–5 cuadros.
+2. **Una palabra por golpe**, 4–19 cuadros (0.13–0.63 s). Dentro de la palabra cambia el fondo o el relleno 1–3 veces.
+3. **Tamaño por número de letras** (`fit`, fracción del ancho): 2 letras 0.22–0.30 · 3 letras 0.36–0.50 · 4–5 letras 0.72–0.80 · 8–9 letras 0.93–0.96.
+   Tope de alto de mayúscula `maxh` 0.42 (0.27 en palabras largas). Centro y = 0.50. Tracking −0.045.
+4. **Rellenos de letra**, en este orden de frecuencia: blanco sobre negro · video o textura dentro (frío dentro, cálido fuera, o al revés) ·
+   por diferencia sobre manchas blancas · negro sobre papel · degradado · solo contorno (0.007 del alto).
+5. **Negativo de 1–2 cuadros** al final o a mitad de la palabra (`inv`); destello blanco o negro de 1 cuadro entre secciones. 2 por segundo como promedio.
+6. **Letras alargadas**: repite la vocal 3–6 veces, dos líneas, y deslízalas desde un lado con recorridos distintos (0.55 y 1.0 del ancho en 9 cuadros;
+   0.75 y 1.25 en 13). Líneas punteadas en y = 0.099 y 0.899.
+7. **Silueta**: busto de 0.62–0.84 del alto apoyado abajo, x 0.47–0.60, relleno plano (negro, amarillo con resplandor, salmón, rojo, dos tintas,
+   degradado). Cambia de relleno cada 2–5 cuadros sin moverse. Delante de la palabra casi siempre.
+8. **Figuras**: 1 a 10 personas de cuerpo entero, alto 0.10–0.30; la misma disposición alterna luminosa/tinta. La que cae lleva corrido de 150 px.
+9. **Bocetos**: 1–5 cuadros, zoom 3–25 %; alterna papel / plano luminoso / rosa.
+10. **HUD fijo**: arriba-izquierda 2 líneas en x 0.017, y 0.030 y 0.052; arriba-derecha 2 líneas hasta x 0.985; logotipo de 0.074 en (0.962, 0.108);
+    pie centrado en y 0.93. Mayúsculas condensadas de 0.017 del alto. Blanco; negro sobre fondos claros (automático).
+11. **Frase pequeña**: minúsculas cursiva negrita amarilla #f0c81e, 0.040 del alto, y 0.865, entra con barrido en 5 cuadros; solo en el plano largo.
+12. **Cierre**: plano oscuro que se apaga 4 s, frase pequeña y «[fundido a negro]» en monoespaciada de 0.022 al centro (y 0.56).
+13. **Acabado**: grano 0.03, aberración 0.0012, sin viñeta, blancos a 255 (`cap: 1`). Falla RGB de 2–3 cuadros en 2–3 momentos, no más.
+
+## Técnica → cómo se pide
+
+| Técnica | EDL |
+|---|---|
+| Palabra blanca sobre negro | `{"scene":"sx_palabra","text":"MENTE","fit":0.74}` |
+| Video dentro de las letras | `"fg":{"type":"video","src":"src/nubes.mp4","look":{"stops":[...]}}` + `"bg":{"type":"tex","kind":"sol"}` |
+| Textura dentro / fuera | `"fg":{"type":"tex","kind":"hielo"}`, `"bg":{"type":"tex","kind":"fuego"}` |
+| Degradado en letras | `"fg":{"type":"grad","stops":[[0,"#0a44b0"],[0.5,"#39b4ff"],[1,"#fff"]]}` |
+| Palabra por diferencia | `"fg_diff":true` con `deco_back` de `petalos` o `trazo` blancos |
+| Solo contorno | `"outline":0.007` |
+| Tipografía que rota | `"fonts":["round","black","script","slab"],"font_hold":2` |
+| Letras alargadas en 2 líneas | `"text":["PREGUUUNTAS","MEJOOORES"],"slide":{"from":[0.75,1.25],"frames":13}` + `deco_back` `punteadas` |
+| Silueta delante / detrás | `"sil":{"matte":"src/silueta_matte.mp4","h":0.84,"fill":"#c81e2a"}` / `"front":false` |
+| Silueta a dos tintas, degradado, resplandor | `"fill":{"type":"poster","hi":"#e8a83a","lo":"#f8e44a"}` · `{"type":"grad_sil","stops":[...]}` · `"glow":"#fff22a"` |
+| Etiqueta tecleada con caja | `"label":{"text":"a fondo","box":true,"type_frames":8}` |
+| Tinta, estrellas, sol | `"deco":[{"type":"tinta"},{"type":"estrellas","n":6},{"type":"sol","fill":{"type":"tex","kind":"sol"}}]` |
+| Figuras luminosas / de tinta | `{"scene":"sx_figuras","mode":"glow","figs":[...],"light":{...}}` / `"mode":"tinta","spot":[0.5,0.3,0.06,0.9]` |
+| Boceto técnico | `{"scene":"sx_boceto","kind":"pendulo","style":"lapiz"}`; `calculadora` + `papel`; `dispositivo` + `plano` |
+| Cuadrícula con farol | `{"scene":"sx_cuadricula","mode":"noche"}` (`dia`, `lineas`) |
+| Cono con palabra tecleada | `{"scene":"sx_cono","text":"aprende","type_frames":10}` |
+| HUD | global `{"type":"sx_hud","tl":[...],"tr":[...],"bc":[...]}` |
+| Frase amarilla / cierre | global `sx_frase` / `sx_fade` (`mode` `mono` o `grande`) |
+| Negativo, falla, barrido | `"inv":[12,13]` · `"post":[{"type":"sx_rgb","start":2,"dur":3,"px":10}]` · `sx_smear` |
+
+## Receta
+
+1. Escribe la frase (12–20 palabras) y márcale el golpe a cada palabra en cuadros (del audio, si hay). Elige 2–3 palabras para alargar y una
+   frase corta en minúsculas para el plano largo.
+2. Consigue la silueta: un clip de dominio público de una persona de busto y `python3 hacer_matte.py clip.mp4 src/silueta_matte.mp4 selfie_segmenter.tflite 9`.
+   Para letras con video: 2–3 clips de agua, nubes o fuego (ver CREDITS.md). Lo demás se genera.
+3. Copia `build_edl.py`, cambia el diccionario `T` (textos) y la tabla `rows` (cuadro inicial → plano). La duración sale sola.
+4. `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 8` y mira la hoja. Luego stills de cada técnica (`--still N`).
+5. Un solo render final: `python3 ../../kit/proedit.py edl.json salida.mp4`.
+
+En vertical (1080×1920) baja `fit` un 10 % no hace falta: el ajuste es por ancho; sube `maxh` a 0.2 como tope y pon la silueta con `h` 0.5.
+
+## QA
+
+- Cada palabra se lee en su primer cuadro (si va por diferencia, que la mancha no tape más de la mitad de las letras).
+- Ningún plano de relleno dura más de 19 cuadros salvo el cono, las figuras y el plano de la frase.
+- El HUD está en todos los cuadros y nunca cambia de lugar; sobre blanco se ve negro.
+- Los negativos duran 1–2 cuadros y no hay dos seguidos de más de 5 cuadros.
+- No hay personas identificables, logotipos ni textos del reel; todo el material está en CREDITS.md.
+- `npx hyperframes measure energy REF.mp4 TUYO.mp4` y `measure look REF.mp4 --compare TUYO.mp4` si rehaces una referencia.
+
+## Versión AI Lab School
+
+`edl_ailab.json` (función `ailab()` de `build_edl.py`):
+- Tipografía **Montserrat Black** (`"font":"mont"`), tracking −0.045. Paleta **naranja #ff7a1a / negro / blanco**: los colores saturados se
+  reducen a naranja, naranja claro #ffd9b8 y casi negro #1a0a02; las texturas frías pasan a fuego/gris.
+- HUD de marca: arriba-izquierda «AI LAB SCHOOL / TIJUANA · 2026», arriba-derecha «APRENDE IA / SIN CÓDIGO», pie con la oferta en una línea; sin el logotipo geométrico
+  (pon el logotipo real con un gráfico `image` del motor).
+- Título en pantalla solo en el gancho (las tres primeras palabras). Sin zooms repetidos: las palabras no llevan cámara; solo los bocetos de 1–5 cuadros.
+- CTA: frase «comenta IA y te mandamos el temario» en naranja sobre el plano largo, «síguenos: @ailabschool» en blanco en el cierre y la línea
+  monoespaciada final «[comenta · sigue · AI Lab School]».
+- Mantén 2 negativos por segundo como máximo y quita `sx_rgb` si el video lleva voz explicativa.
