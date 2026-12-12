@@ -1,0 +1,842 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.5,
+  "grain": 0.035,
+  "bloom": 0.2,
+  "soft": 0.45,
+  "ca": 0.0022,
+  "cap": 0.9
+ },
+ "caption_style": {
+  "size": 0.061,
+  "weight": "Medium",
+  "color": "#ffffff",
+  "tracking": -0.02,
+  "shadow": 0,
+  "y": 0.505
+ },
+ "shots": [
+  {
+   "src": "/home/claude/demo/src/clip_03_clouds.mp4",
+   "in": 2.0,
+   "dur": 18,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#03070c"
+     ],
+     [
+      0.3,
+      "#0e1b26"
+     ],
+     [
+      0.62,
+      "#3d7e97"
+     ],
+     [
+      1,
+      "#d4d6d2"
+     ]
+    ],
+    "mix": 0.9
+   },
+   "cam": {
+    "s": [
+     2.6,
+     2.6
+    ],
+    "y": [
+     -0.55,
+     -0.55
+    ],
+    "x": [
+     0.1,
+     0.1
+    ]
+   },
+   "accent": [
+    "white",
+    "invert"
+   ],
+   "gfx": [
+    {
+     "type": "marca_fondo",
+     "text": "AI LAB SCHOOL",
+     "size": 0.26,
+     "y": 0.07
+    }
+   ],
+   "post": [
+    {
+     "type": "pintura",
+     "start": 17,
+     "phase": 0
+    }
+   ]
+  },
+  {
+   "src": "/home/claude/demo/src/clip_11_crowd.mp4",
+   "in": 4.0,
+   "dur": 14,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#03070c"
+     ],
+     [
+      0.3,
+      "#0e1b26"
+     ],
+     [
+      0.62,
+      "#3d7e97"
+     ],
+     [
+      1,
+      "#d4d6d2"
+     ]
+    ],
+    "mix": 0.9
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.05
+    ],
+    "y": [
+     0.12,
+     0.12
+    ]
+   },
+   "gfx": [
+    {
+     "type": "marca_fondo",
+     "text": "AI LAB SCHOOL",
+     "size": 0.14,
+     "y": 0.17
+    }
+   ],
+   "post": [
+    {
+     "type": "pintura",
+     "start": 0,
+     "phase": 1
+    }
+   ]
+  },
+  {
+   "scene": "tarjeta_marca",
+   "dur": 12,
+   "text": "AI LAB\\SCHOOL"
+  },
+  {
+   "src": "/home/claude/demo/src/clip_06_office.mp4",
+   "in": 6.0,
+   "dur": 25,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#0b1624"
+     ],
+     [
+      0.55,
+      "#845f44"
+     ],
+     [
+      1,
+      "#d8c8b0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.05
+   },
+   "cam": {
+    "s": [
+     2.6,
+     2.62
+    ],
+    "x": [
+     -0.62,
+     -0.62
+    ],
+    "y": [
+     0.22,
+     0.22
+    ]
+   },
+   "fx": {
+    "dof": {
+     "strength": 0.8,
+     "axis": "x",
+     "focus": 0.62,
+     "width": 0.4
+    }
+   },
+   "tin": {
+    "type": "glifo_mascara",
+    "frames": 2,
+    "cx": 0.62,
+    "cy": 0.49
+   },
+   "post": [
+    {
+     "type": "ovalo",
+     "edge": 0.45
+    }
+   ]
+  },
+  {
+   "scene": "pantalla_virtual",
+   "dur": 86,
+   "accent": [
+    "invert"
+   ]
+  },
+  {
+   "src": "black",
+   "color": "#09060a",
+   "dur": 1,
+   "clean": true
+  },
+  {
+   "scene": "ventana_losetas",
+   "dur": 25,
+   "src": "/home/claude/demo/src/clip_07_printing.mp4",
+   "in": 1.0,
+   "crop": [
+    0.0,
+    0.05,
+    0.55,
+    0.78
+   ],
+   "inner_look": {
+    "stops": [
+     [
+      0,
+      "#090609"
+     ],
+     [
+      0.55,
+      "#5a2e1c"
+     ],
+     [
+      1,
+      "#d7b2a0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.05
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_06_office.mp4",
+   "in": 1.0,
+   "dur": 12,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000005"
+     ],
+     [
+      0.55,
+      "#3d3f41"
+     ],
+     [
+      1,
+      "#b9b4b2"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.05
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.05
+    ]
+   },
+   "window": {
+    "ar": 1.35,
+    "h": 1.0,
+    "feather": 22
+   },
+   "post": [
+    {
+     "type": "deslizar"
+    }
+   ]
+  },
+  {
+   "src": "/home/claude/demo/src/clip_06_office.mp4",
+   "in": 4.0,
+   "dur": 13,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000005"
+     ],
+     [
+      0.55,
+      "#5a4436"
+     ],
+     [
+      1,
+      "#c8b49c"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.05
+   },
+   "cam": {
+    "s": [
+     2.4,
+     2.4
+    ],
+    "x": [
+     0.55,
+     0.55
+    ],
+    "y": [
+     0.15,
+     0.15
+    ]
+   },
+   "window": {
+    "ar": 1.35,
+    "h": 1.0,
+    "feather": 22
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_10_ocean.mp4",
+   "in": 3.0,
+   "dur": 10,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000005"
+     ],
+     [
+      0.55,
+      "#0c1e44"
+     ],
+     [
+      1,
+      "#6c6e6d"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.05
+   },
+   "cam": {
+    "s": [
+     3.0,
+     3.0
+    ],
+    "x": [
+     0.3,
+     0.3
+    ]
+   },
+   "fx": {
+    "dof": {
+     "strength": 2.5,
+     "focus": 0.5,
+     "width": 0.05
+    }
+   },
+   "window": {
+    "ar": 1.35,
+    "h": 1.0,
+    "feather": 22
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_09_computers.mp4",
+   "in": 2.0,
+   "dur": 13,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000006"
+     ],
+     [
+      0.55,
+      "#4a3236"
+     ],
+     [
+      1,
+      "#9a9093"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.05
+   },
+   "cam": {
+    "s": [
+     1.6,
+     1.627
+    ],
+    "rz": [
+     0,
+     2.6
+    ]
+   },
+   "window": {
+    "ar": 1.35,
+    "h": 1.0,
+    "feather": 22
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_07_printing.mp4",
+   "in": 4.0,
+   "dur": 9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000006"
+     ],
+     [
+      0.55,
+      "#2e3c44"
+     ],
+     [
+      1,
+      "#c4c6c4"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.05
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.05
+    ]
+   },
+   "window": {
+    "ar": 1.35,
+    "h": 1.0,
+    "feather": 22
+   },
+   "gfx": [
+    {
+     "type": "rotulo_43",
+     "name": "Ana Ruiz",
+     "x": 0.135,
+     "y": 0.83
+    }
+   ]
+  },
+  {
+   "src": "/home/claude/demo/src/clip_07_printing.mp4",
+   "in": 5.0,
+   "dur": 7,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000005"
+     ],
+     [
+      0.55,
+      "#3e3c46"
+     ],
+     [
+      1,
+      "#cfc7c4"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.05
+   },
+   "cam": {
+    "s": [
+     2.6,
+     2.54
+    ],
+    "x": [
+     0.45,
+     0.45
+    ],
+    "y": [
+     0.35,
+     0.35
+    ]
+   },
+   "window": {
+    "ar": 1.35,
+    "h": 1.0,
+    "feather": 22
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_07_printing.mp4",
+   "in": 4.4,
+   "dur": 9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000005"
+     ],
+     [
+      0.55,
+      "#4a5050"
+     ],
+     [
+      1,
+      "#c4c6c4"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.05
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.05
+    ]
+   },
+   "window": {
+    "ar": 1.35,
+    "h": 1.0,
+    "feather": 22
+   }
+  },
+  {
+   "scene": "ajedrez",
+   "mode": "peones",
+   "dur": 5,
+   "gfx": [
+    {
+     "type": "hud_ajedrez",
+     "arcs": 1,
+     "every": 3,
+     "scan_y": 0.61
+    }
+   ]
+  },
+  {
+   "scene": "ajedrez",
+   "mode": "macro",
+   "dur": 17,
+   "gfx": [
+    {
+     "type": "hud_ajedrez",
+     "arcs": 2,
+     "every": 3,
+     "scan_y": 0.63
+    }
+   ]
+  },
+  {
+   "scene": "ajedrez",
+   "mode": "rey",
+   "dur": 16
+  },
+  {
+   "src": "/home/claude/demo/src/clip_11_crowd.mp4",
+   "in": 8.0,
+   "dur": 26,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#01040a"
+     ],
+     [
+      0.4,
+      "#0d1c28"
+     ],
+     [
+      0.8,
+      "#6f7a80"
+     ],
+     [
+      1,
+      "#b5ada6"
+     ]
+    ],
+    "mix": 1
+   },
+   "cam": {
+    "s": [
+     1.1,
+     1.1
+    ],
+    "y": [
+     0.22,
+     0.22
+    ]
+   },
+   "accent": [
+    "white",
+    "invert"
+   ],
+   "gfx": [
+    {
+     "type": "nombre_pantalla",
+     "text": "Equipo AI LAB",
+     "x": 0.58,
+     "y": 0.2,
+     "size": 0.075
+    }
+   ]
+  },
+  {
+   "src": "/home/claude/demo/src/clip_07_printing.mp4",
+   "in": 2.0,
+   "dur": 15,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#05070e"
+     ],
+     [
+      0.55,
+      "#2a2422"
+     ],
+     [
+      1,
+      "#b09080"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.05
+   },
+   "cam": {
+    "s": [
+     2.2,
+     2.2
+    ],
+    "x": [
+     0.62,
+     0.62
+    ],
+    "y": [
+     0.35,
+     0.35
+    ]
+   },
+   "post": [
+    {
+     "type": "ovalo",
+     "edge": 0.15,
+     "rx": 0.45,
+     "ry": 0.6
+    }
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "f": 1,
+   "w": "Cuando",
+   "new": true
+  },
+  {
+   "f": 5,
+   "w": "AI LAB"
+  },
+  {
+   "f": 17,
+   "w": "abrió"
+  },
+  {
+   "f": 21,
+   "w": "puertas"
+  },
+  {
+   "f": 32,
+   "w": "no",
+   "new": true,
+   "y": 0.41
+  },
+  {
+   "f": 35,
+   "w": "mostraron"
+  },
+  {
+   "f": 41,
+   "w": "un"
+  },
+  {
+   "f": 47,
+   "w": "demo",
+   "new": true
+  },
+  {
+   "f": 49,
+   "w": "de"
+  },
+  {
+   "f": 61,
+   "w": "producto"
+  },
+  {
+   "f": 69,
+   "w": "y",
+   "new": true
+  },
+  {
+   "f": 73,
+   "w": "lanzaron"
+  },
+  {
+   "f": 83,
+   "w": "catorce"
+  },
+  {
+   "f": 97,
+   "w": "minutos"
+  },
+  {
+   "f": 103,
+   "w": "de",
+   "new": true
+  },
+  {
+   "f": 109,
+   "w": "cine"
+  },
+  {
+   "f": 117,
+   "w": "rodado"
+  },
+  {
+   "f": 152,
+   "w": "en",
+   "new": true
+  },
+  {
+   "f": 159,
+   "w": "4:3"
+  },
+  {
+   "f": 177,
+   "w": "que",
+   "new": true
+  },
+  {
+   "f": 181,
+   "w": "te"
+  },
+  {
+   "f": 187,
+   "w": "hace"
+  },
+  {
+   "f": 189,
+   "w": "irte",
+   "new": true
+  },
+  {
+   "f": 195,
+   "w": "pensando"
+  },
+  {
+   "f": 201,
+   "w": "así"
+  },
+  {
+   "f": 213,
+   "w": "son",
+   "new": true
+  },
+  {
+   "f": 217,
+   "w": "los"
+  },
+  {
+   "f": 223,
+   "w": "únicos"
+  },
+  {
+   "f": 231,
+   "w": "adultos",
+   "new": true
+  },
+  {
+   "f": 241,
+   "w": "en"
+  },
+  {
+   "f": 243,
+   "w": "la"
+  },
+  {
+   "f": 247,
+   "w": "sala"
+  },
+  {
+   "f": 255,
+   "w": "Y",
+   "new": true
+  },
+  {
+   "f": 261,
+   "w": "nada"
+  },
+  {
+   "f": 265,
+   "w": "de"
+  },
+  {
+   "f": 267,
+   "w": "eso"
+  },
+  {
+   "f": 277,
+   "w": "es",
+   "new": true
+  },
+  {
+   "f": 279,
+   "w": "un"
+  },
+  {
+   "f": 283,
+   "w": "accidente"
+  },
+  {
+   "f": 293,
+   "w": "Mientras",
+   "new": true
+  },
+  {
+   "f": 299,
+   "w": "otros"
+  },
+  {
+   "f": 315,
+   "w": "gastaron"
+  },
+  {
+   "f": 321,
+   "w": "los",
+   "new": true
+  },
+  {
+   "f": 323,
+   "w": "últimos"
+  },
+  {
+   "f": 331,
+   "w": "dos"
+  }
+ ]
+}
