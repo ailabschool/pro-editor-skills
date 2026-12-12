@@ -30,6 +30,7 @@ Las skills de hipercorte son solo de imagen: la voz, la música y los efectos vi
 | `examples/paridad/` | Los 7 tramos del video de referencia rehechos con contenido propio; `unir.py` los junta en un EDL de 75.7 s. |
 | `skills/graficos-contador-marca-datos` | Contador, tablero de fechas, marca con puntos, HUD, tablero de datos, cierre de marca. |
 | `references/<id>/` | Análisis medido de cada video de referencia (sin el video). |
+| `plugins/motivational-videos-production/` | Plugin instalable con las 12 skills de reels motivacionales (marketplace en `.claude-plugin/marketplace.json`). |
 | `references/motivacionales/` | Análisis de los 84 reels motivacionales (diagnóstico, técnicas y EDL de cada video) y el índice `BUSQUEDA-MATERIAL.md` de dónde conseguir material libre. |
 | `examples/demo-hipercorte/` | EDL de demostración con material de dominio público y sus créditos. |
 
@@ -38,6 +39,13 @@ Las skills de hipercorte son solo de imagen: la voz, la música y los efectos vi
 Salen de la ingeniería inversa de 84 reels motivacionales, agrupados en 9 familias más un anexo de guion. Cada skill trae su plantilla por código (Python + ffmpeg), scripts de render, mezcla a −14 LUFS y QA, además de sus ejemplos visuales en `skills/<skill>/ejemplos/`. Estas skills sí incluyen la receta de sonido y usan sus propias plantillas, no `kit/proedit.py`. El análisis de cada reel (diagnóstico, técnicas con tiempos y EDL) está en [`references/motivacionales/`](references/motivacionales/README.md), y los paquetes listos para instalar, en `dist/`.
 
 **Dónde conseguir el material.** Cada skill de video trae `referencias/busqueda-material.md`. Ahí está qué imagen, pintura o video pide cada escena del formato, búsquedas listas con enlace para Wikimedia Commons, Internet Archive, Art Institute of Chicago, The Met, NASA, Library of Congress, Openverse y Flickr Commons, un prompt para que un agente haga la búsqueda y las reglas de licencia. El script `scripts/buscar_material.py` corre todas las búsquedas de la skill (`plantillas/busquedas_material.json`) y deja una hoja de contacto para elegir. Hay un índice con la sintaxis de cada buscador en [`references/motivacionales/BUSQUEDA-MATERIAL.md`](references/motivacionales/BUSQUEDA-MATERIAL.md).
+
+**Plugin instalable.** Las 11 skills, junto con la skill de entrada `reels-motivacionales`, vienen empaquetadas como el plugin [`plugins/motivational-videos-production`](plugins/motivational-videos-production/README.md). El repo es además un marketplace de plugins (`.claude-plugin/marketplace.json`). En Claude Code se instala así:
+
+```
+/plugin marketplace add ailabschool/pro-editor-skills
+/plugin install motivational-videos-production@ailabschool-pro-editor
+```
 
 <table>
 <tr><td align="center" width="33%"><img src="skills/comercial-deportivo-ritmo/ejemplos/prueba.webp" width="220"><br><a href="skills/comercial-deportivo-ritmo/SKILL.md"><code>comercial-deportivo-ritmo</code></a></td><td align="center" width="33%"><img src="skills/efecto-just-start/ejemplos/prueba.webp" width="220"><br><a href="skills/efecto-just-start/SKILL.md"><code>efecto-just-start</code></a></td><td align="center" width="33%"><img src="skills/reel-imagen-quieta-frase/ejemplos/prueba.webp" width="220"><br><a href="skills/reel-imagen-quieta-frase/SKILL.md"><code>reel-imagen-quieta-frase</code></a></td></tr>

@@ -1,0 +1,13 @@
+{
+  "name": "ailabschool-pro-editor",
+  "owner": { "name": "AI Lab School" },
+  "description": "Plugins de AI Lab School para editar y producir video por código.",
+  "plugins": [
+    {
+      "name": "motivational-videos-production",
+      "source": "./plugins/motivational-videos-production",
+      "description": "Reels motivacionales por código en 9 formatos (imagen quieta con frase, just start, texto como imagen, ensayo mixed media, match cut, ritual, vida vivida, flat lay, animación ilustrada, comercial de ritmo), con guion, receta de sonido y búsqueda de material libre.",
+      "version": "0.1.0"
+    }
+  ]
+}

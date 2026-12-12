@@ -1,0 +1,72 @@
+{
+ "lienzo": {
+  "formato": "9:16",
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": "auto"
+ },
+ "words": "words_vertical.json",
+ "vhs": {
+  "scanlines": 0,
+  "grano": 0.05,
+  "jitter": 0.0
+ },
+ "escenas": [
+  {
+   "layout": "voz_vertical",
+   "fondo": {
+    "tipo": "imagen",
+    "src": "material/noche_*.jpg",
+    "intervalo": 1.0,
+    "filtro": {
+     "duotono": [
+      "#05070F",
+      "#9DB4D8"
+     ]
+    }
+   },
+   "texto": "¿a qué le tienes miedo? |"
+  },
+  {
+   "layout": "voz_vertical",
+   "entrada": "destello",
+   "fondo": {
+    "tipo": "imagen",
+    "src": "material/mar_*.jpg",
+    "intervalo": 1.0,
+    "filtro": {
+     "duotono": [
+      "#05070F",
+      "#D8B48A"
+     ]
+    }
+   },
+   "texto": "al qué dirán, a empezar tarde | *miedo*",
+   "clave": {
+    "color": "#C0262D"
+   }
+  },
+  {
+   "layout": "voz_vertical",
+   "fondo": {
+    "tipo": "imagen",
+    "src": "material/calle_*.jpg",
+    "intervalo": 1.0,
+    "filtro": {
+     "bn": true
+    }
+   },
+   "texto": "y aun así | *levántate*",
+   "chispa": false
+  },
+  {
+   "layout": "final",
+   "sin_voz": true,
+   "dur": 2.5,
+   "entrada": "fundido",
+   "logo": "TU MARCA",
+   "eslogan": "#TUESLOGAN"
+  }
+ ]
+}

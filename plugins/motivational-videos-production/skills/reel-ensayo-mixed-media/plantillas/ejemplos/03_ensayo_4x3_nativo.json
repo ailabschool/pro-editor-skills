@@ -1,0 +1,194 @@
+{
+ "lienzo": {
+  "formato": "4:3",
+  "w": 1440,
+  "h": 1080,
+  "fps": 30,
+  "dur": "auto"
+ },
+ "words": "words_ejemplo.json",
+ "escenas": [
+  {
+   "layout": "centrado",
+   "entrada": "iris",
+   "parentesis": true,
+   "tam_texto": 0.11,
+   "fondo": {
+    "tipo": "imagen",
+    "src": "material/mapa_celeste2.jpg",
+    "filtro": {
+     "duotono": [
+      "#06123A",
+      "#3A6BFF"
+     ]
+    }
+   },
+   "texto": "ME CANSA / QUE NOS / PIDAN"
+  },
+  {
+   "layout": "diagonal",
+   "texto": "ELEGIR / UNA SOLA | COSA / *PARA SIEMPRE.*"
+  },
+  {
+   "layout": "papel",
+   "fondo": {
+    "tipo": "papel",
+    "color": "papel"
+   },
+   "texto": "MAÑANERO _NOCTURNO_ / SERIO | *CURIOSO*"
+  },
+  {
+   "layout": "escalonado",
+   "texto": "{g}como si / FUERAS / {g}un solo | *CAJÓN.*",
+   "clave": {
+    "ciclo": {
+     "variantes": [
+      "clave",
+      "serif_it",
+      "impacto",
+      "gotica",
+      "clave"
+     ],
+     "paso": 0.2,
+     "vueltas": 1
+    }
+   }
+  },
+  {
+   "layout": "media",
+   "entrada": "barrido",
+   "color_barrido": "azul",
+   "panel": "azul",
+   "imagenes": "material/retrato_serio.jpg",
+   "filtro": {
+    "bn": true,
+    "contraste": 1.2
+   },
+   "texto": "PUEDES SER | *EL SERIO*"
+  },
+  {
+   "layout": "media",
+   "entrada": "barrido",
+   "color_barrido": "rojo_papel",
+   "panel": "rojo_papel",
+   "imagenes": "material/cartel_payaso.jpg",
+   "foco": [
+    0.5,
+    0.35
+   ],
+   "texto": "Y TAMBIÉN | *EL PAYASO*"
+  },
+  {
+   "layout": "tarjeta",
+   "fondo": {
+    "tipo": "papel",
+    "color": "azul",
+    "fuerza": 14
+   },
+   "respaldo": "amarillo",
+   "imagenes": [
+    "material/mapa_celeste1.jpg",
+    "material/grabado_taller.jpg"
+   ],
+   "intervalo": 0.5,
+   "texto": "ESTUDIAR / *NÚMEROS* | Y ESCRIBIR / POEMAS"
+  },
+  {
+   "layout": "circulo",
+   "lado": "izq",
+   "imagenes": "material/grabado_*.jpg",
+   "intervalo": 0.15,
+   "reglas": true,
+   "texto": "Y DE NOCHE / *MIRAR / ESTRE- / LLAS*"
+  },
+  {
+   "layout": "columna",
+   "fondo": {
+    "tipo": "papel",
+    "color": "rojo_papel",
+    "fuerza": 12
+   },
+   "imagenes": "material/pimentero*.jpg",
+   "texto": "PUEDES / SER | *100* / COSAS"
+  },
+  {
+   "layout": "diagonal",
+   "ovalo": true,
+   "texto": "Y SEGUIR | *SIENDO TÚ.*"
+  },
+  {
+   "layout": "centrado",
+   "tam_texto": 0.1,
+   "texto": "PIENSA EN / LA COCINA"
+  },
+  {
+   "layout": "sticker",
+   "imagenes": "material/chiles_renoir.jpg",
+   "foco": [
+    0.3,
+    0.6
+   ],
+   "giro": 3,
+   "texto": "HAY DÍAS | QUE QUIERES / *PICANTE!*"
+  },
+  {
+   "layout": "estampilla",
+   "lado": "der",
+   "color_borde": "azul",
+   "imagenes": "material/comida[1-4].jpg",
+   "intervalo": 0.14,
+   "circulo_conector": "material/comida3.jpg",
+   "texto": "OTROS / *ÁCIDO*"
+  },
+  {
+   "layout": "estampilla",
+   "lado": "izq",
+   "color_borde": "rojo",
+   "imagenes": "material/comida[5-7].jpg",
+   "intervalo": 0.14,
+   "circulo_conector": "material/comida6.jpg",
+   "texto": "Y OTROS / *AHUMADO*"
+  },
+  {
+   "layout": "revelacion",
+   "contener": true,
+   "color_imagen": "crema",
+   "color_bloque": "mostaza",
+   "imagenes": "material/producto_frasco.png",
+   "texto": "ESA ES / LA IDEA / DE CASA / ÓRBITA"
+  },
+  {
+   "layout": "media",
+   "contener": true,
+   "color_bloque": "verde",
+   "panel": "mostaza",
+   "imagenes": "material/producto_botella.png",
+   "texto": "SEIS MEZCLAS | *RARAS* / PARA PROBAR"
+  },
+  {
+   "layout": "vhs_pop",
+   "fondo": {
+    "tipo": "color",
+    "color": "azul_vhs"
+   },
+   "imagen_pop": "material/grabado_perfil.jpg",
+   "imagenes": "material/comida*.jpg",
+   "intervalo": 0.15,
+   "chispa": false,
+   "texto": "PORQUE TÚ | Y TU *GUSTO*"
+  },
+  {
+   "layout": "diagonal",
+   "corchetes": true,
+   "texto": "NO CABEN / EN UN | *CAJÓN.*"
+  },
+  {
+   "layout": "final",
+   "sin_voz": true,
+   "dur": 3.2,
+   "entrada": "fundido",
+   "logo": "material/logo.png",
+   "eslogan": "#ESPECIASPARAGENTERARA"
+  }
+ ]
+}

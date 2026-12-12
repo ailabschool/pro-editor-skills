@@ -1,0 +1,198 @@
+[
+ {
+  "escena": "Pares contrastantes (retratos)",
+  "fuente": "commons",
+  "q": "silent film actress portrait",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Pares contrastantes (retratos)",
+  "fuente": "artic",
+  "q": "portrait of a man photograph",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Pares contrastantes (retratos)",
+  "fuente": "loc",
+  "q": "actress portrait",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Carteles y fotogramas de reemplazo",
+  "fuente": "commons",
+  "q": "silent film poster 1920s",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Carteles y fotogramas de reemplazo",
+  "fuente": "artic",
+  "q": "clown",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Carteles y fotogramas de reemplazo",
+  "fuente": "archive",
+  "q": "collection:silent_films AND mediatype:movies",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Recorte circular con estrobo",
+  "fuente": "commons",
+  "q": "Flammarion engraving",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Recorte circular con estrobo",
+  "fuente": "commons",
+  "q": "celestial map engraving harmonia macrocosmica",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Recorte circular con estrobo",
+  "fuente": "artic",
+  "q": "astronomy celestial",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Recorte circular con estrobo",
+  "fuente": "met",
+  "q": "astronomical instrument",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Recorte circular con estrobo",
+  "fuente": "artic",
+  "q": "engraving portrait",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Ilustración anatómica (cerebro)",
+  "fuente": "commons",
+  "q": "Gray's Anatomy brain",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Ilustración anatómica (cerebro)",
+  "fuente": "commons",
+  "q": "Vesalius brain",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Ilustración anatómica (cerebro)",
+  "fuente": "artic",
+  "q": "anatomy skull brain",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Comida y especias (puente a la categoría)",
+  "fuente": "artic",
+  "q": "chili peppers",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Comida y especias (puente a la categoría)",
+  "fuente": "commons",
+  "q": "chili peppers red",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Comida y especias (puente a la categoría)",
+  "fuente": "artic",
+  "q": "still life lemons",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Comida y especias (puente a la categoría)",
+  "fuente": "met",
+  "q": "still life fruit",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Comida y especias (puente a la categoría)",
+  "fuente": "artic",
+  "q": "still life",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Comida y especias (puente a la categoría)",
+  "fuente": "commons",
+  "q": "lemon slices",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Objetos circulares y columna de íconos",
+  "fuente": "artic",
+  "q": "pepper caster",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Objetos circulares y columna de íconos",
+  "fuente": "met",
+  "q": "spice box",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Objetos circulares y columna de íconos",
+  "fuente": "commons",
+  "q": "antique pocket watch",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Objetos circulares y columna de íconos",
+  "fuente": "met",
+  "q": "compass",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Objetos circulares y columna de íconos",
+  "fuente": "commons",
+  "q": "traffic light pedestrian signal",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Objetos circulares y columna de íconos",
+  "fuente": "met",
+  "q": "coin",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Texturas VHS y de pantalla",
+  "fuente": "commons",
+  "q": "test card television",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Texturas VHS y de pantalla",
+  "fuente": "commons",
+  "q": "CRT television screen",
+  "tipo": "imagen",
+  "n": 12
+ }
+]

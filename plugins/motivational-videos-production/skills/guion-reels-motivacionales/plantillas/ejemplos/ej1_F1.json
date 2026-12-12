@@ -1,0 +1,46 @@
+{
+ "titulo": "El cuaderno del cajón",
+ "familia": "F1",
+ "duracion_s": 12.0,
+ "con_voz": false,
+ "ficha": {
+  "para_quien": "adulta que dejó de dibujar porque 'ya no era buena'",
+  "momento_identificable": "el cuaderno de dibujo guardado en un cajón desde hace años",
+  "se_lo_mandaria_a": "a su amiga de la prepa con la que dibujaba: '¿te acuerdas? ¿y si volvemos?'",
+  "tipo_envio": "somos-nosotras",
+  "promesa_gancho": "¿por qué sigue ahí ese cuaderno?",
+  "pago": "7.5 s: dibujar nunca fue para ser buena",
+  "emocion_final": "ternura",
+  "mecanismo_gancho": "G1"
+ },
+ "tarjetas": [
+  {
+   "inicio": 0.0,
+   "fin": 3.5,
+   "rol": "gancho",
+   "texto": "Tu cuaderno sigue en el cajón",
+   "clave": "cajón",
+   "sonido": "[AMBIENTE]",
+   "imagen": "cajón entreabierto, luz de tarde, grano"
+  },
+  {
+   "inicio": 3.5,
+   "fin": 7.5,
+   "rol": "confirmacion+tropiezo",
+   "texto": "Lo cerraste cuando empezó a importar ser buena",
+   "clave": "buena",
+   "sonido": "[PAD ENTRA]",
+   "imagen": "mismo plano, deriva lenta",
+   "reenganche": true
+  },
+  {
+   "inicio": 7.5,
+   "fin": 12.0,
+   "rol": "climax+resolucion",
+   "texto": "Nunca fue para ser buena. Era para ti.",
+   "clave": "para ti",
+   "sonido": "[SILENCIO 0.4]",
+   "imagen": "detalle de un lápiz sobre la hoja"
+  }
+ ]
+}

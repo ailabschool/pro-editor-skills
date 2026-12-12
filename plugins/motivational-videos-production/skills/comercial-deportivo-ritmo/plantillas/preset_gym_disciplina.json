@@ -1,0 +1,19 @@
+{
+ "_nota": "Preset 'template de disciplina gym' (referencia F8-12): 15 s, 160 bpm, palabra gigante detrás del sujeto, fondo que estrobea en B/N, silueta blanca antes de cada corte, teal oscuro con un solo acento rojo. Cambia clips, palabra, marca y bpm.",
+ "salida": {"ancho": 1080, "alto": 1920, "fps": 30},
+ "marca": {"nombre": "TU MARCA", "acento": "#E01E1E"},
+ "ritmo": {"bpm": 160, "inicio": 0.0},
+ "semilla": 3,
+ "clips": [{"carpeta": "material", "etiqueta": "gym"}],
+ "estructura": [
+  {"seccion": "titulo", "beats": 8, "corte": 8, "fondo_estrobo": true, "intensidad": 0.8, "quieto": true},
+  {"seccion": "desarrollo", "beats": 24, "corte": 2, "fx_cortes": ["silueta"], "cada": 1, "match": true, "intensidad": 0.9},
+  {"seccion": "climax", "beats": 4, "corte": 1, "fx_cortes": ["flash_blanco", "silueta"], "cada": 1, "intensidad": 1.0},
+  {"seccion": "cierre", "beats": 4, "corte": 4, "fondo_estrobo": true, "intensidad": 0.6}
+ ],
+ "textos": [
+  {"seccion": "titulo", "texto": "DISCIPLINE", "estilo": "titulo_detras", "tam": 0.16, "y": "auto", "tapado": 0.2}
+ ],
+ "estilo": {"grade": "oscuro_acento", "acento_modo": "conservar", "saturacion": 0.55, "negro": 0.06, "gamma": 1.15, "contraste": 1.35,
+            "tinte_sombras": "#0E2A2A", "grano": 0.03, "vineta": 0.35}
+}

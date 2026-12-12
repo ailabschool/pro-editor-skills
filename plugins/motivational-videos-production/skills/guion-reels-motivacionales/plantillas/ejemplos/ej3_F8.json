@@ -1,0 +1,91 @@
+{
+ "titulo": "5:00",
+ "familia": "F8",
+ "duracion_s": 15.0,
+ "con_voz": false,
+ "ficha": {
+  "para_quien": "quien entrena antes del amanecer y nadie lo ve",
+  "momento_identificable": "el gym vacío y frío a las 5 a. m.",
+  "se_lo_mandaria_a": "a su compañero de entrenamiento: 'nosotros mañana'",
+  "tipo_envio": "somos-nosotras",
+  "promesa_gancho": "¿quién está aquí a esta hora y por qué?",
+  "pago": "8 s: la última repetición que nadie vio",
+  "emocion_final": "fuerza",
+  "mecanismo_gancho": "G9 + golpe de sonido"
+ },
+ "tarjetas": [
+  {
+   "inicio": 0.0,
+   "fin": 1.4,
+   "rol": "gancho",
+   "texto": "5:00 a. m.",
+   "clave": "5:00",
+   "sonido": "[GOLPE]",
+   "imagen": "reloj digital, sala a oscuras"
+  },
+  {
+   "inicio": 1.4,
+   "fin": 1.9,
+   "rol": "confirmacion",
+   "texto": "FRÍO",
+   "clave": null,
+   "sonido": "[BEAT]",
+   "imagen": "aliento en close-up"
+  },
+  {
+   "inicio": 1.9,
+   "fin": 2.4,
+   "rol": "confirmacion",
+   "texto": "SUEÑO",
+   "clave": null,
+   "sonido": "[BEAT]",
+   "imagen": "vendas en las manos"
+  },
+  {
+   "inicio": 2.4,
+   "fin": 2.9,
+   "rol": "confirmacion",
+   "texto": "NADIE",
+   "clave": null,
+   "sonido": "[BEAT]",
+   "imagen": "gym vacío"
+  },
+  {
+   "inicio": 2.9,
+   "fin": 7.0,
+   "rol": "confirmacion",
+   "texto": null,
+   "clave": null,
+   "sonido": "[BEAT]",
+   "imagen": "close-ups de esfuerzo de 0.3-0.6 s"
+  },
+  {
+   "inicio": 7.0,
+   "fin": 8.0,
+   "rol": "tropiezo",
+   "texto": "",
+   "clave": null,
+   "sonido": "[SILENCIO 0.8]",
+   "imagen": "barra que no sube, respiración",
+   "reenganche": true
+  },
+  {
+   "inicio": 8.0,
+   "fin": 11.5,
+   "rol": "climax",
+   "texto": "Una más.",
+   "clave": "Una más",
+   "sonido": "[DROP]",
+   "imagen": "la barra sube, plano sostenido"
+  },
+  {
+   "inicio": 11.5,
+   "fin": 15.0,
+   "rol": "resolucion",
+   "texto": "Nadie lo vio. Tú sí.",
+   "clave": "Tú sí",
+   "sonido": null,
+   "imagen": "logo pequeño abajo"
+  }
+ ]
+}

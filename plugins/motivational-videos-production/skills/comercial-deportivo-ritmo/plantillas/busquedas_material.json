@@ -1,0 +1,93 @@
+[
+ {
+  "escena": "Atletismo / arranque / carrera",
+  "fuente": "commons",
+  "q": "1924 Olympics",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Atletismo / arranque / carrera",
+  "fuente": "archive",
+  "q": "Olympic Games 1924 AND mediatype:movies",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Atletismo / arranque / carrera",
+  "fuente": "archive",
+  "q": "collection:universal_newsreels AND (track OR race OR sprint)",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Boxeo / combate",
+  "fuente": "commons",
+  "q": "boxing",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Boxeo / combate",
+  "fuente": "commons",
+  "q": "Edison boxing",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Boxeo / combate",
+  "fuente": "archive",
+  "q": "boxing AND mediatype:movies AND year:[1890 TO 1930]",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Fuerza / gym de época",
+  "fuente": "commons",
+  "q": "incategory:Weightlifting",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Fuerza / gym de época",
+  "fuente": "commons",
+  "q": "incategory:\"Eugen Sandow\"",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Fuerza / gym de época",
+  "fuente": "archive",
+  "q": "(weightlifting OR calisthenics OR \"physical culture\") AND mediatype:movies AND year:[1890 TO 1940]",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Estudios de movimiento",
+  "fuente": "commons",
+  "q": "incategory:\"Eadweard Muybridge\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Estudios de movimiento",
+  "fuente": "commons",
+  "q": "Muybridge animated",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Multitud / estadio",
+  "fuente": "archive",
+  "q": "collection:universal_newsreels AND (stadium OR crowd OR football)",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Multitud / estadio",
+  "fuente": "commons",
+  "q": "stadium crowd 1920s",
+  "tipo": "imagen",
+  "n": 12
+ }
+]

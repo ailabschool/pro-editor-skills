@@ -1,0 +1,8 @@
+{
+  "name": "motivational-videos-production",
+  "version": "0.1.0",
+  "description": "Skills para producir reels motivacionales por código en 9 formatos: imagen quieta con frase, efecto just start, texto como imagen, ensayo mixed media, símbolo con match cut, ritual de comunidad, vida vivida, flat lay, animación ilustrada y comercial de ritmo. Incluye guion, receta de sonido y búsqueda de material libre.",
+  "author": { "name": "AI Lab School" },
+  "repository": "https://github.com/ailabschool/pro-editor-skills",
+  "keywords": ["video", "reels", "motivacional", "edicion", "ffmpeg", "guion", "material libre"]
+}
