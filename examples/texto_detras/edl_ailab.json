@@ -1,0 +1,97 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 60,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "tb_plano",
+   "dur": 420,
+   "src": "src/conferencista_grand_design_1720.mp4",
+   "in": 0.0,
+   "plate_cam": {
+    "s": 1.0,
+    "x": -0.05,
+    "y": -0.015
+   },
+   "mascara": {
+    "modelo": "multiclase",
+    "suaviza": 0.0025,
+    "contrae": 0.001
+   },
+   "frases": [
+    {
+     "texto": "NO ES",
+     "fuente": "black",
+     "start": 20,
+     "dur": 70,
+     "caja": [
+      0.06,
+      0.06,
+      0.94,
+      0.3
+     ],
+     "ajuste": "ancho",
+     "color": "#ff7a1a",
+     "estados": "auto"
+    },
+    {
+     "texto": "MAGIA",
+     "fuente": "black",
+     "start": 90,
+     "dur": 150,
+     "caja": [
+      0.06,
+      0.06,
+      0.94,
+      0.3
+     ],
+     "ajuste": "ancho",
+     "color": "#ff7a1a",
+     "estados": "relevo",
+     "sub": {
+      "texto": "es práctica",
+      "estilo": "caligrafica",
+      "x": 0.56,
+      "y": 0.25,
+      "alto": 0.05,
+      "start": 50
+     }
+    }
+   ]
+  },
+  {
+   "scene": "tb_cierre",
+   "dur": 150,
+   "clean": true,
+   "lineas": [
+    {
+     "texto": "COMENTA «IA»",
+     "fuente": "black",
+     "x": 0.5,
+     "y": 0.47,
+     "alto": 0.03,
+     "color": "#ff7a1a",
+     "start": 1,
+     "cada": 2.6
+    },
+    {
+     "texto": "y síguenos: AI Lab School",
+     "fuente": "SemiBold",
+     "x": 0.5,
+     "y": 0.52,
+     "alto": 0.014,
+     "start": 40,
+     "cada": 1.5
+    }
+   ]
+  }
+ ]
+}
