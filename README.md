@@ -13,6 +13,8 @@ Solo lo visual. Voz, música y efectos de sonido viven en otras skills.
 | `kit/proedit.py` | Motor: lee un EDL en JSON y escribe el MP4. Python + OpenCV + Pillow + ffmpeg. 16:9 y 9:16. |
 | `kit/EDL.md` | Referencia completa del EDL: planos, cámara, looks, transiciones, gráficos, subtítulo. |
 | `kit/fonts/` | Montserrat (licencia OFL incluida). |
+| `dist/*.skill` | **Skills listas para instalar**: `montaje-documental-hipercorte.skill` (editar con este montaje; trae motor, plugins, fuentes, ejemplos y referencias) e `ingenieria-inversa-video-a-skill.skill` (convertir otro video de referencia en skills). |
+| `skills/montaje-documental-hipercorte` | La skill de montaje empaquetada (su `scripts/` es este `kit/` + `examples/`). |
 | `skills/pro-editor-router` | Empieza aquí: qué skill cargar según lo que se pida. |
 | `skills/ingenieria-inversa-video-a-skill` | El método para convertir un video de referencia en skills nuevas. |
 | `skills/edit-documental-hipercorte` | Estilo completo «documental de hipercorte» (referencia `DgseSddIpQy`). |
