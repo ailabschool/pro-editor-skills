@@ -1,0 +1,471 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.5,
+  "grain": 0.035,
+  "bloom": 0.25,
+  "soft": 0.5,
+  "ca": 0.0022,
+  "cap": 0.84
+ },
+ "caption_style": {
+  "size": 0.064,
+  "weight": "SemiBold",
+  "color": "#ecf5fa",
+  "tracking": -0.03,
+  "x": 0.5,
+  "y": 0.505
+ },
+ "shots": [
+  {
+   "src": "/home/claude/demo/src/clip_09_computers.mp4",
+   "in": 2.0,
+   "dur": 5,
+   "look": "night",
+   "cam": {
+    "s": [
+     1.02,
+     1.025
+    ]
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_11_crowd.mp4",
+   "in": 1.0,
+   "dur": 33,
+   "look": "night",
+   "cam": {
+    "s": [
+     1.0,
+     1.01
+    ]
+   }
+  },
+  {
+   "src": "black",
+   "dur": 1,
+   "accent": [
+    "white"
+   ]
+  },
+  {
+   "scene": "muro_tarjetas",
+   "dur": 25,
+   "seed": 7,
+   "look": "none"
+  },
+  {
+   "scene": "telefono_mano",
+   "dur": 16,
+   "look": "none"
+  },
+  {
+   "scene": "telefono_macro",
+   "dur": 14,
+   "seed": 5,
+   "scroll": 5,
+   "focus": [
+    0.42,
+    0.55
+   ],
+   "look": "none"
+  },
+  {
+   "src": "black",
+   "dur": 1,
+   "accent": [
+    "white"
+   ]
+  },
+  {
+   "scene": "telefono_macro",
+   "dur": 16,
+   "seed": 9,
+   "scroll": 9,
+   "s0": 1.0,
+   "s1": 0.973,
+   "focus": [
+    0.55,
+    0.5
+   ],
+   "look": "none",
+   "tin": {
+    "type": "invert",
+    "frames": 1
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_05_factory.mp4",
+   "in": 1.0,
+   "dur": 34,
+   "look": "night",
+   "fx": {
+    "gain": [
+     0.7,
+     0.7
+    ]
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.02
+    ]
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_07_printing.mp4",
+   "in": 2.0,
+   "dur": 11,
+   "look": "cream",
+   "tin": {
+    "type": "blurfade",
+    "frames": 4
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_06_office.mp4",
+   "in": 3.0,
+   "dur": 20,
+   "look": "teal",
+   "cam": {
+    "s": [
+     1.0,
+     1.013
+    ]
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_06_office.mp4",
+   "in": 3.85,
+   "dur": 2,
+   "look": "teal",
+   "cam": {
+    "s": [
+     1.013,
+     1.014
+    ]
+   },
+   "accent": [
+    "white",
+    "invert"
+   ]
+  },
+  {
+   "src": "/home/claude/demo/src/clip_08_bank.mp4",
+   "in": 1.0,
+   "dur": 48,
+   "look": "night",
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ]
+   }
+  },
+  {
+   "scene": "muro_duotono",
+   "dur": 53,
+   "seed": 21,
+   "glitch": [
+    [
+     38,
+     42
+    ]
+   ],
+   "look": "none"
+  },
+  {
+   "scene": "muro_duotono",
+   "dur": 14,
+   "seed": 34,
+   "i0": 53,
+   "bg_s": 0.652,
+   "dark": 0.82,
+   "glitch": [
+    [
+     4,
+     10
+    ]
+   ],
+   "look": "none"
+  },
+  {
+   "scene": "neg_gris_negro",
+   "dur": 3,
+   "prev": {
+    "scene": "muro_duotono",
+    "dur": 14,
+    "seed": 34,
+    "i0": 53,
+    "bg_s": 0.652,
+    "dark": 0.82,
+    "glitch": [
+     [
+      4,
+      10
+     ]
+    ],
+    "look": "none"
+   },
+   "prev_i": 13,
+   "look": "none"
+  },
+  {
+   "scene": "triptico",
+   "dur": 24,
+   "name": "Modelo 5.5",
+   "look": "none"
+  },
+  {
+   "scene": "caballo_hud",
+   "dur": 16,
+   "in": 1.5,
+   "look": "none"
+  },
+  {
+   "scene": "siluetas",
+   "dur": 19,
+   "in": 3.0,
+   "look": "none",
+   "tout": {
+    "type": "pixel"
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_09_computers.mp4",
+   "in": 5.0,
+   "dur": 28,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020308"
+     ],
+     [
+      0.5,
+      "#1a2c3f"
+     ],
+     [
+      1,
+      "#aa8e58"
+     ]
+    ],
+    "mix": 1
+   },
+   "fx": {
+    "gain": [
+     0.75,
+     1.2
+    ]
+   }
+  }
+ ],
+ "captions": [
+  {
+   "f": 0,
+   "w": "dos",
+   "new": true
+  },
+  {
+   "f": 4,
+   "w": "años"
+  },
+  {
+   "f": 13,
+   "w": "persiguiendo",
+   "new": true
+  },
+  {
+   "f": 21,
+   "w": "a"
+  },
+  {
+   "f": 25,
+   "w": "todos"
+  },
+  {
+   "f": 39,
+   "w": "generar",
+   "new": true
+  },
+  {
+   "f": 45,
+   "w": "imágenes"
+  },
+  {
+   "f": 64,
+   "w": "voz",
+   "new": true
+  },
+  {
+   "f": 79,
+   "w": "todo",
+   "new": true
+  },
+  {
+   "f": 86,
+   "w": "lo"
+  },
+  {
+   "f": 90,
+   "w": "que"
+  },
+  {
+   "f": 93,
+   "w": "pudiera"
+  },
+  {
+   "f": 95,
+   "w": "volverse",
+   "new": true
+  },
+  {
+   "f": 106,
+   "w": "viral"
+  },
+  {
+   "f": 111,
+   "w": "AI LAB",
+   "new": true
+  },
+  {
+   "f": 120,
+   "w": "trabajaba"
+  },
+  {
+   "f": 130,
+   "w": "callado"
+  },
+  {
+   "f": 146,
+   "w": "construyendo",
+   "new": true
+  },
+  {
+   "f": 160,
+   "w": "otra"
+  },
+  {
+   "f": 166,
+   "w": "cosa"
+  },
+  {
+   "f": 177,
+   "w": "No",
+   "new": true
+  },
+  {
+   "f": 185,
+   "w": "el"
+  },
+  {
+   "f": 190,
+   "w": "modelo"
+  },
+  {
+   "f": 205,
+   "w": "La",
+   "new": true
+  },
+  {
+   "f": 210,
+   "w": "historia"
+  },
+  {
+   "f": 218,
+   "w": "alrededor"
+  },
+  {
+   "f": 226,
+   "w": "Y",
+   "new": true
+  },
+  {
+   "f": 228,
+   "w": "mientras"
+  },
+  {
+   "f": 236,
+   "w": "todos"
+  },
+  {
+   "f": 248,
+   "w": "discuten"
+  },
+  {
+   "f": 260,
+   "w": "sobre",
+   "new": true
+  },
+  {
+   "f": 265,
+   "w": "qué"
+  },
+  {
+   "f": 270,
+   "w": "modelo"
+  },
+  {
+   "f": 279,
+   "w": "es",
+   "new": true
+  },
+  {
+   "f": 283,
+   "w": "más listo"
+  },
+  {
+   "f": 294,
+   "w": "cada",
+   "new": true,
+   "y": 0.62
+  },
+  {
+   "f": 307,
+   "w": "uno"
+  },
+  {
+   "f": 309,
+   "w": "de"
+  },
+  {
+   "f": 312,
+   "w": "ellos"
+  },
+  {
+   "f": 316,
+   "w": "va",
+   "new": true,
+   "y": 0.62
+  },
+  {
+   "f": 319,
+   "w": "hacia"
+  },
+  {
+   "f": 330,
+   "w": "el",
+   "new": true
+  },
+  {
+   "f": 332,
+   "w": "mismo"
+  },
+  {
+   "f": 346,
+   "w": "lugar"
+  },
+  {
+   "f": 353,
+   "w": "Y",
+   "new": true
+  },
+  {
+   "f": 355,
+   "w": "Y cuando",
+   "new": true
+  }
+ ]
+}
