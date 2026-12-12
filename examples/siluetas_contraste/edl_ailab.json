@@ -1,0 +1,166 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "sa_silueta_roja",
+   "dur": 144,
+   "clean": true,
+   "look": "none",
+   "src": "src/conferencista.mp4",
+   "matte": "src/conferencista_matte.mp4",
+   "in": 0.2,
+   "camara": {
+    "s": [
+     1.0,
+     1.05
+    ]
+   },
+   "rojo": "#ff7a1a",
+   "sol": {
+    "x": 0.7,
+    "y": 0.24,
+    "r": 0.15,
+    "color": "#ffb37a"
+   },
+   "patron": [
+    [
+     30,
+     "color"
+    ],
+    [
+     4,
+     "silueta"
+    ],
+    [
+     4,
+     "color"
+    ],
+    [
+     4,
+     "silueta"
+    ],
+    [
+     4,
+     "color"
+    ],
+    [
+     8,
+     "silueta",
+     {
+      "tipo": "franja",
+      "de": 0.5,
+      "a": 0.5,
+      "ancho": 0.2
+     }
+    ],
+    [
+     8,
+     "silueta",
+     {
+      "tipo": "lineal",
+      "de": 0,
+      "a": 1,
+      "ease": "out"
+     }
+    ],
+    [
+     16,
+     "silueta"
+    ],
+    [
+     4,
+     "color"
+    ],
+    [
+     4,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x": 0.5,
+      "y": 0.56,
+      "w": 0.6,
+      "h": 0.2
+     }
+    ],
+    [
+     4,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x": 0.5,
+      "y": 0.56,
+      "w": 0.9,
+      "h": 0.34
+     }
+    ],
+    [
+     6,
+     "silueta",
+     {
+      "tipo": "lineal",
+      "ang": 90,
+      "de": 0,
+      "a": 1
+     }
+    ],
+    [
+     4,
+     "color"
+    ],
+    [
+     4,
+     "silueta"
+    ],
+    [
+     4,
+     "color"
+    ],
+    [
+     36,
+     "silueta"
+    ]
+   ],
+   "banda": [
+    0.29,
+    0.71
+   ],
+   "gfx": [
+    {
+     "type": "sa_texto",
+     "text": "APRENDE",
+     "size": 0.075,
+     "weight": "Black",
+     "color": "#ffffff",
+     "x": 0.5,
+     "y": 0.2,
+     "start": 0,
+     "dur": 30,
+     "pop": 5
+    },
+    {
+     "type": "sa_texto",
+     "text": "Comenta IA y síguenos",
+     "size": 0.03,
+     "weight": "Bold",
+     "color": "#0a0a0a",
+     "caja": "#ff7a1a",
+     "x": 0.5,
+     "y": 0.8,
+     "start": 108,
+     "dur": 36,
+     "pop": 5
+    }
+   ]
+  }
+ ]
+}
