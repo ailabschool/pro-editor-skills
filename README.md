@@ -33,6 +33,39 @@ Las skills de hipercorte son solo de imagen: la voz, la música y los efectos vi
 | `references/motivacionales/` | Análisis de los 83 reels motivacionales: diagnóstico, técnicas y EDL de cada video. |
 | `examples/demo-hipercorte/` | EDL de demostración con material de dominio público y sus créditos. |
 
+## Estilos de edición por ingeniería inversa (22 skills, solo visual)
+
+Cada skill sale de medir un reel cuadro por cuadro (HyperFrames + análisis propio) y reconstruirlo con el motor `kit/proedit.py`. El análisis medido de cada referencia está en `references/<id>/`; el plugin de cada estilo, en `kit/fx/`.
+
+**Instalar:** baja el paquete de `dist/`. Si está partido en `.partNN`, únelo antes: `cat dist/NOMBRE.skill.part* > NOMBRE.skill`. En `skills/<nombre>/` solo está el `SKILL.md`; el paquete completo (kit, ejemplo y material) va en `dist/`.
+
+**Material:** los ejemplos usan solo material de dominio público o CC0 y texto propio. Algunos clips de archive.org sin licencia explícita en sus metadatos («The Grand Design», «Computer Calculator for Math and Science») quedaron fuera de los paquetes y ejemplos públicos; cada `CREDITS.md` dice cuál falta y cómo poner un clip propio.
+
+| Skill | Referencia | Qué edita |
+|---|---|---|
+| [`montaje-relleno-fractal`](skills/montaje-relleno-fractal) | DdRkI5hMu64 | Sujeto recortado (iris, silueta, manos) relleno de texturas fractales que cambian cada cuadro. |
+| [`montaje-collage-papel`](skills/montaje-collage-papel) | DfsWa0dpXb5 | Collage sobre papel crema: marcos que cambian por corte, palabra a palabra, garabatos a 12 fps. |
+| [`montaje-tipografia-gigante`](skills/montaje-tipografia-gigante) | DcGS94iz3xD | Montaje rápido en tungsteno con palabras rojas que llenan el cuadro, macros y destellos de 1 cuadro. |
+| [`montaje-cabeza-parlante-cortes`](skills/montaje-cabeza-parlante-cortes) | DbDyLzSRqMI | Video-ensayo de cabeza parlante con insertos cada 1–3 s y subtítulo de 1–3 palabras que se mueve. |
+| [`montaje-palabra-centrada-viaje`](skills/montaje-palabra-centrada-viaje) | DdNV-5dRAqI, Df_HqhsOl46 | B-roll de viaje con gancho de palabras apretadas y luego una sola palabra blanca al centro. |
+| [`montaje-tarjetas-apiladas`](skills/montaje-tarjetas-apiladas) | DfTSYM_NBV7 | Match cuts con la cara alineada y ráfaga de tarjetas que se acomodan en la pantalla. |
+| [`cinematographic-text`](skills/cinematographic-text) | DgNl2dyTFm7 | Texto tipo neón: golpes de una palabra, bloque serif + sans que se arma, subtítulo con resplandor. |
+| [`cinematic-text-behind-character`](skills/cinematic-text-behind-character) | DfFjNVpIR1A | Frase enorme detrás de la persona (MediaPipe) que parpadea de blanco a rojo. |
+| [`animacion-papel-rojo-negro`](skills/animacion-papel-rojo-negro) | Dgfh5SEx-fc | Explicativo dibujado en rojo y negro sobre papel arrugado, con trazo y letra a mano por pasos. |
+| [`montaje-biografia-texto-grande`](skills/montaje-biografia-texto-grande) | DfnpMzdP3nC | Mini-biografía 16:9 con sans negrita gigante, texto detrás del sujeto y archivo. |
+| [`tinta-particulas-tipografia`](skills/tinta-particulas-tipografia) | DdwyJtRKnIk | Blanco y negro a 18 fps con un color: fotos que se deshacen en partículas y brochazos de tinta. |
+| [`motion-tipografia-retro-editorial`](skills/motion-tipografia-retro-editorial) | Dgkd_jJS0pW | Motion typography retro: tarjetas de color plano con textura de escaneo y texto redondeado. |
+| [`montaje-documental-archivo-tipografico`](skills/montaje-documental-archivo-tipografico) | DfhzVs8q9NH, DgLsl-oOTR_ | Mini-documental de archivo de los 50–60 con virado por plano y tipografía grande. |
+| [`portal-iris-zoom`](skills/portal-iris-zoom) | DfSJ2P5hE-3 | Zoom a un ojo hasta que la pupila se vuelve una ventana a otra imagen. |
+| [`kinetic-typography-video-ensayo`](skills/kinetic-typography-video-ensayo) | DgrNN8aPHGM | Video-ensayo de noticias con tipografía cinética sobre negro y sobre metraje. |
+| [`siluetas-tipografia-experimental`](skills/siluetas-tipografia-experimental) | Dfph8HIJt_d, DXB-_QLCAEs | Siluetas y tipografía gigante con video dentro de las letras, una palabra por golpe. |
+| [`siluetas-alto-contraste`](skills/siluetas-alto-contraste) | De7QfA0T7fO, DdpGgJpO6Gs | Siluetas 1-bit con punteado y resplandor, cortes de 6–16 cuadros y variante de silueta roja. |
+| [`cinematic-journal-handwriting`](skills/cinematic-journal-handwriting) | DXFPWGTkXUW | Diario cinematográfico rojo-ámbar con una palabra roja por golpe y letra a mano. |
+| [`glitch-onirico-terminal`](skills/glitch-onirico-terminal) | DfHtML4IP_9 | Franja apaisada con estrobo de 4 Hz, fallas y texto de terminal que se escribe (aviso de fotosensibilidad). |
+| [`ensayo-visual-objetos-tipografia`](skills/ensayo-visual-objetos-tipografia) | DUpVZZSDI-L | Video-ensayo a 12 fps de objetos dibujados por código con texto enorme detrás. |
+| [`edit-motivacional-palabra-gotica`](skills/edit-motivacional-palabra-gotica) | DfuhFHFRuPM | Edit motivacional oscuro con subtítulo de frase y palabra gótica gigante por corte. |
+| [`cuaderno-mapa-mental-dibujado`](skills/cuaderno-mapa-mental-dibujado) | DeRmDLWoYI6 | Escritorio y cuaderno: frase serif detrás del lápiz, mapa mental foto a foto y hoja que se hace bola. |
+
 ## Videos motivacionales (10 skills, con sonido)
 
 Salen de la ingeniería inversa de 83 reels motivacionales, agrupados en 8 familias más un anexo de guion. Cada skill trae su plantilla por código (Python + ffmpeg), scripts de render, mezcla a −14 LUFS y QA, además de sus ejemplos visuales en `skills/<skill>/ejemplos/`. Estas skills sí incluyen la receta de sonido y usan sus propias plantillas, no `kit/proedit.py`. El análisis de cada reel (diagnóstico, técnicas con tiempos y EDL) está en [`references/motivacionales/`](references/motivacionales/README.md), y los paquetes listos para instalar, en `dist/`.
