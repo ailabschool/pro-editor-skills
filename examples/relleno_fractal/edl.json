@@ -1,0 +1,463 @@
+{
+ "w": 1620,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.4,
+  "grain": 0.02,
+  "bloom": 0.1,
+  "soft": 0.5,
+  "ca": 0,
+  "cap": 0.95
+ },
+ "shots": [
+  {
+   "scene": "rf_escena",
+   "dur": 19,
+   "fx": {
+    "gain": 0.6,
+    "dof": {
+     "strength": 0.6,
+     "axis": "x",
+     "focus": 0.45,
+     "width": 0.55
+    }
+   },
+   "fondo": {
+    "tipo": "ojo",
+    "cx": 0.45,
+    "cy": 0.53,
+    "r_iris": 0.105,
+    "pupila": 0.34,
+    "aperturas": [
+     0,
+     0,
+     0,
+     0.45,
+     1
+    ]
+   },
+   "relleno": {
+    "pluma": 1.0,
+    "escala": 1.0,
+    "modo": "reemplazar",
+    "cuadros": 1,
+    "fase": 2,
+    "limbo": {
+     "k": 0.5,
+     "px": 14
+    }
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.025
+    ],
+    "x": [
+     0,
+     -0.004
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "look": "none",
+   "finish": {
+    "contrast": 1.9,
+    "saturation": 1.12,
+    "pivot": 60,
+    "vignette": 0.7,
+    "grain": 0.025,
+    "bloom": 0.1,
+    "soft": 0.6,
+    "ca": 0,
+    "cap": 0.95
+   }
+  },
+  {
+   "scene": "rf_escena",
+   "dur": 19,
+   "fondo": {
+    "tipo": "blanco",
+    "color": "#fcfafd"
+   },
+   "sujeto": {
+    "src": "src/silueta_perfil_met430048.png",
+    "flip": true,
+    "x": [
+     0.33,
+     0.335
+    ],
+    "y": 0.7,
+    "s": 1.18,
+    "render": "negro"
+   },
+   "mascara": {
+    "modo": "umbral",
+    "thr": 110,
+    "inv": true,
+    "mayor": 1
+   },
+   "relleno": {
+    "pluma": 2.5,
+    "escala": 1.12,
+    "modo": "reemplazar",
+    "cuadros": 1,
+    "fase": 7,
+    "borde": {
+     "color": "#fcfafd",
+     "k": 0.45,
+     "px": 8
+    }
+   },
+   "look": "none",
+   "finish": {
+    "vignette": 0,
+    "grain": 0.015,
+    "bloom": 0,
+    "soft": 0.3,
+    "ca": 0,
+    "cap": 1
+   }
+  },
+  {
+   "scene": "rf_escena",
+   "dur": 18,
+   "src": "src/clip_06_office.mp4",
+   "in": 1.0,
+   "plate_cam": {
+    "s": [
+     2.4,
+     2.4
+    ],
+    "x": [
+     -0.8,
+     -0.8
+    ],
+    "y": [
+     0.32,
+     0.32
+    ]
+   },
+   "mascara": {
+    "modo": "persona",
+    "mayor": 1
+   },
+   "relleno": {
+    "pluma": 1.0,
+    "escala": 1.12,
+    "modo": "reemplazar",
+    "cuadros": 1,
+    "fase": 0
+   },
+   "look": "none",
+   "look_base": {
+    "stops": [
+     [
+      0,
+      "#120407"
+     ],
+     [
+      0.45,
+      "#5e2f3c"
+     ],
+     [
+      0.8,
+      "#b98a8a"
+     ],
+     [
+      1,
+      "#f1d6cc"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "fx": {
+    "dof": {
+     "strength": 0.6,
+     "axis": "x",
+     "focus": 0.62,
+     "width": 0.35
+    }
+   },
+   "finish": {
+    "vignette": 0.5,
+    "grain": 0.02,
+    "bloom": 0.15,
+    "soft": 0.7,
+    "ca": 0,
+    "cap": 0.92
+   }
+  },
+  {
+   "scene": "rf_escena",
+   "dur": 24,
+   "fondo": {
+    "tipo": "estrellas",
+    "cx": 0.5,
+    "cy": 0.47
+   },
+   "sujeto": {
+    "proc": "mano",
+    "copias": [
+     {
+      "x": 0.07,
+      "y": 0.82,
+      "s": 0.21,
+      "rz": -25,
+      "brazo": 3.5
+     },
+     {
+      "x": 0.84,
+      "y": 0.2,
+      "s": 0.15,
+      "rz": 195,
+      "flip": true,
+      "brazo": 3.5
+     }
+    ]
+   },
+   "relleno": {
+    "pluma": 1.0,
+    "escala": 1.12,
+    "modo": "reemplazar",
+    "cuadros": 1,
+    "fase": 0
+   },
+   "look": "none",
+   "finish": {
+    "vignette": 0.3,
+    "grain": 0.02,
+    "bloom": 0.2,
+    "soft": 0.5,
+    "ca": 0,
+    "cap": 0.95
+   }
+  },
+  {
+   "scene": "rf_escena",
+   "dur": 27,
+   "fondo": {
+    "tipo": "halo",
+    "cx": 0.49,
+    "cy": 0.5,
+    "r": 0.36
+   },
+   "sujeto": {
+    "src": "src/clip_06_office.mp4",
+    "in": 7.0,
+    "x": 0.47,
+    "y": 0.8,
+    "s": 0.78,
+    "render": "negro"
+   },
+   "mascara": {
+    "modo": "multiclase",
+    "clases": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "mayor": 1
+   },
+   "relleno": {
+    "pluma": 1.0,
+    "escala": 1.12,
+    "modo": "reemplazar",
+    "cuadros": 1,
+    "secuencia": [
+     "S",
+     "C",
+     "G",
+     "P",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "-",
+     "S",
+     "C",
+     "G",
+     "P",
+     "-",
+     "C",
+     "G",
+     "P",
+     "-",
+     "-",
+     "-",
+     "C",
+     "G",
+     "P",
+     "-",
+     "-",
+     "-"
+    ]
+   },
+   "look": "none",
+   "finish": {
+    "vignette": 0.4,
+    "grain": 0.02,
+    "bloom": 0.2,
+    "soft": 0.5,
+    "ca": 0,
+    "cap": 0.95
+   }
+  },
+  {
+   "scene": "rf_escena",
+   "dur": 1,
+   "fondo": {
+    "tipo": "campo",
+    "horizonte": 0.68,
+    "invierte": true,
+    "destello": {
+     "cx": 0.52,
+     "cy": 0.66,
+     "r": 0.1,
+     "k": 1.0
+    }
+   },
+   "sujeto": {
+    "proc": "caminante",
+    "x": 0.53,
+    "y": 0.985,
+    "s": 0.37
+   },
+   "relleno": {
+    "pluma": 1.0,
+    "escala": 1.12,
+    "modo": "reemplazar",
+    "cuadros": 1,
+    "secuencia": [
+     "-"
+    ]
+   },
+   "look": "none",
+   "clean": true
+  },
+  {
+   "scene": "rf_escena",
+   "dur": 84,
+   "fondo": {
+    "tipo": "campo",
+    "horizonte": 0.68
+   },
+   "sujeto": {
+    "proc": "caminante",
+    "x": 0.53,
+    "x_fin": 0.545,
+    "y": 0.985,
+    "y_fin": 0.95,
+    "s": 0.37,
+    "s_fin": 0.32,
+    "periodo": 26
+   },
+   "relleno": {
+    "pluma": 1.0,
+    "escala": 1.12,
+    "modo": "reemplazar",
+    "cuadros": 1,
+    "secuencia": [
+     "C",
+     "G",
+     "P",
+     "K",
+     "-",
+     "-",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "-",
+     "-",
+     "S",
+     "C",
+     "G",
+     "P",
+     "-",
+     "-",
+     "-",
+     "-",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "-",
+     "-",
+     "-",
+     "-",
+     "S",
+     "C",
+     "G",
+     "P",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "C",
+     "G",
+     "P",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "R",
+     "W",
+     "L",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ]
+   },
+   "look": "none",
+   "finish": {
+    "vignette": 0.35,
+    "grain": 0.03,
+    "bloom": 0.1,
+    "soft": 0.5,
+    "ca": 0,
+    "cap": 0.95
+   }
+  }
+ ]
+}
