@@ -1,0 +1,79 @@
+[
+ {
+  "escena": "Objetos de acompañamiento",
+  "fuente": "met",
+  "q": "teacup",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Objetos de acompañamiento",
+  "fuente": "met",
+  "q": "spoon",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Objetos de acompañamiento",
+  "fuente": "artic",
+  "q": "teapot",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Objetos de acompañamiento",
+  "fuente": "commons",
+  "q": "incategory:Spoons white background",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Objetos de acompañamiento",
+  "fuente": "commons",
+  "q": "incategory:\"Coffee cups\" white background",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Flores y hojas decorativas",
+  "fuente": "commons",
+  "q": "incategory:\"Pressed flowers\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Flores y hojas decorativas",
+  "fuente": "commons",
+  "q": "incategory:\"Botanical illustrations\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Flores y hojas decorativas",
+  "fuente": "artic",
+  "q": "botanical illustration",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Fondos y texturas",
+  "fuente": "commons",
+  "q": "incategory:\"Paper textures\" filew:>3000",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Fondos y texturas",
+  "fuente": "commons",
+  "q": "linen texture",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Recortes ya aislados",
+  "fuente": "commons",
+  "q": "isolated on white background",
+  "tipo": "imagen",
+  "n": 12
+ }
+]

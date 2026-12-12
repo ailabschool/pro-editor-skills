@@ -1,0 +1,55 @@
+{
+ "lienzo": {
+  "formato": "9:16",
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": "auto"
+ },
+ "words": "words_escalonado.json",
+ "vhs": {
+  "scanlines": 0,
+  "grano": 0.0,
+  "jitter": 0
+ },
+ "escenas": [
+  {
+   "layout": "escalonado",
+   "texto": "{g}recuerda / SIEMPRE / {g}que no / ERES | *UNA*",
+   "tam_texto": 0.09,
+   "clave": {
+    "tam": 0.16,
+    "ciclo": {
+     "variantes": [
+      "clave",
+      "serif_it",
+      "impacto",
+      "gotica",
+      "serif_it"
+     ],
+     "paso": 0.27,
+     "vueltas": 1
+    }
+   }
+  },
+  {
+   "layout": "escalonado",
+   "entrada": "corte",
+   "texto": "{g}eres / VARIAS / {g}a la vez | *TODAS.*",
+   "tam_texto": 0.09,
+   "clave": {
+    "tam": 0.16,
+    "ciclo": {
+     "variantes": [
+      "clave",
+      "serif_it",
+      "impacto",
+      "serif_it"
+     ],
+     "paso": 0.27,
+     "vueltas": 1
+    }
+   }
+  }
+ ]
+}

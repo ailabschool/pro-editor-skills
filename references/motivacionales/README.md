@@ -1,4 +1,4 @@
-# Referencias · videos motivacionales (83 reels, 8 familias + anexo de guion)
+# Referencias · videos motivacionales (84 reels, 9 familias + anexo de guion)
 
 Ingeniería inversa de 83 reels de referencia, convertida en 10 skills de edición genéricas. Cada skill trae plantilla por código, scripts y un video de prueba. Fecha: 12 dic 2026.
 
@@ -36,6 +36,7 @@ Todas las skills de formato enlazan a `guion-reels-motivacionales` en su secció
 | F7 animación ilustrada | 3 | 2 | `DeZQqdsK8ht` (de boceto a óleo): Instagram pide sesión |
 | F8 comercial de ritmo | 12 | 12 | — |
 | Anexo guion | 3 | 3 | — |
+| F9 ensayo mixed media (agregada el 12 dic 2026) | 1 (+3 de F1/F2 como referencias secundarias) | 1 | — |
 
 Los no bajados tienen su `diagnostico.md`. Para recuperarlos hay que bajarlos con sesión (`yt-dlp --cookies-from-browser`) y correr el análisis.
 
@@ -63,3 +64,7 @@ Los no bajados tienen su `diagnostico.md`. Para recuperarlos hay que bajarlos co
 - `comercial-deportivo-ritmo`: la silueta y la palabra detrás del sujeto necesitan mediapipe y un modelo que se baja con `scripts/bajar_modelo.sh`. El render 1080×1920 en CPU tarda unos 20 min.
 - `reel-simbolo-match-cut`: la plantilla ya renueva el grano cada 2 cuadros para que el archivo pese menos, pero la prueba (66 MB) se hizo antes de ese cambio.
 - Las transcripciones salen de faster-whisper `small` y pueden incluir letra de canciones. No están revisadas a mano.
+
+## Dónde conseguir material
+
+Ver [BUSQUEDA-MATERIAL.md](BUSQUEDA-MATERIAL.md) y la guía `referencias/busqueda-material.md` de cada skill.

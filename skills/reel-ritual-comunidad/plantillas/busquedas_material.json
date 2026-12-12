@@ -1,0 +1,114 @@
+[
+ {
+  "escena": "Nebulosa / campo de estrellas",
+  "fuente": "nasa",
+  "q": "nebula",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Nebulosa / campo de estrellas",
+  "fuente": "nasa",
+  "q": "nebula",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Nebulosa / campo de estrellas",
+  "fuente": "commons",
+  "q": "incategory:Nebulae",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Nebulosa / campo de estrellas",
+  "fuente": "commons",
+  "q": "incategory:\"Night sky\" stars",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Perfil humano para la figura de palabras",
+  "fuente": "commons",
+  "q": "incategory:\"Silhouette portraits\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Perfil humano para la figura de palabras",
+  "fuente": "commons",
+  "q": "profile silhouette portrait 18th century",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Perfil humano para la figura de palabras",
+  "fuente": "met",
+  "q": "silhouette portrait",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Vela / intimidad",
+  "fuente": "commons",
+  "q": "incategory:Candles dark",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Vela / intimidad",
+  "fuente": "commons",
+  "q": "candle flame",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Vela / intimidad",
+  "fuente": "commons",
+  "q": "incategory:Notebooks",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Calle mojada de noche",
+  "fuente": "commons",
+  "q": "incategory:\"Rain at night\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Calle mojada de noche",
+  "fuente": "commons",
+  "q": "incategory:\"Wet roads\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Calle mojada de noche",
+  "fuente": "commons",
+  "q": "rain night street",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Clase o grupo (ritual de estudio)",
+  "fuente": "archive",
+  "q": "(calisthenics OR exercise OR gymnastics) AND mediatype:movies AND year:[1900 TO 1950]",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Clase o grupo (ritual de estudio)",
+  "fuente": "commons",
+  "q": "incategory:Pilates",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Clase o grupo (ritual de estudio)",
+  "fuente": "commons",
+  "q": "incategory:Calisthenics",
+  "tipo": "imagen",
+  "n": 12
+ }
+]

@@ -117,6 +117,14 @@ Flujo semanal (5 minutos de trabajo humano):
 3. `bash scripts/render.sh mi_serie/episodio_015.json SENAL_015.mp4 1.0` (≈ 5–10 min en 2 núcleos).
 4. Imprime la misma frase para la tarjetita (variante B) y graba 6 s en el lugar; `titulo_serie.py clip.mp4 tarjeta_015.mp4 --linea1 "Señal" --linea2 "de la semana" --numero 15 --usuario "@tucuenta"`.
 
+## Material: dónde buscarlo
+
+En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está qué tipo de imagen, pintura o video pide cada escena de este formato, las búsquedas listas para Wikimedia Commons, Internet Archive, Art Institute, The Met, NASA, Library of Congress, Openverse y Flickr Commons, un prompt para que un agente haga la búsqueda y las reglas de licencia. Para correr todas las búsquedas de un jalón y elegir en una hoja de contacto:
+
+```bash
+python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
+```
+
 ## Lista de verificación final
 
 - [ ] Cabecera con nombre de serie y número legible en el cuadro 0; número correcto según `serie.csv`.

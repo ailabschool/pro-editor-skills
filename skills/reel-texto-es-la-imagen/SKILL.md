@@ -104,6 +104,14 @@ El esquema completo del JSON está en `referencias/esquema.md`. Lo esencial:
 - Con voz: la voz manda; música −16 dB bajo la voz con ducking (`mezcla.py --voz`). Pausa de 0.3–0.6 s antes de cada palabra clave para el corte a imagen. Los «tics» suaves por palabra (`--tics words.json`) son opcionales y sirven de marcador cuando aún no hay voz.
 - Mezcla final: `loudnorm` en dos pasadas a −14 LUFS integrados, limitador con sobremuestreo x4 y pico ≤ −1 dBTP (el script apunta a −1.5 antes del AAC). AAC 192 kbps, 48 kHz.
 
+## Material: dónde buscarlo
+
+En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está qué tipo de imagen, pintura o video pide cada escena de este formato, las búsquedas listas para Wikimedia Commons, Internet Archive, Art Institute, The Met, NASA, Library of Congress, Openverse y Flickr Commons, un prompt para que un agente haga la búsqueda y las reglas de licencia. Para correr todas las búsquedas de un jalón y elegir en una hoja de contacto:
+
+```bash
+python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
+```
+
 ## Lista de verificación final
 
 - [ ] Cuadro 0 con texto; gancho legible en 3 s sin sonido.

@@ -1,0 +1,86 @@
+[
+ {
+  "escena": "Momentos de verano / viaje",
+  "fuente": "archive",
+  "q": "collection:home_movies AND (beach OR swimming OR pool)",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Momentos de verano / viaje",
+  "fuente": "archive",
+  "q": "collection:home_movies AND (vacation OR trip OR train)",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Celebraciones",
+  "fuente": "archive",
+  "q": "collection:home_movies AND (birthday OR party OR wedding)",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Celebraciones",
+  "fuente": "commons",
+  "q": "incategory:Weddings 1950s",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Amigos / grupo",
+  "fuente": "commons",
+  "q": "incategory:Friends",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Amigos / grupo",
+  "fuente": "commons",
+  "q": "incategory:Picnics",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Amigos / grupo",
+  "fuente": "loc",
+  "q": "friends laughing",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Días lentos",
+  "fuente": "commons",
+  "q": "incategory:Cafés interior",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Días lentos",
+  "fuente": "commons",
+  "q": "incategory:Reading",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Días lentos",
+  "fuente": "commons",
+  "q": "coffee cup window rain",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Fotos de época para el recap",
+  "fuente": "commons",
+  "q": "incategory:\"Nationaal Archief\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Fotos de época para el recap",
+  "fuente": "loc",
+  "q": "farm security administration kitchen",
+  "tipo": "imagen",
+  "n": 12
+ }
+]

@@ -105,6 +105,14 @@ Claves del JSON:
 
 Rendimiento medido: 12.5 s a 1080×1920 ≈ 2.5–3 min en 2 núcleos (imágenes de 1400×2400).
 
+## Material: dónde buscarlo
+
+En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está qué tipo de imagen, pintura o video pide cada escena de este formato, las búsquedas listas para Wikimedia Commons, Internet Archive, Art Institute, The Met, NASA, Library of Congress, Openverse y Flickr Commons, un prompt para que un agente haga la búsqueda y las reglas de licencia. Para correr todas las búsquedas de un jalón y elegir en una hoja de contacto:
+
+```bash
+python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
+```
+
 ## Lista de verificación final
 - [ ] `hoja_alineacion.jpg`: en todos los planos el círculo verde del ancla coincide con el símbolo (si uno falla, corrige el método o escribe `alineacion.json`).
 - [ ] La línea del hilo no salta más de ±1 % de alto entre planos; ningún plano tiene el hilo cortado o fuera del ancla.

@@ -1,0 +1,93 @@
+[
+ {
+  "escena": "Boceto / trazo",
+  "fuente": "commons",
+  "q": "incategory:Sketches figure",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Boceto / trazo",
+  "fuente": "artic",
+  "q": "sketch figure study",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Boceto / trazo",
+  "fuente": "met",
+  "q": "drawing study",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Óleo con empaste",
+  "fuente": "commons",
+  "q": "incategory:Impasto",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Óleo con empaste",
+  "fuente": "commons",
+  "q": "Van Gogh brushstrokes detail",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Óleo con empaste",
+  "fuente": "artic",
+  "q": "Van Gogh",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Nocturno / colina de noche",
+  "fuente": "commons",
+  "q": "incategory:\"Nocturnes (paintings)\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Nocturno / colina de noche",
+  "fuente": "commons",
+  "q": "incategory:\"Paintings by Arkhip Kuindzhi\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Nocturno / colina de noche",
+  "fuente": "artic",
+  "q": "moonlight night",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Animación dibujada a mano de época",
+  "fuente": "archive",
+  "q": "(Fantasmagorie OR \"Gertie the Dinosaur\" OR \"Winsor McCay\") AND mediatype:movies",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Animación dibujada a mano de época",
+  "fuente": "commons",
+  "q": "incategory:\"Gertie the Dinosaur\"",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Texturas de soporte",
+  "fuente": "commons",
+  "q": "incategory:\"Paper textures\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Texturas de soporte",
+  "fuente": "commons",
+  "q": "canvas texture",
+  "tipo": "imagen",
+  "n": 12
+ }
+]

@@ -104,6 +104,14 @@ Claves del JSON: `draw_fps`, `grano`, `vineta`, `papel`; en `colina_nocturna`: `
 
 Para usar **una imagen propia** como objetivo del óleo (foto, render, ilustración libre), sustituye `Paisaje.objetivo()` por la imagen cargada a 1080×1920 (float 0–1); el resto del bloque funciona igual. El personaje luminoso necesita un camino: define `self.camino` con puntos en pantalla.
 
+## Material: dónde buscarlo
+
+En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está qué tipo de imagen, pintura o video pide cada escena de este formato, las búsquedas listas para Wikimedia Commons, Internet Archive, Art Institute, The Met, NASA, Library of Congress, Openverse y Flickr Commons, un prompt para que un agente haga la búsqueda y las reglas de licencia. Para correr todas las búsquedas de un jalón y elegir en una hoja de contacto:
+
+```bash
+python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
+```
+
 ## Lista de verificación final
 
 - [ ] Primera palabra legible antes de 0.5 s y la primera línea dibujándose en el cuadro 0.

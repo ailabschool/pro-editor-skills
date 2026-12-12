@@ -1,0 +1,72 @@
+[
+ {
+  "escena": "Plano fijo con sujeto que actúa",
+  "fuente": "archive",
+  "q": "collection:home_movies AND (sidewalk OR street OR wall OR doorway)",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Plano fijo con sujeto que actúa",
+  "fuente": "archive",
+  "q": "collection:prelinger AND subject:(pedestrians OR streets)",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Plano fijo con sujeto que actúa",
+  "fuente": "commons",
+  "q": "Lumière film street",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Plano fijo con sujeto que actúa",
+  "fuente": "commons",
+  "q": "man walking past wall",
+  "tipo": "video",
+  "n": 12
+ },
+ {
+  "escena": "Fondo fijo para componer tu propio sujeto",
+  "fuente": "commons",
+  "q": "incategory:\"Brick walls\" sunlight shadow filew:>3000",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Fondo fijo para componer tu propio sujeto",
+  "fuente": "commons",
+  "q": "incategory:Facades doorway shadow filew:>3000",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Fondo fijo para componer tu propio sujeto",
+  "fuente": "commons",
+  "q": "sunlit wall long shadow",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Fondo fijo para componer tu propio sujeto",
+  "fuente": "loc",
+  "q": "street corner wall shadow",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Variante silueta sobre color",
+  "fuente": "commons",
+  "q": "incategory:\"Silhouettes of people\"",
+  "tipo": "imagen",
+  "n": 12
+ },
+ {
+  "escena": "Variante silueta sobre color",
+  "fuente": "commons",
+  "q": "silhouette person backlit jumping",
+  "tipo": "imagen",
+  "n": 12
+ }
+]

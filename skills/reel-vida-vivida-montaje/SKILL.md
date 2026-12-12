@@ -147,6 +147,14 @@ Editar sin tocar código: todo va en el JSON. Para un estilo nuevo, copia un blo
 
 Tiempo de render en 2 núcleos sin GPU: ~4–5 s de CPU por segundo de video a 1080×1920 (17.5 s de reel = 78 s de CPU, ~4 min de reloj con la máquina compartida); `--previa` ≈ 4× más rápido.
 
+## Material: dónde buscarlo
+
+En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está qué tipo de imagen, pintura o video pide cada escena de este formato, las búsquedas listas para Wikimedia Commons, Internet Archive, Art Institute, The Met, NASA, Library of Congress, Openverse y Flickr Commons, un prompt para que un agente haga la búsqueda y las reglas de licencia. Para correr todas las búsquedas de un jalón y elegir en una hoja de contacto:
+
+```bash
+python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
+```
+
 ## Lista de verificación final
 
 - [ ] `qa.py` sin fallas: 1080×1920, 30 fps, −14 ±1 LUFS, pico ≤ −1 dBTP.

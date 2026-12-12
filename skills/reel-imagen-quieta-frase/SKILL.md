@@ -163,6 +163,14 @@ Proyecto mínimo:
 - Para metraje real con look de película: `grade_video.py clip.mp4 clip_s8.mp4 --look super8` y luego úsalo como `fuente`.
 - Rendimiento: ~0.15–0.5 s por cuadro a 1080×1920 en 2 núcleos; usa `--borrador` mientras iteras y `nice -n 10` en máquinas compartidas.
 
+## Material: dónde buscarlo
+
+En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está qué tipo de imagen, pintura o video pide cada escena de este formato, las búsquedas listas para Wikimedia Commons, Internet Archive, Art Institute, The Met, NASA, Library of Congress, Openverse y Flickr Commons, un prompt para que un agente haga la búsqueda y las reglas de licencia. Para correr todas las búsquedas de un jalón y elegir en una hoja de contacto:
+
+```bash
+python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
+```
+
 ## Lista de verificación final
 
 - [ ] La frase se lee completa en el cuadro 0 (o la primera palabra, si es palabra-por-palabra) y cabe en ≤ 7 palabras visibles en los primeros 2 s.

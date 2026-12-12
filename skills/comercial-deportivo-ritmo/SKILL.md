@@ -138,6 +138,14 @@ Estilos de texto: `recurrente`, `titulo_detras` (con `y: "auto"` busca la altura
 
 Nunca uses canciones comerciales ni discursos de terceros (las referencias los usan; tú no).
 
+## Material: dónde buscarlo
+
+En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está qué tipo de imagen, pintura o video pide cada escena de este formato, las búsquedas listas para Wikimedia Commons, Internet Archive, Art Institute, The Met, NASA, Library of Congress, Openverse y Flickr Commons, un prompt para que un agente haga la búsqueda y las reglas de licencia. Para correr todas las búsquedas de un jalón y elegir en una hoja de contacto:
+
+```bash
+python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
+```
+
 ## Lista de verificación final
 
 - [ ] Primer sonido antes de la primera imagen reveladora; primer corte antes de 1.2 s.

@@ -166,6 +166,14 @@ Variante silueta (lo que enseña el tutorial F1, en este orden):
 7. A uno de los trozos: Filtros → «Negativo». El último golpe va sin máscara (cuadro completo).
 Orden de capas de abajo arriba: clip natural · color · silueta negra · trozos enmascarados.
 
+## Material: dónde buscarlo
+
+En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está qué tipo de imagen, pintura o video pide cada escena de este formato, las búsquedas listas para Wikimedia Commons, Internet Archive, Art Institute, The Met, NASA, Library of Congress, Openverse y Flickr Commons, un prompt para que un agente haga la búsqueda y las reglas de licencia. Para correr todas las búsquedas de un jalón y elegir en una hoja de contacto:
+
+```bash
+python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
+```
+
 ## Lista de verificación final
 
 - [ ] El texto está en el cuadro 0 y cada cambio cae en un pulso (revisa `_tiempos.json` y escucha los clics).
