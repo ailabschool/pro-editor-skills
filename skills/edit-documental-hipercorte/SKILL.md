@@ -1,0 +1,75 @@
+---
+name: edit-documental-hipercorte
+description: Úsala para producir o rehacer por código un video en estilo «documental de hipercorte» (referencia DgseSddIpQy) — archivo y stock en cortes de medio segundo, subtítulo mínimo al centro que se arma palabra por palabra, acentos de un cuadro, retícula de losetas, duotono azul petróleo y crema — de guion a MP4 con el kit proedit.
+---
+
+# Edit documental de hipercorte
+
+Estilo medido en un reel 16:9 de 75.7 s a 24 fps (137 planos contando ráfagas e inserciones; mediana 12 cuadros, 16 sin inserciones; blanco + negativo 9 veces, uno cada ~7 s). Solo lo visual: la voz y el sonido llegan hechos o se hacen con otras skills.
+
+Carga también, según haga falta: `subtitulo-acumulativo-centrado`, `transiciones-de-impacto`, `look-duotono-por-plano`, `camara-virtual-y-tarjetas`, `graficos-contador-marca-datos`. Análisis completo: `references/DgseSddIpQy/SINTESIS.md`.
+
+## La gramática en 12 reglas
+
+1. **Corte seco siempre.** Plano típico 12–16 cuadros (0.5–0.7 s). Corridas rápidas de 5–9 cuadros. Un plano largo (25–50 cuadros) cada ~10 s, y ese plano se mueve.
+2. **Una imagen por idea de la voz.** Cada sustantivo o verbo fuerte tiene su plano literal: «millón» → billete, «el mundo» → Tierra.
+3. **Subtítulo mínimo**: una línea al centro, 1–4 palabras, aparece palabra por palabra sin animación, en posiciones finales.
+4. **Cada frase nueva arranca en un corte o en un recurso** (±1 cuadro).
+5. **Un recurso cada 1.5–3 s**: blanco + negativo, negativo, losetas, empuje, pixelado, tarjeta, ráfaga. Nunca el mismo dos veces seguidas.
+6. **El video real no se mueve**; se mueven fotos, capturas y gráficos.
+7. **Color por plano** sobre base azul petróleo/crema, negros aplastados, luces topadas, viñeta fuerte, casi sin grano.
+8. **Respiro antes del golpe**: 20 cuadros oscuros y quietos antes de un empuje; tarjeta negra de 26 cuadros para la frase clave.
+9. **Números y fechas son tipografía gigante** (contador al 27 % del alto, tablero de fechas al 60 %).
+10. **Las capturas de pantalla van inclinadas**, con foco selectivo, y la cámara empuja hacia la que importa.
+11. **Una sola línea de énfasis** por video: crece 1 → 1.62× sobre negro y se suelta con blanco + negativo.
+12. **Cierre**: plano largo (40 cuadros) con la llamada a la acción, baja de luz, la marca entra cruzando un corte y todo funde a negro.
+
+## Curva de ritmo (plantilla de 60–75 s)
+
+| Tramo | Qué pasa | Planos |
+|---|---|---|
+| 0–3 s | Gancho: tarjeta luminosa que crece + título a la izquierda, luego zambullida y contador | 2–3 largos |
+| 3–8 s | Planteamiento: tarjetas inclinadas, captura a pantalla completa, fechas gigantes, marca que se arma | 17–40 cuadros con acentos de 1 cuadro |
+| 8–13 s | Aceleración: corrida de 6–9 cuadros → respiro oscuro → empuje → ráfaga de 16 cuadros | muy cortos |
+| 13–30 s | Desarrollo: grupos de «gráfico → rostro 25 cuadros → 3–4 cortes de 7–13» | medios |
+| 30–45 s | Piezas grandes: muro de tarjetas, muro duotono, marcas apiladas, siluetas | uno de 50 cuadros |
+| 45–60 s | Contraste: pantalla partida, billetes a pasos, título de una palabra, círculos | 16 de mediana |
+| 60–70 s | Remate: inserciones de 1–2 cuadros, trío de 8 cuadros, tarjeta negra de énfasis, HUD con subcortes, tablero | parar y soltar |
+| final | Llamada a la acción 40 cuadros + cierre de marca | lento |
+
+Para piezas de 20–30 s usa gancho, aceleración, una pieza grande, énfasis y cierre.
+
+## Flujo de trabajo
+
+1. **Guion a frases**: parte el texto en frases de 1–4 palabras. Marca la frase clave (énfasis) y la llamada a la acción.
+2. **Tiempos**: con voz, alinea palabras y pásalas a cuadros. Sin voz, 5–8 cuadros por palabra y 2–4 de aire entre frases.
+3. **Lista de planos**: una fila por idea — material literal, duración, look, cámara, recurso de entrada. Revisa contra las reglas 1, 5 y 8.
+4. **Material**: stock o archivo con licencia clara (ver `public-domain-footage-sourcing`, `material-real-video`). Mínimo 720p; lo de archivo a 480p solo en planos cortos o en tarjetas.
+5. **EDL**: escribe un `build_edl.py` como el de `examples/demo-hipercorte` (los subtítulos se anclan al plano donde arrancan). Referencia en `kit/EDL.md`.
+6. **Revisión rápida**: `--sheet` cada 4 cuadros y `--still` de 8 cuadros clave. Corrige antes de renderizar.
+7. **Render**: `python3 kit/proedit.py edl.json salida.mp4`. Monta el audio aparte con ffmpeg.
+8. **Control de calidad** (abajo) y entrega.
+
+## Control de calidad
+
+| Revisa | Cómo | Debe dar |
+|---|---|---|
+| Ritmo | Lista de `dur` del EDL | Mediana 12–16; ningún plano fijo de más de 30 sin moverse |
+| Recursos | Cuenta acentos y transiciones | Uno cada 36–72 cuadros, sin repetir consecutivos |
+| Subtítulo | Hoja de contacto | ≤4 palabras, la primera palabra no se mueve al llegar las demás |
+| Arranque de frase | Compara `f` de cada `new` con los inicios de plano | Coincide ±1 cuadro en la mayoría |
+| Color | 8 cuadros a tamaño real | Negros casi puros, material sin blancos quemados, viñeta visible |
+| Material real | Mira los planos de video | Sin zoom ni paneo añadidos |
+| Vertical | Si es 9:16, `caption_style.size` 0.036 y títulos a la mitad | Nada se sale del cuadro |
+
+## Adaptación a AI Lab School
+
+- Tipografía Montserrat; marca en naranja, negro y blanco: usa look `ailab` en planos de acento y naranja `#ff7a1a` en puntos, barras y cierre.
+- El título en pantalla va solo en el gancho.
+- Llamada a la acción: comentar y seguir la cuenta.
+- Sin golpes de zoom repetidos: el empuje exponencial se usa 1–2 veces por video.
+- Noticias y tendencias: material real de la noticia en las tarjetas inclinadas y cifras como contador o barras.
+
+## Lo que no se copia
+
+Personas, marcas, logotipos, textos y el material del video de referencia. Se reutiliza la gramática: ritmo, recursos, tamaños, curvas y paleta.
