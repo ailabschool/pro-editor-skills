@@ -1,0 +1,1212 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "finish": {
+  "vignette": 0.55,
+  "grain": 0.05,
+  "bloom": 0.18,
+  "soft": 0.45,
+  "ca": 0.0012,
+  "cap": 1.0,
+  "contrast": 1.0,
+  "saturation": 0.8
+ },
+ "shots": [
+  {
+   "src": "src/mano_escribe.mp4",
+   "in": 0.4,
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020000"
+     ],
+     [
+      0.3,
+      "#1c0200"
+     ],
+     [
+      0.6,
+      "#5c0d02"
+     ],
+     [
+      0.85,
+      "#a8300f"
+     ],
+     [
+      1,
+      "#e8d3bf"
+     ]
+    ],
+    "gamma": 1.5
+   },
+   "cam": {
+    "s": [
+     1.5,
+     2.2
+    ],
+    "rz": [
+     -18,
+     -10
+    ]
+   },
+   "fx": {
+    "zblur": [
+     0.05,
+     0.22
+    ]
+   },
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "scene": "jw_hojas",
+   "dur": 8,
+   "papel": "#d9952e",
+   "tinta": "#3a1c04",
+   "renglon": 0.2,
+   "fuente": "mano",
+   "por": 2,
+   "cuadricula": false,
+   "fringe": 0,
+   "semilla": 4,
+   "zoom": [
+    1.6,
+    1.75
+   ],
+   "giro": [
+    -24,
+    -20
+   ],
+   "foco": 1.6,
+   "foco_ancho": 0.12,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060200"
+     ],
+     [
+      0.3,
+      "#3a1300"
+     ],
+     [
+      0.55,
+      "#8a4203"
+     ],
+     [
+      0.8,
+      "#c98016"
+     ],
+     [
+      1,
+      "#f2bc4c"
+     ]
+    ],
+    "gamma": 1.2
+   },
+   "fx": {
+    "gain": [
+     1.25,
+     1.25
+    ]
+   },
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "color": "#0b0706",
+   "dur": 2,
+   "post": []
+  },
+  {
+   "scene": "jw_hojas",
+   "dur": 6,
+   "papel": "#d9952e",
+   "tinta": "#3a1c04",
+   "renglon": 0.034,
+   "fuente": "rapida",
+   "por": 7,
+   "cuadricula": false,
+   "fringe": 0,
+   "semilla": 2,
+   "zoom": [
+    1.0,
+    1.02
+   ],
+   "foco": 0.2,
+   "fx": {
+    "gain": [
+     0.85,
+     0.7
+    ]
+   },
+   "gfx": [
+    {
+     "type": "jw_garabatos",
+     "start": 3,
+     "gordo": true,
+     "n": 4,
+     "grosor": 3,
+     "opacity": 1,
+     "region": [
+      0.3,
+      0.25,
+      0.7,
+      0.75
+     ],
+     "seed": 7
+    }
+   ],
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "scene": "jw_cuaderno",
+   "dur": 126,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "destello": 2,
+   "fondo": [
+    "#a42606",
+    "#6c1202"
+   ],
+   "gfx": [
+    {
+     "type": "jw_garabatos",
+     "start": 0,
+     "dur": 4,
+     "gordo": true,
+     "n": 4,
+     "grosor": 3,
+     "opacity": 0.9,
+     "region": [
+      0.25,
+      0.2,
+      0.75,
+      0.8
+     ],
+     "seed": 3
+    },
+    {
+     "type": "jw_garabatos",
+     "start": 4,
+     "dur": 26,
+     "n": 3,
+     "grosor": 1,
+     "opacity": 0.75,
+     "region": [
+      0.1,
+      0.3,
+      0.85,
+      0.62
+     ],
+     "seed": 5
+    },
+    {
+     "type": "jw_manuscrita",
+     "texto": "este es mi diario",
+     "fuente": "mano",
+     "alto": 0.054,
+     "grosor": 1,
+     "x": 0.5,
+     "y": 0.338,
+     "inicio": 0,
+     "start": 29,
+     "dur": 49,
+     "vel": 22,
+     "garabato": 2,
+     "fade_out": 6
+    },
+    {
+     "type": "jw_palabra",
+     "modo": "acumula",
+     "start": 88,
+     "dur": 36,
+     "color": "#ffffff",
+     "cap": 0.024,
+     "y": 0.666,
+     "halo": 0.2,
+     "palabras": [
+      [
+       0,
+       "LO"
+      ],
+      [
+       10,
+       "ESCRIBO"
+      ],
+      [
+       18,
+       "CADA"
+      ],
+      [
+       25,
+       "DÍA"
+      ]
+     ]
+    }
+   ],
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "src": "src/alumna_clase.mp4",
+   "in": 0.3,
+   "dur": 42,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.35,
+      "#252c38"
+     ],
+     [
+      0.7,
+      "#8b8f96"
+     ],
+     [
+      1,
+      "#e4e1da"
+     ]
+    ],
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.32
+    ],
+    "y": [
+     0.04,
+     0.04
+    ]
+   },
+   "gfx": [
+    {
+     "type": "jw_palabra",
+     "color": "#f3380b",
+     "palabras": [
+      [
+       0,
+       "DUDAS"
+      ]
+     ]
+    }
+   ],
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "src": "src/mano_escribe.mp4",
+   "in": 1.2,
+   "speed": 0.6,
+   "dur": 37,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060200"
+     ],
+     [
+      0.3,
+      "#3a1300"
+     ],
+     [
+      0.55,
+      "#8a4203"
+     ],
+     [
+      0.8,
+      "#c98016"
+     ],
+     [
+      1,
+      "#f2bc4c"
+     ]
+    ],
+    "gamma": 1.2
+   },
+   "cam": {
+    "s": [
+     1.5,
+     1.56
+    ],
+    "x": [
+     0.06,
+     0.06
+    ]
+   },
+   "fx": {
+    "dof": {
+     "strength": 1.2,
+     "focus": 0.5,
+     "width": 0.3
+    }
+   },
+   "gfx": [
+    {
+     "type": "jw_palabra",
+     "color": "#f3380b",
+     "palabras": [
+      [
+       0,
+       "PRISA"
+      ]
+     ]
+    }
+   ],
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "color": "#070605",
+   "dur": 4,
+   "post": [],
+   "gfx": [
+    {
+     "type": "jw_palabra",
+     "color": "#f3380b",
+     "palabras": [
+      [
+       0,
+       "IDEAS"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/teclas.mp4",
+   "in": 0.3,
+   "dur": 30,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050202"
+     ],
+     [
+      0.35,
+      "#3a1d14"
+     ],
+     [
+      0.7,
+      "#b58a6c"
+     ],
+     [
+      1,
+      "#fbe9d2"
+     ]
+    ],
+    "gamma": 1.2
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.34
+    ]
+   },
+   "gfx": [
+    {
+     "type": "jw_palabra",
+     "color": "#f3380b",
+     "palabras": [
+      [
+       0,
+       "IDEAS"
+      ]
+     ]
+    }
+   ],
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "src": "src/manos_cheque.mp4",
+   "in": 2.0,
+   "dur": 39,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020000"
+     ],
+     [
+      0.3,
+      "#1c0200"
+     ],
+     [
+      0.6,
+      "#5c0d02"
+     ],
+     [
+      0.85,
+      "#a8300f"
+     ],
+     [
+      1,
+      "#e8d3bf"
+     ]
+    ],
+    "gamma": 1.5
+   },
+   "cam": {
+    "s": [
+     1.45,
+     1.5
+    ]
+   },
+   "gfx": [
+    {
+     "type": "jw_palabra",
+     "color": "#f3380b",
+     "palabras": [
+      [
+       0,
+       "GANAS"
+      ]
+     ]
+    }
+   ],
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "scene": "jw_hojas",
+   "dur": 9,
+   "papel": "#c08a5e",
+   "tinta": "#1e0c06",
+   "renglon": 0.085,
+   "fuente": "mano",
+   "por": 3,
+   "fringe": 4,
+   "semilla": 11,
+   "zoom": [
+    1.3,
+    1.3
+   ],
+   "pan_y": [
+    -0.5,
+    0.1
+   ],
+   "latigo": [
+    150,
+    30
+   ],
+   "latigo_ang": 90,
+   "foco": 0.3,
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "scene": "jw_hojas",
+   "dur": 4,
+   "papel": "#c08a5e",
+   "tinta": "#1e0c06",
+   "renglon": 0.085,
+   "fuente": "mano",
+   "por": 3,
+   "fringe": 4,
+   "semilla": 11,
+   "zoom": [
+    1.3,
+    1.3
+   ],
+   "pan_y": [
+    0.1,
+    0.12
+   ],
+   "pan_x": [
+    -0.1,
+    -0.1
+   ],
+   "foco": 0.5,
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "scene": "jw_hojas",
+   "dur": 2,
+   "papel": "#c08a5e",
+   "tinta": "#1e0c06",
+   "renglon": 0.085,
+   "fuente": "mano",
+   "por": 3,
+   "fringe": 4,
+   "semilla": 12,
+   "zoom": [
+    1.3,
+    1.3
+   ],
+   "pan_x": [
+    -0.3,
+    0.3
+   ],
+   "latigo": [
+    120,
+    120
+   ],
+   "latigo_ang": 0,
+   "foco": 0.3,
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "scene": "jw_hojas",
+   "papel": "#c08a5e",
+   "tinta": "#1e0c06",
+   "renglon": 0.085,
+   "fuente": "mano",
+   "por": 3,
+   "fringe": 4,
+   "semilla": 13,
+   "texto": [
+    "lo que",
+    "ya entendí",
+    "Aprender.",
+    "se vuelve",
+    "mío."
+   ],
+   "zoom": [
+    1.28,
+    1.32
+   ],
+   "giro": [
+    -3,
+    -3
+   ],
+   "foco": 0.9,
+   "foco_ancho": 0.34,
+   "dur": 19,
+   "latigo": [
+    40,
+    0
+   ],
+   "latigo_ang": 0,
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "src": "src/pizarron.mp4",
+   "in": 0.5,
+   "speed": 0.5,
+   "dur": 100,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030000"
+     ],
+     [
+      0.22,
+      "#2a0400"
+     ],
+     [
+      0.5,
+      "#8a1602"
+     ],
+     [
+      0.78,
+      "#cf3a0a"
+     ],
+     [
+      1,
+      "#f08a45"
+     ]
+    ],
+    "gamma": 1.25
+   },
+   "cam": {
+    "s": [
+     1.2,
+     1.26
+    ]
+   },
+   "gfx": [
+    {
+     "type": "jw_residuo",
+     "hoja": {
+      "papel": "#c08a5e",
+      "tinta": "#1e0c06",
+      "renglon": 0.085,
+      "fuente": "mano",
+      "por": 3,
+      "fringe": 4,
+      "semilla": 13,
+      "texto": [
+       "lo que",
+       "ya entendí",
+       "Aprender.",
+       "se vuelve",
+       "mío."
+      ],
+      "zoom": [
+       1.28,
+       1.32
+      ],
+      "giro": [
+       -3,
+       -3
+      ],
+      "foco": 0.9,
+      "foco_ancho": 0.34,
+      "dur": 19
+     },
+     "frames": 12
+    },
+    {
+     "type": "jw_columna",
+     "palabras": [
+      "ES",
+      "LA",
+      "FORMA",
+      "MÁS",
+      "CLARA",
+      "DE",
+      "PENSAR"
+     ],
+     "entradas": [
+      33,
+      39,
+      45,
+      52,
+      62,
+      73,
+      79
+     ]
+    }
+   ],
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "scene": "jw_hojas",
+   "dur": 6,
+   "papel": "#b9a37c",
+   "tinta": "#1e0c06",
+   "renglon": 0.085,
+   "fuente": "mano",
+   "por": 3,
+   "fringe": 4,
+   "semilla": 21,
+   "zoom": [
+    1.8,
+    1.8
+   ],
+   "giro": [
+    -35,
+    -35
+   ],
+   "pan_x": [
+    -0.3,
+    0.3
+   ],
+   "latigo": [
+    160,
+    160
+   ],
+   "latigo_ang": 35,
+   "foco": 0.2,
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "src": "src/mano_escribe.mp4",
+   "in": 2.2,
+   "dur": 10,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060200"
+     ],
+     [
+      0.3,
+      "#3a1300"
+     ],
+     [
+      0.55,
+      "#8a4203"
+     ],
+     [
+      0.8,
+      "#c98016"
+     ],
+     [
+      1,
+      "#f2bc4c"
+     ]
+    ],
+    "gamma": 1.2
+   },
+   "cam": {
+    "s": [
+     1.7,
+     1.74
+    ],
+    "x": [
+     0.08,
+     0.08
+    ]
+   },
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "scene": "jw_hojas",
+   "dur": 4,
+   "papel": "#b8b2a8",
+   "tinta": "#22262c",
+   "renglon": 0.11,
+   "fuente": "firma",
+   "por": 2,
+   "fringe": 4,
+   "semilla": 22,
+   "zoom": [
+    1.5,
+    1.5
+   ],
+   "giro": [
+    8,
+    8
+   ],
+   "latigo": [
+    60,
+    0
+   ],
+   "latigo_ang": 20,
+   "foco": 0.3,
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "scene": "jw_hojas",
+   "dur": 9,
+   "papel": "#d9952e",
+   "tinta": "#3a1c04",
+   "renglon": 0.3,
+   "fuente": "mano",
+   "por": 1,
+   "cuadricula": false,
+   "fringe": 0,
+   "semilla": 23,
+   "zoom": [
+    2.2,
+    2.3
+   ],
+   "giro": [
+    70,
+    74
+   ],
+   "foco": 2.2,
+   "foco_ancho": 0.05,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060200"
+     ],
+     [
+      0.3,
+      "#3a1300"
+     ],
+     [
+      0.55,
+      "#8a4203"
+     ],
+     [
+      0.8,
+      "#c98016"
+     ],
+     [
+      1,
+      "#f2bc4c"
+     ]
+    ],
+    "gamma": 1.2
+   },
+   "fx": {
+    "gain": [
+     1.3,
+     1.3
+    ]
+   },
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "scene": "jw_negro",
+   "dur": 76,
+   "post": [],
+   "gfx": [
+    {
+     "type": "jw_firma",
+     "texto": "Constancia",
+     "alto": 0.105,
+     "y": 0.47,
+     "dur": 55,
+     "acento": "#e0141c"
+    },
+    {
+     "type": "jw_garabatos",
+     "start": 4,
+     "dur": 50,
+     "n": 2,
+     "opacity": 0.45,
+     "region": [
+      0.08,
+      0.25,
+      0.9,
+      0.78
+     ],
+     "seed": 9
+    },
+    {
+     "type": "jw_manuscrita",
+     "texto": "me dio voz",
+     "modo": "reemplaza",
+     "fuente": "mano",
+     "alto": 0.05,
+     "grosor": 1,
+     "y": 0.5,
+     "start": 55,
+     "dur": 20,
+     "vel": 30,
+     "garabato": 2,
+     "pausa": 2,
+     "garabato_h": 1.2
+    },
+    {
+     "type": "jw_garabatos",
+     "start": 55,
+     "dur": 20,
+     "n": 2,
+     "opacity": 0.5,
+     "color": "#e0141c",
+     "region": [
+      0.3,
+      0.5,
+      0.7,
+      0.8
+     ],
+     "seed": 2
+    },
+    {
+     "type": "jw_garabatos",
+     "start": 75,
+     "dur": 1,
+     "gordo": true,
+     "n": 2,
+     "grosor": 2,
+     "opacity": 0.9,
+     "region": [
+      0.4,
+      0.4,
+      0.6,
+      0.5
+     ],
+     "seed": 4
+    }
+   ]
+  },
+  {
+   "scene": "jw_barras",
+   "dur": 4,
+   "colores": [
+    "#1b222b",
+    "#2b3440",
+    "#0b0d10",
+    "#39424e"
+   ],
+   "vel": 90,
+   "post": [
+    {
+     "type": "jw_falla",
+     "start": 2,
+     "dur": 2,
+     "sec": [
+      "rojo",
+      "estirado"
+     ]
+    }
+   ],
+   "gfx": [
+    {
+     "type": "jw_manuscrita",
+     "texto": "Claridad",
+     "fuente": "mano",
+     "alto": 0.085,
+     "grosor": 1,
+     "y": 0.52,
+     "garabato": 0,
+     "vel": 400,
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "scene": "jw_barras",
+   "dur": 22,
+   "vel": 75,
+   "semilla": 8,
+   "post": [
+    {
+     "type": "jw_halacion",
+     "fuerza": 0.3,
+     "pre": true
+    }
+   ]
+  },
+  {
+   "scene": "jw_velocimetro",
+   "dur": 22,
+   "valor": [
+    1,
+    21
+   ],
+   "rotulo": "día",
+   "post": []
+  },
+  {
+   "src": "src/alumna_clase.mp4",
+   "in": 2.6,
+   "dur": 49,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.35,
+      "#252c38"
+     ],
+     [
+      0.7,
+      "#8b8f96"
+     ],
+     [
+      1,
+      "#e4e1da"
+     ]
+    ],
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ]
+   },
+   "fx": {
+    "gain": [
+     0.8,
+     0.8
+    ]
+   },
+   "post": [
+    {
+     "type": "jw_vineta",
+     "pre": true,
+     "y": 0.642,
+     "rx": 0.36,
+     "ry": 0.173
+    }
+   ],
+   "gfx": [
+    {
+     "type": "jw_manuscrita",
+     "texto": "Memoria",
+     "fuente": "mano",
+     "alto": 0.085,
+     "grosor": 1,
+     "y": 0.41,
+     "garabato": 4,
+     "vel": 50,
+     "garabato_h": 1.6,
+     "dur": 24
+    },
+    {
+     "type": "jw_manuscrita",
+     "texto": "esta Página.",
+     "modo": "reemplaza",
+     "fuente": "mano",
+     "alto": 0.085,
+     "grosor": 1,
+     "y": 0.41,
+     "start": 24,
+     "dur": 23,
+     "garabato": 4,
+     "vel": 60,
+     "garabato_h": 1.6
+    },
+    {
+     "type": "jw_garabatos",
+     "start": 47,
+     "dur": 2,
+     "gordo": true,
+     "n": 1,
+     "grosor": 2,
+     "opacity": 1,
+     "region": [
+      0.3,
+      0.39,
+      0.6,
+      0.43
+     ]
+    },
+    {
+     "type": "jw_garabatos",
+     "start": 0,
+     "dur": 10,
+     "n": 2,
+     "opacity": 0.6,
+     "region": [
+      0.1,
+      0.3,
+      0.85,
+      0.6
+     ],
+     "seed": 6
+    }
+   ]
+  },
+  {
+   "scene": "jw_negro",
+   "dur": 49,
+   "post": [],
+   "gfx": [
+    {
+     "type": "jw_chispas",
+     "start": 0,
+     "frames": 12,
+     "n": 30
+    },
+    {
+     "type": "jw_manuscrita",
+     "texto": "lee la\ndescripción...",
+     "fuente": "mano",
+     "alto": 0.06,
+     "x": 0.5,
+     "y": 0.47,
+     "start": 14,
+     "dur": 35,
+     "vel": 40,
+     "garabato": 2,
+     "subraya": true,
+     "tachar": 5,
+     "interlinea": 0.95
+    },
+    {
+     "type": "jw_garabatos",
+     "start": 36,
+     "dur": 10,
+     "n": 1,
+     "opacity": 0.6,
+     "region": [
+      0.25,
+      0.56,
+      0.45,
+      0.68
+     ],
+     "seed": 12
+    }
+   ]
+  }
+ ]
+}
