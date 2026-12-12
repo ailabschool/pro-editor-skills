@@ -1,0 +1,82 @@
+---
+name: animacion-papel-rojo-negro
+description: Úsala para animar por código un explicativo dibujado sobre papel arrugado en solo rojo y negro: líneas de pincel que se trazan solas, letra a mano en stop-motion, columna de texto apilado, recortes negros animados por pasos, rojo pleno, tiza sobre negro y luz que se mueve sobre el papel.
+---
+
+# Animación «papel rojo y negro»
+
+Referencia medida: Instagram Dgfh5SEx-fc (65.7 s, 1440×1080, 30 fps). Solo lo visual; sin voz ni audio.
+Todo se genera por código con el motor `proedit` y el plugin `scripts/kit/fx/pr_papel_rojo.py` (escena `pr_escena`).
+No se usa material externo. Mediciones completas en `references/analisis.md`; una ficha por técnica en `references/escenas.md`.
+
+## Reglas medidas (no las cambies sin motivo)
+
+1. **Dos tintas.** Rojo carmesí `#8f0d14` (trazos y texto) y negro `#0e1112` (marcador y recortes). Blanco solo en ojos y tiza. Un único acento chico (dorado `#f2a21b`) en el personaje. Nada más.
+2. **Tres mesas.** Papel gris-azulado `#9eafac` (la mayoría), rojo pleno `#9e1513`, blanco `#dcdbdc`; negro `#111111` solo para la tiza. El cambio de mesa es siempre por corte seco.
+3. **Luz.** Una sombra suave entra por una esquina (≈ 40 % más oscura) y deriva despacio (3–10 niveles en 1 s). Cambia de ángulo en cada plano (`luz.ang`, `luz.u0`). La tinta recibe la misma sombra: se pinta antes de la luz.
+4. **El trazo corre continuo a 30 fps** (≈ 8 px por cuadro a 1440 de ancho), con punta húmeda oscura y sombra corta del plumón. Una vez dibujada, la línea no hierve: solo se mueven la luz y el grano.
+5. **Grosor de línea:** 0.016 del alto en vista completa, 0.036 en vista media, 0.035–0.04 en macro (escala 2.5–2.7). El grosor respira ±30 % a lo largo del arco.
+6. **La letra a mano va en stop-motion a 12 fps** (pasos de 2.5 cuadros): fragmentos → entera → fragmentos. Una palabra a la vez, 4–5 pasos por palabra (≈ 2.9 palabras por segundo), centrada en (0.5, 0.47), ancho 0.34–0.70.
+7. **Los recortes cambian de pose cada 2 cuadros** (15 fps), con remates de 1 cuadro. Entrada: llena el cuadro → 1 cuadro en negativo → se asienta en 6–7 pasos.
+8. **Columna apilada:** sans negrita en mayúsculas, alineada a la izquierda en x 0.565, primer renglón y 0.115, interlínea 0.145, tamaño 0.157 (mayúscula 0.11 del alto). Un renglón nuevo cada 5–10 cuadros; entra desenfocado 2 cuadros. Máximo 6 renglones de 1–2 palabras cortas.
+9. **Etiquetas chicas:** sans negrita, mayúscula ≈ 0.02 del alto (`size` 0.03), dentro o al lado del diagrama, 3–9 cuadros después del corte.
+10. **Título:** negro rojizo `#1c0608`, a todo lo ancho (0.02–0.98), centro y 0.075, entra palabra por palabra con 5 cuadros de separación.
+11. **Ritmo de montaje:** plano mediano 0.77 s (media 1.15 s). Diagramas 0.73–1.07 s cada uno; recorte sobre rojo 0.27 s; nada dura más de 3.2 s salvo un diagrama que se va completando (hasta 6.9 s). Todos los cortes son secos.
+12. **Formato:** 1440×1080 (4:3) a 30 fps. Para vertical usa `"w":1080,"h":1920` y reduce `ancho` de las palabras a ≤ 0.9.
+
+## Técnicas → capa del plugin
+
+Plano: `{"scene":"pr_escena","dur":N,"look":"none","fondo":"papel|rojo|blanco|negro|#hex","capas":[...],"luz":{...}}`.
+Unidades: x = fracción del ancho; y y tamaños = fracción del alto; `f0`/`f1` = cuadros del plano.
+
+| Técnica | Capa (`tipo`) | Claves principales |
+|---|---|---|
+| Línea que se traza sola con borde de pincel | `trazo` | `forma` (`reticula`, `aurea`, `rueda`, `tabla`, `red`, `robot`, `poli` + `pts`), `x`, `y`, `s`, `grosor`, `temblor`, `f0`/`f1`, `previos` (trazos ya hechos), `tiempos` [[t0,t1],…], `modo:"paralelo"`, `punta`, `desenfoque` |
+| Macro de trazo | `trazo` | `s` 2.5–2.7 y `grosor` 0.034–0.04 |
+| Tiza blanca sobre negro | `trazo` + `"tiza": true` | `brillo` (lista por paso), `tiza_color`; plano con `fondo:"negro"` |
+| Letra a mano en stop-motion | `mano` | `t`, `font` (`marcador` = Permanent Marker, `mano` = Gochi Hand), `ancho`, `f0`/`f1`, `pasos_in`, `pasos_out`, `pedazo`, `engrosa`, `color` |
+| Rótulos que desfilan con barrido | `mano` | `y` y `vblur` con claves [[cuadro, valor],…] |
+| Palabra con aberración cromática | `mano` | `ca` 0.008 |
+| Columna apilada | `columna` | `lines` [{"t","f"}], `x`, `y`, `pitch`, `size`, `color` |
+| Etiqueta chica / título a todo lo ancho | `etiqueta` | `t`, `size`, `ancho`, `font`, `tracking`, `anchor`, `muestra` (primeras N letras), `entra` |
+| Palabra sobre tira de papel | `cinta` | `t`, `ancho`, `color`, `papel`, `f0`/`f1` |
+| Recorte negro animado por pasos | `personaje` | `poses` [{`s`,`dx`,`dy`,`rot`,`ojos`,`manos`,`boca`,`estira`}], `paso`, `acento`; ojos: `abiertos`, `linea`, `enojo`, `feliz`, `guino`, `sorpresa` |
+| Sombra de mano tras el papel | `sombra_mano` | `f0`, `x`, `y`, `s`, `op`, `blur`, `entra` |
+| Plumón en macro (sustituto generado) | `plumon` | `x`, `y`, `color` |
+| Patrón de iconos sobre blanco | `patron` | `cols`, `rows`, `s`, `hueco` |
+| Luz y papel | claves del plano | `luz` {`ang`,`fuerza`,`u0`,`suave`,`deriva`,`periodo`,`arruga`,`nivel`}, `grano`, `zoom` {`s`,`x`,`y`,`blur`}, `negativo` [cuadros], `borde` |
+
+## Receta
+
+1. Escribe el guion visual: una idea por plano, 0.7–1.1 s por diagrama, una sola palabra de marcador a la vez. Texto propio.
+2. Copia `scripts/examples/papel_rojo/build_edl.py` y cambia textos, formas y tiempos. Cada corte del guion = un `shot(...)`.
+3. Para un dibujo nuevo usa `forma:"poli"` con `pts` en coordenadas locales (1 = `s` del alto, origen en `x`,`y`); ordena los trazos como los dibujaría la mano y da `tiempos` a los que se trazan en vivo; los demás van en `previos`.
+4. Personajes: diseña los tuyos (poses por pasos). No copies los del reel ni personajes con derechos.
+5. Valida con stills y hojas antes del render: `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 200 out.png` y `--sheet hoja.jpg --every 12`.
+6. Render final una sola vez: `nice python3 ../../kit/proedit.py edl.json salida.mp4` (≈ 6–12 cuadros por segundo en 2 núcleos).
+7. Si necesitas un boceto clásico o una foto, usa dominio público (Met Open Access, Wikimedia Commons) y anótalo en `CREDITS.md`.
+
+## QA
+
+- Cuenta colores: si aparece un tercer color (aparte del acento), quítalo.
+- Revisa una hoja cada 12 cuadros: ningún plano de diagrama pasa de 1.1 s sin que entre algo (etiqueta, trazo o palabra).
+- La letra de marcador debe verse entera al menos 1 paso (2–3 cuadros); si la palabra es larga, dale 2 pasos.
+- La columna no debe tocar la línea vertical ni salirse: palabras de ≤ 6 letras o usa `ancho`.
+- La sombra de la luz no debe tapar el texto: mueve `luz.u0` o baja `luz.fuerza`.
+- Compara con la referencia si la tienes: `npx hyperframes measure energy REF.mp4 TUYO.mp4` (r ≥ 0.75, lag 0) y `measure look REF.mp4 --compare TUYO.mp4` (`same_look: true`).
+
+## Versión AI Lab School
+
+- `python3 build_edl.py --ailab` genera `edl_ailab.json`: naranja `#ff7a1a` en lugar del rojo (trazos, texto y fondo pleno), negro y blanco iguales, sin filete de marco.
+- Tipografía: Montserrat (ya es la sans del kit) para columna, etiquetas y título; la letra a mano se conserva (Permanent Marker / Gochi Hand).
+- **Título en pantalla solo en el gancho** (primeros 3 s). En el resto no hay título fijo: solo palabras de marcador, columna y etiquetas. El ejemplo quita el título del tramo del personaje.
+- Sin zooms repetidos: usa el macro de trazo una sola vez por video; el resto son planos fijos con la luz en movimiento.
+- Acento del personaje: blanco o negro (`"acento": "#ffffff"`), no dorado, para quedarse en naranja / negro / blanco.
+- Cierre: plano de papel con dos palabras de marcador, «COMENTA» y luego «SÍGUENOS», y debajo una etiqueta naranja con la palabra clave; sin logotipos animados.
+- Español de México, frases de 1–2 palabras por renglón.
+
+## Límites conocidos
+
+- La mano real y el plumón filmado del reel se sustituyen por siluetas generadas (`sombra_mano`, `plumon`).
+- No están hechas la ventana de navegador con diagrama de flujo, el boceto a lápiz ni los andamios; `references/escenas.md` §14 dice cómo armarlas con las capas existentes.
+- Los fragmentos de la letra son pedazos por ruido, no trazos parciales reales.
