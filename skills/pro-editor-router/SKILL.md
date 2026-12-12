@@ -13,6 +13,7 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 |---|---|
 | editar un video completo con este montaje (todo en uno, instalable) | `montaje-documental-hipercorte` |
 | siluetas, ojos, manos o caminantes rellenos de texturas fractales que cambian cada cuadro (estilo «relleno fractal», ref. DdRkI5hMu64) | `montaje-relleno-fractal` |
+| collage sobre papel crema: fotos y video en marcos que cambian por corte, letra a mano, garabatos, recortes rasgados, personajes de papel (ref. DfsWa0dpXb5) | `montaje-collage-papel` |
 | «como el reel de la carrera de la IA», documental de corte rápido con archivo, texto mínimo al centro, 16:9 o 9:16 | `edit-documental-hipercorte` |
 | subtítulo de una línea que se arma palabra por palabra | `subtitulo-acumulativo-centrado` |
 | destellos, negativos, losetas, empujes, pixelado, disolvencias | `transiciones-de-impacto` |
