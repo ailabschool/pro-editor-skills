@@ -21,6 +21,26 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 | mover cámara sobre fotos, capturas o documentos; tarjetas; pantalla partida | `camara-virtual-y-tarjetas` |
 | contador, fechas gigantes, logotipo que se construye, HUD, barras, cierre | `graficos-contador-marca-datos` |
 | una escena concreta: campo 3D de fórmulas, tarjeta CRT, zambullida, túnel con tarjetas, split-flap, símbolo que gira, pantalla virtual 3D, muro de tarjetas, muro duotono con recortes, match cut de círculos, tarjeta con esquinas, HUD, tablero | `escenas-hipercorte-catalogo` |
+| palabras rojas gigantes que llenan el cuadro, montaje rápido en tungsteno, destellos de 1 cuadro | `montaje-tipografia-gigante` |
+| video-ensayo de cabeza parlante con insertos cada 1–3 s y subtítulo que cambia de lugar | `montaje-cabeza-parlante-cortes` |
+| B-roll de viaje con una sola palabra blanca al centro | `montaje-palabra-centrada-viaje` |
+| ráfaga de match cuts con la cara alineada o tarjetas que se acomodan en pantalla | `montaje-tarjetas-apiladas` |
+| texto tipo neón, golpes de una palabra, bloque serif + sans que se arma | `cinematographic-text` |
+| frase enorme detrás de la persona («character edit») | `cinematic-text-behind-character` |
+| explicativo dibujado en rojo y negro sobre papel arrugado | `animacion-papel-rojo-negro` |
+| mini-biografía 16:9 con texto sans gigante y archivo | `montaje-biografia-texto-grande` |
+| blanco y negro con un color, fotos que se deshacen en partículas, tinta | `tinta-particulas-tipografia` |
+| motion typography retro editorial con tarjetas de color plano | `motion-tipografia-retro-editorial` |
+| mini-documental de archivo de los 50–60 con virado por plano | `montaje-documental-archivo-tipografico` |
+| zoom a un ojo que se vuelve portal a otra imagen | `portal-iris-zoom` |
+| video-ensayo de noticias con tipografía cinética | `kinetic-typography-video-ensayo` |
+| siluetas con video dentro de letras gigantes, video musical experimental | `siluetas-tipografia-experimental` |
+| siluetas 1-bit en alto contraste o silueta roja sobre negro | `siluetas-alto-contraste` |
+| diario cinematográfico rojo-ámbar con letra a mano | `cinematic-journal-handwriting` |
+| glitch onírico con estrobo y texto de terminal | `glitch-onirico-terminal` |
+| video-ensayo de objetos dibujados a 12 fps con texto enorme detrás | `ensayo-visual-objetos-tipografia` |
+| edit motivacional oscuro con palabra gótica gigante | `edit-motivacional-palabra-gotica` |
+| cuaderno y escritorio, mapa mental que crece foto a foto, hoja que se hace bola | `cuaderno-mapa-mental-dibujado` |
 | reel motivacional: imagen casi quieta con una frase, grano, banda entre barras, Super 8 | `reel-imagen-quieta-frase` |
 | efecto «just start»: una palabra fija y otra que cambia en el pulso, remate centrado; silueta sobre color | `efecto-just-start` |
 | la frase es la imagen: tipografía editorial, palabra por palabra con voz, collage 3×3, díptico | `reel-texto-es-la-imagen` |
@@ -37,8 +57,29 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 | Id de referencia | Estilo | Skill | Análisis |
 |---|---|---|---|
 | `DgseSddIpQy` | Documental de hipercorte, 16:9, 75.7 s, 137 planos | `edit-documental-hipercorte` | `references/DgseSddIpQy/SINTESIS.md` |
-
 | `motivacionales` (83 reels) | 8 familias de reels motivacionales + anexo de guion | las 10 de la tabla de arriba | `references/motivacionales/README.md` |
+| `DdRkI5hMu64` | Relleno fractal en máscara | `montaje-relleno-fractal` | `references/DdRkI5hMu64/` |
+| `DfsWa0dpXb5` | Collage sobre papel | `montaje-collage-papel` | `references/DfsWa0dpXb5/` |
+| `DcGS94iz3xD` | Tipografía gigante en tungsteno | `montaje-tipografia-gigante` | `references/DcGS94iz3xD/` |
+| `DbDyLzSRqMI` | Cabeza parlante con cortes de apoyo | `montaje-cabeza-parlante-cortes` | `references/DbDyLzSRqMI/` |
+| `DdNV-5dRAqI, Df_HqhsOl46` | B-roll de viaje con palabra centrada | `montaje-palabra-centrada-viaje` | `references/DdNV-5dRAqI/` |
+| `DfTSYM_NBV7` | Match cuts y tarjetas apiladas | `montaje-tarjetas-apiladas` | `references/DfTSYM_NBV7/` |
+| `DgNl2dyTFm7` | Texto cinematográfico neón | `cinematographic-text` | `references/DgNl2dyTFm7/` |
+| `DfFjNVpIR1A` | Texto detrás del personaje | `cinematic-text-behind-character` | `references/DfFjNVpIR1A/` |
+| `Dgfh5SEx-fc` | Papel rojo y negro | `animacion-papel-rojo-negro` | `references/Dgfh5SEx-fc/` |
+| `DfnpMzdP3nC` | Biografía con texto grande | `montaje-biografia-texto-grande` | `references/DfnpMzdP3nC/` |
+| `DdwyJtRKnIk` | Tinta y partículas | `tinta-particulas-tipografia` | `references/DdwyJtRKnIk/` |
+| `Dgkd_jJS0pW` | Tipografía retro editorial | `motion-tipografia-retro-editorial` | `references/Dgkd_jJS0pW/` |
+| `DfhzVs8q9NH, DgLsl-oOTR_` | Documental de archivo tipográfico | `montaje-documental-archivo-tipografico` | `references/DfhzVs8q9NH/` |
+| `DfSJ2P5hE-3` | Portal en el iris | `portal-iris-zoom` | `references/DfSJ2P5hE-3/` |
+| `DgrNN8aPHGM` | Tipografía cinética de noticias | `kinetic-typography-video-ensayo` | `references/DgrNN8aPHGM/` |
+| `Dfph8HIJt_d, DXB-_QLCAEs` | Siluetas y tipografía experimental | `siluetas-tipografia-experimental` | `references/Dfph8HIJt_d/` |
+| `De7QfA0T7fO, DdpGgJpO6Gs` | Siluetas en alto contraste | `siluetas-alto-contraste` | `references/De7QfA0T7fO/` |
+| `DXFPWGTkXUW` | Diario cinematográfico a mano | `cinematic-journal-handwriting` | `references/DXFPWGTkXUW/` |
+| `DfHtML4IP_9` | Glitch onírico con terminal | `glitch-onirico-terminal` | `references/DfHtML4IP_9/` |
+| `DUpVZZSDI-L` | Ensayo visual de objetos | `ensayo-visual-objetos-tipografia` | `references/DUpVZZSDI-L/` |
+| `DfuhFHFRuPM` | Motivacional con palabra gótica | `edit-motivacional-palabra-gotica` | `references/DfuhFHFRuPM/` |
+| `DeRmDLWoYI6` | Cuaderno con mapa mental | `cuaderno-mapa-mental-dibujado` | `references/DeRmDLWoYI6/` |
 
 Al añadir un estilo, agrega su fila aquí.
 
