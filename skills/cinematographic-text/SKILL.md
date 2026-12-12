@@ -1,0 +1,63 @@
+---
+name: cinematographic-text
+description: Úsala para poner por código texto cinematográfico tipo neón sobre un video vertical, con golpes de una palabra grande, bloque compuesto (serif cursiva chica + sans grande) que se arma palabra por palabra, frase serif con acentos en negrita cursiva y subtítulo pequeño con resplandor medido.
+---
+
+# Texto cinematográfico (neón) por código
+
+Reproduce la tipografía del reel de referencia DgNl2dyTFm7 con el motor `proedit` (EDL JSON → MP4) y el plugin `ct_`. Solo es la capa de TEXTO: el fondo es cualquier montaje (material propio, dominio público o `ct_fondo`). Nunca uses la película, los personajes ni los textos del reel original.
+
+Archivos: `scripts/kit/proedit.py` (motor), `scripts/kit/fx/ct_texto_cinematografico.py` (plugin), `scripts/kit/fonts/ct/` (Barlow Condensed, Barlow Semi Condensed, Fraunces; OFL), `scripts/examples/cinematographic_text/` (ejemplo de 15 s), `references/analisis.md` (medidas y paridad), `references/escenas.md` (ficha por técnica), `references/EDL.md` (referencia del motor).
+
+## Reglas medidas (1080×1920, 24 fps; H = alto del cuadro)
+
+1. **Todo entra por corte seco**: 0 cuadros de fundido, sin escala ni rebote. Cada palabra aparece en su **posición final** (la frase se maqueta completa desde el inicio; cada renglón va centrado con su ancho final).
+2. **El texto no se mueve mientras el fondo corta.** Cada pieza nueva arranca en un corte del fondo; bajo el bloque ya completo el fondo puede cortar cada 3 cuadros.
+3. **Gancho (primeros ~10 s) al centro del cuadro** (y 0.50); 3.4 palabras/s. Después, **subtítulo pequeño en y 0.68** el resto del video.
+4. Cuatro piezas:
+   - **Golpe**: una palabra en mayúsculas, sans condensada extra-negra, mayúscula de 0.068 H, amarillo `#fcff1e`. Dura 2–4 cuadros si es corta, 8–14 la última de la serie. La siguiente la sustituye.
+   - **Bloque compuesto**: serif chica (ascendente 0.029 H) / PALABRA GRANDE blanca (0.061 H) / PALABRA GRANDE / serif chica. Ocupa 0.39–0.61 H y hasta 0.67 del ancho. 4–14 cuadros entre palabras; ya completo se queda ~15 cuadros.
+   - **Frase neón**: 2–3 renglones de 2–4 palabras, serif amarilla `#f4fd34`, paso de línea 0.0375 H, ancho máximo 0.61. 2–9 cuadros entre palabras. Frases de 4 palabras van ×1.16.
+   - **Sub pequeño**: frase completa de 3–5 palabras en un renglón, mayúscula 0.018 H, `#eff43e`, sombra negra apretada y sin resplandor. ~1.1 s por frase (16–36 cuadros).
+5. **Acentos**: 1–2 palabras por renglón en negrita cursiva (la palabra con carga). Artículos y preposiciones en regular. Márcalas con `*asteriscos*`.
+6. **Resplandor**: mezcla normal (no aditiva) hacia el color, alfa `0.42·e^(−d/14 px)` desde el borde de la letra (se apaga a ~60 px); debajo, sombra negra suave de 10–18 %. Núcleo plano, sin contorno. Sin oscurecer el resto del cuadro.
+7. 5 cuadros sin texto antes de un remate (respiro) y nunca dos piezas del gancho a la vez (el sub pequeño sí puede entrar 4 cuadros antes de que salga la última frase).
+
+## Técnicas → EDL
+
+Un solo gráfico global: `{"type":"ct_texto","start":0,"dur":N,"piezas":[...],"over_finish":true}`. Los cuadros de cada palabra son relativos a `start`.
+
+| Técnica | Pieza | Ayuda en `build_edl.py` |
+|---|---|---|
+| Golpe | `{"t":"golpe","fin":16,"lineas":[{"e":"golpe","p":[["ESTA",2]]}]}` | `golpes("ESTA ES", [2,16], 20)` |
+| Bloque compuesto | `{"t":"bloque","fin":87,"lineas":[{"e":"serif","p":[["la",20],["*mayor*",24]]},{"e":"grande","p":[["VENTAJA",38]]},...]}` | `bloque(87, linea("serif","la *mayor*",[20,24]), linea("grande","VENTAJA",[38]), ...)` |
+| Frase neón | `{"t":"frase","fin":175,"esc":1.0,"lineas":[{"e":"serif","p":[...]}]}` | `frase("cuando por *fin* / *aprendí* *a* usar *agentes* / de IA", [121,...], 175)` |
+| Sub pequeño | `{"t":"sub","fin":279,"lineas":[{"e":"sub","p":[...mismo cuadro...]}]}` | `sub("Este es el episodio siete de", 243, 279)` |
+| Fondo generado | plano `{"scene":"ct_fondo","dur":18,"paleta":[...],"semilla":1}` | `luces(18, semilla=1)` |
+
+Opciones de `ct_texto`: `estilos` (sobrescribe por estilo: `fuente`, `acento`, `alto`, `color`, `color_acento`, `glow_color`, `glow:[a0,L]`, `sombra:[k,Ls]`, `track`), `huecos` (`"serif>grande": 0.013`), `centros` (`{"frase":0.4955}`), `entrada` (`corte` por defecto; `fundido` o `parpadeo` con `frames_entrada`). Por pieza: `y`, `x`, `esc`, `fade_out`. Por línea: `dx`, y cualquier clave de estilo. Fuentes disponibles: `sans_golpe`, `sans_bloque`, `serif`, `serif_it`, `serif_sub`, `mont_black`, `mont_bold`, `mont_semi`, o la ruta a un `.ttf`.
+
+## Receta
+
+1. Parte del guion (o de la voz ya alineada: cuadro = segundo × 24). Divide: gancho → golpes + un bloque + 1–3 frases; resto → subs de 3–5 palabras.
+2. Asigna a cada palabra su cuadro. Sin voz, usa los del original: golpes 2–14 c, bloque 4–14 c entre palabras, frase 2–9 c.
+3. Copia `scripts/examples/cinematographic_text/build_edl.py`, cambia `PIEZAS`, `SUBS` y `SHOTS` (haz que cada pieza empiece en un corte del fondo).
+4. `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 80 still.png`; revisa 1 still por pieza y luego `python3 ../../kit/proedit.py edl.json out.mp4` una sola vez (≈7 cuadros/s).
+5. El fondo debe ser oscuro o saturado bajo el texto; sobre fondos claros el amarillo sigue leyendo por la sombra, el blanco no.
+
+## QA
+
+- Cada palabra en el cuadro previsto y ninguna se recorre al entrar la siguiente.
+- Renglones de 2–4 palabras; nada pasa de 0.67 del ancho; bloque dentro de 0.39–0.61 H.
+- Acentos en cursiva solo en palabras con carga, máximo 2 por renglón.
+- El resplandor no tapa caras ni se corta en el borde de la caja (si la pieza es muy ancha, baja `alto`).
+- Ortografía con acentos y signos de apertura (¿ ¡). Zona segura de reels: nada importante debajo de y 0.80.
+
+## Versión AI Lab School
+
+`python3 build_edl.py --ailab` genera `edl_ailab.json` con `estilos` de marca:
+- Golpes y palabras grandes en **Montserrat Black**; golpes naranja `#ff7a1a` con resplandor naranja, palabras grandes blancas con resplandor cálido.
+- Renglones chicos en Montserrat SemiBold blanco; acentos en **serif cursiva** (Fraunces Italic) naranja `#ff7a1a`.
+- Fondo negro o material oscuro; blanco para el texto corrido.
+- **Título solo en el gancho** (golpes + bloque); después solo el sub pequeño blanco con sombra. Sin zooms repetidos en el fondo (`cam.s` casi fijo).
+- Cierre: último sub con el CTA de comentar y seguir (p. ej. «Comenta AGENTE y síguenos»).
