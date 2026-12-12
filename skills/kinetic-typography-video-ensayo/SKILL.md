@@ -1,0 +1,95 @@
+---
+name: kinetic-typography-video-ensayo
+description: Úsala para editar por código un video-ensayo de noticias con tipografía cinética sobre negro y sobre metraje (palabra por golpe, filas de palabras, cifras gigantes, texto detrás de la persona, video dentro de letras, texto circular, titulares, terminal, falla digital, gráfica, paneles con HUD).
+---
+
+# Tipografía cinética de video-ensayo
+
+Estilo medido cuadro a cuadro en el reel de Instagram DgrNN8aPHGM (61.2 s, 1920×1080, 24 fps): un ensayo de noticias donde **cada frase de la voz se vuelve una composición tipográfica distinta**. Solo cubre lo visual (sin voz ni audio).
+Todo se hace con el motor `proedit` (EDL JSON → MP4) y el plugin `scripts/kit/fx/kt_tipografia_cinetica.py`.
+
+Material: nunca uses metraje de juegos, películas, marcas ni logotipos ajenos. Usa archivo de dominio público (ver la skill `public-domain-footage-sourcing`) y gráficos por código. Cifras de ejemplo: márcalas como ejemplo.
+
+## Reglas medidas (no las cambies sin motivo)
+
+| Qué | Valor |
+|---|---|
+| Fondo base | negro liso `#07080b`, **sin grano ni viñeta** (desviación 0 en el original). Papel `#efede8`–`#f1efea` con viñeta leve. Azul noche `#151b21` para el texto circular y el titular |
+| Blanco del texto | `#f6f5f0` |
+| Tipografía | sans grotesca apretada: **Inter (eje óptico 32) Medium**, tracking **−0.055 em**; cifras y palabras gigantes Inter SemiBold −0.06/−0.065. Dígitos anchos: Archivo ancho 125 peso 800. Titular condensado: Archivo ancho 62 peso 800. Terminal: IBM Plex Mono Medium. Todas OFL |
+| Palabra chica | tamaño de fuente 0.06–0.066 del alto (0.05 con 4 palabras) |
+| Entrada de palabra | 3 cuadros: 45 % y desenfocada → 80 % → nítida. Sin rebotes ni escalas |
+| Ritmo | 1 palabra cada 2–8 cuadros (≈3–5 palabras por segundo); una frase = una fila; se sustituye en seco |
+| Planos | 66 planos en 61 s (HyperFrames); mediana 0.69 s; el fondo de una cifra corta cada 3–5 cuadros |
+| Fila en cuartos | centros en k/(n+1): 0.25 / 0.50 / 0.75 con 3 palabras; y 0.50 |
+| Fila justificada (bajo el panel) | y 0.915; primera palabra pegada a x 0.033, última a 0.967; extremos atenuados 60–75 % |
+| Fila centrada mixta | chica 0.06 · cifra 0.12 · chica 0.06, separación 0.036 del ancho |
+| Cifra gigante | alto de mayúscula 0.30 (0.41 dentro del panel, 0.20 en un panel angosto); ocupa x 0.032–0.964; aparece glifo a glifo; la unidad entra estirada ×3.2 → 1 en 6 cuadros (2 de mosaico); palabra chica 0.125 arriba y abajo; crece ×1.14 al final |
+| Texto detrás de la persona | alto de mayúscula 0.20–0.21, y 0.16–0.30, entra con 2 cuadros de mosaico; contorno pixelado amarillo `#ffc21a` / `#ffe21a`; fondo en blanco y negro (liso o con trama) |
+| Panel de video | x 0.033–0.967, y 0.057–0.83, radio 0.012 del ancho; 3 paneles: separación 0.014; entra en 8 cuadros out-expo; etiqueta HUD 0.028 |
+| Texto circular | ≈1° por cuadro, inclinado rx 24° / ry −22°, tamaños 0.05–0.34, desenfoque de profundidad |
+| Negativo | 1 cuadro (hasta 4) de negativo puro al final de un plano, como signo de puntuación (visto en 1.4, 3.25, 5.0, 13.6, 13.75, 15.1, 18.3, 29.0 y 56.6 s) |
+| Gráfica | verde `#19e34a` con brillo, se dibuja en ≈17 cuadros a velocidad constante; caída en rojo `#ff2a2a` |
+| Iconos | una tarjeta por cuadro; 2 cuadros en blanco antes de mostrar la imagen |
+
+## Técnicas → función
+
+| Técnica | En el EDL | Claves principales |
+|---|---|---|
+| Palabra por golpe / fila de palabras | gfx `kt_fila` | `words:[{w,f,big,font,color,dim,caja}]`, `modo: cuartos｜justificado｜centro`, `y`, `size`, `gap`, `sombra` |
+| Cifra gigante | gfx `kt_cifra` | `parts:[{t,f,font,stretch}]`, `cap`, `ancho`, `arriba`, `abajo`, `zoom:[cuadro, escala, cuadros]` |
+| Palabras chicas bajo la cifra | gfx `kt_bajo` | `words:[{w,x,f}]`, `y`, `size` |
+| Frase de periódico resaltada | escena `kt_resalte` | `variantes:[{antes,clave,despues,linea2,font,papel}]`, `cada`, `caja_f`, `caja_vel`, `etiqueta` |
+| Texto detrás de la persona | escena `kt_detras` | `src`, `matte`, `fondo: bn｜trama｜color｜negro`, `textos:[{t,f,x,y,cap}]`, `borde`, `caja:[[cuadro,x0,y0,x1,y1]]`, `sujeto_f`, `sujeto_look` |
+| Video dentro de las letras | escena `kt_texto_video` | `t`, `src`, `font`, `ancho`, `alto`, `pixel`, opcional `matte` + `borde` |
+| Texto circular | escena `kt_circular` | `anillos:[{t,r,size,ang,font,color}]`, `vel`, `rx`, `ry`, `escala`, `blur` |
+| Titular en perspectiva (con palabra en caja) | escena `kt_titular` | `lineas` (texto o partes con `caja`), `kicker`, `pie`, `src`, `cam_k:[[cuadro,s,x,y,rz,ry,rx]]` |
+| Texto de terminal | gfx `kt_codigo` | `words:[{w,f,color}]`, `cursor:[ini,fin]`, `esquinas` |
+| Falla digital | post `kt_glitch` | `start`, `dur`, `fuerza`, `barras`, `bloques`, `inv:[cuadros]` |
+| Gráfica de línea | gfx `kt_grafica` | `pts`, `frames`, `caida`, `color`, `color2` |
+| Cuadrícula de iconos | gfx `kt_iconos` | `cols`, `rows`, `box`, `paso`, `dispersa`, `abre`, `fuera` |
+| Sprite con estela | gfx `kt_estela` | `xk`, `estela_f`, `dx`, `colores`, `modo`, `borde` |
+| Paneles con HUD | escena `kt_paneles` | `paneles:[{src,in,f,bn,look,etq_izq,etq_der,ins}]` |
+| Barra de progreso | gfx `kt_barra` | `frames`, `w`, `h`, `color`, `color2` |
+| Logotipo que se arma | gfx `kt_logo` | `t`, `sub`, `cap`, `crece`, `datos` |
+| Fondo liso / cambios secos | escena `kt_negro` | `color`, `cambia`, `vineta` |
+| Negativo de 1 cuadro | `"accent": ["", …, "invert_pure"]` en el plano | del motor |
+
+Detalle de cada técnica con sus tiempos: `references/escenas.md`. Mediciones y paridad: `references/analisis.md`. Motor: `references/EDL.md`.
+
+## Receta
+
+1. **Guion a golpes.** Parte la voz en frases de 3–4 palabras y anota el cuadro de cada palabra (24 fps). Marca qué frases llevan cifra, nombre, fecha o cita: esas reciben una composición grande; el resto va en fila.
+2. **Asigna una técnica por frase** y no repitas la misma dos veces seguidas. Orden que funciona: resalte de periódico → fila sobre negro → texto detrás de la persona → cifra gigante → iconos/gráfica → terminal/sprite → fila sobre metraje → paneles → circular → titular → video en letras.
+3. **Material.** Clips de dominio público de 3–8 s (640 px de ancho bastan dentro de paneles). Para el texto detrás necesitas una persona y su mate: `python3 hacer_matte.py src/persona.mp4 src/persona_matte.mp4 modelo.tflite` (MediaPipe selfie_segmenter).
+4. **Escribe `build_edl.py`** copiando `scripts/examples/tipografia_cinetica/build_edl.py`: cada tramo es un plano con `"clean": true` (este estilo no lleva grano) y sus gráficos. Las cifras que cruzan cortes van en `gfx` de la raíz con `start` absoluto.
+5. **Prueba con stills** antes de renderizar: `python3 ../../kit/proedit.py edl.json --still 120 out.png`. Revisa uno por técnica.
+6. **Render**: `python3 ../../kit/proedit.py edl.json salida.mp4` (≈0.3–0.6 s por cuadro en 2 núcleos).
+
+## QA
+
+- Negro del fondo `#07080b` plano; ningún plano con grano o viñeta salvo papel y azul noche.
+- Ninguna palabra chica sobre metraje claro sin `sombra` o sin oscurecer el plano con `look`.
+- La palabra gigante detrás de la persona se lee aunque la cabeza la tape: deja visibles la primera y la última letra.
+- En la fila justificada, primera y última palabra tocan los márgenes 0.033 / 0.967.
+- La cifra no pasa de x 0.032–0.964 antes del empuje final.
+- Un solo negativo por plano, de 1 cuadro (4 como máximo).
+- Sin marcas, logotipos reales ni personajes con derechos en el metraje (revisa letreros dentro de los clips de archivo).
+- Texto circular: la palabra mayor puede salirse del cuadro, las demás no.
+
+## Versión AI Lab School
+
+`python3 build_edl.py --ailab` genera `edl_ailab.json` con estos cambios:
+
+- **Montserrat**: SemiBold para palabras chicas (tracking −0.03), Black para cifras y palabras gigantes, ExtraBold para titulares.
+- **Naranja `#ff7a1a`** solo en cifras, palabra resaltada, palabra entre corchetes e icono central; lo demás blanco `#f6f5f0` sobre negro `#07080b`.
+- **Título en pantalla solo en el gancho** (primeros 3 s: el resalte de periódico o la cifra). Después, solo filas y cifras.
+- **Sin zooms repetidos**: deja un solo empuje (el de la cifra o el del titular), no ambos seguidos.
+- **Cierre con CTA** (60 cuadros): monograma «AI · LAB SCHOOL» que se arma, barra naranja y fila «Comenta AGENTE y síguenos» (palabra clave en naranja). Cambia la palabra clave por la del video.
+- Texto en español de México; cifras reales con su fuente, o marcadas como ejemplo.
+
+## Archivos
+
+- `scripts/kit/proedit.py`, `scripts/kit/fonts/` (incluye `kt/` con Archivo e IBM Plex Mono y sus licencias OFL), `scripts/kit/fx/kt_tipografia_cinetica.py`, `scripts/kit/fx/_ejemplo.py`.
+- `scripts/examples/tipografia_cinetica/`: `build_edl.py`, `hacer_matte.py`, `CREDITS.md`, `src/` (dominio público).
+- `references/analisis.md`, `references/escenas.md`, `references/EDL.md`.
