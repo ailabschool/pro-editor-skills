@@ -1,0 +1,107 @@
+---
+name: tinta-particulas-tipografia
+description: Úsala para editar por código una pieza en blanco y negro a 18 fps con un solo color: fotos que se deshacen en partículas, brochazos de tinta que crecen, garabatos de tiza, texto a máquina, bloque collage editorial con fotos incrustadas, papel arrugado y frase serif que se dobla en anillo.
+---
+
+# Tinta, partículas y tipografía
+
+Estilo medido cuadro por cuadro en un reel de referencia (33.1 s, 1916×1080, **18 fps**) y reconstruido con el motor
+`proedit` (323 cuadros = 17.9 s con los tiempos exactos del original). Solo visual: no cubre voz ni audio.
+
+**La idea**: blanco y negro duro + **un solo color** (rojo carmesí) + tipografía que se comporta como materia.
+Una figura de espaldas contra el cielo se deshace en un enjambre; el enjambre se vuelve tinta; la tinta revela un rostro;
+las palabras se apilan como recortes de revista; una frase enorme se dobla hasta cerrarse en un anillo que gira y se
+desintegra. Sirve para aperturas, poemas visuales, reflexiones y cierres de capítulo.
+
+## Qué hay en la skill
+
+| Pieza | Dónde |
+|---|---|
+| Motor de edición (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
+| Plugin del estilo | `scripts/kit/fx/tp_tinta_particulas.py` (8 escenas, 2 gráficos, 1 transición) |
+| Ejemplo completo | `scripts/examples/tinta_particulas/build_edl.py` → `edl.json` (y `--ailab` → `edl_ailab.json`) |
+| Material de dominio público | `scripts/examples/tinta_particulas/src/` (6 pinturas; ver `CREDITS.md`) |
+| Mediciones | `references/analisis.md` (cortes, color, técnicas), `references/escenas.md` (fichas y paridad) |
+
+```bash
+pip install opencv-python numpy pillow          # y ffmpeg en el PATH
+cd <skill>/scripts/examples/tinta_particulas
+python3 build_edl.py
+python3 ../../kit/proedit.py edl.json --still 20 prueba.png      # un cuadro
+python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 6  # hoja de contactos
+python3 ../../kit/proedit.py edl.json salida.mp4                 # render (≈ 0.3–1 s por cuadro)
+```
+
+## Reglas medidas
+
+1. **18 fps, sin cuadros repetidos.** Pon `"fps": 18` en el EDL. El aire de animación cuadro por cuadro sale de la cadencia,
+   del grano que cambia en cada cuadro y de que los elementos **aparecen de golpe** (nada funde).
+2. **Blanco y negro + un color.** Papel `#fdf9fc`, negro puro, carmesí `#ae1935` en la tiza, `#f80007` en la palabra roja,
+   `#c36c60` en la forma recortada. El color aparece menos del 15 % del tiempo.
+3. **Acabado en cero**: `"finish": {"vignette":0,"grain":0,"bloom":0,"soft":0,"ca":0,"cap":1}`. El blanco de las escenas
+   tipográficas es limpio (sin grano); el grano duro (2 px, σ ≈ 50) va solo en las fotos y lo pone la escena.
+4. **Ritmo A–B–A'**: planos de 2.1–2.6 s (42, 47, 46, 38 cuadros), una ráfaga central de 9 cortes en 16 cuadros
+   (2 + 1 + 1 + 2 + 2 y cuatro golpes de 2) y un plano largo de 4.8 s (87 cuadros) para la frase curva. La segunda mitad repite
+   las mismas escenas con otro texto.
+5. **Partículas**: 1 500–2 500 motas alargadas (≈ 13 × 5 px) que salen de la cabeza y se ordenan en 3 anillos de un vórtice
+   que gira 0.085 rad/cuadro y se cierra ~28 % durante el plano.
+6. **Tinta**: 3 brochazos curvos que entran desde arriba con 3 cuadros de desfase y tardan 18–20 cuadros; ancho 0.075–0.09
+   del ancho; filo dentado. El texto a máquina va a 1 letra/cuadro con cursor.
+7. **Garabatos**: el fino (7 px) tarda 26 cuadros y se arruga 6 antes de irse; el de tiza (banda 0.03 del alto) tarda 17.
+8. **Collage**: un elemento nuevo cada 2–8 cuadros, siempre en el mismo orden: palabra negrita → caligrafía → conector serif →
+   palabra repetida → fotos → conector a mano → repetición. Fotos de 0.10 × 0.095. La palabra final se repite 3 veces bajando.
+9. **Frase curva**: serif con cuerpo 0.40 del alto, 0.5 letras/cuadro, recta 18 cuadros, se dobla en 38, gira 13°/cuadro,
+   se deshace en los últimos 14 (ondas → jirones → puntos).
+10. **Material**: nunca las personas del reel original. Figuras de espaldas de pinturas en dominio público
+    (Friedrich funciona muy bien) o fotos propias.
+
+## Técnicas → escena del plugin
+
+| Técnica | Escena / gráfico | Claves principales |
+|---|---|---|
+| Foto de grano duro + enjambre + trazo fino + texto gris | `tp_enjambre` | `src`, `camara`, `contraste`, `pivote`, `grano`, `enjambre{n,emisor,centro,r,giro,cierra}`, `garabato`, `textos` |
+| Fantasma punteado + brochazos + foto revelada + texto a máquina | `tp_tinta` | `fantasma`, `trazos[{pts,w,start,frames}]`, `revela`, `revela_mascara`, `umbral_mancha`, `grano_total`, `textos` |
+| Fundido líquido entre dos planos | `"tin": {"type": "tp_liquido", "frames": 4, "px": 90}` | — |
+| Foto que se derrite hacia otra + texto ondulado | `tp_disolucion` | `a`, `b`, `relleno`, `frames`, `px`, `ganancia`, `textos`; negativos con `accent` |
+| Bloque collage editorial | `tp_collage` | `items[{t:txt|img|linea,…}]`, `bloque{s,rot,x,cx,cy}`, `encima`, `acento`, `tinta_out`, `tinta_color` |
+| Papel arrugado + rejilla de palabra | `tp_papel` | `hojas[{src,x,y,w,rot}]`, `fondo`, `rejilla{text,cols,rows}`, `seed` |
+| Garabato que se dibuja solo | `tp_garabato` (escena) o gráfico `tp_garabato` | `tipo` (`lazo`, `espiral`, `seis`, `puntos`), `estilo` (`tiza`, `linea`), `color`, `grosor`, `frames` |
+| Forma roja recortada que tiembla | `tp_cruz` | `src`, `cruz{cx,cy,w,h,barra,color}`, `cada`, `frente`, `textos` |
+| Frase que se dobla en anillo | `tp_texto_curvo` | `text`, `size`, `minis`, `cps`, `dobla`, `gira_desde`, `giro`, `onda_desde`, `fin`, `radio`, `y` |
+| Texto a máquina sobre cualquier plano | gráfico `tp_maquina` | `text`, `x`, `y`, `size`, `font`, `cps`, `cursor` |
+
+Fuentes por nombre corto (`font`): `sans`, `sans_m`, `sans_b` (Inter), `serif`, `serif_i` (Libre Caslon Text),
+`script` (Great Vibes), `mano` (Covered By Your Grace), o cualquier peso de Montserrat (`ExtraBold`) o ruta a un `.ttf`.
+
+## Receta
+
+1. **Escribe 6–8 frases cortas** (2–5 palabras) y una frase larga para el anillo (20–30 letras). Una palabra clave para el
+   collage que se pueda repetir tres veces (3–5 letras caben mejor).
+2. **Consigue 5–6 imágenes** en dominio público: una figura de espaldas contra el cielo (principal), un rostro, un paisaje
+   oscuro con árboles, un cielo de nubes y dos más para miniaturas. Recórtalas a 16:9 en `src/` y anótalas en `CREDITS.md`.
+3. Copia `build_edl.py` y cambia textos y rutas. Ajusta `emisor` a la cabeza de tu figura y `frente`/`revela_mascara` a tu foto.
+4. Valida con `--still` en un cuadro de cada escena (20, 70, 116, 160, 175, 190, 220, 260, 290, 318) antes de renderizar.
+5. Render único al final. Para vertical (1080×1920) reduce los tamaños de texto a la mitad y recoloca `x`/`y`.
+
+## QA
+
+- [ ] `fps` 18 y acabado en cero; el blanco mide ~`#fdf9fc` y no tiene grano en las escenas tipográficas.
+- [ ] Ningún fundido en el collage: cada elemento aparece completo en su cuadro.
+- [ ] El color aparece solo en garabatos, palabra de acento, forma recortada y golpe de 2 cuadros.
+- [ ] La frase curva se lee mientras está recta (al menos 18 cuadros) y el anillo cierra antes de girar.
+- [ ] Los negativos son de 1 cuadro, alternados (sí, no, sí).
+- [ ] Ninguna persona, marca ni texto del reel de referencia.
+- Paridad medida con HyperFrames contra el original: movimiento r = 0.917, desfase 0 s, mean_ratio 0.87; luma ×1.02, contraste ×0.85; 8 de 10 cortes al cuadro. Detalle en `references/analisis.md` (§6) y tabla por técnica en `references/escenas.md`.
+
+## Versión AI Lab School
+
+`python3 build_edl.py --ailab` genera `edl_ailab.json` con estos cambios:
+
+- **Naranja `#ff7a1a`** en lugar del rojo (garabatos, palabra de acento, forma recortada, golpe de color). Negro y blanco igual.
+- **Montserrat ExtraBold** para las palabras en negrita y Montserrat Medium para el texto a máquina; la serif cursiva
+  (Libre Caslon Text Italic) se queda para conectores y para la palabra entre comillas.
+- **Título en pantalla solo en el gancho**: el texto gris de la primera escena es el único título; después, frases cortas.
+- **Sin zooms repetidos**: solo la primera escena empuja (1.00 → 1.15); el resto es estático o deriva ≤ 5 %.
+- **Cierre de comentar y seguir** (54 cuadros = 3 s) con el mismo bloque collage: `COMENTA “palabra”` + «y te mando la guía» +
+  `SÍGUENOS` + `@ailabschool`. Cambia la palabra clave en `build_edl.py`.
+- Textos en español de México sobre IA y aprendizaje; nada del guion original.
