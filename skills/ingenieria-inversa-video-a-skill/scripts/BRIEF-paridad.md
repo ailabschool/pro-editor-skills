@@ -1,7 +1,7 @@
 # Encargo: PARIDAD escena por escena con el video original (solo lo visual)
 
-Original: <trabajo>/ref.mp4 (1916x1078, 24 fps, 75.7 s). Documental de corte rápido.
-Ya existe un análisis medido: <repo>/references/DgseSddIpQy/SINTESIS.md y segmentos/seg1..5.md.
+Original: <trabajo>/ref.mp4 (<ancho>x<alto>, <fps> fps, <duración> s). <descripción de una línea del estilo>.
+Ya existe un análisis medido: <repo>/references/<id>/SINTESIS.md y segmentos/seg*.md.
 Recortes y mediciones previas: <trabajo>/zoom/seg1..5/. Hojas de contacto a 12 fps: <trabajo>/sheets/s_NN.jpg (hoja NN = (NN-1)*2.5 s a NN*2.5 s).
 
 Motor: <repo>/kit/proedit.py (EDL JSON -> MP4). Lee kit/EDL.md completo antes de empezar.
@@ -39,7 +39,7 @@ ser otro: no copies personas, marcas, logotipos ni textos. Usa texto en español
 1. kit/fx/<grupo>.py (documentado en español, cada función con docstring de qué escena replica y parámetros medidos).
 2. examples/paridad/<grupo>/build_edl.py + edl.json + CREDITS.md si bajaste material.
 3. <trabajo>/paridad/<grupo>/cmp_*.jpg y un render final <trabajo>/paridad/<grupo>/<grupo>.mp4.
-4. <repo>/references/DgseSddIpQy/escenas/<grupo>.md EN ESPAÑOL: por escena -> tiempo y cuadros, qué se ve (descrito por tipo,
+4. <repo>/references/<id>/escenas/<grupo>.md EN ESPAÑOL: por escena -> tiempo y cuadros, qué se ve (descrito por tipo,
    sin nombres), técnica (cómo se hace por código, con el fragmento de EDL), parámetros medidos, y estado de paridad:
    IGUAL / CASI (qué falta y por qué: p. ej. solo cambia el contenido) / FALTA. Al final, lista de técnicas reutilizables
    (nombre corto, para qué sirve, tipo de plugin y nombre de función) para convertirlas en skills.
