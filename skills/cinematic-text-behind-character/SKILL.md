@@ -1,0 +1,97 @@
+---
+name: cinematic-text-behind-character
+description: Úsala para editar por código un «character edit» cinematográfico: frase enorme en serif condensada o sans negrita colocada DETRÁS de la persona (recorte con MediaPipe), que entra parpadeando de blanco a rojo, con subtítulo caligráfico, plano oscuro y cierre en negro con marca.
+---
+
+# Texto cinematográfico detrás del personaje
+
+Estilo medido cuadro por cuadro en un reel de referencia (11 s, 1888×1080, 60 fps, un solo plano) y rehecho completo con material
+de dominio público. La reconstrucción mide en HyperFrames r = 0.967 con desfase 0 y `same_look: true`. Solo visual: no trae voz ni audio.
+
+Lee `references/analisis.md` (mediciones y tabla de paridad) y `references/escenas.md` (una ficha por técnica) antes de cambiar números.
+
+## Qué es el estilo (reglas medidas)
+
+1. **Un solo plano** de una persona en plano medio, oscuro, sin cortes. El ritmo lo dan las frases, no la cámara.
+   No hay empuje, zoom ni sacudida añadidos (escala medida 1.0000).
+2. **Frase enorme en mayúsculas, 2–3 palabras (7–12 caracteres)**: ocupa 77–89 % del ancho, pegada arriba (margen 7–9 %).
+   Didona ultracondensada: altura de mayúscula ≈ 50 % del alto del cuadro, letras 2.5× más altas que anchas.
+   Variante sans negrita extendida: altura 30 % del alto, y .19–.49.
+3. **El texto va DETRÁS de la persona**: cabeza y hombros lo tapan (1–2 letras). El subtítulo también.
+4. **Color puro**: rojo `#ff0000` y blanco `#ffffff` sin grano, sombra ni brillo. El texto se pinta después del etalonaje.
+5. **Entrada con parpadeo** (cuadros a 60 fps): fantasmas desenfocados 4–6 → blanco 1 → color 5–7 → blanco 5–7 → color fijo.
+   Fantasma = blanco con alfa .25–.6 y desenfoque de 0.8–1.2 % del alto. **Salida por corte seco.**
+6. **Subtítulo pequeño** bajo la frase, alineado a su borde izquierdo, 0.6–0.9 s después: caligráfico blanco (línea base 5–6 % bajo
+   el pie de la frase) o sans fina en mayúsculas (6 % del alto). Entra con su propio parpadeo corto.
+7. **Duraciones**: frase corta 0.7 s; frase con subtítulo 1.4–2.6 s; un **hueco sin texto de ≈1 s** a media pieza.
+8. **Etalonaje**: mediana de luma ≈ 20/255, p99 ≈ 140; sombras rojizas, piel desaturada, viñeta suave. Sin letterbox.
+9. **Marca de agua** diminuta (1.2 % del alto, tracking .3) centrada en y .90 durante todo el plano.
+10. **Cierre**: negro puro 2 s con una palabra de marca pequeña (4.8 % del alto) que se escribe letra por letra en ≈0.4 s.
+
+## Técnicas → función / EDL
+
+Todo está en `scripts/kit/fx/tb_texto_detras.py` (plugin del motor `scripts/kit/proedit.py`; referencia del EDL en `references/EDL.md`).
+
+| Técnica | Dónde | Clave |
+|---|---|---|
+| Plano + etalonaje + frases detrás + marca | SHOTS `tb_plano` | `src`, `in`, `plate_cam`, `etalonaje`, `mascara`, `frases[]`, `marca` |
+| Frase ajustada a una caja (condensada) | `frases[]` | `texto`, `fuente` (`didona`/`sans`/`black`/ruta .ttf), `caja [x0,y0,x1,y1]`, `ajuste` (`caja` deforma, `ancho` conserva proporción), `tracking`, `grosor` |
+| Parpadeo de entrada | `frases[].estados` | `auto`, `relevo`, `golpe`, `tras_hueco`, `corte` o lista `[[cuadros, "in"/"color"/"off", alfa, blur], ...]` |
+| Cambio de color | `frases[]` | `color` (fijo), `color_in` (estado de entrada) |
+| Subtítulo caligráfico / sans | `frases[].sub` | `texto`, `estilo`, `x`, `y` (línea base), `alto` (altura de mayúscula), `start`, `estados` (`sub`, `sub_suave`), `detras` |
+| Recorte de la persona | `mascara` | `modelo` (`multiclase`/`persona`), `suaviza`, `contrae`, `umbral`, `cache` |
+| Cierre en negro con palabra escrita | SHOTS `tb_cierre` | `lineas[]`: `texto`, `fuente`, `x`, `y`, `alto`, `start`, `cada` (cuadros por letra), `color` |
+| Texto detrás sobre cualquier plano del motor | GFX / POST `tb_texto_detras` | mismas claves que una frase, o `frases[]` |
+
+La máscara se calcula una vez por cuadro de la FUENTE (un clip de 24 fps en un video de 60 fps solo segmenta 24 veces por segundo)
+y se guarda en `<carpeta del EDL>/_cache_tb/`. Las tildes sobre mayúsculas sobresalen de la caja sin encoger la frase.
+
+## Receta
+
+1. **Material**: una persona en plano medio, fondo oscuro o que aguante oscurecerse, que se mueva poco. Dominio público
+   (Prelinger: conferencias, discursos) o material propio; nunca un personaje de serie con derechos. Guarda la fuente en `CREDITS.md`.
+   La cabeza debe quedar entre y .05 y .45 y la persona hacia un lado: ajusta `plate_cam` (`s`, `x`, `y`).
+2. **Texto**: 3–4 frases de 2–3 palabras que formen una idea; una en sans para romper; subtítulo de 3–5 palabras en 2 de ellas.
+3. Copia `scripts/examples/texto_detras/build_edl.py`, cambia `SRC`, las frases y sus `start`/`dur` (cuadros). Deja un hueco de ≈1 s.
+4. Valida con stills antes de renderizar:
+   ```bash
+   cd scripts/examples/texto_detras
+   python3 build_edl.py
+   python3 ../../kit/proedit.py edl.json --still 200 /tmp/prueba.png      # un cuadro con frase y subtítulo
+   python3 ../../kit/proedit.py edl.json --sheet /tmp/hoja.jpg --range 30:100 --every 1   # el parpadeo cuadro a cuadro
+   nice python3 ../../kit/proedit.py edl.json salida.mp4
+   ```
+5. Necesita `mediapipe`, `opencv-python`, `numpy`, `Pillow` y `ffmpeg`. Modelos: `scripts/models/selfie_segmenter.tflite` viene incluido;
+   si pones `selfie_multiclass_256x256.tflite` (16 MB) en esa carpeta o en `TB_MODELS`, se usa ese (mejor en pelo y hombros).
+   Sin MediaPipe el plugin avisa y pinta el texto DELANTE: no lo entregues así.
+6. `finish` del EDL neutro (`vignette 0, grain 0, bloom 0, soft 0, ca 0, cap 1`): si no, el rojo deja de ser puro.
+
+## QA
+
+- [ ] La cabeza tapa letras en TODOS los cuadros con texto (revisa 1 de cada 12); ningún cuadro con el texto encima de la cara.
+- [ ] Borde del recorte sin halo claro ni mordidas: sube `suaviza` (.002–.004) o `contrae` (.001–.003).
+- [ ] La frase se lee aunque la persona tape 1–2 letras: si tapa una palabra entera, mueve `plate_cam.x` o cambia la frase.
+- [ ] Rojo medido `#ff0000` ±2 y blanco 255 en el estado blanco.
+- [ ] Hoja cuadro a cuadro de cada entrada: fantasmas → blanco → color → blanco → color; salida por corte.
+- [ ] Mediana de luma del plano sin texto 15–25; el subtítulo no cae sobre una zona clara.
+- [ ] Hay un hueco sin texto y el cierre es negro puro.
+- [ ] Paridad contra una referencia: `npx hyperframes measure energy REF.mp4 TUYO.mp4` (r ≥ 0.9, lag 0) y `measure look REF.mp4 --compare TUYO.mp4`.
+
+## Versión AI Lab School
+
+`python3 build_edl.py ailab` genera `edl_ailab.json` (vertical 1080×1920).
+
+- **Tipografía**: Montserrat Black (`"fuente": "black"`, `"ajuste": "ancho"`, sin deformar) o la didona condensada si la pieza es más editorial.
+- **Color**: naranja `#ff7a1a` fijo, blanco en el estado de entrada, negro de fondo. Nada de rojo.
+- **Título solo en el gancho**: la frase enorme detrás de la persona aparece en los primeros 3–4 s (una o dos frases con `auto` y `relevo`)
+  y no vuelve; el resto del video va con subtítulo normal.
+- **Sin zooms repetidos**: `plate_cam` fijo; el movimiento es el parpadeo del texto.
+- **Cierre**: `tb_cierre` con dos líneas: «COMENTA «IA»» en naranja y «y síguenos: AI Lab School» en blanco.
+- En vertical la persona llena más cuadro: elige un plano donde la cabeza empiece debajo del 12 % del alto y pon la caja de la frase
+  en y .06–.20 para que la cabeza tape solo el pie de las letras; el subtítulo va a un lado libre de la cabeza.
+
+## Límites conocidos
+
+- La didona es Bodoni Moda comprimida por código, no una condensada de fundición: los remates quedan más finos que en la referencia.
+- Great Vibes es más ligera que la caligráfica del original; para más cuerpo usa otra copperplate libre con `"fuente": "ruta.ttf"` en `sub`.
+- El recorte es por cuadro, sin suavizado temporal: con movimiento brusco o pelo suelto puede vibrar el borde.
