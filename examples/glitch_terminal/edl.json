@@ -1,0 +1,2476 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "gt_escena",
+   "dur": 246,
+   "clean": true,
+   "look": "none",
+   "t0": 0,
+   "semilla": 11,
+   "eventos": [
+    {
+     "a": 4,
+     "b": 8,
+     "src": "src/ruinas_torre.jpg",
+     "expo": {
+      "gan": 0.76,
+      "piso": 37,
+      "gamma": 1.0
+     },
+     "tinte": 0.4,
+     "ab": 6,
+     "halo": 0.72,
+     "lineas": 0
+    },
+    {
+     "a": 8,
+     "b": 12,
+     "src": "src/ruinas_torre.jpg",
+     "expo": {
+      "gan": 0.54,
+      "piso": 26,
+      "gamma": 1.0
+     },
+     "mosh": {
+      "src": "src/volcan_pluma.jpg",
+      "amp": 220
+     },
+     "ab": 14,
+     "bloques": [
+      6,
+      90
+     ],
+     "halo": 0.6,
+     "lineas": 5
+    },
+    {
+     "a": 19,
+     "b": 25,
+     "src": "src/volcan_pluma.jpg",
+     "expo": {
+      "gan": 0.41,
+      "piso": 24,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "halo": 0.57,
+     "lineas": 0
+    },
+    {
+     "a": 25,
+     "b": 27,
+     "src": "src/volcan_pluma.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.56,
+      "piso": 26,
+      "gamma": 1.0
+     },
+     "tinte": 0.4,
+     "ab": 8,
+     "bloques": [
+      9,
+      160
+     ],
+     "halo": 0.6,
+     "lineas": 0
+    },
+    {
+     "a": 34,
+     "b": 38,
+     "src": "src/niebla_bosque.jpg",
+     "expo": {
+      "gan": 0.56,
+      "piso": 25,
+      "gamma": 1.0
+     },
+     "tinte": 0.4,
+     "ab": 6,
+     "halo": 0.58,
+     "lineas": 2
+    },
+    {
+     "a": 38,
+     "b": 41,
+     "src": "src/niebla_bosque.jpg",
+     "expo": {
+      "gan": 0.55,
+      "piso": 24,
+      "gamma": 1.0
+     },
+     "mosh": {
+      "src": "src/cueva_domos.jpg",
+      "amp": 220
+     },
+     "tinte": 0.15,
+     "ab": 14,
+     "halo": 0.57,
+     "lineas": 0
+    },
+    {
+     "a": 41,
+     "b": 42,
+     "src": "src/niebla_bosque.jpg",
+     "expo": {
+      "gan": 1.25,
+      "piso": 56,
+      "gamma": 1.0
+     },
+     "tinte": 0.4,
+     "ab": 6,
+     "bloques": [
+      2,
+      40
+     ],
+     "halo": 0.92,
+     "lineas": 0,
+     "vineta": 0.3
+    },
+    {
+     "a": 49,
+     "b": 53,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.72,
+      "piso": 28,
+      "gamma": 1.0
+     },
+     "tinte": 0.4,
+     "ab": 6,
+     "bloques": [
+      5,
+      40
+     ],
+     "halo": 0.62,
+     "lineas": 5
+    },
+    {
+     "a": 53,
+     "b": 55,
+     "src": "src/cueva_domos.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.87,
+      "piso": 57,
+      "gamma": 1.0
+     },
+     "tinte": 0.4,
+     "ab": 10,
+     "bloques": [
+      5,
+      160
+     ],
+     "halo": 0.94,
+     "lineas": 0,
+     "vineta": 0.3
+    },
+    {
+     "a": 55,
+     "b": 57,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.47,
+      "piso": 18,
+      "gamma": 1.0
+     },
+     "tinte": 0.4,
+     "ab": 8,
+     "halo": 0.51,
+     "lineas": 2
+    },
+    {
+     "a": 64,
+     "b": 66,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.99,
+      "piso": 39,
+      "gamma": 1.0
+     },
+     "tinte": 0.4,
+     "ab": 8,
+     "bloques": [
+      7,
+      40
+     ],
+     "halo": 0.73,
+     "lineas": 5
+    },
+    {
+     "a": 66,
+     "b": 68,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.4,
+      "piso": 15,
+      "gamma": 1.0
+     },
+     "mosh": {
+      "src": "src/montana_rio.jpg",
+      "amp": 220
+     },
+     "tinte": 0.4,
+     "ab": 10,
+     "halo": 0.48,
+     "lineas": 0
+    },
+    {
+     "a": 68,
+     "b": 71,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.55,
+      "piso": 21,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "bloques": [
+      5,
+      90
+     ],
+     "halo": 0.54,
+     "lineas": 5
+    },
+    {
+     "a": 71,
+     "b": 72,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 1.34,
+      "piso": 53,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "bloques": [
+      4,
+      160
+     ],
+     "halo": 0.89,
+     "lineas": 2,
+     "vineta": 0.3
+    },
+    {
+     "a": 79,
+     "b": 83,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.59,
+      "piso": 23,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "bloques": [
+      2,
+      90
+     ],
+     "halo": 0.56,
+     "lineas": 0
+    },
+    {
+     "a": 83,
+     "b": 86,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 1.28,
+      "piso": 50,
+      "gamma": 1.0
+     },
+     "mosh": {
+      "src": "src/montana_rio.jpg",
+      "amp": 520
+     },
+     "ab": 6,
+     "bloques": [
+      8,
+      90
+     ],
+     "halo": 0.86,
+     "lineas": 5
+    },
+    {
+     "a": 86,
+     "b": 87,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.64,
+      "piso": 25,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      6,
+      40
+     ],
+     "halo": 0.58,
+     "lineas": 0
+    },
+    {
+     "a": 94,
+     "b": 98,
+     "src": "src/montana_rio.jpg",
+     "expo": {
+      "gan": 1.46,
+      "piso": 45,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "bloques": [
+      5,
+      160
+     ],
+     "halo": 0.81,
+     "lineas": 5
+    },
+    {
+     "a": 98,
+     "b": 101,
+     "src": "src/montana_rio.jpg",
+     "expo": {
+      "gan": 0.59,
+      "piso": 18,
+      "gamma": 1.0
+     },
+     "barrido": 0.49,
+     "tinte": 0.15,
+     "ab": 6,
+     "bloques": [
+      3,
+      40
+     ],
+     "halo": 0.5,
+     "lineas": 0
+    },
+    {
+     "a": 101,
+     "b": 102,
+     "src": "src/montana_rio.jpg",
+     "expo": {
+      "gan": 1.76,
+      "piso": 54,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "bloques": [
+      4,
+      40
+     ],
+     "halo": 0.91,
+     "lineas": 0,
+     "vineta": 0.3
+    },
+    {
+     "a": 109,
+     "b": 113,
+     "src": "src/nubes_cumbre.jpg",
+     "expo": {
+      "gan": 0.6,
+      "piso": 30,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "bloques": [
+      5,
+      40
+     ],
+     "halo": 0.64,
+     "lineas": 0
+    },
+    {
+     "a": 113,
+     "b": 116,
+     "src": "src/nubes_cumbre.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.91,
+      "piso": 49,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "halo": 0.85,
+     "lineas": 0
+    },
+    {
+     "a": 116,
+     "b": 117,
+     "src": "src/nubes_cumbre.jpg",
+     "expo": {
+      "gan": 0.52,
+      "piso": 26,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "bloques": [
+      4,
+      160
+     ],
+     "halo": 0.6,
+     "lineas": 0
+    },
+    {
+     "a": 124,
+     "b": 128,
+     "src": "src/cielo_tormenta.jpg",
+     "expo": {
+      "gan": 0.76,
+      "piso": 41,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "halo": 0.76,
+     "lineas": 2
+    },
+    {
+     "a": 128,
+     "b": 131,
+     "src": "src/cielo_tormenta.jpg",
+     "expo": {
+      "gan": 0.59,
+      "piso": 32,
+      "gamma": 1.0
+     },
+     "mosh": {
+      "src": "src/niebla_valle.jpg",
+      "amp": 380
+     },
+     "tinte": 0.15,
+     "ab": 10,
+     "bloques": [
+      2,
+      90
+     ],
+     "halo": 0.66,
+     "lineas": 2
+    },
+    {
+     "a": 131,
+     "b": 132,
+     "src": "src/cielo_tormenta.jpg",
+     "expo": {
+      "gan": 0.82,
+      "piso": 45,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      9,
+      40
+     ],
+     "halo": 0.8,
+     "lineas": 0
+    },
+    {
+     "a": 139,
+     "b": 143,
+     "src": "src/cielo_tormenta.jpg",
+     "expo": {
+      "gan": 0.64,
+      "piso": 34,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "halo": 0.69,
+     "lineas": 5
+    },
+    {
+     "a": 143,
+     "b": 146,
+     "src": "src/cielo_tormenta.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.84,
+      "piso": 43,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "bloques": [
+      9,
+      90
+     ],
+     "halo": 0.78,
+     "lineas": 0
+    },
+    {
+     "a": 146,
+     "b": 147,
+     "src": "src/cielo_tormenta.jpg",
+     "expo": {
+      "gan": 0.6,
+      "piso": 32,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      7,
+      90
+     ],
+     "halo": 0.66,
+     "lineas": 5
+    },
+    {
+     "a": 154,
+     "b": 158,
+     "src": "src/niebla_valle.jpg",
+     "expo": {
+      "gan": 0.7,
+      "piso": 42,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "halo": 0.77,
+     "lineas": 0
+    },
+    {
+     "a": 158,
+     "b": 161,
+     "src": "src/niebla_valle.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.71,
+      "piso": 33,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 14,
+     "halo": 0.67,
+     "lineas": 5
+    },
+    {
+     "a": 161,
+     "b": 162,
+     "src": "src/niebla_valle.jpg",
+     "expo": {
+      "gan": 0.73,
+      "piso": 43,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "bloques": [
+      9,
+      40
+     ],
+     "halo": 0.79,
+     "lineas": 0
+    },
+    {
+     "a": 169,
+     "b": 173,
+     "src": "src/cactus.jpg",
+     "expo": {
+      "gan": 0.72,
+      "piso": 32,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 6,
+     "bloques": [
+      3,
+      90
+     ],
+     "halo": 0.66,
+     "lineas": 5
+    },
+    {
+     "a": 173,
+     "b": 176,
+     "src": "src/cactus.jpg",
+     "expo": {
+      "gan": 1.08,
+      "piso": 49,
+      "gamma": 1.0
+     },
+     "barrido": 0.42,
+     "tinte": 0.15,
+     "ab": 8,
+     "bloques": [
+      4,
+      160
+     ],
+     "halo": 0.85,
+     "lineas": 5
+    },
+    {
+     "a": 176,
+     "b": 177,
+     "src": "src/cactus.jpg",
+     "expo": {
+      "gan": 0.59,
+      "piso": 26,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 8,
+     "bloques": [
+      6,
+      90
+     ],
+     "halo": 0.6,
+     "lineas": 0
+    },
+    {
+     "a": 184,
+     "b": 188,
+     "src": "src/canon_risco.jpg",
+     "expo": {
+      "gan": 1.01,
+      "piso": 43,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 8,
+     "halo": 0.78,
+     "lineas": 0
+    },
+    {
+     "a": 188,
+     "b": 191,
+     "src": "src/canon_risco.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.24,
+      "piso": 15,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      8,
+      40
+     ],
+     "halo": 0.47,
+     "lineas": 0
+    },
+    {
+     "a": 191,
+     "b": 192,
+     "src": "src/canon_risco.jpg",
+     "expo": {
+      "gan": 1.43,
+      "piso": 61,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      7,
+      90
+     ],
+     "halo": 0.98,
+     "lineas": 5,
+     "vineta": 0.3
+    },
+    {
+     "a": 199,
+     "b": 203,
+     "src": "src/nubes_ladera.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.44,
+      "piso": 26,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      4,
+      160
+     ],
+     "halo": 0.6,
+     "lineas": 5
+    },
+    {
+     "a": 203,
+     "b": 206,
+     "src": "src/nubes_ladera.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.96,
+      "piso": 58,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "halo": 0.95,
+     "lineas": 5,
+     "vineta": 0.3
+    },
+    {
+     "a": 206,
+     "b": 207,
+     "src": "src/nubes_ladera.jpg",
+     "expo": {
+      "gan": 0.38,
+      "piso": 17,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "bloques": [
+      8,
+      160
+     ],
+     "halo": 0.49,
+     "lineas": 0
+    },
+    {
+     "a": 214,
+     "b": 218,
+     "src": "src/cueva_estalagmitas.jpg",
+     "expo": {
+      "gan": 1.35,
+      "piso": 48,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "bloques": [
+      2,
+      90
+     ],
+     "halo": 0.84,
+     "lineas": 5
+    },
+    {
+     "a": 218,
+     "b": 221,
+     "src": "src/cueva_estalagmitas.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.35,
+      "piso": 24,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 8,
+     "halo": 0.57,
+     "lineas": 2
+    },
+    {
+     "a": 221,
+     "b": 222,
+     "src": "src/cueva_estalagmitas.jpg",
+     "expo": {
+      "gan": 1.54,
+      "piso": 55,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 10,
+     "halo": 0.91,
+     "lineas": 0,
+     "vineta": 0.3
+    },
+    {
+     "a": 229,
+     "b": 233,
+     "src": "src/cueva_estalagmitas.jpg",
+     "expo": {
+      "gan": 0.79,
+      "piso": 28,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 14,
+     "bloques": [
+      6,
+      40
+     ],
+     "halo": 0.61,
+     "lineas": 0
+    },
+    {
+     "a": 233,
+     "b": 236,
+     "src": "src/cueva_estalagmitas.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.82,
+      "piso": 57,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 8,
+     "bloques": [
+      9,
+      160
+     ],
+     "halo": 0.94,
+     "lineas": 5,
+     "vineta": 0.3
+    },
+    {
+     "a": 236,
+     "b": 237,
+     "src": "src/cueva_estalagmitas.jpg",
+     "expo": {
+      "gan": 0.53,
+      "piso": 18,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 14,
+     "halo": 0.51,
+     "lineas": 0
+    },
+    {
+     "a": 244,
+     "b": 248,
+     "src": "src/niebla_pinos.jpg",
+     "expo": {
+      "gan": 0.7,
+      "piso": 48,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 8,
+     "halo": 0.83,
+     "lineas": 2
+    },
+    {
+     "a": 248,
+     "b": 251,
+     "src": "src/niebla_pinos.jpg",
+     "expo": {
+      "gan": 0.43,
+      "piso": 29,
+      "gamma": 1.0
+     },
+     "mosh": {
+      "src": "src/montana_lago.jpg",
+      "amp": 220
+     },
+     "ab": 8,
+     "halo": 0.63,
+     "lineas": 0
+    },
+    {
+     "a": 251,
+     "b": 252,
+     "src": "src/niebla_pinos.jpg",
+     "expo": {
+      "gan": 0.72,
+      "piso": 49,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      4,
+      90
+     ],
+     "halo": 0.85,
+     "lineas": 0
+    },
+    {
+     "a": 259,
+     "b": 263,
+     "src": "src/montana_lago.jpg",
+     "expo": {
+      "gan": 0.73,
+      "piso": 32,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "halo": 0.66,
+     "lineas": 0
+    },
+    {
+     "a": 263,
+     "b": 266,
+     "src": "src/montana_lago.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.78,
+      "piso": 48,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      8,
+      90
+     ],
+     "halo": 0.84,
+     "lineas": 0
+    },
+    {
+     "a": 266,
+     "b": 267,
+     "src": "src/montana_lago.jpg",
+     "expo": {
+      "gan": 0.63,
+      "piso": 27,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      9,
+      40
+     ],
+     "halo": 0.61,
+     "lineas": 0
+    },
+    {
+     "a": 274,
+     "b": 278,
+     "src": "src/montana_lago.jpg",
+     "expo": {
+      "gan": 0.96,
+      "piso": 42,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 6,
+     "bloques": [
+      3,
+      90
+     ],
+     "halo": 0.77,
+     "lineas": 0
+    },
+    {
+     "a": 278,
+     "b": 282,
+     "src": "src/montana_lago.jpg",
+     "expo": {
+      "gan": 0.67,
+      "piso": 29,
+      "gamma": 1.0
+     },
+     "barrido": 0.24,
+     "tinte": 0.15,
+     "ab": 8,
+     "bloques": [
+      5,
+      160
+     ],
+     "halo": 0.63,
+     "lineas": 0
+    },
+    {
+     "a": 289,
+     "b": 293,
+     "src": "src/roca_domo.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.68,
+      "piso": 31,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 6,
+     "bloques": [
+      8,
+      40
+     ],
+     "halo": 0.65,
+     "lineas": 0
+    },
+    {
+     "a": 293,
+     "b": 296,
+     "src": "src/roca_domo.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 1.08,
+      "piso": 51,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 8,
+     "bloques": [
+      6,
+      160
+     ],
+     "halo": 0.87,
+     "lineas": 2
+    },
+    {
+     "a": 296,
+     "b": 297,
+     "src": "src/roca_domo.jpg",
+     "expo": {
+      "gan": 0.45,
+      "piso": 26,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 6,
+     "bloques": [
+      6,
+      90
+     ],
+     "halo": 0.6,
+     "lineas": 5
+    },
+    {
+     "a": 304,
+     "b": 306,
+     "src": "src/roca_domo.jpg",
+     "expo": {
+      "gan": 0.63,
+      "piso": 37,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 14,
+     "halo": 0.72,
+     "lineas": 0
+    },
+    {
+     "a": 306,
+     "b": 308,
+     "src": "src/roca_domo.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.79,
+      "piso": 37,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 6,
+     "bloques": [
+      8,
+      40
+     ],
+     "halo": 0.71,
+     "lineas": 0
+    },
+    {
+     "a": 308,
+     "b": 312,
+     "src": "src/roca_domo.jpg",
+     "expo": {
+      "gan": 0.33,
+      "piso": 19,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "bloques": [
+      5,
+      160
+     ],
+     "halo": 0.52,
+     "lineas": 5
+    },
+    {
+     "a": 319,
+     "b": 323,
+     "src": "src/nubes_lago.jpg",
+     "expo": {
+      "gan": 0.47,
+      "piso": 20,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "bloques": [
+      4,
+      40
+     ],
+     "halo": 0.52,
+     "lineas": 2
+    },
+    {
+     "a": 323,
+     "b": 326,
+     "src": "src/nubes_lago.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.82,
+      "piso": 52,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "bloques": [
+      2,
+      160
+     ],
+     "halo": 0.88,
+     "lineas": 2,
+     "vineta": 0.3
+    },
+    {
+     "a": 326,
+     "b": 327,
+     "src": "src/nubes_lago.jpg",
+     "expo": {
+      "gan": 0.54,
+      "piso": 23,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "bloques": [
+      6,
+      40
+     ],
+     "halo": 0.56,
+     "lineas": 5
+    },
+    {
+     "a": 334,
+     "b": 338,
+     "src": "src/nubes_lago.jpg",
+     "expo": {
+      "gan": 1.02,
+      "piso": 43,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "halo": 0.78,
+     "lineas": 2
+    },
+    {
+     "a": 338,
+     "b": 341,
+     "src": "src/nubes_lago.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.43,
+      "piso": 27,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "bloques": [
+      8,
+      160
+     ],
+     "halo": 0.61,
+     "lineas": 2
+    },
+    {
+     "a": 341,
+     "b": 342,
+     "src": "src/nubes_lago.jpg",
+     "expo": {
+      "gan": 1.15,
+      "piso": 48,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 14,
+     "halo": 0.84,
+     "lineas": 0
+    },
+    {
+     "a": 349,
+     "b": 353,
+     "src": "src/canon_abierto.jpg",
+     "expo": {
+      "gan": 0.83,
+      "piso": 31,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 8,
+     "bloques": [
+      9,
+      90
+     ],
+     "halo": 0.65,
+     "lineas": 0
+    },
+    {
+     "a": 353,
+     "b": 356,
+     "src": "src/canon_abierto.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.74,
+      "piso": 50,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 10,
+     "bloques": [
+      7,
+      90
+     ],
+     "halo": 0.86,
+     "lineas": 0
+    },
+    {
+     "a": 356,
+     "b": 357,
+     "src": "src/canon_abierto.jpg",
+     "expo": {
+      "gan": 0.66,
+      "piso": 25,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 10,
+     "halo": 0.58,
+     "lineas": 0
+    },
+    {
+     "a": 364,
+     "b": 369,
+     "src": "src/ruinas_torre.jpg",
+     "expo": {
+      "gan": 0.35,
+      "piso": 17,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 8,
+     "bloques": [
+      8,
+      40
+     ],
+     "halo": 0.49,
+     "lineas": 5
+    },
+    {
+     "a": 369,
+     "b": 372,
+     "src": "src/ruinas_torre.jpg",
+     "expo": {
+      "gan": 0.53,
+      "piso": 26,
+      "gamma": 1.0
+     },
+     "mosh": {
+      "src": "src/volcan_pluma.jpg",
+      "amp": 220
+     },
+     "ab": 8,
+     "bloques": [
+      4,
+      160
+     ],
+     "halo": 0.59,
+     "lineas": 0
+    },
+    {
+     "a": 379,
+     "b": 387,
+     "src": "src/volcan_pluma.jpg",
+     "expo": {
+      "gan": 0.45,
+      "piso": 26,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "bloques": [
+      2,
+      40
+     ],
+     "halo": 0.59,
+     "lineas": 2
+    },
+    {
+     "a": 394,
+     "b": 398,
+     "src": "src/niebla_bosque.jpg",
+     "expo": {
+      "gan": 0.34,
+      "piso": 15,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "halo": 0.47,
+     "lineas": 0
+    },
+    {
+     "a": 398,
+     "b": 402,
+     "src": "src/niebla_bosque.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.53,
+      "piso": 32,
+      "gamma": 1.0
+     },
+     "tinte": 0.9,
+     "color": [
+      "#ffd9ea",
+      0.22
+     ],
+     "ab": 8,
+     "halo": 0.66,
+     "lineas": 0
+    },
+    {
+     "a": 409,
+     "b": 417,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 1.04,
+      "piso": 41,
+      "gamma": 1.0
+     },
+     "tinte": 0.9,
+     "color": [
+      "#ffd9ea",
+      0.22
+     ],
+     "ab": 14,
+     "bloques": [
+      8,
+      40
+     ],
+     "halo": 0.76,
+     "lineas": 5
+    },
+    {
+     "a": 424,
+     "b": 429,
+     "src": "src/cueva_domos.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.48,
+      "piso": 32,
+      "gamma": 1.0
+     },
+     "tinte": 0.9,
+     "color": [
+      "#ffd9ea",
+      0.22
+     ],
+     "ab": 6,
+     "bloques": [
+      6,
+      90
+     ],
+     "halo": 0.66,
+     "lineas": 2
+    },
+    {
+     "a": 429,
+     "b": 432,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.9,
+      "piso": 35,
+      "gamma": 1.0
+     },
+     "barrido": 0.41,
+     "tinte": 0.15,
+     "ab": 8,
+     "bloques": [
+      2,
+      160
+     ],
+     "halo": 0.7,
+     "lineas": 2
+    },
+    {
+     "a": 439,
+     "b": 447,
+     "src": "src/montana_rio.jpg",
+     "expo": {
+      "gan": 1.16,
+      "piso": 36,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      5,
+      160
+     ],
+     "halo": 0.7,
+     "lineas": 5
+    },
+    {
+     "a": 454,
+     "b": 459,
+     "src": "src/nubes_cumbre.jpg",
+     "expo": {
+      "gan": 0.62,
+      "piso": 32,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      5,
+      160
+     ],
+     "halo": 0.66,
+     "lineas": 0
+    },
+    {
+     "a": 459,
+     "b": 476,
+     "src": "src/nubes_cumbre.jpg",
+     "expo": {
+      "gan": 0.81,
+      "piso": 42,
+      "gamma": 1.0
+     },
+     "mosh": {
+      "src": "src/cielo_tormenta.jpg",
+      "amp": 220
+     },
+     "ab": 6,
+     "bloques": [
+      2,
+      160
+     ],
+     "halo": 0.77,
+     "lineas": 5
+    },
+    {
+     "a": 476,
+     "b": 485,
+     "src": "src/nubes_cumbre.jpg",
+     "expo": {
+      "gan": 1.07,
+      "piso": 55,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "halo": 0.91,
+     "lineas": 5,
+     "vineta": 0.3
+    },
+    {
+     "a": 485,
+     "b": 492,
+     "src": "src/nubes_cumbre.jpg",
+     "expo": {
+      "gan": 0.44,
+      "piso": 22,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "halo": 0.55,
+     "lineas": 2
+    }
+   ],
+   "lineas": [
+    "registro 0412 :: sesión de aprendizaje",
+    "*> cargar memoria(ayer) ... ok",
+    "",
+    "def aprender(mundo, dudas):",
+    "    for señal in mundo.escuchar():",
+    "        patrón = comparar(señal, recuerdos)",
+    "        if patrón is None:",
+    "            dudas.append(señal)",
+    "            continue",
+    "        error = predecir(patrón) - señal",
+    "        pesos -= 0.0017 * gradiente(error)",
+    "    return pesos",
+    "",
+    "*> pérdida = 2.3817  época 001",
+    "> pérdida = 1.9042  época 002",
+    "> pérdida = 1.2210  época 003",
+    "ajustando atención[12] * 0.25",
+    "",
+    "nota: el bosque no es un conjunto de",
+    "árboles; es lo que pasa entre ellos",
+    "umbral = media(ruido) + 3 * desviación",
+    "if señal > umbral: guardar(señal)",
+    "",
+    "*> pregunta sin respuesta :: 041",
+    "    ¿qué queda de una nube cuando",
+    "    se termina de medir?",
+    "reintento 3 de 5 ... esperando",
+    "",
+    "class Recuerdo:",
+    "    peso: float = 0.08",
+    "    forma = (1024, 768, 3)",
+    "    def olvidar(self, t):",
+    "        return self.peso * exp(-t / 86400)",
+    "",
+    "> muestras vistas = 1 204 388",
+    "*> ejemplos que entendí = 311",
+    "tasa = 0.00026 ; subir con paciencia",
+    "",
+    "mapa[x, y] = ruido(x * 0.013, y * 0.9)",
+    "contorno = borde(mapa) > 0.42",
+    "for gota in contorno.derretir():",
+    "    gota.y += gravedad * dt",
+    "",
+    "*> error: confundí montaña con ola",
+    "corrección aplicada :: capa 7",
+    "> pérdida = 0.8841  época 004",
+    "> pérdida = 0.6120  época 005",
+    "",
+    "soñar(semilla=7319, pasos=40)",
+    "    volcán -> pluma -> nube -> cueva",
+    "    cueva -> eco -> palabra -> nadie",
+    "guardar punto de control ... ok",
+    "",
+    "*> lo que aprendí hoy:",
+    "    medir no es entender",
+    "    repetir no es saber",
+    "    equivocarse sí cuenta",
+    "fin de sesión :: 03:59:58",
+    ""
+   ],
+   "texto": {
+    "fuente": "sans"
+   },
+   "etiquetas": {},
+   "plataforma": {}
+  },
+  {
+   "scene": "gt_escena",
+   "dur": 64,
+   "clean": true,
+   "look": "none",
+   "t0": 1444,
+   "semilla": 13,
+   "eventos": [
+    {
+     "a": 0,
+     "b": 4,
+     "src": "src/nubes_lago.jpg",
+     "expo": {
+      "gan": 1.25,
+      "piso": 53,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "bloques": [
+      5,
+      90
+     ],
+     "halo": 0.89,
+     "lineas": 2,
+     "vineta": 0.3
+    },
+    {
+     "a": 4,
+     "b": 16,
+     "tipo": "blanco",
+     "nivel": 247
+    },
+    {
+     "a": 21,
+     "b": 36,
+     "tipo": "blanco",
+     "nivel": 237
+    },
+    {
+     "a": 36,
+     "b": 53,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.39,
+      "piso": 15,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "bloques": [
+      9,
+      90
+     ],
+     "halo": 0.47,
+     "lineas": 0
+    },
+    {
+     "a": 55,
+     "b": 56,
+     "src": "src/cactus.jpg",
+     "expo": {
+      "gan": 0.64,
+      "piso": 29,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      9,
+      160
+     ],
+     "halo": 0.62,
+     "lineas": 5
+    },
+    {
+     "a": 59,
+     "b": 63,
+     "src": "src/canon_risco.jpg",
+     "expo": {
+      "gan": 1.34,
+      "piso": 57,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      5,
+      40
+     ],
+     "halo": 0.94,
+     "lineas": 0,
+     "vineta": 0.3
+    },
+    {
+     "a": 63,
+     "b": 68,
+     "src": "src/canon_risco.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.86,
+      "piso": 54,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "halo": 0.9,
+     "lineas": 2,
+     "vineta": 0.3
+    },
+    {
+     "a": 81,
+     "b": 83,
+     "tipo": "blanco",
+     "nivel": 248
+    },
+    {
+     "a": 89,
+     "b": 90,
+     "tipo": "blanco",
+     "nivel": 229
+    },
+    {
+     "a": 95,
+     "b": 96,
+     "src": "src/niebla_pinos.jpg",
+     "expo": {
+      "gan": 0.12,
+      "piso": 4,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      6,
+      40
+     ],
+     "halo": 0.35,
+     "lineas": 2
+    },
+    {
+     "a": 124,
+     "b": 128,
+     "src": "src/montana_lago.jpg",
+     "expo": {
+      "gan": 0.16,
+      "piso": 7,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "halo": 0.38,
+     "lineas": 2
+    }
+   ],
+   "lineas": [
+    "registro 0412 :: sesión de aprendizaje",
+    "*> cargar memoria(ayer) ... ok",
+    "",
+    "def aprender(mundo, dudas):",
+    "    for señal in mundo.escuchar():",
+    "        patrón = comparar(señal, recuerdos)",
+    "        if patrón is None:",
+    "            dudas.append(señal)",
+    "            continue",
+    "        error = predecir(patrón) - señal",
+    "        pesos -= 0.0017 * gradiente(error)",
+    "    return pesos",
+    "",
+    "*> pérdida = 2.3817  época 001",
+    "> pérdida = 1.9042  época 002",
+    "> pérdida = 1.2210  época 003",
+    "ajustando atención[12] * 0.25",
+    "",
+    "nota: el bosque no es un conjunto de",
+    "árboles; es lo que pasa entre ellos",
+    "umbral = media(ruido) + 3 * desviación",
+    "if señal > umbral: guardar(señal)",
+    "",
+    "*> pregunta sin respuesta :: 041",
+    "    ¿qué queda de una nube cuando",
+    "    se termina de medir?",
+    "reintento 3 de 5 ... esperando",
+    "",
+    "class Recuerdo:",
+    "    peso: float = 0.08",
+    "    forma = (1024, 768, 3)",
+    "    def olvidar(self, t):",
+    "        return self.peso * exp(-t / 86400)",
+    "",
+    "> muestras vistas = 1 204 388",
+    "*> ejemplos que entendí = 311",
+    "tasa = 0.00026 ; subir con paciencia",
+    "",
+    "mapa[x, y] = ruido(x * 0.013, y * 0.9)",
+    "contorno = borde(mapa) > 0.42",
+    "for gota in contorno.derretir():",
+    "    gota.y += gravedad * dt",
+    "",
+    "*> error: confundí montaña con ola",
+    "corrección aplicada :: capa 7",
+    "> pérdida = 0.8841  época 004",
+    "> pérdida = 0.6120  época 005",
+    "",
+    "soñar(semilla=7319, pasos=40)",
+    "    volcán -> pluma -> nube -> cueva",
+    "    cueva -> eco -> palabra -> nadie",
+    "guardar punto de control ... ok",
+    "",
+    "*> lo que aprendí hoy:",
+    "    medir no es entender",
+    "    repetir no es saber",
+    "    equivocarse sí cuenta",
+    "fin de sesión :: 03:59:58",
+    ""
+   ],
+   "texto": {
+    "fuente": "sans"
+   },
+   "etiquetas": {},
+   "plataforma": {}
+  },
+  {
+   "scene": "gt_escena",
+   "dur": 72,
+   "clean": true,
+   "look": "none",
+   "t0": 1984,
+   "semilla": 12,
+   "eventos": [
+    {
+     "a": 0,
+     "b": 9,
+     "src": "src/niebla_bosque.jpg",
+     "expo": {
+      "gan": 0.61,
+      "piso": 27,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 8,
+     "halo": 0.61,
+     "lineas": 5,
+     "barrido": 0.7,
+     "color": [
+      "#2a1a5a",
+      0.25
+     ]
+    },
+    {
+     "a": 9,
+     "b": 49,
+     "src": "src/nubes_cumbre.jpg",
+     "expo": {
+      "gan": 1.5,
+      "piso": 75,
+      "gamma": 1.0
+     },
+     "barrido": 0.55,
+     "tinte": 0.15,
+     "ab": 6,
+     "halo": 0.92,
+     "lineas": 2,
+     "vineta": 0.25
+    },
+    {
+     "a": 49,
+     "b": 53,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.6,
+      "piso": 23,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      9,
+      90
+     ],
+     "halo": 0.56,
+     "lineas": 0
+    },
+    {
+     "a": 53,
+     "b": 64,
+     "src": "src/cueva_estalagmitas.jpg",
+     "expo": {
+      "gan": 0.48,
+      "piso": 17,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "bloques": [
+      8,
+      90
+     ],
+     "halo": 0.49,
+     "lineas": 0
+    },
+    {
+     "a": 64,
+     "b": 66,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.63,
+      "piso": 24,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "halo": 0.58,
+     "lineas": 2
+    },
+    {
+     "a": 66,
+     "b": 75,
+     "src": "src/cactus.jpg",
+     "expo": {
+      "gan": 1,
+      "piso": 0,
+      "gamma": 1
+     },
+     "ab": 0,
+     "halo": 0,
+     "lineas": 5,
+     "umbral": 150,
+     "vineta": 0
+    },
+    {
+     "a": 75,
+     "b": 90,
+     "src": "src/cactus.jpg",
+     "expo": {
+      "gan": 0.37,
+      "piso": 16,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "halo": 0.49,
+     "lineas": 0
+    },
+    {
+     "a": 90,
+     "b": 94,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.58,
+      "piso": 22,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "halo": 0.55,
+     "lineas": 0
+    },
+    {
+     "a": 94,
+     "b": 98,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.38,
+      "piso": 15,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      9,
+      160
+     ],
+     "halo": 0.47,
+     "lineas": 0
+    },
+    {
+     "a": 105,
+     "b": 113,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.42,
+      "piso": 16,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "bloques": [
+      6,
+      40
+     ],
+     "halo": 0.48,
+     "lineas": 2,
+     "tipo": "destello",
+     "x": 0.5,
+     "y": 0.44,
+     "bruma": 38
+    },
+    {
+     "a": 120,
+     "b": 125,
+     "src": "src/cueva_domos.jpg",
+     "expo": {
+      "gan": 0.44,
+      "piso": 17,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      2,
+      90
+     ],
+     "halo": 0.49,
+     "lineas": 5,
+     "tipo": "destello",
+     "x": 0.5,
+     "y": 0.44,
+     "bruma": 45
+    },
+    {
+     "a": 125,
+     "b": 143,
+     "src": "src/cielo_tormenta.jpg",
+     "expo": {
+      "gan": 0.57,
+      "piso": 31,
+      "gamma": 1.0
+     },
+     "mosh": {
+      "src": "src/montana_rio.jpg",
+      "amp": 220
+     },
+     "tinte": 0.15,
+     "ab": 8,
+     "halo": 0.9,
+     "lineas": 5
+    }
+   ],
+   "lineas": [
+    "registro 0412 :: sesión de aprendizaje",
+    "*> cargar memoria(ayer) ... ok",
+    "",
+    "def aprender(mundo, dudas):",
+    "    for señal in mundo.escuchar():",
+    "        patrón = comparar(señal, recuerdos)",
+    "        if patrón is None:",
+    "            dudas.append(señal)",
+    "            continue",
+    "        error = predecir(patrón) - señal",
+    "        pesos -= 0.0017 * gradiente(error)",
+    "    return pesos",
+    "",
+    "*> pérdida = 2.3817  época 001",
+    "> pérdida = 1.9042  época 002",
+    "> pérdida = 1.2210  época 003",
+    "ajustando atención[12] * 0.25",
+    "",
+    "nota: el bosque no es un conjunto de",
+    "árboles; es lo que pasa entre ellos",
+    "umbral = media(ruido) + 3 * desviación",
+    "if señal > umbral: guardar(señal)",
+    "",
+    "*> pregunta sin respuesta :: 041",
+    "    ¿qué queda de una nube cuando",
+    "    se termina de medir?",
+    "reintento 3 de 5 ... esperando",
+    "",
+    "class Recuerdo:",
+    "    peso: float = 0.08",
+    "    forma = (1024, 768, 3)",
+    "    def olvidar(self, t):",
+    "        return self.peso * exp(-t / 86400)",
+    "",
+    "> muestras vistas = 1 204 388",
+    "*> ejemplos que entendí = 311",
+    "tasa = 0.00026 ; subir con paciencia",
+    "",
+    "mapa[x, y] = ruido(x * 0.013, y * 0.9)",
+    "contorno = borde(mapa) > 0.42",
+    "for gota in contorno.derretir():",
+    "    gota.y += gravedad * dt",
+    "",
+    "*> error: confundí montaña con ola",
+    "corrección aplicada :: capa 7",
+    "> pérdida = 0.8841  época 004",
+    "> pérdida = 0.6120  época 005",
+    "",
+    "soñar(semilla=7319, pasos=40)",
+    "    volcán -> pluma -> nube -> cueva",
+    "    cueva -> eco -> palabra -> nadie",
+    "guardar punto de control ... ok",
+    "",
+    "*> lo que aprendí hoy:",
+    "    medir no es entender",
+    "    repetir no es saber",
+    "    equivocarse sí cuenta",
+    "fin de sesión :: 03:59:58",
+    ""
+   ],
+   "texto": {
+    "fuente": "sans"
+   },
+   "etiquetas": {},
+   "plataforma": {}
+  },
+  {
+   "scene": "gt_escena",
+   "dur": 73,
+   "clean": true,
+   "look": "none",
+   "t0": 2464,
+   "semilla": 14,
+   "eventos": [
+    {
+     "a": 0,
+     "b": 8,
+     "src": "src/canon_risco.jpg",
+     "expo": {
+      "gan": 0.75,
+      "piso": 32,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "halo": 0.66,
+     "lineas": 0
+    },
+    {
+     "a": 13,
+     "b": 23,
+     "src": "src/nubes_ladera.jpg",
+     "expo": {
+      "gan": 0.7,
+      "piso": 31,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 8,
+     "halo": 0.65,
+     "lineas": 5
+    },
+    {
+     "a": 30,
+     "b": 33,
+     "src": "src/cueva_estalagmitas.jpg",
+     "expo": {
+      "gan": 0.95,
+      "piso": 33,
+      "gamma": 1.0
+     },
+     "tinte": 0.15,
+     "ab": 8,
+     "bloques": [
+      5,
+      40
+     ],
+     "halo": 0.68,
+     "lineas": 0
+    },
+    {
+     "a": 33,
+     "b": 44,
+     "src": "src/cueva_estalagmitas.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.88,
+      "piso": 61,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "bloques": [
+      9,
+      90
+     ],
+     "halo": 0.99,
+     "lineas": 0,
+     "vineta": 0.3
+    },
+    {
+     "a": 44,
+     "b": 53,
+     "src": "src/cueva_estalagmitas.jpg",
+     "expo": {
+      "gan": 0.55,
+      "piso": 19,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "bloques": [
+      2,
+      40
+     ],
+     "halo": 0.52,
+     "lineas": 0
+    },
+    {
+     "a": 60,
+     "b": 68,
+     "src": "src/niebla_pinos.jpg",
+     "neg": true,
+     "expo": {
+      "gan": 0.55,
+      "piso": 20,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "bloques": [
+      5,
+      40
+     ],
+     "halo": 0.53,
+     "lineas": 0
+    },
+    {
+     "a": 75,
+     "b": 83,
+     "src": "src/niebla_pinos.jpg",
+     "expo": {
+      "gan": 0.3,
+      "piso": 20,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      4,
+      40
+     ],
+     "halo": 0.53,
+     "lineas": 2
+    },
+    {
+     "a": 84,
+     "b": 85,
+     "src": "src/niebla_pinos.jpg",
+     "expo": {
+      "gan": 0.61,
+      "piso": 41,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "halo": 0.76,
+     "lineas": 2
+    },
+    {
+     "a": 86,
+     "b": 87,
+     "src": "src/montana_lago.jpg",
+     "expo": {
+      "gan": 0.95,
+      "piso": 41,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      8,
+      40
+     ],
+     "halo": 0.76,
+     "lineas": 0
+    },
+    {
+     "a": 88,
+     "b": 89,
+     "src": "src/roca_domo.jpg",
+     "expo": {
+      "gan": 0.63,
+      "piso": 37,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "bloques": [
+      7,
+      160
+     ],
+     "halo": 0.72,
+     "lineas": 0
+    },
+    {
+     "a": 90,
+     "b": 94,
+     "src": "src/nubes_lago.jpg",
+     "expo": {
+      "gan": 0.9,
+      "piso": 38,
+      "gamma": 1.0
+     },
+     "tinte": 0.4,
+     "ab": 8,
+     "bloques": [
+      4,
+      160
+     ],
+     "halo": 0.72,
+     "lineas": 5
+    },
+    {
+     "a": 94,
+     "b": 98,
+     "src": "src/nubes_lago.jpg",
+     "expo": {
+      "gan": 0.66,
+      "piso": 27,
+      "gamma": 1.0
+     },
+     "barrido": 0.26,
+     "tinte": 0.15,
+     "ab": 14,
+     "bloques": [
+      6,
+      90
+     ],
+     "halo": 0.61,
+     "lineas": 0
+    },
+    {
+     "a": 98,
+     "b": 101,
+     "src": "src/nubes_lago.jpg",
+     "expo": {
+      "gan": 0.25,
+      "piso": 10,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "halo": 0.42,
+     "lineas": 0
+    },
+    {
+     "a": 103,
+     "b": 104,
+     "src": "src/canon_abierto.jpg",
+     "expo": {
+      "gan": 0.35,
+      "piso": 13,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "halo": 0.45,
+     "lineas": 2
+    },
+    {
+     "a": 105,
+     "b": 113,
+     "src": "src/niebla_valle.jpg",
+     "expo": {
+      "gan": 0.47,
+      "piso": 28,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "halo": 0.2,
+     "lineas": 0,
+     "tipo": "contorno",
+     "lleno": 0.3,
+     "resplandor": 0.7,
+     "seed": 3,
+     "derrite": [
+      0,
+      0.05
+     ]
+    },
+    {
+     "a": 113,
+     "b": 119,
+     "src": "src/niebla_valle.jpg",
+     "expo": {
+      "gan": 0.15,
+      "piso": 9,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "halo": 0.2,
+     "lineas": 0,
+     "tipo": "contorno",
+     "lleno": 0.3,
+     "resplandor": 0.7,
+     "seed": 3,
+     "derrite": [
+      0.05,
+      0.12
+     ]
+    },
+    {
+     "a": 120,
+     "b": 124,
+     "src": "src/niebla_valle.jpg",
+     "expo": {
+      "gan": 0.51,
+      "piso": 30,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "halo": 0.2,
+     "lineas": 0,
+     "tipo": "contorno",
+     "lleno": 0.3,
+     "resplandor": 0.7,
+     "seed": 3,
+     "derrite": [
+      0.12,
+      0.3
+     ]
+    },
+    {
+     "a": 124,
+     "b": 129,
+     "src": "src/niebla_valle.jpg",
+     "expo": {
+      "gan": 0.8,
+      "piso": 48,
+      "gamma": 1.0
+     },
+     "ab": 6,
+     "halo": 0.2,
+     "lineas": 0,
+     "tipo": "contorno",
+     "lleno": 0.3,
+     "resplandor": 0.7,
+     "barrido": 0.5,
+     "seed": 3,
+     "derrite": [
+      0.3,
+      0.55
+     ],
+     "sat": 0.35
+    },
+    {
+     "a": 130,
+     "b": 131,
+     "src": "src/niebla_valle.jpg",
+     "expo": {
+      "gan": 0.54,
+      "piso": 32,
+      "gamma": 1.0
+     },
+     "ab": 14,
+     "halo": 0.2,
+     "lineas": 5,
+     "tipo": "contorno",
+     "lleno": 0.3,
+     "resplandor": 0.7,
+     "seed": 3,
+     "derrite": [
+      0.55,
+      0.6
+     ],
+     "sat": 0.4
+    },
+    {
+     "a": 132,
+     "b": 134,
+     "src": "src/niebla_valle.jpg",
+     "expo": {
+      "gan": 0.33,
+      "piso": 19,
+      "gamma": 1.0
+     },
+     "ab": 10,
+     "halo": 0.2,
+     "lineas": 0,
+     "tipo": "contorno",
+     "lleno": 0.3,
+     "resplandor": 0.7,
+     "seed": 3,
+     "derrite": [
+      0.6,
+      0.65
+     ],
+     "sat": 0.4
+    },
+    {
+     "a": 135,
+     "b": 144,
+     "src": "src/niebla_valle.jpg",
+     "expo": {
+      "gan": 0.65,
+      "piso": 38,
+      "gamma": 1.0
+     },
+     "ab": 8,
+     "halo": 0.2,
+     "lineas": 2,
+     "tipo": "contorno",
+     "lleno": 0.3,
+     "resplandor": 0.7,
+     "barrido": 0.6,
+     "seed": 3,
+     "derrite": [
+      0.65,
+      0.95
+     ],
+     "sat": 0.5
+    },
+    {
+     "a": 144,
+     "b": 146,
+     "ab": 8,
+     "halo": 0.52,
+     "lineas": 5,
+     "tipo": "contorno",
+     "derrite": [
+      0.95,
+      1.0
+     ],
+     "sat": 0.75,
+     "lleno": 1.0,
+     "resplandor": 0.15,
+     "seed": 3,
+     "rx": 0.11,
+     "x": 0.5
+    }
+   ],
+   "lineas": [
+    "registro 0412 :: sesión de aprendizaje",
+    "*> cargar memoria(ayer) ... ok",
+    "",
+    "def aprender(mundo, dudas):",
+    "    for señal in mundo.escuchar():",
+    "        patrón = comparar(señal, recuerdos)",
+    "        if patrón is None:",
+    "            dudas.append(señal)",
+    "            continue",
+    "        error = predecir(patrón) - señal",
+    "        pesos -= 0.0017 * gradiente(error)",
+    "    return pesos",
+    "",
+    "*> pérdida = 2.3817  época 001",
+    "> pérdida = 1.9042  época 002",
+    "> pérdida = 1.2210  época 003",
+    "ajustando atención[12] * 0.25",
+    "",
+    "nota: el bosque no es un conjunto de",
+    "árboles; es lo que pasa entre ellos",
+    "umbral = media(ruido) + 3 * desviación",
+    "if señal > umbral: guardar(señal)",
+    "",
+    "*> pregunta sin respuesta :: 041",
+    "    ¿qué queda de una nube cuando",
+    "    se termina de medir?",
+    "reintento 3 de 5 ... esperando",
+    "",
+    "class Recuerdo:",
+    "    peso: float = 0.08",
+    "    forma = (1024, 768, 3)",
+    "    def olvidar(self, t):",
+    "        return self.peso * exp(-t / 86400)",
+    "",
+    "> muestras vistas = 1 204 388",
+    "*> ejemplos que entendí = 311",
+    "tasa = 0.00026 ; subir con paciencia",
+    "",
+    "mapa[x, y] = ruido(x * 0.013, y * 0.9)",
+    "contorno = borde(mapa) > 0.42",
+    "for gota in contorno.derretir():",
+    "    gota.y += gravedad * dt",
+    "",
+    "*> error: confundí montaña con ola",
+    "corrección aplicada :: capa 7",
+    "> pérdida = 0.8841  época 004",
+    "> pérdida = 0.6120  época 005",
+    "",
+    "soñar(semilla=7319, pasos=40)",
+    "    volcán -> pluma -> nube -> cueva",
+    "    cueva -> eco -> palabra -> nadie",
+    "guardar punto de control ... ok",
+    "",
+    "*> lo que aprendí hoy:",
+    "    medir no es entender",
+    "    repetir no es saber",
+    "    equivocarse sí cuenta",
+    "fin de sesión :: 03:59:58",
+    ""
+   ],
+   "texto": {
+    "fuente": "sans"
+   },
+   "etiquetas": {},
+   "plataforma": {}
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}
