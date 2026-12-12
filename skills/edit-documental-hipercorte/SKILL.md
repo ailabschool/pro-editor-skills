@@ -7,6 +7,8 @@ description: Úsala para producir o rehacer por código un video en estilo «doc
 
 Estilo medido en un reel 16:9 de 75.7 s a 24 fps (137 planos contando ráfagas e inserciones; mediana 12 cuadros, 16 sin inserciones; blanco + negativo 9 veces, uno cada ~7 s). Solo lo visual: la voz y el sonido llegan hechos o se hacen con otras skills.
 
+Para cada escena concreta (apertura con campo 3D de fórmulas, pantalla virtual, muros de collage, match cut de círculos, cierre…) usa `escenas-hipercorte-catalogo`: cada una ya está reconstruida cuadro por cuadro en `kit/fx/` con su EDL de ejemplo en `examples/paridad/`. Este archivo da la gramática; el catálogo da las piezas.
+
 Carga también, según haga falta: `subtitulo-acumulativo-centrado`, `transiciones-de-impacto`, `look-duotono-por-plano`, `camara-virtual-y-tarjetas`, `graficos-contador-marca-datos`. Análisis completo: `references/DgseSddIpQy/SINTESIS.md`.
 
 ## La gramática en 12 reglas
@@ -60,6 +62,7 @@ Para piezas de 20–30 s usa gancho, aceleración, una pieza grande, énfasis y 
 | Arranque de frase | Compara `f` de cada `new` con los inicios de plano | Coincide ±1 cuadro en la mayoría |
 | Color | 8 cuadros a tamaño real | Negros casi puros, material sin blancos quemados, viñeta visible |
 | Material real | Mira los planos de video | Sin zoom ni paneo añadidos |
+| Paridad (si hay referencia) | HyperFrames `measure energy` y `measure look` contra la referencia | r > 0.8 con desfase 0; contraste y saturación ×0.9–1.1 |
 | Vertical | Si es 9:16, `caption_style.size` 0.036 y títulos a la mitad | Nada se sale del cuadro |
 
 ## Adaptación a AI Lab School
