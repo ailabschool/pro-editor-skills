@@ -1,0 +1,16 @@
+{
+ "_nota": "Ventanilla Super 8 + montaje relámpago. Cambia las fuentes por tus clips (4–8 cuadros cada uno a 30 fps = 0.13–0.27 s). El último plano repite el primero para el loop.",
+ "preset": "super8-relampago",
+ "salida": "reel_super8.mp4",
+ "planos": [
+  {"fuente": "clips/01_manos_agua.mp4", "dur": 0.5},
+  {"fuente": "clips/02_ojo.mp4", "dur": 0.2},
+  {"fuente": "clips/03_hoja.mp4", "dur": 0.17},
+  {"fuente": "gen:contraluz", "dur": 0.23},
+  {"fuente": "clips/05_arena.mp4", "dur": 0.2},
+  {"fuente": "gen:agua", "dur": 0.27},
+  {"fuente": "clips/01_manos_agua.mp4", "dur": 0.5}
+ ],
+ "texto": [{"modo": "fija", "texto": "lo que importa cabe en una mano"}],
+ "audio": {"musica": {"tipo": "pad", "acordes": ["Am7", "Fmaj7", "Cmaj7", "Em7"]}, "ambiente": {"tipo": "proyector", "nivel_db": -26}}
+}

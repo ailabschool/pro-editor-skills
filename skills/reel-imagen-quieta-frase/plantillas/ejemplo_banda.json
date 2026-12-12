@@ -1,0 +1,82 @@
+{
+ "preset": "banda-horizontal",
+ "salida": "prueba_banda.mp4",
+ "seed": 21,
+ "look": "16mm",
+ "planos": [
+  {
+   "fuente": "gen:bruma",
+   "dur": 3.6,
+   "mov": {
+    "zoom": [
+     1.0,
+     1.04
+    ]
+   }
+  },
+  {
+   "fuente": "gen:atardecer",
+   "dur": 6.4,
+   "params": {
+    "silueta": true,
+    "sol_x": 0.62
+   },
+   "look": "dorado",
+   "mov": {
+    "zoom": [
+     1.02,
+     1.0
+    ]
+   }
+  }
+ ],
+ "texto": [
+  {
+   "modo": "secuencial",
+   "bloques": [
+    {
+     "texto": "¿cuentas los días nublados...",
+     "t0": 0,
+     "t1": 3.6
+    },
+    {
+     "texto": "...o las veces que salió el sol?",
+     "t0": 3.6,
+     "t1": 10
+    }
+   ],
+   "estilo": {
+    "tam": 0.02,
+    "y": 0.87,
+    "ancho_max": 0.7
+   }
+  }
+ ],
+ "audio": {
+  "musica": {
+   "tipo": "pad",
+   "acordes": [
+    "Dm9",
+    "Bbmaj7",
+    "Fmaj7",
+    "Cmaj7"
+   ],
+   "seg_por_acorde": 3.6
+  },
+  "ambiente": {
+   "tipo": "viento",
+   "nivel_db": -28
+  },
+  "sfx": [
+   {
+    "tipo": "susurro_aire",
+    "t": 3.3,
+    "nivel_db": -22
+   }
+  ],
+  "voz": {
+   "archivo": null
+  },
+  "fade_out": 1.8
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "lienzo": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 11.0
+ },
+ "acabado": {
+  "grano": 0.04
+ },
+ "escenas": [
+  {
+   "inicio": 0,
+   "fin": 11.0,
+   "marco": {
+    "tipo": "banda",
+    "alto": 0.32
+   },
+   "fondo": {
+    "tipo": "imagen",
+    "src": "../../assets/ejemplo/bosque.jpg",
+    "kenburns": [
+     1.15,
+     1.0
+    ],
+    "foco": [
+     0.5,
+     0.6
+    ],
+    "filtro": {
+     "invertir": true,
+     "tinte": "#FF5A6E",
+     "tinte_fuerza": 0.55,
+     "contraste": 1.2
+    }
+   },
+   "capas": [
+    {
+     "tipo": "texto",
+     "modo": "crawl",
+     "texto": "«El que nunca empieza termina criticando a los que sí lo hacen. No porque el mundo sea cruel, sino porque se traicionó a sí mismo antes de intentarlo.»",
+     "caja": [
+      0.12,
+      0.0,
+      0.76,
+      1.0
+     ],
+     "alinear": "centro",
+     "fuente": "serif",
+     "tam": 0.045,
+     "interlineado": 1.15,
+     "color": "#FFFFFF",
+     "sombra": {
+      "blur": 5,
+      "opacidad": 0.7
+     },
+     "crawl": {
+      "desde": 0.75,
+      "hasta": -1.1
+     },
+     "aparicion": {
+      "tipo": "todo"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "lienzo": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 6.0
+ },
+ "acabado": {
+  "grano": 0.03
+ },
+ "escenas": [
+  {
+   "inicio": 0,
+   "fin": 2.6,
+   "fondo": {
+    "tipo": "color",
+    "color": "#050505"
+   },
+   "capas": [
+    {
+     "tipo": "texto",
+     "modo": "escalonado",
+     "texto": "{g}Nunca / {s}digas / {g}«así / {g}soy",
+     "caja": [
+      0.15,
+      0.36,
+      0.7,
+      0.3
+     ],
+     "vertical": "centro",
+     "paso_escalon": 0.06,
+     "interlineado": 0.9,
+     "color": "#F3E9D2",
+     "estilos": {
+      "g": {
+       "fuente": "garamond",
+       "tam": 0.085
+      },
+      "s": {
+       "fuente": "sans_black",
+       "tam": 0.1
+      }
+     },
+     "aparicion": {
+      "tipo": "palabra",
+      "modo": "beat",
+      "bpm": 100,
+      "subdivision": 2,
+      "desde": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "inicio": 2.6,
+   "fin": 6.0,
+   "fondo": {
+    "tipo": "color",
+    "color": "#050505"
+   },
+   "capas": [
+    {
+     "tipo": "texto",
+     "modo": "escalonado",
+     "texto": "{s}así / {s}soy / {s}*yo»*",
+     "caja": [
+      0.25,
+      0.38,
+      0.5,
+      0.3
+     ],
+     "vertical": "centro",
+     "paso_escalon": 0.02,
+     "interlineado": 0.82,
+     "color": "#F3E9D2",
+     "estilos": {
+      "s": {
+       "fuente": "sans_black",
+       "tam": 0.11
+      }
+     },
+     "aparicion": {
+      "tipo": "palabra",
+      "modo": "beat",
+      "bpm": 100,
+      "subdivision": 2,
+      "desde": 0.0
+     },
+     "clave": {
+      "espera": 0.3,
+      "ciclo": 0.27,
+      "vueltas": 1,
+      "parar_en": 3,
+      "variantes": [
+       {
+        "fuente": "sans_black",
+        "tam": 0.16
+       },
+       {
+        "fuente": "sans_black",
+        "hueco": true
+       },
+       {
+        "fuente": "sans",
+        "tam": 0.12,
+        "mayus": true
+       },
+       {
+        "fuente": "garamond_it",
+        "tam": 0.15
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
