@@ -20,6 +20,9 @@ Solo lo visual. Voz, música y efectos de sonido viven en otras skills.
 | `skills/transiciones-de-impacto` | Acentos de 1 cuadro, retícula de losetas, empujes, disolvencias, pixelado. |
 | `skills/look-duotono-por-plano` | Etalonaje por plano con mapas de degradado, viñeta y acabado. |
 | `skills/camara-virtual-y-tarjetas` | Cámara falsa sobre fotos y capturas, tarjetas inclinadas, muro de tarjetas, pantalla partida. |
+| `skills/escenas-hipercorte-catalogo` | Cada escena del video de referencia reconstruida cuadro por cuadro: qué función de `kit/fx/` la hace y qué tan igual quedó. |
+| `kit/fx/` | Plugins de escenas (a_apertura … g_cierre): 3D falso, collages, match cuts, HUD, cierres. |
+| `examples/paridad/` | Los 7 tramos del video de referencia rehechos con contenido propio; `unir.py` los junta en un EDL de 75.7 s. |
 | `skills/graficos-contador-marca-datos` | Contador, tablero de fechas, marca con puntos, HUD, tablero de datos, cierre de marca. |
 | `references/<id>/` | Análisis medido de cada video de referencia (sin el video). |
 | `examples/demo-hipercorte/` | EDL de demostración con material de dominio público y sus créditos. |
@@ -36,6 +39,15 @@ python3 ../../kit/proedit.py edl.json demo.mp4                     # render (~25
 ```
 
 El material de la demo no va en el repo: `examples/demo-hipercorte/CREDITS.md` dice de dónde bajar cada clip.
+
+## Paridad con el original
+
+Cada tramo se comparó contra el original con HyperFrames (`measure energy`, `look`, `cuts`): el movimiento cae en los mismos cuadros (r = 0.82–0.96, desfase 0) en los 7 tramos. El video completo unido (1817 cuadros, igual que el original) mide **r = 0.919 con desfase 0**, luma ×0.99, saturación ×0.99, contraste ×0.88, `same_look: true`. Las diferencias que quedan son de material (archivo de 480p y gráficos generados en lugar de fotos y video HD). Detalle por escena en `references/DgseSddIpQy/escenas/`.
+
+```bash
+cd examples/paridad && python3 unir.py && python3 ../../kit/proedit.py edl_completo.json paridad.mp4
+```
+Material: `/examples/demo-hipercorte/CREDITS.md` y `examples/paridad/a_apertura/CREDITS.md` (dominio público; colócalo en la ruta que esperan los EDL o ajústala).
 
 ## Reglas del repo
 
