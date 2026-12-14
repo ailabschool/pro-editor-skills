@@ -1294,7 +1294,7 @@ def main():
         cv2.imwrite(a.sheet, np.concatenate(rows, 0), [cv2.IMWRITE_JPEG_QUALITY, 82])
         return
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{R.W}x{R.H}", "-r", str(R.fps),
-           "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", a.crf, "-pix_fmt", "yuv420p", "-movflags", "+faststart", a.out]
+           "-i", "-", "-sws_flags", "accurate_rnd+full_chroma_int", "-c:v", "libx264", "-preset", "medium", "-crf", a.crf, "-pix_fmt", "yuv420p", "-movflags", "+faststart", a.out]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for g in range(g0, g1):
         pr.stdin.write(R.frame(g).tobytes())
