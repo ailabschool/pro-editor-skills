@@ -147,3 +147,49 @@ por eso la cámara de `ce_pagina` se llama `camara`. La clave `cam` del motor s�
 - **CTA de comentar y seguir** en el cierre: «COMENTA "CÓMIC" Y SÍGUENOS» en la tarjeta, con el logotipo.
 - **Loop cenital:** paletas negro/naranja, naranja/blanco y blanco/negro (`paletas: "ailab"`), palabras «APRENDE» y «CON IA».
 - Voz en español de México si lleva locución. Las personas del material de archivo llevan nombres ficticios.
+
+## Escenas de historia (ce_h_)
+
+`scripts/kit/fx/ce_historia.py` agrega 12 escenas verticales (9:16, 24 fps) para contar una **mini historieta en tres actos**
+(villano → sus crímenes → héroe → giro → llamado) sin repetir el montaje de los reels de referencia. Todo se dibuja por código;
+las personas salen de película de dominio público con su matte. Ejemplo completo con voz: `ALS-CE02` (`build.py`, `mezcla.py`).
+
+Personajes propios que trae el plugin (no copies personajes existentes):
+
+- **Villano «la tarea repetitiva»** (`_monstruo`): pila de hojas de cálculo con ojos de cursor, dientes de celdas, cuernos de
+  esquina doblada y brazos de papel continuo con garras de sobre. Paletas `oscuro` y `claro`, modo `silueta`, cara de susto (`golpe`).
+- **Héroe** (`_heroe`): el del loop cenital, ahora con pose propia (`jarras`, `vuelo`), capa que ondea y cámara libre
+  (`az`, `el`, `dist`). Paletas `blanco`, `negro`, `naranja`. Usa la clave opcional nueva `piezas` de `ce_cenital.dibuja_heroe`.
+
+| Escena | Qué hace | Claves principales |
+|---|---|---|
+| `ce_h_acecho` | Gancho: sombra del villano que se alza detrás de una persona recortada; título por palabras | `src`, `matte`, `alto_persona`, `titulo[{txt, f, grande}]`, `y_titulo` |
+| `ce_h_ficha` | Carta de cómic que entra girando en 3D, estampa el nombre, llena el medidor y sale | `carta{paleta, arte, titulo, num, nombre, f_nombre, medidor, f_medidor, paso, sello, tacha}`, `fondo`, `sale` (`izq`/`voltea`), `cajas` |
+| `ce_h_crimenes` | Viñetas que se multiplican (1 → 2 → 4 → 12) y una palabra gigante por golpe | `golpes[{f, txt, n, x, y, rz, px, fill, sombra}]`, `personas[{src, matte, cx, cy, zoom}]`, `sobres` |
+| `ce_h_reloj` | Despertador al que el villano le roba gajos de hora; tira de la semana tachada | `f_roba`, `paso`, `max`, `f_semana`, `cajas` |
+| `ce_h_pero` | El villano de cuerpo entero y un haz de luz que entra hasta quemar a blanco | `f_luz`, `cajas`, `escala` |
+| `ce_h_kapow` | Cambio de paleta: el héroe entra volando, estallido con onomatopeya, el villano se deshace en celdas | `impacto`, `txt`, `villano[x, y]`, `heroe_de`, `heroe_a` |
+| `ce_h_agente` | Héroe de pie con capa, cámara que orbita, confeti de celdas | `az[de, a]`, `paleta`, `cajas`, `escala`, `y` |
+| `ce_h_trabajo` | Hoja de pendientes que se palomea sola mientras el héroe pasa volando | `titulo`, `filas`, `f0`, `paso`, `sello{txt, f}` |
+| `ce_h_segundos` | Cronómetro que barre un gajo + palabra gigante con líneas de velocidad | `lineas[chica, grande]`, `f_txt`, `barre`, `vuelta` |
+| `ce_h_eres_tu` | Persona real con capa y halo dibujados; palabra gigante DETRÁS de ella | `src`, `matte`, `alto`, `txt`, `y_txt`, `hombros[x0, x1, y]`, `cajas`, `entra` |
+| `ce_h_siguenos` | Palabra gigante + botón que un cursor presiona y cambia de estado | `txt`, `boton[antes, después]`, `f_clic`, `y_boton`, `cajas` |
+| `ce_h_cierre` | Marca apilada, cajas de llamado y héroe de pie sobre papel | `marca[líneas]`, `f_marca`, `cajas`, `paleta`, `y_heroe` |
+
+`cajas` es siempre la misma lista: `[{txt, x, y, f, rz, px, fill, texto, borde, sombra}]` (caja de narrador con rebote; `texto`
+permite letra blanca sobre caja negra). Ayudas reutilizables: `_rotulo` (texto con contorno, sombra dura y trama dentro),
+`_deshace` (parte un sprite en celdas que salen volando), `_sol`, `_noche`, `_confeti`, `_reloj`, `_cursor_spr`.
+
+Reglas que funcionaron en ALS-CE02:
+
+1. **Tres paletas, una por acto.** Villano: negro `#0b0604` + naranja quemado `#b8480a` en trama. Héroe: naranja `#ff7a1a` con
+   rayos de sol y blanco. Giro y cierre: crema `#fff4e6` con negro. El corte de paleta va con un destello de 2–3 cuadros.
+2. **Rima visual.** La carta del villano regresa como carta del héroe, se tacha y se voltea para revelar a la persona; el
+   despertador mordido regresa entero como cronómetro; los cuatro crímenes regresan como cuatro pendientes palomeados; el
+   cursor (ojos del villano) regresa como el cursor que presiona «seguir».
+3. **Una escena por frase, anclada a su palabra** (`palabras.json`, 2 cuadros de adelanto) y por dentro un evento cada 4–8 cuadros
+   (estampado, pip, gajo, palomita). El villano y las texturas se animan a 12 fps; cámaras y entradas, a 24.
+4. **Texto.** Título solo en el gancho. Después, palabra gigante con contorno (una por golpe) o cajas de narrador de 2–4 palabras,
+   siempre entre el 15 % y el 86 % del alto. Montserrat Black / BlackItalic / ExtraBold; Bangers solo en la onomatopeya.
+5. **Un solo impacto.** El único golpe con sacudida y destello es el KAPOW; la música debe girar justo ahí (en `mezcla.py`
+   se busca el giro de la cama y se alinea con el cuadro `impacto`).
