@@ -1,4 +1,6 @@
 # PRO EDITOR SKILLS
+| [`comic-edit`](skills/comic-edit) | DduRKPCy5Bd, Dg229NFp1PX | Montaje estilo cómic: periódico, recortes con contorno sobre trama, cajas de texto, letras con video dentro, visor que se abre, láseres, glitch y loop cenital de héroe que cambia de paleta (personajes y emblemas originales). |
+| [`subtitulo-palabra-detras`](skills/subtitulo-palabra-detras) | DgqYwEnh0Mt | Subtítulo de una palabra en mayúsculas al centro que cambia con la voz y parece ir detrás del sujeto (fusión diferencia o máscara de persona). |
 
 Skills para que un agente edite video **por código** con el nivel de los mejores editores de reels y documentales cortos.
 Cada estilo sale de la ingeniería inversa, cuadro por cuadro, de un video de referencia: se mide (cortes, curvas de
