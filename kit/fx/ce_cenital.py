@@ -109,7 +109,7 @@ def dibuja_heroe(f, cam, pal, fase, tick, s):
     H, W = f.shape[:2]
     tinta = B.hexc(pal["tinta"]); col = B.hexc(pal["figura"]); ac = B.hexc(pal.get("acento", pal["figura"]))
     piezas = []
-    for tipo, a, b, r, parte in esqueleto(fase, s.get("paso_amp", .8)):
+    for tipo, a, b, r, parte in (s.get("piezas") or esqueleto(fase, s.get("paso_amp", .8))):   # `piezas`: pose propia (opcional)
         xa, ya, za = cam.p(a)
         if tipo == "esf":
             piezas.append((za, tipo, (xa, ya), None, r * cam.f / za, r * cam.f / za, parte))

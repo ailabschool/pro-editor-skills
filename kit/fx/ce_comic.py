@@ -640,7 +640,8 @@ def ce_cierre(R, s, i, k):
             B.over(bg, wb, wa)
         bg = _grado_calido(bg)
         # tarjeta central de papel rasgado con el logotipo
-        cw, ch = int(CW * .40), int(CH * .25)
+        cwf, chf = s.get("tarjeta", [.40, .25])
+        cw, ch = int(CW * cwf), int(CH * chf)
         card = B.papel(cw, ch, "#f4efe4", 2, fibra=.1).copy()
         ca = np.full((ch, cw), 255, np.uint8)
         nz = B.ruido(cw, ch, 14, 8, 2)
