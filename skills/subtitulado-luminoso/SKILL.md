@@ -1,0 +1,128 @@
+---
+name: subtitulado-luminoso
+description: Úsala para poner por código la capa luminosa de un clip de podcast o entrevista desde el palabras.json de la voz: subtítulo palabra por palabra con halo, palabra clave neón gigante, pastel con porcentajes, guías, tarjetas, rótulo de nombre y logo, en 9:16 o 16:9.
+---
+
+# Subtitulado luminoso (capa gráfica de podcast)
+
+Estilo medido cuadro por cuadro en un reel de referencia (clip de podcast, 41.7 s, 1080×1920, 30 fps) y reconstruido
+en 15.4 s con sus tiempos exactos. Solo la capa gráfica: el metraje se sustituye por material de dominio público.
+La idea: el fondo es gris oscuro y desaturado con viñeta fuerte, y **todo lo que importa brilla** encima: el
+subtítulo blanco con halo, una palabra roja neón enorme cuando se dice la idea clave y gráficos blancos/rojos que
+flotan en el tercio superior vacío del plano general.
+
+## Qué hay en la skill
+
+| Pieza | Dónde |
+|---|---|
+| Motor (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
+| Plugin | `scripts/kit/fx/sl_subtitulado_luminoso.py`: GFX `sl_capa`, SHOTS `sl_plato`, POST `sl_etalon`, `sl_destello` |
+| Fuentes OFL | `scripts/kit/fonts/` (Inter, Montserrat) y `scripts/kit/fonts/sl/` (Fraunces Italic, IBM Plex Mono) |
+| Ejemplo (reconstrucción 15.4 s) | `scripts/examples/subtitulado_luminoso/build_edl.py` |
+| Versión AI Lab School (7 s, 9:16 y 16:9) | `scripts/examples/subtitulado_luminoso/build_edl_ailab.py` |
+| Render con color exacto | `scripts/examples/subtitulado_luminoso/render.py` |
+| Mediciones y paridad | `references/analisis.md`, fichas por técnica en `references/escenas.md` |
+
+```bash
+pip install opencv-python numpy pillow          # y ffmpeg en el PATH
+cd <skill>/scripts/examples/subtitulado_luminoso
+python3 build_edl.py                                         # edl.json + palabras.json
+python3 ../../kit/proedit.py edl.json --still 105 prueba.png # un cuadro
+python3 render.py edl.json salida.mp4                        # video (≈50 s en 2 núcleos)
+python3 build_edl_ailab.py && python3 render.py edl_ailab.json ailab.mp4
+python3 build_edl_ailab.py 169 && python3 render.py edl_ailab_169.json ailab_169.mp4
+```
+Usa `render.py` y no `proedit.py edl.json out.mp4`: el motor codifica sin `-sws_flags accurate_rnd+full_chroma_int`
+y mete un tinte verde de +3 en los grises, lo que en este estilo casi gris dobla la saturación medida.
+
+## Reglas medidas (1080×1920; tamaños en fracción del ALTO, x del ancho)
+
+**Subtítulo**
+- Frases de 1 a 6 palabras (media 3), maquetadas completas y centradas desde la primera palabra. Cada palabra aparece
+  EN SU LUGAR al decirse: fundido de **5 cuadros** con desenfoque de 0.0045 H a 0, sin escala. La frase se corta en
+  seco cuando empieza la siguiente.
+- Inter 600 a **0.0285 H** (55 px), blanco #f6f6f6, línea en **y 0.654** (plano general) o **0.663** (plano medio).
+- Halo: `[[0.5, 0.004], [2.5, 0.022]]` (alfa 0.33 a 2 px, 0.19 a 10 px, 0.05 a 45 px).
+- Acentos en serif cursiva negrita (Fraunces Italic 72/800) ×1.06. Palabra roja dentro del subtítulo: #ff2a2a con halo rojo.
+- En el plano general sin gráfico la frase sube a **y 0.39–0.44** y va con el "mundo"; modos `repartida` (palabras en
+  columnas iguales de 0.12 a 0.88 W) y `abierta` (espacios de 0.78 em).
+
+**Palabra clave roja neón**
+- Fraunces Italic 144/900 a **0.085–0.10 H**, núcleo **#fb0102**, halo #d80000 `[[0.45,0.004],[0.7,0.022],[0.9,0.06]]`.
+- Entra de golpe con barrido horizontal (desenfoque direccional + franjas desplazadas) de **4 cuadros**, el cuadro
+  de la palabra dicha; por palabras cada 5 cuadros. Sale en 2–5 cuadros. En y 0.41–0.43, delante de la frase alta.
+- Va delante de las tarjetas de imagen (`z: 2`) o detrás de la tarjeta-documento (`detras: true`).
+
+**Gráficos** (pastel #fc2e2f / blanco #f7f7f7, líneas 0.0026 H, etiquetas serif cursiva 0.0289 H)
+- Pastel r **0.0885 H** en (0.519, 0.3035): disco gris que se aclara en 12 cuadros, sector rojo que barre en horario
+  desde las 12 en 20 cuadros ease-out, "80%" a los 13 cuadros y "20%" a los 33. Halo rojo muy ancho `[[0.25,0.02],[1.0,0.09]]`.
+  Porcentajes animados: 0.4 %/cuadro con `{v}` en la etiqueta.
+- Guía en codo: se dibuja en 12–14 cuadros; etiqueta con desenfoque (lenta 18 cuadros o rápida 4).
+- Tarjeta-documento: 0.474 W, arriba en 0.12–0.13 H, radio 0.016 H, rayado cada 4.5 px, fundido inferior desde 60 %,
+  10 renglones #3b3b3b cada 0.028 H a 3.2 cuadros por renglón.
+- Resaltado: caja #e73040 que barre en 11 cuadros detrás de una palabra serif cursiva blanca de 0.060 H.
+- Tarjeta de video: 0.60 W, alto 0.34 H con fundido desde 48 %, radio 0.022 H, borde blanco que se dibuja en 10 cuadros.
+- Logo luminoso: placa gris translúcida 0.80 W × 0.105 H con logotipo genérico + nombre en gris muy oscuro (4 cuadros).
+- Rótulo: barra #e12326 de 8 px en x 0.203 de y 0.4625 a 0.588; mono mayúsculas a 0.0258 H (nombre) y 0.0172 H
+  (cargo) en x 0.2565. El cargo se decodifica desde el cuadro 0 (9 cuadros), la barra nace en el 3 y crece en 5, el
+  nombre empieza en el 5 (10 cuadros).
+
+**Fondo y cámara**
+- Plano general: material pequeño abajo-centro sobre gris oscuro (`sl_plato`), tercio superior libre para gráficos.
+- Etalonaje (`sl_etalon`, `pre: true`): saturación 0.45, ganancia 0.78, viñeta lateral 0.38, caída a negro de y 0.64 a 0.86.
+- Cada plano general se ALEJA con ease-out (1.38→1.0 en 4.6 s; 1.15→1.0 en 2 s) y los gráficos del mundo se alejan
+  igual (`zoom` de la capa con los mismos números); subtítulo bajo y rótulo quietos.
+- Destello cálido en los cortes del plano general: 2 cuadros antes (0.045, 0.37) y 4 después (0.95, 0.90, 0.25, 0.08).
+
+## Técnica → función / EDL
+
+| Técnica | En el EDL |
+|---|---|
+| Subtítulo desde la voz | `gfx: [{"type":"sl_capa","start":0,"dur":N,"palabras":"palabras.json","frases":[...],"cursiva":[i],"rojas":[i]}]` |
+| Palabra clave neón | elemento `{"tipo":"clave","texto"|"palabras","f0","f1","x","y","alto","z"/"detras","contorno"}` |
+| Pastel | `{"tipo":"pastel","f0","f1","x","y","r","rojo":[[cuadro,%,curva]],"etiquetas":[{"de","texto","f","dx","dy"}]}` |
+| Guía en codo | `{"tipo":"guia","f0","dibujo","puntos","texto","f_texto","tx","ty"}` |
+| Tarjeta-documento | `{"tipo":"documento","f0","x","y","w","h","lineas","f_lineas","cada","estilo":"papel"|"texto"}` |
+| Resaltado | `{"tipo":"resaltado","texto","f0","x","y","alto","barrido"}` |
+| Rótulo | `{"tipo":"rotulo","f0","f1","nombre","cargo","x","y0","y1","tx"}` |
+| Tarjeta de video/foto | `{"tipo":"imagen","src","in","f0","f1","x","y","w","h","fundido"}` |
+| Logo genérico | `{"tipo":"logo","texto","f0","f1","x","y","w","h"}` |
+| Alejamiento del mundo | `"zoom":[{"f0","f1","s":[1.38,1.0]}]` en la capa + `"cam":{"s":[1.38,1.0],"ease":"out","auto_blur":false}` en el plano |
+| Plató, etalonaje, destello | `{"scene":"sl_plato","src"}`, `post: [{"type":"sl_etalon","pre":true}, {"type":"sl_destello","start","curva"}]` |
+
+Los cuadros de los elementos son **globales** (la capa empieza en 0). `palabras` acepta la ruta a un JSON
+`[{"w","s","e"}]` (faster-whisper con `word_timestamps=True`) o la lista directa; `t0` resta segundos y `f0` suma cuadros.
+Sin `frases`, la capa corta sola cada 4 palabras o en pausas de más de 0.35 s.
+
+## Receta
+1. Transcribe la voz con faster-whisper y guarda `palabras.json`.
+2. Elige qué planos son "generales" (`sl_plato` o tu material con `sl_etalon`) y cuáles "medios".
+3. Divide en frases de 1–6 palabras (corta en la puntuación) y marca 1–2 acentos en cursiva por frase como máximo.
+4. Una palabra clave neón por idea (cada 4–8 s), en el cuadro exacto en que se dice; nunca dos a la vez.
+5. Pon los gráficos solo en planos generales, en el tercio superior, y que aparezcan 0.3–1 s ANTES de la palabra que
+   explican (el pastel del original aparece a los 0.7 s y la guía con "humano" a 1.5 s).
+6. Copia la cámara de cada plano general a `zoom` de la capa.
+7. Revisa con stills (`--still N`) y renderiza con `render.py`.
+
+## QA
+- Ninguna palabra del subtítulo se mueve al entrar otra (la frase se maqueta completa).
+- Halo del subtítulo visible pero sin lavar: a 20 px del borde el fondo sube ≈ +20 niveles.
+- La palabra roja se lee: el núcleo #fb0102 destaca sobre el halo (si se ve un borrón, baja el primer término del halo).
+- El fondo queda gris oscuro casi neutro (saturación HyperFrames ≈ 0.1) y negro abajo del subtítulo.
+- Logos y nombres inventados; nada de marcas reales ni de las personas del original.
+- Paridad con HyperFrames: `measure look REF --compare TUYO` (luma 0.98) y `measure energy` (r 0.76, lag 0).
+
+## Versión AI Lab School
+Preset `"preset": "ailab"` en la capa (ejemplo: `build_edl_ailab.py`, 7 s vertical; `169` para 16:9):
+- Subtítulo en **Montserrat SemiBold** blanca con el mismo halo; acentos en **Montserrat ExtraBold Italic**.
+- Palabra clave en **naranja #ff7a1a** neón (Montserrat Black Italic, halo #f05a00) en lugar de rojo.
+- Pastel blanco/naranja, porcentajes naranja, rótulo con **barra naranja** y texto en Montserrat SemiBold.
+- Se alimenta del `palabras.json` de la voz (en el ejemplo `palabras_ailab.json`, formato faster-whisper).
+- Título en pantalla SOLO en el gancho (la palabra clave naranja de los primeros 1.5 s); un solo alejamiento (sin
+  zooms repetidos); cierre con CTA de comentar y seguir ("Comenta IA y síguenos para aprender más", con "IA" en naranja).
+- Paleta: naranja #ff7a1a, negro y blanco. En 16:9 sube el subtítulo a `sub_px` 0.042 y los gráficos van a la izquierda.
+
+## Limitaciones conocidas
+- La serif cursiva libre (Fraunces) es ~10 % más ancha que la del original a igual alto.
+- El destello del original llega a amarillo-blanco en todo el cuadro; aquí queda un poco más naranja en los bordes.
+- Con material en B/N la saturación queda en 0.08 (el original 0.12 por la ropa de color).
