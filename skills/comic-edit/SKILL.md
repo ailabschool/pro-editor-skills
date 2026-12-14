@@ -1,0 +1,149 @@
+---
+name: comic-edit
+description: Úsala para editar por código un video con montaje estilo cómic (periódicos, viñetas con trama de puntos y recortes con contorno, cajas de texto, letras con video dentro, visor, láseres, retratos con tinte, glitch, mosaico) o un loop cenital de héroe a pluma con texto curvo y cambio de paleta.
+---
+
+# comic-edit
+
+Edita por código (motor **proedit**: EDL JSON → MP4) con el lenguaje de un «edit de cómic». Cubre dos formatos medidos
+cuadro por cuadro de dos reels de referencia:
+
+- **Montaje 16:9 a 24 fps** (`references/DduRKPCy5Bd/`): 13 escenas reutilizables, de la apertura con periódicos al cierre con logotipo.
+- **Loop cenital 9:16 a 30 fps** (`references/Dg229NFp1PX/`): un héroe dibujado a pluma visto desde arriba, emblema en el piso,
+  texto curvo gigante y la paleta que cambia en cada vuelta.
+
+Solo lo visual. La voz y la música van aparte.
+
+## Regla de derechos (va primero)
+
+Los reels de referencia usan un personaje, un periódico y logotipos con dueño. **De ellos solo se toman las técnicas.**
+Nunca dibujes ni pidas: el personaje, su traje, su máscara o sus ojos; el emblema de araña ni la telaraña como signo;
+el periódico, sus nombres o logotipos; fotogramas de películas. Lo que trae la skill en su lugar, todo generado por código:
+
+| En el original | Aquí |
+|---|---|
+| Personaje enmascarado | Héroe propio: casco liso con cresta y visor en V (`ce_cenital`) |
+| Emblema de araña | Hexágono con rayo y picos de estallido (`ce_base.emblema_mask`) |
+| Telaraña de líneas | Estallido de cómic: rayos sueltos + estrella dentada (`ce_base.rayos_estallido`) |
+| Ojos de máscara | Visor de dos lentes geométricas (`ce_visor`) |
+| Periódico con marca | «LA GACETA IA», cabecera y columnas inventadas (`ce_base.periodico`) |
+| Fotogramas de películas | Película de archivo en dominio público con su matte (`CREDITS.md`) |
+
+Si el cliente trae su propio personaje o marca con derechos, cambia `emblema_pts`, `esqueleto` y `periodico(cabecera=…)`.
+
+## Archivos
+
+```
+scripts/kit/proedit.py            motor (no lo edites)
+scripts/kit/fx/ce_base.py         papel, trama, rayado, contornos, cajas, estallido, emblema, periódico, bloques de letras, láser
+scripts/kit/fx/ce_comic.py        13 escenas del montaje
+scripts/kit/fx/ce_cenital.py      loop cenital (mini-render 3D propio)
+scripts/kit/fonts/                Montserrat + ce/Anton, ce/Bangers (OFL)
+scripts/examples/comic_edit/      build_edl.py, build_edl_cenital.py, hacer_mattes.py, src/, CREDITS.md
+references/                       analisis.md y escenas.md de cada reel, EDL.md del motor
+```
+
+## Receta
+
+```bash
+cd scripts/examples/comic_edit
+python3 build_edl.py                 # montaje 16:9  -> edl.json   (605 cuadros, 25.2 s)
+python3 build_edl_cenital.py         # loop 9:16     -> edl_cenital.json (302 cuadros, 10.07 s)
+python3 ../../kit/proedit.py edl.json --still 250 prueba.png      # un cuadro
+python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 14 # hoja de contacto
+python3 ../../kit/proedit.py edl.json salida.mp4                  # render (≈3 min el montaje, ≈2 min el loop, 2 núcleos)
+python3 build_edl.py --ailab ; python3 build_edl_cenital.py --ailab   # versión AI Lab School
+```
+
+Para un video nuevo: copia `build_edl.py`, cambia textos, `src` y el orden de las escenas. Con material propio de personas,
+corre `python3 hacer_mattes.py clip.mp4` (MediaPipe selfie_segmenter) y pasa el resultado en la clave `matte`.
+Requisitos: Python 3, numpy, opencv-python, Pillow, ffmpeg. MediaPipe solo para generar mattes nuevos.
+
+## Reglas medidas (montaje 16:9, 24 fps)
+
+1. **Ritmo.** Cada idea dura 1.0–1.5 s (24–36 cuadros). Los retratos entran cada 24–25 cuadros exactos. Las secciones largas
+   (viñetas, letras gigantes) duran 3 s y por dentro cambian cada 0.25–1 s. No hay plano quieto: todo deriva, empuja o gira.
+2. **A doses.** Letras gigantes, viñetas y láseres se animan a 12 fps (cada imagen dura 2 cuadros): clave `cada: 2`.
+   Los retratos y los giros van a 24 fps completos.
+3. **Paleta.** Rojo plano `#e62b22` con esquinas `#a72423` (viñeta de pantalla redondeada), papel crema `#fdf6c7`,
+   caja ámbar `#f6a31c` con tinta `#2a1416`, y tintes planos por retrato: rojo `#c8140c`, azul `#1414d8`, verde `#12c416`,
+   amarillo `#f7e215`. Morado del título `#b9a4ff → #5a3fd0` sobre `#0a0626`. Resplandor del emblema `#36718a` sobre negro.
+4. **Trama de puntos.** Celda de 9 px (retratos) a 13 px (viñetas ampliadas) en 1080 de alto, a 45°. El fondo va en trama a
+   dos tintas; el sujeto va limpio encima. Nunca pongas trama sobre la cara.
+5. **Recorte.** Contorno grueso de 3 % del alto de la viñeta, de un solo color (rojo, azul o blanco). En retratos no es
+   contorno sino **sombra desplazada**: la silueta corrida 3.5 % del ancho y −1.2 % del alto, en el color contrario al fondo.
+6. **Caja de texto.** Relleno plano, borde de tinta de 9 % del cuerpo, sombra dura desplazada 14 %, 1–3 palabras en
+   mayúsculas, inclinada entre −8° y +6°. Aparece con rebote en 5 cuadros (escala 0.55 → 1). Una caja nueva cada 11–13 cuadros.
+7. **Letras gigantes.** Bloques de 3 líneas en condensada pesada, cada línea **justificada al mismo ancho** (22–27 % del ancho
+   del cuadro), con video o textura dentro. Entra desde abajo en 10 cuadros, aguanta 16 y sale volteándose en 3D
+   (`ry` 150–160°: se ve por detrás, espejeado y al 70 %) mientras entra el siguiente bloque con `rz` 14–19°.
+8. **Visor.** Nace como dos manchas rojo oscuro al 55 % de escala y en 26 cuadros crece a 100 % mientras el núcleo blanco se
+   abre de 25 % a 100 % del alto. El estallido de rayos aparece a los 18 cuadros.
+9. **Láser.** Línea blanca de 4 px con resplandor rosa, quebrada, que cambia de forma cada 2 cuadros. Gira de −80° a −4°
+   en 34 cuadros alrededor de un pivote en el borde inferior.
+10. **Retrato.** 6 cuadros de entrada (desenfoque 22 px → 0, zoom 1.22 → 1, separación de canales), etiqueta en el cuadro 5,
+    4–5 cuadros de salida con desenfoque. Empuje continuo de 7–10 %.
+11. **Glitch.** Solo en ráfagas de 3–6 cuadros (cuadros 10–16, 29–32 y 44–49 de un plano de 49): bandas horizontales
+    desplazadas hasta 16 % del ancho, embarrado y separación roja/azul de 1.2 %. Entre ráfagas la imagen está limpia.
+12. **Acabado.** Resplandor suave (`bloom` 0.22, `soft` 0.45), aberración 0.0016, grano 0.03, sin tope de blancos (`cap` 1.0).
+
+## Reglas medidas (loop cenital 9:16, 30 fps)
+
+1. **Ciclo de 100 cuadros (3.33 s)**, 3 ciclos + 2 cuadros = 10.07 s. La paleta cambia **por corte** en los cuadros 100 y 200.
+2. **Cámara.** Una vuelta completa por ciclo. Empieza cerca y de frente (casco de 40 % del ancho), se aleja entre el 10 % y
+   el 42 % del ciclo (figura de 30 % del alto, vista por la espalda) y regresa entre el 80 % y el 98 %.
+3. **Texto curvo.** Dos palabras en lados opuestos de un muro cilíndrico (150° de arco cada una). Las letras miden 17–20 %
+   del alto, se abomban en arco y pasan de derecha a izquierda. Palabra 1 en color claro, palabra 2 en el color de acento.
+4. **Emblema.** Va en el piso bajo la figura como si fuera su sombra, en el color claro de la paleta, y gira con el mundo.
+5. **Tinta.** Contorno negro por pieza (0.65 % del ancho), sombra propia en negro pleno + franja de rayado a −38° con paso de
+   9 px. El rayado y la tinta gastada cambian a **12 fps** aunque el movimiento va a 30.
+6. **Papel arrugado.** Multiplica todo el cuadro (clave `arrugas`, 0.8). Sobre negro casi no se ve; sobre color sí.
+7. **Paletas medidas** (fondo / figura / emblema): negro `#000000` / rojo `#cf2a12` / gris `#dcdcdc`;
+   rojo `#d31107` / azul `#1f63e6` / rosa `#ffe3e1`; azul `#2806de` / blanco `#f4f4f4` / lavanda `#dcd6ff`.
+
+## Técnicas → escena
+
+| Técnica | Escena o función | Claves principales |
+|---|---|---|
+| Periódicos que se acomodan en luz cálida | `ce_periodicos` | `paginas[{cabecera, titular, foto, x, y, s, rz, rx, ry, dx, dy, ds, drz}]`, `luz[de, a]` |
+| Emblema que se enciende sobre negro | `ce_emblema` | `enciende[ini, fin]`, `color`, `tam`, `zoom` |
+| Viñetas con trama, recorte y cajas | `ce_pagina` | `vinetas[{rect, src, matte, fondo, contorno, sujeto}]`, `cajas[{txt, x, y, f, rz}]`, `camara[{f, cx, cy, s, rz, rx}]` |
+| Tarjeta o página que gira | `ce_tarjeta_gira` | `de{…}`, `a{…}`, `llega` |
+| Fondo rojo con rayos | `ce_base.fondo_plano` + `rayos_estallido` | `fondo`, `rayos{f, cx, cy}` |
+| Letras gigantes con video dentro | `ce_tipo_video` | `bloques[{lineas, src, tinte, ancho, claves[{f, x, y, s, rz, ry, a}]}]`, `cada` |
+| Visor que se abre | `ce_visor` | `abre[ini, fin]`, `escala`, `rayos{f}` |
+| Láseres que barren | `ce_laser` | `lineas[{pivote, ang[de, a], f[ini, fin]}]` |
+| Palabra con barrido de luz | `ce_palabra_luz` | `txt`, `quema`, `pausa[a, b]`, `color`, `borde` |
+| Retrato con tinte y etiqueta | `ce_retrato` | `src`, `matte`, `tinte` o `bn`, `sombra`, `desfase`, `etiqueta{txt, x, y, fill}`, `pixel[a, b]` |
+| Glitch verde/amarillo | `ce_glitch` | `papel`, `tinta`, `aspas{f, color, borde}`, `etiqueta{txt, f_descifra}`, `fallas[[a, b]]` |
+| Mosaico de fotos | `ce_mosaico` | `srcs`, `tintes`, `giro`, `escala`, `fuga` |
+| Título detrás de la persona | `ce_titulo_detras` | `txt`, `degradado`, `fondo`, `piso`, `cambia{f, fondo, degradado}` |
+| Cierre con logotipo sobre periódicos | `ce_cierre` | `titulo`, `sub`, `color`, `sombra`, `fotos` |
+| Loop cenital con cambio de paleta | `ce_cenital` | `ciclo`, `paletas`, `palabras[a, b]`, `camara{dist, elev, mira_z}`, `arrugas`, `textura_fps` |
+
+Detalle de cada escena, con sus tiempos: `references/DduRKPCy5Bd/escenas.md` y `references/Dg229NFp1PX/escenas.md`.
+
+Trampas del motor: en un plano de escena no uses las claves `cam`, `hold` ni `step` para tus parámetros (son del motor);
+por eso la cámara de `ce_pagina` se llama `camara`. La clave `cam` del motor sí sirve para dar un empuje a cualquier escena.
+
+## QA antes de entregar
+
+- Saca la hoja de contacto (`--sheet`) y revisa que ningún plano se quede quieto más de 1.5 s.
+- Ningún signo del original: sin telarañas, sin araña, sin máscara de ojos curvos, sin nombres de periódico reales.
+- Cada caja de texto se lee completa al menos 12 cuadros y no tapa la cara.
+- El contorno del recorte no deja huecos ni se come la cabeza (si pasa, regenera el matte o cambia el encuadre `cx`, `cy`).
+- En el loop, compara el cuadro 0 con el 100 y el 200: misma pose, distinta paleta. El último cuadro empata con el primero.
+- Mide contra la referencia si buscas paridad: `npx hyperframes measure energy REF.mp4 TUYO.mp4` y `measure look`.
+
+## Versión AI Lab School
+
+`build_edl.py --ailab` y `build_edl_cenital.py --ailab` ya aplican esto:
+
+- **Tipografía:** Montserrat Black en títulos y letras gigantes, Montserrat ExtraBold en las cajas. Sin Anton ni Bangers.
+- **Color:** naranja `#ff7a1a`, negro y blanco. El rojo del fondo pasa a naranja; las cajas van blancas con tinta negra;
+  los tintes de retrato son naranja, negro y blanco y negro.
+- **Título en pantalla solo en el gancho** (cuadros 4–48, sobre la apertura). Después hablan las cajas y las letras gigantes.
+- **Sin zooms repetidos:** un solo empuje por plano. No encadenes dos retratos con el mismo empuje; alterna empuje, deriva lateral y plano fijo.
+- **CTA de comentar y seguir** en el cierre: «COMENTA "CÓMIC" Y SÍGUENOS» en la tarjeta, con el logotipo.
+- **Loop cenital:** paletas negro/naranja, naranja/blanco y blanco/negro (`paletas: "ailab"`), palabras «APRENDE» y «CON IA».
+- Voz en español de México si lleva locución. Las personas del material de archivo llevan nombres ficticios.
