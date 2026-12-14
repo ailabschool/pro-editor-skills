@@ -1,0 +1,560 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "finish": {
+  "vignette": 0,
+  "grain": 0.02,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "sl_plato",
+   "src": "src/banquero.mp4",
+   "in": 0.0,
+   "dur": 138,
+   "cam": {
+    "s": [
+     1.38,
+     1.0
+    ],
+    "ease": "out",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true
+    },
+    {
+     "type": "sl_destello",
+     "start": 0,
+     "curva": [
+      1.0,
+      1.0,
+      0.7,
+      0.24,
+      0.15,
+      0.13,
+      0.07,
+      0.04
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/joven.mp4",
+   "in": 1.0,
+   "dur": 41,
+   "fit": "cover",
+   "look": "none",
+   "cam": {
+    "s": [
+     1.1,
+     1.12
+    ],
+    "x": [
+     0.02,
+     0.02
+    ],
+    "y": [
+     0.04,
+     0.04
+    ]
+   },
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true,
+     "lateral": 0.3,
+     "abajo": [
+      0.62,
+      0.92
+     ],
+     "ganancia": 0.82,
+     "saturacion": 0.55
+    },
+    {
+     "type": "sl_destello",
+     "start": 39,
+     "curva": [
+      0.045,
+      0.37
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "sl_plato",
+   "src": "src/escribe.mp4",
+   "in": 0.0,
+   "dur": 62,
+   "cam": {
+    "s": [
+     1.15,
+     1.0
+    ],
+    "ease": "out",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true
+    },
+    {
+     "type": "sl_destello",
+     "start": 0,
+     "curva": [
+      0.95,
+      0.9,
+      0.25,
+      0.08
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "sl_plato",
+   "src": "src/banquero.mp4",
+   "in": 4.0,
+   "dur": 48,
+   "cam": {
+    "s": [
+     1.148,
+     1.018
+    ],
+    "ease": "out",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true
+    }
+   ]
+  },
+  {
+   "scene": "sl_plato",
+   "src": "src/escribe.mp4",
+   "in": 1.0,
+   "dur": 173,
+   "cam": {
+    "s": [
+     1.25,
+     1.0
+    ],
+    "ease": "out",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true
+    }
+   ]
+  }
+ ],
+ "gfx": [
+  {
+   "type": "sl_capa",
+   "start": 0,
+   "dur": 462,
+   "palabras": "palabras.json",
+   "frases": [
+    {
+     "desde": 0,
+     "hasta": 3,
+     "y": 0.654,
+     "fin": 96
+    },
+    {
+     "desde": 4,
+     "hasta": 6,
+     "y": 0.654,
+     "fin": 113
+    },
+    {
+     "desde": 7,
+     "hasta": 8,
+     "y": 0.654,
+     "fin": 138
+    },
+    {
+     "desde": 9,
+     "hasta": 13,
+     "y": 0.663,
+     "fin": 179
+    },
+    {
+     "desde": 14,
+     "hasta": 19,
+     "y": 0.654,
+     "fin": 241
+    },
+    {
+     "desde": 20,
+     "hasta": 23,
+     "y": 0.374,
+     "fin": 289,
+     "modo": "repartida",
+     "mundo": true
+    },
+    {
+     "desde": 24,
+     "hasta": 25,
+     "y": 0.654,
+     "fin": 343,
+     "salida": 3
+    },
+    {
+     "desde": 26,
+     "hasta": 29,
+     "y": 0.443,
+     "fin": 380,
+     "mundo": true,
+     "px": 0.034
+    },
+    {
+     "desde": 30,
+     "hasta": 34,
+     "y": 0.392,
+     "fin": 431,
+     "modo": "abierta",
+     "mundo": true,
+     "salida": 2
+    },
+    {
+     "desde": 35,
+     "hasta": 37,
+     "y": 0.654,
+     "fin": 462
+    }
+   ],
+   "cursiva": [
+    3,
+    8
+   ],
+   "rojas": [
+    29,
+    37
+   ],
+   "elementos": [
+    {
+     "tipo": "pastel",
+     "f0": 22,
+     "f1": 138,
+     "x": 0.519,
+     "y": 0.3035,
+     "r": 0.0885,
+     "aparece": 12,
+     "rojo": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       26,
+       80,
+       "out"
+      ]
+     ],
+     "etiquetas": [
+      {
+       "de": "rojo",
+       "texto": "80%",
+       "f": 13,
+       "dx": 0.38,
+       "dy": 0.27
+      },
+      {
+       "de": "blanco",
+       "texto": "20%",
+       "f": 33,
+       "entrada": 6,
+       "dx": -0.39,
+       "dy": -0.44
+      }
+     ]
+    },
+    {
+     "tipo": "guia",
+     "f0": 30,
+     "f1": 138,
+     "dibujo": 14,
+     "puntos": [
+      [
+       0.68,
+       0.2985
+      ],
+      [
+       0.763,
+       0.2985
+      ],
+      [
+       0.763,
+       0.168
+      ]
+     ],
+     "texto": "humano",
+     "f_texto": 44,
+     "entrada_texto": 18,
+     "tx": 0.762,
+     "ty": 0.157
+    },
+    {
+     "tipo": "guia",
+     "f0": 62,
+     "f1": 138,
+     "dibujo": 12,
+     "puntos": [
+      [
+       0.385,
+       0.2475
+      ],
+      [
+       0.269,
+       0.2475
+      ],
+      [
+       0.269,
+       0.376
+      ]
+     ],
+     "texto": "IA",
+     "f_texto": 73,
+     "entrada_texto": 4,
+     "tx": 0.268,
+     "ty": 0.4045
+    },
+    {
+     "tipo": "rotulo",
+     "f0": 140,
+     "f1": 179,
+     "nombre": "VALERIA ORTEGA",
+     "cargo": "Fundadora y directora, Nodo IA",
+     "x": 0.2028,
+     "y0": 0.4625,
+     "y1": 0.588,
+     "tx": 0.2565,
+     "deco": 13
+    },
+    {
+     "tipo": "documento",
+     "f0": 182,
+     "f1": 241,
+     "x": 0.483,
+     "y": 0.1205,
+     "w": 0.474,
+     "h": 0.345,
+     "lineas": 10,
+     "f_lineas": 184,
+     "cada": 3.2,
+     "cortas": [
+      3
+     ],
+     "entrada": 2,
+     "seed": 3
+    },
+    {
+     "tipo": "resaltado",
+     "texto": "guiones",
+     "f0": 216,
+     "f1": 241,
+     "x": 0.484,
+     "y": 0.421,
+     "alto": 0.06,
+     "barrido": 11
+    },
+    {
+     "tipo": "logo",
+     "f0": 242,
+     "f1": 279,
+     "texto": "Lumo",
+     "x": 0.5,
+     "y": 0.3,
+     "w": 0.8,
+     "h": 0.105,
+     "entrada": 4
+    },
+    {
+     "tipo": "documento",
+     "estilo": "texto",
+     "f0": 279,
+     "f1": 289,
+     "x": 0.5,
+     "y": 0.235,
+     "w": 0.8,
+     "h": 0.17,
+     "lineas": 9,
+     "interlineado": 0.017,
+     "margen_sup": 0.02,
+     "f_lineas": 260,
+     "cada": 0.5,
+     "entrada": 10,
+     "opacidad": 0.45,
+     "fundido": [
+      0.7,
+      1.05
+     ],
+     "rayado": 0.05,
+     "z": -2
+    },
+    {
+     "tipo": "clave",
+     "texto": "chatbots",
+     "f0": 271,
+     "f1": 289,
+     "x": 0.495,
+     "y": 0.414,
+     "alto": 0.098,
+     "salida": 1,
+     "z": 2
+    },
+    {
+     "tipo": "imagen",
+     "src": "src/computers.mp4",
+     "in": 0.5,
+     "f0": 292,
+     "f1": 343,
+     "x": 0.492,
+     "y": 0.15,
+     "w": 0.6,
+     "h": 0.34,
+     "fundido": [
+      0.48,
+      1.0
+     ],
+     "entrada": 2,
+     "borde_dur": 10,
+     "salida": 4
+    },
+    {
+     "tipo": "clave",
+     "texto": "relleno",
+     "f0": 320,
+     "f1": 343,
+     "x": 0.5,
+     "y": 0.418,
+     "alto": 0.074,
+     "salida": 4,
+     "z": 2
+    },
+    {
+     "tipo": "clave",
+     "palabras": [
+      [
+       405,
+       "proceso"
+      ],
+      [
+       410,
+       "creativo"
+      ]
+     ],
+     "f0": 405,
+     "f1": 431,
+     "x": 0.5,
+     "y": 0.43,
+     "alto": 0.074,
+     "espacio": -0.02,
+     "salida": 2
+    },
+    {
+     "tipo": "pastel",
+     "f0": 435,
+     "f1": 462,
+     "x": 0.52,
+     "y": 0.29,
+     "r": 0.094,
+     "aparece": 6,
+     "rojo": [
+      [
+       0,
+       51
+      ],
+      [
+       26,
+       61.4,
+       "lin"
+      ],
+      [
+       60,
+       75,
+       "lin"
+      ]
+     ],
+     "etiquetas": [
+      {
+       "de": "blanco",
+       "texto": "{v}%\nIA",
+       "f": 0,
+       "entrada": 3,
+       "dx": -0.47,
+       "dy": -0.28,
+       "px": 0.025,
+       "esc": [
+        1,
+        0.8
+       ]
+      },
+      {
+       "de": "rojo",
+       "texto": "Humano\n{v}%",
+       "f": 0,
+       "entrada": 3,
+       "dx": 0.45,
+       "dy": 0.4,
+       "px": 0.0235,
+       "esc": [
+        0.85,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "zoom": [
+    {
+     "f0": 0,
+     "f1": 138,
+     "s": [
+      1.38,
+      1.0
+     ]
+    },
+    {
+     "f0": 179,
+     "f1": 241,
+     "s": [
+      1.15,
+      1.0
+     ]
+    },
+    {
+     "f0": 241,
+     "f1": 289,
+     "s": [
+      1.148,
+      1.018
+     ]
+    },
+    {
+     "f0": 289,
+     "f1": 462,
+     "s": [
+      1.12,
+      1.0
+     ]
+    }
+   ]
+  }
+ ]
+}

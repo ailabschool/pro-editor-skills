@@ -1,0 +1,273 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "finish": {
+  "vignette": 0,
+  "grain": 0.02,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "sl_plato",
+   "src": "src/banquero.mp4",
+   "in": 2.0,
+   "dur": 105,
+   "cam": {
+    "s": [
+     1.06,
+     1.0
+    ],
+    "ease": "out",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true
+    },
+    {
+     "type": "sl_destello",
+     "start": 0,
+     "curva": [
+      1.0,
+      0.85,
+      0.45,
+      0.18,
+      0.06
+     ]
+    },
+    {
+     "type": "sl_destello",
+     "start": 103,
+     "curva": [
+      0.045,
+      0.37
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/joven.mp4",
+   "in": 3.0,
+   "dur": 105,
+   "fit": "cover",
+   "look": "none",
+   "cam": {
+    "s": [
+     1.1,
+     1.1
+    ],
+    "y": [
+     0.04,
+     0.04
+    ]
+   },
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true,
+     "lateral": 0.3,
+     "abajo": [
+      0.62,
+      0.92
+     ],
+     "ganancia": 0.82,
+     "saturacion": 0.55
+    },
+    {
+     "type": "sl_destello",
+     "start": 0,
+     "curva": [
+      0.95,
+      0.9,
+      0.25,
+      0.08
+     ]
+    }
+   ]
+  }
+ ],
+ "gfx": [
+  {
+   "type": "sl_capa",
+   "start": 0,
+   "dur": 210,
+   "preset": "ailab",
+   "estilo": {},
+   "palabras": "palabras_ailab.json",
+   "frases": [
+    {
+     "desde": 0,
+     "hasta": 4,
+     "y": 0.654
+    },
+    {
+     "desde": 5,
+     "hasta": 8,
+     "y": 0.654
+    },
+    {
+     "desde": 9,
+     "hasta": 12,
+     "y": 0.654
+    },
+    {
+     "desde": 13,
+     "hasta": 16,
+     "y": 0.663
+    },
+    {
+     "desde": 17,
+     "hasta": 19,
+     "y": 0.663,
+     "fin": 210
+    }
+   ],
+   "cursiva": [
+    8,
+    12
+   ],
+   "rojas": [
+    14
+   ],
+   "elementos": [
+    {
+     "tipo": "clave",
+     "palabras": [
+      [
+       3,
+       "La"
+      ],
+      [
+       9,
+       "IA"
+      ]
+     ],
+     "f0": 3,
+     "f1": 44,
+     "salida": 5,
+     "x": 0.5,
+     "y": 0.3,
+     "alto": 0.13
+    },
+    {
+     "tipo": "pastel",
+     "f0": 46,
+     "f1": 105,
+     "aparece": 10,
+     "rojo": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       26,
+       70,
+       "out"
+      ]
+     ],
+     "etiquetas": [
+      {
+       "de": "rojo",
+       "texto": "70%",
+       "f": 12,
+       "dx": 0.36,
+       "dy": 0.3,
+       "px": 0.0257
+      },
+      {
+       "de": "blanco",
+       "texto": "30%",
+       "f": 30,
+       "dx": -0.4,
+       "dy": -0.4,
+       "px": 0.0257
+      }
+     ],
+     "x": 0.5,
+     "y": 0.27,
+     "r": 0.09
+    },
+    {
+     "tipo": "guia",
+     "f0": 52,
+     "f1": 105,
+     "dibujo": 12,
+     "puntos": [
+      [
+       0.667,
+       0.27
+      ],
+      [
+       0.76,
+       0.27
+      ],
+      [
+       0.76,
+       0.15
+      ]
+     ],
+     "texto": "tú",
+     "px": 0.0289,
+     "f_texto": 64,
+     "tx": 0.76,
+     "ty": 0.137
+    },
+    {
+     "tipo": "guia",
+     "f0": 80,
+     "f1": 105,
+     "dibujo": 10,
+     "puntos": [
+      [
+       0.333,
+       0.24
+      ],
+      [
+       0.24,
+       0.24
+      ],
+      [
+       0.24,
+       0.36
+      ]
+     ],
+     "texto": "IA",
+     "px": 0.0289,
+     "f_texto": 90,
+     "tx": 0.24,
+     "ty": 0.392
+    },
+    {
+     "tipo": "rotulo",
+     "f0": 112,
+     "f1": 210,
+     "nombre": "AI LAB SCHOOL",
+     "cargo": "Cursos de IA para profesionales",
+     "x": 0.2028,
+     "y0": 0.4625,
+     "y1": 0.588,
+     "tx": 0.2565
+    }
+   ],
+   "zoom": [
+    {
+     "f0": 0,
+     "f1": 105,
+     "s": [
+      1.06,
+      1.0
+     ]
+    }
+   ]
+  }
+ ]
+}
