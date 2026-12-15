@@ -1,8 +1,9 @@
 # DdpGgJpO6Gs — notas del tutorial «silueta roja» (CapCut móvil)
 
 Fuente: reel-tutorial de Instagram DdpGgJpO6Gs. 127 s, 1440×2560, 60 fps, grabación de pantalla de CapCut. No se reutiliza ninguna
-imagen del tutorial; la demo propia usa un orador de archivo de dominio público. El reel final de la técnica (DdmKrMEN_b-) **no se
-pudo descargar**: su comparación queda pendiente.
+imagen del tutorial; la demo propia usa un orador de archivo de dominio público. El reel final de la técnica (DdmKrMEN_b-) ya se midió cuadro a cuadro:
+ver `../DdmKrMEN_b-/analisis.md` (rojo de un canal con curva, ventanas fijas que cambian por corte, plano natural) y el perfil
+`"perfil": "reel"` de la escena.
 
 ## Resultado que enseña (primeros 9 s)
 Un mismo plano alterna entre **a color** y **silueta negra sobre rojo pleno**, con un sol circular rojo detrás del personaje.
