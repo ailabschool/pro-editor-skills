@@ -35,7 +35,7 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 | zoom a un ojo que se vuelve portal a otra imagen | `portal-iris-zoom` |
 | video-ensayo de noticias con tipografía cinética | `kinetic-typography-video-ensayo` |
 | siluetas con video dentro de letras gigantes, video musical experimental | `siluetas-tipografia-experimental` |
-| siluetas 1-bit en alto contraste o silueta roja sobre negro | `siluetas-alto-contraste` |
+| siluetas 1-bit en alto contraste o silueta negra sobre rojo con ventanas rectangulares que revelan el plano natural | `siluetas-alto-contraste` |
 | diario cinematográfico rojo-ámbar con letra a mano | `cinematic-journal-handwriting` |
 | glitch onírico con estrobo y texto de terminal | `glitch-onirico-terminal` |
 | video-ensayo de objetos dibujados a 12 fps con texto enorme detrás | `ensayo-visual-objetos-tipografia` |
@@ -43,6 +43,12 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 | cuaderno y escritorio, mapa mental que crece foto a foto, hoja que se hace bola | `cuaderno-mapa-mental-dibujado` |
 | montaje estilo cómic: periódico, viñetas con trama, cajas de texto, letras con video dentro, glitch, loop cenital de héroe | `comic-edit` |
 | subtítulo de una palabra en mayúsculas al centro que parece ir detrás de la persona | `subtitulo-palabra-detras` |
+| subtítulo luminoso de podcast o entrevista: palabra por palabra con halo, palabra clave neón, pastel con porcentajes, rótulo de nombre | `subtitulado-luminoso` |
+| frase sobre negro armada palabra por palabra en bloque apilado con tipografías mezcladas; palabra final que cambia de fuente | `frase-apilada-tipografias` |
+| comparativa «boceto vs video final» en dos tarjetas | `comparativa-boceto-final` |
+| transición por rectángulos que revelan el plano siguiente (edit de anime) | `transicion-rectangulos-revelado` |
+| reel «recomendación del día N» (película, libro, herramienta) con cartel y subtítulo por bloques | `recomendacion-dia-n-cartel` |
+| cabeza parlante con palabras grises grandes al lado, TV antigua con imágenes y cortes a película | `cabeza-parlante-texto-lateral-tv` |
 | reel motivacional: imagen casi quieta con una frase, grano, banda entre barras, Super 8 | `reel-imagen-quieta-frase` |
 | efecto «just start»: una palabra fija y otra que cambia en el pulso, remate centrado; silueta sobre color | `efecto-just-start` |
 | la frase es la imagen: tipografía editorial, palabra por palabra con voz, collage 3×3, díptico | `reel-texto-es-la-imagen` |
@@ -86,6 +92,14 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 | `DeRmDLWoYI6` | Cuaderno con mapa mental | `cuaderno-mapa-mental-dibujado` | `references/DeRmDLWoYI6/` |
 | `DduRKPCy5Bd, Dg229NFp1PX` | Comic edit y loop cenital | `comic-edit` | `references/DduRKPCy5Bd/` |
 | `DgqYwEnh0Mt` | Palabra única detrás del sujeto | `subtitulo-palabra-detras` | `references/DgqYwEnh0Mt/` |
+| `DgiUvTtNNJ-` | Subtitulado luminoso de podcast | `subtitulado-luminoso` | `references/DgiUvTtNNJ-/` |
+| `DS5JwJEjAAD` | Frase apilada con tipografías mezcladas | `frase-apilada-tipografias` | `references/DS5JwJEjAAD/` |
+| `DfMzGyNBdUH` | Boceto vs video final | `comparativa-boceto-final` | `references/DfMzGyNBdUH/` |
+| `De6cEBiI2rx` | Revelado por rectángulos | `transicion-rectangulos-revelado` | `references/De6cEBiI2rx/` |
+| `DPr3iaLjNdA` | Recomendación del día N | `recomendacion-dia-n-cartel` | `references/DPr3iaLjNdA/` |
+| `Dfa75PJgdta` | Cabeza parlante con texto lateral y TV | `cabeza-parlante-texto-lateral-tv` | `references/Dfa75PJgdta/` |
+| `DdmKrMEN_b-` | Silueta roja con ventanas | `siluetas-alto-contraste` | `references/DdmKrMEN_b-/` |
+| `Df6wRnfh9lL` | Palabra que cambia en el pulso («just start») | `efecto-just-start` | sección de motivacionales |
 
 Al añadir un estilo, agrega su fila aquí.
 
