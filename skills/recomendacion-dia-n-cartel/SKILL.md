@@ -1,0 +1,113 @@
+---
+name: recomendacion-dia-n-cartel
+description: Úsala para editar por código un reel «recomendación del día N» (película, libro, herramienta), con gancho en ráfaga de planos de 3 cuadros y título palabra por corte, tarjeta «DÍA N» sobre retícula, tarjeta con cartel y fotogramas 9:16 con subtítulo serif amarillo por bloques.
+---
+
+# Reel «recomendación del día N» con tarjeta y cartel
+
+Estilo medido cuadro por cuadro en el reel de Instagram DPr3iaLjNdA (1080×1920, 24 fps, 93.6 s) y reconstruido con el
+motor `proedit` + el plugin `rd_recomendacion_dia`. La reconstrucción (23.4 s) corta en los mismos cuadros que el original
+y HyperFrames mide movimiento r = 0.81 con desfase 0 (mean_ratio 0.92). Solo visual: la voz y la música van aparte.
+
+**La idea**: una serie diaria («día 6 de recomendar…»). Tres segundos de imágenes de la obra a toda velocidad con una
+promesa grande, una tarjeta que dice qué día es y de qué serie, el cartel de la obra, y después la obra misma a pantalla
+completa mientras un subtítulo pequeño va diciendo la frase de la voz. El subtítulo es chico a propósito: manda la imagen.
+
+## Qué hay en la skill
+- `scripts/kit/proedit.py` (motor EDL → MP4), `scripts/kit/fx/rd_recomendacion_dia.py` (plugin), `scripts/kit/fonts/`
+  (Montserrat y `rd/`: Roboto Serif 75/460, Fraunces Italic, Anton, todas OFL).
+- `scripts/examples/recomendacion_dia/`: `build_edl.py` (genera `edl.json` y `edl_ailab.json`), `hacer_cartel.py` (dibuja el
+  cartel por código), `src/` (12 tramos + la ráfaga de una película de dominio público, 4 MB) y `CREDITS.md`.
+- `references/analisis.md` (todas las medidas y la tabla de paridad), `references/escenas.md` (ficha por técnica con sus
+  parámetros), `references/EDL.md` (formato del motor).
+
+## Reglas medidas (no las cambies sin motivo)
+
+**Estructura** (cuadros a 24 fps)
+1. **Gancho, 0–75**: 25 planos de **3 cuadros** cada uno, todos de escenas distintas. El título se arma una palabra por corte.
+2. **Segunda frase, 75–139**: dos planos (23 y 41 cuadros) con una frase de dos líneas.
+3. **Tarjeta «DÍA N», 42 cuadros.** A partir de aquí ya no hay título, solo subtítulo.
+4. 6–10 planos de la obra, luego la **tarjeta del cartel, 108 cuadros**, luego el resto de planos.
+5. Cierre: repite el plano de la segunda frase del gancho para que el bucle empate.
+
+**Cortes**: todos secos. Planos del cuerpo de **1.0–1.6 s (mediana 31 cuadros)**, entre 0.5 y 3.9 s. Solo las dos tarjetas
+entran con fuga de luz (10 y 8 cuadros); salen por corte.
+
+**Reencuadre**: recorte 9:16 a todo el alto del material apaisado, movido en horizontal (`cam.x`) para centrar al sujeto.
+3 de cada 4 planos sin movimiento añadido; el resto, empuje lineal lento de **0.12 % por cuadro** (×1.03–1.09 por plano).
+Sin etalonaje: `look: "none"` y acabado neutro.
+
+**Título del gancho** (bloque centrado en y = 0.50)
+- Línea 1: serif regular 0.027 H, amarillo #fbfa4e, 5–7 palabras, con **una palabra clave en negrita cursiva** al final.
+- Línea 2: sans Black en MAYÚSCULAS 0.0625 H, #fbfa87, **0.8–0.9 del ancho** (10–14 letras).
+- Línea 3: serif 0.023 H, 2 palabras.
+- Resplandor amarillo #f2e500; sin caja ni contorno. Interlínea 0.93.
+- Cada palabra entra por corte en un múltiplo de 3 cuadros, **ya en su posición final**. Cadencia del original:
+  3 · 6 · 9 · 12 · 15 · 21 | 39 · 48 | 63 · 66. Segunda frase (0.036 H): 81 · 84 · 87 · 90 · 98 | 112 · 118 · 122.
+
+**Tarjeta «DÍA N»**: fondo #1a1919, retícula cuadrada gris #383737 de 2 px cuyo paso va de 0.050 a 0.080 del ancho; texto
+ultracondensado morado #ae74f8 que crece de 0.37 a 0.77 del ancho en 41 cuadros; etiqueta blanca ExtraBold encima, de
+0.545 × ese ancho; todo **a doses** (12 imágenes por segundo); la retícula crece menos que el texto (paralaje).
+
+**Tarjeta del cartel**: misma retícula (paso 0.053 → 0.056); cartel **2:3** centrado que crece de 0.616 a 0.70 del ancho en
+96 cuadros, lineal, a doses; sombra suave, sin borde.
+
+**Subtítulo**: serif regular **0.022 H (42 px)**, amarillo **#f6d310**, sombra fina marrón, una línea centrada en
+**y = 0.74**. Por bloques: la frase corta completa (2–6 palabras, típico 4), **≈ 1 bloque por segundo**, corte seco. Los
+bloques siguen a la voz, no a los cortes. Desde la primera tarjeta nunca hay un cuadro sin subtítulo.
+
+## Técnicas → cómo se hacen
+
+| Técnica | Pieza | Dónde |
+|---|---|---|
+| Ráfaga de 3 cuadros | 25 planos normales `dur: 3` | `build_edl.py`, bloque 1 |
+| Título palabra por corte | GFX `rd_titulo` | `escenas.md` §2 |
+| Tarjeta «DÍA N» | SHOT `rd_tarjeta_dia` | `escenas.md` §3 |
+| Tarjeta del cartel | SHOT `rd_tarjeta_cartel` + `hacer_cartel.py` | `escenas.md` §4 |
+| Subtítulo por bloques | GFX `rd_subtitulos` | `escenas.md` §5 |
+| Fotograma 9:16 con o sin empuje | plano normal con `cam.x` y `cam.s` | `escenas.md` §6 |
+| Fuga de luz suelta | POST `rd_fuga` | `escenas.md` §7 |
+
+## Receta
+1. **Material**: una sola obra con muchas imágenes distintas (película, grabación de pantalla de la herramienta, páginas del
+   libro). Necesitas ~25 momentos para la ráfaga y 10–50 tramos de 1–2 s. Con película, usa solo dominio público o material
+   con permiso, y anótalo en `CREDITS.md`. Recorta cada tramo con ffmpeg (ver `CREDITS.md` para el tratamiento) o deja el
+   archivo apaisado completo y mueve `cam.x`.
+2. **Guion en bloques**: escribe la voz y pártela en frases de 2–6 palabras. Con la voz grabada, saca los tiempos por palabra
+   (faster-whisper) y pon cada bloque en el cuadro de su primera palabra.
+3. **Título**: frase 1 en tres líneas (promesa · dos palabras grandes · remate) y frase 2 en dos líneas (el «pero»).
+   Marca una palabra clave por línea serif.
+4. **Cartel**: `python3 hacer_cartel.py` (cambia `TITULO`, `BAJADA` y colores) o usa una imagen 2:3 propia.
+5. **EDL**: copia `scripts/examples/recomendacion_dia/`, edita las listas de `build_edl.py` y corre
+   `python3 hacer_cartel.py && python3 build_edl.py`.
+6. **Revisa con cuadros sueltos** antes de renderizar: `python3 ../../kit/proedit.py edl.json --still 70 t.png` (título
+   completo), `--still 160` (tarjeta), `--still 420` (cartel), y una hoja de la entrada de cada tarjeta:
+   `--sheet h.jpg --range 136:152 --every 1`.
+7. **Render**: `python3 ../../kit/proedit.py edl.json salida.mp4` (≈ 1 min por 23 s en 2 núcleos). Añade la voz y la música aparte.
+
+## QA
+- La ráfaga corta cada 3 cuadros exactos y no repite escena; ninguna palabra del título entra fuera de un corte.
+- La línea grande del título mide 0.8–0.9 del ancho y las letras no se enciman.
+- El subtítulo cabe en una línea (≤ 0.75 del ancho), no tapa caras y no coincide con texto del cartel.
+- La tarjeta del día sale por corte con el texto a ≈ 0.77 del ancho; el cartel termina a ≈ 0.70.
+- En los cuadros 2–3 de la fuga fuerte el cartel apenas se ve y en el cuadro 8 ya está limpio.
+- Ningún plano del cuerpo dura menos de 12 cuadros ni más de 94; no más de 1 de cada 4 lleva empuje.
+- Compara con la referencia: `npx hyperframes measure energy REF.mp4 TUYO.mp4` (objetivo r ≥ 0.75, mean_ratio 0.8–1.25).
+
+## Versión AI Lab School
+`build_edl.py` genera también `edl_ailab.json` (vertical 9:16) con estos cambios:
+- **Tipografía**: todo Montserrat (SemiBold para líneas y subtítulo, ExtraBold Italic para la palabra clave, Black para la
+  línea grande y el «DÍA N», sin estirar).
+- **Color**: naranja **#ff7a1a**, negro y blanco. Línea grande y «DÍA N» en naranja; lo demás en blanco con sombra negra;
+  retícula #262626 sobre #0b0b0b; cartel en naranja/negro/blanco (`python3 hacer_cartel.py ailab`) con borde naranja de 3 px.
+- **Título en pantalla solo en el gancho** (las dos frases de los primeros 5.8 s); después solo subtítulo blanco 0.021 H.
+- **Sin zooms repetidos**: un único empuje en toda la pieza; los demás planos van fijos. Las tarjetas conservan su crecimiento.
+- **Cierre**: último bloque de subtítulo con la llamada a la acción («Comenta CLASE y síguenos») y la marca en la línea
+  grande naranja durante el último plano.
+- Tema sugerido: «Día N · herramientas de IA», una herramienta o recurso por día, con grabación de pantalla o material
+  de dominio público como imagen.
+
+## Límites
+- La fuga de luz es sintética (mancha y velo con la envolvente medida); la del original es una textura de película con
+  rayones. Si tienes un clip de fuga real con licencia, ponlo en modo pantalla y quita `fuga` de la tarjeta.
+- La fuente ultracondensada del original no es libre; se usa Anton estirada ×1.45.
