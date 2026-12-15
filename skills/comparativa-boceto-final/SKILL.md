@@ -1,0 +1,125 @@
+---
+name: comparativa-boceto-final
+description: Úsala para editar por código un reel «Boceto vs Video final»: dos tarjetas fijas sobre fondo oscuro (boceto a lápiz generado desde el plano y su versión final animada) que cambian juntas por corte seco, con etiquetas pixel, zoom-out de entrada y versión 9:16 AI Lab School.
+---
+
+# Comparativa «Boceto vs Video final» (storyboard ↔ plano terminado)
+
+Formato medido cuadro por cuadro en un reel vertical de 12.8 s (1080×1920, 25 fps) y rehecho completo con material de
+dominio público y gráficos por código. A la izquierda una tarjeta chica blanca con el **boceto a lápiz**; a la derecha
+una tarjeta 1.35× más grande con el **plano final animado**. Las dos cambian juntas, plano a plano, por corte seco.
+La reconstrucción da en HyperFrames **energía r = 0.836 con lag 0** y los 10 cortes del original en el mismo cuadro.
+Solo visual (sin voz ni audio).
+
+El boceto **no se dibuja a mano**: `bf_boceto()` lo saca del propio plano final (bordes + sombreado rayado, blanco y negro).
+
+## Qué hay en la skill
+
+| Pieza | Dónde |
+|---|---|
+| Motor (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
+| Plugin | `scripts/kit/fx/bf_boceto_final.py`: escena `bf_comparativa`, función `bf_boceto()`, gráfico `bf_boceto`, generadores del final |
+| Ejemplo: los 320 cuadros del reel con sus tiempos | `scripts/examples/boceto_final/build_edl.py` (`--ailab` para la versión de marca) |
+| Mediciones y fichas | `references/analisis.md` (cajas, entrada, tabla de pares, paridad), `references/escenas.md` |
+| Fuentes | Pixelify Sans (OFL, la del original) en `scripts/kit/fonts/bf/`, Instrument Serif, Montserrat |
+
+```bash
+pip install opencv-python numpy pillow            # y ffmpeg en el PATH
+cd <skill>/scripts/examples/boceto_final
+python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 60 s.png     # revisa stills primero
+python3 ../../kit/proedit.py edl.json out.mp4                                        # ~15 s de render
+python3 build_edl.py --ailab && python3 ../../kit/proedit.py edl_ailab.json ailab.mp4
+```
+
+## Reglas medidas (no las cambies sin motivo)
+
+**Composición (fracción del cuadro 1080×1920)**
+- Boceto: x .0296, y .3630, ancho .3907, alto .3547 (422×681 px). Blanco, sin borde ni sombra.
+- Final: x .4463, y .2365, ancho .5287, alto .4813 (571×924 px). Filo blanco de 2 px, sin sombra.
+- Las dos tarjetas tienen proporción 0.62 y **terminan a la misma altura** (y = .718); 28 px entre ellas.
+- El 28 % inferior del cuadro queda vacío (ahí cae la interfaz de la app) y el 24 % superior también.
+- Etiquetas: Pixelify Sans Regular, blanco puro, tracking +0.045 em, sin sombra; tamaño .0307 del alto (boceto) y .0380
+  (final); cada una centrada sobre su tarjeta, 29 px arriba.
+- Fondo: `#090909` con un panel de capas de editor a ~11 % de opacidad (filas cada 27 px) que se apaga hacia la derecha.
+  Quieto, sin grano. Se intuye, no se lee.
+
+**Tiempo**
+- Entrada: un solo zoom-out de **18 cuadros**, 1.33 → 1.0, de todo el cuadro, con frenado exponencial. Es la única
+  animación del marco: después las tarjetas no se mueven, no rebotan y no se funden.
+- Entre pares: **corte seco** en las dos tarjetas a la vez. (El original desfasa el boceto 1–2 cuadros en tres cortes;
+  es opcional con `fb`.)
+- 9 pares en 12.8 s: media de 35 cuadros (1.4 s) por par; gancho de 13 cuadros; el más largo 66.
+- El boceto es **una imagen fija por par** aunque el final tenga 2–3 sub-planos; corresponde al momento clave del final.
+- El final corre a **20 fps dentro de 25** (se repite 1 de cada 5 cuadros); el gancho y el estallido van cuadro por cuadro.
+
+**Boceto**
+- Papel blanco aunque el final sea negro o de color: la sombra se calcula contra el tono dominante del plano.
+- Contorno negro ≈ 2 px (en 422 de ancho), sombreado con rayas a ~45° en tres niveles, rayitas tenues en el papel vacío.
+- Planos de solo texto: filas de guiones «por definir» arriba y abajo (`boceto.filas`).
+
+## Técnicas → función / EDL
+
+| Técnica | Cómo |
+|---|---|
+| Marco completo (fondo, tarjetas, etiquetas, entrada) | plano `{"scene": "bf_comparativa", "dur": N, "clean": true, "pares": [...]}` |
+| Un par | `{"f": 44, "fb": 45, "clave": 30, "boceto": {...}, "planos": [...]}` |
+| Plano → boceto | automático por par (`clave` = cuadro local del final); `bf_boceto(img, w, h, trazo, sombreado, rayado_fondo, detalle)` |
+| Boceto propio | `"boceto": {"src": "src/mi_boceto.png"}` (o `"convertir": true` para pasarlo por `bf_boceto`) |
+| Final de material | plano `{"src": "src/clip.mp4", "dur": 31, "in": 1.9, "cam": {"s": [1, 1.16]}, "look": "none"}` |
+| Salto a encuadre cerrado bajo el mismo boceto | dos planos seguidos del mismo `src` con `cam` distinta |
+| Encuadre que llega desenfocado y se asienta | `"aterriza": 8` + `cam.ease: "out"` |
+| Palabra sobre el final (serif cursiva con arco punteado, o sans cursiva) | `"textos": [{"t": "Práctica", "fuente": "serif", "size": .13, "x": .27, "y": .13, "arco": [.46, .34]}]` |
+| Gancho: palabra que cambia de color por cuadro | `{"gen": "palabra", "dur": 13, "texto": "Aprende", "cadencia": 0}` |
+| Interfaz con barra de progreso | `{"gen": "terminal", "dur": 22, "lineas": [...], "de": 40, "a": 62}` |
+| Estallido de cómic de 5 cuadros | `{"gen": "estallido", "dur": 5, "cadencia": 0}` |
+| Imágenes que salen volando | `{"gen": "vuelo", "dur": 29, "srcs": [...], "n": 14}` |
+| Botón que se oprime | `{"gen": "boton", "dur": 17, "texto": "Empezar hoy"}` |
+| Objeto casi quieto sobre degradado | `{"gen": "objeto", "dur": 39}` |
+| Cierre con icono de píxeles y remate | `{"gen": "cierre", "dur": 36, "texto": "Sigue", "remate": "APRENDIENDO"}` |
+| Antes/después dentro de otro video | gráfico `{"type": "bf_boceto", "caja": [x, y, w, h], "hasta": 0.5}` |
+| Cambiar cajas, etiquetas, filo, fondo, entrada | claves `caja_boceto`, `caja_final`, `etiquetas`, `borde`, `fondo`, `entrada` de la escena |
+
+## Receta
+
+1. **Lista de pares**: 6–10 momentos del video. Para cada uno, el plano final (clip, imagen con cámara o un generador)
+   y cuántos cuadros dura. Empieza con un gancho de ~0.5 s (palabra) y cierra con una tarjeta de texto.
+2. **Copia `build_edl.py`** y cambia `pares`. Respeta el ritmo: 1–1.7 s por par, cortes secos, un par largo (2.5 s)
+   con cambios de encuadre a la mitad.
+3. **Elige `clave`** de cada par: el cuadro donde la composición se lee mejor (sujeto completo, texto ya puesto).
+4. **Ajusta el boceto por par** si hace falta: `sombreado` 0.3–0.7, `detalle` 0.7–1 (menos = más limpio),
+   `rayado_fondo` 0 en planos de texto, `filas` en planos de solo texto.
+5. **Stills** de un cuadro por par (`--still`), luego el render completo.
+6. Material: dominio público o generado; anota cada fuente en `CREDITS.md`.
+
+## QA
+
+- [ ] Las dos tarjetas terminan a la misma altura y nada toca el 28 % inferior.
+- [ ] El boceto de cada par se reconoce como el mismo encuadre que su final (pon los dos lado a lado en el still).
+- [ ] El boceto es blanco: si salió gris o negro, baja `sombreado` o cambia `clave` a un cuadro con el fondo limpio.
+- [ ] Los cortes del boceto y del final caen en el mismo cuadro (o con el desfase que pusiste a propósito).
+- [ ] Solo hay una animación del marco (la entrada). Ninguna tarjeta se mueve después.
+- [ ] El fondo se intuye pero no se lee; ninguna fila compite con las etiquetas.
+- [ ] `measure cuts` de HyperFrames da los cortes en los cuadros de tu tabla; `measure energy` contra el original r ≥ 0.8.
+
+## Versión AI Lab School (9:16)
+
+`python3 build_edl.py --ailab` genera `edl_ailab.json` con las reglas de marca:
+
+- **Montserrat ExtraBold** en las etiquetas («Boceto», «Video final») y en el cierre; la fuente pixel solo dentro de los
+  gráficos generados.
+- **Naranja `#ff7a1a` / negro / blanco**: filo naranja de 3 px en el final, fondo `#0a0a0a` con retícula `#161616`
+  (sin panel de capas), gancho y estallido solo con esos tres colores, degradado naranja en el objeto.
+- **Título en pantalla solo en el gancho**: «De boceto a video / con IA» arriba (y .085), se va en el cuadro 62 y no
+  vuelve. No se escala con la entrada.
+- **Sin zooms repetidos**: el zoom-out de entrada es el único del marco; dentro del final, empujes lentos y ningún
+  plano repite el mismo movimiento dos veces seguidas.
+- **CTA**: el cierre dice «Comenta BOCETO» / «y síguenos» con el icono en naranja.
+- Temas que funcionan con este formato: prompt ↔ imagen generada, guion ↔ video, diagrama del agente ↔ agente
+  funcionando, apunte de clase ↔ proyecto del alumno.
+
+## Límites conocidos
+
+- El boceto automático es más tosco que uno dibujado: contorno menos limpio y sombreado más plano. Si el video lo
+  amerita, dibuja o genera los bocetos aparte y pásalos con `boceto.src`.
+- `vuelo` es 2.5D (escala, giro y desenfoque), sin perspectiva 3D real.
+- Los encuadres que «se asientan» son cámara 2D sobre el material; el original usa una escena 3D.
