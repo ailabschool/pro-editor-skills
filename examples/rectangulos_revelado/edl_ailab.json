@@ -1,0 +1,461 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "rr_revelado",
+   "dur": 62,
+   "a": {
+    "src": "src/banquero.mp4",
+    "in": 0.5,
+    "cam": {
+     "s": [
+      1.0,
+      1.03
+     ]
+    },
+    "neon": {
+     "fondo": "#050505",
+     "borde": "#ff7a1a",
+     "borde2": "#ffffff",
+     "alto": "#2a2a2a",
+     "mezcla2": 0.9
+    }
+   },
+   "b": {
+    "src": "src/banquero.mp4",
+    "in": 0.5,
+    "cam": {
+     "s": [
+      1.0,
+      1.03
+     ]
+    },
+    "toon": {
+     "stops": [
+      [
+       0,
+       "#050505"
+      ],
+      [
+       0.4,
+       "#3a1a06"
+      ],
+      [
+       0.7,
+       "#ff7a1a"
+      ],
+      [
+       1,
+       "#fff3e6"
+      ]
+     ],
+     "niveles": 5,
+     "linea": "#000000"
+    },
+    "inset": [
+     0.04,
+     0.04,
+     0.96,
+     0.96
+    ],
+    "grano": 0.08
+   },
+   "pasos": [
+    {
+     "f": 12,
+     "rects": [
+      [
+       0.52,
+       0.3,
+       0.92,
+       0.46
+      ]
+     ]
+    },
+    {
+     "f": 16,
+     "rects": [
+      [
+       0.1,
+       0.42,
+       0.62,
+       0.58
+      ]
+     ]
+    },
+    {
+     "f": 20,
+     "rects": [
+      [
+       0.1,
+       0.6,
+       0.62,
+       0.76
+      ]
+     ]
+    },
+    {
+     "f": 24,
+     "rects": [
+      [
+       0.1,
+       0.24,
+       0.92,
+       0.78
+      ]
+     ]
+    },
+    {
+     "f": 32,
+     "b": true
+    },
+    {
+     "f": 44
+    },
+    {
+     "f": 45,
+     "b": true
+    },
+    {
+     "f": 46
+    },
+    {
+     "f": 47,
+     "b": true
+    },
+    {
+     "f": 48,
+     "b": true
+    }
+   ],
+   "gfx": [
+    {
+     "type": "title",
+     "text": "LA IA NO TE",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 0.05,
+     "weight": "Black",
+     "start": 0,
+     "dur": 62,
+     "over_finish": true
+    },
+    {
+     "type": "title",
+     "text": "REEMPLAZA",
+     "x": 0.5,
+     "y": 0.855,
+     "size": 0.062,
+     "weight": "Black",
+     "color": "#ff7a1a",
+     "start": 6,
+     "dur": 56,
+     "over_finish": true
+    }
+   ]
+  },
+  {
+   "scene": "rr_revelado",
+   "dur": 48,
+   "a": {
+    "src": "src/mujer.mp4",
+    "in": 0.2,
+    "cam": {
+     "s": [
+      1.25,
+      1.28
+     ]
+    },
+    "toon": {
+     "stops": [
+      [
+       0,
+       "#050505"
+      ],
+      [
+       0.45,
+       "#3a3a3a"
+      ],
+      [
+       0.75,
+       "#bdbdbd"
+      ],
+      [
+       1,
+       "#ffffff"
+      ]
+     ],
+     "niveles": 5,
+     "linea": "#000000"
+    }
+   },
+   "b": {
+    "src": "src/joven.mp4",
+    "in": 0.3,
+    "cam": {
+     "s": [
+      1.2,
+      1.24
+     ]
+    },
+    "toon": {
+     "stops": [
+      [
+       0,
+       "#050505"
+      ],
+      [
+       0.4,
+       "#3a1a06"
+      ],
+      [
+       0.7,
+       "#ff7a1a"
+      ],
+      [
+       1,
+       "#fff3e6"
+      ]
+     ],
+     "niveles": 5,
+     "linea": "#000000"
+    },
+    "inset": [
+     0.02,
+     0.012,
+     0.98,
+     0.988
+    ],
+    "grano": 0.08
+   },
+   "pasos": {
+    "auto": "acumula",
+    "inicio": 8,
+    "cuadros": 26,
+    "paso": 3,
+    "estrobo": 4,
+    "semilla": 4
+   }
+  },
+  {
+   "scene": "rr_revelado",
+   "dur": 52,
+   "a": {
+    "src": "src/canon.mp4",
+    "in": 0.3,
+    "cam": {
+     "s": [
+      1.0,
+      1.03
+     ]
+    },
+    "toon": {
+     "stops": [
+      [
+       0,
+       "#050505"
+      ],
+      [
+       0.4,
+       "#3a1a06"
+      ],
+      [
+       0.7,
+       "#ff7a1a"
+      ],
+      [
+       1,
+       "#fff3e6"
+      ]
+     ],
+     "niveles": 5,
+     "linea": "#000000"
+    }
+   },
+   "b": {
+    "src": "src/canon.mp4",
+    "in": 0.3,
+    "cam": {
+     "s": [
+      1.0,
+      1.03
+     ]
+    },
+    "toon": {
+     "stops": [
+      [
+       0,
+       "#050505"
+      ],
+      [
+       0.45,
+       "#3a3a3a"
+      ],
+      [
+       0.75,
+       "#bdbdbd"
+      ],
+      [
+       1,
+       "#ffffff"
+      ]
+     ],
+     "niveles": 5,
+     "linea": "#000000"
+    },
+    "lavado": {
+     "sat": 0,
+     "sube": 60,
+     "gan": 0.8
+    },
+    "inset": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "grano": 0.25
+   },
+   "pasos": {
+    "auto": "cajas",
+    "inicio": 3,
+    "cuadros": 40,
+    "paso": 3,
+    "estrobo": 4,
+    "semilla": 2
+   }
+  },
+  {
+   "scene": "rr_revelado",
+   "dur": 47,
+   "a": {
+    "src": "src/tierra.mp4",
+    "speed": 0.9,
+    "cam": {
+     "s": [
+      1.05,
+      1.1
+     ]
+    },
+    "toon": {
+     "stops": [
+      [
+       0,
+       "#050505"
+      ],
+      [
+       0.45,
+       "#3a3a3a"
+      ],
+      [
+       0.75,
+       "#bdbdbd"
+      ],
+      [
+       1,
+       "#ffffff"
+      ]
+     ],
+     "niveles": 5,
+     "linea": "#000000"
+    }
+   },
+   "b": {
+    "src": "src/cohete.mp4",
+    "speed": 0.9,
+    "cam": {
+     "s": [
+      1.0,
+      1.04
+     ]
+    },
+    "toon": {
+     "stops": [
+      [
+       0,
+       "#050505"
+      ],
+      [
+       0.4,
+       "#3a1a06"
+      ],
+      [
+       0.7,
+       "#ff7a1a"
+      ],
+      [
+       1,
+       "#fff3e6"
+      ]
+     ],
+     "niveles": 5,
+     "linea": "#000000"
+    },
+    "grano": 0.08
+   },
+   "pasos": {
+    "auto": "tiras",
+    "inicio": 4,
+    "cuadros": 34,
+    "paso": 4,
+    "estrobo": 6,
+    "semilla": 3
+   }
+  },
+  {
+   "src": "black",
+   "color": "#050505",
+   "dur": 60,
+   "clean": true,
+   "tin": {
+    "type": "rr_rectangulos",
+    "frames": 16,
+    "patron": "acumula",
+    "paso": 3,
+    "estrobo": 4,
+    "grano": 0,
+    "inset": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "gfx": [
+    {
+     "type": "title",
+     "text": "COMENTA «IA»",
+     "x": 0.5,
+     "y": 0.46,
+     "size": 0.05,
+     "weight": "Black",
+     "color": "#ff7a1a",
+     "start": 16,
+     "dur": 44
+    },
+    {
+     "type": "title",
+     "text": "y sigue a AI Lab School",
+     "x": 0.5,
+     "y": 0.52,
+     "size": 0.026,
+     "weight": "SemiBold",
+     "start": 16,
+     "dur": 44
+    }
+   ]
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}
