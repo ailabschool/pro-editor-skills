@@ -1,0 +1,757 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0,
+  "grain": 0.012,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0,
+  "contrast": 1.0,
+  "saturation": 1.0
+ },
+ "shots": [
+  {
+   "src": "src/rafaga.mp4",
+   "in": 0.0,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 0.125,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 0.25,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 0.375,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 0.5,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 0.625,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 0.75,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 0.875,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 1.0,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 1.125,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 1.25,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 1.375,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 1.5,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 1.625,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 1.75,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 1.875,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 2.0,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 2.125,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 2.25,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 2.375,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 2.5,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 2.625,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 2.75,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 2.875,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/rafaga.mp4",
+   "in": 3.0,
+   "dur": 3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "src/fision.mp4",
+   "in": 0.0,
+   "dur": 23,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/avion.mp4",
+   "in": 0.0,
+   "dur": 41,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0.05,
+     0.05
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "scene": "rd_tarjeta_dia",
+   "dur": 42,
+   "look": "none",
+   "texto": "DÍA 3",
+   "etiqueta": "CLASES ANIMADAS"
+  },
+  {
+   "src": "src/atomo_rojo.mp4",
+   "in": 0.0,
+   "dur": 23,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/profesor.mp4",
+   "in": 0.0,
+   "dur": 25,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     -0.04,
+     -0.04
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/alfiletero.mp4",
+   "in": 0.0,
+   "dur": 28,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/sistema.mp4",
+   "in": 0.0,
+   "dur": 38,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.045
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/atomo_azul.mp4",
+   "in": 0.0,
+   "dur": 26,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/estadio.mp4",
+   "in": 0.0,
+   "dur": 24,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "scene": "rd_tarjeta_cartel",
+   "dur": 108,
+   "look": "none",
+   "src": "src/cartel.png"
+  },
+  {
+   "src": "src/mapa.mp4",
+   "in": 0.0,
+   "dur": 37,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.045
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/cubo.mp4",
+   "in": 0.0,
+   "dur": 32,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/ciudad.mp4",
+   "in": 0.0,
+   "dur": 39,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  }
+ ],
+ "gfx": [
+  {
+   "type": "rd_titulo",
+   "start": 0,
+   "dur": 75,
+   "y": 0.505,
+   "over_finish": true,
+   "lineas": [
+    {
+     "estilo": "serif",
+     "palabras": [
+      [
+       "esta",
+       3
+      ],
+      [
+       "es",
+       6
+      ],
+      [
+       "quizá",
+       9
+      ],
+      [
+       "la",
+       12
+      ],
+      [
+       "clase",
+       15
+      ],
+      [
+       "más",
+       15
+      ],
+      [
+       "brillante",
+       21,
+       true
+      ]
+     ]
+    },
+    {
+     "estilo": "grande",
+     "palabras": [
+      [
+       "EN",
+       39
+      ],
+      [
+       "ANIMACIÓN",
+       48
+      ]
+     ]
+    },
+    {
+     "estilo": "chica",
+     "palabras": [
+      [
+       "jamás",
+       63
+      ],
+      [
+       "hecha",
+       66
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "rd_titulo",
+   "start": 75,
+   "dur": 64,
+   "y": 0.495,
+   "over_finish": true,
+   "lineas": [
+    {
+     "estilo": "serif2",
+     "palabras": [
+      [
+       "pero",
+       6
+      ],
+      [
+       "casi",
+       9
+      ],
+      [
+       "nadie",
+       12
+      ],
+      [
+       "la",
+       15
+      ],
+      [
+       "conoce",
+       23,
+       true
+      ]
+     ]
+    },
+    {
+     "estilo": "serif2",
+     "palabras": [
+      [
+       "aunque",
+       37,
+       true
+      ],
+      [
+       "es",
+       43
+      ],
+      [
+       "gratis",
+       47
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "rd_subtitulos",
+   "start": 139,
+   "dur": 422,
+   "over_finish": true,
+   "bloques": [
+    {
+     "f": 0,
+     "t": "Este es el día 3"
+    },
+    {
+     "f": 24,
+     "t": "de compartir las mejores"
+    },
+    {
+     "f": 51,
+     "t": "clases animadas de la historia."
+    },
+    {
+     "f": 83,
+     "t": "Y la de hoy"
+    },
+    {
+     "f": 105,
+     "t": "no viene de una universidad"
+    },
+    {
+     "f": 132,
+     "t": "ni de una plataforma de cursos."
+    },
+    {
+     "f": 160,
+     "t": "Viene de 1953"
+    },
+    {
+     "f": 182,
+     "t": "y explica el átomo."
+    },
+    {
+     "f": 206,
+     "t": "Se llama"
+    },
+    {
+     "f": 223,
+     "t": "«A de Átomo»"
+    },
+    {
+     "f": 262,
+     "t": "y dura apenas quince minutos."
+    },
+    {
+     "f": 292,
+     "t": "Sin fórmulas,"
+    },
+    {
+     "f": 314,
+     "t": "sin tecnicismos:"
+    },
+    {
+     "f": 336,
+     "t": "solo dibujos y metáforas"
+    },
+    {
+     "f": 366,
+     "t": "que cualquiera entiende."
+    },
+    {
+     "f": 391,
+     "t": "Así se debería explicar la IA."
+    }
+   ]
+  }
+ ]
+}
