@@ -1,0 +1,461 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 25,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "bf_comparativa",
+   "dur": 320,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   },
+   "pares": [
+    {
+     "f": 0,
+     "clave": 5,
+     "boceto": {
+      "filas": [
+       0.36,
+       0.64
+      ],
+      "sombreado": 0.2,
+      "rayado_fondo": 0
+     },
+     "planos": [
+      {
+       "gen": "palabra",
+       "dur": 13,
+       "texto": "Aprende",
+       "cadencia": 0,
+       "pasos": [
+        [
+         2,
+         "#0b0b0b",
+         "#ffffff",
+         0.18
+        ],
+        [
+         1,
+         "#0b0b0b",
+         "#ffffff",
+         1
+        ],
+        [
+         2,
+         "#0b0b0b",
+         "#ff7a1a",
+         1
+        ],
+        [
+         2,
+         "#0b0b0b",
+         "#ffffff",
+         1
+        ],
+        [
+         2,
+         "#ff7a1a",
+         "#0b0b0b",
+         1
+        ],
+        [
+         1,
+         "#0b0b0b",
+         "#ff7a1a",
+         1
+        ],
+        [
+         2,
+         "#f2f2f2",
+         "#0b0b0b",
+         1
+        ],
+        [
+         9,
+         "#0b0b0b",
+         "#ff7a1a",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "f": 13,
+     "fb": 15,
+     "clave": 10,
+     "planos": [
+      {
+       "src": "src/manos_consola.mp4",
+       "dur": 31,
+       "in": 1.9,
+       "cam": {
+        "s": [
+         1.0,
+         1.16
+        ]
+       },
+       "look": "none"
+      }
+     ]
+    },
+    {
+     "f": 44,
+     "fb": 45,
+     "clave": 30,
+     "planos": [
+      {
+       "src": "src/pintura_musicos.jpg",
+       "dur": 24,
+       "cam": {
+        "s": [
+         1.0,
+         1.12
+        ],
+        "x": [
+         0.02,
+         0.02
+        ],
+        "ease": "out"
+       },
+       "look": "none"
+      },
+      {
+       "src": "src/pintura_musicos.jpg",
+       "dur": 19,
+       "cam": {
+        "s": [
+         1.38,
+         1.46
+        ],
+        "x": [
+         0.1,
+         0.11
+        ],
+        "y": [
+         0.06,
+         0.06
+        ],
+        "ease": "out"
+       },
+       "look": "none",
+       "textos": [
+        {
+         "t": "Práctica",
+         "fuente": "serif",
+         "size": 0.13,
+         "x": 0.27,
+         "y": 0.13,
+         "en": 0,
+         "fade": 4,
+         "arco": [
+          0.46,
+          0.34
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "f": 87,
+     "clave": 10,
+     "boceto": {
+      "sombreado": 0.45
+     },
+     "planos": [
+      {
+       "gen": "terminal",
+       "dur": 22,
+       "lineas": [
+        "ENTRENANDO",
+        "TU MODELO"
+       ],
+       "de": 40,
+       "a": 62,
+       "fondo": "#f2f2f2",
+       "puntos": "#dddddd",
+       "relleno": "#0b0b0b"
+      }
+     ]
+    },
+    {
+     "f": 109,
+     "clave": 27,
+     "boceto": {
+      "detalle": 0.8
+     },
+     "planos": [
+      {
+       "gen": "estallido",
+       "dur": 5,
+       "cadencia": 0,
+       "texto": "¡LISTO!",
+       "paletas": [
+        [
+         1,
+         "#ff7a1a",
+         "#0b0b0b",
+         "#ffffff"
+        ],
+        [
+         2,
+         "#ffffff",
+         "#ff7a1a",
+         "#0b0b0b"
+        ],
+        [
+         1,
+         "#ff7a1a",
+         "#ffffff",
+         "#0b0b0b"
+        ],
+        [
+         1,
+         "#0b0b0b",
+         "#ff7a1a",
+         "#ffffff"
+        ]
+       ]
+      },
+      {
+       "gen": "vuelo",
+       "dur": 29,
+       "srcs": [
+        "src/pintura_segadores.jpg",
+        "src/pintura_cielo.jpg",
+        "src/mapa_monte.jpg",
+        "src/grabado_imprenta.jpg",
+        "src/manuscrito_2.jpg",
+        "src/pintura_musicos.jpg"
+       ],
+       "n": 14,
+       "abajo": "#3a1c06"
+      }
+     ]
+    },
+    {
+     "f": 143,
+     "clave": 9,
+     "planos": [
+      {
+       "src": "src/cohete.mp4",
+       "dur": 19,
+       "in": 0.6,
+       "cam": {
+        "s": [
+         1.0,
+         1.14
+        ]
+       },
+       "look": "none"
+      },
+      {
+       "gen": "boton",
+       "dur": 17,
+       "texto": "Empezar hoy",
+       "color": "#e56a10",
+       "color_on": "#ff7a1a"
+      }
+     ]
+    },
+    {
+     "f": 179,
+     "clave": 12,
+     "planos": [
+      {
+       "src": "src/tierra.mp4",
+       "dur": 24,
+       "in": 0.2,
+       "aterriza": 9,
+       "cam": {
+        "s": [
+         1.12,
+         1.0
+        ],
+        "ease": "out"
+       },
+       "look": "none",
+       "textos": [
+        {
+         "t": "Datos",
+         "fuente": "sans",
+         "size": 0.085,
+         "x": 0.7,
+         "y": 0.3,
+         "en": 6,
+         "fade": 5,
+         "deriva": -0.03
+        }
+       ]
+      },
+      {
+       "src": "src/tierra.mp4",
+       "dur": 20,
+       "in": 1.2,
+       "aterriza": 7,
+       "cam": {
+        "s": [
+         1.75,
+         1.6
+        ],
+        "x": [
+         0.22,
+         0.16
+        ],
+        "y": [
+         -0.1,
+         -0.1
+        ],
+        "ease": "out"
+       },
+       "look": "none",
+       "textos": [
+        {
+         "t": "Modelo",
+         "fuente": "sans",
+         "size": 0.085,
+         "x": 0.28,
+         "y": 0.28,
+         "en": 3,
+         "fade": 5,
+         "deriva": 0.03
+        }
+       ]
+      },
+      {
+       "src": "src/tierra.mp4",
+       "dur": 22,
+       "in": 2.1,
+       "aterriza": 7,
+       "cam": {
+        "s": [
+         1.5,
+         1.32
+        ],
+        "x": [
+         -0.2,
+         -0.14
+        ],
+        "y": [
+         0.12,
+         0.1
+        ],
+        "ease": "out"
+       },
+       "look": "none",
+       "textos": [
+        {
+         "t": "Criterio",
+         "fuente": "sans",
+         "size": 0.085,
+         "x": 0.68,
+         "y": 0.2,
+         "en": 3,
+         "fade": 5,
+         "deriva": -0.03
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "f": 245,
+     "fb": 244,
+     "clave": 20,
+     "boceto": {
+      "sombreado": 0.5,
+      "rayado_fondo": 0.2
+     },
+     "planos": [
+      {
+       "gen": "objeto",
+       "dur": 39,
+       "centro": "#ff9a3d",
+       "borde": "#d95f08"
+      }
+     ]
+    },
+    {
+     "f": 284,
+     "clave": 30,
+     "boceto": {
+      "filas": [
+       0.3,
+       0.74
+      ],
+      "sombreado": 0.3,
+      "rayado_fondo": 0
+     },
+     "planos": [
+      {
+       "gen": "cierre",
+       "dur": 36,
+       "texto": "Comenta BOCETO",
+       "remate": "y síguenos",
+       "color_remate": "#ff7a1a",
+       "oro": "#ff7a1a",
+       "oro_luz": "#ffa257",
+       "oro_sombra": "#c95a0c",
+       "fuente": "Montserrat-ExtraBold.ttf",
+       "size": 0.082,
+       "size_remate": 0.082
+      }
+     ]
+    }
+   ],
+   "etiquetas": {
+    "boceto": "Boceto",
+    "final": "Video final",
+    "fuente": "Montserrat-ExtraBold.ttf",
+    "tracking": 0.0,
+    "size_boceto": 0.027,
+    "size_final": 0.033,
+    "dx_boceto": 0,
+    "dx_final": 0
+   },
+   "borde": {
+    "color": "#ff7a1a",
+    "px": 3
+   },
+   "borde_boceto": {
+    "color": "#ffffff",
+    "px": 0
+   },
+   "fondo": {
+    "color": "#0a0a0a",
+    "panel": false,
+    "reticula": {
+     "paso": 0.0625,
+     "color": "#161616"
+    }
+   },
+   "titulo": {
+    "t": [
+     "De boceto a video",
+     "con IA"
+    ],
+    "colores": [
+     "#ffffff",
+     "#ff7a1a"
+    ],
+    "hasta": 62,
+    "y": 0.085,
+    "size": 0.04
+   }
+  }
+ ]
+}
