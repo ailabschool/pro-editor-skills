@@ -1,6 +1,6 @@
 # Créditos del material (siluetas_contraste)
 
-Nada de los reels de referencia (De7QfA0T7fO, DdpGgJpO6Gs) se reutiliza: ni imágenes, ni personajes, ni textos. Clips recortados a
+Nada de los reels de referencia (De7QfA0T7fO, DdpGgJpO6Gs, DdmKrMEN_b-) se reutiliza: ni imágenes, ni personajes, ni textos. Clips recortados a
 640 px de ancho, sin audio. Las figuras, el contador, los letreros, la espiral, el ojo y la esfera se dibujan por código.
 
 | Archivo | Fuente | Licencia declarada | URL |
@@ -14,6 +14,9 @@ Nada de los reels de referencia (De7QfA0T7fO, DdpGgJpO6Gs) se reutiliza: ni imá
 | `src/nubes_atardecer.mp4` | archive.org `nps-video-romo-b-roll-clouds-over-mountain-peaks-at-sunset`, National Park Service | Dominio público (obra federal, PDM 1.0) | https://archive.org/details/nps-video-romo-b-roll-clouds-over-mountain-peaks-at-sunset |
 | `src/conferencista.mp4` | archive.org `200768_The_Grand_Design_R2`, «The Grand Design: A Lecture on U.S. Foreign Policy (Reel 2)», Prelinger Archives | Etiqueta de dominio público de Prelinger en archive.org | https://archive.org/details/200768_The_Grand_Design_R2 |
 | `src/conferencista_matte.mp4` | Máscara calculada con MediaPipe selfie_segmenter (`hacer_matte.py`) | derivado del clip anterior | — |
+| `src/cielo_liso.jpg` | Wikimedia Commons, «Ansel Adams - National Archives 79-AA-E17», Ansel Adams para el National Park Service (c. 1941–42), U.S. National Archives | Dominio público (obra del gobierno federal de EE. UU.) | https://commons.wikimedia.org/wiki/File:Ansel_Adams_-_National_Archives_79-AA-E17.jpg |
+| `src/cielo_nubes.jpg` | Wikimedia Commons, «Ansel Adams - National Archives 79-AA-G08», Ansel Adams para el National Park Service (c. 1941–42), U.S. National Archives | Dominio público (obra del gobierno federal de EE. UU.) | https://commons.wikimedia.org/wiki/File:Ansel_Adams_-_National_Archives_79-AA-G08.jpg |
+| Persona de `build_edl_reel.py` (busto de espaldas y figura con brazos abiertos) | Dibujada por código (`sa_figura_reel`); no copia a la persona del reel | propia | — |
 | Tipografía | Montserrat (`kit/fonts/`, OFL 1.1) | SIL OFL 1.1 | — |
 
 Notas: los títulos Prelinger se apoyan en la etiqueta de dominio público del propio archive.org (no verificada película por película).

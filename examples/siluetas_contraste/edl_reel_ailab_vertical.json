@@ -1,0 +1,253 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 29.97,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "sa_silueta_reel",
+   "clean": true,
+   "look": "none",
+   "rojo": "#ff7a1a",
+   "tope": "#ffd9a8",
+   "dur": 122,
+   "src": "src/cielo_liso.jpg",
+   "recorte": [
+    0.0,
+    0.0,
+    0.5,
+    1.0
+   ],
+   "flip_v": true,
+   "suave": 14,
+   "natural": {
+    "mapa": "cielo_azul"
+   },
+   "curva": [
+    3.181,
+    0.0113
+   ],
+   "vineta": 0,
+   "figura": {
+    "modo": "busto",
+    "sube": [
+     [
+      0,
+      0.178
+     ],
+     [
+      14,
+      0.105
+     ],
+     [
+      29,
+      0.054
+     ],
+     [
+      57,
+      0
+     ],
+     [
+      121,
+      -0.018
+     ]
+    ],
+    "escala": 0.6,
+    "y": 0.06
+   },
+   "patron": [
+    [
+     58,
+     "silueta"
+    ],
+    [
+     5,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x0": 0.3282,
+      "y0": 0.26,
+      "x1": 0.6718,
+      "y1": 0.86,
+      "dentro": "claro"
+     }
+    ],
+    [
+     5,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x0": 0,
+      "y0": 0.5739,
+      "x1": 1,
+      "y1": 0.86,
+      "dentro": "negativo",
+      "filo": {
+       "lado": "arriba",
+       "px": [
+        2,
+        2
+       ],
+       "color": "#e9e6f2"
+      }
+     }
+    ],
+    [
+     5,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x0": 0.1534,
+      "y0": 0.295,
+      "x1": 1,
+      "y1": 0.6339,
+      "dentro": "color",
+      "gain": 0.9
+     }
+    ],
+    [
+     49,
+     "color"
+    ]
+   ],
+   "gfx": [
+    {
+     "type": "sa_texto",
+     "text": "APRENDE",
+     "size": 0.075,
+     "weight": "Black",
+     "color": "#ffffff",
+     "x": 0.5,
+     "y": 0.2,
+     "start": 0,
+     "dur": 58,
+     "pop": 5
+    }
+   ]
+  },
+  {
+   "scene": "sa_silueta_reel",
+   "clean": true,
+   "look": "none",
+   "rojo": "#ff7a1a",
+   "tope": "#ffd9a8",
+   "dur": 141,
+   "src": "src/cielo_nubes.jpg",
+   "recorte": [
+    0.3,
+    0.0,
+    0.75,
+    0.8
+   ],
+   "suave": 3.2,
+   "natural": {
+    "mapa": "cielo_gris"
+   },
+   "curva": [
+    2.663,
+    0.0139
+   ],
+   "vineta": 0.124,
+   "figura": {
+    "modo": "abierto",
+    "brazos": [
+     [
+      0,
+      52
+     ],
+     [
+      43,
+      29
+     ],
+     [
+      87,
+      16
+     ],
+     [
+      105,
+      8
+     ],
+     [
+      140,
+      0
+     ]
+    ],
+    "escala": 0.5625,
+    "y": 0.09
+   },
+   "patron": [
+    [
+     88,
+     "color"
+    ],
+    [
+     7,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x0": 0.188,
+      "y0": 0.5416,
+      "x1": 0.8703,
+      "y1": 0.6494
+     }
+    ],
+    [
+     5,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x0": 0,
+      "y0": 0.6629,
+      "x1": 1,
+      "y1": 0.8014,
+      "filo": {
+       "lado": "arriba",
+       "px": [
+        4,
+        8
+       ],
+       "color": "#000000"
+      }
+     }
+    ],
+    [
+     5,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x0": 0,
+      "y0": 0.5457,
+      "x1": 1,
+      "y1": 0.7765
+     }
+    ],
+    [
+     36,
+     "silueta"
+    ]
+   ],
+   "gfx": [
+    {
+     "type": "sa_texto",
+     "text": "Comenta IA y síguenos",
+     "size": 0.03,
+     "weight": "Bold",
+     "color": "#0a0a0a",
+     "caja": "#ff7a1a",
+     "x": 0.5,
+     "y": 0.9,
+     "start": 105,
+     "dur": 36,
+     "pop": 5
+    }
+   ]
+  }
+ ]
+}
