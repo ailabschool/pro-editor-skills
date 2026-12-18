@@ -1,0 +1,117 @@
+---
+name: ojo-pez-texto-curvo
+description: Úsala para editar por código el efecto «ojo de pez con texto curvo», con un plano que se abomba de tarjeta a disco con viñeta y aro de luz, palabras en arco sobre el borde (blancas con una clave de color) que entran una por una, fichas 1·2·3 sobre bokeh, gancho cómic y subtítulo de una palabra.
+---
+
+# Ojo de pez con texto curvo
+
+Efecto medido cuadro a cuadro en un reel de referencia (51.7 s, 1440×1080, 30 fps) y reconstruido en el motor `proedit`
+(EDL JSON → MP4). Solo visual: no hace voz ni audio. Paridad medida con HyperFrames sobre 20.8 s: **r = 0.883, desfase 0,
+9 de 9 cortes en el mismo cuadro**.
+
+**La idea**: el plano no ocupa el cuadro; vive dentro de una **tarjeta** sobre fondo casi negro y, cuando la voz lo pide,
+se **abomba** hasta ser un **disco** (ojo de pez) con la persona al centro. El texto no va debajo: **se curva sobre el
+borde del disco**, palabra por palabra, blanco con resplandor y una sola palabra clave de color.
+
+## Qué hay en la skill
+
+| Pieza | Dónde |
+|---|---|
+| Motor de edición | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
+| Plugin | `scripts/kit/fx/fe_ojo_pez_texto_curvo.py` (la cabecera documenta todas las claves) |
+| Ejemplo 4:3 fiel y 9:16 AI Lab School | `scripts/examples/ojo_pez/build_edl.py` |
+| Mattes de persona | `scripts/examples/ojo_pez/hacer_mattes.py` (MediaPipe; modelo en `scripts/models/`) |
+| Mediciones y fichas por escena | `references/analisis.md`, `references/escenas.md` |
+
+```bash
+pip install opencv-python numpy pillow          # mediapipe solo para generar mattes nuevos; ffmpeg en el PATH
+cd scripts/examples/ojo_pez
+python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 160 prueba.png
+python3 ../../kit/proedit.py edl.json salida.mp4                       # 1440×1080, 20.8 s (~4 min en 2 núcleos)
+python3 build_edl.py --vertical && python3 ../../kit/proedit.py edl_vertical.json ailab.mp4   # 9:16 AI Lab School
+python3 build_edl.py --previa && python3 ../../kit/proedit.py edl_previa.json previa.mp4      # media resolución, 45 s
+```
+
+## Reglas medidas (U = lado corto del cuadro; cuadros a 30 fps)
+
+| Regla | Valor |
+|---|---|
+| Fondo de la lente | casi negro cálido `#0d0b09` con halo café tenue alrededor |
+| Tarjeta | 1.12 × 0.86 U, centro (0.46, 0.48), esquinas redondas, abombado 0.16; asienta de ×1.10 a ×1.0 en 12 cuadros |
+| Disco | título 0.72 × 0.65 U · sección 0.88 × 0.72 U · «creciente» 0.86 → 1.05 U en 83 cuadros. Elíptico, no círculo |
+| Tarjeta → disco | **20 cuadros**; `forma` 14 → 4 → 2.3 y `fuerza` 0.16 → 1.0 a la vez que encoge |
+| Abombado | `fuerza` 1.0 = ojo de pez (centro ×1.4, borde comprimido ×4); 1.4 = extremo. Sujeto **al centro** (`foco`) |
+| Viñeta y pluma | viñeta 0.5–0.7 desde el 58 % del radio; borde con pluma 0.04–0.05 (tarjeta 0.012) |
+| Aro de luz | arco blanco fino con halo, centrado en −58° (arriba a la derecha) |
+| Rejilla | meridianos de 1 px al 22 %, curvados con la lente |
+| Aberración cromática | 0 → 0.03 solo cuando el disco crece |
+| Tipografía | grotesca negrita apretada: **Inter Bold**, tracking −0.035 em |
+| Color | blanco + **una** clave `#f5d92e` por frase; resplandor del mismo color (0.011 U) |
+| Arco sobre el borde | px 0.082–0.088 U, radio ×1.02–1.09 del disco, centrado en −80° a −93°; puede rodear hasta 185° |
+| Arco interior | px 0.055 U, radio ×0.78, `lado: "abajo"`, centro 97° |
+| Arcos junto a la cabeza | px 0.046 U; un mismo círculo, palabras centradas en −127° y −50° |
+| Entrada de palabra | 4 cuadros (desenfoque + empuje hacia fuera); 2–6 cuadros entre palabras, 10–20 antes de la última |
+| Línea centrada | px 0.055 U sobre el sujeto; bloques apilados px 0.058 U, interlínea 0.8 em |
+| Fichas | 0.15 U, separación 0.27 U, sobre bokeh café (`#1c140c` → `#6c5733`); activa: ámbar + borde + halo |
+| Flecha | 0.004 U, se dibuja en 14 cuadros, punta al final |
+| Látigo de cámara | 6 cuadros a 38° y ×1.45 con desenfoque de giro; el ícono de guardar rebota 0.2 → 1.3 → 1.0 en 9 cuadros |
+| Glitch de entrada | 2 cuadros: desenfoque radial + cruz de líneas, oscuro o en negativo blanco |
+| Subtítulo de una palabra | px 0.05 U en (0.5, 0.66), blanca con halo oscuro, clave de color; cambia cada 5–10 cuadros |
+
+## Técnicas → escena / EDL
+
+| Técnica | Cómo |
+|---|---|
+| Plano dentro de tarjeta o disco | `{"scene": "fe_lente", "src": …, "foco": [.42,.5], "ancho": …, "alto": …, "forma": 2, "fuerza": 1, "vineta": .6, "aro": .9}` |
+| Tarjeta que se abomba | mismas claves animadas: `"forma": [[0,14],[36,14],[46,4,"in"],[56,2.3,"out"]]`, `"fuerza": [[0,.16],[36,.16],[56,1]]` |
+| Disco que crece | `"ancho": [[0,.86],[28,.87,"lin"],[58,1.02],[83,1.05,"lin"]]`, `"fuerza": [[0,1],[83,1.4]]`, `"ca": [[0,0],[70,.03]]` |
+| Texto en arco que sigue al disco | bloque `{"tipo": "arco", "lado": "arriba", "radio": 1.03, "centro": -90, "px": .085, "palabras": [{"w": "Así", "f": 0}, {"w": "aprende", "f": 12, "clave": true}]}` |
+| Arco libre (cabeza, silueta) | el mismo bloque con `cx, cy, rx, ry` en fracción del cuadro |
+| Línea centrada / bloque apilado | `{"tipo": "linea", …}` · `{"tipo": "apilado", "inter": .8, "palabras": [{"w", "f", "l", "dx"}]}` |
+| Fichas 1·2·3, flecha, guardar, látigo | `{"scene": "fe_tres", "fichas": {...}, "activa": 2, "flecha": {...}, "icono": {...}, "camara": {...}}` |
+| Gancho de rayos cómic | `{"scene": "fe_comic", "fondo": "rayos" \| "bn" \| "negro", "figura": {"modo": "recorte" \| "silueta", …}, "tarjetas": [...]}` |
+| Persona a cámara con arcos | `{"scene": "fe_cabeza", "latigo": 4, "textos": [arco, arco]}` |
+| Interfaz genérica con subtítulo | `{"scene": "fe_pantalla", "busca": "…", "camara": {...}, "subtitulo": [{"w", "f", "clave"}]}` |
+| Subtítulo o texto sobre material propio | gráficos `fe_palabra` y `fe_texto` sobre cualquier plano |
+
+Valores animables: número fijo o `[[cuadro, valor, curva], …]` (`lin`, `in`, `out`, `inout`, `back`). La cámara de estas
+escenas va en `"camara"`, no en `"cam"`. Pon siempre `"look": "none"` y el `finish` del ejemplo (sin viñeta ni tope de luces).
+
+## Receta
+
+1. **Guion en bloques**: cada frase es un bloque de 3–6 palabras con una clave. Decide dónde vive: arco sobre el disco
+   (idea principal), línea centrada (instrucción), apilado (matiz) o subtítulo de una palabra (demostración en pantalla).
+2. **Tiempos**: con voz, toma el cuadro de inicio de cada palabra (faster-whisper → `f = round(s × 30)`). Sin voz, usa los
+   intervalos medidos de `references/analisis.md`.
+3. **Material**: un plano con la persona al centro y aire alrededor; ajusta `foco` y `zoom`. Para recorte o silueta genera el
+   matte con `hacer_mattes.py`.
+4. **Estructura** (la del original): gancho cómic → título en el disco → «hay N formas» con fichas → por cada forma, plano
+   de ficha activa (26–29 cuadros) + lente con su texto → persona a cámara con arcos → demostración en pantalla → cierre.
+5. Copia `build_edl.py`, cambia textos, `src` y cuadros. Revisa con `--previa` y stills antes del render final.
+
+## QA
+
+- El arco no debe tapar la cara: si la frase es larga, sube `radio` o baja `px` hasta que ocupe menos de 190°.
+- Ninguna palabra cortada por el borde del cuadro (revisa el primer y el último glifo del arco).
+- Una sola palabra clave por frase; nunca dos colores de acento.
+- Durante el morph la persona sigue al centro (mismo `foco` antes y después).
+- Still del cuadro siguiente a cada entrada (+4 cuadros): la palabra debe estar nítida.
+- Tras el látigo, los bloques con `rot` igual a la rotación final de cámara se leen derechos.
+- Material ajeno: nunca la persona, marca o interfaz del reel de referencia (ver `CREDITS.md`).
+
+## Versión AI Lab School (9:16)
+
+`python3 build_edl.py --vertical` → 1080×1920, `"estilo": "ailab"` en todos los planos:
+
+- **Montserrat ExtraBold** (tracking −0.03), blanco + **naranja `#ff7a1a`** sobre negro `#0a0a0a`; rayos naranjas, silueta negra.
+- Disco y tarjeta centrados arriba (cy 0.42) para dejar libre la zona de la interfaz; tarjeta 0.94 × 0.72 U, disco 0.84 × 0.70 U.
+- **Título en pantalla solo en el gancho**; después, solo arcos, líneas y subtítulo de una palabra.
+- **Sin zooms repetidos**: un único golpe de zoom (el del gancho) y un único látigo (el de guardar).
+- Cierre añadido: persona a cámara con subtítulo palabra por palabra «Comenta «IA» y síguenos en AI Lab School».
+- En vertical el bloque apilado de «3 formas» sale antes del látigo (`"sale": 64`) para no cruzarse con la flecha.
+
+## Límites conocidos
+
+- Las letras recortadas tipo revista del original no están aquí (usa la skill `comic-edit`).
+- El abombado es un modelo polinómico ajustado a ojo; reproduce tamaños y curvatura, no una lente concreta.
+- El ejemplo usa película de 1947 en blanco y negro: con material a color el parecido de look sube sin tocar nada.
