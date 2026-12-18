@@ -54,6 +54,7 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 | perfil biográfico de cortes rápidos con subtítulo mínimo al centro y virados de color | `video-ensayo-perfil-biografico` |
 | zoom infinito de foto en foto, mosaico de fotos que se aleja | `zoom-infinito-mosaico` |
 | ensayo cinematográfico oscuro con titulares apilados y palabra gótica roja, subtítulo de máquina de escribir, VHS | `ensayo-cinematico-titular-gotico` |
+| edit motivacional con marco HUD de cámara y palabras rojas que vuelan, silueta roja, rostro en rebanadas, túnel de cuadros | `edit-motivacional-hud-palabras` |
 | reel motivacional: imagen casi quieta con una frase, grano, banda entre barras, Super 8 | `reel-imagen-quieta-frase` |
 | efecto «just start»: una palabra fija y otra que cambia en el pulso, remate centrado; silueta sobre color | `efecto-just-start` |
 | la frase es la imagen: tipografía editorial, palabra por palabra con voz, collage 3×3, díptico | `reel-texto-es-la-imagen` |
@@ -110,6 +111,7 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 | `De9yb6rMm2s` | Perfil biográfico de cortes rápidos | `video-ensayo-perfil-biografico` | `references/De9yb6rMm2s/` |
 | `Dg3i1LDR2KE` | Zoom infinito y mosaico | `zoom-infinito-mosaico` | `references/Dg3i1LDR2KE/` |
 | `DgXVKKvx6mW` | Ensayo con titular gótico | `ensayo-cinematico-titular-gotico` | `references/DgXVKKvx6mW/` |
+| `De9p0GAKVAV` | Edit motivacional con HUD de palabras | `edit-motivacional-hud-palabras` | `references/De9p0GAKVAV/` |
 
 Al añadir un estilo, agrega su fila aquí.
 
