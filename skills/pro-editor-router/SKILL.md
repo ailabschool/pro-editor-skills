@@ -49,6 +49,11 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 | transición por rectángulos que revelan el plano siguiente (edit de anime) | `transicion-rectangulos-revelado` |
 | reel «recomendación del día N» (película, libro, herramienta) con cartel y subtítulo por bloques | `recomendacion-dia-n-cartel` |
 | cabeza parlante con palabras grises grandes al lado, TV antigua con imágenes y cortes a película | `cabeza-parlante-texto-lateral-tv` |
+| mini-documental de filosofía o historia clásica: grabados que se dibujan, espiral áurea, letras griegas doradas, sepia | `documental-filosofia-grabado` |
+| efecto ojo de pez con texto curvo en arco, fichas 1-2-3 sobre fondo borroso | `ojo-pez-texto-curvo` |
+| perfil biográfico de cortes rápidos con subtítulo mínimo al centro y virados de color | `video-ensayo-perfil-biografico` |
+| zoom infinito de foto en foto, mosaico de fotos que se aleja | `zoom-infinito-mosaico` |
+| ensayo cinematográfico oscuro con titulares apilados y palabra gótica roja, subtítulo de máquina de escribir, VHS | `ensayo-cinematico-titular-gotico` |
 | reel motivacional: imagen casi quieta con una frase, grano, banda entre barras, Super 8 | `reel-imagen-quieta-frase` |
 | efecto «just start»: una palabra fija y otra que cambia en el pulso, remate centrado; silueta sobre color | `efecto-just-start` |
 | la frase es la imagen: tipografía editorial, palabra por palabra con voz, collage 3×3, díptico | `reel-texto-es-la-imagen` |
@@ -100,6 +105,11 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 | `Dfa75PJgdta` | Cabeza parlante con texto lateral y TV | `cabeza-parlante-texto-lateral-tv` | `references/Dfa75PJgdta/` |
 | `DdmKrMEN_b-` | Silueta roja con ventanas | `siluetas-alto-contraste` | `references/DdmKrMEN_b-/` |
 | `Df6wRnfh9lL` | Palabra que cambia en el pulso («just start») | `efecto-just-start` | sección de motivacionales |
+| `DffQDSRx4Z5` | Documental de filosofía con grabados | `documental-filosofia-grabado` | `references/DffQDSRx4Z5/` |
+| `Dehjq7QqHeo` | Ojo de pez y texto curvo | `ojo-pez-texto-curvo` | `references/Dehjq7QqHeo/` |
+| `De9yb6rMm2s` | Perfil biográfico de cortes rápidos | `video-ensayo-perfil-biografico` | `references/De9yb6rMm2s/` |
+| `Dg3i1LDR2KE` | Zoom infinito y mosaico | `zoom-infinito-mosaico` | `references/Dg3i1LDR2KE/` |
+| `DgXVKKvx6mW` | Ensayo con titular gótico | `ensayo-cinematico-titular-gotico` | `references/DgXVKKvx6mW/` |
 
 Al añadir un estilo, agrega su fila aquí.
 
