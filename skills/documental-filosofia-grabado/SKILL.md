@@ -1,0 +1,94 @@
+---
+name: documental-filosofia-grabado
+description: Úsala para editar por código un mini-documental de filosofía o historia con grabados (título serif con manchas de tinta, foto convertida a grabado, espiral áurea, esculturas, fugas de luz, letras griegas doradas, emblema sobre grabado sepia y logo), en 16:9 o 9:16.
+---
+
+# Documental de filosofía con grabados
+
+Estilo medido cuadro a cuadro en un reel de referencia (15.2 s, 455 cuadros, 16:9, 29.97 fps) y rehecho completo con
+material de dominio público. Solo visual: no incluye voz ni música.
+
+**La idea**: 64 planos en 15 segundos. Casi todo es corte seco de 1 a 4 cuadros sobre tres fondos (blanco roto, negro y
+sepia), y cuatro planos largos dan el respiro: un grabado con etiqueta, una ventana de película, una escultura y el
+cierre con emblema. El dibujo a línea (grabado, espiral áurea) es el hilo que une esculturas, pinturas y fotos.
+
+## Reglas medidas
+
+1. **Ritmo**: duración mediana de plano 2 cuadros; 60 % de los planos dura ≤ 3 cuadros. Solo 4 planos pasan de 16 cuadros (18, 21, 60 y 121). Trabaja a 30 fps.
+2. **Sin fundidos**: todo es corte. La única transición es la fuga de luz de 2 cuadros; después del humo oscuro van 3 cuadros de blanco.
+3. **Blanco roto** `#fcf9fd`, crema `#fef7f2`, tinta `#0b0b0b`. Nunca blanco puro de fondo.
+4. **Título**: serif romana en mayúsculas, dos líneas, chico: 0.22 del ancho y 0.11 del alto, al centro. Abre grande en caja (1 cuadro), caja negra (1 cuadro) y se queda chico.
+5. **Manchas de tinta**: cambian por corte cada 3–4 cuadros, en bordes y esquinas; no se mueven ni se funden. Una salpicadura fuerte de 1–2 cuadros abre y cierra el tramo. Cierre con negativo-positivo-negativo-positivo (1-2-1-1 cuadros) a escala 1.3.
+6. **Espiral áurea**: línea de 0.0016–0.0022 de `u` en láminas; en la ráfaga ocupa x 0.06–0.96, y 0.03–0.97 y alterna línea fina oscura con línea blanca con halo (0.004). Aparece completa; cambia de estilo por corte.
+7. **Ráfaga de espiral**: 16 cuadros en 12 planos (2-1-2-1-2-2-1-1-1-1-1-1) con la espiral fija y el fondo cambiando.
+8. **Grabado encima de la escultura**: alto 0.30, patrón 1-0-1-1-0 y queda; se completa en ~9 cuadros.
+9. **Ventana de película**: 0.681 × 0.728 del cuadro sobre negro, borde duro.
+10. **Cierre**: fondo/negro alternando 9 cuadros; emblema de 0.365 de alto que sube de 0.3 a 1 de opacidad en 30 cuadros; subtítulo chico (0.04) en y 0.947 que entra en 4 cuadros; 20 cuadros de negro; logo que entra a 1.145 y se asienta en 15 cuadros, y sale parpadeando.
+
+`u = min(H, 1.15·W)`: los tamaños van en fracción de `u` y las posiciones en fracción del cuadro, así el mismo EDL sirve en 16:9 y 9:16.
+
+## Técnicas → escena
+
+| Técnica | Escena o parámetro | Claves principales |
+|---|---|---|
+| Título con manchas | `hf_titulo` | `lineas`, `tam`, `escala`, `caja`, `negativo`, `manchas` (semilla), `nivel` |
+| Foto → grabado sobre papel | `hf_lamina` `modo: "grabado"` | `src`, `alto`, `lineas`, `zona`, `asentar` |
+| Grabado real, hoja, lámina a cuadro | `hf_lamina` `modo: "tinta" \| "hoja" \| "lleno"` | `papel`, `dx`, `negativo`, `marca` |
+| Espiral áurea | `espiral` dentro de `hf_lamina`/`hf_plano`, o gráfico `hf_espiral` | `caja` o `alto`, `vertical`, `flipx`, `estilo`, `grosor`, `dibujo` |
+| Foto o video con look | `hf_plano` | `tono`, `zoom`, `foco`, `pasos`, `temblor`, `encaje`, `gain`, `sobre`, `desenfoque`, `rot` |
+| Etiqueta chica | `hf_plano` `etiqueta` | `texto`, `x`, `y`, `tam` |
+| Ventana sobre negro | `hf_plano` `ventana` | `w`, `h`, `cy` |
+| Grabado que se dibuja encima | `hf_plano` `grabado_encima` | `src`, `x`, `y`, `alto`, `desde`, `patron`, `dibujo` |
+| Fuga de luz | `hf_fuga` | `tipo`, `tinte`, `nivel`, `trazo` |
+| Letras doradas | `hf_letras` | `filas`, `alto`, `oro` |
+| Inscripción de piedra mezclada | `hf_plano` `inscripcion` | `desde`, `hasta`, `hasta_x`, `alpha` |
+| Emblema + subtítulo | `hf_emblema` | `src`, `tono`, `diam`, `parpadeo`, `alpha`, `subs`, `sub` |
+| Logo | `hf_logo` | `stops`, `escala`, `asienta`, `entra`, `parpadeo_fin`, `textos` |
+| Blanco / negro | `hf_liso` | `color` |
+| Manchas sobre cualquier plano | gráfico `hf_manchas` | `seed`, `cada`, `nivel` |
+
+Looks de `tono`: `bn_duro`, `bn_pintura`, `bn_negro`, `bn_suave`, `calido`, `sepia`, `oscuro`, `nube`, `cosmos`, `ailab`. Detalle y ejemplos de JSON en `references/escenas.md`; tabla de planos y medidas en `references/analisis.md`; motor en `references/EDL.md`.
+
+## Receta
+
+1. Copia `scripts/` a tu carpeta de trabajo. Requiere python3, opencv-python, numpy, pillow y ffmpeg.
+2. Reúne material de dominio público (The Met Open Access, NASA, archive.org) en `examples/<tu_video>/src/` y anótalo en `CREDITS.md`. Hacen falta: 1 busto o cabeza para convertir a grabado, 2–4 grabados reales, 4–6 esculturas, 2–3 pinturas, 1 clip de película, 1 foto de nubes o cielo y 1 grabado de ciudad o paisaje.
+3. Edita `scripts/examples/filosofia_grabado/build_edl.py`: cambia las rutas, el texto (`TIT`, `SUBS`, `ETIQUETA`) y los `foco`/`zoom` de cada foto. Conserva las duraciones.
+4. Genera y revisa cuadros sueltos antes de renderizar:
+   ```
+   cd scripts/examples/filosofia_grabado
+   python3 build_edl.py            # 16:9 -> edl.json      (--hd para 1920x1080)
+   python3 build_edl.py --ailab    # 9:16 -> edl_ailab.json
+   python3 ../../kit/proedit.py edl.json --still 185 cuadro.png
+   python3 ../../kit/proedit.py edl.json salida.mp4
+   ```
+   El render de 455 cuadros a 1280×720 tarda unos 25 s.
+5. Para adaptar a una voz, alarga los planos largos (grabado con etiqueta, ventana, escultura, emblema) y deja las ráfagas con sus cuadros.
+
+Notas de uso:
+- En `hf_plano` y `hf_emblema` el look se llama `tono`. No uses `look`, `hold` ni `step` en estas escenas.
+- Todas las escenas llevan `"clean": true` (el acabado del motor las ensuciaría).
+- `modo: "grabado"` y `grabado_encima` recortan el sujeto con GrabCut la primera vez y guardan la máscara en `.hf_cache/` junto al EDL. Funcionan con fotos de estudio de fondo liso; si el recorte falla, pon `recorte: false` y usa `zona`.
+- `encaje: "alto"` es para fotos verticales en cuadro horizontal: rellena los lados con la foto desenfocada.
+
+## QA
+
+- Cuenta los cortes: el tramo del título debe cambiar de manchas en los cuadros 3, 4, 8, 11, 15, 19 y 21.
+- El título se lee en el cuadro 2 y no se mueve entre manchas.
+- La espiral queda en el mismo lugar durante toda la ráfaga.
+- El grabado encima cae sobre la cabeza de la escultura (ajusta `x`, `y` con `--still`).
+- Ningún texto toca el borde; en 9:16 el subtítulo va en y ≤ 0.75.
+- Revisa que no queden desnudos completos a cuadro si la marca no los quiere: sube `zoom` y baja `foco` en esculturas y láminas.
+- Paridad lograda con el original: energía r 0.926 con desfase 0; luma 0.99 y contraste 1.09.
+
+## Versión AI Lab School
+
+`python3 build_edl.py --ailab` genera el 9:16 (720×1280, `--hd` para 1080×1920) con estas reglas:
+
+- Montserrat (Black en el título, Bold en subtítulo y marca); negro, blanco y naranja `#ff7a1a`.
+- Papel blanco `#ffffff`; la espiral luminosa, el emblema y el logo van en naranja.
+- El título en pantalla aparece solo en el gancho (cuadros 0–25).
+- Sin zooms repetidos: en vertical todos los `zoom` son fijos; el movimiento viene de los cortes y del temblor.
+- Subtítulo en y 0.72, dentro de la zona segura.
+- Cierre con la marca «AI LAB SCHOOL» y la llamada «Comenta IDEA y síguenos»; cambia la palabra clave por la del video.
+- Tema del texto: IA y aprendizaje, en español de México.
