@@ -10,8 +10,13 @@ reconstruido con paridad: mismos cuadros de entrada y salida, misma geometría, 
 
 **La idea**: una sola palabra grande, gris claro metálico, en el centro; cambia en seco con cada palabra hablada. Sobre el
 fondo oscuro se lee clara; donde pasa por encima del sujeto iluminado se oscurece y se tiñe, y el ojo lee «la persona va
-delante». **En el original no hay recorte de persona**: es el modo de fusión **Diferencia al 86 %**. La skill hace eso
+delante». **En el original no hay recorte de persona**: es el modo de fusión **Diferencia al 83.5 %**. La skill hace eso
 (fiel) y además el «detrás» de verdad con máscara MediaPipe (Versión AI Lab School).
+
+**v2 (dic 2026) — el texto igual al original.** Se volvió a medir la letra cuadro a cuadro y a 3×: ahora usa la grotesca
+tipo Helvetica Black del reel (**Overused Grotesk wght 900**, OFL), su degradado real (banda clara arriba, filo brillante
+abajo), el bisel oscuro de 2–3 px abajo y a la derecha, el borde blando, una textura lisa con pocas marcas y la regla de
+los acentos (la palabra con tilde baja 14 px). `"estilo": "original"` ya da la v2; la v1 sigue en `"estilo": "original_v1"`.
 
 ## Qué hay en la skill
 
@@ -19,6 +24,7 @@ delante». **En el original no hay recorte de persona**: es el modo de fusión *
 |---|---|
 | Motor de edición (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
 | Plugin | `scripts/kit/fx/pd_palabra_detras.py`: GFX/POST `pd_palabra`, escena `pd_plano` |
+| Tipografía del reel | `scripts/kit/fonts/pd/OverusedGrotesk-VF.ttf` (OFL 1.1, `OverusedGrotesk-OFL.txt`) |
 | Modelo de recorte | `scripts/models/selfie_segmenter.tflite` (si falta se baja solo) |
 | Ejemplo (fiel 16:9 y AI Lab 9:16) | `scripts/examples/palabra_detras/build_edl.py` |
 | Mediciones y fichas | `references/analisis.md`, `references/escenas.md`, `references/tiempos_palabras.txt` |
@@ -33,22 +39,26 @@ python3 build_edl.py ailab && python3 ../../kit/proedit.py edl_ailab.json ailab.
 
 ## Reglas medidas (no las cambies sin motivo)
 
-| Regla | Valor |
+| Regla | Valor (v2) |
 |---|---|
-| Palabras en pantalla | **1**, en MAYÚSCULAS con tildes; nunca dos a la vez |
-| Tipografía | grotesca negra → **Inter Black** (opsz 32, wght 900; OFL, ya en `kit/fonts`) |
-| Alto de mayúscula | **0.116 H** en 16:9, fijo para todas las palabras (no se ajusta al ancho); 0.052 H en 9:16 |
-| Posición | centro de la tinta x 0.500 · centro de la mayúscula **y 0.482** (tope 0.425, base 0.540) |
-| Tracking | +0.015 em · ancho máximo 0.94 W (si no cabe, se reduce) |
-| Fusión | **diferencia, opacidad 0.86**; capa #fffaff × degradado × textura → sobre negro #b6b1b4 (centro) y #d6d1d4 (bordes) |
-| Degradado vertical | borde 1.0 → 0.82 entre 28 % y 85 % de la mayúscula → 1.0 abajo |
-| Textura | rayones de 1–2 px, motas, 1–2 esquirlas en cuña; propia de cada palabra (no fija en pantalla) |
-| Sombra / resplandor | **ninguno** |
-| Entrada / salida | **corte seco** de 1 cuadro: sin fundido, escala, desenfoque ni movimiento |
+| Palabras en pantalla | **1**, en MAYÚSCULAS con tildes; nunca dos a la vez; no hay ningún otro texto en el reel |
+| Tipografía | grotesca negra tipo Helvetica Black (R de pata vertical, G con espolón, S de remates horizontales) → **Overused Grotesk wght 900** (OFL, `kit/fonts/pd/`). Ancho medido igual ±1 % (VINCULANTE 1138 px contra 1140) |
+| Alto de mayúscula | **0.116 H** (125 px a 1078) en 16:9, fijo para todas las palabras (no se ajusta al ancho); 0.052 H en 9:16 |
+| Posición | centro de la tinta x 0.500 · mayúscula de 457.5 a 582.6 px de 1078 → **y 0.4831** en el EDL |
+| Acentos | la palabra con tilde **baja 14 px** (0.39 de lo que sube el acento, `"centrado": "reel"`); el acento mide 27 px (0.82 del de la fuente, `"acento": 0.82`) |
+| Tracking | **−0.015 em** · ancho máximo 0.94 W (si no cabe, se reduce) |
+| Fusión | **diferencia, opacidad 0.835** (pendiente −0.67 de la luma del texto contra la del fondo); color `#dbd5d7` × perfil |
+| Degradado vertical (`"perfil": "reel"`) | 1.13 en el borde → **1.17 al 4 %** → 1.06 al 14 % → **1.0 meseta** (20–55 %) → 0.97 al 70–78 % → 1.09 al 90 % → **1.30 en el filo de abajo**; sobre negro: 203 / 174 / 168 / 228 de luma. El acento toma el valor de arriba (sale claro) |
+| Bisel | filo **oscuro de 2–3 px** en los bordes que miran abajo (−27 % a 2 px) y a la derecha (−12 %), salvo en la línea base; arriba e izquierda solo antialias |
+| Borde | blando, 0.6 px (a 1 px del borde 121 de 174; a 2 px 168) |
+| Textura (`"textura_tipo": "reel"`) | lisa: vetas verticales suaves, manchas amplias ±2 %, rayones cortos de 1 px (3 de 10 con filo claro), muescas gruesas cortas, motas; ≈ **1.1 %** de la letra 25+ más oscura. Fija para cada palabra, distinta entre palabras |
+| Sombra / resplandor | **ninguno** (el anillo de 4–14 px fuera de la letra tiene la luma del fondo) |
+| Entrada / salida | **corte seco** de 1 cuadro: la luma del primer cuadro es la del cuadro medio; sin fundido, escala, desenfoque ni movimiento |
 | Ritmo | lo dicta la voz: media 0.36 s por palabra, 2.77 palabras/s con voz; 1–3 letras ≈ 5 cuadros, ≥ 7 letras ≈ 17 |
 | Pausas | sin texto mientras no hay voz (huecos de 4–71 cuadros) |
 | Cámara | fija en pantalla: **no** sigue el movimiento de cámara |
 | Cortes | la palabra **cruza los cortes**; cambia con la voz, no con el montaje |
+| Delante / detrás | ninguna palabra va delante de verdad ni detrás de verdad: todo lo claro (piel, sudadera, mancuerna, piso iluminado) la oscurece por la fusión |
 | Material | fondo oscuro + sujeto claro al centro, a la altura de la palabra (cabeza/hombros). Si el material es claro: escena `pd_plano` (`fondo` 0.3, `sujeto` 1.2) |
 
 ## Técnicas → función / EDL
@@ -56,12 +66,13 @@ python3 build_edl.py ailab && python3 ../../kit/proedit.py edl_ailab.json ailab.
 | Técnica | EDL |
 |---|---|
 | Palabra por golpe sincronizada a la voz | gfx global `{"type": "pd_palabra", "start": 0, "dur": TOTAL, "palabras_json": "palabras.json"}` |
-| «Detrás» por fusión (fiel) | `"estilo": "original"` (por defecto): `"fusion": "diferencia", "opacidad": 0.86` |
+| «Detrás» por fusión (fiel, v2) | `"estilo": "original"` (por defecto, alias `"reel"`): `"fusion": "diferencia", "opacidad": 0.835` y todo lo de la tabla de arriba |
+| Render anterior a dic 2026 | `"estilo": "original_v1"` (Inter Black, opacidad 0.86, rayones) |
 | Detrás de verdad (máscara) | `"detras": "persona"` (todas) o `"cercana"` (solo la mancha más grande); `"mascara": {"umbral": .5, "rampa": .25, "suaviza": .004, "dilata": 0}`; `"max_tapado": 0.3` |
 | Palabra clave en color | `"claves": ["agentes"]`, `"color_clave": "#ff7a1a"`, o `"clave": true` / `"color"` en la palabra |
 | Fondo oscuro, sujeto con luz | plano `{"scene": "pd_plano", "src": ..., "fondo": .3, "sujeto": 1.2, "look": {...}}` |
 | Solo en un plano | `"post": [{"type": "pd_palabra", "palabras": [...]}]` (tiempos en segundos del video completo) |
-| Otros ajustes | `fuente` (`inter_black`, `montserrat_black`, `montserrat_extrabold` o ruta .ttf), `alto`, `x`, `y`, `tracking`, `ancho_max`, `color`, `perfil` (`metal`/`plano`/lista), `textura` 0–1.5, `une_huecos` (s), `adelanto` (s), `desde` (cuadros) |
+| Otros ajustes | `fuente` (`overused_black`, `inter_black`, `montserrat_black`, `montserrat_extrabold` o ruta .ttf), `alto`, `x`, `y`, `centrado` (`reel`/`mayuscula`/`tinta`), `centrado_peso`, `acento`, `tracking`, `ancho_max`, `color`, `perfil` (`reel`/`metal`/`plano`/lista), `textura` 0–1.5, `textura_tipo` (`reel`/`rayones`), `suavizado` (px), `bisel` (`{"dx","dy","fuerza","blur"}` o `null`), `une_huecos` (s), `adelanto` (s), `desde` (cuadros) |
 
 ### Entrada de palabras
 
@@ -87,7 +98,8 @@ original no tiene) y deja que las pausas largas queden sin texto.
 ## Control de calidad
 
 - [ ] La palabra cambia en el cuadro en que empieza la palabra hablada (±1 cuadro) y desaparece en las pausas.
-- [ ] Alto de mayúscula 0.116 H (16:9): una palabra de 6 letras mide ≈ 0.37–0.38 W de ancho.
+- [ ] Alto de mayúscula 0.116 H (16:9): una palabra de 6 letras mide ≈ 0.38 W de ancho; con tilde, la mayúscula baja 14 px (a 1080).
+- [ ] Sobre negro: banda clara arriba, filo brillante abajo, bisel oscuro abajo/derecha; pocas marcas, sin vetas que se vean de lejos.
 - [ ] Sobre el sujeto claro la palabra se oscurece (fiel) o queda detrás (AI Lab), pero siempre se lee.
 - [ ] Sin fundidos, sin zoom, sin sombra; la palabra no se mueve con la cámara.
 - [ ] Ninguna palabra pasa de 0.94 W (16:9) / 0.86–0.9 W (9:16).
@@ -111,8 +123,22 @@ original no tiene) y deja que las pausas largas queden sin texto.
  "claves": ["agentes", "IA"], "une_huecos": 0.25}
 ```
 
+## Paridad v2 con el original (detalle en `references/analisis.md` §7)
+
+| Técnica | Estado |
+|---|---|
+| Una palabra centrada que cambia con la voz, corte seco, fija en pantalla, cruza cortes | IGUAL |
+| Fusión diferencia («detrás» del sujeto claro) | IGUAL (0.835 medido con 17 pares de cuadros) |
+| Forma de la letra (R, G, S, C, M), grosor, ancho de palabra | IGUAL a la vista (anchos ±1.5 %) — es otra fuente libre, no la comercial |
+| Tamaño, posición, tracking, bajada por acento | IGUAL (±0.1 px en la mayúscula; tilde baja 14 px) |
+| Degradado (banda clara arriba, filo brillante abajo), color, borde blando, bisel | IGUAL (±3 de luma por fila) |
+| Textura | CASI: mismo carácter (lisa, pocas marcas), patrón procedural |
+| `measure look` en la banda del texto | same_look true (luma 1.10, contraste 0.98) |
+
 ## Límites conocidos
 
-- La tipografía del original es comercial; Inter Black es la libre más parecida (IoU 0.85–0.89). Su R tiene la pata diagonal.
-- La textura es procedural: mismo carácter, no el mismo patrón.
+- La tipografía del original es comercial (tipo Helvetica Black); Overused Grotesk Black es la libre más parecida
+  (IoU 0.78 contra 0.75 de Inter Black en 8 palabras con el mismo método; 0.89–0.92 en las palabras de fondo limpio).
+- La textura es procedural: mismo carácter (lisa, pocas marcas), no el mismo patrón. Parte de las vetas y rayas que se
+  ven en el original son el fondo asomando por la fusión diferencia, y eso sale solo con tu material.
 - La máscara MediaPipe es de persona: objetos (barras, mancuernas) no van delante. Para eso basta la fusión diferencia.
