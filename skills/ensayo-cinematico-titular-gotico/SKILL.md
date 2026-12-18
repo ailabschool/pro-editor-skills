@@ -1,0 +1,123 @@
+---
+name: ensayo-cinematico-titular-gotico
+description: Úsala para editar por código un ensayo cinematográfico vertical oscuro con titulares apilados que llenan el ancho (sans condensada crema + palabra gótica roja, renglón por renglón), subtítulo mono amarillo, pantalla VHS, foto redondeada, palabra serif sola y sello circular que gira.
+---
+
+# Ensayo cinematográfico con titular gótico
+
+Técnica medida cuadro por cuadro en el reel de Instagram DgXVKKvx6mW (78.9 s, 1080×1920, 29.97 fps) y reconstruida con
+el motor `proedit` + el plugin `eg_ensayo_gotico`. Es solo la TÉCNICA visual: el tema, el texto, el sello y el material
+son tuyos. La reconstrucción de 24 s mide en HyperFrames `energy r 0.799`, desfase 0 s, `same_look: true`
+(luma ×1.05, contraste ×0.99, saturación ×1.05). Sin voz ni música: van aparte.
+
+Archivos: `scripts/kit/proedit.py` (motor), `scripts/kit/fx/eg_ensayo_gotico.py` (plugin),
+`scripts/examples/ensayo_gotico/` (ejemplo con material de dominio público), `references/analisis.md` (mediciones y
+paridad), `references/escenas.md` (ficha por técnica), `references/EDL.md` (formato del EDL).
+
+Parecida pero distinta: `edit-motivacional-palabra-gotica` (una sola palabra gótica blanca gigante y subtítulo sans
+negrita). Aquí la gótica va **dentro de un titular apilado**, en rojo, y el subtítulo es de máquina de escribir.
+
+## Reglas medidas (no las cambies sin motivo)
+
+1. **Corte seco siempre.** 1.7 cortes por segundo. Planos de 14–30 cuadros (0.47–1 s). Ráfagas de 4–5 planos de
+   2 cuadros. Los únicos planos largos son los que llevan titular (2 s y 7 s).
+2. **Oscuro y frío con luces cálidas.** Luma media 62/255, saturación 0.38. Sombras verde-azul, altas luces crema.
+   Grano visible (`finish.grain` 0.06), viñeta suave, saturación del acabado 0.6, contraste 1.22.
+3. **Titular apilado.** Bloque de 2–5 renglones; **cada renglón llena el ancho del bloque**.
+   - Apertura: x 0.139–0.862, tope y 0.13; renglones sans de **alto fijo 0.092** (se estiran a lo ancho).
+   - Bloques interiores: x 0.059–0.939; renglones a **escala uniforme** (menos letras = renglón más alto: 9 letras
+     0.113 del alto, 7 letras 0.146). Tope y 0.125 con 4 renglones, 0.219 con 3, 0.30 con 2.
+   - Separación entre renglones 0.012–0.016 del alto.
+   - Sans condensada en MAYÚSCULAS, crema **#c4bcb1** con borde comido (nunca blanco puro).
+   - **Una palabra gótica roja #97140f por bloque**, en minúsculas o con inicial mayúscula. Es la palabra que carga
+     el sentido y suele cerrar el bloque. Puede compartir renglón con una palabra sans chica (escala 0.34–0.42).
+   - Comillas y punto final en crema, chicos, pegados a la gótica.
+4. **Entrada del titular: renglón por renglón, por corte.** Los 2 primeros cuadros de cada renglón salen dobles
+   (dos copias desplazadas ±0.012 del ancho). Sin fundido ni escala. Un renglón cada 6–26 cuadros; el bloque queda
+   completo 20–40 cuadros y se reemplaza por corte. Apertura medida: renglones en los cuadros 0, 17, 23, 40, 54; fin 62.
+5. **Mientras hay titular no hay subtítulo**, y el plano de abajo no cambia.
+6. **Subtítulo.** Mono negrita (Courier Prime), amarillo pálido **#e6dba3**, tamaño 0.0266 del alto, un renglón
+   centrado en **y 0.821**, máximo 0.75 del ancho. Frase por frase (2–5 palabras), 0.6–1.5 s cada una, por corte.
+   Cruza los cortes; puede haber 10–45 cuadros vacíos entre frases.
+7. **Golpes entre bloques** (uno cada 5–10 s, nunca en cada corte): fuga de luz de 4–15 cuadros, rayas de cinta de
+   5–7 cuadros, **pantalla VHS de 9 cuadros** (negro #121011, texto que desborda el ancho en y 0.711, barra de guiones
+   con bloque en y 0.869), 3 cuadros de estática, nota manuscrita de 2–3 cuadros.
+8. **Foto redondeada sobre negro**: caja x 0.093–0.906, y 0.283–0.705, radio 0.04 del ancho, 2–3 s, con subtítulo.
+9. **Palabra serif sola**: blanca, mayúsculas con punto, ancho 0.47, y 0.374, 14 cuadros, sobre blanco y negro.
+10. **Sello**: centro (0.5, 0.4266), radio 0.355 del ancho. Entra por corte a tamaño final; **solo gira el aro de
+    texto** (−0.25° por cuadro). Queda fijo 4–6 s mientras abajo cambian planos de 7–8 cuadros. En 1 de cada 3 planos,
+    un barrido rojo plano (franja, zigzag, disco o banda diagonal) que respeta las siluetas oscuras.
+
+## Técnicas → función
+
+| Técnica | Tipo | Nombre | Parámetros clave |
+|---|---|---|---|
+| Titular apilado | GFX global | `eg_titular` | `x0`, `x1`, `y`, `gap`, `color`, `rojo`, `rugoso`, `rows: [{f, h, sp, segs: [{t, font, s, va, f, color}]}]` |
+| Subtítulo mono | GFX global | `eg_sub` | `text`, `start`, `dur`, `y` .821, `size` .0266, `color`, `font` |
+| Palabra sola (serif / gótica curva) | GFX | `eg_palabra` | `text`, `font` (`serif`, `got`, `sans`), `w`, `x`, `y`, `rz`, `arco` |
+| Sello que gira | GFX global | `eg_sello` | `text` (se reparte en 360°), `centro`, `marca` (`subrayado`, `estrella`), `r`, `vel`, `color` |
+| Pantalla VHS | escena | `eg_vhs` | `text`, `w` (>1 desborda), `y`, `y_barra`, `bloque` |
+| Foto redondeada | escena | `eg_foto` | `img`, `caja`, `radio`, `look_img`, `cam_img` |
+| Nota manuscrita | escena | `eg_nota` | `lineas`, `papel` |
+| Fuga / blanco / rayas | escena | `eg_fuga` | `cuadros`: `naranja rojo ambar miel rosa hielo verde lila azul blanco negro rayas` |
+| Barrido rojo | POST | `eg_rojo` | `forma` (`banda`, `zigzag`, `disco`, `franja`), `pos`, `ang`, `ancho`, `umbral`, `color` |
+| Derrame de píxeles | POST | `eg_derrame` | `y0`, `start`, `crece` |
+| Estática | POST | `eg_estatica` | `mezcla`, `on` |
+| Look por plano | motor | `"look": {"stops": […]}` | paradas en `build_edl.py` (FRIO, NOCHE, TEAL1–3, MONO…) |
+
+En `segs`, `font` es `sans` (Bebas Neue), `anton` (más pesada), `got` (UnifrakturCook), `black` (Montserrat) o la ruta
+a un `.ttf`. `h` en el renglón fija su alto y estira a lo ancho; sin `h`, escala uniforme. `f` es el cuadro de entrada
+relativo al inicio del gráfico. El titular va **sin** `over_finish` (recibe grano y queda crema); el subtítulo, el sello
+y la palabra serif van con `"over_finish": true`. Los POST de imagen llevan `"pre": true` para no tocar el texto.
+
+## Receta
+
+1. **Guion**: una tesis de apertura en 4–5 renglones cortos (2–3 palabras cada uno) con 2 palabras góticas; a media
+   pieza, un razonamiento en 3–4 bloques (premisa → «entonces…» → remate) con una gótica por bloque; 10–20 frases
+   de subtítulo de 2–5 palabras; una palabra sola; el texto del sello (30–36 caracteres con « · » de separador).
+   Evita acentos en la palabra gótica si tu fuente no los trae bien; revisa el still.
+2. **Material**: 30–40 planos oscuros (noche con luces, niebla, mar, arquitectura, cielos) y 10–15 fotos para la
+   ráfaga del sello. Solo dominio público o con licencia; sin marcas ni caras reconocibles. Anótalo en `CREDITS.md`.
+3. **EDL**: copia `scripts/examples/ensayo_gotico/build_edl.py`. Estructura que funciona: titular de apertura (2 s) →
+   planos con subtítulo → fuga + ráfaga con palabra gótica blanca → plano largo con 3–4 bloques de titular →
+   ráfaga + rayas + VHS → planos con subtítulo (derrame, foto redondeada) → blanco y negro con palabra serif →
+   sello sobre ráfaga de 7–8 cuadros → negro.
+4. **Tiempos**: con voz, pon cada renglón del titular en el cuadro en que se dice su primera palabra; sin voz, usa
+   los tiempos medidos. El helper `m(ref)` del ejemplo pasa cuadros de la referencia a cuadros propios.
+5. **Stills**: `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 58 f.png`. Revisa cada bloque
+   completo, la pantalla VHS, la foto, la palabra serif y el sello. Ajusta `fx.gain` de cada plano.
+6. **Render**: `python3 ../../kit/proedit.py edl.json salida.mp4` (≈4.5 cuadros por segundo en 2 núcleos).
+
+## QA
+
+- Todos los renglones de un bloque miden el mismo ancho (±3 px) y empiezan en `x0`.
+- Cada renglón aparece en su cuadro y no se mueve después del segundo cuadro; ningún fundido.
+- Una sola palabra gótica por bloque, legible a tamaño de celular; el rojo se distingue del fondo (si el plano es
+  cálido, baja `fx.gain` o cambia el look).
+- Sin subtítulo durante el titular; subtítulo en un renglón, a y 0.821, dentro de 0.75 del ancho.
+- El texto de la pantalla VHS desborda por ambos lados; la barra de guiones cruza todo el ancho.
+- El sello no cambia de tamaño ni de lugar; solo gira su texto. Se lee sobre todos los planos de abajo.
+- HyperFrames contra tu referencia: `energy r` ≥ 0.75 con desfase 0 y `same_look: true`.
+- Créditos completos y ningún fotograma, texto, sello o persona de la referencia.
+
+## Límites conocidos
+
+- Bebas Neue, Anton y UnifrakturCook son libres y parecidas a las del reel, no las mismas.
+- La textura de tinta, las fugas, las rayas, la nota y el barrido rojo son generados: tienen color, orden y duración
+  medidos, pero no el polvo de una película real; en el original el rojo es color aislado del propio plano.
+- El movimiento interno (desenfoques, destellos de lente) depende del material; con archivo quieto usa `cam` con
+  empuje lento y `fx.mblur` en uno que otro plano.
+
+## Versión AI Lab School
+
+`python3 build_edl.py --ailab` genera `edl_ailab.json`:
+
+- Titular en **Montserrat Black blanco** con la palabra clave gótica en **naranja #ff7a1a**, sobre plano oscuro (negro).
+  Va con `over_finish` y sin textura para que el blanco y el naranja queden puros; sin `h` (Montserrat no se estira).
+- **Título en pantalla solo en el gancho** (el titular de apertura). Los bloques interiores pasan al subtítulo con
+  los mismos tiempos.
+- Subtítulo en **Montserrat SemiBold blanco**, tamaño 0.0245, a y 0.821.
+- Sello y barridos en naranja #ff7a1a; texto del sello «AI LAB SCHOOL · APRENDE IA · ».
+- Sin zooms repetidos: los planos llevan a lo mucho un empuje lento (1.00 → 1.05); el ritmo lo dan los cortes.
+- Cierre con CTA de comentar y seguir sobre el sello: «Comenta «IA» y síguenos» (Montserrat Bold, 2 s).
+- Texto propio sobre aprender IA y miedo al cambio, sin contenido religioso ni político; material de dominio público.
