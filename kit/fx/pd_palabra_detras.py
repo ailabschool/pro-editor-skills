@@ -1,12 +1,17 @@
 """pd_ · Palabra detrás: UNA palabra en mayúsculas al centro que cambia con cada palabra de la voz (ref. DgqYwEnh0Mt).
 
-Lo que se midió en el original (references/DgqYwEnh0Mt/analisis.md):
-  · No hay máscara de persona. El «detrás» es una ilusión del modo de fusión DIFERENCIA al 86 %: sobre fondo oscuro la
-    palabra sale gris claro (luma ≈ 170–210); sobre la piel, la camiseta blanca o la sudadera clara se oscurece hasta
-    ≈ 75 y se tiñe del complementario (oliva, caqui) — el sujeto parece tapar la palabra, pero la letra sigue ahí.
-  · Grotesca negra (Inter Black, opsz 32, la libre más parecida), alto de mayúscula 0.116 del alto, centro (0.500, 0.482),
-    tracking +0.015 em, tamaño fijo para todas las palabras. Relleno con degradado vertical (bordes 1.0, centro 0.82) y
-    textura de rayones y esquirlas propia de cada palabra. Sin sombra ni resplandor.
+Lo que se midió en el original (references/DgqYwEnh0Mt/analisis.md, v2 de dic 2026):
+  · No hay máscara de persona. El «detrás» es una ilusión del modo de fusión DIFERENCIA al 83.5 % (pendiente −0.67 de
+    la luma del texto contra la del fondo): sobre negro la palabra sale gris claro (≈ 174); sobre la piel, la camiseta
+    blanca o la sudadera clara se oscurece hasta ≈ 75 y se tiñe del complementario — parece que el sujeto la tapa.
+  · Grotesca tipo Helvetica Black: Overused Grotesk wght 900 (OFL, kit/fonts/pd/), R de pata vertical, G con espolón.
+    Alto de mayúscula 0.116 del alto (125 px a 1078), tracking −0.015 em, tamaño fijo; centro x 0.500; mayúscula de
+    457.5 a 582.6 px (centro y 0.4824). Si la palabra lleva acento, el bloque baja 14 px (0.39 de lo que sube el
+    acento) y el acento mide 27 px (0.82 del de la fuente).
+  · Relleno: degradado del reel (banda clara arriba 1.16, meseta 1.0, valle 0.97 al 70 %, filo brillante abajo 1.30),
+    color #dbd5d7 × perfil, bisel oscuro de 2–3 px en los bordes que miran abajo y a la derecha (no en la base), borde blando de
+    ≈ 0.6 px, textura lisa (vetas verticales suaves, manchas amplias, rayones cortos, muescas y motas; ≈ 1.1 % de la
+    letra 25 de luma más oscura). Sin sombra ni resplandor.
   · Corte seco: aparece y desaparece en 1 cuadro, sin fundido, escala ni desenfoque. Fija en pantalla (no sigue a la
     cámara) y cruza los cortes de plano: cambia con la voz, no con el montaje.
 
@@ -18,13 +23,16 @@ Registros
 GFX (EDL)
   {"type": "pd_palabra", "start": 0, "dur": N,
    "palabras": [{"w": "hola", "s": 0.00, "e": 0.32}, ...]  |  "palabras_json": "palabras.json",   # faster-whisper
-   "estilo": "original" | "ailab",           # preajuste (todo lo de abajo lo pisa)
-   "fuente": "inter_black" | "montserrat_black" | "montserrat_extrabold" | ruta.ttf,
-   "alto": 0.116, "x": 0.5, "y": 0.482,       # alto de mayúscula y centro de la mayúscula, fracción del cuadro
-   "tracking": 0.01, "ancho_max": 0.94,       # em; si la palabra no cabe se reduce
-   "color": "#fffaff", "perfil": "metal" | null,   # color del borde y degradado vertical medido
-   "fusion": "diferencia" | "normal" | "exclusion", "opacidad": 0.86,
-   "textura": 1.0,                            # rayones y esquirlas (0 = limpia)
+   "estilo": "original" (= "reel", medido v2) | "original_v1" (render anterior a dic 2026) | "ailab",
+   "fuente": "overused_black" | "inter_black" | "montserrat_black" | "montserrat_extrabold" | ruta.ttf,
+   "alto": 0.116, "x": 0.5, "y": 0.4831,      # alto de mayúscula y centro, fracción del cuadro
+   "centrado": "reel" | "mayuscula" | "tinta", "centrado_peso": 0.39, "acento": 0.82,
+   "tracking": -0.015, "ancho_max": 0.94,     # em; si la palabra no cabe se reduce
+   "color": "#dbd5d7", "perfil": "reel" | "metal" | "plano" | [[t, k], ...],
+   "fusion": "diferencia" | "normal" | "exclusion", "opacidad": 0.835,
+   "textura": 1.0, "textura_tipo": "reel" | "rayones",   # 0 = limpia
+   "suavizado": 0.6,                          # px de borde blando (a 125 px de mayúscula)
+   "bisel": {"dx": 1.5, "dy": 2.4, "fuerza": 0.30, "blur": 0.6} | null,
    "detras": false | "persona" | "cercana",   # máscara MediaPipe: todas las personas o solo la más grande
    "mascara": {"umbral": 0.5, "rampa": 0.25, "suaviza": 0.004, "dilata": 0.0},
    "max_tapado": 1.0,                         # fracción máxima de la tinta que el sujeto puede tapar (ailab: 0.3)
@@ -49,16 +57,35 @@ SEG_URL = "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfi
 # ----------------------------------------------------------------------------- valores medidos
 # luma del relleno sobre negro por altura de la mayúscula (0 = arriba, 1 = línea base), relativa al borde (≈ 212/255)
 PERFILES = {"metal": [[0, 1.0], [.05, .92], [.12, .89], [.20, .845], [.28, .82], [.85, .82], [.90, .88], [.95, .94], [1, 1.0]],
-            "plano": [[0, 1.0], [1, 1.0]]}
+            "plano": [[0, 1.0], [1, 1.0]],
+            # v2 (dic 2026): medido fila por fila sobre negro, relativo a la meseta (1.0 = luma 174 con la fusión al 83.5 %).
+            # Banda clara arriba (2–6 % del alto), meseta, valle leve al 66–80 % y filo brillante abajo (≈ 228 de luma).
+            # Fuera de la mayúscula (acentos, Ñ) se usa el valor del borde más cercano: el acento sale claro como arriba.
+            "reel": [[0, 1.13], [.016, 1.16], [.04, 1.17], [.065, 1.14], [.08, 1.12], [.10, 1.10], [.12, 1.08],
+                     [.137, 1.06], [.16, 1.033], [.18, 1.012], [.20, 1.0], [.26, .99], [.55, 1.0], [.62, .985],
+                     [.70, .968], [.78, .968], [.81, .985], [.84, 1.022], [.87, 1.056], [.90, 1.089], [.935, 1.122],
+                     [.97, 1.167], [.984, 1.244], [.992, 1.30], [1, 1.25]]}
+_V2 = {"fuente": "overused_black", "alto": .116, "x": .5, "y": .4831, "tracking": -.015, "ancho_max": .94,
+       "centrado": "reel", "acento": .82, "color": "#dbd5d7", "perfil": "reel", "fusion": "diferencia", "opacidad": .835,
+       "textura": 1.0, "textura_tipo": "reel", "suavizado": .6,
+       "bisel": {"dx": 1.5, "dy": 2.4, "fuerza": .30, "blur": .6},
+       "detras": False, "color_clave": None}
 ESTILOS = {
-    "original": {"fuente": "inter_black", "alto": .116, "x": .5, "y": .482, "tracking": .015, "ancho_max": .94,
-                 "color": "#fffaff", "perfil": "metal", "fusion": "diferencia", "opacidad": .86, "textura": 1.0,
-                 "detras": False, "color_clave": None},
+    # «original» = el reel medido (v2, dic 2026). Mismo nombre que antes: las EDL que ya lo usan ganan la paridad nueva.
+    "original": dict(_V2),
+    "reel": dict(_V2),
+    # v1 tal cual (Inter Black, opacidad .86, rayones): para rehacer exactamente un render anterior
+    "original_v1": {"fuente": "inter_black", "alto": .116, "x": .5, "y": .482, "tracking": .015, "ancho_max": .94,
+                    "centrado": "mayuscula", "color": "#fffaff", "perfil": "metal", "fusion": "diferencia",
+                    "opacidad": .86, "textura": 1.0, "textura_tipo": "rayones", "suavizado": 0, "bisel": None,
+                    "detras": False, "color_clave": None},
     "ailab":    {"fuente": "montserrat_black", "alto": .105, "x": .5, "y": .47, "tracking": -.01, "ancho_max": .9,
-                 "color": "#ffffff", "perfil": "plano", "fusion": "normal", "opacidad": 1.0, "textura": 0.0,
+                 "centrado": "mayuscula", "color": "#ffffff", "perfil": "plano", "fusion": "normal", "opacidad": 1.0,
+                 "textura": 0.0, "textura_tipo": "rayones", "suavizado": 0, "bisel": None,
                  "detras": "cercana", "color_clave": "#ff7a1a", "max_tapado": .3},
 }
-VERTICAL = {"original": {"alto": .052, "y": .45, "ancho_max": .9}, "ailab": {"alto": .058, "y": .30, "ancho_max": .86}}
+VERTICAL = {"original": {"alto": .052, "y": .45, "ancho_max": .9}, "reel": {"alto": .052, "y": .45, "ancho_max": .9},
+            "original_v1": {"alto": .052, "y": .45, "ancho_max": .9}, "ailab": {"alto": .058, "y": .30, "ancho_max": .86}}
 
 def _hex(h):
     h = h.lstrip("#")
@@ -121,6 +148,9 @@ def _fuente(nombre, px):
     n = str(nombre)
     if n.lower().endswith((".ttf", ".otf")):
         ft = ImageFont.truetype(n if os.path.isabs(n) else os.path.join(_FONTS, n), px)
+    elif n in ("overused_black", "overused"):                  # grotesca tipo Helvetica Black (OFL), la del reel
+        ft = ImageFont.truetype(os.path.join(_FONTS, "pd", "OverusedGrotesk-VF.ttf"), px)
+        ft.set_variation_by_axes([900])                          # wght 900
     elif n == "inter_black":
         ft = ImageFont.truetype(os.path.join(_FONTS, "Inter-var.ttf"), px)
         ft.set_variation_by_axes([32, 900])                      # opsz 32, wght 900
@@ -144,7 +174,8 @@ def _cap_ratio(nombre):
 _capa_cache = {}
 def capa(word, P, W, H):
     """(alfa uint8, x0, y0, cap_top_local, cap_px) de la palabra ya a tamaño final y en su sitio."""
-    k = (word, P["fuente"], P["alto"], P["x"], P["y"], P["tracking"], P["ancho_max"], W, H)
+    k = (word, P["fuente"], P["alto"], P["x"], P["y"], P["tracking"], P["ancho_max"], P.get("centrado"),
+         P.get("centrado_peso"), P.get("acento", 1.0), P.get("suavizado", 0), W, H)
     if k in _capa_cache:
         return _capa_cache[k]
     cap = P["alto"] * H
@@ -168,6 +199,20 @@ def capa(word, P, W, H):
     a = np.asarray(im)
     hb = ft.getbbox("H")
     cap_top, cap_px = pad + hb[1], hb[3] - hb[1]
+    f_ac = P.get("acento", 1.0)
+    if f_ac != 1.0:                                           # acentos más bajos (medido: 27 px sobre 125 de mayúscula)
+        filas = np.where(a[:cap_top].max(1) > 6)[0]
+        if len(filas):
+            vac = [r for r in range(filas.min(), cap_top) if a[r].max() <= 6]
+            if vac:
+                r = max(vac)                                  # última fila vacía entre el acento y la mayúscula
+                t0 = filas.min()
+                blk = a[t0:r]
+                if blk.shape[0] > 2:
+                    nh = max(int(round(blk.shape[0] * f_ac)), 1)
+                    a = a.copy()
+                    a[t0:r] = 0
+                    a[r - nh:r] = cv2.resize(blk, (blk.shape[1], nh), interpolation=cv2.INTER_AREA)
     ys, xs = np.where(a > 6)
     if len(xs) == 0:
         r = (np.zeros((1, 1), np.uint8), 0, 0, 0, 1)
@@ -175,8 +220,23 @@ def capa(word, P, W, H):
         y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
         a = a[y0:y1, x0:x1].copy()
         gx = int(round(P["x"] * W - (x1 - x0) / 2))            # centro de la TINTA en x (medido 0.4997)
-        gy = int(round(P["y"] * H - cap_px / 2 - (cap_top - y0)))   # centro de la MAYÚSCULA en y
-        r = (a, gx, gy, cap_top - y0, cap_px)
+        ct = cap_top - y0
+        modo_c = P.get("centrado", "mayuscula")
+        if modo_c == "tinta":                                  # centro de la tinta completa (acentos incluidos)
+            gy = int(round(P["y"] * H - (y1 - y0) / 2))
+        elif modo_c == "reel":                                 # v2 medido: el bloque baja 0.39 de lo que sube el acento
+            arriba = ct if ct > .06 * cap_px else 0            # (acento de 36 px → la mayúscula baja 14 px)
+            abajo = (y1 - y0) - (ct + cap_px)
+            abajo = abajo if abajo > .06 * cap_px else 0
+            gy = int(round(P["y"] * H - cap_px / 2 - ct + P.get("centrado_peso", .39) * (arriba - abajo)))
+        else:                                                  # v1: centro de la MAYÚSCULA en y
+            gy = int(round(P["y"] * H - cap_px / 2 - ct))
+        sv = P.get("suavizado", 0) * cap_px / 125.0            # borde blando medido: 1 px → 121/174, 2 px → 168/174
+        if sv > 0:
+            pd_ = int(np.ceil(sv * 3)) + 1
+            a = cv2.GaussianBlur(np.pad(a, pd_), (0, 0), sv)
+            gx, gy = gx - pd_, gy - pd_
+        r = (a, gx, gy, ct + (pd_ if sv > 0 else 0), cap_px)
     _capa_cache[k] = r
     return r
 
@@ -234,6 +294,108 @@ def textura(h, w, cap_px, semilla, fuerza=1.0):
     m = cv2.GaussianBlur(m, (0, 0), .6 * max(s, .5))
     _tex_cache[k] = m
     return m
+
+def _blur1d(v, sig):
+    return cv2.GaussianBlur(v.reshape(1, -1).astype(np.float32), (0, 0), max(sig, .3)).ravel()
+
+def _norm(v):
+    sd = float(v.std())
+    return (v - float(v.mean())) / sd if sd > 1e-6 else v * 0
+
+def textura_reel(h, w, cap_px, semilla, fuerza=1.0):
+    """Textura v2 medida en el reel (multiplicador float32, 1 = intacto), fija para cada palabra:
+    · relleno liso y suave: vetas verticales de cepillado apenas visibles y manchas amplias (±2 %);
+    · rayones finos y cortos de 1 px (algunos largos en diagonal, 3 de cada 10 con su filo claro al lado),
+      muescas cortas y gruesas, motas y alguna abolladura: ≈ 1.1 % de la letra queda 25+ de luma más oscura;
+    · a veces una esquirla clara en cuña."""
+    k = ("reel", h, w, cap_px, semilla, fuerza)
+    if k in _tex_cache:
+        return _tex_cache[k]
+    rng = np.random.default_rng(semilla)
+    m = np.ones((h, w), np.float32)
+    if fuerza <= 0:
+        _tex_cache[k] = m
+        return m
+    s = cap_px / 125.0
+    # 1) vetas verticales (cepillado) suaves: se ven solo de cerca
+    col = .7 * _norm(_blur1d(rng.normal(size=w), 2.0 * s)) + .7 * _norm(_blur1d(rng.normal(size=w), 8 * s))
+    col = _norm(col) * .016 * fuerza
+    low = _norm(cv2.GaussianBlur(rng.normal(size=(h, w)).astype(np.float32), (0, 0), .3 * cap_px))
+    m += col[None, :] * np.clip(1 + .35 * low, .3, 1.7)
+    # 2) manchas amplias y suaves
+    bl = _norm(cv2.GaussianBlur(rng.normal(size=(h, w)).astype(np.float32), (0, 0), .08 * cap_px))
+    bl2 = _norm(cv2.GaussianBlur(rng.normal(size=(h, w)).astype(np.float32), (0, 0), .2 * cap_px))
+    m += (.016 * bl + .012 * bl2) * fuerza
+    fino = cv2.GaussianBlur(rng.normal(size=(h, w)).astype(np.float32), (0, 0), .8 * s)
+    m += _norm(fino) * .006 * fuerza
+    area = w * h / float(cap_px * cap_px)
+    # 3) rayones finos y cortos (1 px), algunos con su filo claro al lado
+    for _ in range(int(area * 2.6 * min(fuerza, 1.5))):
+        x, y = rng.uniform(0, w), rng.uniform(0, h)
+        L = (rng.uniform(.05, .22) if rng.random() < .8 else rng.uniform(.3, .6)) * cap_px
+        a = rng.uniform(-.6, .6) + (np.pi / 2 if rng.random() < .1 else 0)
+        dx, dy = np.cos(a) * L / 2, np.sin(a) * L / 2
+        p0, p1 = (int(x - dx), int(y - dy)), (int(x + dx), int(y + dy))
+        th = max(int(round(s)), 1)
+        cv2.line(m, p0, p1, float(1 - rng.uniform(.3, .55) * fuerza), th, cv2.LINE_AA)
+        if rng.random() < .3:
+            ox, oy = -np.sin(a) * 1.3 * s, np.cos(a) * 1.3 * s
+            cv2.line(m, (int(p0[0] + ox), int(p0[1] + oy)), (int(p1[0] + ox), int(p1[1] + oy)),
+                     float(1 + rng.uniform(.08, .16) * fuerza), th, cv2.LINE_AA)
+    # 3b) muescas: trazos cortos y gruesos, más oscuros
+    for _ in range(int(area * 1.1 * min(fuerza, 1.5))):
+        x, y = rng.uniform(0, w), rng.uniform(0, h)
+        L = rng.uniform(.03, .1) * cap_px
+        a = rng.uniform(-.5, .5)
+        dx, dy = np.cos(a) * L / 2, np.sin(a) * L / 2
+        cv2.line(m, (int(x - dx), int(y - dy)), (int(x + dx), int(y + dy)), float(1 - rng.uniform(.4, .65) * fuerza),
+                 max(int(round(rng.uniform(2, 3.5) * s)), 1), cv2.LINE_AA)
+    # 4) abolladuras alargadas (oscuras, borde suave)
+    dent = np.zeros((h, w), np.float32)
+    for _ in range(int(area * .5)):
+        c = (int(rng.uniform(0, w)), int(rng.uniform(0, h)))
+        ax_ = (max(int(rng.uniform(.04, .12) * cap_px), 2), max(int(rng.uniform(.01, .022) * cap_px), 1))
+        cv2.ellipse(dent, c, ax_, float(rng.uniform(-50, 50)), 0, 360, float(rng.uniform(.06, .14)), -1, cv2.LINE_AA)
+    m -= cv2.GaussianBlur(dent, (0, 0), 1.2 * s) * fuerza
+    # 5) motas
+    for _ in range(int(area * 1.6 * min(fuerza, 1.5))):
+        cv2.circle(m, (int(rng.uniform(0, w)), int(rng.uniform(0, h))), max(int(round(rng.uniform(.5, 1.5) * s)), 1),
+                   float(1 - rng.uniform(.25, .55) * fuerza), -1, cv2.LINE_AA)
+    # 6) esquirla clara en cuña (la mitad de las palabras)
+    if rng.random() < .5:
+        cx, cy = rng.uniform(.1, .9) * w, rng.uniform(.3, .9) * h
+        L = rng.uniform(.3, .7) * cap_px
+        ang = rng.uniform(-.6, .6)
+        pts = np.array([(cx - np.cos(ang) * L / 2, cy - np.sin(ang) * L / 2), (cx + np.cos(ang) * L / 2, cy + np.sin(ang) * L / 2),
+                        (cx + rng.uniform(-.2, .2) * cap_px, cy + rng.uniform(.15, .35) * cap_px)], np.int32)
+        cv2.fillPoly(m, [pts], float(1 + rng.uniform(.04, .07) * fuerza), cv2.LINE_AA)
+        cv2.polylines(m, [pts[:2]], False, float(1 - .25 * fuerza), max(int(round(s)), 1), cv2.LINE_AA)
+    m = cv2.GaussianBlur(m, (0, 0), .5 * max(s, .5))
+    _tex_cache[k] = m
+    return m
+
+_bis_cache = {}
+def bisel(a, cap_px, b, cap_top=None):
+    """Filo oscuro de ≈2–3 px en los bordes que miran ABAJO y a la DERECHA (medido: −27 % a 2 px del borde de abajo,
+    −12 % a 2 px del de la derecha; los de arriba e izquierda solo tienen el antialias). Multiplicador float32."""
+    k = (id(a), a.shape, cap_px, cap_top, repr(sorted(b.items())))
+    if k in _bis_cache:
+        return _bis_cache[k]
+    s = cap_px / 125.0
+    af = a.astype(np.float32) / 255.0
+    M = np.float32([[1, 0, -b.get("dx", 1.6) * s], [0, 1, -b.get("dy", 2.6) * s]])   # muestra a(p + d)
+    sh = cv2.warpAffine(af, M, (a.shape[1], a.shape[0]), flags=cv2.INTER_LINEAR, borderValue=0)
+    sombra = np.clip(af - sh, 0, 1)
+    if b.get("blur", .8):
+        sombra = cv2.GaussianBlur(sombra, (0, 0), b.get("blur", .8) * s)
+    if cap_top is not None:          # en la línea base manda el filo brillante del degradado: ahí no hay bisel (medido)
+        t = (np.arange(a.shape[0], dtype=np.float32) - cap_top) / max(cap_px, 1)
+        sombra = sombra * np.clip((.95 - t) / .07, 0, 1)[:, None]
+    r = 1 - b.get("fuerza", .42) * sombra
+    if len(_bis_cache) > 64:
+        _bis_cache.clear()
+    _bis_cache[k] = r
+    return r
 
 # ----------------------------------------------------------------------------- máscara de persona (MediaPipe)
 _seg = {}
@@ -314,7 +476,8 @@ def parametros(g, W, H):
     if H > W:
         P.update(VERTICAL.get(est, VERTICAL["original"]))
     for k_ in ("fuente", "alto", "x", "y", "tracking", "ancho_max", "color", "perfil", "fusion", "opacidad", "textura",
-               "detras", "color_clave", "max_tapado"):
+               "textura_tipo", "centrado", "centrado_peso", "acento", "suavizado", "bisel", "detras", "color_clave",
+               "max_tapado"):
         if k_ in g:
             P[k_] = g[k_]
     return P
@@ -344,11 +507,14 @@ def pinta_palabra(frame, word, P, semilla=0, color=None, mask=None):
     prof = _perfil(P["perfil"], h, cap_top, cap_px)[ay0:ay0 + y1 - y0]
     fill = prof[:, None, None] * col[None, None, :]
     if P.get("textura", 0):
-        tx = textura(h, w, cap_px, semilla, P["textura"])[ay0:ay0 + y1 - y0, ax0:ax0 + x1 - x0]
+        fn = textura_reel if P.get("textura_tipo", "rayones") == "reel" else textura
+        tx = fn(h, w, cap_px, semilla, P["textura"])[ay0:ay0 + y1 - y0, ax0:ax0 + x1 - x0]
         fill = fill * tx[:, :, None]
     else:
         fill = np.broadcast_to(fill, (y1 - y0, x1 - x0, 3))
-    fill = np.clip(fill, 0, 255)
+    if P.get("bisel"):
+        fill = fill * bisel(a, cap_px, P["bisel"], cap_top)[ay0:ay0 + y1 - y0, ax0:ax0 + x1 - x0, None]
+    fill = np.clip(fill, 0, 320)          # el perfil «reel» pasa de 255 en el filo de abajo (medido 228 de luma al 83.5 %)
     bg = frame[y0:y1, x0:x1].astype(np.float32)
     modo = P["fusion"]
     if modo == "diferencia":
