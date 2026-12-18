@@ -99,11 +99,11 @@
   },
   {
    "scene": "pd_plano",
-   "src": "src/escribe.mp4",
-   "in": 0.5,
+   "src": "src/mujer.mp4",
+   "in": 0.3,
    "dur": 51,
    "fondo": 0.45,
-   "sujeto": 1.2,
+   "sujeto": 1.25,
    "look": {
     "stops": [
      [
@@ -142,8 +142,8 @@
   },
   {
    "scene": "pd_plano",
-   "src": "src/banquero.mp4",
-   "in": 4.6,
+   "src": "src/mayor.mp4",
+   "in": 0.5,
    "dur": 41,
    "fondo": 0.45,
    "sujeto": 1.2,
@@ -235,9 +235,9 @@
    "palabras_json": "palabras_ailab.json",
    "estilo": "ailab",
    "claves": [
-    "agentes",
-    "criterio",
-    "IA"
+    "t\u00e9cnica",
+    "esfuerzo",
+    "l\u00edmites"
    ],
    "mascara": {
     "umbral": 0.5,

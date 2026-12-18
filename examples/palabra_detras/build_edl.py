@@ -1,5 +1,7 @@
 """Reconstrucción del efecto de texto del reel DgqYwEnh0Mt (0–15.33 s, 460 cuadros a 30 fps): UNA palabra en
-mayúsculas al centro que cambia con cada palabra de la voz y parece ir detrás del sujeto (fusión diferencia al 86 %).
+mayúsculas al centro que cambia con cada palabra de la voz y parece ir detrás del sujeto (fusión diferencia al 83.5 %).
+v2 (dic 2026): estilo «original» medido de nuevo — Overused Grotesk Black, degradado del reel, bisel y textura lisa,
+acentos que bajan el bloque 14 px.
 
 Los tiempos de cada palabra son los del original (cuadro de entrada y salida medidos uno por uno); el texto es propio.
 Los cortes de plano caen en los mismos cuadros que en el original (68, 239, 290, 331) y el texto los cruza.
@@ -14,16 +16,16 @@ import json, sys
 FPS = 30
 # (palabra propia, cuadro de entrada, cuadro de salida) — cuadros 1..N del original, ambos incluidos
 GUION = [
-    ("el", 1, 6), ("paso", 8, 21), ("definitivo", 22, 40), ("que", 41, 44), ("nadie", 45, 51), ("te", 57, 57),
-    ("dice", 58, 65), ("es", 66, 69), ("construir", 70, 89), ("agentes", 90, 107), ("con", 108, 111),
-    ("criterio", 112, 124), ("profesional.", 125, 143),
+    ("Tu", 1, 6), ("mejor", 8, 21), ("resultado", 22, 40), ("hoy", 41, 44), ("nace", 45, 51), ("y", 57, 57),
+    ("crece", 58, 65), ("en", 66, 69), ("silencio,", 70, 89), ("practicando", 90, 107), ("lo", 108, 111),
+    ("básico", 112, 124), ("diariamente.", 125, 143),
     # pausa de 23 cuadros sin texto (144–166), igual que el original
-    ("El", 167, 171), ("alumno", 172, 189), ("invierte", 190, 206), ("tiempo", 207, 219), ("diario", 220, 231),
-    ("a", 232, 236), ("practicar", 237, 248), ("de", 249, 251), ("verdad", 252, 264), ("con", 265, 268),
-    ("agentes,", 269, 276), ("mejorando", 282, 296), ("mediante", 297, 310), ("la", 311, 315),
-    ("repetición.", 316, 329), ("Su", 339, 342), ("criterio", 343, 352), ("se", 353, 357), ("fortalece,", 358, 377),
-    ("multiplicando", 387, 411), ("todos", 412, 424), ("sus", 425, 431), ("resultados", 432, 446),
-    ("profesionales.", 447, 459),
+    ("La", 167, 171), ("técnica", 172, 189), ("verdadera", 190, 206), ("aparece", 207, 219), ("luego", 220, 231),
+    ("y", 232, 236), ("exige", 237, 248), ("un", 249, 251), ("esfuerzo", 252, 264), ("de", 265, 268),
+    ("semanas", 269, 276), ("enteras,", 282, 296), ("midiendo", 297, 310), ("lo", 311, 315),
+    ("logrado.", 316, 329), ("Tu", 339, 342), ("equipo", 343, 352), ("lo", 353, 357), ("percibirá,", 358, 377),
+    ("transformando", 387, 411), ("rápido", 412, 424), ("sus", 425, 431), ("propios", 432, 446),
+    ("límites.", 447, 459),
 ]
 
 def palabras(guion=GUION):
@@ -36,16 +38,16 @@ NOCHE = {"stops": [[0, "#030409"], [.25, "#0c0f17"], [.5, "#363d4d"], [.75, "#7f
 MASK = {"umbral": .5, "rampa": .3}
 
 def planos():
-    # cortes en los cuadros 68, 239, 290, 331 (base 0), como el original
+    # cortes en los cuadros 68, 239, 290, 331 (base 0), como el original; sujeto claro al centro, a la altura de la palabra
     return [
         {"scene": "pd_plano", "src": "src/banquero.mp4", "in": 0.4, "dur": 68, "fondo": .3, "sujeto": 1.2, "look": NOCHE, "mascara": MASK,
          "cam": {"s": [1.12, 1.15], "x": [0, -.01], "y": [.02, .02]}},
         {"scene": "pd_plano", "src": "src/joven.mp4", "in": 0.2, "dur": 171, "fondo": .3, "sujeto": 1.2, "look": NOCHE, "mascara": MASK,
          "cam": {"s": [1.10, 1.14], "x": [.04, .03], "y": [.03, .03]}},
-        {"scene": "pd_plano", "src": "src/escribe.mp4", "in": 0.5, "dur": 51, "fondo": .3, "sujeto": 1.2, "look": NOCHE, "mascara": MASK,
-         "cam": {"s": [1.15, 1.15], "x": [0, 0], "y": [.04, .04]}},
-        {"scene": "pd_plano", "src": "src/banquero.mp4", "in": 4.6, "dur": 41, "fondo": .3, "sujeto": 1.2, "look": NOCHE, "mascara": MASK,
-         "cam": {"s": [1.2, 1.22], "x": [0, 0], "y": [.03, .03]}},
+        {"scene": "pd_plano", "src": "src/mujer.mp4", "in": 0.3, "dur": 51, "fondo": .3, "sujeto": 1.25, "look": NOCHE, "mascara": MASK,
+         "cam": {"s": [1.15, 1.17], "x": [.06, .06], "y": [-.02, -.02]}},
+        {"scene": "pd_plano", "src": "src/mayor.mp4", "in": 0.5, "dur": 41, "fondo": .3, "sujeto": 1.2, "look": NOCHE, "mascara": MASK,
+         "cam": {"s": [1.2, 1.22], "x": [.05, .05], "y": [.04, .04]}},
         {"scene": "pd_plano", "src": "src/joven.mp4", "in": 6.4, "dur": 129, "fondo": .3, "sujeto": 1.2, "look": NOCHE, "mascara": MASK,
          "cam": {"s": [1.12, 1.16], "x": [.04, .04], "y": [.03, .03]}},
     ]
@@ -70,7 +72,7 @@ def ailab():
     total = sum(s["dur"] for s in sh)
     return {"w": 1080, "h": 1920, "fps": FPS, "finish": NEUTRO, "shots": sh,
             "gfx": [{"type": "pd_palabra", "start": 0, "dur": total, "palabras_json": "palabras_ailab.json",
-                     "estilo": "ailab", "claves": ["agentes", "criterio", "IA"],
+                     "estilo": "ailab", "claves": ["técnica", "esfuerzo", "límites"],
                      "mascara": {"umbral": .5, "rampa": .25, "suaviza": .003}}]}
 
 if __name__ == "__main__":
