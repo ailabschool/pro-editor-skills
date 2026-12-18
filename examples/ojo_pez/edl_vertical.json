@@ -1,0 +1,1321 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "finish": {
+  "vignette": 0,
+  "grain": 0.012,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "fe_comic",
+   "dur": 52,
+   "fondo": "bn",
+   "llamas": 3,
+   "centro": [
+    0.5,
+    0.46
+   ],
+   "sale_latigo": 4,
+   "figura": {
+    "src": "src/banquero.mp4",
+    "matte": "src/banquero_matte.mp4",
+    "modo": "recorte",
+    "x": 0.5,
+    "base": 1.0,
+    "alto": 0.6,
+    "recorta": [
+     0.1,
+     0.06,
+     0.8,
+     0.9
+    ]
+   },
+   "tarjetas": [
+    {
+     "src": "src/factory.mp4",
+     "in": 0,
+     "x": 0.17,
+     "y": 0.16,
+     "w": 0.4,
+     "rot": -9,
+     "f": 3
+    },
+    {
+     "src": "src/rocket.mp4",
+     "in": 0,
+     "x": 0.84,
+     "y": 0.1495,
+     "w": 0.4,
+     "rot": 7,
+     "f": 3
+    },
+    {
+     "src": "src/computers.mp4",
+     "in": 0,
+     "x": 0.15,
+     "y": 0.6,
+     "w": 0.4,
+     "rot": 6,
+     "f": 3
+    },
+    {
+     "src": "src/crowd.mp4",
+     "in": 0,
+     "x": 0.85,
+     "y": 0.62,
+     "w": 0.4,
+     "rot": -5,
+     "f": 3
+    }
+   ],
+   "camara": {
+    "zoom": [
+     [
+      3,
+      1.0
+     ],
+     [
+      29,
+      1.07,
+      "lin"
+     ],
+     [
+      32,
+      1.42,
+      "out"
+     ],
+     [
+      51,
+      1.46,
+      "lin"
+     ]
+    ]
+   },
+   "textos": [
+    {
+     "tipo": "linea",
+     "x": 0.27,
+     "y": 0.5,
+     "px": 0.11,
+     "sombra": 0.8,
+     "palabras": [
+      {
+       "w": "Ya",
+       "f": 4,
+       "clave": true
+      }
+     ]
+    },
+    {
+     "tipo": "linea",
+     "x": 0.72,
+     "y": 0.44,
+     "px": 0.09,
+     "sombra": 0.8,
+     "palabras": [
+      {
+       "w": "usas",
+       "f": 6,
+       "clave": true
+      }
+     ]
+    },
+    {
+     "tipo": "linea",
+     "x": 0.24,
+     "y": 0.36,
+     "px": 0.085,
+     "sombra": 0.8,
+     "palabras": [
+      {
+       "w": "la IA",
+       "f": 10,
+       "clave": true
+      }
+     ]
+    },
+    {
+     "tipo": "linea",
+     "x": 0.66,
+     "y": 0.3,
+     "px": 0.075,
+     "sombra": 0.8,
+     "palabras": [
+      {
+       "w": "diario,",
+       "f": 22,
+       "clave": true
+      }
+     ]
+    },
+    {
+     "tipo": "linea",
+     "x": 0.5,
+     "y": 0.64,
+     "px": 0.15,
+     "sombra": 0.9,
+     "brillo": 0.9,
+     "palabras": [
+      {
+       "w": "PERO",
+       "f": 30
+      }
+     ]
+    }
+   ],
+   "look": "none",
+   "estilo": "ailab"
+  },
+  {
+   "scene": "fe_comic",
+   "dur": 71,
+   "fondo": [
+    [
+     0,
+     "negro"
+    ],
+    [
+     18,
+     "rayos"
+    ]
+   ],
+   "centro": [
+    0.52,
+    0.46
+   ],
+   "flash": [
+    [
+     15,
+     "negativo"
+    ]
+   ],
+   "figura": {
+    "src": "src/banquero.mp4",
+    "matte": "src/banquero_matte.mp4",
+    "modo": "silueta",
+    "color": "#141414",
+    "x": 0.5,
+    "base": 1.0,
+    "alto": 0.56,
+    "recorta": [
+     0.17,
+     0.06,
+     0.74,
+     0.74
+    ],
+    "in": 1.5
+   },
+   "tarjetas": [
+    {
+     "src": "src/computers.mp4",
+     "in": 1,
+     "x": 0.32,
+     "y": 0.0736,
+     "w": 0.3,
+     "rot": -6,
+     "f": 19,
+     "cambia": 20
+    },
+    {
+     "src": "src/factory.mp4",
+     "in": 2,
+     "x": 0.6799999999999999,
+     "y": 0.06,
+     "w": 0.3,
+     "rot": 9,
+     "f": 19,
+     "cambia": 0
+    },
+    {
+     "src": "src/crowd.mp4",
+     "in": 1,
+     "x": 0.6199999999999999,
+     "y": 0.1484,
+     "w": 0.3,
+     "rot": 4,
+     "f": 19,
+     "cambia": 0
+    },
+    {
+     "src": "src/rocket.mp4",
+     "in": 1,
+     "x": 0.32,
+     "y": 0.1824,
+     "w": 0.3,
+     "rot": -4,
+     "f": 19,
+     "cambia": 0
+    }
+   ],
+   "textos": [
+    {
+     "tipo": "arco",
+     "lado": "arriba",
+     "cx": 0.488,
+     "cy": 0.615,
+     "rx": 0.23,
+     "ry": 0.129375,
+     "centro": -84,
+     "px": 0.075,
+     "sombra": 0.7,
+     "entra": "blur",
+     "palabras": [
+      {
+       "w": "tus",
+       "f": 3
+      },
+      {
+       "w": "ideas",
+       "f": 7
+      }
+     ]
+    },
+    {
+     "tipo": "apilado",
+     "x": 0.37,
+     "y": 0.86,
+     "px": 0.068,
+     "inter": 1.0,
+     "sombra": 0.85,
+     "palabras": [
+      {
+       "w": "van",
+       "f": 23,
+       "l": 0,
+       "dx": 0
+      },
+      {
+       "w": "delante",
+       "f": 31,
+       "l": -0.32,
+       "dx": 1.75
+      },
+      {
+       "w": "de",
+       "f": 35,
+       "l": 0.42,
+       "dx": 4.3
+      },
+      {
+       "w": "tus",
+       "f": 43,
+       "l": 1.1,
+       "dx": 3.5
+      },
+      {
+       "w": "prompts",
+       "f": 45,
+       "l": 1.8,
+       "dx": 3.7
+      },
+      {
+       "w": "todavía.",
+       "f": 55,
+       "l": 2.5,
+       "dx": 4.9
+      }
+     ]
+    }
+   ],
+   "look": "none",
+   "estilo": "ailab"
+  },
+  {
+   "scene": "fe_lente",
+   "dur": 63,
+   "src": "src/joven.mp4",
+   "foco": [
+    0.42,
+    0.46
+   ],
+   "zoom": 1.0,
+   "cx": 0.5,
+   "cy": 0.42,
+   "ancho": 0.86,
+   "alto": 0.78,
+   "forma": 2.0,
+   "fuerza": 1.0,
+   "vineta": 0.6,
+   "pluma": 0.05,
+   "aro": 0.9,
+   "aro_ang": -58,
+   "asienta": 10,
+   "textos": [
+    {
+     "tipo": "arco",
+     "lado": "arriba",
+     "radio": 1.02,
+     "centro": -93,
+     "px": 0.088,
+     "palabras": [
+      {
+       "w": "Así",
+       "f": 0
+      },
+      {
+       "w": "se",
+       "f": 6
+      },
+      {
+       "w": "aprende",
+       "f": 12,
+       "clave": true
+      },
+      {
+       "w": "IA",
+       "f": 16
+      }
+     ]
+    },
+    {
+     "tipo": "arco",
+     "lado": "abajo",
+     "radio": 0.78,
+     "centro": 97,
+     "px": 0.055,
+     "sombra": 0.5,
+     "palabras": [
+      {
+       "w": "El",
+       "f": 22
+      },
+      {
+       "w": "método",
+       "f": 30,
+       "clave": true
+      },
+      {
+       "w": "lupa",
+       "f": 42
+      }
+     ]
+    }
+   ],
+   "look": "none",
+   "estilo": "ailab"
+  },
+  {
+   "scene": "fe_tres",
+   "dur": 96,
+   "n": 3,
+   "fichas": {
+    "f": [
+     1,
+     3,
+     5
+    ],
+    "x": 0.5,
+    "y": 0.44,
+    "paso": 0.27,
+    "lado": 0.15
+   },
+   "flecha": {
+    "a": 2,
+    "f": [
+     41,
+     55
+    ],
+    "desde": "abajo"
+   },
+   "camara": {
+    "x": [
+     [
+      0,
+      0.5
+     ],
+     [
+      62,
+      0.51
+     ],
+     [
+      69,
+      0.5573599486596685,
+      "out"
+     ],
+     [
+      95,
+      0.5613599486596685,
+      "lin"
+     ]
+    ],
+    "y": [
+     [
+      0,
+      0.5
+     ],
+     [
+      62,
+      0.5
+     ],
+     [
+      69,
+      0.5877340548042386,
+      "out"
+     ],
+     [
+      95,
+      0.5877340548042386,
+      "lin"
+     ]
+    ],
+    "rot": [
+     [
+      0,
+      0
+     ],
+     [
+      62,
+      4,
+      "lin"
+     ],
+     [
+      69,
+      38,
+      "out"
+     ],
+     [
+      95,
+      39.5,
+      "lin"
+     ]
+    ],
+    "zoom": [
+     [
+      0,
+      1.0
+     ],
+     [
+      62,
+      1.04,
+      "lin"
+     ],
+     [
+      69,
+      1.45,
+      "out"
+     ],
+     [
+      95,
+      1.4789999999999999,
+      "lin"
+     ]
+    ]
+   },
+   "icono": {
+    "tipo": "guardar",
+    "x": 0.4975736268670688,
+    "y": 0.7189928664118976,
+    "alto": 0.14,
+    "f": 69,
+    "rot": 38
+   },
+   "textos": [
+    {
+     "tipo": "linea",
+     "x": 0.5,
+     "y": 0.34,
+     "px": 0.06,
+     "entra": "cae",
+     "color": "#ff7a1a",
+     "palabras": [
+      {
+       "w": "Y",
+       "f": 3
+      },
+      {
+       "w": "hay",
+       "f": 5
+      },
+      {
+       "w": "3",
+       "f": 7
+      },
+      {
+       "w": "formas",
+       "f": 9
+      },
+      {
+       "w": "claras",
+       "f": 11
+      }
+     ]
+    },
+    {
+     "tipo": "apilado",
+     "x": 0.1,
+     "y": 0.545,
+     "px": 0.05,
+     "inter": 1.0,
+     "sale": 64,
+     "palabras": [
+      {
+       "w": "de",
+       "f": 33,
+       "l": 0,
+       "dx": 0
+      },
+      {
+       "w": "usarla",
+       "f": 37,
+       "clave": true,
+       "l": 0.6,
+       "dx": 0
+      },
+      {
+       "w": "en",
+       "f": 45,
+       "l": 0.95,
+       "dx": 2.85
+      },
+      {
+       "w": "tu",
+       "f": 49,
+       "clave": true,
+       "l": 0.05,
+       "dx": 3.3
+      },
+      {
+       "w": "día.",
+       "f": 53,
+       "clave": true,
+       "l": 0.6,
+       "dx": 4.0
+      }
+     ]
+    },
+    {
+     "tipo": "linea",
+     "x": 0.5730570261407127,
+     "y": 0.6646472971976408,
+     "rot": 38,
+     "px": 0.03724137931034483,
+     "palabras": [
+      {
+       "w": "Guarda",
+       "f": 69
+      },
+      {
+       "w": "este",
+       "f": 71
+      },
+      {
+       "w": "video",
+       "f": 73
+      }
+     ]
+    },
+    {
+     "tipo": "linea",
+     "x": 0.42209022759342485,
+     "y": 0.7733384356261543,
+     "rot": 38,
+     "px": 0.04,
+     "palabras": [
+      {
+       "w": "para",
+       "f": 81
+      },
+      {
+       "w": "después.",
+       "f": 83
+      }
+     ]
+    }
+   ],
+   "look": "none",
+   "estilo": "ailab"
+  },
+  {
+   "scene": "fe_tres",
+   "dur": 29,
+   "n": 3,
+   "activa": 2,
+   "fichas": {
+    "f": "desliza",
+    "x": 0.5,
+    "y": 0.5,
+    "paso": 0.27,
+    "lado": 0.15
+   },
+   "flecha": {
+    "a": 2,
+    "f": [
+     1,
+     15
+    ],
+    "desde": "arriba"
+   },
+   "semilla": 9,
+   "camara": {
+    "zoom": [
+     [
+      0,
+      1.12
+     ],
+     [
+      29,
+      1.2,
+      "lin"
+     ]
+    ],
+    "x": [
+     [
+      0,
+      0.5
+     ],
+     [
+      29,
+      0.5
+     ]
+    ]
+   },
+   "look": "none",
+   "estilo": "ailab"
+  },
+  {
+   "scene": "fe_lente",
+   "dur": 92,
+   "src": "src/joven.mp4",
+   "foco": [
+    0.42,
+    0.5
+   ],
+   "zoom": 1.0,
+   "in": 2.0,
+   "cx": 0.5,
+   "cy": 0.42,
+   "entrada": "glitch_blanco",
+   "ancho": [
+    [
+     0,
+     0.94
+    ],
+    [
+     36,
+     0.94
+    ],
+    [
+     56,
+     0.84
+    ]
+   ],
+   "alto": [
+    [
+     0,
+     0.72
+    ],
+    [
+     36,
+     0.72
+    ],
+    [
+     56,
+     0.7
+    ]
+   ],
+   "forma": [
+    [
+     0,
+     14
+    ],
+    [
+     36,
+     14
+    ],
+    [
+     46,
+     4,
+     "in"
+    ],
+    [
+     56,
+     2.3,
+     "out"
+    ]
+   ],
+   "fuerza": [
+    [
+     0,
+     0.16
+    ],
+    [
+     36,
+     0.16
+    ],
+    [
+     56,
+     1.0
+    ]
+   ],
+   "vineta": [
+    [
+     0,
+     0.12
+    ],
+    [
+     36,
+     0.12
+    ],
+    [
+     56,
+     0.5
+    ]
+   ],
+   "pluma": [
+    [
+     0,
+     0.012
+    ],
+    [
+     36,
+     0.012
+    ],
+    [
+     56,
+     0.05
+    ]
+   ],
+   "aro": [
+    [
+     0,
+     0
+    ],
+    [
+     44,
+     0
+    ],
+    [
+     58,
+     0.35
+    ]
+   ],
+   "asienta": 14,
+   "textos": [
+    {
+     "tipo": "linea",
+     "x": 0.48,
+     "y": 0.415,
+     "px": 0.05,
+     "sombra": 0.45,
+     "palabras": [
+      {
+       "w": "Pon",
+       "f": 4
+      },
+      {
+       "w": "tu",
+       "f": 6
+      },
+      {
+       "w": "duda",
+       "f": 8
+      },
+      {
+       "w": "al centro",
+       "f": 10,
+       "clave": true
+      }
+     ]
+    },
+    {
+     "tipo": "arco",
+     "lado": "arriba",
+     "radio": 1.09,
+     "centro": -80,
+     "px": 0.082,
+     "desde": 40,
+     "palabras": [
+      {
+       "w": "y",
+       "f": 46
+      },
+      {
+       "w": "deja",
+       "f": 48,
+       "clave": true
+      },
+      {
+       "w": "que",
+       "f": 50
+      },
+      {
+       "w": "la IA",
+       "f": 52
+      },
+      {
+       "w": "la",
+       "f": 56
+      },
+      {
+       "w": "rodee.",
+       "f": 58
+      }
+     ]
+    }
+   ],
+   "look": "none",
+   "estilo": "ailab"
+  },
+  {
+   "scene": "fe_tres",
+   "dur": 26,
+   "n": 3,
+   "activa": 3,
+   "fichas": {
+    "f": "desliza",
+    "x": 0.5,
+    "y": 0.5,
+    "paso": 0.27,
+    "lado": 0.15
+   },
+   "flecha": {
+    "a": 3,
+    "f": [
+     8,
+     18
+    ],
+    "desde": "arriba"
+   },
+   "semilla": 10,
+   "camara": {
+    "zoom": [
+     [
+      0,
+      1.12
+     ],
+     [
+      26,
+      1.2,
+      "lin"
+     ]
+    ],
+    "x": [
+     [
+      0,
+      0.716
+     ],
+     [
+      26,
+      0.77
+     ]
+    ]
+   },
+   "look": "none",
+   "estilo": "ailab"
+  },
+  {
+   "scene": "fe_lente",
+   "dur": 85,
+   "src": "src/joven.mp4",
+   "foco": [
+    0.42,
+    0.5
+   ],
+   "in": 5.2,
+   "cx": 0.5,
+   "cy": 0.42,
+   "entrada": "glitch",
+   "asienta": 0,
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     83,
+     1.12
+    ]
+   ],
+   "ancho": [
+    [
+     0,
+     0.78
+    ],
+    [
+     28,
+     0.8,
+     "lin"
+    ],
+    [
+     58,
+     0.95
+    ],
+    [
+     83,
+     0.98,
+     "lin"
+    ]
+   ],
+   "alto": [
+    [
+     0,
+     0.78
+    ],
+    [
+     28,
+     0.8,
+     "lin"
+    ],
+    [
+     58,
+     0.95
+    ],
+    [
+     83,
+     0.98,
+     "lin"
+    ]
+   ],
+   "forma": 2.0,
+   "fuerza": [
+    [
+     0,
+     1.0
+    ],
+    [
+     28,
+     1.05
+    ],
+    [
+     83,
+     1.4
+    ]
+   ],
+   "vineta": 0.7,
+   "pluma": 0.04,
+   "aro": 1.0,
+   "aro_ang": -62,
+   "ca": [
+    [
+     0,
+     0
+    ],
+    [
+     28,
+     0.004
+    ],
+    [
+     70,
+     0.03
+    ]
+   ],
+   "textos": [
+    {
+     "tipo": "apilado",
+     "x": 0.14,
+     "y": 0.5,
+     "px": 0.058,
+     "inter": 0.8,
+     "palabras": [
+      {
+       "w": "Deja",
+       "f": 2,
+       "l": 0,
+       "dx": 0.25
+      },
+      {
+       "w": "que",
+       "f": 4,
+       "l": 1,
+       "dx": 0
+      },
+      {
+       "w": "la práctica",
+       "f": 10,
+       "clave": true,
+       "l": 2,
+       "dx": 0.35
+      },
+      {
+       "w": "crezca",
+       "f": 24,
+       "l": 1,
+       "dx": 2.15
+      }
+     ]
+    },
+    {
+     "tipo": "apilado",
+     "x": 0.58,
+     "y": 0.33,
+     "px": 0.058,
+     "inter": 0.8,
+     "palabras": [
+      {
+       "w": "si",
+       "f": 34,
+       "l": 0,
+       "dx": 0.9
+      },
+      {
+       "w": "la",
+       "f": 40,
+       "l": 1,
+       "dx": 0.2
+      },
+      {
+       "w": "curiosidad",
+       "f": 46,
+       "clave": true,
+       "l": 2,
+       "dx": 0
+      },
+      {
+       "w": "aprieta.",
+       "f": 64,
+       "l": 3,
+       "dx": 2.3
+      }
+     ]
+    }
+   ],
+   "look": "none",
+   "estilo": "ailab"
+  },
+  {
+   "scene": "fe_cabeza",
+   "dur": 50,
+   "src": "src/joven.mp4",
+   "foco": [
+    0.4,
+    0.44
+   ],
+   "zoom": 1.22,
+   "latigo": 4,
+   "tinte": "#4f6cf0",
+   "tinte_mix": 0.55,
+   "ganancia": 1.55,
+   "levanta": 14,
+   "in": 7.0,
+   "textos": [
+    {
+     "tipo": "arco",
+     "lado": "arriba",
+     "centro": -142,
+     "px": 0.046,
+     "cx": 0.5,
+     "cy": 0.8,
+     "rx": 0.46,
+     "ry": 0.26,
+     "palabras": [
+      {
+       "w": "Misma",
+       "f": 3
+      },
+      {
+       "w": "herramienta",
+       "f": 7,
+       "clave": true
+      }
+     ]
+    },
+    {
+     "tipo": "arco",
+     "lado": "arriba",
+     "centro": -38,
+     "px": 0.046,
+     "cx": 0.5,
+     "cy": 0.8,
+     "rx": 0.46,
+     "ry": 0.26,
+     "palabras": [
+      {
+       "w": "otro",
+       "f": 35
+      },
+      {
+       "w": "resultado",
+       "f": 39,
+       "clave": true
+      }
+     ]
+    }
+   ],
+   "look": "none",
+   "estilo": "ailab"
+  },
+  {
+   "scene": "fe_pantalla",
+   "dur": 60,
+   "busca": "editor de video",
+   "busca_f": 4,
+   "cps_f": 2.6,
+   "camara": {
+    "x": [
+     [
+      0,
+      0.7
+     ],
+     [
+      34,
+      0.68,
+      "lin"
+     ],
+     [
+      46,
+      0.4,
+      "inout"
+     ],
+     [
+      59,
+      0.38,
+      "lin"
+     ]
+    ],
+    "y": [
+     [
+      0,
+      0.29
+     ],
+     [
+      34,
+      0.29
+     ],
+     [
+      46,
+      0.37,
+      "inout"
+     ],
+     [
+      59,
+      0.37
+     ]
+    ],
+    "zoom": [
+     [
+      0,
+      1.35
+     ],
+     [
+      34,
+      1.3,
+      "lin"
+     ],
+     [
+      46,
+      1.0,
+      "inout"
+     ],
+     [
+      59,
+      1.02,
+      "lin"
+     ]
+    ],
+    "giro": [
+     [
+      0,
+      0
+     ],
+     [
+      34,
+      0
+     ],
+     [
+      46,
+      0.25
+     ],
+     [
+      59,
+      0.3
+     ]
+    ]
+   },
+   "sub_y": 0.6,
+   "sub_px": 0.05,
+   "subtitulo": [
+    {
+     "w": "Una",
+     "f": 0
+    },
+    {
+     "w": "forma",
+     "f": 8
+    },
+    {
+     "w": "de",
+     "f": 13
+    },
+    {
+     "w": "hacerlo",
+     "f": 18
+    },
+    {
+     "w": "es",
+     "f": 23
+    },
+    {
+     "w": "pedirle",
+     "f": 28
+    },
+    {
+     "w": "a",
+     "f": 33
+    },
+    {
+     "w": "la IA",
+     "f": 43,
+     "clave": true
+    },
+    {
+     "w": "un",
+     "f": 53
+    }
+   ],
+   "look": "none",
+   "estilo": "ailab"
+  },
+  {
+   "scene": "fe_cabeza",
+   "dur": 66,
+   "src": "src/joven.mp4",
+   "foco": [
+    0.4,
+    0.44
+   ],
+   "zoom": 1.22,
+   "latigo": 4,
+   "tinte": "#1a1a1a",
+   "tinte_mix": 0.35,
+   "in": 3.0,
+   "sub_y": 0.6,
+   "sub_px": 0.075,
+   "subtitulo": [
+    {
+     "w": "Comenta",
+     "f": 2
+    },
+    {
+     "w": "«IA»",
+     "f": 12,
+     "clave": true
+    },
+    {
+     "w": "y",
+     "f": 26
+    },
+    {
+     "w": "síguenos",
+     "f": 30
+    },
+    {
+     "w": "en",
+     "f": 42
+    },
+    {
+     "w": "AI Lab School",
+     "f": 46,
+     "clave": true,
+     "px": 0.06
+    }
+   ],
+   "look": "none",
+   "estilo": "ailab"
+  }
+ ]
+}
