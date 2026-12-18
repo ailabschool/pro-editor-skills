@@ -1,0 +1,1239 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.12,
+  "grain": 0.022,
+  "bloom": 0.1,
+  "soft": 0.15,
+  "ca": 0.0006,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "hm_silueta",
+   "fondo": {
+    "src": "src/nubes_atardecer.mp4",
+    "look": {
+     "stops": [
+      [
+       0,
+       "#160a18"
+      ],
+      [
+       0.22,
+       "#4a2440"
+      ],
+      [
+       0.5,
+       "#d84a66"
+      ],
+      [
+       0.75,
+       "#ff8f7a"
+      ],
+      [
+       1,
+       "#ffe4d2"
+      ]
+     ],
+     "mix": 1,
+     "gamma": 0.8
+    },
+    "s": 1.05,
+    "speed": 0.5,
+    "pre": 1.9
+   },
+   "persona": {
+    "src": "src/joven2.mp4",
+    "matte": "src/joven2_matte.mp4",
+    "in": 0.2,
+    "speed": 0.5,
+    "h": 1.5,
+    "x": 0.31,
+    "y": 0.86
+   },
+   "tono": 0.86,
+   "eventos": [
+    [
+     3,
+     4,
+     "negro"
+    ],
+    [
+     4,
+     5,
+     "blanco"
+    ],
+    [
+     5,
+     6,
+     "negro"
+    ],
+    [
+     6,
+     9,
+     "clip",
+     {
+      "src": "src/fuego_bosque.mp4",
+      "s": 1.3,
+      "gain": 1.2
+     }
+    ],
+    [
+     11,
+     12,
+     "blanco"
+    ],
+    [
+     12,
+     14,
+     "negro"
+    ],
+    [
+     14,
+     17,
+     "color",
+     "#e63026"
+    ],
+    [
+     17,
+     20,
+     "clip",
+     {
+      "src": "src/pintura_incendio_cma122351.jpg",
+      "s": 1.2
+     }
+    ],
+    [
+     20,
+     21,
+     "blanco"
+    ],
+    [
+     21,
+     23,
+     "negro"
+    ],
+    [
+     23,
+     26,
+     "color",
+     "#e63026",
+     true
+    ],
+    [
+     26,
+     29,
+     "clip",
+     {
+      "src": "src/nubes_atardecer.mp4",
+      "look": {
+       "stops": [
+        [
+         0,
+         "#1c2a30"
+        ],
+        [
+         0.4,
+         "#5f8a94"
+        ],
+        [
+         0.75,
+         "#cfeef2"
+        ],
+        [
+         1,
+         "#ffffff"
+        ]
+       ],
+       "mix": 0.9,
+       "gamma": 0.7
+      },
+      "s": 2.0
+     }
+    ]
+   ],
+   "palabra": {
+    "t": "Hoy",
+    "font": "gotica",
+    "size": 0.12,
+    "x": 0.215,
+    "y": 0.8,
+    "color": "#000000"
+   },
+   "dur": 29
+  },
+  {
+   "scene": "hm_silueta",
+   "fondo": {
+    "src": "src/nubes_atardecer.mp4",
+    "look": {
+     "stops": [
+      [
+       0,
+       "#101a33"
+      ],
+      [
+       0.3,
+       "#2f4a78"
+      ],
+      [
+       0.6,
+       "#7f8fc0"
+      ],
+      [
+       0.85,
+       "#f0a8b4"
+      ],
+      [
+       1,
+       "#ffe9e0"
+      ]
+     ],
+     "mix": 0.9,
+     "gamma": 0.75
+    },
+    "s": 2.4,
+    "x": 0.35,
+    "y": 0.3,
+    "blur": 0.012,
+    "speed": 0.4,
+    "pre": 1.8
+   },
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.9,
+    "x": 0.4,
+    "y": 1.0
+   },
+   "tono": 0.82,
+   "estela": {
+    "x0": 0.4,
+    "x1": 0.66,
+    "y": 0.3,
+    "v": 0.0012
+   },
+   "eventos": [
+    [
+     3,
+     4,
+     "todo_blanco"
+    ]
+   ],
+   "hm_mblur": [
+    0.02,
+    0.06
+   ],
+   "hm_fx_frames": [
+    0,
+    3
+   ],
+   "dur": 19
+  },
+  {
+   "scene": "hm_silueta",
+   "fondo": {
+    "src": "src/nubes_atardecer.mp4",
+    "look": {
+     "stops": [
+      [
+       0,
+       "#1c2a30"
+      ],
+      [
+       0.4,
+       "#5f8a94"
+      ],
+      [
+       0.75,
+       "#cfeef2"
+      ],
+      [
+       1,
+       "#ffffff"
+      ]
+     ],
+     "mix": 0.9,
+     "gamma": 0.7
+    },
+    "s": 2.0,
+    "x": 0.6,
+    "y": 0.35,
+    "blur": 0.01
+   },
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.7,
+    "x": 0.47,
+    "y": 0.95,
+    "flip": true
+   },
+   "tono": 0.45,
+   "eco": {
+    "frames": 4,
+    "dx": -0.035
+   },
+   "eventos": [
+    [
+     9,
+     10,
+     "blanco"
+    ]
+   ],
+   "dur": 10
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.25,
+    "x": 0.5,
+    "y": 0.84
+   },
+   "fondo": "planos",
+   "semilla": 1,
+   "disco": {
+    "color": "#46cf85",
+    "r": 0.365,
+    "x": 0.475,
+    "y": 0.585
+   },
+   "relleno": "boceto",
+   "dur": 6
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.25,
+    "x": 0.5,
+    "y": 0.84
+   },
+   "fondo": "blanco",
+   "relleno": "gris",
+   "contorno": false,
+   "dur": 2
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.25,
+    "x": 0.5,
+    "y": 0.84
+   },
+   "fondo": "pizarra",
+   "disco": {
+    "color": "#f2f5fb",
+    "r": 0.4,
+    "x": 0.485,
+    "y": 0.545,
+    "suave": 0.004,
+    "estilo": "rayado"
+   },
+   "relleno": "fondo",
+   "tiembla": 0.002,
+   "dur": 6
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.25,
+    "x": 0.5,
+    "y": 0.84
+   },
+   "fondo": "planos",
+   "semilla": 2,
+   "disco": {
+    "color": "#36bc65",
+    "r": 0.4,
+    "x": 0.5,
+    "y": 0.54
+   },
+   "relleno": "negro",
+   "dur": 6
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.25,
+    "x": 0.5,
+    "y": 0.84
+   },
+   "fondo": "pizarra",
+   "disco": {
+    "color": "#f2f5fb",
+    "r": 0.4,
+    "x": 0.485,
+    "y": 0.545,
+    "suave": 0.004
+   },
+   "relleno": "boceto",
+   "contorno": false,
+   "dur": 2
+  },
+  {
+   "scene": "hm_silueta",
+   "fondo": {
+    "src": "src/camisa.mp4",
+    "look": {
+     "stops": [
+      [
+       0,
+       "#030202"
+      ],
+      [
+       0.35,
+       "#2a1208"
+      ],
+      [
+       0.7,
+       "#b5632a"
+      ],
+      [
+       1,
+       "#ffe2b0"
+      ]
+     ],
+     "mix": 1,
+     "gamma": 1.1
+    },
+    "s": 1.15,
+    "x": 0.45,
+    "y": 0.45
+   },
+   "persona": {
+    "src": "src/camisa.mp4",
+    "matte": "src/camisa_matte.mp4",
+    "cover": true,
+    "s": 1.15,
+    "x": 0.45,
+    "y": 0.45
+   },
+   "persona_look": {
+    "stops": [
+     [
+      0,
+      "#030202"
+     ],
+     [
+      0.35,
+      "#2a1208"
+     ],
+     [
+      0.7,
+      "#b5632a"
+     ],
+     [
+      1,
+      "#ffe2b0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.1
+   },
+   "eventos": [
+    [
+     0,
+     1,
+     "blanco"
+    ]
+   ],
+   "dur": 9
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.25,
+    "x": 0.5,
+    "y": 0.84
+   },
+   "fondo": "planos",
+   "semilla": 1,
+   "disco": {
+    "color": "#46cf85",
+    "r": 0.365,
+    "x": 0.55,
+    "y": 0.5
+   },
+   "relleno": "blanco",
+   "contorno": false,
+   "dur": 2
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.25,
+    "x": 0.5,
+    "y": 0.84
+   },
+   "fondo": "planos",
+   "semilla": 1,
+   "disco": {
+    "color": "#fcde02",
+    "r": 0.36,
+    "x": 0.51,
+    "y": 0.49
+   },
+   "relleno": "bn",
+   "hm_zblur": 0.45,
+   "dur": 1
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.25,
+    "x": 0.5,
+    "y": 0.84
+   },
+   "fondo": "planos",
+   "semilla": 1,
+   "disco": {
+    "color": "#fcde02",
+    "r": 0.36,
+    "x": 0.51,
+    "y": 0.49
+   },
+   "relleno": "bn",
+   "contorno": false,
+   "dur": 2
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.25,
+    "x": 0.5,
+    "y": 0.84
+   },
+   "fondo": "pizarra",
+   "disco": {
+    "color": "#f2f5fb",
+    "r": 0.395,
+    "x": 0.485,
+    "y": 0.545,
+    "suave": 0.004
+   },
+   "relleno": "bn",
+   "contorno": false,
+   "dur": 6
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.25,
+    "x": 0.5,
+    "y": 0.84
+   },
+   "fondo": "planos",
+   "semilla": 2,
+   "disco": {
+    "color": "#00f9f7",
+    "r": 0.362,
+    "x": 0.508,
+    "y": 0.486
+   },
+   "relleno": "negro",
+   "hm_blur": [
+    0.0,
+    0.012
+   ],
+   "hm_fx_frames": [
+    4,
+    6
+   ],
+   "dur": 6
+  },
+  {
+   "scene": "hm_silueta",
+   "fondo": {
+    "src": "src/fuego_cerca.mp4",
+    "s": 3.0,
+    "blur": 0.02,
+    "gain": 1.4
+   },
+   "hm_mblur": 0.12,
+   "dur": 1
+  },
+  {
+   "scene": "hm_hud",
+   "interior": {
+    "src": "src/camisa.mp4",
+    "look": {
+     "stops": [
+      [
+       0,
+       "#030202"
+      ],
+      [
+       0.35,
+       "#2a1208"
+      ],
+      [
+       0.7,
+       "#b5632a"
+      ],
+      [
+       1,
+       "#ffe2b0"
+      ]
+     ],
+     "mix": 1,
+     "gamma": 1.1
+    },
+    "speed": 0.45,
+    "s": 1.05,
+    "x": 0.5,
+    "y": 0.47,
+    "gain": 1.5
+   },
+   "ancho": [
+    0.7676,
+    0.6213
+   ],
+   "ancho_intro": 0.8,
+   "aspecto": 1.78,
+   "centro": [
+    0.501,
+    0.495
+   ],
+   "tau": 29,
+   "intro": 17,
+   "intro_patron": [
+    0,
+    0.35,
+    0.8,
+    0.85,
+    0.6,
+    0.75,
+    0.45,
+    0.5,
+    0.95,
+    0.8,
+    0.55,
+    0.6,
+    0.7,
+    0.8,
+    0.55,
+    0.35,
+    0.06
+   ],
+   "color_marco": "#c93311",
+   "color": "#ff1f1f",
+   "font": "bold",
+   "palabras": [
+    {
+     "t": "tu ritmo",
+     "x": 0.339,
+     "y": 0.412,
+     "size": 0.022,
+     "in": 0,
+     "sale": 17,
+     "desde": [
+      0.26,
+      0.245,
+      0.06
+     ],
+     "viaje": 84,
+     "curva": "s"
+    },
+    {
+     "t": "enfoque",
+     "x": 0.533,
+     "y": 0.567,
+     "size": 0.026,
+     "in": 0,
+     "sale": 17,
+     "desde": [
+      0.67,
+      0.32,
+      0.07
+     ],
+     "viaje": 84,
+     "curva": "s"
+    },
+    {
+     "t": "práctica",
+     "x": 0.42,
+     "y": 0.675,
+     "size": 0.031,
+     "in": 0,
+     "sale": 17,
+     "desde": [
+      0.22,
+      0.67,
+      0.065
+     ],
+     "viaje": 84,
+     "curva": "s"
+    },
+    {
+     "t": "paso a paso",
+     "x": 0.572,
+     "y": 0.407,
+     "size": 0.022,
+     "in": 0,
+     "sale": 17,
+     "desde": [
+      0.57,
+      0.68,
+      0.05
+     ],
+     "viaje": 84,
+     "curva": "s"
+    },
+    {
+     "t": "constancia",
+     "x": 0.741,
+     "y": 0.755,
+     "size": 0.051,
+     "in": 21,
+     "desde": [
+      1.02,
+      1.02,
+      0.3
+     ],
+     "viaje": 55
+    },
+    {
+     "t": "disciplina",
+     "x": 0.813,
+     "y": 0.135,
+     "size": 0.053,
+     "in": 17,
+     "desde": [
+      0.1,
+      -0.02,
+      0.3
+     ],
+     "viaje": 68,
+     "curva": "s"
+    },
+    {
+     "t": "paciencia",
+     "x": 0.219,
+     "y": 0.55,
+     "size": 0.05,
+     "in": 39,
+     "desde": [
+      -0.06,
+      1.0,
+      0.26
+     ],
+     "viaje": 34
+    },
+    {
+     "t": "tu carril",
+     "x": 0.286,
+     "y": 0.137,
+     "size": 0.054,
+     "in": 43,
+     "desde": [
+      0.0,
+      -0.04,
+      0.12
+     ],
+     "viaje": 28
+    }
+   ],
+   "destellos": [
+    [
+     71,
+     6,
+     3
+    ],
+    [
+     73,
+     7,
+     2
+    ],
+    [
+     75,
+     5,
+     2
+    ],
+    [
+     75,
+     2,
+     2
+    ],
+    [
+     77,
+     0,
+     2
+    ],
+    [
+     79,
+     3,
+     2
+    ]
+   ],
+   "etiquetas": {
+    "tc": [
+     3,
+     57,
+     54,
+     0
+    ],
+    "rec": 27,
+    "clip": "CLASE 07",
+    "tarjeta": [
+     "25",
+     "min"
+    ],
+    "formato": "IA · 4K",
+    "vivo": "Vista en vivo:"
+   },
+   "zoom": 13,
+   "zoom_foco": [
+    0.8,
+    0.34
+   ],
+   "dur": 133
+  },
+  {
+   "scene": "hm_calendario",
+   "pared": "#8a120e",
+   "cal": {
+    "titulo": "2026 · diciembre",
+    "dias": "L M M J V S D",
+    "inicio": 1,
+    "n": 31,
+    "x": 0.52,
+    "y": 0.31,
+    "w": 0.37,
+    "h": 0.5
+   },
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 1.05,
+    "x": 0.5,
+    "y": 1.02
+   },
+   "llama": {
+    "x": 0.5,
+    "y": 0.68,
+    "w": 0.42,
+    "h": 0.5,
+    "viento": 0.4
+   },
+   "cam": {
+    "s": [
+     1.0,
+     2.5
+    ],
+    "x": [
+     0,
+     -0.1
+    ],
+    "y": [
+     0,
+     0.12
+    ],
+    "ease": "in"
+   },
+   "tin": {
+    "type": "zoom",
+    "frames": 4,
+    "amt": 0.5
+   },
+   "tout": {
+    "type": "zoom",
+    "frames": 4,
+    "amt": 0.8
+   },
+   "dur": 60
+  },
+  {
+   "scene": "hm_silueta",
+   "fondo": {
+    "src": "src/fuego_bosque.mp4",
+    "s": 1.05,
+    "gain": 1.15,
+    "in": 0.3
+   },
+   "persona": {
+    "src": "src/joven2.mp4",
+    "matte": "src/joven2_matte.mp4",
+    "in": 0.2,
+    "speed": 0.5,
+    "h": 1.7,
+    "x": 0.27,
+    "y": 0.95
+   },
+   "fijo": "negro",
+   "tin": {
+    "type": "streak",
+    "frames": 2,
+    "px": 220
+   },
+   "dur": 30
+  },
+  {
+   "scene": "hm_rebanadas",
+   "base": {
+    "src": "src/joven2.mp4",
+    "in": 1.6,
+    "speed": 0.1,
+    "s": 1.55,
+    "x": 0.465,
+    "y": 0.4,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#020303"
+      ],
+      [
+       0.35,
+       "#0b0a0a"
+      ],
+      [
+       0.7,
+       "#77665c"
+      ],
+      [
+       1,
+       "#f6e4d6"
+      ]
+     ],
+     "mix": 1,
+     "gamma": 1.3
+    }
+   },
+   "foco": [
+    0.5,
+    0.4
+   ],
+   "desfase": 11,
+   "tin": {
+    "type": "hm_losetas",
+    "frames": 11,
+    "cols": 3,
+    "rows": 3
+   },
+   "dur": 84
+  },
+  {
+   "scene": "hm_tunel",
+   "base": {
+    "src": "src/joven2.mp4",
+    "in": 1.6,
+    "speed": 0.1,
+    "s": 1.55,
+    "x": 0.465,
+    "y": 0.4,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#020303"
+      ],
+      [
+       0.35,
+       "#0b0a0a"
+      ],
+      [
+       0.7,
+       "#77665c"
+      ],
+      [
+       1,
+       "#f6e4d6"
+      ]
+     ],
+     "mix": 1,
+     "gamma": 1.3
+    }
+   },
+   "persona": {
+    "src": "src/joven2.mp4",
+    "in": 1.6,
+    "speed": 0.1,
+    "s": 1.55,
+    "x": 0.465,
+    "y": 0.4,
+    "matte": "src/joven2_matte.mp4",
+    "cover": true
+   },
+   "persona_look": {
+    "stops": [
+     [
+      0,
+      "#020202"
+     ],
+     [
+      0.4,
+      "#2a160e"
+     ],
+     [
+      0.75,
+      "#a86a48"
+     ],
+     [
+      1,
+      "#ffd9b8"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.8
+   },
+   "tarjetas": [
+    "src/retrato_01_cma127573.jpg",
+    "src/retrato_03_cma153406.jpg",
+    "src/retrato_04_cma122348.jpg",
+    "src/retrato_06_cma152263.jpg",
+    "src/retrato_08_cma97167.jpg",
+    "src/retrato_11_cma119701.jpg",
+    "src/retrato_12_cma302194.jpg",
+    "src/retrato_13_cma97156.jpg",
+    "src/tarjeta_a00_cma159467.jpg",
+    "src/tarjeta_b00_cma313228.jpg",
+    "src/tarjeta_b01_cma127571.jpg",
+    "src/tarjeta_b02_cma153753.jpg",
+    "src/tarjeta_b03_cma151298.jpg",
+    "src/tarjeta_b05_cma135238.jpg",
+    "src/tarjeta_b06_cma167142.jpg",
+    "src/pintura_incendio_cma122351.jpg"
+   ],
+   "destello": 1,
+   "arranque": 22,
+   "bn_desde": 58,
+   "oscuro": 0.55,
+   "cols": 9,
+   "filas": 5,
+   "capas": 5,
+   "paso_x": 0.78,
+   "paso_y": 0.9,
+   "alto": 0.56,
+   "brillo": 0.6,
+   "dur": 79
+  },
+  {
+   "scene": "hm_cara_codigo",
+   "base": {
+    "src": "src/joven2.mp4",
+    "in": 1.6,
+    "speed": 0.1,
+    "s": 2.3,
+    "x": 0.47,
+    "y": 0.33
+   },
+   "caja": {
+    "x": 0.5,
+    "y": 0.555,
+    "w": 0.2,
+    "h": 0.075
+   },
+   "verde": [
+    [
+     30,
+     36
+    ],
+    [
+     44,
+     59
+    ]
+   ],
+   "ruido": [
+    [
+     40,
+     44
+    ]
+   ],
+   "quemado": [
+    [
+     56,
+     59
+    ]
+   ],
+   "dur": 59
+  },
+  {
+   "scene": "hm_silueta",
+   "fondo": {
+    "src": "src/nubes_atardecer.mp4",
+    "look": {
+     "stops": [
+      [
+       0,
+       "#0a1418"
+      ],
+      [
+       0.25,
+       "#16444e"
+      ],
+      [
+       0.5,
+       "#b8401c"
+      ],
+      [
+       0.75,
+       "#f58a2a"
+      ],
+      [
+       1,
+       "#ffd9a0"
+      ]
+     ],
+     "mix": 0.95,
+     "gamma": 0.85
+    },
+    "s": 1.5,
+    "x": 0.42,
+    "y": 0.36,
+    "speed": 0.4,
+    "pre": 1.9
+   },
+   "cerros": 0.84,
+   "persona": {
+    "src": "src/joven2.mp4",
+    "matte": "src/joven2_matte.mp4",
+    "in": 0.2,
+    "speed": 0.5,
+    "h": 1.3,
+    "x": 0.74,
+    "y": 0.84
+   },
+   "fijo": "negro",
+   "estela": {
+    "x0": 0.5,
+    "x1": 0.705,
+    "y": 0.165,
+    "v": 0.0005
+   },
+   "dur": 40
+  },
+  {
+   "src": "black",
+   "color": "#000000",
+   "clean": true,
+   "dur": 1
+  }
+ ]
+}

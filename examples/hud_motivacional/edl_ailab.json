@@ -1,0 +1,744 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.1,
+  "grain": 0.022,
+  "bloom": 0.1,
+  "soft": 0.15,
+  "ca": 0.0006,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "hm_silueta",
+   "fondo": {
+    "src": "src/nubes_atardecer.mp4",
+    "look": {
+     "stops": [
+      [
+       0,
+       "#0a0604"
+      ],
+      [
+       0.3,
+       "#3a1a08"
+      ],
+      [
+       0.6,
+       "#c95a12"
+      ],
+      [
+       0.85,
+       "#ff9a4a"
+      ],
+      [
+       1,
+       "#fff0e0"
+      ]
+     ],
+     "mix": 0.95,
+     "gamma": 0.8
+    },
+    "s": 1.0,
+    "x": 0.55,
+    "pre": 1.9,
+    "speed": 0.5
+   },
+   "persona": {
+    "src": "src/joven2.mp4",
+    "matte": "src/joven2_matte.mp4",
+    "in": 0.2,
+    "speed": 0.5,
+    "h": 0.62,
+    "x": 0.52,
+    "y": 0.7
+   },
+   "tono": 0.88,
+   "eventos": [
+    [
+     6,
+     7,
+     "blanco"
+    ],
+    [
+     7,
+     9,
+     "negro"
+    ],
+    [
+     12,
+     15,
+     "color",
+     "#ff7a1a"
+    ],
+    [
+     18,
+     19,
+     "blanco"
+    ],
+    [
+     19,
+     21,
+     "negro"
+    ],
+    [
+     24,
+     36,
+     "color",
+     "#ff7a1a",
+     true
+    ]
+   ],
+   "palabra": {
+    "t": "HOY",
+    "font": "mont",
+    "size": 0.05,
+    "x": 0.5,
+    "y": 0.74,
+    "color": "#000000",
+    "tr": -0.02
+   },
+   "gfx": [
+    {
+     "type": "title",
+     "text": "Aprender IA",
+     "size": 0.052,
+     "weight": "Black",
+     "x": 0.5,
+     "y": 0.15,
+     "start": 0,
+     "dur": 36,
+     "fade_in": 1
+    },
+    {
+     "type": "title",
+     "text": "no es talento",
+     "size": 0.052,
+     "weight": "Black",
+     "color": "#ff7a1a",
+     "x": 0.5,
+     "y": 0.21,
+     "start": 8,
+     "dur": 28,
+     "fade_in": 1
+    }
+   ],
+   "dur": 36
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 0.56,
+    "x": 0.5,
+    "y": 0.62
+   },
+   "fondo": "planos",
+   "semilla": 1,
+   "disco": {
+    "color": "#ff7a1a",
+    "r": 0.185,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "relleno": "boceto",
+   "dur": 6
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 0.56,
+    "x": 0.5,
+    "y": 0.62
+   },
+   "fondo": "blanco",
+   "relleno": "gris",
+   "contorno": false,
+   "dur": 2
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 0.56,
+    "x": 0.5,
+    "y": 0.62
+   },
+   "fondo": "pizarra",
+   "disco": {
+    "color": "#f2f5fb",
+    "r": 0.185,
+    "x": 0.5,
+    "y": 0.5,
+    "estilo": "rayado"
+   },
+   "relleno": "fondo",
+   "tiembla": 0.001,
+   "dur": 6
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 0.56,
+    "x": 0.5,
+    "y": 0.62
+   },
+   "fondo": "planos",
+   "semilla": 2,
+   "disco": {
+    "color": "#ff7a1a",
+    "r": 0.185,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "relleno": "negro",
+   "dur": 6
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 0.56,
+    "x": 0.5,
+    "y": 0.62
+   },
+   "fondo": "pizarra",
+   "disco": {
+    "color": "#f2f5fb",
+    "r": 0.185,
+    "x": 0.5,
+    "y": 0.5,
+    "suave": 0.003
+   },
+   "relleno": "bn",
+   "contorno": false,
+   "dur": 6
+  },
+  {
+   "scene": "hm_circulo",
+   "persona": {
+    "src": "src/mujer.mp4",
+    "matte": "src/mujer_matte.mp4",
+    "in": 0.2,
+    "speed": 0.6,
+    "zona": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "h": 0.56,
+    "x": 0.5,
+    "y": 0.62
+   },
+   "fondo": "planos",
+   "semilla": 1,
+   "disco": {
+    "color": "#ff7a1a",
+    "r": 0.185,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "relleno": "bn",
+   "contorno": false,
+   "dur": 10
+  },
+  {
+   "scene": "hm_hud",
+   "interior": {
+    "src": "src/camisa.mp4",
+    "look": {
+     "stops": [
+      [
+       0,
+       "#030202"
+      ],
+      [
+       0.4,
+       "#241006"
+      ],
+      [
+       0.75,
+       "#c06a2a"
+      ],
+      [
+       1,
+       "#fff0dc"
+      ]
+     ],
+     "mix": 1,
+     "gamma": 1.3
+    },
+    "speed": 0.45,
+    "s": 1.0,
+    "x": 0.42,
+    "y": 0.5
+   },
+   "ancho": [
+    0.92,
+    0.84
+   ],
+   "ancho_intro": 0.96,
+   "aspecto": 0.8,
+   "centro": [
+    0.5,
+    0.47
+   ],
+   "intro": 12,
+   "tau": 24,
+   "asienta": 70,
+   "intro_patron": [
+    0,
+    0.4,
+    0.85,
+    0.6,
+    0.8,
+    0.45,
+    0.95,
+    0.7,
+    0.55,
+    0.8,
+    0.5,
+    0.1
+   ],
+   "intro_lente": [],
+   "color_marco": "#ff7a1a",
+   "color": "#ff7a1a",
+   "font": "mont",
+   "etq_size": 0.0125,
+   "etq_font": "montm",
+   "palabras": [
+    {
+     "t": "práctica",
+     "x": 0.34,
+     "y": 0.44,
+     "size": 0.017,
+     "in": 0,
+     "sale": 12,
+     "desde": [
+      0.3,
+      0.36,
+      0.034
+     ],
+     "viaje": 70,
+     "curva": "s"
+    },
+    {
+     "t": "enfoque",
+     "x": 0.62,
+     "y": 0.53,
+     "size": 0.019,
+     "in": 0,
+     "sale": 12,
+     "desde": [
+      0.68,
+      0.4,
+      0.038
+     ],
+     "viaje": 70,
+     "curva": "s"
+    },
+    {
+     "t": "paso a paso",
+     "x": 0.46,
+     "y": 0.62,
+     "size": 0.015,
+     "in": 0,
+     "sale": 12,
+     "desde": [
+      0.36,
+      0.66,
+      0.03
+     ],
+     "viaje": 70,
+     "curva": "s"
+    },
+    {
+     "t": "constancia",
+     "x": 0.66,
+     "y": 0.705,
+     "size": 0.028,
+     "in": 18,
+     "desde": [
+      1.1,
+      0.95,
+      0.16
+     ],
+     "viaje": 46
+    },
+    {
+     "t": "disciplina",
+     "x": 0.7,
+     "y": 0.205,
+     "size": 0.03,
+     "in": 14,
+     "desde": [
+      0.2,
+      0.06,
+      0.15
+     ],
+     "viaje": 60,
+     "curva": "s"
+    },
+    {
+     "t": "paciencia",
+     "x": 0.22,
+     "y": 0.56,
+     "size": 0.028,
+     "in": 34,
+     "desde": [
+      -0.2,
+      0.9,
+      0.14
+     ],
+     "viaje": 34
+    },
+    {
+     "t": "tu carril",
+     "x": 0.27,
+     "y": 0.205,
+     "size": 0.03,
+     "in": 40,
+     "desde": [
+      -0.1,
+      0.05,
+      0.08
+     ],
+     "viaje": 28
+    }
+   ],
+   "destellos": [
+    [
+     66,
+     5,
+     3
+    ],
+    [
+     69,
+     4,
+     2
+    ],
+    [
+     72,
+     3,
+     2
+    ],
+    [
+     75,
+     0,
+     2
+    ]
+   ],
+   "etiquetas": {
+    "tc": [
+     0,
+     25,
+     0,
+     0
+    ],
+    "rec": 12,
+    "clip": "AI LAB SCHOOL",
+    "tarjeta": [
+     "25",
+     "min"
+    ],
+    "formato": "IA · 9:16",
+    "vivo": "En vivo:"
+   },
+   "zoom": 12,
+   "zoom_foco": [
+    0.5,
+    0.45
+   ],
+   "dur": 120
+  },
+  {
+   "scene": "hm_rebanadas",
+   "base": {
+    "src": "src/joven2.mp4",
+    "in": 1.6,
+    "speed": 0.1,
+    "s": 1.0,
+    "x": 0.465,
+    "y": 0.42,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#020303"
+      ],
+      [
+       0.35,
+       "#0b0a0a"
+      ],
+      [
+       0.7,
+       "#77665c"
+      ],
+      [
+       1,
+       "#f6e4d6"
+      ]
+     ],
+     "mix": 1,
+     "gamma": 1.3
+    }
+   },
+   "foco": [
+    0.5,
+    0.42
+   ],
+   "desfase": 9,
+   "tin": {
+    "type": "hm_losetas",
+    "frames": 9,
+    "cols": 3,
+    "rows": 3
+   },
+   "dur": 60
+  },
+  {
+   "scene": "hm_tunel",
+   "base": {
+    "src": "src/joven2.mp4",
+    "in": 1.6,
+    "speed": 0.1,
+    "s": 1.0,
+    "x": 0.465,
+    "y": 0.42,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#020303"
+      ],
+      [
+       0.35,
+       "#0b0a0a"
+      ],
+      [
+       0.7,
+       "#77665c"
+      ],
+      [
+       1,
+       "#f6e4d6"
+      ]
+     ],
+     "mix": 1,
+     "gamma": 1.3
+    }
+   },
+   "persona": {
+    "src": "src/joven2.mp4",
+    "in": 1.6,
+    "speed": 0.1,
+    "s": 1.0,
+    "x": 0.465,
+    "y": 0.42,
+    "matte": "src/joven2_matte.mp4",
+    "cover": true
+   },
+   "persona_look": {
+    "stops": [
+     [
+      0,
+      "#020202"
+     ],
+     [
+      0.4,
+      "#2a160e"
+     ],
+     [
+      0.75,
+      "#a86a48"
+     ],
+     [
+      1,
+      "#ffd9b8"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.8
+   },
+   "tarjetas": [
+    "src/retrato_01_cma127573.jpg",
+    "src/retrato_03_cma153406.jpg",
+    "src/retrato_04_cma122348.jpg",
+    "src/retrato_06_cma152263.jpg",
+    "src/retrato_08_cma97167.jpg",
+    "src/retrato_11_cma119701.jpg",
+    "src/retrato_12_cma302194.jpg",
+    "src/retrato_13_cma97156.jpg",
+    "src/tarjeta_a00_cma159467.jpg",
+    "src/tarjeta_b00_cma313228.jpg",
+    "src/tarjeta_b01_cma127571.jpg",
+    "src/tarjeta_b02_cma153753.jpg",
+    "src/tarjeta_b03_cma151298.jpg",
+    "src/tarjeta_b05_cma135238.jpg",
+    "src/tarjeta_b06_cma167142.jpg",
+    "src/pintura_incendio_cma122351.jpg"
+   ],
+   "destello": 1,
+   "arranque": 16,
+   "bn_desde": 44,
+   "oscuro": 0.55,
+   "cols": 7,
+   "filas": 9,
+   "capas": 5,
+   "paso_x": 1.0,
+   "paso_y": 0.55,
+   "alto": 0.3,
+   "brillo": 0.72,
+   "hueco": 0.22,
+   "cy": 0.42,
+   "dur": 54
+  },
+  {
+   "scene": "hm_cara_codigo",
+   "base": {
+    "src": "src/joven2.mp4",
+    "in": 1.6,
+    "speed": 0.1,
+    "s": 1.5,
+    "x": 0.465,
+    "y": 0.36
+   },
+   "caja": {
+    "x": 0.5,
+    "y": 0.51,
+    "w": 0.36,
+    "h": 0.045
+   },
+   "verde": [
+    [
+     12,
+     16
+    ],
+    [
+     22,
+     30
+    ]
+   ],
+   "ruido": [
+    [
+     18,
+     22
+    ]
+   ],
+   "tono_codigo": [
+    [
+     0,
+     "#050302"
+    ],
+    [
+     0.45,
+     "#5a2a08"
+    ],
+    [
+     0.8,
+     "#ff9a4a"
+    ],
+    [
+     1,
+     "#fff3e6"
+    ]
+   ],
+   "color_codigo": "#ffd9b8",
+   "cod_size": 0.014,
+   "dur": 30
+  },
+  {
+   "src": "black",
+   "color": "#000000",
+   "clean": true,
+   "gfx": [
+    {
+     "type": "title",
+     "text": "Comenta «IA»",
+     "size": 0.05,
+     "weight": "Black",
+     "color": "#ff7a1a",
+     "x": 0.5,
+     "y": 0.43,
+     "start": 2,
+     "fade_in": 2,
+     "over_finish": true
+    },
+    {
+     "type": "title",
+     "text": "y sígueme para más",
+     "size": 0.03,
+     "weight": "SemiBold",
+     "x": 0.5,
+     "y": 0.49,
+     "start": 10,
+     "fade_in": 2,
+     "over_finish": true
+    },
+    {
+     "type": "title",
+     "text": "AI LAB SCHOOL",
+     "size": 0.016,
+     "weight": "Bold",
+     "tracking": 0.2,
+     "x": 0.5,
+     "y": 0.9,
+     "start": 14,
+     "fade_in": 3,
+     "over_finish": true
+    }
+   ],
+   "dur": 48
+  }
+ ]
+}
