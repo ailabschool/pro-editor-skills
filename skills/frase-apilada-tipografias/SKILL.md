@@ -1,6 +1,6 @@
 ---
 name: frase-apilada-tipografias
-description: Úsala para hacer por código un reel de frase sobre fondo liso que se arma palabra por palabra en un bloque chico apilado y escalonado (serif chica + sans negrita apretada), con reemplazo de bloque en seco y una palabra final que cicla tipografías cada ~8 cuadros.
+description: Úsala para hacer por código un reel de frase sobre fondo liso que se arma palabra por palabra en un bloque chico apilado y escalonado (serif chica + sans negrita apretada), con reemplazo de bloque en seco y una palabra final que cicla tipografías cada ~8 cuadros; en 9:16 o 16:9.
 ---
 
 # Frase apilada con tipografías mezcladas
@@ -18,7 +18,7 @@ es la última palabra probándose 9 tipografías: es lo único que se mueve en t
 - `scripts/kit/proedit.py` (motor EDL → MP4), `scripts/kit/fx/fa_frase_apilada.py` (plugin), `scripts/kit/fonts/`
   (Montserrat, Inter, `fa/`: EB Garamond, Arimo, Abril Fatface, Chango, Barlow Condensed; y las del ciclo; todas libres).
 - `scripts/examples/frase_apilada/`: `build_edl.py` genera `edl.json` (reconstrucción fiel) y `edl_ailab.json` (versión
-  AI Lab School 9:16 con CTA). No necesita material: todo es tipografía.
+  AI Lab School 9:16 con CTA; `--formato 16:9` saca las dos en 1920×1080). No necesita material: todo es tipografía.
 - `references/analisis.md` (medidas y tabla de paridad), `references/escenas.md` (ficha por técnica), `references/EDL.md`.
 
 ## Reglas medidas (no las cambies sin motivo)
@@ -96,6 +96,20 @@ y mayúsculas `m_reg_up`, `m_black_up`.
   de tu palabra; si no, cámbiala por otra del mismo carácter.
 - `npx hyperframes measure energy REF.mp4 TUYO.mp4` contra el original: r ≥ 0.95 con desfase 0 si usaste sus tiempos.
 - Fondo en 0 y sin acabado: `"look":"none"`, `"clean":true`, `finish` en ceros.
+
+## Formatos: 16:9 y 9:16
+- **Cómo pedirlo:** `python3 build_edl.py` → `edl.json` y `edl_ailab.json` (1080×1920, lo medido);
+  `python3 build_edl.py --formato 16:9` → `edl_169.json` y `edl_ailab_169.json` (1920×1080). A mano: cambia `"w"`/`"h"`.
+- **Qué hace el plugin:** las `x`, `y`, `xh`, `fit_w` del bloque están medidas sobre un cuadro 9:16. Fuera de 9:16 el
+  bloque se dibuja sobre un **lienzo 9:16 virtual centrado** (ancho = lado corto; × 1.25 en horizontal: 1350×2400 px en
+  1920×1080), así conserva su forma, su escalonado y su tamaño de lectura. No hay que recalcular nada.
+- **Medidas en 16:9:** alto de x 0.019–0.034 → 46–82 px; el bloque de marca (escala 1.9) ocupa ~0.2–0.33 del ancho,
+  centrado en (0.5, 0.43); el fiel queda chico y centrado, como en el reel.
+- Lo que vive lejos del bloque se recoloca: una palabra cuya línea base caería fuera del cuadro se sujeta a y 0.07–0.94;
+  para ponerla donde quieres usa `y_lienzo = 0.5 + (y_real − 0.5)·alto/alto_lienzo` (la marca en y 0.90 → 0.68; ver `a_169`).
+- `fa_layout` se sigue llamando con `W=1080, H=1920` (el lienzo), también para 16:9.
+- Escapes: `"lienzo_w": px` cambia el ancho del lienzo (bloque más grande o más chico); `"lienzo": "cuadro"` vuelve a
+  fracciones del cuadro real. 1:1 y 4:5 usan lienzo de 1080×1920 centrado.
 
 ## Versión AI Lab School
 `edl_ailab.json` (1080×1920, 30 fps, 10.9 s) ya la trae; reglas:

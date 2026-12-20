@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Renderiza timeline.json a video (sin audio). El audio lo hace sonido.py y se une con mezclar.py.
 
-Uso: python3 render.py timeline.json salida_video.mp4 [--escala 0.5] [--desde 0 --hasta 99]
+Uso: python3 render.py timeline.json salida_video.mp4 [--escala 0.5] [--desde 0 --hasta 99] [--formato 16:9]
+
+Formato: sale del timeline ("salida": ancho/alto); --formato 9:16|16:9|1:1|4:5 lo cambia sin replanificar.
+En horizontal los textos se miden contra el lado corto x 16/9 (misma letra que en vertical), el split de
+franjas pasa a columnas y el subtítulo baja a y 0.86.
 
 Efectos por plano (fx_entrada del plano que entra):
   flash_blanco     2 cuadros: blanco 100 % y 50 % sobre el plano nuevo
@@ -15,16 +19,21 @@ split {n, desfase, modo: franjas|tira}, match (corte de movimiento: el encuadre 
 import sys, os, json, argparse, subprocess
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comun import leer_tramo, texto_rgba, pegar_rgba, hex2bgr, mascara_persona, movimiento, fila_en
+from comun import leer_tramo, texto_rgba, pegar_rgba, hex2bgr, mascara_persona, movimiento, fila_en, tam_formato, unidad
 
 ap = argparse.ArgumentParser()
 ap.add_argument("timeline"); ap.add_argument("salida")
 ap.add_argument("--escala", type=float, default=1.0)
 ap.add_argument("--desde", type=float, default=0.0); ap.add_argument("--hasta", type=float, default=1e9)
 ap.add_argument("--crf", default="20")
+ap.add_argument("--formato", default=None, help="9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO; por defecto el del timeline")
 A = ap.parse_args()
 T = json.load(open(A.timeline))
+if A.formato:
+    T["salida"]["ancho"], T["salida"]["alto"] = tam_formato(A.formato)
 W = int(T["salida"]["ancho"] * A.escala) // 2 * 2; H = int(T["salida"]["alto"] * A.escala) // 2 * 2
+U = unidad(W, H)          # base de tamaños de texto (= H en vertical)
+HORIZ = W > H * 1.2
 FPS = T["salida"]["fps"]; DUR = T["salida"]["dur"]
 E = {"grade": "oscuro_acento", "acento_modo": "conservar", "negro": 0.06, "gamma": 1.1, "contraste": 1.2, "saturacion": 0.25,
      "grano": 0.05, "vineta": 0.45, "letterbox": 0.0, "tinte_sombras": "#0B1A1E", "luz_lateral": 0.55}
@@ -164,6 +173,14 @@ def imagen_plano(p, F, u, Fpar=None, upar=0.0):
                 x = int(W * 0.04) + i * (pw + 8); y = H // 2 - ph // 2
                 out[y:y + ph, x:x + pw] = tile
             return out, None
+        if HORIZ:  # en horizontal las franjas van lado a lado (columnas) con la línea de acento vertical
+            out = np.zeros((H, W, 3), np.float32); bw = W // n; g = max(4, W // 300)
+            for i in range(n):
+                f = F.cuadro(max(0, u - i * sp.get("desfase", 0.12)), blur)
+                out[:, i * bw:i * bw + bw - g] = grade(cubrir(f, p["sujeto_x"], 1.0, bw - g, H))
+                if i < n - 1:
+                    out[:, i * bw + bw - g:i * bw + bw] = AC[None, None, :] if sp.get("linea_acento", True) else 0
+            return out, None
         out = np.zeros((H, W, 3), np.float32); bh = H // n; g = max(4, H // 300)
         for i in range(n):
             f = F.cuadro(max(0, u - i * sp.get("desfase", 0.12)), blur)
@@ -198,19 +215,20 @@ def textos_en(t, img, raw, mascara_fn, capa="imagen"):
         est = tx.get("estilo", "recurrente"); u = t - tx["t0"]
         col = tx.get("color", "#FFFFFF" if est in ("recurrente", "subtitulo") else ACENTO)
         if est == "recurrente":
-            a = tx_img(("r", tx["texto"], H), tx["texto"], "texto", H * tx.get("tam", 0.022), col)
+            a = tx_img(("r", tx["texto"], H), tx["texto"], "texto", U * tx.get("tam", 0.022), col, ancho_max=W * 0.9)
             pegar_rgba(img, a, W / 2, H * tx.get("y", 0.5))
         elif est == "subtitulo":
-            a = tx_img(("s", tx["texto"], H), tx["texto"], "texto_bold", H * tx.get("tam", 0.02), col)
-            pegar_rgba(img, a, W / 2, H * tx.get("y", 0.78))
+            a = tx_img(("s", tx["texto"], H), tx["texto"], "texto_bold", U * tx.get("tam", 0.02), col, ancho_max=W * 0.9)
+            pegar_rgba(img, a, W / 2, H * tx.get("y", 0.86 if HORIZ else 0.78))
         elif est == "titulo_detras" and raw is not None:
-            a = tx_img(("t", tx["texto"], W), tx["texto"], "titulo", H * tx.get("tam", 0.2), col, ancho_max=W * tx.get("ancho", 0.94))
+            a = tx_img(("t", tx["texto"], W), tx["texto"], "titulo", U * tx.get("tam", 0.2) if not HORIZ else min(U * tx.get("tam", 0.2), H * 0.27), col, ancho_max=W * tx.get("ancho", 0.94))
             m = mascara_fn()
             yy = tx.get("y", "auto")
             if yy == "auto":  # busca la altura donde el sujeto tapa ~15 % del título: se lee y queda "detrás"
                 if id(tx) not in _yauto:
                     hh, ww = a.shape[:2]; x0 = int(W / 2 - ww / 2); best = None
-                    for yc in np.linspace(0.12, 0.62, 26):
+                    ymin = 0.12 if not HORIZ else max(0.12, hh / 2 / H + 0.05)   # en horizontal la palabra no se sale por arriba
+                    for yc in np.linspace(ymin, 0.62, 26):
                         y0 = int(H * yc - hh / 2); band = m[max(0, y0):y0 + hh, max(0, x0):x0 + ww]
                         cov = float((band * (a[:band.shape[0], :band.shape[1], 3] > 0)).sum() / ((a[..., 3] > 0).sum() + 1))
                         sc = abs(cov - tx.get("tapado", 0.15)) + 0.1 * abs(yc - 0.38)
@@ -225,7 +243,7 @@ def textos_en(t, img, raw, mascara_fn, capa="imagen"):
         elif est == "golpe":  # una palabra por golpe/segmento
             pal = tx["texto"].split("|"); seg = (tx["t1"] - tx["t0"]) / len(pal); k = min(len(pal) - 1, int(u / seg))
             uu = u - k * seg; esc = 1.0 + 0.18 * max(0, 1 - uu * FPS / 3)
-            a = tx_img(("g", pal[k], H), pal[k], "titulo", H * tx.get("tam", 0.11), col, ancho_max=W * 0.9)
+            a = tx_img(("g", pal[k], H), pal[k], "titulo", U * tx.get("tam", 0.11), col, ancho_max=W * 0.9)
             if esc != 1.0:
                 a = cv2.resize(a, (int(a.shape[1] * esc), int(a.shape[0] * esc)))
             pegar_rgba(img, a, W / 2, H * tx.get("y", 0.5))
@@ -243,7 +261,7 @@ def tarjetas(p, t):
         c = {"texto": c}
     tam = c.get("tam", E.get("tagline_tam", 0.045))
     col = c.get("color", ACENTO)
-    a = tx_img(("tj", c["texto"], tam, col), c["texto"], c.get("fuente", "titulo"), H * tam, col, ancho_max=W * 0.86, tracking=c.get("tracking", 0.02))
+    a = tx_img(("tj", c["texto"], tam, col), c["texto"], c.get("fuente", "titulo"), U * tam, col, ancho_max=W * 0.86, tracking=c.get("tracking", 0.02))
     pegar_rgba(img, a, W / 2, H * c.get("y", 0.5))
     return img
 
@@ -294,7 +312,7 @@ def main():
         if nxt is not None and raw is not None:
             fxn = nxt.get("fx_entrada", [])
             if "silueta" in fxn and resto <= 3.0 / FPS:
-                m = mascara(); glow = cv2.GaussianBlur(m, (0, 0), H / 90)[..., None]; m = m[..., None]
+                m = mascara(); glow = cv2.GaussianBlur(m, (0, 0), U / 90)[..., None]; m = m[..., None]
                 img = img * (1 - np.clip(m + glow * 0.8, 0, 1)) + 255 * np.clip(m + glow * 0.8, 0, 1)
             if "barrido" in fxn and resto <= 3.0 / FPS:
                 q = 1 - resto * FPS / 3; img = np.roll(blur_dir(img, 15 + 140 * q), int(-W * 0.25 * q), axis=1)

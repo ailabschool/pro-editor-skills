@@ -104,6 +104,12 @@ def _pega(dst, img, x0, y0, alpha=1.0):
     PE.blit(dst, img, x0 + w / 2, y0 + h / 2, alpha)
 
 
+def _unidad(W, H):
+    """Unidad de los tamaños de texto: el alto en vertical (medidas del original); en 16:9 o 1:1, lado corto × 16/9,
+    para que título y subtítulo midan lo mismo respecto al lado corto."""
+    return H if PE.fmt(W, H) == "v" else min(W, H) * 16.0 / 9.0
+
+
 # ----------------------------------------------------------------------------- título del gancho
 # tamaños en fracción del ALTO, medidos: serif 0.031, grande 0.0625 (alto de mayúscula 0.044), chica 0.023
 ESTILOS_TITULO = {
@@ -127,11 +133,12 @@ def rd_titulo(frame, g, lf, W, H, seed, R):
     enf_k = g.get("escala_enfasis", 1.04)
     interl = g.get("interlinea", 0.93)
     lineas = g["lineas"]
-    alturas = [est[l.get("estilo", "serif")]["tam"] * H * interl for l in lineas]
+    U = _unidad(W, H)
+    alturas = [est[l.get("estilo", "serif")]["tam"] * U * interl for l in lineas]
     y = g.get("y", 0.5) * H - sum(alturas) / 2
     for l, alto in zip(lineas, alturas):
         e = est[l.get("estilo", "serif")]
-        px = int(round(e["tam"] * H))
+        px = int(round(e["tam"] * U))
         piezas, x = [], 0.0
         esp = _font(e["fuente"], px).getlength(" ")
         for w_ in l["palabras"]:
@@ -165,12 +172,12 @@ def rd_subtitulos(frame, g, lf, W, H, seed, R):
             actual = b
     if not actual or not actual.get("t"):
         return
-    px = int(round(g.get("tam", 0.0221) * H))
+    px = int(round(g.get("tam", 0.0221) * _unidad(W, H)))
     img, pad, tw = _texto(actual["t"], px, g.get("fuente", "serif"), g.get("color", "#f6d310"), g.get("tracking", 0.0),
                           sombra=g.get("sombra", 0.05), sombra_color=g.get("sombra_color", "#5a3200"), sombra_a=g.get("sombra_a", 0.6))
     f = _font(g.get("fuente", "serif"), px)
     asc, desc = f.getmetrics()
-    cy = actual.get("y", g.get("y", 0.74)) * H
+    cy = actual.get("y", g.get("y", 0.74 if PE.fmt(W, H) == "v" else 0.84)) * H    # en 16:9 baja al tercio inferior
     _pega(frame, img, int(round(g.get("x", 0.5) * W - tw / 2 - pad)), int(round(cy - (asc + desc) / 2 - pad)))
 
 
@@ -271,9 +278,12 @@ def rd_tarjeta_dia(R, s, i, k):
     p = _avance(i, dur, s.get("curva", 1.25), s.get("doses", True))
     a0, a1 = s.get("ancho", [0.37, 0.77])
     g0, g1 = s.get("paso", [0.050, 0.080])
-    f = _reticula(W, H, (g0 + (g1 - g0) * p) * W, s.get("fondo", "#1a1919"), s.get("linea", "#444343"),
+    fm = PE.fmt(W, H)
+    Wr = W if fm == "v" else min(W, H)    # ancho de referencia: el texto no llena un cuadro apaisado
+    cy0 = 0.4995 if fm == "v" else 0.45   # y sube un poco para no pisar el subtítulo (y 0.84)
+    f = _reticula(W, H, (g0 + (g1 - g0) * p) * Wr, s.get("fondo", "#1a1919"), s.get("linea", "#444343"),
                   polvo=s.get("polvo", 0.5), semilla=k, i=i)
-    ancho = (a0 + (a1 - a0) * p) * W
+    ancho = (a0 + (a1 - a0) * p) * Wr
     color = s.get("color", "#ae74f8")
     fu = s.get("fuente", "condensada")
     base_px = 600
@@ -286,13 +296,13 @@ def rd_tarjeta_dia(R, s, i, k):
     img = img[max(ys.min() - pad // 2, 0):ys.max() + pad // 2]
     est = s.get("estira", 1.45)           # la fuente del original es más alta que Anton: se estira en vertical (alto/ancho medido 0.82)
     img = cv2.resize(img, None, fx=esc, fy=esc * est, interpolation=cv2.INTER_AREA if esc * est < 1 else cv2.INTER_LINEAR)
-    PE.blit(f, img, s.get("x", 0.5) * W, s.get("y", 0.4995) * H, 1.0)
+    PE.blit(f, img, s.get("x", 0.5) * W, s.get("y", cy0) * H, 1.0)
     et = s.get("etiqueta")
     if et:
         ew = ancho * s.get("ancho_etiqueta", 0.545)
         img2, pad2, tw2 = _texto(et, 160, s.get("fuente_etiqueta", "etiqueta"), s.get("color_etiqueta", "#ffffff"), -0.03,
                                  glow=0.12, glow_color=s.get("glow_etiqueta", "#cfd6ff"), glow_a=0.55)
-        PE.blit(f, img2, s.get("x", 0.5) * W, s.get("y", 0.4995) * H, 1.0, ew / tw2)
+        PE.blit(f, img2, s.get("x", 0.5) * W, s.get("y", cy0) * H, 1.0, ew / tw2)
     if s.get("fuga", "suave"):
         f = _fuga(f, i, s.get("fuga", "suave"), s.get("fuga_fuerza", 1.0), k)
     return f
@@ -309,10 +319,7 @@ def rd_tarjeta_cartel(R, s, i, k):
     dur = s["dur"]
     p = _avance(i, dur, s.get("curva", 1.0), s.get("doses", True))
     g0, g1 = s.get("paso", [0.0528, 0.0556])
-    f = _reticula(W, H, (g0 + (g1 - g0) * p) * W, s.get("fondo", "#1a1919"), s.get("linea", "#444343"),
-                  polvo=s.get("polvo", 0.5), semilla=k, i=i)
     a0, a1 = s.get("ancho", [0.616, 0.70])
-    pw = int(round((a0 + (a1 - a0) * p) * W))
     path = s["src"] if os.path.isabs(s["src"]) else os.path.join(R.base, s["src"])
     if path not in _cart:
         im = cv2.imread(path, cv2.IMREAD_COLOR)
@@ -320,14 +327,22 @@ def rd_tarjeta_cartel(R, s, i, k):
             raise SystemExit(f"no pude abrir el cartel {path}")
         _cart[path] = im
     im = _cart[path]
+    Wr, Wg, cy0 = W, W, 0.499
+    if PE.fmt(W, H) != "v":               # fuera de vertical el cartel se ajusta al ALTO: llega al 70 % al final del
+        Wg = min(W, H)                    # empuje y sube un poco, para dejar el subtítulo (y 0.84) libre debajo
+        Wr = min(W, s.get("alto", 0.70) * H / (max(a0, a1) * im.shape[0] / im.shape[1]))
+        cy0 = 0.41
+    f = _reticula(W, H, (g0 + (g1 - g0) * p) * Wg, s.get("fondo", "#1a1919"), s.get("linea", "#444343"),
+                  polvo=s.get("polvo", 0.5), semilla=k, i=i)
+    pw = int(round((a0 + (a1 - a0) * p) * Wr))
     ph = int(round(pw * im.shape[0] / im.shape[1]))
     car = cv2.resize(im, (pw, ph), interpolation=cv2.INTER_AREA if pw < im.shape[1] else cv2.INTER_CUBIC)
-    cx, cy = s.get("x", 0.5) * W, s.get("y", 0.499) * H
+    cx, cy = s.get("x", 0.5) * W, s.get("y", cy0) * H
     x0, y0 = int(round(cx - pw / 2)), int(round(cy - ph / 2))
     # sombra
     sa = s.get("sombra", 0.6)
     if sa > 0:
-        blur = s.get("sombra_blur", 0.028) * W
+        blur = s.get("sombra_blur", 0.028) * Wg
         m = np.zeros((H, W), np.uint8)
         off = int(s.get("sombra_y", 0.006) * H)
         cv2.rectangle(m, (x0 - 6, y0 - 6 + off), (x0 + pw + 6, y0 + ph + 6 + off), 255, -1)

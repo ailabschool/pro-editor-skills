@@ -1,12 +1,12 @@
 ---
 name: comic-edit
-description: Úsala para editar por código un video con montaje estilo cómic (periódicos, viñetas con trama de puntos y recortes con contorno, cajas de texto, letras con video dentro, visor, láseres, retratos con tinte, glitch, mosaico) o un loop cenital de héroe a pluma con texto curvo y cambio de paleta.
+description: Úsala para editar por código un video con montaje estilo cómic (periódicos, viñetas con trama de puntos y recortes con contorno, cajas de texto, letras con video dentro, visor, láseres, retratos con tinte, glitch, mosaico) o un loop cenital de héroe a pluma con texto curvo y cambio de paleta; todo en 16:9 o 9:16.
 ---
 
 # comic-edit
 
-Edita por código (motor **proedit**: EDL JSON → MP4) con el lenguaje de un «edit de cómic». Cubre dos formatos medidos
-cuadro por cuadro de dos reels de referencia:
+Edita por código (motor **proedit**: EDL JSON → MP4) con el lenguaje de un «edit de cómic». Cubre dos piezas medidas
+cuadro por cuadro de dos reels de referencia (cada una sirve en 16:9 y en 9:16: ver «Formatos: 16:9 y 9:16»):
 
 - **Montaje 16:9 a 24 fps** (`references/DduRKPCy5Bd/`): 13 escenas reutilizables, de la apertura con periódicos al cierre con logotipo.
 - **Loop cenital 9:16 a 30 fps** (`references/Dg229NFp1PX/`): un héroe dibujado a pluma visto desde arriba, emblema en el piso,
@@ -126,6 +126,33 @@ Detalle de cada escena, con sus tiempos: `references/DduRKPCy5Bd/escenas.md` y `
 Trampas del motor: en un plano de escena no uses las claves `cam`, `hold` ni `step` para tus parámetros (son del motor);
 por eso la cámara de `ce_pagina` se llama `camara`. La clave `cam` del motor sí sirve para dar un empuje a cualquier escena.
 
+## Formatos: 16:9 y 9:16
+
+Cada pieza tiene un formato de origen, pero las tres sirven en horizontal y en vertical. Se pide con `"w"`/`"h"` (o
+`"formato"`) en el EDL, o con `--formato` en los scripts:
+
+```bash
+python3 build_edl.py [--ailab] --formato 9:16           # montaje vertical  -> edl_916.json / edl_ailab_916.json
+python3 build_edl_cenital.py [--ailab] --formato 16:9   # loop horizontal   -> edl_cenital_169.json / edl_cenital_ailab_169.json
+```
+
+- **Montaje en 9:16** (`ce_comic.py`): los tamaños que en 16:9 son fracción del alto (cajas, etiquetas, títulos, visor,
+  emblema, escala del periódico y de la página) se miden contra `0.95 × ancho` (1026 px en 1080×1920); las alturas
+  siguen en fracción del alto y los fondos, tramas y recortes llenan el cuadro. La tarjeta del cierre pasa a `[0.74, 0.15]`.
+- Lo que `build_edl.py` recoloca en 9:16 (función `vertical`): periódico al centro y a 0.68 de escala; la cámara de
+  `ce_pagina` sigue a la caja de texto de cada viñeta (`cx` = x de la caja, `s` 2.0–2.6) y la tercera caja baja a la
+  misma viñeta; bloques de `ce_tipo_video` al doble de `ancho` (0.52–0.57) y acercados al centro; etiquetas de retrato
+  en y 0.62 con `px` 0.07; etiqueta del glitch `px` 0.085; título detrás de la persona `alto` 0.24, y 0.36; título del
+  gancho en y 0.74 (área segura de Reels). Regla: ninguna caja a menos de 0.05 del borde.
+- **Loop cenital en 16:9** (`ce_cenital.py`): la focal y los trazos se miden contra `alto × 9/16 × 1.3` en vez del
+  ancho; el héroe entra completo y el emblema del piso y el texto curvo se abren a los lados. No cambia ninguna clave.
+- **Escenas de historia en 16:9** (`ce_h_`): están compuestas en vertical; en horizontal o cuadrado cada escena se
+  dibuja en un cuadro 4:5 del alto (864×1015 en 1920×1080) puesto al centro como viñeta con filete de tinta, y a los lados
+  sigue la misma imagen ampliada, oscura y en trama de puntos. `"vineta_asp"` cambia la proporción (0.8) y
+  `"vineta": false` lo apaga. Es una adaptación general: no recompone cada escena a lo ancho.
+- Revisa siempre la hoja de contacto del formato nuevo: los recortes de personas (`cx`, `cy`, `zoom`) se pensaron para
+  su formato de origen y en el otro pueden pedir otro encuadre.
+
 ## QA antes de entregar
 
 - Saca la hoja de contacto (`--sheet`) y revisa que ningún plano se quede quieto más de 1.5 s.
@@ -150,7 +177,7 @@ por eso la cámara de `ce_pagina` se llama `camara`. La clave `cam` del motor s�
 
 ## Escenas de historia (ce_h_)
 
-`scripts/kit/fx/ce_historia.py` agrega 12 escenas verticales (9:16, 24 fps) para contar una **mini historieta en tres actos**
+`scripts/kit/fx/ce_historia.py` agrega 12 escenas pensadas en vertical (9:16, 24 fps; en 16:9 salen como viñeta centrada) para contar una **mini historieta en tres actos**
 (villano → sus crímenes → héroe → giro → llamado) sin repetir el montaje de los reels de referencia. Todo se dibuja por código;
 las personas salen de película de dominio público con su matte. Ejemplo completo con voz: `ALS-CE02` (`build.py`, `mezcla.py`).
 

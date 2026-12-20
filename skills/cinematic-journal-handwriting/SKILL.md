@@ -1,6 +1,6 @@
 ---
 name: cinematic-journal-handwriting
-description: Úsala para editar por código un reel vertical tipo «diario cinematográfico»: etalonaje monocromo rojo-ámbar, una palabra roja en mayúsculas por golpe, frase en columna, letra manuscrita que se escribe sola, firma sobre negro, macros de hojas, látigos y fallas de color.
+description: Úsala para editar por código un reel tipo «diario cinematográfico» (9:16 o 16:9): etalonaje monocromo rojo-ámbar, una palabra roja en mayúsculas por golpe, frase en columna, letra manuscrita que se escribe sola, firma sobre negro, macros de hojas, látigos y fallas de color.
 ---
 
 # Diario cinematográfico con letra manuscrita
@@ -31,7 +31,7 @@ El esqueleto de la letra usa `cv2.ximgproc.thinning` (opencv-contrib) y, si no e
 
 ## Reglas medidas
 
-1. **30 fps, vertical.** Todo el montaje se cuenta en cuadros; el original es 29.97.
+1. **30 fps; medido en vertical (también sale en 16:9).** Todo el montaje se cuenta en cuadros; el original es 29.97.
 2. **Palabra roja**: MAYÚSCULAS, negrita, alto de mayúscula **0.0344 H** (66 px), centrada en (0.5, 0.5), **#f3380b** con halo propio. Una palabra por plano, cambia en el corte (28–56 cuadros por palabra). Dentro de un plano: 6–21 cuadros por palabra. Nunca dos palabras a la vez.
 3. **Columna**: una palabra por renglón, alto 0.0208 H, primer renglón en y 0.084 y **paso 0.1385 H**; 7 renglones llenan el cuadro. Entradas: +33, +39, +45, +52, +62, +73, +79 cuadros; se va en el corte (+100). Plano largo y quieto debajo.
 4. **Subtítulo blanco**: alto 0.024–0.027 H en y 0.666. O se acumula con el borde izquierdo fijo (+0, +10, +18, +25) o es una palabra sola de 8–19 cuadros.
@@ -81,6 +81,17 @@ Desde Python: `escritura(texto, fuente, px)` devuelve la máscara y el mapa de o
 - El blanco del texto no se tiñe de rojo: la halación va con `pre: true`.
 - Negros en negro: p5 de luminancia por debajo de 12 en los planos rojos.
 - Ningún texto, persona ni marca del reel de referencia.
+
+## Formatos: 16:9 y 9:16
+
+El estilo se midió en vertical 9:16 (1080×1920); el plugin lo rehace en horizontal 16:9 (1920×1080).
+
+- **Cómo pedirlo**: `python3 build_edl.py --formato 16:9` escribe `edl_169.json` (con `--ailab`, `edl_ailab_169.json`); sin argumento escribe el `edl.json` vertical de siempre. En un EDL propio: `"w": 1920, "h": 1080` o `"formato": "16:9"`.
+- **Tamaños**: en vertical `cap`, `alto` y `renglon` son fracción del alto (1920). En horizontal el plugin los mide contra **1.5 × lado corto** (1620 px): la palabra roja (`cap` 0.0344) mide 56 px de mayúscula, la firma (`alto` 0.105) 170 px. No cambies los valores.
+- **`jw_cuaderno`**: conserva su proporción (no se aplasta) y ocupa ~0.45 del alto (`alto_h` 1.8; y 0.28–0.72). La letra que iba encima y debajo del cuaderno se separa: manuscrita en `y` 0.17, subtítulo que se acumula en `y` 0.86, título de marca `size` 0.05 en `y` 0.075.
+- **`jw_hojas`** y **`jw_residuo`**: la hoja apaisada lleva renglones ~3× más largos para que la tinta llene el ancho; el paneo sigue al tamaño de la letra.
+- **`jw_columna`**: los 7 renglones caben igual (y 0.084 + 0.1385 por renglón). **`jw_velocimetro`**: cifra de 486 px con el rótulo 267 px arriba. **`jw_vineta`**: la elipse conserva su proporción 1.32:1 y cubre ~0.8 del alto. **`jw_garabatos`** y **`jw_chispas`**: los trazos conservan su tamaño; la región sigue al cuadro.
+- En vertical deja la palabra roja en `y` 0.5 y el texto principal entre y 0.13 y 0.76 (área segura).
 
 ## Versión AI Lab School
 

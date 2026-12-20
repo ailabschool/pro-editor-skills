@@ -1,6 +1,6 @@
 ---
 name: cinematographic-text
-description: Úsala para poner por código texto cinematográfico tipo neón sobre un video vertical, con golpes de una palabra grande, bloque compuesto (serif cursiva chica + sans grande) que se arma palabra por palabra, frase serif con acentos en negrita cursiva y subtítulo pequeño con resplandor medido.
+description: Úsala para poner por código texto cinematográfico tipo neón sobre un video vertical u horizontal (9:16 o 16:9), con golpes de una palabra grande, bloque compuesto (serif cursiva chica + sans grande) que se arma palabra por palabra, frase serif con acentos en negrita cursiva y subtítulo pequeño con resplandor medido.
 ---
 
 # Texto cinematográfico (neón) por código
@@ -61,3 +61,12 @@ Opciones de `ct_texto`: `estilos` (sobrescribe por estilo: `fuente`, `acento`, `
 - Fondo negro o material oscuro; blanco para el texto corrido.
 - **Título solo en el gancho** (golpes + bloque); después solo el sub pequeño blanco con sombra. Sin zooms repetidos en el fondo (`cam.s` casi fijo).
 - Cierre: último sub con el CTA de comentar y seguir (p. ej. «Comenta AGENTE y síguenos»).
+
+## Formatos: 16:9 y 9:16
+
+- Nativo 9:16 (`"w": 1080, "h": 1920`): `python3 build_edl.py [--ailab]` → `edl.json` / `edl_ailab.json`, tal como se midió.
+- Horizontal 16:9: `python3 build_edl.py --formato 16:9 [--ailab]` → `edl_169.json` / `edl_ailab_169.json` (`"w": 1920, "h": 1080`). En un EDL propio basta cambiar `w`/`h` (o `"formato": "16:9"`); las piezas no se tocan.
+- Todas las alturas de `ESTILOS`, los huecos, el resplandor y la sombra se miden contra un alto de referencia: en vertical es el alto del cuadro; en 16:9 y 1:1 es lado corto × 16/9. Así la letra mide lo mismo respecto al lado corto: golpe 130 px de mayúscula, grande 117 px, serif 56 px, sub 35 px, tanto en 1080×1920 como en 1920×1080.
+- Composición: golpes, bloque y frase siguen centrados (y ≈ 0.50). El subtítulo pequeño va a y = 0.681 en 9:16 (libra el pie de Reels), a 0.855 en 16:9 y a 0.79 en 1:1. Se cambia con `"centros": {"sub": 0.8}` en el gráfico o `"y"` en la pieza.
+- Si la línea más ancha de una pieza no cabe (94 % del ancho en 9:16, área segura en los demás), la pieza entera se reduce sola; aun así parte las frases en renglones de 2–4 palabras en vertical.
+- El fondo `ct_fondo` y los planos de material se adaptan solos (recorte `cover`). Verifica con `--still` un golpe, el bloque completo, la frase más larga y un subtítulo en cada formato.

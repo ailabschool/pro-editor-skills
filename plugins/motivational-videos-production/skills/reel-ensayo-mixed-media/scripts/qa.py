@@ -15,7 +15,7 @@ def sh(c):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video"); ap.add_argument("--cuadricula"); ap.add_argument("--cada", type=float, default=1.0)
-    ap.add_argument("--words"); ap.add_argument("--res", default="1080x1920", help="resolución esperada (1440x1080 para 4:3 nativo)")
+    ap.add_argument("--words"); ap.add_argument("--res", default="1080x1920", help="resolución esperada (1440x1080 para 4:3 nativo; 1920x1080 para 16:9 y 4:3_en_16:9)")
     a = ap.parse_args()
     pr = json.loads(sh(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", a.video]).stdout)
     v = [s for s in pr["streams"] if s["codec_type"] == "video"][0]

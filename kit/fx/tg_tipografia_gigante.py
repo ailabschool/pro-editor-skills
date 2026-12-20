@@ -41,7 +41,7 @@ def _hex(h):
 def palabra_mascara(word, W, H, g):
     """Máscara uint8 (H, W) de la palabra: alto = top..bottom del cuadro, ancho natural x xscale, tope maxw."""
     key = ("pal", word, W, H, g.get("top", 0.0), g.get("bottom", .992), g.get("xscale", .37), g.get("maxw", .985),
-           g.get("x", .5), g.get("wt", 700), g.get("tracking", -0.05))
+           g.get("x", .5), g.get("wt", 700), g.get("tracking", -0.05), g.get("xscale_min", .22), g.get("ancla_y", .5))
     if key in _cache:
         return _cache[key]
     px = 600
@@ -68,9 +68,16 @@ def palabra_mascara(word, W, H, g):
     nw = a.shape[1] * sy * g.get("xscale", .37)
     nw = min(nw, g.get("maxw", .985) * W)
     nh = a.shape[0] * sy
+    y_top = g.get("top", 0.0) * H
+    if W / float(H) < 1.3:      # vertical o cuadrado: la palabra llena el ANCHO; si para caber a todo el alto habría que
+        xs_min = g.get("xscale_min", .22)          # aplastarla más que xscale_min, se baja el alto y se centra
+        if nw / (a.shape[1] * sy) < xs_min:
+            k = nw / (a.shape[1] * sy * xs_min)
+            sy *= k; nh = a.shape[0] * sy
+            y_top += th * (1 - k) * g.get("ancla_y", .5); y_off *= k
     r = cv2.resize(a, (max(int(nw), 1), max(int(nh), 1)), interpolation=cv2.INTER_AREA)
     m = np.zeros((H, W), np.uint8)
-    y0 = int(g.get("top", 0.0) * H - y_off)
+    y0 = int(y_top - y_off)
     x0 = int(g.get("x", .5) * W - nw / 2)
     ys0, xs0 = max(y0, 0), max(x0, 0)
     ys1, xs1 = min(y0 + r.shape[0], H), min(x0 + r.shape[1], W)
@@ -155,7 +162,8 @@ def p_lente(f, p, i, s, R):
     key = ("lente", W, H, p.get("r", .62), p.get("soft", .22), p.get("cx", .5), p.get("cy", .5))
     if key not in _cache:
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-        d = np.sqrt(((xx - p.get("cx", .5) * W) / (W / 2)) ** 2 + ((yy - p.get("cy", .5) * H) / (W / 2)) ** 2)
+        rn = W / 2 if W / float(H) >= 1.3 else .75 * min(W, H)     # vertical: el círculo casi toca los lados
+        d = np.sqrt(((xx - p.get("cx", .5) * W) / rn) ** 2 + ((yy - p.get("cy", .5) * H) / rn) ** 2)
         m = np.clip(1 - (d - p.get("r", .62) + p.get("soft", .22)) / p.get("soft", .22), 0, 1) ** 1.5
         _cache[key] = cv2.merge([(m * 255).astype(np.uint8)] * 3)
     return cv2.multiply(f, _cache[key], scale=1 / 255)
@@ -168,12 +176,16 @@ def p_dobleexp(f, p, i, s, R):
         im = Image.new("L", (W, H), 0); d = ImageDraw.Draw(im)
         lines = p.get("lines", ["APRENDE", "A VER", "DE NUEVO"])
         y = int(.08 * H)
+        px, xl, ps, ys = int(.24 * H), .33, int(.03 * H), .88
+        if W / float(H) < 1.3:                       # vertical: bloque a todo el ancho, centrado en alto
+            xl = .07
+            px = int(min(.2 * H, px * .88 * W / max(_inter(px, 800).getlength(ln) for ln in lines)))
+            y = int(.45 * H - px * .95 * len(lines) / 2); ps = int(.032 * W); ys = (y + px * .95 * len(lines) + px * .3) / H
         for k, ln in enumerate(lines):
-            px = int(.24 * H)
             fnt = _inter(px, 800)
-            d.text((int(.33 * W), y), ln, font=fnt, fill=255); y += int(px * .95)
-        fnt = _inter(int(.03 * H), 500)
-        d.text((int(.34 * W), int(.88 * H)), p.get("small", "un manual para principiantes"), font=fnt, fill=200)
+            d.text((int(xl * W), y), ln, font=fnt, fill=255); y += int(px * .95)
+        fnt = _inter(ps, 500)
+        d.text((int((xl + .01) * W), int(ys * H)), p.get("small", "un manual para principiantes"), font=fnt, fill=200)
         t = np.asarray(im)
         t = cv2.GaussianBlur(t, (0, 0), 1.2)
         _cache[key] = cv2.merge([t, t, t])
@@ -192,7 +204,8 @@ def _ojo_base(W, H, p):
     """Ojo macro (piel, esclerótica, iris, párpados, pestañas) en BGR float; adaptado de relleno_fractal.ojo_generado."""
     cx, cy, ri = p.get("cx", .5) * W, p.get("cy", .52) * H, p.get("r_iris", .085) * W
     x0, x1 = p.get("x0", .3) * W, p.get("x1", .74) * W
-    hu, hl = p.get("hu", .16) * H, p.get("hl", .11) * H
+    Hk = H * p.get("_hk", 1.0)                       # alto de referencia de párpados y pestañas (ver s_ojo)
+    hu, hl = p.get("hu", .16) * Hk, p.get("hl", .11) * Hk
     a = p.get("apertura", .85)
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     xn, yn = x / W, y / H
@@ -229,20 +242,20 @@ def _ojo_base(W, H, p):
     yy = np.arange(H, dtype=np.float32)[:, None]
     inside = ((yy > yu[None]) & (yy < yl[None]) & (u[None] > 0) & (u[None] < 1)).astype(np.float32)
     inside = cv2.GaussianBlur(inside, (0, 0), 2.0)
-    sh_lid = np.clip((yy - yu[None]) / (.07 * H), 0, 1) ** .7
+    sh_lid = np.clip((yy - yu[None]) / (.07 * Hk), 0, 1) ** .7
     out = skin * (1 - inside[..., None]) + eye * (sh_lid * inside)[..., None]
     crease = np.zeros((H, W), np.float32)
-    cv2.polylines(crease, [np.int32([(xx, yu[xx] - .08 * H * sh[xx] - .02 * H) for xx in range(int(x0), int(x1), 6)])], False, 1.0, int(.014 * H), cv2.LINE_AA)
-    out *= 1 - .5 * cv2.GaussianBlur(crease, (0, 0), .014 * H)[..., None]
+    cv2.polylines(crease, [np.int32([(xx, yu[xx] - .08 * Hk * sh[xx] - .02 * Hk) for xx in range(int(x0), int(x1), 6)])], False, 1.0, int(.014 * Hk), cv2.LINE_AA)
+    out *= 1 - .5 * cv2.GaussianBlur(crease, (0, 0), .014 * Hk)[..., None]
     lash = np.zeros((H, W), np.float32)
     for k in range(170):
         uu = rnd.uniform(.03, .98); xx = int(x0 + uu * (x1 - x0))
-        L = (.02 + .03 * math.sin(math.pi * uu)) * H * rnd.uniform(.7, 1.2)
+        L = (.02 + .03 * math.sin(math.pi * uu)) * Hk * rnd.uniform(.7, 1.2)
         an = -math.pi / 2 + (uu - .5) * 1.7 + rnd.uniform(-.2, .2)
         pts = [(xx + L * t * math.cos(an) + (L * .3 * t * t) * (1 if uu > .5 else -1), yu[xx] + L * t * math.sin(an)) for t in np.linspace(0, 1, 5)]
         cv2.polylines(lash, [np.int32(pts)], False, rnd.uniform(.4, .9), 2, cv2.LINE_AA)
     for k in range(70):
-        uu = rnd.uniform(.1, .95); xx = int(x0 + uu * (x1 - x0)); L = .018 * H * rnd.uniform(.6, 1.3)
+        uu = rnd.uniform(.1, .95); xx = int(x0 + uu * (x1 - x0)); L = .018 * Hk * rnd.uniform(.6, 1.3)
         an = math.pi / 2 + (uu - .5) * 1.0
         cv2.line(lash, (xx, int(yl[xx] + 4)), (int(xx + L * math.cos(an)), int(yl[xx] + 4 + L * math.sin(an))), .5, 1, cv2.LINE_AA)
     lash = cv2.GaussianBlur(lash, (0, 0), .7)[..., None]
@@ -273,7 +286,15 @@ def s_ojo(R, s, i, k):
     p = s.get("ojo", {})
     key = ("ojo", R.W, R.H, repr(sorted(p.items())))
     if key not in _cache:
-        _cache[key] = _ojo_base(R.W, R.H, p)
+        W, H = R.W, R.H
+        if W / float(H) >= 1.3:
+            _cache[key] = _ojo_base(W, H, p)
+        else:   # vertical o cuadrado: lienzo virtual más ancho con el ojo a escala del ancho, recortado centrado en el ojo
+            x0, x1 = p.get("x0", .3), p.get("x1", .74)
+            Wv = int(min(1.5 * H, .94 * W / (x1 - x0))) // 2 * 2
+            f = _ojo_base(Wv, H, dict(p, _hk=(Wv / 1.5) / H))
+            xo = int(min(max((x0 + x1) / 2 * Wv - W / 2, 0), Wv - W))
+            _cache[key] = np.ascontiguousarray(f[:, xo:xo + W])
     return _cache[key].copy()
 
 # ============================================================== SHOTS: interfaces de editor (originales, sin marcas)
@@ -539,7 +560,34 @@ def s_noche(R, s, i, k):
         cv2.ellipse(f, (int(.5 * W) + ox * 2, int(1.1 * H)), (int(.4 * W), int(.3 * H)), 0, 0, 360, (12, 12, 14), -1, cv2.LINE_AA)
     return f
 
-SHOTS = {"tg_ojo": s_ojo, "tg_ui": s_ui, "tg_reloj": s_reloj, "tg_noche": s_noche}
+# Las escenas generadas se midieron en 3:2. En vertical (o cuadrado) se dibujan sobre un lienzo virtual 3:2 del alto
+# del cuadro y se recorta la franja centrada en lo importante ("foco_x", 0-1): un detalle macro, sin deformar.
+class _RV:
+    def __init__(self, R, W):
+        self.W, self.H, self.fps = W, R.H, R.fps
+
+_FOCO = {"timeline": None, "vectorscopio": .45, "ruedas": .52, "scopes": .56, "celular": .51, "celular_lista": .51, "herramientas": .52}
+def _virtual(fn, foco_fn):
+    def w(R, s, i, k):
+        W, H = R.W, R.H
+        if W / float(H) >= 1.3:
+            return fn(R, s, i, k)
+        Wv = int(1.5 * H) // 2 * 2
+        f = fn(_RV(R, Wv), s, i, k)
+        xo = int(min(max(s.get("foco_x", foco_fn(s)) * Wv - W / 2, 0), Wv - W))
+        return np.ascontiguousarray(f[:, xo:xo + W])
+    return w
+
+def _foco_ui(s):
+    m = s.get("modo", "timeline")
+    if m == "timeline":
+        return s.get("cabezal", .62) - .06
+    if m in ("celular", "celular_lista"):
+        return s.get("px", .36) + .15
+    return _FOCO.get(m, .5)
+
+SHOTS = {"tg_ojo": s_ojo, "tg_ui": _virtual(s_ui, _foco_ui), "tg_reloj": _virtual(s_reloj, lambda s: .46),
+         "tg_noche": _virtual(s_noche, lambda s: .5)}
 GFX = {"tg_palabra": g_palabra}
 TRANS = {}
 def p_portada(f, p, i, s, R):
@@ -555,12 +603,19 @@ def p_portada(f, p, i, s, R):
         shirt = cv2.GaussianBlur(shirt, (0, 0), 3)
         im = Image.new("L", (W, H), 0); d = ImageDraw.Draw(im)
         y = int(.27 * H)
-        for ln in p.get("lines", ["APRENDE", "A VER", "DE NUEVO"]):
-            d.text((int(.21 * W), y), ln, font=_inter(int(.16 * H), 300), fill=255); y += int(.17 * H)
-        d.text((int(.36 * W), int(.93 * H)), p.get("small", "UN MANUAL PARA EMPEZAR CON IA"), font=_inter(int(.035 * H), 500), fill=230)
+        lines = p.get("lines", ["APRENDE", "A VER", "DE NUEVO"])
+        px, xl, ps, xs_, ys = int(.16 * H), .21, int(.035 * H), .36, .93
+        if W / float(H) < 1.3:                       # vertical: la portada ocupa casi todo el ancho y el título se ajusta a ella
+            xl, xs_, ys = .12, .14, .8
+            px = int(px * .76 * W / max(_inter(px, 300).getlength(ln) for ln in lines)); ps = int(.03 * W)
+        for ln in lines:
+            d.text((int(xl * W), y), ln, font=_inter(px, 300), fill=255); y += int(px * 1.06)
+        d.text((int(xs_ * W), int(ys * H)), p.get("small", "UN MANUAL PARA EMPEZAR CON IA"), font=_inter(ps, 500), fill=230)
         _cache[key] = (shirt, np.asarray(im))
     shirt, t = _cache[key]
     x0, y0, x1, y1 = int(.19 * W), int(.22 * H), int(.75 * W), int(1.02 * H)
+    if W / float(H) < 1.3:
+        x0, x1 = int(.07 * W), int(.93 * W)
     out = shirt.copy()
     cover = cv2.resize(f, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
     out[y0:min(y1, H), x0:x1] = cover[:min(y1, H) - y0]

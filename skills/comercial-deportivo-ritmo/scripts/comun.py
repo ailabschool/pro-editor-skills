@@ -15,6 +15,22 @@ FUENTES = {
 }
 
 
+FORMATOS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
+
+
+def tam_formato(f):
+    """'16:9' | '9:16' | '1:1' | '4:5' | '1920x1080' -> (ancho, alto)."""
+    if f in FORMATOS:
+        return FORMATOS[f]
+    a, b = f.lower().split("x"); return int(a), int(b)
+
+
+def unidad(W, H):
+    """Base de los tamaños de texto: en vertical es el alto (como siempre); en horizontal o cuadrado,
+    el lado corto x 16/9, para que una letra mida lo mismo respecto al lado corto en los dos formatos."""
+    return H if H > W else min(W, H) * 16 / 9
+
+
 def fuente(tipo, px):
     for p in FUENTES.get(tipo, []) + ([tipo] if os.path.exists(str(tipo)) else []):
         if os.path.exists(p):

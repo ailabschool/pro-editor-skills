@@ -455,13 +455,26 @@ def _paso_activo(pasos, i):
     return cur, i - f0
 
 
+def _caja_franja(W, H, fr):
+    """(bw, bh, bx, by) de la franja dentro de un cuadro W×H. Ocupa el ancho ("w") y toma el alto de su proporción;
+    si así no cabe de alto (franja 9:16 o 4:3 en un cuadro 16:9, franja 16:9 en 16:9), se ajusta al alto y queda
+    centrada con bandas a los lados. Una franja que casi llena el cuadro (±1 %) lo llena."""
+    bw = int(W * fr.get("w", 1.0))
+    bh = int(round(bw / fr.get("ar", FRANJA_AR) / 2)) * 2
+    if bh > H:
+        bh = H - H % 2
+        bw = min(W, int(round(bh * fr.get("ar", FRANJA_AR) / 2)) * 2)
+        if bw >= W * 0.99:
+            bw = W
+        return bw, bh, (W - bw) // 2, (H - bh) // 2
+    return bw, bh, (W - bw) // 2, min(max(int(H * fr.get("cy", .5) - bh / 2), 0), H - bh)
+
+
 def _franja(R, s):
     fr = s.get("franja")
     if not fr:
         return R.W, R.H, 0, 0
-    bw = int(R.W * fr.get("w", 1.0))
-    bh = int(round(bw / fr.get("ar", FRANJA_AR) / 2)) * 2
-    return bw, bh, (R.W - bw) // 2, int(R.H * fr.get("cy", .5) - bh / 2)
+    return _caja_franja(R.W, R.H, fr)
 
 
 # ----------------------------------------------------------------------------- escena
@@ -514,8 +527,7 @@ def rr_rectangulos(A, B, i, n, p, seed):
     h, w = A.shape[:2]
     fr = p.get("franja")
     if fr:                                   # ambos planos ya traen la franja: se compone solo dentro de ella
-        bw = int(w * fr.get("w", 1.0)); bh = int(round(bw / fr.get("ar", FRANJA_AR) / 2)) * 2
-        bx, by = (w - bw) // 2, int(h * fr.get("cy", .5) - bh / 2)
+        bw, bh, bx, by = _caja_franja(w, h, fr)
         out = A.copy()
         Bb = grano(B[by:by + bh, bx:bx + bw], p.get("grano", .08), i)
         out[by:by + bh, bx:bx + bw] = componer(np.ascontiguousarray(A[by:by + bh, bx:bx + bw]), Bb, paso, li, p.get("inset"))

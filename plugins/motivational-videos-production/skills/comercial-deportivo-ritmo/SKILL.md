@@ -56,7 +56,7 @@ Variantes:
 
 ## Parámetros
 
-- **Formato:** 1080×1920, 30 fps (24 si el material es de cine). Banda 16:9 solo si el material es horizontal y no aguanta el recorte.
+- **Formato:** 1080×1920 o 1920×1080 (`--formato 16:9`), 30 fps (24 si el material es de cine). Banda 16:9 solo si el material es horizontal y no aguanta el recorte.
 - **Duración por plano:** gancho 0.1–0.2 s; desarrollo 0.4–1.0 s; respiro 1.0–1.5 s (2.5–3× la media); clímax 0.08–0.3 s. Media total de las referencias: 0.48–0.82 s en las piezas "de ritmo", 1.2–2.4 s en las narradas.
 - **Corte al golpe:** el corte cae en el golpe o **1 cuadro después**, nunca antes (mediana medida: +17 a +35 ms). Entre 36 y 54 % de los cortes de las piezas de ritmo caen a <120 ms de un golpe fuerte; el resto sigue a la voz o al movimiento.
 - **Color:** negros aplastados (luma media 30–70/255), saturación 0–0.55 y **un solo acento** (rojo #E3131B, verde neón #39FF6A, naranja). Tres modos: `conservar` (material a color: solo sobrevive el tono del acento), `luz_lateral` (B/N o archivo: una luz del color del acento entra por un lado), `duotono`. Sombras teñidas (#0B1A1E teal / #0A1418).
@@ -118,7 +118,7 @@ Estilos de texto: `recurrente`, `titulo_detras` (con `y: "auto"` busca la altura
 
 **Rejilla a una lista de golpes:** si tu música o tu voz ya existen, pon `"ritmo": {"audio": "pista.wav"}` (detecta golpes por flujo espectral) o pega a mano la lista en `golpes`; cada "beat" de la estructura pasa a ser "un golpe de la lista", aunque sean irregulares. Luego `sonido.py --pista pista.wav` para no generar música.
 
-**Match cut de movimiento:** con `"match": true` el planificador elige, para cada plano, el tramo cuyo movimiento va en la misma dirección que el final del plano anterior, y el encuadre 9:16 se centra en el centroide del movimiento de cada plano: el sujeto queda en el mismo lugar de la pantalla y el gesto continúa a través del corte. Para un match exacto (una patada que termina en un balón) fija `in` a mano en ambos clips y revisa con `hoja_cuadros.py` cuadro a cuadro.
+**Match cut de movimiento:** con `"match": true` el planificador elige, para cada plano, el tramo cuyo movimiento va en la misma dirección que el final del plano anterior, y el encuadre (9:16 o 16:9) se centra en el centroide del movimiento de cada plano: el sujeto queda en el mismo lugar de la pantalla y el gesto continúa a través del corte. Para un match exacto (una patada que termina en un balón) fija `in` a mano en ambos clips y revisa con `hoja_cuadros.py` cuadro a cuadro.
 
 **Split screen de dos mitades con relevo (F8-09):** `"mitades": true` en una sección parte la pantalla en dos mitades verticales; en cada corte cambia **un solo lado** y el otro sigue corriendo con el plano anterior, alternando. Con `match: true` implícito, el gesto que sale por la costura lo continúa el clip del otro lado. Prueba: `skills/comercial-deportivo-ritmo/ejemplos/prueba_split.mp4`.
 
@@ -145,6 +145,25 @@ En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está 
 python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
 ```
 
+## Formatos: 9:16 y 16:9
+
+Por defecto sale vertical (1080×1920). Para horizontal (1920×1080) hay tres formas equivalentes:
+
+```bash
+python3 scripts/planificar.py proyecto.json timeline.json --formato 16:9   # queda escrito en el timeline
+python3 scripts/render.py timeline.json video.mp4 --formato 16:9          # o al renderizar, sin replanificar
+```
+o en el proyecto: `"salida": {"ancho": 1920, "alto": 1080, "fps": 30}`. `--formato` acepta `9:16`, `16:9`, `1:1`, `4:5` o `ANCHOxALTO`.
+
+Qué cambia en horizontal:
+- **Texto:** los tamaños (`tam`) se miden contra el lado corto × 16/9, así la letra mide lo mismo que en vertical (frase recurrente ≈ 42 px, tagline ≈ 86 px de mayúscula a 1080 de alto) y nada pasa del 86–94 % del ancho.
+- **Título detrás del sujeto:** tope de 27 % del alto y `y: "auto"` ya no lo deja salirse por arriba.
+- **Split de franjas:** las 3 franjas apiladas pasan a 3 columnas lado a lado con la línea de acento vertical. `mitades` y `tira` no cambian.
+- **Subtítulo:** baja a `y` 0.86 (en vertical se queda en 0.78; para Reels súbelo a ≤ 0.74 si el texto es largo).
+- **Encuadre:** el recorte sigue centrado en el sujeto (`sujeto_x`); con material 4:3 casi no se pierde imagen, así que `zoom` puede quedarse en 1.0.
+
+En vertical deja el texto fuera del 13 % superior y del 24 % inferior (interfaz de Reels/TikTok). `qa.py` no revisa la resolución: confírmala con `ffprobe`.
+
 ## Lista de verificación final
 
 - [ ] Primer sonido antes de la primera imagen reveladora; primer corte antes de 1.2 s.
@@ -154,7 +173,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 - [ ] Cortes en el golpe o 1 cuadro después: `qa.py` → "cortes sobre golpe" ≥ 70 % en secciones de beat.
 - [ ] Ningún destello dura más de 3 cuadros; no más de un efecto cada 2 cortes fuera del clímax.
 - [ ] Silencio real antes del tagline (medir en el WAV: −∞ dB) y tagline ≤ 5 palabras.
-- [ ] −14 LUFS ±1, pico ≤ −1 dBTP, 1080×1920, 30 fps, sin metadatos (`qa.py`).
+- [ ] −14 LUFS ±1, pico ≤ −1 dBTP, 1080×1920 (o 1920×1080), 30 fps, sin metadatos (`qa.py`).
 - [ ] Revisar `cuadricula.jpg` y `hoja.jpg`: ningún plano sin sujeto, ningún encuadre vacío por el recorte.
 
 ## Errores conocidos
@@ -171,4 +190,4 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ## Entrega
 
-H.264 `-preset veryfast -crf 20`, AAC 192k, 1080×1920, 30 fps, `-map_metadata -1 -fflags +bitexact` (lo hace `mezclar.py`). Material y fuentes con licencia en `assets/CREDITOS.md` del proyecto.
+H.264 `-preset veryfast -crf 20`, AAC 192k, 1080×1920 (o 1920×1080), 30 fps, `-map_metadata -1 -fflags +bitexact` (lo hace `mezclar.py`). Material y fuentes con licencia en `assets/CREDITOS.md` del proyecto.

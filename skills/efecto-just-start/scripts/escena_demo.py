@@ -7,6 +7,7 @@ acciones están pensados para la frase de ejemplo (5 palabras a 70 bpm).
 
 Uso:
   python3 escena_demo.py salida.mp4 [--w 1080 --h 1920 --fps 30 --dur 12.4]
+  python3 escena_demo.py salida.mp4 --w 1920 --h 1080     # horizontal: misma escena centrada, muro más ancho
 """
 import argparse, math, subprocess
 import numpy as np
@@ -21,10 +22,13 @@ ap.add_argument("--dur", type=float, default=12.4)
 ap.add_argument("--seed", type=int, default=7)
 a = ap.parse_args()
 W, H, FPS = a.w, a.h, a.fps
-S = W / 1080.0                      # escala respecto al diseño a 1080 de ancho
+S = min(W, H) / 1080.0              # escala respecto al diseño a 1080 de lado corto (= ancho en vertical)
+HORIZ = W > H
+OX = (W - 1080 * S) / 2 if HORIZ else 0.0   # en horizontal la escena de 1080 de ancho va centrada
 rng = np.random.default_rng(a.seed)
 
-GROUND = int(1420 * S)              # línea donde pisa la figura
+GROUND = int(1420 * S) if not HORIZ else int(H * 0.80)   # línea donde pisa la figura
+Y = (lambda v: int(v * S)) if not HORIZ else (lambda v: GROUND - int((1420 - v) * S))   # alturas del diseño vertical
 
 # ---------- fondo estático ----------
 def fondo():
@@ -44,12 +48,12 @@ def fondo():
         for x in range(-bw + off, W, bw):
             cv2.line(img, (x, y), (x, min(y + bh, GROUND)), (98, 139, 172), max(1, int(2 * S)), cv2.LINE_AA)
     # puerta oscura con marco
-    x0, x1, y0 = int(80 * S), int(330 * S), int(760 * S)
+    x0, x1, y0 = int(OX + 80 * S), int(OX + 330 * S), Y(760)
     cv2.rectangle(img, (x0 - int(14 * S), y0 - int(40 * S)), (x1 + int(14 * S), GROUND), (40, 38, 36), -1)
     cv2.rectangle(img, (x0, y0), (x1, GROUND), (22, 14, 8), -1)
     cv2.rectangle(img, (x0, y0), (x1, y0 + int(26 * S)), (90, 96, 104), -1)
     # placa pequeña a la derecha
-    cv2.rectangle(img, (int(960 * S), int(880 * S)), (int(1040 * S), int(1380 * S)), (60, 62, 66), -1)
+    cv2.rectangle(img, (int(OX + 960 * S), Y(880)), (int(OX + 1040 * S), Y(1380)), (60, 62, 66), -1)
     # banqueta y pista
     cv2.rectangle(img, (0, GROUND), (W, GROUND + int(70 * S)), (70, 92, 110), -1)
     cv2.rectangle(img, (0, GROUND + int(70 * S)), (W, H), (78, 62, 18), -1)
@@ -177,6 +181,7 @@ N = int(round(a.dur * FPS))
 for i in range(N):
     t = i / FPS
     x, pose, fac = estado(t)
+    x += OX
     fr = BG.copy()
     # sombra dura del sol sobre el muro (desplazada a la derecha y arriba)
     sh = np.zeros((H, W), np.uint8)

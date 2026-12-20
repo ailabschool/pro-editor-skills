@@ -1,6 +1,6 @@
 ---
 name: comparativa-boceto-final
-description: Úsala para editar por código un reel «Boceto vs Video final»: dos tarjetas fijas sobre fondo oscuro (boceto a lápiz generado desde el plano y su versión final animada) que cambian juntas por corte seco, con etiquetas pixel, zoom-out de entrada y versión 9:16 AI Lab School.
+description: Úsala para editar por código un reel «Boceto vs Video final»: dos tarjetas fijas sobre fondo oscuro (boceto a lápiz generado desde el plano y su versión final animada) que cambian juntas por corte seco, con etiquetas pixel, zoom-out de entrada y versión AI Lab School; en 9:16 (tarjetas verticales) o 16:9 (apaisadas).
 ---
 
 # Comparativa «Boceto vs Video final» (storyboard ↔ plano terminado)
@@ -101,7 +101,21 @@ python3 build_edl.py --ailab && python3 ../../kit/proedit.py edl_ailab.json aila
 - [ ] El fondo se intuye pero no se lee; ninguna fila compite con las etiquetas.
 - [ ] `measure cuts` de HyperFrames da los cortes en los cuadros de tu tabla; `measure energy` contra el original r ≥ 0.8.
 
-## Versión AI Lab School (9:16)
+## Formatos: 16:9 y 9:16
+- **Cómo pedirlo:** `python3 build_edl.py [--ailab]` → 1080×1920 (lo medido); agrega `--formato 16:9` →
+  `edl_169.json` / `edl_ailab_169.json` (1920×1080). A mano basta cambiar `"w"`/`"h"`: el plugin recompone solo.
+- **Composición 16:9:** las dos tarjetas pasan a apaisadas 16:9, lado a lado y con los bordes de abajo alineados:
+  boceto `[0.025, 0.415, 0.40, 0.40]` (768×432 px) y final `[0.445, 0.28, 0.535, 0.535]` (1027×578 px). 1:1: tarjetas 4:5.
+  Con `caja_boceto` / `caja_final` pones las tuyas.
+- **Texto:** etiquetas, hueco, título y panel de capas se miden con lado corto × 16/9 (lo mismo que el alto en vertical):
+  «Video final» sigue en 73 px. El título del gancho se sube encima del boceto (centrado en él y ajustado a su ancho)
+  para no pisar la etiqueta del final; `titulo.x` lo mueve.
+- **Dentro de la tarjeta apaisada** los generadores se recomponen: `terminal` conserva la forma de la ventana (alto 0.5
+  de la tarjeta), `boton` y `cierre` usan el alto como referencia (icono + dos líneas caben), `estallido` y `vuelo` miden
+  con el lado corto, y los `textos` sobre material usan `size` × lado corto (en `--formato 16:9` suben × 1.25).
+- El material de cada par se recorta a la tarjeta (cover): en 16:9 conviene material apaisado; en 9:16, vertical.
+
+## Versión AI Lab School
 
 `python3 build_edl.py --ailab` genera `edl_ailab.json` con las reglas de marca:
 

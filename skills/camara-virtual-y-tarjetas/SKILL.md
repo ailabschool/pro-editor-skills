@@ -1,6 +1,6 @@
 ---
 name: camara-virtual-y-tarjetas
-description: Úsala para dar movimiento por código a fotos, documentos y capturas de pantalla (cámara virtual con empujes medidos, inclinación 3D y foco selectivo), y para montar tarjetas flotantes, muro de tarjetas, pantalla partida, ventana 4:3 y tarjeta con esquinas en videos de corte rápido.
+description: Úsala para dar movimiento por código a fotos, documentos y capturas de pantalla (cámara virtual con empujes medidos, inclinación 3D y foco selectivo), y para montar tarjetas flotantes, muro de tarjetas, pantalla partida, ventana 4:3 y tarjeta con esquinas en videos de corte rápido, en 16:9 y 9:16.
 ---
 
 # Cámara virtual y tarjetas
@@ -57,6 +57,22 @@ El plano completo se encoge a 0.47 (cada cuadro recorre 40 % de lo que falta) y 
 - Ventana poligonal: `"fx": {"matte": [[.42,0],[1,0],[1,.78],[.62,.9],[.36,.62],[.3,.2]]}`; los bordes derivan unos píxeles.
 - Archivo con ojo de pez: `"fx": {"barrel": 0.15}` + look `bw`.
 - Cabezas recortadas sobre muro duotono: recorte con alfa (rembg o similar) en escala de grises, suben desde abajo con desenfoque y un cuadro de corte horizontal desplazado. Pásalas como PNG con `gfx image`.
+
+## Formatos: 16:9 y 9:16
+
+Se pide con `"w"`/`"h"` (1920×1080 o 1080×1920) o `"formato"` en el EDL; en los ejemplos, `build_edl.py --formato 9:16` escribe `edl_916.json`.
+
+| Recurso | 16:9 | 9:16 |
+|---|---|---|
+| Cámara sobre material 16:9 | `cam.x` tal cual | El material se recorta al centro (3.16× más ancho que el cuadro): multiplica `cam.x` por 3.16 para conservar el sujeto |
+| Tarjetas flotantes | `w` 0.46–0.5, repartidas a los lados | `w` 0.62–0.72, repartidas a lo alto (`y` −0.27 … 0.2), `x` ±0.13 |
+| Muro de tarjetas (`wall`) | tarjetas de 0.43 del ancho | tarjetas de 0.7 del ancho y filas a su altura (solo); `muro_tarjetas` usa 7 columnas y retrocede a 0.4 |
+| Pantalla partida | dos columnas, divisor vertical | dos filas, divisor horizontal (solo; `"split_dir"` lo fuerza) |
+| Ventana 4:3 | `{"ar": 1.333, "h": 0.84}` | `{"ar": 0.8, "h": 0.6}` (4:5 de 0.85 del ancho); `ventana_losetas` pasa a 3:4 con losetas 3×4 |
+| Tarjeta con esquinas | 0.47 del ancho, 902×640 | `fm_card`: 4:5 de 0.8 del ancho; esquinas de 27 px |
+| Pantalla virtual 3D | reproductor 0.36–1.05 del ancho | 0.61–1.15 del ancho, centrado; HUD de cámara más corto |
+
+Las inclinaciones (`rx`, `ry`, `rz`), los empujes y el foco selectivo no dependen del formato. En vertical deja el texto de las tarjetas dentro de x 0.07–0.93 e y 0.13–0.76.
 
 ## Errores ya vistos
 

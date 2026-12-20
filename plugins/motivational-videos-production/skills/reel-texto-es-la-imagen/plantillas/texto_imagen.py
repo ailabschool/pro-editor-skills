@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Motor del formato «el texto es la imagen».
 
-Renderiza un reel vertical a partir de un proyecto JSON (ver ejemplos/ y referencias/esquema.md):
+Renderiza un reel vertical (9:16) u horizontal (16:9) a partir de un proyecto JSON (ver ejemplos/ y referencias/esquema.md):
 escenas con fondo (color, textura generada, imagen o video), capas de texto que entran palabra por
 palabra (tiempos uniformes, a tempo, o leídos de un words.json de la locución), palabra clave con
 fuente que cambia, collage 3x3, díptico tipo libreta, patrón de texto repetido, tarjetas y crawl.
@@ -9,6 +9,12 @@ fuente que cambia, collage 3x3, díptico tipo libreta, patrón de texto repetido
 Uso:
   python texto_imagen.py proyecto.json -o salida_sin_audio.mp4 [--escala 0.5] [--desde 0 --hasta 5]
   python texto_imagen.py proyecto.json --cuadro 3.2 -o cuadro.png      # un solo cuadro para revisar
+  python texto_imagen.py proyecto.json -o h.mp4 --formato 16:9          # horizontal 1920x1080 (9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO)
+
+Formato: "lienzo": {"w", "h"} o {"formato": "16:9"} o --formato (que manda). En horizontal `tam` y los demás tamaños
+(radio, lomo, hueco, pies) son fracción del lado corto del marco, así la letra mide lo mismo que en vertical; el marco
+«banda» conserva su proporción y crece hasta llenar el cuadro. Una escena o una capa puede traer
+"horizontal": {"caja": [...], "tam": ..., ...}: valores que sustituyen a los suyos solo en lienzo apaisado.
 
 Solo dibuja la imagen (sin audio). La mezcla y la entrega van en scripts/mezcla.py.
 """
@@ -34,6 +40,22 @@ FUENTES_BASE = {
     "gotica": "UnifrakturMaguntia-Book.ttf",          # blackletter para el cambio de fuente
     "mano": "Caveat-Medium.ttf",                      # manuscrita para el cambio de fuente
 }
+
+
+FORMATOS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
+BASE_ESCENA = None   # base de los tamaños de la escena que se dibuja; None = ancho del marco (lienzo vertical)
+
+
+def tam_formato(f):
+    if f in FORMATOS:
+        return FORMATOS[f]
+    a, b = f.lower().split("x")
+    return int(a), int(b)
+
+
+def lado_base(W):
+    """Lado contra el que se miden tam, radio, lomo, hueco…: el ancho del marco en vertical; en horizontal, su lado corto."""
+    return BASE_ESCENA or W
 
 
 # ----------------------------------------------------------------------------- utilidades
@@ -234,6 +256,7 @@ class CapaTexto:
         self.c = cfg
         self.ctx = ctx
         self.W, self.H = W, H
+        self.B = ctx.get("base") or W   # base de tamaños (= ancho del marco en vertical)
         self.ini, self.fin = escena_ini, escena_fin
         self.toks = tokenizar(cfg["texto"])
         self.mayus = cfg.get("mayus", False)
@@ -283,7 +306,7 @@ class CapaTexto:
 
     # --- medidas
     def _font(self, st):
-        return self.ctx["fuentes"].get(st["fuente"], st["tam"] * self.W)
+        return self.ctx["fuentes"].get(st["fuente"], st["tam"] * self.B)
 
     def _txt(self, t):
         s = t["txt"]
@@ -301,7 +324,7 @@ class CapaTexto:
             t["wpx"] = f.getlength(self._txt(t))
             asc, desc = f.getmetrics()
             t["asc"], t["desc"] = asc, desc
-            t["sp"] = t["st"]["tam"] * self.W * esp
+            t["sp"] = t["st"]["tam"] * self.B * esp
         # renglones: cortes forzados + ajuste por ancho
         lineas, cur, cw = [], [], 0
         for t in self.toks:
@@ -321,14 +344,14 @@ class CapaTexto:
         # alturas de renglón (sobre la cifra de altura de mayúsculas: interlineado apretado)
         alt = []
         for ln in lineas:
-            px = max(t["st"]["tam"] * self.W for t in ln)
+            px = max(t["st"]["tam"] * self.B for t in ln)
             alt.append(px * il)
         total_h = sum(alt)
         va = c.get("vertical", "arriba")
         y = by if va == "arriba" else (by + (bh - total_h) / 2 if va == "centro" else by + bh - total_h)
         self.alto_total = total_h
         al = c.get("alinear", "izq")
-        paso = c.get("paso_escalon", 0.0) * self.W  # escalonada: desplazamiento por renglón
+        paso = c.get("paso_escalon", 0.0) * self.B  # escalonada: desplazamiento por renglón
         for k, ln in enumerate(lineas):
             widths = [t["wpx"] for t in ln]
             gaps = [ln[i]["sp"] for i in range(len(ln) - 1)]
@@ -412,7 +435,7 @@ class CapaTexto:
                 st.update(v)
                 if v.get("mayus") is not None:
                     txt = t["txt"].upper() if v["mayus"] else t["txt"].lower()
-                f = self.ctx["fuentes"].get(st["fuente"], st["tam"] * self.W)
+                f = self.ctx["fuentes"].get(st["fuente"], st["tam"] * self.B)
                 nw = f.getlength(txt)
                 x = t["x"] + (t["wpx"] - nw) / 2 if cl.get("anclar", "centro") == "centro" else t["x"]
             col = hex2rgb(color_override or st["color"])
@@ -421,7 +444,7 @@ class CapaTexto:
             y = base - asc
             cont = st.get("contorno")
             if st.get("hueco"):
-                sw = max(1, int(st["tam"] * self.W * 0.035))
+                sw = max(1, int(st["tam"] * self.B * 0.035))
                 m1 = Image.new("L", lienzo.size, 0); m2 = Image.new("L", lienzo.size, 0)
                 ImageDraw.Draw(m1).text((x, y), txt, font=f, fill=255, stroke_width=sw, stroke_fill=255)
                 ImageDraw.Draw(m2).text((x, y), txt, font=f, fill=255)
@@ -538,7 +561,7 @@ def capa_imagen(lienzo, cfg, t, ini, fin, medios, cache, W, H):
         spec = dict(cfg, tipo=cfg.get("tipo_src", "imagen"))
     spec.pop("caja", None)
     img = pintar_fondo(spec, w, h, t - ini, fin - ini, medios, cache).convert("RGBA")
-    img = esquinas(img, int(cfg.get("radio", 0) * W))
+    img = esquinas(img, int(cfg.get("radio", 0) * lado_base(W)))
     if cfg.get("sombra"):
         sh = Image.new("RGBA", lienzo.size, (0, 0, 0, 0))
         ImageDraw.Draw(sh).rectangle([x + 6, y + 14, x + w + 6, y + h + 14], fill=(0, 0, 0, 110))
@@ -549,11 +572,11 @@ def capa_imagen(lienzo, cfg, t, ini, fin, medios, cache, W, H):
 def capa_patron(lienzo, cfg, fuentes, W, H):
     """Frase repetida en renglones (arriba y abajo del díptico)."""
     x, y, w, h = caja_px(cfg["caja"], W, H)
-    f = fuentes.get(cfg.get("fuente", "sans"), cfg.get("tam", 0.016) * W)
+    f = fuentes.get(cfg.get("fuente", "sans"), cfg.get("tam", 0.016) * lado_base(W))
     txt = cfg["texto"].upper() if cfg.get("mayus", True) else cfg["texto"]
     col = hex2rgb(cfg.get("color", "#2A2A2A"))
     d = ImageDraw.Draw(lienzo)
-    lh = cfg.get("tam", 0.016) * W * cfg.get("interlineado", 1.25)
+    lh = cfg.get("tam", 0.016) * lado_base(W) * cfg.get("interlineado", 1.25)
     n = int(h // lh)
     tw = f.getlength(txt)
     for i in range(n):
@@ -564,7 +587,7 @@ def capa_patron(lienzo, cfg, fuentes, W, H):
 def capa_libreta(lienzo, cfg, t, ini, fin, medios, cache, W, H):
     """Díptico tipo libreta de espiral: dos páginas con secuencias de imágenes que se alternan."""
     x, y, w, h = caja_px(cfg["caja"], W, H)
-    gap = int(cfg.get("lomo", 0.035) * W)
+    gap = int(cfg.get("lomo", 0.035) * lado_base(W))
     pw = (w - gap) // 2
     iv = cfg.get("intervalo", 0.13)
     for lado, seq, des in (("izq", cfg["izq"], 0.0), ("der", cfg["der"], cfg.get("desfase", iv / 2))):
@@ -577,7 +600,7 @@ def capa_libreta(lienzo, cfg, t, ini, fin, medios, cache, W, H):
     d.rectangle([x + pw, y, x + pw + gap, y + h], fill=hex2rgb(cfg.get("color_lomo", "#EDEBE6")))
     n = cfg.get("anillos", 9)
     cx = x + pw + gap / 2
-    lw = max(2, int(W * 0.0035))
+    lw = max(2, int(lado_base(W) * 0.0035))
     for i in range(n):
         cy = y + h * (i + 0.5) / n
         # agujeros en el borde de cada página y aro metálico que los une por encima del lomo
@@ -593,7 +616,7 @@ def capa_rejilla(lienzo, cfg, t, ini, fin, medios, cache, fuentes, W, H):
     """Collage 3x3: las celdas aparecen una a una alrededor de un centro negro con la frase."""
     x, y, w, h = caja_px(cfg.get("caja", [0, 0, 1, 1]), W, H)
     cols, rows = cfg.get("columnas", 3), cfg.get("filas", 3)
-    g = int(cfg.get("hueco", 0.004) * W)
+    g = int(cfg.get("hueco", 0.004) * lado_base(W))
     cw, ch = (w - g * (cols - 1)) // cols, (h - g * (rows - 1)) // rows
     celdas = cfg["celdas"]
     orden = cfg.get("orden", [6, 3, 0, 1, 2, 5, 8, 7])  # índices 0..8 en lectura; 4 = centro
@@ -614,14 +637,14 @@ def capa_rejilla(lienzo, cfg, t, ini, fin, medios, cache, fuentes, W, H):
             img = Image.blend(base, img, a)
         lienzo.paste(img, (cx, cy))
         if cel.get("pie"):
-            f = fuentes.get(cfg.get("fuente_pie", "sans"), cfg.get("tam_pie", 0.026) * W)
+            f = fuentes.get(cfg.get("fuente_pie", "sans"), cfg.get("tam_pie", 0.026) * lado_base(W))
             lines = cel["pie"].split("/")
             ly = cy + ch * cfg.get("pie_y", 0.62)
             for ln in lines:
                 ln = ln.strip()
                 d.text((cx + ch * 0.06 if cfg.get("pie_alinear", "izq") == "izq" else cx + (cw - f.getlength(ln)) / 2, ly), ln,
                        font=f, fill=hex2rgb(cfg.get("color_pie", "#FFFFFF")), stroke_width=1, stroke_fill=(0, 0, 0, 90))
-                ly += cfg.get("tam_pie", 0.026) * W * 1.1
+                ly += cfg.get("tam_pie", 0.026) * lado_base(W) * 1.1
 
 
 def capa_pila(lienzo, cfg, t, ini, fin, medios, cache, W, H):
@@ -639,7 +662,7 @@ def capa_pila(lienzo, cfg, t, ini, fin, medios, cache, W, H):
         p = ease_out((t - ti) / cfg.get("caida", 0.14))
         sc = lerp(cfg.get("escala_inicial", 1.12), 1.0, p)
         img = filtro(cubrir(medios.imagen(src), int(w * sc), int(h * sc)), cfg).convert("RGBA")
-        borde = int(cfg.get("borde", 0.0) * W)
+        borde = int(cfg.get("borde", 0.0) * lado_base(W))
         if borde:
             b = Image.new("RGBA", (img.width + 2 * borde, img.height + 2 * borde), hex2rgb(cfg.get("color_borde", "#FFFFFF")))
             b.paste(img, (borde, borde)); img = b
@@ -657,7 +680,7 @@ def capa_rect(lienzo, cfg, t, ini, fin, medios, cache, W, H):
     x, y, w, h = caja_px(cfg["caja"], W, H)
     spec = cfg.get("fondo", {"tipo": "color", "color": "#000000"})
     img = pintar_fondo(spec, w, h, t - ini, fin - ini, medios, cache).convert("RGBA")
-    img = esquinas(img, int(cfg.get("radio", 0) * W))
+    img = esquinas(img, int(cfg.get("radio", 0) * lado_base(W)))
     if cfg.get("opacidad", 1) < 1:
         img.putalpha(img.getchannel("A").point(lambda v: int(v * cfg["opacidad"])))
     if cfg.get("sombra", True):
@@ -705,14 +728,22 @@ class Acabado:
 
 # ----------------------------------------------------------------------------- render
 class Proyecto:
-    def __init__(self, ruta, escala=1.0):
+    def __init__(self, ruta, escala=1.0, formato=None):
         self.ruta = ruta
         self.base_dir = os.path.dirname(os.path.abspath(ruta))
         self.p = json.load(open(ruta))
         L = self.p["lienzo"]
+        if formato or L.get("formato"):  # --formato o "lienzo": {"formato": "16:9"} mandan sobre w/h
+            L["w"], L["h"] = tam_formato(formato or L["formato"])
         self.CW, self.CH = int(L.get("w", 1080) * escala) // 2 * 2, int(L.get("h", 1920) * escala) // 2 * 2
+        self.horiz = self.CW > self.CH
         self.fps = L.get("fps", 30)
         self.dur = L["dur"]
+        # "horizontal": {...} en el marco global, en una escena o en una capa = valores solo para lienzo apaisado
+        for d in [self.p.get("marco", {})] + [x for e in self.p["escenas"] for x in [e, e.get("marco", {})] + e.get("capas", [])]:
+            extra = d.pop("horizontal", None)
+            if self.horiz and extra:
+                d.update(extra)
         self.marco_global = self.p.get("marco", {"tipo": "completo"})
         self.fuentes = Fuentes(self.p.get("fuentes"), self.base_dir)
         self.medios = Medios(self.base_dir)
@@ -731,6 +762,10 @@ class Proyecto:
         for e in self.p["escenas"]:
             e["_marco"] = self.calc_marco(e.get("marco", self.marco_global))
             W, H = e["_marco"][2], e["_marco"][3]
+            e["_base"] = None
+            if self.horiz:  # la banda conserva su proporción (se mide contra su ancho); lo demás, contra el lado corto
+                e["_base"] = W if e.get("marco", self.marco_global).get("tipo") == "banda" else min(W, H)
+            ctx["base"] = e["_base"]
             capas = []
             for c in e.get("capas", []):
                 if c["tipo"] == "texto":
@@ -749,6 +784,11 @@ class Proyecto:
         if m.get("tipo") == "banda":
             alto = m.get("alto", 0.317)
             bh = int(alto * self.CH) // 2 * 2
+            if self.horiz:  # misma proporción que en 9:16 (ancho / alto·16/9), tan grande como quepa y centrada
+                r = 9 / (16 * alto)
+                bh = min(self.CH, int(self.CW / r)) // 2 * 2
+                bw = min(self.CW, int(bh * r)) // 2 * 2
+                return ((self.CW - bw) // 2, (self.CH - bh) // 2, bw, bh)
             return (0, int(m.get("y", (1 - alto) / 2) * self.CH), self.CW, bh)
         if m.get("tipo") == "caja":
             bx, by, bw, bh = m["caja"]
@@ -768,6 +808,8 @@ class Proyecto:
         if e is None:
             return canvas
         mx, my, W, H = e["_marco"]
+        global BASE_ESCENA
+        BASE_ESCENA = e["_base"]
         tl = t - e["inicio"]
         dur = e["fin"] - e["inicio"]
         # fondo; si hay varios y alternar=palabra, cambia con cada palabra nueva
@@ -815,7 +857,7 @@ class Proyecto:
                     img = Image.blend(Image.new("RGB", img.size, hex2rgb(tr.get("color", "#000000"))[:3]), img, ease_out(k))
                 elif tr["tipo"] == "flash":
                     img = Image.blend(img, Image.new("RGB", img.size, (255, 255, 255)), 1 - k)
-        r = int(e.get("marco", self.marco_global).get("radio", 0) * self.CW)
+        r = int(e.get("marco", self.marco_global).get("radio", 0) * min(self.CW, self.CH))
         if r:
             img = esquinas(img, r)
             canvas.paste(img, (mx, my), img)
@@ -832,8 +874,9 @@ def main():
     ap.add_argument("--desde", type=float, default=0.0)
     ap.add_argument("--hasta", type=float, default=None)
     ap.add_argument("--cuadro", type=float, default=None, help="renderiza solo el cuadro en ese segundo (PNG)")
+    ap.add_argument("--formato", default=None, help="9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO (por defecto el del proyecto)")
     a = ap.parse_args()
-    P = Proyecto(a.proyecto, a.escala)
+    P = Proyecto(a.proyecto, a.escala, a.formato)
     if a.cuadro is not None:
         P.cuadro(int(round(a.cuadro * P.fps))).save(a.out)
         print(a.out)

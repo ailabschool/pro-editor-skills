@@ -121,6 +121,15 @@ def _paste(dst, rgba, x0, y0):
     roi = dst[max(0, y0):y1, max(0, x0):x1].astype(np.float32)
     dst[max(0, y0):y1, max(0, x0):x1] = (roi * (1 - a) + src[..., :3].astype(np.float32) * a).astype(np.uint8)
 
+# ----------------------------------------------------------------------------- formato
+def _cuadro(W, H, g):
+    """El estilo se midió en 1:1. En 16:9 y 9:16 las medidas (x, y, xh) se leen sobre un cuadrado de lado corto
+    D colocado en el cuadro: centrado a lo ancho en horizontal y, en vertical, a 0.42 del alto sobrante (dentro del
+    área segura de Reels). "ancla": [ax, ay] (0-1) lo mueve. Devuelve (D, ox, oy); en 1:1 es (lado, 0, 0)."""
+    D = min(W, H)
+    ax, ay = g.get("ancla", [.5, .42])
+    return D, (W - D) * ax, (H - D) * ay
+
 # ----------------------------------------------------------------------------- GFX: nota de rescate
 def layout_nota(words, x0=0.09, y0=0.2, maxw=0.88, base=0.055, lead=1.2, gap=0.012, key="sans", tracking=-0.05):
     """Acomodo automático (si las palabras no traen x,y): fluye en renglones apretados.
@@ -172,15 +181,16 @@ def gfx_nota(frame, g, lf, W, H, seed, R):
     sh = g.get("shadow", [0.0, 0.0])
     cyc = g.get("cycle", CYCLE)
     cf = max(1, int(g.get("cycle_frames", 2)))
+    D, ox, oy = _cuadro(W, H, g)
     if "_x" not in words[0]:      # resuelve x relativas: "+0.01" = donde terminó la tinta de la palabra anterior + 0.01
         prev_end = 0.0
         for w in words:
             k0 = w.get("font", g.get("font", "sans"))
             x = w.get("x", "+0.01")
             x = prev_end + float(x) if isinstance(x, str) else x
-            rg, a0, bl, a1 = word_rgba(w["w"], k0, w.get("xh", 0.055) * H, col, w.get("tracking", tr))
+            rg, a0, bl, a1 = word_rgba(w["w"], k0, w.get("xh", 0.055) * D, col, w.get("tracking", tr))
             w["_x"] = x
-            prev_end = x + (a1 - a0) / W
+            prev_end = x + (a1 - a0) / D
     for w in words:
         f0 = w.get("f", 0)
         if lf < f0:
@@ -188,9 +198,9 @@ def gfx_nota(frame, g, lf, W, H, seed, R):
         key = w.get("font", g.get("font", "sans"))
         if w.get("cycle"):
             key = cyc[((lf - f0) // cf) % len(cyc)]
-        xh = w.get("xh", 0.055) * H
-        rg, a0, bl, a1 = word_rgba(w["w"], key, xh, w.get("color", col), w.get("tracking", tr), sh[0] * H, sh[1], sh[0] * H * 0.25)
-        _paste(frame, rg, w["_x"] * W - a0, w["y"] * H - bl)
+        xh = w.get("xh", 0.055) * D
+        rg, a0, bl, a1 = word_rgba(w["w"], key, xh, w.get("color", col), w.get("tracking", tr), sh[0] * D, sh[1], sh[0] * D * 0.25)
+        _paste(frame, rg, ox + w["_x"] * D - a0, oy + w["y"] * D - bl)
 
 # ----------------------------------------------------------------------------- GFX: palabra centrada
 def gfx_palabra(frame, g, lf, W, H, seed, R):
@@ -207,15 +217,16 @@ def gfx_palabra(frame, g, lf, W, H, seed, R):
     if not cur:
         return
     sh = g.get("shadow", [0.012, 0.22])
-    xh = g.get("xh", 0.058) * H
+    D = min(W, H)                  # tamaños sobre el lado corto: la palabra mide lo mismo en 1:1, 16:9 y 9:16
+    xh = g.get("xh", 0.058) * D
     key = g.get("font", "sans")
     tr = g.get("tracking", -0.05)
     color = ccol or g.get("color", "#ffffff")
-    rg, a0, bl, a1 = word_rgba(cur, key, xh, color, tr, sh[0] * H, sh[1], sh[0] * H * 0.25)
+    rg, a0, bl, a1 = word_rgba(cur, key, xh, color, tr, sh[0] * D, sh[1], sh[0] * D * 0.25)
     mw = g.get("max_w", 0.86) * W
     if a1 - a0 > mw:     # palabra larguísima: se reduce para que quepa
         xh *= mw / (a1 - a0)
-        rg, a0, bl, a1 = word_rgba(cur, key, xh, color, tr, sh[0] * H, sh[1], sh[0] * H * 0.25)
+        rg, a0, bl, a1 = word_rgba(cur, key, xh, color, tr, sh[0] * D, sh[1], sh[0] * D * 0.25)
     cx = g.get("x", 0.5) * W
     _paste(frame, rg, cx - (a0 + a1) / 2, g.get("y", 0.502) * H + xh / 2 - bl)
 

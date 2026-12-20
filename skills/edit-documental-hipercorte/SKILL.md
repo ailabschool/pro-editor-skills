@@ -1,11 +1,11 @@
 ---
 name: edit-documental-hipercorte
-description: Úsala para producir o rehacer por código un video en estilo «documental de hipercorte» (referencia DgseSddIpQy) — archivo y stock en cortes de medio segundo, subtítulo mínimo al centro que se arma palabra por palabra, acentos de un cuadro, retícula de losetas, duotono azul petróleo y crema — de guion a MP4 con el kit proedit.
+description: Úsala para producir o rehacer por código un video en estilo «documental de hipercorte» (referencia DgseSddIpQy) — archivo y stock en cortes de medio segundo, subtítulo mínimo al centro que se arma palabra por palabra, acentos de un cuadro, retícula de losetas, duotono azul petróleo y crema — de guion a MP4 con el kit proedit, en 16:9 o 9:16.
 ---
 
 # Edit documental de hipercorte
 
-Estilo medido en un reel 16:9 de 75.7 s a 24 fps (137 planos contando ráfagas e inserciones; mediana 12 cuadros, 16 sin inserciones; blanco + negativo 9 veces, uno cada ~7 s). Solo lo visual: la voz y el sonido llegan hechos o se hacen con otras skills.
+Estilo medido en un reel 16:9 de 75.7 s a 24 fps (el kit lo compone también en 9:16) (137 planos contando ráfagas e inserciones; mediana 12 cuadros, 16 sin inserciones; blanco + negativo 9 veces, uno cada ~7 s). Solo lo visual: la voz y el sonido llegan hechos o se hacen con otras skills.
 
 Para cada escena concreta (apertura con campo 3D de fórmulas, pantalla virtual, muros de collage, match cut de círculos, cierre…) usa `escenas-hipercorte-catalogo`: cada una ya está reconstruida cuadro por cuadro en `kit/fx/` con su EDL de ejemplo en `examples/paridad/`. Este archivo da la gramática; el catálogo da las piezas.
 
@@ -63,7 +63,18 @@ Para piezas de 20–30 s usa gancho, aceleración, una pieza grande, énfasis y 
 | Color | 8 cuadros a tamaño real | Negros casi puros, material sin blancos quemados, viñeta visible |
 | Material real | Mira los planos de video | Sin zoom ni paneo añadidos |
 | Paridad (si hay referencia) | HyperFrames `measure energy` y `measure look` contra la referencia | r > 0.8 con desfase 0; contraste y saturación ×0.9–1.1 |
-| Vertical | Si es 9:16, `caption_style.size` 0.036 y títulos a la mitad | Nada se sale del cuadro |
+| Formato | Hoja de contacto en el formato de entrega (16:9 o 9:16); en 9:16 `caption_style.size` 0.036 y títulos a la mitad | Nada se sale del cuadro ni del área segura |
+
+## Formatos: 16:9 y 9:16
+
+El estilo se midió en 16:9, pero el kit lo compone igual en vertical para Reels, TikTok y Shorts.
+
+- **Cómo pedirlo:** `"w": 1920, "h": 1080` (o `"formato": "16:9"`) y `"w": 1080, "h": 1920` (o `"formato": "9:16"`). La demo: `python3 build_edl.py --formato 9:16` → `edl_916.json`.
+- **Tamaños:** subtítulo y `title` son fracción del alto; en 9:16 van a `size` 0.036 y títulos a la mitad (0.2 → 0.1, 0.135 → 0.09). Contador, tablero de fechas, marca con puntos y cierre se miden sobre el lado corto y no hay que tocarlos.
+- **Composición que cambia sola:** losetas 4×8, pantalla partida en dos filas, tablero de fechas apilado, ventana 4:3 al 94 % del ancho.
+- **Composición que cambias tú en el EDL:** tarjetas más anchas (`w` 0.46 → 0.66) y repartidas a lo alto; título de apertura bajo la tarjeta; barras del tablero en x 0.12–0.6 con base en y 0.76; cierre con `sting` en x 0.17 y nombre en x 0.28.
+- **Área segura vertical:** texto entre x 0.07–0.93 e y 0.13–0.76; `caption_style.max_w` 0.86.
+- El material 16:9 se recorta al centro: elige planos con el sujeto centrado o mueve `cam.x` (×3.16 respecto al valor horizontal).
 
 ## Adaptación a AI Lab School
 

@@ -25,7 +25,7 @@ cierre con emblema. El dibujo a línea (grabado, espiral áurea) es el hilo que 
 9. **Ventana de película**: 0.681 × 0.728 del cuadro sobre negro, borde duro.
 10. **Cierre**: fondo/negro alternando 9 cuadros; emblema de 0.365 de alto que sube de 0.3 a 1 de opacidad en 30 cuadros; subtítulo chico (0.04) en y 0.947 que entra en 4 cuadros; 20 cuadros de negro; logo que entra a 1.145 y se asienta en 15 cuadros, y sale parpadeando.
 
-`u = min(H, 1.15·W)`: los tamaños van en fracción de `u` y las posiciones en fracción del cuadro, así el mismo EDL sirve en 16:9 y 9:16.
+`u = min(H, 1.15·W)`: los tamaños van en fracción de `u` y las posiciones en fracción del cuadro; la composición por formato está en «Formatos: 16:9 y 9:16».
 
 ## Técnicas → escena
 
@@ -70,6 +70,32 @@ Notas de uso:
 - Todas las escenas llevan `"clean": true` (el acabado del motor las ensuciaría).
 - `modo: "grabado"` y `grabado_encima` recortan el sujeto con GrabCut la primera vez y guardan la máscara en `.hf_cache/` junto al EDL. Funcionan con fotos de estudio de fondo liso; si el recorte falla, pon `recorte: false` y usa `zona`.
 - `encaje: "alto"` es para fotos verticales en cuadro horizontal: rellena los lados con la foto desenfocada.
+
+## Formatos: 16:9 y 9:16
+
+Las dos variantes existen en los dos formatos; `--formato` elige la composición y `--ailab` la marca (son independientes):
+
+```bash
+python3 build_edl.py                          # base 16:9  -> edl.json            (1280×720, --hd 1920×1080)
+python3 build_edl.py --formato 9:16           # base 9:16  -> edl_916.json        (720×1280, --hd 1080×1920)
+python3 build_edl.py --ailab                  # AI Lab 9:16 -> edl_ailab.json
+python3 build_edl.py --ailab --formato 16:9   # AI Lab 16:9 -> edl_ailab_169.json
+```
+
+En un EDL a mano pon `"w"`/`"h"` (o `"formato": "9:16"`) y usa las medidas de su columna; el motor no las cambia solo:
+
+| Valor | 16:9 | 9:16 |
+|---|---|---|
+| Título `tam` (serif) y `escala` del cuadro 0 | `[.027, .054]`, 2.9 | `[.036, .072]`, 1.2 (ancho ≈ 0.85 W) |
+| `caja_w` × `caja_h` (blanca / negra) | .80×.86 / .355×.38 | .9×.3 / .78×.16 |
+| Ventana de película `w` × `h` | .681 × .728 | .9 × .3 (franja apaisada sobre negro) |
+| Esculturas `encaje: "alto"`, `zoom` | 1.45–2.7 con empuje `[a, b]` | 1.1–2.3 fijo (sin empujes repetidos) |
+| Espiral áurea | `caja: [.06, .03, .96, .97]` (apaisada) | `alto: .86, vertical: true` (de pie) |
+| Primer plano de ojos `zoom` / etiqueta `x` | 4.2 / .22 | 2.6 / .30 |
+| Subtítulo `tam`, `y` | .04, .947 | .05, .72 (área segura) |
+| Logo `diam`, `cy`; rótulos AI Lab `y` | .646, .514; .775 y .865 | .56, .47; .66 y .72 |
+
+El título nunca pasa del ancho del cuadro y el subtítulo y los rótulos del logo se reducen si no caben en 0.88 W.
 
 ## QA
 

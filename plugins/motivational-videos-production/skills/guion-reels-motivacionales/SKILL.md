@@ -193,6 +193,15 @@ El guion marca dónde va cada evento de sonido; la mezcla la hace la skill de fa
 - `plantillas/ejemplos/`: tres guiones resueltos que pasan el verificador (F1 12 s, F5 36 s, F8 15 s); úsalos como modelo de tono y de tiempos.
 - `scripts/exportar_srt.py guion.json salida.srt`: exporta las tarjetas a SRT para que la skill de familia las queme o las anime.
 
+## Formatos: 9:16 y 16:9
+
+El guion no cambia con el formato, pero anótalo desde la ficha porque decide cuánto texto cabe por tarjeta: agrega `"formato": "9:16"` o `"16:9"` al `guion.json` (si falta, se entiende 9:16) y pásalo a la skill de producción con su `--formato`.
+
+- **9:16 (Reels, TikTok, Shorts):** renglones de 3–5 palabras (≤ 22 caracteres), hasta 4 renglones por tarjeta; el texto vive entre 13 % y 76 % del alto, así que nada de frases largas pegadas arriba o abajo.
+- **16:9 (YouTube, pantalla, proyección):** caben 6–9 palabras por renglón (≤ 42 caracteres), pero máximo 2 renglones; lo que en vertical era una columna de 4 renglones aquí son 2 tarjetas seguidas o un renglón largo.
+- Los tiempos de lectura del Paso 5 valen igual en los dos. El gancho sigue siendo de ≤ 7 palabras.
+- Si la misma pieza sale en ambos formatos, escribe las tarjetas para 9:16 (el caso más estrecho) y en 16:9 solo une renglones; no agregues palabras.
+
 ## Lista de verificación final
 
 1. [ ] La ficha tiene PARA QUIÉN, MOMENTO, SE LO MANDARÍA A (persona + mensaje), PROMESA y PAGO.

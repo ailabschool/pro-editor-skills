@@ -30,6 +30,10 @@ def _ease_out(t):
     t = min(max(t, 0.0), 1.0)
     return 1 - (1 - t) ** 3
 
+def _fv(W, H, h, v):
+    """Valor por defecto según el formato: h en horizontal (lo medido en 16:9), v en vertical."""
+    return v if PE.fmt(W, H) == "v" else h
+
 def _path(R, src):
     src = PE.media(src)
     return src if os.path.isabs(src) else os.path.join(R.base, src)
@@ -179,6 +183,11 @@ def _dibuja_sub(frame, text, cx, cy, px, color="#ffffff", halo=1.0, tracking=-.0
     aa = a if opacidad >= 1 else cv2.convertScaleAbs(a, alpha=opacidad)
     _pegar(frame, bgr, aa, cx - w / 2, cy - h / 2)
 
+def _cabe(text, px, tracking, seed, gastado, sans, maxw):
+    """Tamaño (px) con el que la línea cabe en maxw; si ya cabe, el mismo."""
+    w = _linea_sub(text, px, tracking, seed, gastado, sans)[0].shape[1]
+    return px if w <= maxw else px * maxw / w * .995
+
 def pb_sub(frame, g, lf, W, H, seed, R):
     """Subtítulo que cambia con la voz. g["caps"]: [{"f": cuadro, "t": "texto", "estilo": "normal|grande|negro", "y": 0.47}].
     Cada entrada dura hasta la siguiente ("t": "" limpia). _texto_ entre guiones bajos = cursiva serif.
@@ -194,7 +203,9 @@ def pb_sub(frame, g, lf, W, H, seed, R):
     if not cur or not cur.get("t"):
         return
     est = cur.get("estilo", g.get("estilo", "normal"))
-    size = cur.get("size", g.get("size", .079)) * H
+    size = cur.get("size", g.get("size", _fv(W, H, .079, .036))) * H
+    c_ = PE.corto(W, H)                     # un EDL de otro formato no deja la letra enana ni gigante
+    size = min(max(size, .055 * c_), .085 * c_)
     y = cur.get("y", g.get("y", .471)) * H
     x = cur.get("x", g.get("x", .5)) * W
     halo = cur.get("halo", g.get("halo", 1.0))
@@ -204,8 +215,10 @@ def pb_sub(frame, g, lf, W, H, seed, R):
     trk = g.get("tracking", -.055)
     if est == "grande":                     # palabra clave: 2.35x, tracking más cerrado, halo fuerte
         size *= cur.get("k", 2.35); halo *= 1.25
+        size = _cabe(cur["t"], size, trk - .015, seed + len(cur["t"]), gast, sans, .92 * W)
         _dibuja_sub(frame, cur["t"], x, y, size, cur.get("color", g.get("color_grande", color)), halo, trk - .015, seed + len(cur["t"]), gast, 1.0, sans)
         return
+    size = _cabe(cur["t"], size, trk, seed, gast, sans, .92 * W)
     if est == "negro":                      # sobre fondos claros: negro, sin halo
         _dibuja_sub(frame, cur["t"], x, y, size, cur.get("color", "#0a0a0a"), 0.0, trk, seed, gast, 1.0, sans)
         return
@@ -215,13 +228,15 @@ def pb_titulo_rojo(frame, g, lf, W, H, seed, R):
     """Palabra roja condensada gigante (Anton, OFL). Medido: ancho 0.84 del cuadro, alto de letra 0.50 del alto, rojo #f0121a,
     sombra negra suave, entra por corte y crece 1.00 -> 1.03 mientras dura."""
     txt = g.get("text", "IDEA")
-    ancho = g.get("w", .86) * W
-    key = ("tit", txt, int(ancho), g.get("alto", .60), int(H))
+    ancho = g.get("w", _fv(W, H, .86, .92)) * W
+    alto = g.get("alto", _fv(W, H, .60, .20)) * H
+    key = ("tit", txt, int(ancho), int(alto), int(H))
     if key not in _C:
         a = _alpha_texto(txt, int(H * .5), _anton(), g.get("tracking", -.01))
         ys, xs = np.where(a > 40)
         a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-        a = cv2.resize(a, (int(ancho), int(g.get("alto", .60) * H)), interpolation=cv2.INTER_AREA)
+        nat = a.shape[0] * ancho / a.shape[1]              # alto sin deformar; el estirado queda entre 0.9x y 1.7x
+        a = cv2.resize(a, (int(ancho), int(min(max(alto, .9 * nat), 1.7 * nat))), interpolation=cv2.INTER_AREA)
         _C[key] = a
     a = _C[key]
     n = max(g.get("dur", 24) - 1, 1)
@@ -316,7 +331,7 @@ def pb_columnas(R, s, i, k):
     f = np.zeros((H, W, 3), np.uint8)
     srcs = s.get("srcs", [])
     paso = s.get("paso", 5.4)
-    filas = s.get("filas", 1)
+    filas = s.get("filas", _fv(W, H, 1, 2))
     cols = s.get("cols", 2)
     cw = W // cols
     ch = int(H / filas * 1.12)
@@ -346,7 +361,7 @@ def pb_mosaico(R, s, i, k):
     """Retícula de clips que se destapa. srcs (cols*rows), cols 3, rows 2, paso: cuadros por loseta (medido 2), orden opcional.
     Lo no destapado queda en blanco; separación blanca de 0.003 del ancho."""
     W, H = R.W, R.H
-    cols, rows = s.get("cols", 3), s.get("rows", 2)
+    cols, rows = s.get("cols", _fv(W, H, 3, 2)), s.get("rows", _fv(W, H, 2, 3))
     f = np.full((H, W, 3), 255, np.uint8)
     srcs = s.get("srcs", [])
     orden = s.get("orden", list(range(cols * rows)))
@@ -399,6 +414,8 @@ def pb_marco_luz(R, s, i, k):
     intro: [{"src", "negro": bool}] fotos chicas (0.19 -> 0.22 del ancho) con cuatro esquinas cuadradas, 3 cuadros cada una
     (medido 13 cuadros en total, las de fondo negro llevan resplandor). borde: marco blanco opcional (fracción del ancho)."""
     W, H = R.W, R.H
+    if PE.fmt(W, H) == "v":                 # en vertical la foto es una franja apaisada al centro y el haz va de arriba abajo
+        s = dict({"rect": [.09, .36, .91, .64], "luz": {"arriba": [[.0, .10], [1.0, .30]], "abajo": [[.0, .72], [1.0, .93]]}}, **s)
     intro = s.get("intro", [])
     por = s.get("intro_dur", 3)
     ni = len(intro) * por
@@ -555,11 +572,14 @@ def pb_palabra(R, s, i, k):
         m = cv2.GaussianBlur(m, (0, 0), max(ancho * .004, .6))
     f = cv2.subtract(f, cv2.merge([m, m, m]))
     if i >= sil and s.get("text"):
-        px = s.get("size", .172) * H
-        a = _C.get(("pal", s["text"], int(px)))
+        px = s.get("size", _fv(W, H, .172, .085)) * H
+        px = min(max(px, .12 * PE.corto(W, H)), .18 * PE.corto(W, H))
+        a = _C.get(("pal", s["text"], int(px), W))
         if a is None:
             a = _gastar(_alpha_texto(s["text"], px, "Inter-Black", s.get("tracking", -.045)), 11, 1.0)
-            _C[("pal", s["text"], int(px))] = a
+            if a.shape[1] > .92 * W:            # la palabra nunca se sale del ancho
+                a = cv2.resize(a, (int(.92 * W), int(a.shape[0] * .92 * W / a.shape[1])), interpolation=cv2.INTER_AREA)
+            _C[("pal", s["text"], int(px), W)] = a
         h, w = a.shape
         _pegar(f, np.zeros((h, w, 3), np.uint8), a, s.get("x", .5) * W - w / 2, s.get("y", .44) * H - h / 2)
     return f
@@ -673,7 +693,7 @@ def pb_billete(R, s, i, k):
     val = vals[int(r.integers(0, len(vals)))] if c else vals[0]
     bill = _billete(val)
     bh, bw = bill.shape[:2]
-    z0, z1 = s.get("zoom", [1.7, 2.9])
+    z0, z1 = s.get("zoom", _fv(W, H, [1.7, 2.9], [3.2, 5.0]))
     z = z0 + (z1 - z0) * r.random()
     esc = W * z / bw
     esquina = int(r.integers(0, 4))
@@ -748,6 +768,8 @@ def pb_carta(R, s, i, k):
     título rojo #e8101c condensado, alto 0.25 del alto, de x 0.49 a 0.86, con resplandor rojo; todo deriva 0.03 del ancho
     a la izquierda en 30 cuadros y la carta gira 2° más. text: título; letra: esquina de la carta."""
     W, H = R.W, R.H
+    if PE.fmt(W, H) == "v":                 # en vertical: carta a la izquierda y título más chico a su lado
+        s = dict({"cx": .24, "tx": .44, "alto": .11, "ancho_max": .50}, **s)
     f = _madera(H, W).copy()
     p = i / max(s["dur"] - 1, 1)
     dx = -s.get("deriva", .03) * W * p
@@ -840,7 +862,7 @@ def pb_collage(R, s, i, k):
     else:
         f = _fondo_verde(H, W, s.get("mano", True)).copy()
     mat = cv2.cvtColor(_fuente(R, cur["matte"], t), cv2.COLOR_BGR2GRAY)
-    ph = int(cur.get("alto", .92) * H * (1 + .05 * (1 - _ease_out((loc + 1) / 3))))
+    ph = int(cur.get("alto", _fv(W, H, .92, .56)) * H * (1 + .05 * (1 - _ease_out((loc + 1) / 3))))
     sh_, sw_ = img.shape[:2]
     # recorte de la fuente alrededor de la persona
     nn, lab, st, _ = cv2.connectedComponentsWithStats((mat > 128).astype(np.uint8))
@@ -892,7 +914,7 @@ def pb_logo(R, s, i, k):
     dur = s["dur"]
     ng = s.get("grande", 26)
     nf = s.get("fundido", 20)
-    base = s.get("escala", .70)
+    base = s.get("escala", _fv(W, H, .70, .50))      # en vertical el logo completo cabe en el ancho
     if i < ng:
         p = i / max(ng - 1, 1)
         esc = base * (2.7 - .25 * p)

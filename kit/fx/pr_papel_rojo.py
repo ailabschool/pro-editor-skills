@@ -15,6 +15,27 @@ PE = globals().get("PE")
 ROJO, NEGRO, PAPEL = "#8f0d14", "#0e1112", "#9eafac"
 _C = {}
 PASO = 2.5                      # cuadros por paso de stop-motion a 30 fps (12 fps medidos)
+# Lienzo de diseño: las capas se maquetan en un lienzo 4:3 (W x H que reciben) colocado dentro del cuadro real FW x FH
+# con origen (ox, oy). En 4:3 lienzo = cuadro (ox = oy = 0). El papel, la luz, el grano y el borde usan el cuadro entero,
+# y lo que se sale del lienzo (macros, retículas a sangre) se sigue dibujando hasta el borde del cuadro.
+_O = {"ox": 0, "oy": 0, "FW": 0, "FH": 0}
+
+def _lienzo(FW, FH, s):
+    """(W, H, ox, oy) del lienzo 4:3. 16:9: alto completo, centrado. 9:16 y 1:1: ancho completo, centrado en el área
+    segura. "lienzo": {"s": 1.2, "x": .5, "y": .44} lo agranda o lo mueve (centro en fracción del cuadro)."""
+    r = FW / float(FH)
+    L = s.get("lienzo") or {}
+    if 1.25 <= r <= 1.45 and not L:
+        return FW, FH, 0, 0
+    a = PE.area_segura(FW, FH)
+    k = L.get("s", 1.0)
+    if r > 4 / 3.0:
+        H = int(round(FH * k)); W = int(round(H * 4 / 3.0))
+    else:
+        W = int(round(FW * k)); H = int(round(W * 3 / 4.0))
+    cx = L.get("x", .5) * FW
+    cy = L.get("y", .5 if r > 1.2 else (a[1] + a[3]) / 2) * FH
+    return W, H, int(round(cx - W / 2.0)), int(round(cy - H / 2.0))
 
 def _bgr(h):
     return tuple(int(v) for v in PE.hex2bgr(h))
@@ -198,7 +219,7 @@ def _trazo_prep(c, W, H, seed):
     """Mapa uint16 con el cuadro×16 en que cada píxel queda entintado (65535 = nunca) + trayectoria de la punta."""
     L = _forma(c)
     s = c.get("s", .6) * H
-    cx, cy, rot = c.get("x", .5) * W, c.get("y", .5) * H, math.radians(c.get("rot", 0))
+    cx, cy, rot = c.get("x", .5) * W + _O["ox"], c.get("y", .5) * H + _O["oy"], math.radians(c.get("rot", 0))
     g = c.get("grosor", .009) * H
     wob = c.get("temblor", .0035) * H
     r = np.random.RandomState(seed)
@@ -234,7 +255,7 @@ def _trazo_prep(c, W, H, seed):
                 T.append([f0 + (f1 - f0) * acc / tot, f0 + (f1 - f0) * (acc + st[3]) / tot]); acc += st[3]
     T = [[-1, -1]] * prev + list(T)
     T += [[-1, -1]] * (len(strokes) - len(T))
-    mp = np.full((H, W), 65535, np.uint16)
+    mp = np.full((_O["FH"], _O["FW"]), 65535, np.uint16)
     order = sorted(range(len(strokes)), key=lambda i: -T[i][1])
     for i in order:
         x, y, rad, _ = strokes[i]
@@ -299,7 +320,7 @@ def _place(m, c, W, H, lf=0):
     x, y = _kf(c.get("x", .5), lf) * W, _kf(c.get("y", .5), lf) * H
     an = c.get("anchor", "c")
     x0 = x - m.shape[1] / 2 if an == "c" else (x if an == "l" else x - m.shape[1])
-    return x0, y - m.shape[0] / 2
+    return x0 + _O["ox"], y - m.shape[0] / 2 + _O["oy"]
 
 def _etiqueta(f, c, lf, W, H, key, seed, R):
     """Texto sans de imprenta (etiquetas chicas, títulos a todo lo ancho). Entra desenfocado 2 cuadros."""
@@ -408,10 +429,11 @@ def _cinta(f, c, lf, W, H, key, seed, R):
 
 # ----------------------------------------------------------------------------- recortes y sombras
 def _blob(shape_pts, W, H, blur):
-    a = np.zeros((H // 4, W // 4), np.uint8)
+    FW, FH = _O["FW"], _O["FH"]
+    a = np.zeros((FH // 4, FW // 4), np.uint8)
     for P in shape_pts:
-        cv2.fillPoly(a, [np.int32(np.array(P) * (W / 4, H / 4))], 255, cv2.LINE_AA)
-    return cv2.resize(cv2.GaussianBlur(a, (0, 0), blur * H / 4), (W, H), interpolation=cv2.INTER_LINEAR)
+        cv2.fillPoly(a, [np.int32(np.array(P) * (W / 4, H / 4) + (_O["ox"] / 4, _O["oy"] / 4))], 255, cv2.LINE_AA)
+    return cv2.resize(cv2.GaussianBlur(a, (0, 0), blur * H / 4), (FW, FH), interpolation=cv2.INTER_LINEAR)
 
 def _sombra_mano(f, c, lf, W, H, key, seed, R):
     """Sombra de una mano abierta detrás del papel (silueta genérica generada: palma + 5 dedos, muy desenfocada)."""
@@ -443,7 +465,7 @@ def _personaje(f, c, lf, W, H, key, seed, R):
         return
     p = poses[min(st, len(poses) - 1)]
     S = c.get("s", .42) * H * p.get("s", 1.0)
-    cx, cy = (c.get("x", .5) + p.get("dx", 0)) * W, (c.get("y", .5) + p.get("dy", 0)) * H
+    cx, cy = (c.get("x", .5) + p.get("dx", 0)) * W + _O["ox"], (c.get("y", .5) + p.get("dy", 0)) * H + _O["oy"]
     rot = math.radians(p.get("rot", 0))
     est = p.get("estira", 1.0)
     r = np.random.RandomState(seed + st * 13)
@@ -456,9 +478,9 @@ def _personaje(f, c, lf, W, H, key, seed, R):
     # cuerpo: gota (superelipse más ancha abajo) con borde de tijera que cambia en cada paso
     rad = (np.abs(np.cos(th)) ** 2.6 + np.abs(np.sin(th)) ** 2.6) ** (-1 / 2.6) * .5
     body = np.c_[np.cos(th) * rad * (1.0 + .16 * np.sin(th)), np.sin(th) * rad * .86] * (1 + .012 * r.randn(72, 1))
-    sombra = np.zeros((H // 4, W // 4), np.uint8)
+    sombra = np.zeros((_O["FH"] // 4, _O["FW"] // 4), np.uint8)
     cv2.fillPoly(sombra, [tf(body) // 4 + 40], 255, cv2.LINE_AA, 4)
-    _ink(f, cv2.resize(cv2.GaussianBlur(sombra, (0, 0), 3), (W, H)), (10, 10, 20), 0, 0, .35)
+    _ink(f, cv2.resize(cv2.GaussianBlur(sombra, (0, 0), 3), (_O["FW"], _O["FH"])), (10, 10, 20), 0, 0, .35)
     cv2.fillPoly(f, [tf(body)], negro, cv2.LINE_AA, 4)
     # antena con bolita de acento
     an = [[.0, -.42], [.03, -.56], [.10, -.64]]
@@ -500,12 +522,15 @@ def _personaje(f, c, lf, W, H, key, seed, R):
 def _patron(f, c, lf, W, H, key, seed, R):
     """Patrón repetido de un icono chico a línea (aquí: un chip) sobre fondo claro."""
     if key not in _C:
-        a = np.zeros((H, W), np.uint8)
+        FW, FH, oy = _O["FW"], _O["FH"], _O["oy"]
+        a = np.zeros((FH, FW), np.uint8)
         co, ro, s = c.get("cols", 8), c.get("rows", 8), c.get("s", .018) * H
+        if (FW, FH) != (W, H):                                   # el patrón llena el cuadro real con celdas del mismo tamaño
+            co, ro = max(1, int(round(co * FW / float(W)))), max(1, int(round(ro * FH / float(H))))
         for j in range(ro):
             for i in range(co):
-                x, y = W * (i + .5) / co, H * (j + .5) / ro
-                if abs(y / H - c.get("hueco", .5)) < .06:
+                x, y = FW * (i + .5) / co, FH * (j + .5) / ro
+                if abs((y - oy) / H - c.get("hueco", .5)) < c.get("hueco_alto", .06):
                     continue
                 cv2.rectangle(a, (int(x - s), int(y - s * .6)), (int(x + s), int(y + s * .6)), 255, 2, cv2.LINE_AA)
                 for k in (-.5, 0, .5):
@@ -552,6 +577,8 @@ def _borde(f, W, H, color):
 
 def pr_escena(R, s, i, k):
     W, H = R.W, R.H
+    LW, LH, ox, oy = _lienzo(W, H, s)
+    _O.update(ox=ox, oy=oy, FW=W, FH=H)
     seed = s.get("seed", 11 + k * 7)
     fondo = s.get("fondo", "papel")
     col, fib = FONDOS.get(fondo, (fondo, 1.0))
@@ -561,15 +588,15 @@ def pr_escena(R, s, i, k):
             continue
         if i >= c.get("f1", 10 ** 6) and c["tipo"] != "trazo":
             continue
-        CAPAS[c["tipo"]](f, c, i, W, H, ("L", k, n), seed + 101 * n, R)
+        CAPAS[c["tipo"]](f, c, i, LW, LH, ("L", k, n), seed + 101 * n, R)
     # zoom macro de la escena (escala alrededor de un punto), antes de la luz para que la luz no se mueva con el dibujo
     z = s.get("zoom")
     if z:
         zs, zx, zy = _kf(z.get("s", 1), i), _kf(z.get("x", .5), i), _kf(z.get("y", .5), i)
-        M = np.float32([[zs, 0, W / 2 - zs * zx * W], [0, zs, H / 2 - zs * zy * H]])
+        M = np.float32([[zs, 0, W / 2 - zs * (ox + zx * LW)], [0, zs, H / 2 - zs * (oy + zy * LH)]])
         f = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
         if z.get("blur"):
-            f = cv2.GaussianBlur(f, (0, 0), z["blur"] * H)
+            f = cv2.GaussianBlur(f, (0, 0), z["blur"] * LH)
     L = {"negro": {"fuerza": .0, "arruga": .02}, "rojo": {"fuerza": .16, "arruga": .025, "u0": .42},
          "blanco": {"fuerza": .10, "arruga": .03}}.get(fondo, {})
     s2 = dict(s, luz=dict(L, **s.get("luz", {})))

@@ -33,6 +33,65 @@ def _fuente(nombre):
 def _txt(texto, px, fuente="sans", color="#000000", tracking=-0.01):
     return PE.text_rgba(texto, int(px), weight=_fuente(fuente), color=color, tracking=tracking)
 
+# ----------------------------------------------------------------------------- vista (9:16 y 1:1)
+# Las escenas se midieron en 16:9. En otro formato cada escena se dibuja en su lienzo 16:9 virtual (mismas coordenadas
+# del EDL) y el cuadro real es una «vista» de ese lienzo:
+#   foto   (enjambre, tinta, disolución, cruz, garabato con src): el lienzo cubre el cuadro (como la foto en cover) y se
+#          ve su franja central; lo anclado a la foto sigue en su sitio. Los textos a máquina NO van en el lienzo:
+#          x, y son fracción del cuadro real y el tamaño fracción del lado corto (y se reducen si no caben).
+#   banda  (collage, papel, texto curvo, garabato sin src): se ve un ancho `a` del lienzo (más abierto) y, si no llena
+#          el alto, queda como banda centrada en el área segura sobre el color de fondo.
+# "vista": {"a": ancho visible (0–1), "cx": centro x en el lienzo, "cy": centro y (foto), "y": centro de la banda en el cuadro}
+_V = {}
+_VISTA_A = {"tp_collage": .78, "tp_papel": .5625, "tp_texto_curvo": .5625, "tp_garabato": .5625}
+
+class _RV(object):
+    """El render visto con el tamaño del lienzo virtual."""
+    def __init__(self, R, W, H):
+        self._R, self.W, self.H = R, W, H
+    def __getattr__(self, n):
+        return getattr(self._R, n)
+
+def _con_vista(nombre, fn, foto):
+    def esc(R, s, i, k):
+        W, H = R.W, R.H
+        if PE.fmt(W, H) == "h":
+            return fn(R, s, i, k)
+        v = s.get("vista") or {}
+        cubre = (W / float(H)) / (16 / 9.0)                      # ancho visible si el lienzo cubre el cuadro
+        es_foto = foto if nombre != "tp_garabato" else bool(s.get("src"))
+        a = v.get("a", cubre if es_foto else max(cubre, _VISTA_A.get(nombre, .5625)))
+        Wd = int(round(W / a)) // 2 * 2
+        Hd = int(round(Wd * 9 / 16.0)) // 2 * 2
+        if a <= cubre + 1e-6:
+            Hd = max(Hd, H)
+        x0 = int(min(max(v.get("cx", .5) * Wd - W / 2.0, 0), Wd - W))
+        y0 = int(min(max(v.get("cy", .5) * Hd - H / 2.0, 0), max(Hd - H, 0)))
+        _V.update(x0=x0, y0=y0, W=W, H=H, U=PE.corto(W, H), foto=es_foto and Hd >= H)
+        try:
+            c = fn(_RV(R, Wd, Hd), s, i, k)
+        finally:
+            _V.clear()
+        if Hd >= H:
+            return np.ascontiguousarray(c[y0:y0 + H, x0:x0 + W])
+        f = np.empty((H, W, 3), np.uint8)
+        f[:] = c[0, 0]                                           # la banda flota sobre el color de fondo de la escena
+        seg = PE.area_segura(W, H)
+        yb = int(min(max(v.get("y", (seg[1] + seg[3]) / 2) * H - Hd / 2.0, 0), H - Hd))
+        f[yb:yb + Hd] = c[:, x0:x0 + W]
+        return f
+    return esc
+
+def _texto_en_cuadro(t, W, H, defecto=.045):
+    """(px, x, y, límite derecho) de un texto. En 16:9: fracciones del cuadro. Con vista de foto: fracciones del cuadro REAL
+    (no del lienzo) y tamaño sobre el lado corto. GFX fuera de 16:9: tamaño sobre el lado corto."""
+    if _V.get("foto"):
+        return (t.get("size", defecto) * _V["U"], _V["x0"] + t.get("x", .5) * _V["W"], _V["y0"] + t.get("y", .5) * _V["H"],
+                _V["x0"] + PE.area_segura(_V["W"], _V["H"])[2] * _V["W"])
+    if not _V and PE.fmt(W, H) != "h":
+        return t.get("size", defecto) * PE.corto(W, H), t.get("x", .5) * W, t.get("y", .5) * H, PE.area_segura(W, H)[2] * W
+    return t.get("size", defecto) * H, t.get("x", .5) * W, t.get("y", .5) * H, None
+
 def _kf(v, p):
     return v[0] + (v[1] - v[0]) * p if isinstance(v, (list, tuple)) else v
 
@@ -142,14 +201,18 @@ def _maquina(f, t, i, W, H):
         return
     texto = t["text"]
     n = min(len(texto), int(li * t.get("cps", 1.0)) + 1)
-    px = t.get("size", .045) * H
+    px, x, y, lim = _texto_en_cuadro(t, W, H)
+    if lim is not None:                                          # fuera de 16:9: el renglón completo debe caber
+        an = _txt(texto, px, t.get("font", "sans"), "#000000", t.get("tracking", -0.01)).shape[1]
+        disp = (lim - x) if t.get("ancla", "l") != "c" else 2 * min(lim - x, x - (lim - .86 * (_V.get("W") or W)))
+        if an > disp > 0:
+            px *= disp / float(an)
     s = texto[:n]
     if t.get("cursor") and (n < len(texto) or (li // 3) % 2 == 0):
         s += " |"
     im = _txt(s, px, t.get("font", "sans"), t.get("color", "#000000"), t.get("tracking", -0.01))
     if t.get("blur"):
-        im = cv2.GaussianBlur(im, (0, 0), t["blur"] * H)
-    x, y = t.get("x", .5) * W, t.get("y", .5) * H
+        im = cv2.GaussianBlur(im, (0, 0), t["blur"] * (H if lim is None else px / t.get("size", .045)))
     if t.get("ancla", "l") == "c":
         full = _txt(texto, px, t.get("font", "sans"), t.get("color", "#000000"), t.get("tracking", -0.01))
         x -= full.shape[1] / 2
@@ -424,8 +487,11 @@ def tp_disolucion(R, s, i, k):
         key = ("distx", t["text"], W, H, t.get("size"))
         if key not in _cache:
             lay = np.zeros((H, W, 4), np.uint8)
-            im = _txt(t["text"], t.get("size", .05) * H, t.get("font", "sans_m"), t.get("color", "#ffffff"))
-            x0, y0 = int(t.get("x", .5) * W - im.shape[1] / 2), int(t.get("y", .5) * H - im.shape[0] / 2)
+            px, tx, ty, lim = _texto_en_cuadro(t, W, H, .05)
+            im = _txt(t["text"], px, t.get("font", "sans_m"), t.get("color", "#ffffff"))
+            if lim is not None:
+                im = PE.fit_w(im, int(.86 * (_V.get("W") or W)))
+            x0, y0 = int(tx - im.shape[1] / 2), int(ty - im.shape[0] / 2)
             lay[y0:y0 + im.shape[0], x0:x0 + im.shape[1]] = im
             _cache[key] = lay
         q = 1 - _ss((i - t.get("start", 0)) / max(t.get("frames", 22), 1))      # ondulación que decae
@@ -712,8 +778,10 @@ def tp_texto_curvo(R, s, i, k):
         f = cv2.merge([v, v, v])
     return cv2.multiply(f, np.full_like(f, PE.hex2bgr(s.get("papel", BLANCO))), scale=1 / 255)
 
+_FOTO = ("tp_enjambre", "tp_tinta", "tp_disolucion", "tp_cruz", "tp_garabato")
 SHOTS = {"tp_enjambre": tp_enjambre, "tp_tinta": tp_tinta, "tp_disolucion": tp_disolucion, "tp_collage": tp_collage,
          "tp_papel": tp_papel, "tp_garabato": tp_garabato, "tp_cruz": tp_cruz, "tp_texto_curvo": tp_texto_curvo}
+SHOTS = {n: _con_vista(n, fn, n in _FOTO) for n, fn in SHOTS.items()}
 GFX = {"tp_garabato": gfx_garabato, "tp_maquina": gfx_maquina}
 TRANS = {"tp_liquido": tr_liquido}
 POST = {}

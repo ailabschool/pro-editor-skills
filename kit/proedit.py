@@ -33,6 +33,38 @@ def _imread_media(p, *a, **k):
     return _imread(media(p), *a, **k)
 cv2.imread = _imread_media          # los plugins que leen imágenes directo también se reescriben
 
+# ----------------------------------------------------------------------------- formato (16:9, 9:16, 1:1, 4:5)
+# Todo el motor y los plugins deben componer bien en horizontal y en vertical. Reglas:
+#   - tamaños de texto en fracción del lado corto (corto(W, H)) o ajustados al ancho con fit_w;
+#   - posiciones dentro de area_segura(W, H) (en vertical deja libre la interfaz de la app);
+#   - la composición se decide con fmt(W, H): "h" horizontal, "v" vertical, "c" casi cuadrado.
+FORMATOS = {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080), "4:5": (1080, 1350), "4:3": (1440, 1080)}
+
+def fmt(W, H):
+    r = W / float(H)
+    return "h" if r >= 1.2 else ("v" if r <= 0.85 else "c")
+
+def corto(W, H):
+    return min(W, H)
+
+def area_segura(W, H, texto=True):
+    """(x0, y0, x1, y1) en fracción del cuadro donde el texto se lee sin que lo tape nada.
+    En vertical evita la franja de arriba (cuenta, buscador) y la de abajo (pie, botones) de Reels/TikTok/Shorts."""
+    f = fmt(W, H)
+    if f == "v":
+        return (0.07, 0.13, 0.93, 0.76) if texto else (0.04, 0.06, 0.96, 0.9)
+    if f == "c":
+        return (0.06, 0.07, 0.94, 0.84)
+    return (0.055, 0.08, 0.945, 0.9)
+
+def fit_w(rgba, maxw, maxh=None):
+    """Reduce una imagen (texto RGBA, tarjeta) si pasa de maxw (y maxh) px; nunca la agranda."""
+    h, w = rgba.shape[:2]
+    k = min(1.0, maxw / float(max(w, 1)), (maxh / float(max(h, 1))) if maxh else 1.0)
+    if k >= 0.999:
+        return rgba
+    return cv2.resize(rgba, (max(1, int(w * k)), max(1, int(h * k))), interpolation=cv2.INTER_AREA)
+
 # ----------------------------------------------------------------------------- plugins
 # Cada archivo kit/fx/*.py puede definir:
 #   GFX    = {"nombre": fn(frame, g, lf, W, H, seed, R)}        -> dibuja sobre frame (in place)
@@ -381,9 +413,16 @@ def _tiles(cols, rows, seed, center_first=True):
         _tile_order[key] = [(r, c) for _, r, c in items]
     return _tile_order[key]
 
+def grid_fmt(cols, rows, W, H, fijo=False):
+    """Retícula pensada para horizontal (8 x 4): en vertical se voltea (4 x 8) para que las losetas sigan
+    casi cuadradas. "fijo": true en la transición la deja como está."""
+    if not fijo and fmt(W, H) == "v" and cols > rows:
+        return rows, cols
+    return cols, rows
+
 def draw_seams(f, p):
     H, W = f.shape[:2]
-    cols, rows = p.get("cols", 8), p.get("rows", 4)
+    cols, rows = grid_fmt(p.get("cols", 8), p.get("rows", 4), W, H, p.get("fijo"))
     ov = f.copy()
     for c in range(1, cols):
         cv2.line(ov, (int(c * W / cols), 0), (int(c * W / cols), H), (0, 0, 0), 2)
@@ -398,7 +437,7 @@ def tr_tiles(A, B, i, n, p, seed):
     mode "black": B aparece por losetas sobre negro, de golpe (conteo 6/25/25/28/32 de 32).
     mode "swap":  A se cambia por B loseta a loseta (centro primero), 3 cuadros."""
     H, W = B.shape[:2]
-    cols, rows = p.get("cols", 8), p.get("rows", 4)
+    cols, rows = grid_fmt(p.get("cols", 8), p.get("rows", 4), W, H, p.get("fijo"))
     mode = p.get("mode", "cream")
     order = _tiles(cols, rows, seed, True)
     N = len(order)
@@ -467,7 +506,7 @@ def tr_streak(A, B, i, n, p):
 def tr_glitch(A, B, i, n, p, seed):
     """Bloques: rectángulos de una retícula muestran B (o A desplazado) de forma desordenada."""
     H, W = B.shape[:2]
-    cols, rows = p.get("cols", 10), p.get("rows", 6)
+    cols, rows = grid_fmt(p.get("cols", 10), p.get("rows", 6), W, H, p.get("fijo"))
     rnd = random.Random(seed * 131 + i)
     q = (i + 1) / (n + 1)
     out = A.copy()
@@ -521,11 +560,20 @@ def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
     fout = clamp((dur - lf) / max(g.get("fade_out", 1), 1))
     al = fin * fout * g.get("opacity", 1.0)
     cx, cy = g.get("x", .5) * W, g.get("y", .5) * H
+    hz = fmt(W, H) == "h"
+    U = corto(W, H)                       # los gráficos se miden sobre el lado corto (= el alto en horizontal)
     if t == "title":
-        px = int(g.get("size", .12) * H)
+        # "size" es fracción del alto (en vertical usa la mitad). Si el texto no cabe en el ancho se reduce
+        # ("fit": false lo deja salirse); "max_w" es el ancho máximo en fracción del cuadro.
+        px = int(g.get("size", .12 if hz else .12 * U / H) * H)
         rg = text_rgba(g["text"], px, g.get("weight", "Black"), g.get("color", "#ffffff"), g.get("tracking", -0.03),
                        g.get("shadow", 0), g.get("glow", 0), g.get("glow_color"))
         sc = lerp(g.get("scale", [1, 1])[0], g.get("scale", [1, 1])[1], EASE[g.get("ease", "out")](p))
+        if g.get("fit", True):
+            scm = max(g.get("scale", [1, 1]))
+            room = g.get("max_w", .94) * W if g.get("anchor", "c") == "c" else W * (.5 + g.get("max_w", .94) / 2) - cx
+            if rg.shape[1] * scm > room > 8:
+                sc *= room / (rg.shape[1] * scm)
         blit(frame, rg, cx + g.get("drift", 0) * W * p, cy, al, sc, anchor=g.get("anchor", "c"))
     elif t == "scramble":
         # marca que se "decodifica": glifos al azar se fijan de izquierda a derecha en 3 cuadros, con fantasmas
@@ -534,10 +582,13 @@ def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
         rnd = random.Random(seed * 7 + lf)
         lock = int(len(txt) * clamp((lf + 1) / 4))
         shown = "".join(ch if n_ < lock else (rnd.choice("AXRNTK\\/HP") if n_ < lock + 2 else "") for n_, ch in enumerate(txt))
-        px = int(g.get("size", .12) * H)
+        px = int(g.get("size", .12) * U)
         sc = [1.5, 1.66, 1.74, 1.8, 1.85, 1.9][lf] / 1.9 * 1.52 if lf < 6 else 1.0 + .004 * (lf - 6)
         rg = text_rgba(shown or txt[0], px, g.get("weight", "Bold"), g.get("color", "#0a141b"), g.get("tracking", .04))
-        x0 = cx - text_rgba(txt, px, g.get("weight", "Bold"), "#000000", g.get("tracking", .04)).shape[1] * sc / 2
+        wfull = text_rgba(txt, px, g.get("weight", "Bold"), "#000000", g.get("tracking", .04)).shape[1]
+        if not hz and wfull * 1.52 > .92 * W:          # vertical: la palabra entera cabe aun en el empuje
+            sc *= .92 * W / (wfull * 1.52)
+        x0 = cx - wfull * sc / 2
         if lf < 3:
             for off, a_ in ((-30, .3), (-15, .5)):
                 blit(frame, rg, x0 + off, cy, a_ * al, sc, anchor="l")
@@ -554,15 +605,20 @@ def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
                 if lf >= f0:
                     v = val
         txt = f"{g.get('prefix', '')}{v}{g.get('suffix', '')}"
-        px = int(g.get("size", .36) * H)          # dígitos ~27 % del alto
+        px = int(g.get("size", .36) * U)          # dígitos ~27 % del alto (del lado corto en vertical)
         rg = text_rgba(txt, px, g.get("weight", "SemiBold"), g.get("color", "#d0d0d4"), g.get("tracking", -0.05), .03)
+        if not hz:
+            rg = fit_w(rg, .8 * W)
         blit(frame, rg, cx, cy, al * g.get("alpha", .92))
         if g.get("label") and lf >= g.get("label_at", 0):
-            lb = text_rgba(g["label"], int(.064 * H), "SemiBold", "#ecf5fa", -0.04)
-            blit(frame, lb, cx + rg.shape[1] / 2 - px * .06, cy + px * .2, al, anchor="l")
+            lb = text_rgba(g["label"], int(.064 * U), "SemiBold", "#ecf5fa", -0.04)
+            if hz or cx + rg.shape[1] / 2 - px * .06 + lb.shape[1] <= .96 * W:
+                blit(frame, lb, cx + rg.shape[1] / 2 - px * .06, cy + px * .2, al, anchor="l")
+            else:                                 # vertical: si no cabe a la derecha, la etiqueta va debajo
+                blit(frame, lb, cx, cy + rg.shape[0] * .42 + lb.shape[0] * .5, al)
     elif t == "bigtype":
         # tipografía gigante que se sale del cuadro, desenfocada y con deriva lateral
-        px = int(g.get("size", .9) * H)
+        px = int(g.get("size", .9) * U)
         rg = text_rgba(g["text"], px, g.get("weight", "Black"), g.get("color", "#9fb4b8"), g.get("tracking", -0.02))
         if g.get("blur", 0) > 0:
             k = int(g["blur"] * px) * 2 + 1
@@ -605,12 +661,12 @@ def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
     elif t == "corners":
         # cuatro cuadritos gris claro en las esquinas de una tarjeta (plano encogido a ~0.47)
         w, h = g.get("w", .47) * W, g.get("h", .47) * H
-        sz = int(.025 * H)
+        sz = int(.025 * U)
         for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
             x_, y_ = int(cx + sx * (w / 2 + sz * .5)), int(cy + sy * (h / 2 + sz * .5))
             cv2.rectangle(frame, (x_ - sz // 2, y_ - sz // 2), (x_ + sz // 2, y_ + sz // 2), (200, 200, 200), -1)
     elif t == "grid":
-        cols, rows = g.get("cols", 8), g.get("rows", 5)
+        cols, rows = grid_fmt(g.get("cols", 8), g.get("rows", 5), W, H, g.get("fijo"))
         col = hex2bgr(g.get("color", "#ffffff"))
         ov = frame.copy()
         for c in range(1, cols):
@@ -621,10 +677,12 @@ def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
         cv2.addWeighted(ov, a, frame, 1 - a, 0, frame)
     elif t == "dotmatrix":
         # palabra construida con puntos que se encienden al azar
-        px = int(g.get("size", .2) * H)
+        px = int(g.get("size", .2) * U)
         rg = text_rgba(g["text"], px, g.get("weight", "Bold"), "#ffffff", g.get("tracking", 0.02))
+        if not hz:
+            rg = fit_w(rg, .9 * W)
         mask = rg[..., 3]
-        step = max(int(g.get("pitch", .012) * H), 4)
+        step = max(int(g.get("pitch", .012) * U), 4)
         rad = max(int(step * .32), 1)
         col = hex2bgr(g.get("color", "#ff7a1a"))
         rnd = random.Random(seed + 7)
@@ -644,23 +702,33 @@ def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
         idx = min(int(lf / per), len(vals) - 1)
         changed = idx != min(int((lf - 1) / per), len(vals) - 1) if lf > 0 else True
         frame[:] = (frame * .15).astype(np.uint8)
-        px = int(g.get("size", .78) * H)
+        px = int(g.get("size", .78) * U)
         layer = np.zeros_like(frame)
         for side, txt in enumerate(vals[idx]):
             rg = text_rgba(txt, px, "Black", g.get("color", "#666d6e"), -0.04)
-            sc = min(1.0, (W * .46) / rg.shape[1])
-            blit(layer, rg, W * (.245 if side == 0 else .755), H * .5, 1, sc)
+            if hz:
+                sc = min(1.0, (W * .46) / rg.shape[1])
+                px_, py_ = W * (.245 if side == 0 else .755), H * .5
+            else:                                 # vertical: los dos paneles se apilan (uno arriba, otro abajo)
+                sc = min(1.0, (W * .88) / rg.shape[1], (H * .42) / rg.shape[0])
+                px_, py_ = W * .5, H * (.27 if side == 0 else .73)
+            blit(layer, rg, px_, py_, 1, sc)
             if idx > 0:
                 gh = text_rgba(vals[idx - 1][side], px, "Black", g.get("color", "#666d6e"), -0.04)
-                blit(layer, gh, W * (.245 if side == 0 else .755), H * .5 - H * .06, .3, sc)
+                blit(layer, gh, px_, py_ - U * .06, .3, sc)
         if changed:
             layer = dir_blur(layer, 70, 90)
         cv2.add(frame, layer, frame)
-        cv2.line(frame, (W // 2, 0), (W // 2, H), (0, 0, 0), 6)
+        if hz:
+            cv2.line(frame, (W // 2, 0), (W // 2, H), (0, 0, 0), 6)
+        else:
+            cv2.line(frame, (0, H // 2), (W, H // 2), (0, 0, 0), 6)
     elif t == "wordbuild":
         # marca: puntos naranjas -> contornos finos -> relleno blanco de izquierda a derecha -> barrido lateral al salir
-        px = int(g.get("size", .3) * H)
+        px = int(g.get("size", .3) * U)
         rg = text_rgba(g["text"], px, g.get("weight", "Bold"), "#ffffff", g.get("tracking", -0.02))
+        if not hz:
+            rg = fit_w(rg, .88 * W)
         mask = rg[..., 3]
         mh, mw = mask.shape
         ox, oy = int(cx - mw / 2), int(cy - mh / 2)
@@ -680,7 +748,7 @@ def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
         if q_fill > 0:
             put((mask * (xs < q_fill * 1.05)).astype(np.uint8), g.get("fill", "#c3c2c1"))
         rnd = random.Random(seed + 11)
-        step = max(int(g.get("pitch", .028) * H), 6)
+        step = max(int(g.get("pitch", .028) * U), 6)
         build = clamp((lf + 1) / 4)
         dc = hex2bgr(g.get("color", "#b05506"))
         for yy in range(step // 2, mh, step):
@@ -710,7 +778,7 @@ def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
     elif t == "telemetry":
         # texto mono tenue tipo HUD; los números cambian en cada subcorte (cada 'tick' cuadros)
         rnd = random.Random(seed + lf // g.get("tick", 3))
-        fnt = mono_font(int(g.get("size", .016) * H))
+        fnt = mono_font(int(g.get("size", .016) * (H if hz else U * 1.3)))
         im = Image.fromarray(frame)
         d = ImageDraw.Draw(im, "RGBA")
         a_ = int(255 * g.get("alpha", .32) * al)
@@ -719,7 +787,10 @@ def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
             txt = ln.format(p=round(rnd.uniform(8, 12), 1), s=8 + lf // 12, f=round(rnd.uniform(6.4, 6.8), 1), c=rnd.randint(500, 900),
                             a=rnd.randint(100, 400), b=rnd.randint(900, 1600), a2=rnd.randint(300, 500), b2=rnd.randint(1500, 1800),
                             w=rnd.randint(180, 260), h=rnd.randint(200, 260))
-            d.text((int(g.get("x", .04) * W), int(g.get("y", .06) * H) + n_ * int(.026 * H)), txt, font=fnt, fill=(200, 215, 220, a_))
+            tx_ = int(g.get("x", .04) * W)
+            if not hz:                            # vertical: el renglón no se sale por la derecha
+                tx_ = max(int(.04 * W), min(tx_, int(.96 * W - d.textlength(txt, font=fnt))))
+            d.text((tx_, int(g.get("y", .06) * H) + n_ * int(.026 * (H if hz else U * 1.3))), txt, font=fnt, fill=(200, 215, 220, a_))
         frame[:] = np.asarray(im)
     elif t == "textfield":
         # campo de palabras / fórmulas flotando en 3 capas con paralaje (fondo generado)
@@ -730,7 +801,7 @@ def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
                 wtxt = words[rnd.randrange(len(words))]
                 bx, by = rnd.random(), rnd.random()
                 depth = .5 + layer_ * .5
-                px = int(H * .035 * depth * rnd.uniform(.8, 1.6))
+                px = int(U * .035 * depth * rnd.uniform(.8, 1.6))
                 rg = text_rgba(wtxt, px, "Regular", g.get("color", "#3a5a6a"), 0)
                 kb = int(px * .08 * (2 - layer_)) * 2 + 1
                 if kb > 1:
@@ -744,20 +815,23 @@ def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
         im = cv2.imread(g["src"] if os.path.isabs(g["src"]) else os.path.join(R.base, g["src"]), cv2.IMREAD_UNCHANGED)
         if im.shape[2] == 3:
             im = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])
-        sc = g.get("h", .17) * H / im.shape[0] * lerp(g.get("scale", [1, 1])[0], g.get("scale", [1, 1])[1], EASE["out"](p))
+        sc = g.get("h", .17) * U / im.shape[0]
+        if not hz:                                # vertical: el logotipo no pasa de 0.86 del ancho
+            sc = min(sc, .86 * W / (im.shape[1] * max(g.get("scale", [1, 1]))))
+        sc *= lerp(g.get("scale", [1, 1])[0], g.get("scale", [1, 1])[1], EASE["out"](p))
         blit(frame, im, cx, cy, al, sc)
     elif t == "sting":
         # cierre: tres barras a 45 grados entran por su propio eje desde tres esquinas (11 cuadros, ease-out expo),
         # estiradas por la velocidad; quedan como marca. Sustituye por 'image' si hay logotipo real.
         col = hex2bgr(g.get("color", "#f9f9f9"))
-        th = int(.06 * H)
+        th = int(.06 * U)
         e = EASE["out_expo"](clamp((lf + 1) / g.get("frames", 11)))
         v = 1 - e
         ov = frame.copy()
         # piezas: [dx, dy (posición final relativa al centro, en alturas de cuadro), sentido x, sentido y, largo]
         for (fx_, fy_, dx_, dy_, ln) in g.get("pieces", ((0, -.045, -1, -1, .16), (0, .045, -1, 1, .16))):
-            L = ln * H * (1 + 2 * v)
-            px_, py_ = cx + fx_ * H + dx_ * v * W * .6, cy + fy_ * H + dy_ * v * W * .6
+            L = ln * U * (1 + 2 * v)
+            px_, py_ = cx + fx_ * U + dx_ * v * W * .6, cy + fy_ * U + dy_ * v * W * .6
             ux, uy = (.7071, .7071) if dx_ * dy_ > 0 else (.7071, -.7071)
             nx, ny = -uy, ux
             pts = np.array([[px_ - ux * L / 2 - nx * th / 2, py_ - uy * L / 2 - ny * th / 2], [px_ + ux * L / 2 - nx * th / 2, py_ + uy * L / 2 - ny * th / 2],
@@ -841,6 +915,8 @@ class Render:
     def __init__(self, edl, base):
         load_plugins()
         self.e = edl
+        if "formato" in edl and not ("w" in edl and "h" in edl):     # "formato": "16:9" | "9:16" | "1:1" | "4:5"
+            edl["w"], edl["h"] = FORMATOS[edl["formato"]]
         self.W, self.H, self.fps = edl.get("w", 1920), edl.get("h", 1080), edl.get("fps", 24)
         self.base = base
         self.src = {}
@@ -854,6 +930,8 @@ class Render:
         self._fins = {}
         self.cap_style = {"size": .064, "weight": "SemiBold", "color": "#ecf5fa", "tracking": -0.04, "shadow": .03,
                           "x": .5, "y": .505}
+        if fmt(self.W, self.H) != "h":           # sin tamaño propio, el subtítulo mide lo mismo sobre el lado corto
+            self.cap_style["size"] = .064 * corto(self.W, self.H) / self.H
         self.cap_style.update(edl.get("caption_style", {}))
         # subtítulo: lista de {"f": cuadro, "w": "palabra", "new": true para empezar línea}
         self.caps = sorted(edl.get("captions", []), key=lambda c: c["f"])
@@ -897,15 +975,16 @@ class Render:
             if s.get("tags"):
                 tg = s["tags"][min(i, len(s["tags"]) - 1)]
                 im = Image.fromarray(f); d = ImageDraw.Draw(im, "RGBA")
-                fnt = mono_font(int(.024 * H)); tw = d.textlength("\\ " + tg + " \\", font=fnt)
-                d.text((W / 2 - tw / 2, H * .5 - .012 * H), "\\ " + tg + " \\", font=fnt, fill=(225, 230, 232, 150))
+                ut = H if fmt(W, H) == "h" else corto(W, H) * 1.25
+                fnt = mono_font(int(.024 * ut)); tw = d.textlength("\\ " + tg + " \\", font=fnt)
+                d.text((W / 2 - tw / 2, H * .5 - .012 * ut), "\\ " + tg + " \\", font=fnt, fill=(225, 230, 232, 150))
                 f = np.asarray(im).copy()
             if s.get("fx", {}).get("iris"):
-                r_ = kf(s["fx"]["iris"], EASE["out"](clamp(i / max(dur - 1, 1)))) * H
+                r_ = kf(s["fx"]["iris"], EASE["out"](clamp(i / max(dur - 1, 1)))) * corto(W, H)
                 m = np.zeros((H, W), np.uint8)
                 cv2.circle(m, (W // 2, H // 2), int(r_), 255, -1, cv2.LINE_AA)
                 f = cv2.bitwise_and(f, cv2.merge([m, m, m]))
-                cv2.circle(f, (W // 2, H // 2), int(r_), (40, 44, 46), max(int(H * .012), 2), cv2.LINE_AA)
+                cv2.circle(f, (W // 2, H // 2), int(r_), (40, 44, 46), max(int(corto(W, H) * .012), 2), cv2.LINE_AA)
             return f
         p = clamp(i / max(dur - 1, 1))
         extra, zb = 1.0, 0.0
@@ -961,9 +1040,12 @@ class Render:
             for depth, bx, by, size, src in sorted(cards, key=lambda c_: c_[0]):
                 im = self.source(src).frame(1.0 + i / self.fps)
                 sc = z ** (1 / depth) if depth != 1 else z
-                cw = int(W * .43 * size * sc); ch = int(cw * im.shape[0] / im.shape[1])
+                uw, uh = W * .43, H * .43
+                if fmt(W, H) != "h":              # vertical: tarjetas de 0.7 W y filas a la altura de una tarjeta
+                    uw = W * .7; uh = uw * im.shape[0] / im.shape[1] * 1.04
+                cw = int(uw * size * sc); ch = int(cw * im.shape[0] / im.shape[1])
                 if cw < 8: continue
-                cx_, cy_ = int(W / 2 + bx * W * .43 * sc), int(H / 2 + by * H * .43 * sc)
+                cx_, cy_ = int(W / 2 + bx * uw * sc), int(H / 2 + by * uh * sc)
                 x0_, y0_ = cx_ - cw // 2, cy_ - ch // 2
                 x1_, y1_ = min(x0_ + cw, W), min(y0_ + ch, H)
                 if x1_ <= max(x0_, 0) or y1_ <= max(y0_, 0): continue
@@ -975,14 +1057,19 @@ class Render:
                 zb = .25 * math.sin(math.pi * i / w.get("frames", 16))
         elif s.get("split"):
             # pantalla partida: N columnas, cada una con su fuente
+            # en vertical las partes se apilan en filas ("split_dir": "cols" | "rows" lo fuerza)
             n = len(s["split"])
             gap = int(s.get("gap", .004) * W)
             f = np.zeros((H, W, 3), np.uint8)
-            cw = (W - gap * (n - 1)) // n
+            rows_ = s.get("split_dir", "rows" if fmt(W, H) == "v" else "cols") == "rows"
+            cw = ((H if rows_ else W) - gap * (n - 1)) // n
             for j, sp in enumerate(s["split"]):
-                pl = self.plate(sp, i, dur, extra, cw, H)
+                pl = self.plate(sp, i, dur, extra, W if rows_ else cw, cw if rows_ else H)
                 pl = grade(pl, sp.get("look", s.get("look", "teal")))
-                f[:, j * (cw + gap): j * (cw + gap) + cw] = pl
+                if rows_:
+                    f[j * (cw + gap): j * (cw + gap) + cw] = pl
+                else:
+                    f[:, j * (cw + gap): j * (cw + gap) + cw] = pl
         else:
             f = self.plate(s, i, dur, extra)
             fx = s.get("fx", {})
@@ -1007,11 +1094,11 @@ class Render:
                     hi = cv2.threshold(f, 130, 255, cv2.THRESH_TOZERO)[1]
                     f = cv2.max(f, dir_blur(hi, int(300 * env) + 2, 90))
             if fx.get("iris"):                # ocular: círculo que se cierra sobre el material (corte por coincidencia de círculos)
-                r_ = kf(fx["iris"], EASE["out"](p)) * H
+                r_ = kf(fx["iris"], EASE["out"](p)) * corto(W, H)
                 m = np.zeros((H, W), np.uint8)
                 cv2.circle(m, (W // 2, H // 2), int(r_), 255, -1, cv2.LINE_AA)
                 f = cv2.bitwise_and(f, cv2.merge([m, m, m]))
-                cv2.circle(f, (W // 2, H // 2), int(r_), (40, 44, 46), max(int(H * .012), 2), cv2.LINE_AA)
+                cv2.circle(f, (W // 2, H // 2), int(r_), (40, 44, 46), max(int(corto(W, H) * .012), 2), cv2.LINE_AA)
             if fx.get("gain") is not None:          # rampa de exposición dentro del plano
                 f = cv2.convertScaleAbs(f, alpha=kf(fx["gain"], p))
             if fx.get("blowout") and i >= dur - fx["blowout"]:   # cola sobreexpuesta antes de cortar a oscuro
@@ -1115,6 +1202,10 @@ class Render:
         rg_full = text_rgba(full, px, cs["weight"], cs["color"], cs["tracking"], cs["shadow"])
         rg = text_rgba(part, px, cs["weight"], cs["color"], cs["tracking"], cs["shadow"])
         sc = 1.0
+        gmax = ph["grow"][1] if ph["grow"] else 1.0
+        maxw = cs.get("max_w", 0.9) * W
+        if rg_full.shape[1] * gmax > maxw and len(ph["words"]) > 1 and cs.get("wrap", True):
+            return self._caption_wrap(f, g, ph, px, maxw / gmax)
         if ph["grow"]:
             f0, f1 = ph["words"][0][0], ph["words"][-1][0]
             t = clamp((g - f0) / max(f1 - f0 + 5, 1))
@@ -1125,6 +1216,40 @@ class Render:
         if ph.get("fade_from") is not None and g >= ph["fade_from"]:
             a_ = 1 - (g - ph["fade_from"] + 1) / max(ph["end"] - ph["fade_from"], 1)
         blit(f, rg, x0, cy, a_, sc, anchor="l")
+
+    def _caption_wrap(self, f, g, ph, px, maxw):
+        """Frase más ancha que el cuadro (pasa al llevar un EDL horizontal a vertical): renglones centrados,
+        cada palabra en su lugar final. Una sola palabra que no cabe se reduce."""
+        cs = self.cap_style
+        W, H = self.W, self.H
+        tx = lambda t, p=px: text_rgba(t, p, cs["weight"], cs["color"], cs["tracking"], cs["shadow"])
+        ws = [w for _, w in ph["words"]]
+        k = min(1.0, maxw / max(tx(w).shape[1] for w in ws))
+        px = max(8, int(px * k))
+        lines, cur = [], []
+        for j, w in enumerate(ws):
+            if cur and tx(" ".join(ws[i] for i in cur + [j]), px).shape[1] > maxw:
+                lines.append(cur)
+                cur = []
+            cur.append(j)
+        lines.append(cur)
+        sc = 1.0
+        if ph["grow"]:
+            f0, f1 = ph["words"][0][0], ph["words"][-1][0]
+            t = clamp((g - f0) / max(f1 - f0 + 5, 1))
+            sc = lerp(ph["grow"][0], ph["grow"][1], t)
+        cx, cy = (ph["x"] or cs["x"]) * W, (ph["y"] or cs["y"]) * H
+        lh = px * 1.18 * sc
+        a_ = 1.0
+        if ph.get("fade_from") is not None and g >= ph["fade_from"]:
+            a_ = 1 - (g - ph["fade_from"] + 1) / max(ph["end"] - ph["fade_from"], 1)
+        for n, ln in enumerate(lines):
+            shown = [ws[i] for i in ln if ph["words"][i][0] <= g]
+            if not shown:
+                continue
+            full = tx(" ".join(ws[i] for i in ln), px)
+            y = cy + (n - (len(lines) - 1) / 2.0) * lh
+            blit(f, tx(" ".join(shown), px), cx - full.shape[1] * sc / 2, y, a_, sc, anchor="l")
 
     def frame(self, g):
         k = 0
@@ -1176,10 +1301,11 @@ class Render:
             # losetas que tapan el plano saliente hasta ~85 % (4, 14, 20, 27 de 32) y se sostienen; el corte ocurre debajo
             j = i - (s["dur"] - tout.get("frames", 5))
             cnt = [4, 14, 20, 27, 27, 27, 27][min(j, 6)]
-            order = _tiles(8, 4, k + 1, False)
+            tc_, tr_ = grid_fmt(8, 4, self.W, self.H, tout.get("fijo"))
+            order = _tiles(tc_, tr_, k + 1, False)
             col = hex2bgr(tout.get("color", "#bbb9b3"))
             for (r_, c_) in order[:cnt]:
-                cv2.rectangle(f, (int(c_ * self.W / 8) + 1, int(r_ * self.H / 4) + 1), (int((c_ + 1) * self.W / 8) - 1, int((r_ + 1) * self.H / 4) - 1), col, -1)
+                cv2.rectangle(f, (int(c_ * self.W / tc_) + 1, int(r_ * self.H / tr_) + 1), (int((c_ + 1) * self.W / tc_) - 1, int((r_ + 1) * self.H / tr_) - 1), col, -1)
         if tout.get("type") == "pixel" and i >= s["dur"] - 5:
             # tartamudeo pixelado (4 cuadros + 1 limpio): mosaico 128 px -> negativo -> 50 % negativo -> mosaico 16 px
             j = i - (s["dur"] - 5)
@@ -1194,6 +1320,8 @@ class Render:
         win = s.get("window")            # ventana 4:3 (u otra) sobre negro con bordes difuminados
         if win:
             ww = int(self.H * win.get("h", 1.0) * win.get("ar", 4 / 3)); hh = int(self.H * win.get("h", 1.0))
+            if ww > self.W:                     # no cabe a lo ancho (vertical): misma proporción, 0.94 del ancho
+                ww = int(self.W * .94); hh = int(ww / win.get("ar", 4 / 3))
             x0w, y0w = (self.W - ww) // 2, (self.H - hh) // 2
             m = np.zeros((self.H, self.W), np.uint8); m[y0w:y0w + hh, x0w:x0w + ww] = 255
             if win.get("feather", 0):

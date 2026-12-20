@@ -39,7 +39,7 @@ GFX (EDL)
    "claves": ["IA"], "color_clave": "#ff7a1a",   # palabras clave en otro color (o "clave": true en la palabra)
    "une_huecos": 0.0, "adelanto": 0.0, "mayusculas": true}
 
-Con un cuadro vertical (h > w): original alto 0.052 y centro y 0.45; ailab alto 0.058 y centro y 0.30 (a la altura de la cabeza).
+Con un cuadro vertical (h > w): original alto 0.052, centro y 0.45 y ancho máximo 0.86 (área segura); ailab alto 0.058 y centro y 0.30 (a la altura de la cabeza).
 """
 import os, re, json, hashlib, unicodedata
 import numpy as np, cv2
@@ -84,8 +84,9 @@ ESTILOS = {
                  "textura": 0.0, "textura_tipo": "rayones", "suavizado": 0, "bisel": None,
                  "detras": "cercana", "color_clave": "#ff7a1a", "max_tapado": .3},
 }
-VERTICAL = {"original": {"alto": .052, "y": .45, "ancho_max": .9}, "reel": {"alto": .052, "y": .45, "ancho_max": .9},
-            "original_v1": {"alto": .052, "y": .45, "ancho_max": .9}, "ailab": {"alto": .058, "y": .30, "ancho_max": .86}}
+# ancho_max 0.86 = área segura de Reels (0.07 a 0.93): la palabra larga no toca los bordes
+VERTICAL = {"original": {"alto": .052, "y": .45, "ancho_max": .86}, "reel": {"alto": .052, "y": .45, "ancho_max": .86},
+            "original_v1": {"alto": .052, "y": .45, "ancho_max": .86}, "ailab": {"alto": .058, "y": .30, "ancho_max": .86}}
 
 def _hex(h):
     h = h.lstrip("#")
@@ -475,6 +476,8 @@ def parametros(g, W, H):
     P = dict(ESTILOS.get(est, ESTILOS["original"]))
     if H > W:
         P.update(VERTICAL.get(est, VERTICAL["original"]))
+        if H < W * 1.4:                              # 4:5 y parecidos: mismo tamaño de letra que en 9:16 (0.0925 del ancho)
+            P["alto"] = P["alto"] * W * 16 / 9.0 / H
     for k_ in ("fuente", "alto", "x", "y", "tracking", "ancho_max", "color", "perfil", "fusion", "opacidad", "textura",
                "textura_tipo", "centrado", "centrado_peso", "acento", "suavizado", "bisel", "detras", "color_clave",
                "max_tapado"):

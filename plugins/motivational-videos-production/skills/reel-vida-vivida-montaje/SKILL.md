@@ -1,6 +1,6 @@
 ---
 name: reel-vida-vivida-montaje
-description: Úsala para editar un montaje vertical de vida vivida (recap, vlog, film your life, día con horas, hopecore, notas del celular) con fotos y clips propios cortados al golpe de cualquier canción.
+description: Úsala para editar un montaje vertical u horizontal de vida vivida (recap, vlog, film your life, día con horas, hopecore, notas del celular) con fotos y clips propios cortados al golpe de cualquier canción.
 ---
 
 # Montaje «vida vivida» al ritmo de la canción
@@ -37,7 +37,7 @@ Referencias analizadas: `references/motivacionales/F5-vida-vivida/` (F5-01 a F5-
 cd plantillas
 cp ejemplos/film_your_life.json mi_reel.json      # edita medios, musica, textos
 python3 montaje.py mi_reel.json --solo-plan        # revisa mi_reel_plan.json (EDL con tiempos y cuadros)
-python3 montaje.py mi_reel.json --previa           # 540x960 para revisar ritmo y textos
+python3 montaje.py mi_reel.json --previa           # 540x960 para revisar ritmo y textos (agrega --formato 16:9 para horizontal)
 python3 montaje.py mi_reel.json                    # 1080x1920 final, mezclado y sin metadatos
 python3 ../scripts/qa.py salida.mp4 --plan salida_plan.json --hoja cuadricula.jpg
 ```
@@ -154,9 +154,27 @@ En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está 
 python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
 ```
 
+## Formatos: 9:16 y 16:9
+
+Por defecto 1080×1920. Horizontal 1920×1080: `python3 montaje.py mi_reel.json --formato 16:9` (también `1:1`, `4:5`, `ANCHOxALTO`; combina con `--previa`, que rinde a 960×540), o en el JSON `"formato": "16:9"` o `"ancho": 1920, "alto": 1080`. El plan de cortes no depende del formato.
+
+| Preset | 9:16 | 16:9 |
+|---|---|---|
+| `dia_timestamps` | clip a cuadro completo, etiqueta en `y` 0.78 | igual, recortado a 16:9 |
+| `film_your_life` | banda 4:3 de 1080×810 | 4:3 de 1440×1080 centrado, barras a los lados |
+| `hopecore_cine` | banda 16:9 de 1080×608 | llena el cuadro |
+| `recap_meses` | tarjeta 777×583, tablero 2 columnas × 3 filas | tarjeta 890×668, tablero 3 × 2 centrado |
+| `notas_celular` | chat + mosaico 4:3 de 1080×810 | chat igual, mosaico 1440×1080 centrado |
+
+- **Texto:** `alto_pct` se mide contra el lado corto × 16/9, así la letra es la misma (1.45 % → 28 px; mínimo legible 1.4 %).
+- **Material:** en 16:9 las fotos verticales pierden arriba y abajo al cubrir el área; mezcla material horizontal o usa `film_your_life` (4:3).
+- **QA:** `qa.py` acepta 1080×1920 y 1920×1080; para una previa usa `--res 960x540`.
+
+En vertical, texto entre 13 % y 76 % del alto (zona libre de Reels/TikTok): la etiqueta en 0.78 y la pregunta del cierre en 0.83 siguen a las referencias; súbelas a ≤ 0.74 si deben leerse con la interfaz encima.
+
 ## Lista de verificación final
 
-- [ ] `qa.py` sin fallas: 1080×1920, 30 fps, −14 ±1 LUFS, pico ≤ −1 dBTP.
+- [ ] `qa.py` sin fallas: 1080×1920 (o 1920×1080), 30 fps, −14 ±1 LUFS, pico ≤ −1 dBTP.
 - [ ] `cortes_en_rejilla_pct` ≥ 90 % y `error_max_ms` ≤ 33 (con `--golpes` si la música tiene tempo conocido).
 - [ ] `cortes_no_planeados` vacío; si no, el clip trae empalmes propios: cambia su `inicio` o recórtalo.
 - [ ] Primera palabra legible en el cuadro 0; ningún texto dura menos de su tiempo de lectura.

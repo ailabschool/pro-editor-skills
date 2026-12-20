@@ -1,6 +1,6 @@
 ---
 name: ensayo-cinematico-titular-gotico
-description: Úsala para editar por código un ensayo cinematográfico vertical oscuro con titulares apilados que llenan el ancho (sans condensada crema + palabra gótica roja, renglón por renglón), subtítulo mono amarillo, pantalla VHS, foto redondeada, palabra serif sola y sello circular que gira.
+description: Úsala para editar por código un ensayo cinematográfico oscuro (9:16 nativo, también 16:9) con titulares apilados que llenan el ancho del bloque (sans condensada crema + palabra gótica roja, renglón por renglón), subtítulo mono amarillo, pantalla VHS, foto redondeada, palabra serif sola y sello circular que gira.
 ---
 
 # Ensayo cinematográfico con titular gótico
@@ -87,6 +87,28 @@ y la palabra serif van con `"over_finish": true`. Los POST de imagen llevan `"pr
 5. **Stills**: `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 58 f.png`. Revisa cada bloque
    completo, la pantalla VHS, la foto, la palabra serif y el sello. Ajusta `fx.gain` de cada plano.
 6. **Render**: `python3 ../../kit/proedit.py edl.json salida.mp4` (≈4.5 cuadros por segundo en 2 núcleos).
+
+## Formatos: 16:9 y 9:16
+
+El estilo se midió en 9:16 y ese es el formato por defecto. Para horizontal:
+
+```bash
+python3 build_edl.py                          # 9:16 -> edl.json   (--ailab -> edl_ailab.json)
+python3 build_edl.py --formato 16:9           # 16:9 -> edl_169.json
+python3 build_edl.py --ailab --formato 16:9   # 16:9 -> edl_ailab_169.json
+```
+
+En un EDL a mano basta `"w": 1920, "h": 1080` (o `"formato": "16:9"`) con los mismos valores del 9:16: el plugin mide todo
+sobre una columna 9:16 virtual de alto 1.6·H (ancho 0.9·H) y recompone:
+
+- **Titular**: el bloque apilado conserva sus proporciones y va centrado (`cx_h` .5, `cy_h` .45), reducido si pasa de
+  `alto_h` .74 del alto o de .9 del ancho; `x0`/`x1`/`y` solo fijan su forma. Ya no llena el ancho del cuadro: llena su columna.
+- **Subtítulo**: `size` × 1.6·H (≈ 46 px en 1080p), en y .821; el CTA de marca baja a y .88. Se reduce si pasa de .94 del ancho.
+- **Palabra sola** y **sello**: `w` y `r` sobre el ancho de la columna (sello ≈ .64 del alto), el sello sube lo necesario
+  para quedar entero sobre el subtítulo.
+- **Foto redondeada**: conserva la proporción de su `caja` 9:16, centrada con alto `alto_h` .72 (o `caja_h` para fijarla).
+- **VHS**: la letra mantiene su proporción (más alta) y sigue desbordando el ancho. **Nota manuscrita**: va derecha, sin girar.
+- Fugas, barrido rojo, derrame y estática llenan el cuadro igual en ambos formatos.
 
 ## QA
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Convierte proyecto.json (marca + ritmo + clips + estructura) en timeline.json cortado a la rejilla.
 
-Uso: python3 planificar.py proyecto.json timeline.json
+Uso: python3 planificar.py proyecto.json timeline.json [--formato 9:16|16:9|1:1|4:5]
+     (--formato cambia "salida.ancho/alto" del proyecto; sin él queda lo que diga el proyecto, 1080x1920 por defecto)
 
 Rejilla:
   "ritmo": {"bpm": 120, "inicio": 0.0}          -> golpe cada 60/bpm s
@@ -12,7 +13,7 @@ Cada sección dura N "beats" (= intervalos de la rejilla) y corta cada `corte` b
 import sys, json, os, glob, math
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comun import movimiento, fila_en, probe
+from comun import movimiento, fila_en, probe, tam_formato
 
 
 def golpes_de_audio(path, umbral_pct=93, sep=0.12):
@@ -182,7 +183,13 @@ def planificar(P):
 
 
 if __name__ == "__main__":
+    if "--formato" in sys.argv:
+        i = sys.argv.index("--formato"); FORMATO = sys.argv[i + 1]; del sys.argv[i:i + 2]
+    else:
+        FORMATO = None
     P = json.load(open(sys.argv[1]))
+    if FORMATO:
+        P.setdefault("salida", {})["ancho"], P["salida"]["alto"] = tam_formato(FORMATO)
     base = os.path.dirname(os.path.abspath(sys.argv[1]))
     for c in P["clips"]:
         for k in ("src", "carpeta"):

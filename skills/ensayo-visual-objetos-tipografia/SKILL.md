@@ -1,6 +1,6 @@
 ---
 name: ensayo-visual-objetos-tipografia
-description: Úsala para editar por código un video-ensayo a 12 fps de objetos dibujados sobre gris claro y negro (celular, rollo, cámara instantánea) con tipografía enorme apretada, texto detrás del objeto, texto blanco con resplandor, luces de color, contadores, pausa gigante, estela de fotos y brazo en puntos.
+description: Úsala para editar por código un video-ensayo a 12 fps (5:4, 16:9 o 9:16) de objetos dibujados sobre gris claro y negro (celular, rollo, cámara instantánea) con tipografía enorme apretada, texto detrás del objeto, texto blanco con resplandor, luces de color, contadores, pausa gigante, estela de fotos y brazo en puntos.
 ---
 
 # Ensayo visual de objetos + tipografía
@@ -17,7 +17,7 @@ No hay material externo: nada que licenciar. Mediciones completas en `references
 | Regla | Valor |
 |---|---|
 | Cadencia | **12 fps reales** (`"fps": 12`). 452 de 470 cuadros son distintos: no es 24 fps con cuadros repetidos. Los movimientos duran 2–8 cuadros y **no se interpolan suave**: una pose por cuadro. |
-| Formato | 1348×1080 (5:4). Para vertical usa 1080×1350 y conserva los tamaños en fracción del alto ×0.8. |
+| Formato | 1348×1080 (5:4) el original; también 16:9 y 9:16 (ver «Formatos: 16:9 y 9:16»). |
 | Fondos | claro `#f0f0f0`–`#f1f1f1` · degradado gris `#cfccd0` → `#b2b1b4` (más claro a la derecha) · negro `#101010` · negro con foco `#2c2c2e` al centro |
 | Tipografía | Inter Tight (OFL). Titular negro peso 900; lectura peso 400–500; cursiva de la **misma familia** en negrita para 1 palabra (o 2–3 seguidas) por frase |
 | Tracking / interlineado | −0.06 a −0.08 em; interlineado 0.82 em (titular enorme), 0.9–1.0 (lectura). Espacio entre palabras 0.2 em |
@@ -66,6 +66,27 @@ Fuentes: `intertight:PESO`, `intertight-italic:PESO`, `vt323`, `montserrat:Extra
 3. `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 4` y revisa la hoja.
 4. Stills de los momentos clave: `--still N out.png`. Render: `python3 ../../kit/proedit.py edl.json salida.mp4`.
 5. Un plano nuevo con otro objeto: añade una función de dibujo (como `foco`, `camara`, `celular`) y llámala desde `vo_titular`.
+
+## Formatos: 16:9 y 9:16
+
+El original es 1348×1080 (5:4). Las mismas escenas sirven a 1920×1080 y 1080×1920: se pide con `"w"`/`"h"` (o
+`"formato": "9:16"`) en el EDL, o con `python3 build_edl.py --formato 16:9 | 9:16 | nativo` (escribe `edl_169.json` /
+`edl_916.json` y sus `edl_ailab_*`; sin argumento sale el nativo).
+
+- **Unidad de medida `U`**: todos los tamaños son `k × U`. En apaisado (nativo y 16:9) `U` = alto, como en la tabla de
+  reglas. En 9:16 y 1:1 `U` = ancho / 1.248 (865 px en 1080×1920): el texto ocupa la misma fracción del **ancho** que
+  en el original, así que la tipografía enorme ya no se corta.
+- **16:9**: nada cambia de tamaño; las x (fracción del ancho) abren la composición a los lados. El brazo en puntos
+  conserva su proporción y queda pegado a la derecha.
+- **9:16**: las alturas se miden dentro de un cuadro virtual `ancho × U` centrado en el área segura (centro en y = 0.445);
+  fondos, cuña de luz, retícula, mesa, tira de película (llega al borde de arriba) y brazo (sale del borde de arriba)
+  llenan el cuadro entero. El rollo cae desde fuera del cuadro.
+- Para aprovechar el alto, cada plano acepta `"u"` (escala de la unidad: objeto y texto crecen juntos) y `"centro"`
+  (0–1, centro del cuadro virtual). Valores del ejemplo 9:16: celular 1.3 · luz 1.45 · contador 1.5 · rollo 1.3 con
+  `desliza` hasta x = 0.72 · mesa `lado` 0.5 · cámara sobre negro 1.35 · cámara clara 1.1 con la cámara en x = 0.55 ·
+  texto chico centrado 1.7 · asterisco 1.6 con x = 0.16 · estela 1.2 · brazo 1.25 · cierre 1.6 partido en 4 líneas.
+- Con Montserrat (más ancha) baja `u` del primer plano a 1.08 y el de la cámara clara a 1.0. Regla: ningún renglón pasa
+  de 0.9 del ancho; si pasa, baja `u` o parte la línea (mismas palabras, mismos `ev`).
 
 ## QA
 

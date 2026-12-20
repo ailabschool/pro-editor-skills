@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """QA de entrega: resolución, fps, duración, códecs, LUFS integrados, true peak, metadatos
 y cuadrícula de control (1 cuadro por segundo con tiempo).
-  python3 qa.py final.mp4 [cuadricula.jpg] [--dur 13.5]
-Sale con código 1 si algo no cumple (1080x1920, 30 fps, -14±1 LUFS, TP <= -1.0, sin etiquetas)."""
+  python3 qa.py final.mp4 [cuadricula.jpg] [--dur 13.5] [--res 1920x1080]
+Sale con código 1 si algo no cumple (1080x1920 o 1920x1080, o la de --res; 30 fps, -14±1 LUFS, TP <= -1.0, sin etiquetas)."""
 import json, re, subprocess, sys, math
 
+RES = None
+if "--res" in sys.argv:  # resolución esperada; sin ella vale vertical 1080x1920 u horizontal 1920x1080
+    k = sys.argv.index("--res"); RES = tuple(int(x) for x in sys.argv[k + 1].lower().split("x")); del sys.argv[k:k + 2]
 v = sys.argv[1]
 grid = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else None
 dur_obj = float(sys.argv[sys.argv.index("--dur") + 1]) if "--dur" in sys.argv else None
@@ -24,7 +27,7 @@ stags = [s.get("tags", {}) for s in pr["streams"]]
 stags = [{k: x for k, x in t.items() if k not in ("language", "handler_name", "vendor_id")} for t in stags]
 firma = b"x264 - core" in open(v, "rb").read()[:4_000_000]
 ok = {
-    "resolucion_1080x1920": (vs["width"], vs["height"]) == (1080, 1920),
+    "resolucion": (vs["width"], vs["height"]) in ([RES] if RES else [(1080, 1920), (1920, 1080)]),
     "fps_30": abs(fps - 30) < 0.01,
     "h264": vs["codec_name"] == "h264",
     "aac": bool(aus) and aus[0]["codec_name"] == "aac",

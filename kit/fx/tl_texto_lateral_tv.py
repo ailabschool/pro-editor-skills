@@ -53,6 +53,11 @@ def _tone(gray, stops):
 def _kf(v, p):
     return v[0] + (v[1] - v[0]) * p if isinstance(v, (list, tuple)) else v
 
+def _v(W, H):
+    """True si el cuadro no es apaisado (9:16, 4:5, 1:1): no hay «lado» libre junto a la persona, así que los valores
+    por defecto pasan el texto al tercio alto, la persona al centro-abajo y el televisor arriba al centro."""
+    return PE.fmt(W, H) != "h"
+
 _SEG = {}
 def _segmenter():
     if "s" not in _SEG:
@@ -104,7 +109,7 @@ def _capa_persona(R, p, i, W, H):
     if p.get("flip"):
         src = cv2.flip(src, 1); m = cv2.flip(m, 1)
     sh, sw = src.shape[:2]
-    cx, cy, hh = p.get("box", [.68, .55, 1.1])
+    cx, cy, hh = p.get("box", [.50, .66, .95] if _v(W, H) else [.68, .55, 1.1])
     jit = p.get("pulso", .0012)
     cx += math.sin(i * .19 + 1.3) * jit; cy += math.cos(i * .15) * jit
     sc = hh * H / sh
@@ -153,7 +158,7 @@ def s_estudio(R, s, i, k):
     W, H = R.W, R.H
     P, M, gray, cov = _capa_persona(R, s, i, W, H)
     R._tl_mask = M
-    cx, cy, hh = s.get("box", [.68, .55, 1.1])
+    cx, cy, hh = s.get("box", [.50, .66, .95] if _v(W, H) else [.68, .55, 1.1])
     bg = _pared(W, H, s.get("pared", PARED), s.get("luz", .35), cx, cy - .1).copy()
     covf = cv2.GaussianBlur(cv2.erode(cov, np.ones((1, int(.12 * W)), np.uint8)), (0, 0), .045 * W)
     fd = s.get("fondo", 0)
@@ -199,7 +204,7 @@ def _tele(d, x0, y0, x1, y1, panel=.24, cuerpo=(30, 31, 36), z=1.0, lado="der"):
 _ROOM = {}
 def _cuarto(W, H, s):
     """Cuarto dibujado una vez a Z× del cuadro. Devuelve (imagen, caja de la pantalla principal en px del cuarto, Z)."""
-    tv = s.get("tv", [.415, .60, .187])
+    tv = s.get("tv", [.5, .36, .44] if _v(W, H) else [.415, .60, .187])
     key = (W, H, tuple(tv), s.get("pared", "#1f2029"), s.get("zmax", 1.3), s.get("mesa_y", .30))
     if key in _ROOM:
         return _ROOM[key]
@@ -347,7 +352,7 @@ def s_tv(R, s, i, k):
         f[by:by + bh, bx:bx + bw] = _mezcla(scr, f[by:by + bh, bx:bx + bw], msk)
     p = i / max(s["dur"] - 1, 1)
     sc = _kf(s.get("cam_s", [1.0, 1.21]), p)
-    px, py = s.get("pivote", [.446, .495])
+    px, py = s.get("pivote", [.5, .20] if _v(W, H) else [.446, .495])
     M = np.float32([[sc / Z, 0, W * px * (1 - sc)], [0, sc / Z, H * py * (1 - sc)]])
     out = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_AREA if sc / Z < .9 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     per = s.get("persona")
@@ -458,7 +463,8 @@ def g_lateral(frame, g, lf, W, H, seed, R):
         en_cola = cola and un <= lf < un + cola[0]
         if not (at <= lf < un or en_cola):
             continue
-        px = max(8, int(it.get("size", g.get("size", .152)) * H))
+        vt = _v(W, H)                                  # vertical: arriba al centro y a 0.062 del alto (≈ 0.11 del ancho)
+        px = max(8, int(it.get("size", g.get("size", .062 if vt else .152)) * H))
         col = cola[1] if en_cola else it.get("color", g.get("color", GRIS))
         al = cola[2] if en_cola else it.get("alpha", g.get("alpha", .5))
         if it.get("marca"):
@@ -468,7 +474,13 @@ def g_lateral(frame, g, lf, W, H, seed, R):
         else:
             rg = _txt(it["t"], px, it.get("peso", g.get("peso", 600)), col, it.get("tracking", g.get("tracking", -0.055)), g.get("fuente"))
         mk = getattr(R, "_tl_mask", None) if it.get("detras", g.get("detras")) and not en_cola else None
-        _pega(frame, rg, it.get("x", g.get("x", .258)) * W, it.get("y", g.get("y", .375)) * H, al, mk, it.get("anchor", g.get("anchor", "c")))
+        an = it.get("anchor", g.get("anchor", "c"))
+        cx = it.get("x", g.get("x", .5 if vt else .258)) * W
+        if rg.shape[1] > .94 * W:                      # nunca se sale del cuadro: se encoge al ancho
+            rg = PE.fit_w(rg, .94 * W)
+        if an == "c":                                  # y si queda cortada por un lado, se recorre hacia dentro
+            cx = min(max(cx, rg.shape[1] / 2 + .02 * W), W - rg.shape[1] / 2 - .02 * W)
+        _pega(frame, rg, cx, it.get("y", g.get("y", .20 if vt else .375)) * H, al, mk, an)
 
 def g_bloque(frame, g, lf, W, H, seed, R):
     """Bloque blanco en negrita, centrado en x. lineas: [{size, y, peso, palabras: [[texto, at], ...], until?}].
@@ -483,12 +495,16 @@ def g_bloque(frame, g, lf, W, H, seed, R):
     for ln in g.get("lineas", []):
         if ln.get("until") is not None and lf >= ln["until"]:
             continue
-        px = max(8, int(ln.get("size", .177) * H))
+        vt = _v(W, H)
+        px = max(8, int(ln.get("size", .07 if vt else .177) * H))
         peso = ln.get("peso", g.get("peso", 700))
         tr = ln.get("tracking", g.get("tracking", -0.055))
         full = " ".join(w for w, _ in ln["palabras"])
         wt = _txt(full, px, peso, col, tr, g.get("fuente")).shape[1]
-        x0 = g.get("x", .477) * W - wt / 2
+        if wt > .94 * W:                               # la línea completa debe caber: baja el tamaño
+            px = max(8, int(px * .94 * W / wt))
+            wt = _txt(full, px, peso, col, tr, g.get("fuente")).shape[1]
+        x0 = min(max(g.get("x", .5 if vt else .477) * W - wt / 2, .02 * W), W - wt - .02 * W)
         pre = ""
         for w_, at in ln["palabras"]:
             if lf >= at:
@@ -497,7 +513,7 @@ def g_bloque(frame, g, lf, W, H, seed, R):
                 al = g.get("entra_alpha", .5) if lf - at < g.get("entra", 1) else 1.0
                 if en_cola:
                     al = cola[1]
-                _pega(frame, rg, x0 + off, ln.get("y", .335) * H, al, None, "l")
+                _pega(frame, rg, x0 + off, ln.get("y", .215 if vt else .335) * H, al, None, "l")
             pre += w_ + " "
 
 # ----------------------------------------------------------------------------- post

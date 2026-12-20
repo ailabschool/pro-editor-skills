@@ -99,8 +99,20 @@ def _sacude(img, i, s):
     return cv2.warpAffine(img, M, (img.shape[1], img.shape[0]), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
 
 
+def _banda(R):
+    """Franja de la familia A. Se midió en vertical (franja 1.534:1 al centro, negro arriba y abajo). En 16:9 la imagen
+    llena el cuadro; en cuadrado conserva la proporción de la franja."""
+    f = PE.fmt(R.W, R.H)
+    if f == "v":
+        return BANDA
+    if f == "h":
+        return [0.0, 1.0]
+    h = min(R.W / 1.534 / R.H, 1.0)
+    return [.5 - h / 2, .5 + h / 2]
+
+
 def _tam(R, s):
-    b = s.get("banda", BANDA)
+    b = s.get("banda") or _banda(R)
     y0, y1 = int(round(b[0] * R.H)), int(round(b[1] * R.H))
     return R.W, y1 - y0, y0
 
@@ -236,7 +248,8 @@ def sa_contador(R, s, i, k):
     """Contador digital de 7 segmentos inclinado; las centésimas cambian en cada cuadro. Textos propios y genéricos.
     Claves: base ("0:15"), rz (-17), rotulo, caja ([titulo, sub]), botones."""
     W, bh, _ = _tam(R, s)
-    cw, ch = int(W * 1.5), int(bh * 1.6)
+    Wc = W if PE.fmt(R.W, R.H) == "v" else min(W, int(bh * 1.534))     # fuera de vertical el tablero conserva su proporción medida
+    cw, ch = int(Wc * 1.5), int(bh * 1.6)
     g = np.zeros((ch, cw), np.uint8)
     grad = np.tile(np.linspace(190, 95, cw // 3).astype(np.uint8), (int(ch * .24), 1))            # placa gris: se puntea
     g[:int(ch * .24), :cw // 3] = grad
@@ -273,7 +286,7 @@ def sa_contador(R, s, i, k):
         cv2.rectangle(g, (int(cxx - cw * .042), by - int(ch * .024)), (int(cxx + cw * .042), by + int(ch * .024)), 0 if j < 3 else 200, -1)
         _pega_txt(g, b, int(ch * .028), cxx, by, 255 if j < 3 else 0, "Bold")
     M = cv2.getRotationMatrix2D((cw / 2, ch / 2), s.get("rz", 17), s.get("escala", .98))
-    M[0, 2] += W / 2 - cw / 2 + s.get("dx", -.02) * W
+    M[0, 2] += W / 2 - cw / 2 + s.get("dx", -.02) * Wc
     M[1, 2] += bh / 2 - ch / 2 + s.get("dy", .02) * bh
     return _fin(R, s, i, cv2.warpAffine(g, M, (W, bh), flags=cv2.INTER_LINEAR))
 
@@ -872,8 +885,8 @@ def sa_silueta_reel(R, s, i, k):
 # ───────────────────────── gráficos ─────────────────────────
 def sa_texto(frame, g, lf, W, H, seed, R):
     """Palabra del gancho o CTA. Claves: text, size (fracción del alto), weight, color, x, y, caja (color de placa) , pop (cuadros)."""
-    px = int(g.get("size", .06) * H)
-    rgba = PE.text_rgba(g["text"], px, g.get("weight", "Black"), g.get("color", "#ffffff"), g.get("tracking", -0.02))
+    px = int(g.get("size", .06) * H)     # fracción del alto: en 16:9 usa ~1.6× el size de vertical (0.075 → 0.12)
+    rgba = PE.fit_w(PE.text_rgba(g["text"], px, g.get("weight", "Black"), g.get("color", "#ffffff"), g.get("tracking", -0.02)), .9 * W)
     sc = 1.0
     if g.get("pop") and lf < g["pop"]:
         sc = 1.25 - .25 * PE.EASE["out"](lf / g["pop"])

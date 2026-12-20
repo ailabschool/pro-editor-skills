@@ -21,6 +21,7 @@ def main():
     ap.add_argument("--clave", required=True)
     ap.add_argument("--tarjetas", default="")
     ap.add_argument("--fecha", default=datetime.date.today().isoformat())
+    ap.add_argument("--formato", default="", help="9:16 | 16:9 para este episodio (por defecto el W/H de serie.json)")
     a = ap.parse_args()
     serie = json.load(open(a.serie))
     carpeta = os.path.dirname(os.path.abspath(a.serie))
@@ -52,6 +53,8 @@ def main():
     ep = {k: v for k, v in serie.items() if k not in ("primer_numero", "color_remate", "_nota")}
     ep.update({"numero": numero, "semilla": numero, "fecha": a.fecha, "frase": a.frase,
                "palabra_clave": a.clave, "tarjetas": tarjetas, "tiempos": T})
+    if a.formato:
+        ep["formato"] = a.formato
     # el motivo sonoro suena al inicio y en la revelación, siempre con las mismas notas
     if "audio" in ep and "motivo" in ep["audio"]:
         ep["audio"]["motivo"]["t"] = [0.2, rev - 0.2]

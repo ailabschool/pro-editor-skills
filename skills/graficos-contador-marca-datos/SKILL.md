@@ -1,11 +1,11 @@
 ---
 name: graficos-contador-marca-datos
-description: Úsala para construir por código los gráficos de un video de corte rápido — contador gigante, tablero de fechas, marca que se arma con puntos o se decodifica, título de una palabra con banda de luz, HUD de detección, tablero de datos y cierre de marca — con tamaños y tiempos medidos.
+description: Úsala para construir por código los gráficos de un video de corte rápido — contador gigante, tablero de fechas, marca que se arma con puntos o se decodifica, título de una palabra con banda de luz, HUD de detección, tablero de datos y cierre de marca — con tamaños y tiempos medidos, en 16:9 y 9:16.
 ---
 
 # Gráficos: contador, marca y datos
 
-Medidos en `DgseSddIpQy`. Tamaños como fracción del alto del cuadro. Tipografía de salida: Montserrat.
+Medidos en `DgseSddIpQy`. Tamaños como fracción del alto del cuadro en 16:9 (del lado corto en 9:16; ver «Formatos»). Tipografía de salida: Montserrat.
 
 ## Contador gigante
 
@@ -78,6 +78,22 @@ Las barras crecen solo si el pedido lo necesita (`"static": false`); en la refer
 4. El logotipo se sostiene 13 cuadros en negro y funde 13.
 
 Con logotipo real: `{"type": "image", "src": "logo.png", "h": 0.17, "fade_in": 6, "fade_out": 13}`. Sin él: `{"type": "sting", "pieces": [...]}` con piezas propias. No copies la forma del logotipo del video de referencia.
+
+## Formatos: 16:9 y 9:16
+
+Se pide con `"w"`/`"h"` (o `"formato": "9:16"`) en el EDL; en los ejemplos, `build_edl.py --formato 9:16`. Los gráficos se miden sobre el **lado corto** (en 16:9 es el alto, como en las tablas de arriba), salvo `title`, que es fracción del alto.
+
+| Gráfico | 9:16 (1080×1920) |
+|---|---|
+| Contador | Mismo `size` 0.36 → cifra de ~0.27 del ancho de alto; nunca pasa de 0.8 del ancho; la etiqueta va a la derecha si cabe o debajo. `ap_*`: cifra de 0.3 del ancho |
+| Tablero de fechas | Dos paneles apilados (mes arriba, día abajo), costura horizontal |
+| Marca que se arma / se decodifica | ≤ 0.88–0.92 del ancho; `bt_marca_puntos` a 0.85 y `tarjeta_marca` a 0.63 del ancho asentada |
+| Título (`title`) | `size` a la mitad (0.2 → 0.1); si no cabe se reduce a `max_w` 0.94. `fm_bigword` ≤ 0.88 del ancho |
+| Barras y HUD | Fracciones del cuadro: en vertical barras en x 0.12–0.6 con base en y 0.76, telemetría arriba (letra 1.3×), `hud` más ancho que alto |
+| `hud_cctv`, `tablero_datos` | Caja de 0.5 × 0.3, letra 1.5×, pie dentro del área segura; tablero a escala uniforme centrado en el alto |
+| Cierre de marca | `sting` + `title`: `x` 0.17 y 0.28, `size` 0.05. `logo_cierre`: marca 1.9× centrada con el nombre debajo |
+
+Todo texto queda dentro de x 0.07–0.93 e y 0.13–0.76 (área segura de Reels/TikTok/Shorts).
 
 ## Fondos generados
 

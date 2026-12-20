@@ -23,6 +23,16 @@ MODELS = os.environ.get("PROEDIT_MODELS") or next((d for d in (os.path.join(os.p
                                                       "/home/claude/tools/models") if os.path.isdir(d)), os.path.join(os.path.dirname(os.path.dirname(_HERE)), "models"))
 FACE_URL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task"
 
+# ----------------------------------------------------------------------------- formato
+def _caja916(W, H):
+    """(Wr, Hr): caja 9:16 de referencia para los TAMAÑOS (cara, ventana, tarjetas, letra, interlínea). El estilo se
+    midió en 9:16 y ahí es el cuadro mismo; en 16:9 o 1:1 es una caja 9:16 de alto 1.44 × lado corto, para que la
+    tarjeta de la cara quepa entera y todo conserve su proporción. Las POSICIONES siguen siendo fracción del cuadro."""
+    if W / float(H) <= 0.6:
+        return W, H
+    Hr = 1.44 * min(W, H)
+    return Hr * 9 / 16, Hr
+
 # ----------------------------------------------------------------------------- utilidades
 def _path(R, src):
     src = PE.media(src) if PE else src
@@ -149,7 +159,7 @@ def alinea(R, src, W, H, ojos=(0.49, 0.288), alto_cara=0.155, enderezar=0.0, nit
     c = cara(R, src)
     ih, iw = im.shape[:2]
     if c:
-        s = alto_cara * H / max(c["alto"], 1)
+        s = alto_cara * _caja916(W, H)[1] / max(c["alto"], 1)
         ang = c["giro"] * enderezar
         M = cv2.getRotationMatrix2D(tuple(c["ojos"]), ang, s)
         M[0, 2] += ojos[0] * W - c["ojos"][0]; M[1, 2] += ojos[1] * H - c["ojos"][1]
@@ -197,7 +207,8 @@ def tc_rafaga_caras(R, s, i, k):
         lay = _look(lay, looks[n] if n < len(looks) and looks[n] else s.get("look_img"))
         prev = comp(n - 1, True)
         bg = _giro_zoom_blur(prev, fb.get("giro", 14), fb.get("zoom", 0.10), ojos[0], ojos[1])
-        bs = s.get("borde_suave", 0.004) * H
+        Wr, Hr = _caja916(W, H)
+        bs = s.get("borde_suave", 0.004) * Hr
         def mezcla(mm):
             if bs > 0.5:
                 mm = cv2.GaussianBlur(mm, (0, 0), bs)
@@ -210,8 +221,8 @@ def tc_rafaga_caras(R, s, i, k):
             aw = v.get("ancho", 0.82) * rv.uniform(0.9, 1.12); up = v.get("arriba", 0.16) * rv.uniform(0.85, 1.1)
             dn = v.get("abajo", 0.48) * rv.uniform(0.88, 1.12)
             box = np.zeros_like(m)
-            x0_, x1_ = int((ojos[0] - aw / 2) * W), int((ojos[0] + aw / 2) * W)
-            y0_, y1_ = int((ojos[1] - up) * H), int((ojos[1] + dn) * H)
+            x0_, x1_ = int(ojos[0] * W - aw / 2 * Wr), int(ojos[0] * W + aw / 2 * Wr)
+            y0_, y1_ = int(ojos[1] * H - up * Hr), int(ojos[1] * H + dn * Hr)
             box[max(y0_, 0):max(y1_, 0), max(x0_, 0):max(x1_, 0)] = 255
             c = mezcla(cv2.min(m, box))
         else:
@@ -308,7 +319,7 @@ def _lista_tarjetas(g):
             out.append({"src": srcs[t % len(srcs)], "f": f0 + t * cada, "x": r[0], "y": r[1], "w": r[2], "h": r[3],
                         "z": t, "look": (a.get("looks") or [None] * n)[t] if t < len(a.get("looks") or []) else a.get("look")})
     for t, c in enumerate(g.get("tarjetas", [])):
-        c = dict(c); c.setdefault("z", 1000 + t); out.append(c)
+        c = dict(c); c.setdefault("z", 1000 + t); c["_manual"] = True; out.append(c)
     g["_lista"] = out
     return out
 
@@ -319,9 +330,18 @@ def tc_tarjetas(frame, g, lf, W, H, seed, R):
     vis = [c for c in _lista_tarjetas(g) if c["f"] <= lf < c.get("hasta", 10 ** 9)]
     vis.sort(key=lambda c: c["z"])
     bd = int(g.get("borde", 0) * H); sh = g.get("sombra", 0)
+    Wr, Hr = _caja916(W, H)
+    # Fuera del 9:16, las tarjetas MANUALES (medidas en 9:16) conservan su proporción: el centro sigue en su fracción
+    # del cuadro y el tamaño se mide sobre la caja 9:16 de referencia × "escala". Con "base": "cuadro" (o las de
+    # "auto", que ya se reparten sobre el cuadro real) x, y, w, h son fracción del cuadro tal cual.
+    remap = (Wr, Hr) != (W, H) and g.get("base", "9:16") != "cuadro"
+    esc = g.get("escala", 1.0)
     for c in vis:
         x0, y0 = int(round(c["x"] * W)), int(round(c["y"] * H))
         w, h = int(round(c["w"] * W)), int(round(c["h"] * H))
+        if remap and c.get("_manual"):
+            w2, h2 = int(round(c["w"] * Wr * esc)), int(round(c["h"] * Hr * esc))
+            x0, y0, w, h = int(round(x0 + w / 2 - w2 / 2)), int(round(y0 + h / 2 - h2 / 2)), w2, h2
         if g.get("entrada") == "escala":       # opcional: crece 0.85 -> 1 en N cuadros (el reel usa corte seco)
             n = g.get("entrada_cuadros", 2); q = min((lf - c["f"] + 1) / n, 1.0)
             sc = 0.85 + 0.15 * PE.EASE["out"](q)
@@ -356,7 +376,8 @@ def tc_palabras(frame, g, lf, W, H, seed, R):
        y0 = línea base de la primera línea (fracción del alto). Las palabras entran en seco y no se mueven.
        Modo "parrafo": {"modo":"parrafo","lineas":[["Porque",0],["desear",5]] por línea..., "x":0.12,"y0":0.648,
          "paso":0.034,"size":0.030,"espacio":0.45}  (espacio entre palabras en em)."""
-    px = int(g.get("size", 0.064) * H)
+    Hr = _caja916(W, H)[1]                      # letra e interlínea sobre la caja 9:16; posiciones sobre el cuadro
+    px = int(g.get("size", 0.064) * Hr)
     col = g.get("color", "#ffffff")
     fnt = _serif(g)
     tr = g.get("tracking", -0.01)
@@ -370,7 +391,7 @@ def tc_palabras(frame, g, lf, W, H, seed, R):
     if g.get("modo", "columnas") == "columnas":
         for p in g["palabras"]:
             if p["f"] <= lf < p.get("hasta", 10 ** 9):
-                yb = (g.get("y0", 0.480) + p.get("lin", 0) * g.get("paso", 0.0585)) * H
+                yb = g.get("y0", 0.480) * H + p.get("lin", 0) * g.get("paso", 0.0585) * Hr
                 if p.get("col", 0) == 0:
                     put(p["w"], g.get("x_izq", 0.124) * W, yb, "l")
                 else:
@@ -380,7 +401,7 @@ def tc_palabras(frame, g, lf, W, H, seed, R):
         f_ = PE.font(fnt, px)
         for li, linea in enumerate(g["lineas"]):
             x = g.get("x", 0.12) * W
-            yb = (g.get("y0", 0.648) + li * g.get("paso", 0.034)) * H
+            yb = g.get("y0", 0.648) * H + li * g.get("paso", 0.034) * Hr
             for w_, f0 in linea:
                 if f0 <= lf:
                     put(w_, x, yb, "l")
@@ -390,7 +411,8 @@ def tc_palabras(frame, g, lf, W, H, seed, R):
 def tc_subtitulo(frame, g, lf, W, H, seed, R):
     """{"type":"tc_subtitulo","frases":[{"t":"línea 1\\nlínea 2","f":0,"hasta":35}], "x":0.26, "y0":0.418,
         "paso":0.0234, "size":0.023, "peso":"Inter-Medium", "color":"#0b0b0b"}  x = centro; y0 = base de la línea 1."""
-    px = int(g.get("size", 0.023) * H)
+    Hr = _caja916(W, H)[1]
+    px = int(g.get("size", 0.023) * Hr)
     wt = g.get("peso", "Inter-Medium")
     asc, desc = PE.font(wt, px).getmetrics()
     for fr in g["frases"]:
@@ -398,7 +420,7 @@ def tc_subtitulo(frame, g, lf, W, H, seed, R):
             for li, t in enumerate(fr["t"].split("\n")):
                 rg = PE.text_rgba(t, px, wt, g.get("color", "#0b0b0b"), g.get("tracking", -0.02), 0)
                 pad = (rg.shape[0] - asc - desc) // 2
-                yb = (g.get("y0", 0.418) + li * g.get("paso", 0.0234)) * H
+                yb = g.get("y0", 0.418) * H + li * g.get("paso", 0.0234) * Hr
                 PE.blit(frame, rg, g.get("x", 0.26) * W, yb - asc - pad + rg.shape[0] / 2, 1.0)
 
 SHOTS = {"tc_rafaga_caras": tc_rafaga_caras}

@@ -1,6 +1,6 @@
 ---
 name: edit-motivacional-hud-palabras
-description: Úsala para editar por código un edit motivacional cinematográfico con marco HUD de cámara y palabras rojas con resplandor que vuelan y se asientan dentro y fuera del marco, silueta rellena de color, persona en círculo sobre planos, rostro en rebanadas, túnel de cuadros y código verde; con 9:16 AI Lab School.
+description: Úsala para editar por código un edit motivacional cinematográfico con marco HUD de cámara y palabras rojas con resplandor que vuelan y se asientan dentro y fuera del marco, silueta rellena de color, persona en círculo sobre planos, rostro en rebanadas, túnel de cuadros y código verde; en 16:9 o 9:16, con versión AI Lab School.
 ---
 
 # Edit motivacional con marco HUD y palabras
@@ -18,7 +18,7 @@ golpes cortos en los que su silueta se vuelve color plano, dibujo técnico, fran
 |---|---|
 | Motor de edición (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
 | Plugin del estilo | `scripts/kit/fx/hm_hud_motivacional.py` (7 escenas + 1 transición) |
-| Ejemplo completo y versión 9:16 | `scripts/examples/hud_motivacional/build_edl.py` → `edl.json`, `edl_ailab.json` |
+| Ejemplo completo, versión 9:16 y `--formato` | `scripts/examples/hud_motivacional/build_edl.py` → `edl.json`, `edl_ailab.json` (+ `edl_916.json`, `edl_ailab_169.json`) |
 | Medidas del original | `references/analisis.md` (cortes, colores, paridad) y `references/escenas.md` (ficha por técnica) |
 
 ```bash
@@ -99,6 +99,32 @@ Una palabra que entra «desde la cámara» parte fuera del cuadro (x o y < 0 o >
    la `caja` de los ojos y `zona` del mate si entra otra persona a cuadro.
 4. Previsualiza con `build_edl.py 0.5` y `--sheet`; revisa en una hoja el tramo del HUD cada 3 cuadros.
 5. Render final a 1920×1080 (≈ 3.5 min para 25 s en 2 núcleos).
+
+## Formatos: 16:9 y 9:16
+
+```bash
+python3 build_edl.py                  # edl.json (reconstrucción 16:9) y edl_ailab.json (AI Lab School 9:16)
+python3 build_edl.py --formato 9:16   # edl_916.json        (la reconstrucción recompuesta a 1080×1920)
+python3 build_edl.py --formato 16:9   # edl_ailab_169.json  (AI Lab School recompuesta a 1920×1080)
+```
+
+En un EDL a mano pon `"w"`/`"h"` (o `"formato"`) y usa las medidas de su columna. En este plugin los tamaños (`size`, `h`
+de la persona, `r` del disco) van en fracción del ALTO, así que un EDL 16:9 puesto en 9:16 sale al doble: no lo estires,
+usa `reel(T, vertical=True)` / `ailab(horizontal=True)`, que ya traen estos valores:
+
+| Valor | 16:9 | 9:16 |
+|---|---|---|
+| Marco HUD `ancho` [inicio, final], `aspecto`, `centro` | [.7676, .6213], 1.78, [.501, .495] | [.92, .84], 0.8 (de pie), [.5, .47] |
+| Palabras asentadas `size` chicas / grandes | .022–.031 / .050–.054 | .015–.019 / .028–.030, x entre .22 y .70 |
+| Rótulos `etq_size`; textos | .028; «Vista en vivo:» | .0125; «En vivo:» (cortos, caben bajo el marco) |
+| Persona `h` (silueta / círculo), disco `r` | 1.5 / 1.25, .365–.40 | .62 / .56, .185–.20 al centro |
+| Palabra gótica `size`, `x`, `y` | .12, .215, .80 | .07, .50, .74 |
+| Calendario `w`×`h`; llama `w`×`h`; persona `h` | .37×.50; .42×.50; 1.05 | .64×.30; .26×.30; .60 |
+| Túnel `cols`×`filas`, `paso_x`/`paso_y`, `alto` | 9×5, .78/.9, .56 | 7×9, 1.0/.55, .30 (+ `hueco` .22, `cy` .42) |
+| Rostro `s`; caja de ojos `w`×`h`; `cod_size` | 1.55 (2.3 en código); .20×.075; .030 | 1.0 (1.5); .36×.045; .014 |
+| Títulos de marca `size` (gancho / CTA) | .088 a la derecha (x .66) / .088 y .052 | .052 centrados arriba / .050 y .030 |
+
+Los rótulos del HUD nunca pasan de 0.031 del ancho del marco, para que sigan al marco angosto del 9:16.
 
 ## QA
 

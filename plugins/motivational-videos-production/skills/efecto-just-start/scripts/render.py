@@ -5,7 +5,11 @@ silueta negra sobre color sólido con transición de ventanas rectangulares.
 
 Uso:
   python3 render.py config.json            # render final
-  python3 render.py config.json --preview  # 540x960, sin loudnorm de 2 pasadas
+  python3 render.py config.json --preview  # mitad de tamaño (540x960 o 960x540), sin loudnorm de 2 pasadas
+  python3 render.py config.json --formato 16:9   # horizontal 1920x1080 (9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO)
+
+Formato: "formato": {"w", "h"} del JSON o --formato (que manda). El tamaño del texto es una fracción del
+lado corto (tam_rel_ancho; en vertical el lado corto es el ancho), así la letra mide lo mismo en ambos.
 
 Todo se controla desde el JSON (ver plantillas/config_ejemplo.json).
 """
@@ -21,6 +25,8 @@ import musica  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("config")
 ap.add_argument("--preview", action="store_true")
+ap.add_argument("--formato", default=None, help="9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO; por defecto el del JSON")
+ap.add_argument("--salida", default=None, help="ruta del MP4 (por defecto la del JSON)")
 args = ap.parse_args()
 cfg = json.load(open(args.config))
 base_dir = os.path.dirname(os.path.abspath(args.config))
@@ -28,6 +34,9 @@ P = lambda p: p if os.path.isabs(p) else os.path.normpath(os.path.join(base_dir,
 
 F = cfg.get("formato", {})
 W, H, FPS = F.get("w", 1080), F.get("h", 1920), F.get("fps", 30)
+if args.formato:
+    FORMATOS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
+    W, H = FORMATOS.get(args.formato) or tuple(int(v) for v in args.formato.lower().split("x"))
 if args.preview:
     W, H = W // 2, H // 2
 TX = cfg["texto"]; RT = cfg.get("ritmo", {}); LK = cfg.get("look", {}); SI = cfg.get("silueta", {})
@@ -217,7 +226,7 @@ def font(path, size):
         return ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", size)
 
 
-tam = int(TX.get("tam_rel_ancho", 0.05) * W)
+tam = int(TX.get("tam_rel_ancho", 0.05) * min(W, H))          # fracción del lado corto (= ancho en vertical)
 fb = font(TX.get("fuente_bold", "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"), tam)
 fr = font(TX.get("fuente_regular", "/usr/share/fonts/opentype/inter/InterDisplay-Regular.otf"), tam)
 color_txt = tuple(int(v) for v in hex2bgr(TX.get("color", "#FFFFFF"))[::-1])
@@ -320,7 +329,7 @@ lim = "aresample=192000,alimiter=limit=0.75:attack=0.5:release=60:level=disabled
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", ln + "," + lim, wav_norm], check=True)
 
 # ---------------- video ----------------
-salida = P(cfg.get("salida", "prueba.mp4"))
+salida = os.path.abspath(args.salida) if args.salida else P(cfg.get("salida", "prueba.mp4"))
 if args.preview:
     salida = salida.replace(".mp4", "_preview.mp4")
 os.makedirs(os.path.dirname(salida), exist_ok=True)

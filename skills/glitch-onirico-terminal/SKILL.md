@@ -1,6 +1,6 @@
 ---
 name: glitch-onirico-terminal
-description: Úsala para editar por código una pieza experimental «glitch onírico con terminal»: franja apaisada sobre negro en vertical, estrobo de 4 Hz de paisajes en blanco y negro quemados u oscuros con fallas digitales, columna de texto diminuto que se escribe sola, plataforma luminosa y contorno arcoíris.
+description: Úsala para editar por código una pieza experimental «glitch onírico con terminal»: franja apaisada sobre negro en 9:16 o a cuadro completo en 16:9, estrobo de 4 Hz de paisajes en blanco y negro quemados u oscuros con fallas digitales, columna de texto diminuto que se escribe sola, plataforma luminosa y contorno arcoíris.
 ---
 
 # Glitch onírico con terminal
@@ -86,6 +86,23 @@ Los eventos van en **cuadros del original (60 por segundo)** relativos al plano;
 4. **Rupturas**: mete una cada 4–6 s (sostenido, negro largo, blanco, destello) y el contorno al final.
 5. **Stills primero**: `--still` en un destello, un negro, un quemado, el sostenido y el contorno. Luego un solo render.
 6. Si el video va a 60 fps pon `FPS = 60` en `build_edl.py`: los eventos no cambian.
+
+## Formatos: 16:9 y 9:16
+
+El estilo nació en vertical (1080×1920), pero `gt_escena` y `gt_cierre` sirven en los dos formatos; se pide con
+`"w"`/`"h"` (o `"formato": "16:9"`) en el EDL, o con `python3 build_edl.py --formato 16:9` (escribe `edl_169.json` y
+`edl_ailab_169.json`; sin argumento o con `--formato 9:16` sale el nativo).
+
+- **9:16 (nativo)**: franja apaisada 1080×787 entre y = 0.2948 y 0.7047, negro arriba y abajo. Medidas de las reglas.
+- **16:9**: la franja **llena el cuadro** (1920×1080); no hay negro arriba ni abajo, porque una franja 4:3 dentro de un
+  cuadro apaisado deja todo minúsculo. Las fotos se recortan a 1920×1080 (usa originales de ≥ 1920 px de ancho).
+- La unidad de medida deja de ser el ancho y pasa a ser `u = alto de la franja × 1080/787` (1482 px en 1920×1080): el
+  texto queda de ~10 px con interlínea de 11 px, las etiquetas de ~10 px y el cierre con titular de 92 px. Es decir,
+  todo ocupa la misma fracción del alto de la franja que en el original.
+- Columna de texto y plataforma siguen arrancando en x = 0.52 del ancho; la plataforma conserva su largo relativo
+  al alto (≈ 600 px en 16:9) en vez de estirarse al 40 % del ancho.
+- 1:1: franja centrada con la proporción 1080×787. Con `"franja": [y0, y1]` en el plano se fuerza cualquier otra.
+- Los eventos, tiempos, fallas y el estrobo son los mismos en los dos formatos: no hay que tocar la lista.
 
 ## QA
 

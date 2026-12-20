@@ -53,11 +53,15 @@ def _tw(draw, s, font, tracking):
     if not s: return 0
     return draw.textlength(s, font=font) + tracking*(len(s)-1)
 
+def unidad(W, H):
+    """Base del tamaño de letra: el alto en vertical; en lienzo horizontal, el lado corto × 16/9."""
+    return H if H > W else min(W, H)*16/9
+
 def capa(txt, st, W, H):
     """Devuelve (rgba uint8 HxW? no: recorte), x0, y0. Recorte para componer rápido."""
     st = {**DEF, **st}
     if st["mayus"]: txt = txt.upper()
-    px = max(8, int(st["tam"]*H)); font = fuente(st["fuente"], px)
+    px = max(8, int(st["tam"]*unidad(W, H))); font = fuente(st["fuente"], px)
     tmp = ImageDraw.Draw(Image.new("L", (8, 8)))
     lines = _wrap(tmp, txt, font, st["ancho_max"]*W, st["tracking"])
     lh = int(px*st["interlineado"]); asc, desc = font.getmetrics()
@@ -88,6 +92,9 @@ def capa(txt, st, W, H):
     cx, cy = st["x"]*W, st["y"]*H
     x0 = int(cx - a.shape[1]/2); y0 = int(cy - a.shape[0]/2)
     if st["ancla"] == "izquierda": x0 = int(cx - pad)
+    if W > H:   # lienzo horizontal: el texto que caería fuera (iba en las barras del vertical) se mete al cuadro
+        m = pad - int(0.03*H)
+        y0 = min(max(y0, -m), H - a.shape[0] + m); x0 = min(max(x0, -m), W - a.shape[1] + m)
     return a, x0, y0
 
 def componer(f, a, x0, y0, alpha):
@@ -143,9 +150,9 @@ class Texto:
                 for fr in b["frases"]:
                     s = {**st, **fr.get("estilo", {})}
                     pals = fr["texto"].split(); tt = fr.get("tiempos") or tiempos_auto(pals, fr["t0"], fr["t0"] + (fr["t1"]-fr["t0"])*0.7)
-                    fnt = fuente(s["fuente"], int(s["tam"]*H)); dr = ImageDraw.Draw(Image.new("L", (8, 8)))
+                    fnt = fuente(s["fuente"], int(s["tam"]*unidad(W, H))); dr = ImageDraw.Draw(Image.new("L", (8, 8)))
                     lines = _wrap(dr, fr["texto"], fnt, s["ancho_max"]*W, s["tracking"])
-                    cx, cy = P(fr.get("x", s["x"]), fr.get("y", s["y"])); lh = s["tam"]*s["interlineado"]
+                    cx, cy = P(fr.get("x", s["x"]), fr.get("y", s["y"])); lh = s["tam"]*s["interlineado"]*unidad(W, H)/H
                     k = 0
                     for li, line in enumerate(lines):
                         lw = _tw(dr, line, fnt, s["tracking"]); x = cx*W - lw/2

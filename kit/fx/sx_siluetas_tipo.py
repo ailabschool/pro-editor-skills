@@ -61,6 +61,41 @@ def _tmask(text, name, px, tr=-0.03):
     return _C[k]
 
 
+def _nat(W, H):
+    return PE.fmt(W, H) == "h"
+
+
+def _S(W, H):
+    """Unidad de los OBJETOS (silueta, figuras, tinta, discos). El estilo se midió en 16:9 (fracción del alto); en vertical
+    es la media geométrica de ancho y alto (1440 en 1080×1920): ni diminutos ni fuera de cuadro."""
+    return H if _nat(W, H) else int(math.sqrt(W * H))
+
+
+def _T(W, H):
+    """Unidad del TEXTO chico (HUD, etiquetas, frase): alto en 16:9; 1.3 × lado corto en vertical (se lee en celular)."""
+    return H if _nat(W, H) else PE.corto(W, H) * (1.3 if PE.fmt(W, H) == "v" else 1.0)
+
+
+def _cabe(m, maxw):
+    """Reduce una máscara de texto si pasa de maxw px de ancho."""
+    if m.shape[1] <= maxw:
+        return m
+    k = maxw / float(m.shape[1])
+    return cv2.resize(m, (int(maxw), max(1, int(m.shape[0] * k))), interpolation=cv2.INTER_AREA)
+
+
+def _renglones(text, name, px, tr, maxw):
+    """Parte un texto en renglones que caben en maxw px (por palabras). -> lista de textos."""
+    out, cur = [], ""
+    for w in text.split(" "):
+        t = (cur + " " + w).strip()
+        if cur and _tmask(t, name, px, tr).shape[1] > maxw:
+            out.append(cur); cur = w
+        else:
+            cur = t
+    return out + [cur]
+
+
 def _fit_px(lines, name, W, H, fit, maxh, tr):
     """Tamaño en px para que la línea más ancha mida fit*W sin pasar de maxh*H de alto por línea."""
     k = ("p", tuple(lines), name, W, H, fit, maxh, tr)
@@ -256,7 +291,7 @@ def _sil(R, sp, i, W, H):
     g = src[..., 1] if src.ndim == 3 else src
     if sp.get("flip"):
         g = cv2.flip(g, 1)
-    hh = sp.get("h", .8) * H; s = hh / g.shape[0]
+    hh = sp.get("h", .8) * _S(W, H); s = hh / g.shape[0]
     g = cv2.resize(g, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR)
     g = cv2.GaussianBlur(g, (0, 0), 2.2)
     g = cv2.convertScaleAbs(cv2.subtract(g, 108), alpha=6.0)      # borde duro de recorte
@@ -335,7 +370,7 @@ def _fig(pose, hpx, rot=0.0):
 def _figs_mask(figs, i, W, H, smear=0):
     m = np.zeros((H, W), np.uint8)
     for n, g in enumerate(figs):
-        fm = _fig(g.get("pose", "flota"), g.get("h", .2) * H, g.get("rot", 0) + g.get("spin", 0) * i)
+        fm = _fig(g.get("pose", "flota"), g.get("h", .2) * _S(W, H), g.get("rot", 0) + g.get("spin", 0) * i)
         x = g["x"] + g.get("dx", 0) * i + .002 * math.sin(i * .21 + n)
         y = g["y"] + g.get("dy", 0) * i + .004 * math.sin(i * .13 + n * 2)
         _paste(m, fm, x * W, y * H)
@@ -355,8 +390,8 @@ def sx_figuras(R, s, i, k):
         f = _bg(R, s.get("bg", {"type": "vin"}), i, W, H)
         if s.get("spot"):                           # mancha gris suave detrás de la figura central
             sp = s["spot"]; g = np.zeros((H // 4, W // 4), np.uint8)
-            cv2.circle(g, (int(sp[0] * W / 4), int(sp[1] * H / 4)), int(sp[2] * H / 4), 255, -1)
-            g = cv2.GaussianBlur(g, (0, 0), sp[2] * H / 8)
+            cv2.circle(g, (int(sp[0] * W / 4), int(sp[1] * H / 4)), int(sp[2] * _S(W, H) / 4), 255, -1)
+            g = cv2.GaussianBlur(g, (0, 0), sp[2] * _S(W, H) / 8)
             f = _over(f, (60, 60, 60), cv2.resize(cv2.convertScaleAbs(g, alpha=sp[3] if len(sp) > 3 else .6), (W, H)))
         soft = cv2.GaussianBlur(m, (0, 0), s.get("blur", 3))
         f = _over(f, (8, 8, 8), cv2.convertScaleAbs(cv2.GaussianBlur(m, (0, 0), 14), alpha=.5))
@@ -366,7 +401,7 @@ def sx_figuras(R, s, i, k):
         if s.get("light"):                          # luz cálida central
             L = s["light"]
             f = cv2.add(f, _radial(W, H, L.get("c0", "#ff5a10"), "#000000", L.get("x", .5), L.get("y", .3), L.get("r", .45), .8))
-            cv2.circle(f, (int(L.get("x", .5) * W), int(L.get("y", .3) * H)), int(H * .012), (220, 245, 255), -1, cv2.LINE_AA)
+            cv2.circle(f, (int(L.get("x", .5) * W), int(L.get("y", .3) * H)), int(_S(W, H) * .012), (220, 245, 255), -1, cv2.LINE_AA)
         col = PE.hex2bgr(s.get("color", "#ffe9a0") if mode == "glow" else "#ffffff")
         gc = PE.hex2bgr(s.get("glow", "#ffb030") if mode == "glow" else "#ffffff")
         f = _glow(f, m, gc, s.get("glow_r", 26), 1.3)
@@ -398,8 +433,9 @@ def _blob(seed, r, spiky=0.5, n=26):
 def _deco_mask(d, i, W, H):
     """Máscara de una decoración: tinta, estrellas, puntos, trazo, pétalos, líneas punteadas."""
     t = d["type"]; m = np.zeros((H, W), np.uint8); seed = d.get("seed", 1)
+    S = _S(W, H)                # tamaños de las manchas: alto en 16:9, media geométrica en vertical
     if t == "tinta":            # salpicadura grande con gotas
-        _paste(m, _blob(seed, d.get("r", .2) * H, d.get("spiky", .6), d.get("n", 40)), d.get("x", .5) * W, d.get("y", .5) * H)
+        _paste(m, _blob(seed, d.get("r", .2) * S, d.get("spiky", .6), d.get("n", 40)), d.get("x", .5) * W, d.get("y", .5) * H)
     elif t == "estrellas":      # manchas-estrella pequeñas repartidas; cambian cada 'hold' cuadros
         g = _rng(seed + (i // d.get("hold", 3)) * 0)
         for n in range(d.get("n", 6)):
@@ -407,37 +443,38 @@ def _deco_mask(d, i, W, H):
             if abs(x - .5) < d.get("clear", .0) and abs(y - .5) < .25:
                 x = .04 + .92 * (n % 2)
             rot = int(g.uniform(0, 360) + i * d.get("spin", 6))
-            b = _blob(seed + n * 13, g.uniform(.018, .04) * H, .9, 9)
+            b = _blob(seed + n * 13, g.uniform(.018, .04) * S, .9, 9)
             b = cv2.warpAffine(b, cv2.getRotationMatrix2D((b.shape[1] / 2, b.shape[0] / 2), rot, 1), b.shape[::-1])
             _paste(m, b, (x + d.get("dx", 0) * i) * W, y * H)
     elif t == "puntos":         # puntos luminosos redondos
         g = _rng(seed)
         for n in range(d.get("n", 8)):
             x, y = g.uniform(.1, .9), g.uniform(.1, .9)
-            cv2.circle(m, (int((x + .0015 * i * (n % 3 - 1)) * W), int((y - .002 * i) * H)), int(H * d.get("r", .011)), 255, -1, cv2.LINE_AA)
+            cv2.circle(m, (int((x + .0015 * i * (n % 3 - 1)) * W), int((y - .002 * i) * H)), int(S * d.get("r", .011)), 255, -1, cv2.LINE_AA)
     elif t == "trazo":          # pincelada de tinta que avanza
         p = _ease(i / max(d.get("frames", 10), 1))
         x0, y0, x1, y1 = d["p"]; pts = []
         for q in np.linspace(0, p, 24):
             pts.append((int((x0 + (x1 - x0) * q) * W), int((y0 + (y1 - y0) * q + .04 * math.sin(q * 5 + seed)) * H)))
         for a, b in zip(pts[:-1], pts[1:]):
-            cv2.line(m, a, b, 255, int(H * d.get("w", .018)), cv2.LINE_AA)
+            cv2.line(m, a, b, 255, int(S * d.get("w", .018)), cv2.LINE_AA)
         if pts:
-            _paste(m, _blob(seed, .03 * H, .9, 12), pts[-1][0], pts[-1][1])
+            _paste(m, _blob(seed, .03 * S, .9, 12), pts[-1][0], pts[-1][1])
     elif t == "petalos":        # manchas alargadas que irradian del centro y crecen
         g = _rng(seed); p = d.get("grow", [.3, 1.0]); q = p[0] + (p[1] - p[0]) * _ease(i / max(d.get("frames", 10), 1))
         nn = d.get("n", 12)
         for n in range(nn):
             a = 6.283 * n / nn + g.uniform(-.12, .12) + i * .01
-            r0, r1 = .16 * H, (.25 + .55 * q + g.uniform(-.05, .05)) * W
+            r0, r1 = .16 * S, (.25 + .55 * q + g.uniform(-.05, .05)) * (W if _nat(W, H) else S * 1.25)
             for u in np.linspace(0, 1, 14):
                 rr = r0 + (r1 - r0) * u
-                cv2.circle(m, (int(W / 2 + math.cos(a) * rr), int(H / 2 + math.sin(a) * rr * .8)), int(H * (.03 + .075 * math.sin(u * 3.14))) + 1, 255, -1, cv2.LINE_AA)
+                cv2.circle(m, (int(W / 2 + math.cos(a) * rr), int(H / 2 + math.sin(a) * rr * .8)), int(S * (.03 + .075 * math.sin(u * 3.14))) + 1, 255, -1, cv2.LINE_AA)
     elif t == "disco":          # disco liso (eclipse, pupila)
-        cv2.circle(m, (int(d.get("x", .5) * W), int(d.get("y", .5) * H)), int(d.get("r", .1) * H), 255, -1, cv2.LINE_AA)
+        cv2.circle(m, (int(d.get("x", .5) * W), int(d.get("y", .5) * H)), int(d.get("r", .1) * S), 255, -1, cv2.LINE_AA)
     elif t == "sol":            # arco de sol abajo
         r = d.get("r", .75) * W
-        cv2.circle(m, (W // 2, int(H * d.get("y", 1.55) + 0)), int(r * .62), 255, -1, cv2.LINE_AA)
+        cy = H * d.get("y", 1.55) if _nat(W, H) else H + (d.get("y", 1.55) - 1) * W * 9 / 16.      # asoma lo mismo por abajo
+        cv2.circle(m, (W // 2, int(cy)), int(r * .62), 255, -1, cv2.LINE_AA)
     elif t == "punteadas":      # líneas punteadas arriba y abajo (y=0.099 y 0.899), se dibujan de izquierda a derecha
         p = _ease(i / max(d.get("frames", 8), 1)); x0 = int(W * d.get("x0", .0)); x1 = int(x0 + (W * d.get("x1", 1.0) - x0) * p)
         for y in d.get("ys", [.099, .899]):
@@ -452,7 +489,7 @@ def _deco_mask(d, i, W, H):
         c = (W // 2, H // 2)
         cv2.rectangle(m, (c[0] - 12, c[1] - 12), (c[0] + 12, c[1] + 12), 255, 1); cv2.line(m, (c[0] - 12, c[1]), (c[0] + 12, c[1]), 255, 1); cv2.line(m, (c[0], c[1] - 12), (c[0], c[1] + 12), 255, 1)
     elif t == "codigo":         # columna de texto de código (HUD)
-        g = _rng(seed); px = int(H * .011)
+        g = _rng(seed); px = int(S * .011)
         for n in range(d.get("n", 14)):
             if n > i * 2 + 2:
                 break
@@ -485,7 +522,7 @@ def _bokeh(f, d, i, W, H):
     for n in range(d.get("n", 7)):
         x, y, r = g.uniform(0, 1), g.uniform(0, 1), g.uniform(.03, .07)
         y = (y - i * .004 * (1 + n % 3)) % 1.2 - .1
-        cv2.circle(lay, (int(x * W / 2), int(y * H / 2)), int(r * H / 2), int(255 * d.get("alpha", .28)), -1, cv2.LINE_AA)
+        cv2.circle(lay, (int(x * W / 2), int(y * H / 2)), int(r * _S(W, H) / 2), int(255 * d.get("alpha", .28)), -1, cv2.LINE_AA)
     lay = cv2.resize(cv2.GaussianBlur(lay, (0, 0), 3), (W, H))
     if d.get("dark"):
         return cv2.subtract(f, cv2.merge([lay, lay, lay]))
@@ -522,7 +559,7 @@ def _word_mask(s, i, W, H):
         y += m.shape[0] + lg
     ow = s.get("outline")
     if ow:                                     # solo contorno
-        k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(ow * H) | 1,) * 2)
+        k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(ow * _S(W, H)) | 1,) * 2)
         out = cv2.subtract(out, cv2.erode(out, k))
     if s.get("text_blur"):
         out = cv2.GaussianBlur(out, (0, 0), s["text_blur"])
@@ -539,11 +576,16 @@ def _label(f, lb, i, W, H):
         n = max(1, min(len(t), int((i + 1) * len(t) / lb["type_frames"]) + 0))
     if lb.get("words"):                        # aparece palabra por palabra
         ws = t.split(" "); n = len(" ".join(ws[:max(1, min(len(ws), 1 + i // lb["words"]))]))
-    px = int(lb.get("size", .05) * H)
+    px = int(lb.get("size", .05) * _T(W, H))
     full = _tmask(t, lb.get("font", "bold"), px, lb.get("tracking", -0.05))
+    if not _nat(W, H) and full.shape[1] > .88 * W:      # la etiqueta completa cabe en el ancho
+        px = int(px * .88 * W / full.shape[1])
+        full = _tmask(t, lb.get("font", "bold"), px, lb.get("tracking", -0.05))
     m = _tmask(t[:n], lb.get("font", "bold"), px, lb.get("tracking", -0.05))
     lay = np.zeros((H, W), np.uint8)
     x0 = lb.get("x", .5) * W - full.shape[1] / 2; cy = lb.get("y", .5) * H
+    if not _nat(W, H):
+        x0 = min(max(x0, .04 * W), .96 * W - full.shape[1])
     _paste(lay, m, x0 + m.shape[1] / 2, cy + (full.shape[0] - m.shape[0]) / 2 * 0)
     if lb.get("blur"):
         lay = cv2.GaussianBlur(lay, (0, 0), lb["blur"])
@@ -610,7 +652,10 @@ def sx_palabra(R, s, i, k):
     for d in s.get("deco", []):
         f = _deco(R, f, d, i, W, H)
     if s.get("bars"):                          # ventana 4:3 con barras negras
-        b = int(W * s["bars"]); f[:, :b] = 0; f[:, W - b:] = 0
+        if PE.fmt(W, H) == "v":                # en vertical la ventana se cierra arriba y abajo (queda 4:5), no a los lados
+            b = int(H * min(s["bars"] * 1.2, .3)); f[:b] = 0; f[H - b:] = 0
+        else:
+            b = int(W * s["bars"]); f[:, :b] = 0; f[:, W - b:] = 0
     if s.get("inv_all") or i in s.get("inv", []):
         f = cv2.bitwise_not(f)
     return f
@@ -729,7 +774,12 @@ def sx_boceto(R, s, i, k):
     papel (blanco con cuadrícula, tinta negra) | plano (líneas blancas luminosas sobre negro) | rosa (líneas rosas sobre blanco).
     zoom: [s0, s1] escala del dibujo en el plano. labels: dict para cambiar textos."""
     W, H = R.W, R.H
-    m = _lineart(s.get("kind", "pendulo"), W, H, s.get("labels"), s.get("seed", 2))
+    if PE.fmt(W, H) == "v":      # vertical: el boceto se dibuja en un cuadrado del ancho del cuadro (nada se estira ni se corta)
+        m = np.zeros((H, W), np.uint8)
+        y0 = int(s.get("y_v", .45) * H - W / 2)
+        m[y0:y0 + W] = _lineart(s.get("kind", "pendulo"), W, W, s.get("labels"), s.get("seed", 2))
+    else:
+        m = _lineart(s.get("kind", "pendulo"), W, H, s.get("labels"), s.get("seed", 2))
     z = s.get("zoom")
     if z:
         sc = z[0] + (z[1] - z[0]) * (i / max(s["dur"] - 1, 1))
@@ -762,7 +812,10 @@ def sx_cuadricula(R, s, i, k):
     'dia' (losetas grises sobre blanco) | 'lineas' (solo retícula verde-gris con destello)."""
     W, H = R.W, R.H
     mode = s.get("mode", "noche")
-    cols = s.get("cols", 14); c = W / cols; rows = int(H / c) + 2
+    cols = s.get("cols", 14)
+    if not _nat(W, H):           # losetas del mismo tamaño relativo: menos columnas en vertical (14 -> 6)
+        cols = max(4, int(round(cols * W / (_S(W, H) * 16 / 9.) / 2)) * 2)
+    c = W / cols; rows = int(H / c) + 2
     if mode == "lineas":
         f = np.full((H, W, 3), PE.hex2bgr(s.get("bg", "#0c1f1c")), np.uint8)
         lm = np.zeros((H, W), np.uint8)
@@ -789,7 +842,7 @@ def sx_cuadricula(R, s, i, k):
             cv2.rectangle(f, (x0 + 3, y0 + 3), (int(x0 + c) - 3, int(y0 + c) - 3), edge, 2)
     lx, ly = W // 2, int(H * s.get("lamp_y", .16))
     cv2.line(f, (lx, ly), (lx, H), (20, 20, 20) if dark else (40, 40, 40), 6)
-    lm = np.zeros((H, W), np.uint8); cv2.circle(lm, (lx, ly), int(H * .028), 255, -1, cv2.LINE_AA)
+    lm = np.zeros((H, W), np.uint8); cv2.circle(lm, (lx, ly), int(_S(W, H) * .028), 255, -1, cv2.LINE_AA)
     if dark:
         f = _glow(f, lm, (120, 190, 255), 60, 1.6); f = _over(f, (235, 250, 255), lm)
     else:
@@ -802,16 +855,17 @@ def sx_cono(R, s, i, k):
     W, H = R.W, R.H
     f = np.full((H, W, 3), (6, 6, 6), np.uint8)
     cx = s.get("x", .52) * W
-    pts = np.int32([[cx - W * .045, H * .28], [cx + W * .045, H * .28], [cx + W * .19, H * 1.02], [cx - W * .19, H * 1.02]])
+    S = _S(W, H); WS = W if _nat(W, H) else min(S * 16 / 9., W * 2.3)      # anchos del cono: en vertical se abre casi a todo el ancho
+    pts = np.int32([[cx - WS * .045, H * .28], [cx + WS * .045, H * .28], [cx + WS * .19, H * 1.02], [cx - WS * .19, H * 1.02]])
     m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [pts], 255, cv2.LINE_AA)
     f = _glow(f, m, (150, 200, 220), 40, .5)
     f = _over(f, PE.hex2bgr(s.get("color", "#efe6c8")), cv2.GaussianBlur(m, (0, 0), 3))
     fm = np.zeros((H, W), np.uint8)
     pose = ["baila", "abre", "corre", "baila"][(i // 5) % 4]
-    _paste(fm, _fig(pose, H * .36, 6 * math.sin(i * .5)), cx + W * .004 * math.sin(i * .7), H * .76)
+    _paste(fm, _fig(pose, S * .36, 6 * math.sin(i * .5)), cx + W * .004 * math.sin(i * .7), H * .76)
     for dx in (-.035, .0, .04):                                   # hilos
-        cv2.line(f, (int(cx + dx * W * .5), int(H * .3)), (int(cx + dx * W), int(H * .6)), (120, 120, 110), 1, cv2.LINE_AA)
-    hand = np.zeros((H, W), np.uint8); cv2.ellipse(hand, (int(cx), int(H * .25)), (int(W * .06), int(H * .07)), 0, 0, 360, 255, -1)
+        cv2.line(f, (int(cx + dx * WS * .5), int(H * .3)), (int(cx + dx * WS), int(H * .6)), (120, 120, 110), 1, cv2.LINE_AA)
+    hand = np.zeros((H, W), np.uint8); cv2.ellipse(hand, (int(cx), int(H * .25)), (int(WS * .06), int(S * .07)), 0, 0, 360, 255, -1)
     f = _over(f, (10, 10, 10), cv2.GaussianBlur(hand, (0, 0), 6))
     f = _over(f, (12, 10, 14), fm)
     f = _label(f, {"text": s.get("text", "aprende"), "type_frames": s.get("type_frames", 9), "size": .042, "color": "#141414", "x": cx / W, "y": .50}, i, W, H)
@@ -838,12 +892,44 @@ def _logo(px, color=(255, 255, 255)):
     return _C[k]
 
 
+def _hud_v(frame, g, W, H):
+    """HUD fuera de 16:9: misma letra medida contra 1.3 × lado corto, esquinas dentro del área que no tapa la interfaz
+    (6 %–90 % del alto), pie ajustado al 90 % del ancho y logo bajo la etiqueta derecha."""
+    T = _T(W, H); font = g.get("font", "hud"); px = int(g.get("size", .0215) * T)
+    x0, y0, x1, y1 = PE.area_segura(W, H, texto=False)
+    lay = np.zeros((H, W), np.uint8)
+    paso = px * 1.05
+    for key, izq in (("tl", True), ("tr", False)):
+        for n, t in enumerate(g.get(key, [])):
+            m = _cabe(_tmask(t, font, px, .01), .44 * W)
+            _paste(lay, m, x0 * W + m.shape[1] / 2 if izq else x1 * W - m.shape[1] / 2, y0 * H + px * .5 + n * paso)
+    bc = g.get("bc", [])
+    bpx = int(max(g.get("bc_size", .0245 if len(bc) == 1 else .0105), .0135) * T)
+    bc = [r for t in bc for r in _renglones(t, font, bpx, .01, .88 * W)]      # el pie se parte en renglones que caben
+    by = min(g.get("bc_y", .93), y1 - .015) * H
+    for n, t in enumerate(bc):
+        m = _cabe(_tmask(t, font, bpx, .01), .9 * W)
+        _paste(lay, m, .5 * W, by - (len(bc) - 1 - n) * bpx * 1.2)
+    if g.get("opacity", 1.0) < 1:
+        lay = cv2.convertScaleAbs(lay, alpha=g["opacity"])
+    c = PE.hex2bgr(g.get("color", "#ffffff"))
+    if g.get("auto", True):
+        if frame[int(y0 * H):int(y0 * H + 2 * paso), int(x0 * W):int(.3 * W)].mean() > 150:
+            c = tuple(255 - x for x in c)
+    frame[:] = _over(frame, c, lay)
+    if g.get("logo", True):
+        lp = int(.074 * T)
+        PE.blit(frame, _logo(lp), x1 * W - lp * .5, y0 * H + len(g.get("tr", [])) * paso + lp * .75)
+
+
 def sx_hud(frame, g, lf, W, H, seed, R):
     """HUD constante: tl (2 líneas arriba-izquierda), tr (2 líneas arriba-derecha), logo bajo tr, bc (líneas abajo-centro).
     Medidas del reel: mayúsculas tipo DIN de 0.017 H; tl en x=0.017, y=0.030 y 0.052; tr a la derecha en x=0.985;
     logo de 0.074 H en (0.955, 0.105); pie centrado en y≈0.93 (1 línea de 0.020 H) o 3 líneas de 0.009 H."""
     col = g.get("color", "#ffffff"); size = g.get("size", .0215); px = int(size * H * 1.0)
     font = g.get("font", "hud")
+    if not _nat(W, H):
+        return _hud_v(frame, g, W, H)
     lay = np.zeros((H, W), np.uint8)
     for n, t in enumerate(g.get("tl", [])):
         m = _tmask(t, font, px, .01); _paste(lay, m, .017 * W + m.shape[1] / 2, (.030 + n * .0225) * H + m.shape[0] / 2 - .008 * H)
@@ -868,9 +954,18 @@ def sx_hud(frame, g, lf, W, H, seed, R):
 def sx_frase(frame, g, lf, W, H, seed, R):
     """Frase pequeña en minúsculas, cursiva negrita amarilla (#f0c81e), abajo (y=0.865, alto 0.04 H, ~0.52 del ancho).
     Entra con un barrido de izquierda a derecha en 'wipe' cuadros."""
-    px = int(g.get("size", .044) * H)
+    px = int(g.get("size", .044) * _T(W, H))
     m = _tmask(g["text"], g.get("font", "ital"), px, -0.02)
-    lay = np.zeros((H, W), np.uint8); _paste(lay, m, g.get("x", .5) * W, g.get("y", .865) * H)
+    lay = np.zeros((H, W), np.uint8)
+    if _nat(W, H):
+        _paste(lay, m, g.get("x", .5) * W, g.get("y", .865) * H)
+    else:                        # vertical: hasta el 88 % del ancho, en renglones si hace falta, y dentro del área segura
+        ls = _renglones(g["text"], g.get("font", "ital"), px, -0.02, .88 * W)
+        yb = min(g.get("y", .865), PE.area_segura(W, H)[3] - .02) * H
+        for n, t in enumerate(ls):
+            mm = _cabe(_tmask(t, g.get("font", "ital"), px, -0.02), .88 * W)
+            _paste(lay, mm, .5 * W, yb - (len(ls) - 1 - n) * px * 1.25)
+            m = mm if mm.shape[1] > m.shape[1] or n == 0 else m
     wp = g.get("wipe", 4)
     if wp and lf < wp:
         x = int(W * .5 - m.shape[1] / 2 + m.shape[1] * (lf + 1) / wp); lay[:, x:] = 0
@@ -883,13 +978,18 @@ def sx_fade(frame, g, lf, W, H, seed, R):
     """Texto de cierre: mode 'mono' = «[fade to black]» en monoespaciada pequeña (0.022 H) gris al centro;
     mode 'grande' = frase en negrita apretada blanca (0.06 H) con resplandor, tecleada."""
     if g.get("mode", "mono") == "mono":
-        m = _tmask(g.get("text", "[fundido a negro]"), "mono", int(g.get("size", .024) * H), 0.0)
+        m = _tmask(g.get("text", "[fundido a negro]"), "mono", int(g.get("size", .024) * _T(W, H)), 0.0)
+        if not _nat(W, H):
+            m = _cabe(m, .88 * W)
         lay = np.zeros((H, W), np.uint8); _paste(lay, m, g.get("x", .5) * W, g.get("y", .56) * H)
         frame[:] = _over(frame, PE.hex2bgr(g.get("color", "#b8b8b8")), cv2.convertScaleAbs(lay, alpha=min(1, (lf + 1) / 6)))
     else:
         t = g.get("text", "Fundido a negro"); n = max(1, min(len(t), int((lf + 1) * len(t) / g.get("type_frames", 8))))
-        full = _tmask(t, g.get("font", "bold"), int(g.get("size", .062) * H), -0.07)
-        m = _tmask(t[:n], g.get("font", "bold"), int(g.get("size", .062) * H), -0.07)
+        px = int(g.get("size", .062) * _T(W, H))
+        full = _tmask(t, g.get("font", "bold"), px, -0.07)
+        if not _nat(W, H) and full.shape[1] > .88 * W:
+            px = int(px * .88 * W / full.shape[1]); full = _tmask(t, g.get("font", "bold"), px, -0.07)
+        m = _tmask(t[:n], g.get("font", "bold"), px, -0.07)
         lay = np.zeros((H, W), np.uint8); _paste(lay, m, g.get("x", .5) * W - full.shape[1] / 2 + m.shape[1] / 2, g.get("y", .5) * H)
         frame[:] = _glow(frame, lay, (255, 255, 255), 16, .7)
         frame[:] = _over(frame, (255, 255, 255), lay)

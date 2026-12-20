@@ -1,6 +1,6 @@
 ---
 name: escenas-hipercorte-catalogo
-description: Úsala cuando haya que armar o rehacer una escena concreta del estilo documental de hipercorte (campo 3D de fórmulas, tarjeta CRT, zambullida con contador, tarjetas sobre túnel, split-flap, marca con puntos, símbolo que gira, pantalla virtual 3D, muro de tarjetas, muro duotono con recortes, match cut de círculos, tarjeta con esquinas, HUD, tablero, cierre de marca): dice qué función del kit la reproduce, cómo se llama en el EDL y qué tan igual quedó al original.
+description: Úsala cuando haya que armar o rehacer una escena concreta del estilo documental de hipercorte (campo 3D de fórmulas, tarjeta CRT, zambullida con contador, tarjetas sobre túnel, split-flap, marca con puntos, símbolo que gira, pantalla virtual 3D, muro de tarjetas, muro duotono con recortes, match cut de círculos, tarjeta con esquinas, HUD, tablero, cierre de marca): dice qué función del kit la reproduce, cómo se llama en el EDL y qué tan igual quedó al original; todas componen en 16:9 y 9:16.
 ---
 
 # Catálogo de escenas del documental de hipercorte
@@ -56,6 +56,20 @@ Las 75.7 s del original (`DgseSddIpQy`) se rehicieron **escena por escena** con 
 | 70.7–75.7 | Cohetes, llamada a la acción, **cierre de marca** que entra por ejes cruzando un corte, fundido | GFX global `logo_cierre` | IGUAL en tiempo |
 
 (Los tramos 14.2–16.1, 27.6–31.6 y 35–39.4 son planos de archivo, entrevistas y rellenos: los resuelve el motor sin plugin. Ver los `escenas/*.md`.)
+
+## Formatos: 16:9 y 9:16
+
+Todas las escenas del catálogo se midieron en 16:9 (ese render no cambia) y se recomponen solas en 9:16 según `"w"`/`"h"` del EDL. Para generar el vertical de un tramo: `python3 build_edl.py --formato 9:16` → `edl_916.json`.
+
+| Escena | Qué cambia en 9:16 |
+|---|---|
+| `ap_tarjeta`, `ap_zambullida`, `ap_reticula` | Tarjeta CRT arriba (termina en 0.92 del ancho), título de 3 piezas y pila de palabras debajo; contador de 0.3 del ancho; retícula centrada |
+| `bt_tarjetas`, `bt_codigo`, `bt_flap`, `bt_marca_puntos`, `bt_simbolo`, `bt_fluido` | Tarjetas en zigzag vertical; página de código a todo el alto; mes arriba y día abajo; marca a 0.85 del ancho; símbolo a 0.65 del ancho; simulación girada 90° |
+| `rafaga`, `tiza`, `formulas` | Etiqueta y trazo a escala del ancho; fórmulas ≤ 0.86 del ancho, encima del subtítulo |
+| `tarjeta_marca`, `pantalla_virtual`, `ventana_losetas`, `ajedrez` | Marca 1.4× más ancha; reproductor a 0.61–1.15 del ancho con HUD corto; ventana 3:4 con losetas 3×4; piezas medidas sobre el ancho |
+| `muro_tarjetas`, `telefono_mano`, `muro_duotono`, `triptico`, `caballo_hud` | Rejilla 7 columnas con retroceso hasta 0.4; teléfono de 0.4 del ancho; cabezas 1.75× apoyadas abajo; franjas de 0.36 del ancho; tarjeta de 0.84 del ancho |
+| `fm_split`, `fm_mannequin`, `fm_robot`, `fm_ocular`, `fm_card`, `fm_bigword`, `fm_bars3d` | Dos filas con divisor horizontal; figuras sobre el ancho; ocular medido sobre el lado largo; tarjeta 4:5 de 0.8 del ancho; palabra ≤ 0.88 del ancho; 12–13 barras |
+| `anillo_archivo`, `cajas_deteccion`, `hud_cctv`, `tablero_datos`, `logo_cierre` | Radio sobre el ancho; nube de cajas 0.9 × 0.8; caja de 0.5 × 0.3 y letra 1.5×; tablero a escala uniforme con el PiP angosto; marca 1.9× centrada |
 
 ## Verificar paridad con números (HyperFrames)
 

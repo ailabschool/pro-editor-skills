@@ -1,6 +1,6 @@
 ---
 name: reel-animacion-ilustrada
-description: Úsala para producir por código un reel vertical de animación ilustrada 2D: trazo que se dibuja, doodle con línea hirviente, personaje luminoso, boceto a óleo y texto manuscrito.
+description: Úsala para producir por código un reel vertical u horizontal de animación ilustrada 2D: trazo que se dibuja, doodle con línea hirviente, personaje luminoso, boceto a óleo y texto manuscrito.
 ---
 
 # Reel de animación ilustrada (2D por código)
@@ -55,7 +55,7 @@ Variante B (12 s): 0 s acción en curso + frase fija → ciclo de 2–4 s repeti
 
 ## Parámetros
 
-- **Formato:** 1080×1920, 30 fps de entrega, **12 dibujos/s** (`draw_fps`): el motor repite cada dibujo 2–3 cuadros. El bloque de óleo se redibuja a 30 fps para que el trazo fluya.
+- **Formato:** 1080×1920 (o 1920×1080 con `--formato 16:9`), 30 fps de entrega, **12 dibujos/s** (`draw_fps`): el motor repite cada dibujo 2–3 cuadros. El bloque de óleo se redibuja a 30 fps para que el trazo fluya.
 - **Hervor de línea:** 1–2.5 px a 1080 de ancho, 3 semillas en ciclo (`cd % 3`). Más de 3 px marea.
 - **Personaje luminoso:** alto 8–12 % de la pantalla (sube por camino) o 25–35 % (en el sitio); núcleo `#FFF7DF`, brillo `#FFC46B` con tres desenfoques (0.12h, 0.45h, 1.6h). El fondo debe quedar al 15–25 % de luminancia para que el brillo mande.
 - **Doodle:** contorno `#1A1414` de 4–6 px, rellenos planos (rosa `#E58FB5`, turquesa `#6FB5AE`, verde `#1F3B33`), papel `#F1E8D8` con grano 3 %.
@@ -101,7 +101,7 @@ Flujo:
 
 Claves del JSON: `draw_fps`, `grano`, `vineta`, `papel`; en `colina_nocturna`: `recorrido` [0–1 del camino], `llega_en` (fracción del bloque), `altura_personaje`, `carga`, `tam_carga`, `estrella`, `fondo: "pintado"|"objetivo"`, `oscurecer`; en `doodle_loop`: `poses` (lista de poses clave en ciclo), `ciclos_por_s`, `x`, `y`, `giro`, `relleno`, `tinta`; en textos: `modo`, `t0`, `t1`, `fuente`, `tam`, `y`, `color`, `color_sobre_oscuro`, `cps`, `eventos` [{t, txt, linea, fuente, escala}], `palabras`, `fuentes`, `intervalos`.
 
-Para usar **una imagen propia** como objetivo del óleo (foto, render, ilustración libre), sustituye `Paisaje.objetivo()` por la imagen cargada a 1080×1920 (float 0–1); el resto del bloque funciona igual. El personaje luminoso necesita un camino: define `self.camino` con puntos en pantalla.
+Para usar **una imagen propia** como objetivo del óleo (foto, render, ilustración libre), sustituye `Paisaje.objetivo()` por la imagen cargada al tamaño del cuadro (1080×1920 o 1920×1080, float 0–1); el resto del bloque funciona igual. El personaje luminoso necesita un camino: define `self.camino` con puntos en pantalla.
 
 ## Material: dónde buscarlo
 
@@ -110,6 +110,24 @@ En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está 
 ```bash
 python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
 ```
+
+## Formatos: 9:16 y 16:9
+
+Por defecto 1080×1920. Horizontal 1920×1080, sin tocar la escena:
+
+```bash
+python3 plantillas/ilustrada.py escena.json v.mp4 --formato 16:9       # también 1:1, 4:5 o ANCHOxALTO
+FORMATO=16:9 sh scripts/render.sh escena.json final.mp4                # render completo + QA con esa resolución
+```
+o en el JSON: `"W": 1920, "H": 1080` o `"formato": "16:9"`.
+
+Qué cambia en horizontal:
+- **Paisaje, camino, luna y props** van en fracción del cuadro: la colina se abre a lo ancho. Los radios de `circulo` se miden contra el lado corto.
+- **Texto:** `tam` se mide contra el lado corto × 16/9 (misma letra que en vertical: 0.04 → 77 px) y una línea que no cabe en el 92 % del ancho se encoge sola. Las `y` siguen siendo fracción del alto.
+- **Personaje luminoso:** misma altura en píxeles que en vertical (0.075 → 144 px). El doodle se mide contra el alto (0.3 → 324 px) para no pisar su texto.
+- **Ajustes por formato:** cualquier texto o bloque acepta `"horizontal": {"y": ..., "tam": ...}`, valores que solo aplican en cuadro apaisado. `escena_ejemplo.json` lo usa en la ruleta (`y` 0.174) porque los renglones quedan más separados respecto al alto.
+
+En vertical, para Reels/TikTok, el texto va entre 13 % y 76 % del alto; el ejemplo lo pone más arriba (`y` 0.075–0.135) como en la referencia: bájalo a ≥ 0.14 si la pieza va con interfaz encima.
 
 ## Lista de verificación final
 
@@ -120,7 +138,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 - [ ] Hervor visible pero calmado (≤ 2.5 px); 12 dibujos/s, no 30.
 - [ ] Ruleta: intervalos que bajan, una fuente distinta por palabra, termina en la palabra-remate y el video corta ahí.
 - [ ] Loop: el final empata con el inicio (variante B) o corta en el pico (variante A).
-- [ ] `qa.py` en verde: 1080×1920, 30 fps, H.264 + AAC, −14 ±1 LUFS, pico ≤ −1 dBTP, sin metadatos.
+- [ ] `qa.py` en verde: 1080×1920 (o 1920×1080), 30 fps, H.264 + AAC, −14 ±1 LUFS, pico ≤ −1 dBTP, sin metadatos.
 - [ ] Créditos de fuentes y música en `assets/CREDITOS.md` si cambiaste algo.
 
 ## Errores conocidos (vistos en la prueba)

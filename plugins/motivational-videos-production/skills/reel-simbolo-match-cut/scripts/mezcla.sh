@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Une video mudo + audio, normaliza a -14 LUFS integrados / -1 dBTP (loudnorm en dos pasadas)
-# y entrega H.264 1080x1920 sin metadatos.
+# y entrega H.264 sin metadatos, al tamaño del video mudo (1080x1920 o 1920x1080).
 #   bash mezcla.sh video_mudo.mp4 audio.wav final.mp4 [voz.wav]
 # Si se pasa voz.wav, la música se baja por la voz (sidechain, -10 dB aprox.) antes de normalizar.
 set -euo pipefail

@@ -135,6 +135,12 @@ def capa_texto(texto, fuente, W, H, caja=None, ajuste="caja", tracking=0.0, x=No
         k = alto * H / tinta("H", fuente, 400, 0)[3]           # alto de mayúscula de referencia
         px = max(int(round(400 * k)), 6)
         ft = _ttf(fuente, px)
+        # si el renglón se sale del cuadro (p. ej. un EDL horizontal llevado a vertical) se reduce hasta caber
+        tw = sum(ft.getlength(ch) + tracking * px for ch in texto) - tracking * px
+        lim = (2 * min(x, 1 - x) - .05) * W if ancla == "c" else (.975 - x) * W
+        if tw > lim > 0:
+            px = max(int(px * lim / tw), 6)
+            ft = _ttf(fuente, px)
         asc, desc = ft.getmetrics()
         xs, xx = [], 0.0
         for ch in texto:
@@ -265,6 +271,12 @@ def pinta(frame, alfa, x0, y0, color, opac=1.0, blur=0.0, mask=None):
     col = np.empty_like(roi); col[:] = PE.hex2bgr(color)
     frame[ya:yb, xa:xb] = cv2.add(cv2.multiply(roi, cv2.bitwise_not(a3), scale=1 / 255), cv2.multiply(col, a3, scale=1 / 255))
 
+def caja_defecto(W, H):
+    """Caja de la frase si el EDL no la da: tercio superior en 16:9; en 9:16 una banda dentro del área segura
+    (la letra condensada no debe pasar de ~2.5 veces su ancho natural: parte la frase en renglones)."""
+    f = PE.fmt(W, H)
+    return [.09, .08, .91, .59] if f == "h" else ([.07, .14, .93, .36] if f == "v" else [.07, .09, .93, .5])
+
 def dibuja_frase(frame, fr, lf, W, H, fps, mask):
     """Dibuja una frase (y su subtítulo) en su cuadro local lf."""
     if lf < 0 or lf >= fr.get("dur", 10 ** 9):
@@ -272,7 +284,7 @@ def dibuja_frase(frame, fr, lf, W, H, fps, mask):
     capa, a, b = estado(fr.get("estados", "auto"), lf, fps)
     mk = mask if fr.get("detras", True) else None
     if capa != "off" and a > 0:
-        al, x0, y0 = capa_texto(fr["texto"], fr.get("fuente", "didona"), W, H, fr.get("caja", [.09, .08, .91, .59]),
+        al, x0, y0 = capa_texto(fr["texto"], fr.get("fuente", "didona"), W, H, fr.get("caja") or caja_defecto(W, H),
                                 fr.get("ajuste", "caja"), fr.get("tracking", 0.0),
                                 grosor=fr.get("grosor", .0022 if fr.get("fuente", "didona") == "didona" else 0))
         pinta(frame, al, x0, y0, fr.get("color", "#ff0000") if capa == "color" else fr.get("color_in", "#ffffff"), a, b, mk)

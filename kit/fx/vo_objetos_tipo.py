@@ -1,7 +1,7 @@
 """vo_objetos_tipo.py — «ensayo visual de objetos + tipografía» (referencia: reel DUpVZZSDI-L, 12 fps, 1348x1080).
 
 Todo se dibuja por código (ningún archivo externo): celular genérico, rollo de película, cámara instantánea,
-foco, brazo en nube de puntos, fuego, fotos impresas. Tamaños en fracción del ALTO; x en fracción del ancho.
+foco, brazo en nube de puntos, fuego, fotos impresas. Tamaños en fracción de la unidad U (= alto en apaisado; ancho/1.248 en vertical: ver _lienzo); x en fracción del ancho.
 
 SHOTS   vo_celular   celular que gira + texto gris enorme detrás que se escribe + anillo de luz + empuje al botón
         vo_luz       punto de luz blanco con cuñas de color que cambian cada cuadro (estrobo) + rayas de video
@@ -23,6 +23,33 @@ PE = globals().get("PE")
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(os.path.dirname(HERE), "fonts")
 BLACK = "#101010"
+
+# ----------------------------------------------------------------------------- lienzo (formatos)
+ASP = 1348 / 1080.0                 # proporción del original
+_CTX = [None, 0.0, 0]               # unidad U, origen Y0 y alto del cuadro de la escena en curso (lo usa bloque())
+
+def _lienzo(W, H, s=None):
+    """-> (U, Y0). Los tamaños son k*U y las alturas Y0 + y*U; x sigue siendo fracción del ancho.
+    Apaisado (el nativo 1348x1080 y 16:9): U = alto, Y0 = 0 (lo de siempre). Vertical y cuadrado: U = ancho / 1.248, de modo
+    que todo conserva su tamaño relativo al ANCHO, y el «cuadro virtual» W x U queda centrado en el área segura; fondos, luces,
+    tira de película, brazo y mesa sí llenan el cuadro entero. En el plano: "u" escala la unidad, "centro" mueve el centro (0-1)."""
+    s = s or {}
+    if W / float(H) >= 1.2:
+        return H, 0
+    U = W / ASP * s.get("u", 1.0)
+    a = PE.area_segura(W, H) if PE else (0, .13, 1, .76)
+    return U, s.get("centro", (a[1] + a[3]) / 2) * H - U / 2
+
+def _ctx(R, s):
+    U, Y0 = _lienzo(R.W, R.H, s)
+    _CTX[:] = [U, Y0, R.H]
+    return R.H, R.W, U, Y0
+
+def _foco_spec(spec, U, Y0, H):
+    """Fondo {"foco"}: su centro y radio se miden en el cuadro virtual."""
+    if isinstance(spec, dict) and "foco" in spec and (U != H or Y0):
+        spec = dict(spec, cy=(Y0 + spec.get("cy", .6) * U) / H, r=spec.get("r", .45) * U / H)
+    return spec
 
 # ----------------------------------------------------------------------------- utilidades
 def _bgr(h):
@@ -133,7 +160,8 @@ def bloque(frame, t, lf):
     aster    true = asterisco de 8 puntas a la izquierda de la primera línea
     """
     H, W = frame.shape[:2]
-    px = max(6, int(t["size"] * H))
+    U, Y0 = (_CTX[0], _CTX[1]) if _CTX[0] and _CTX[2] == H else (H, 0)
+    px = max(6, int(t["size"] * U))
     font, ifont = t.get("font", "intertight:800"), t.get("ifont", "intertight-italic:800")
     trk, lead, space = t.get("tracking", -0.06), t.get("leading", 0.86) * px, t.get("space", 0.2) * px
     color = t.get("color", "#111111")
@@ -163,7 +191,7 @@ def bloque(frame, t, lf):
                 dy, al = (.22 * px, .8) if a0 == 0 else (.07 * px, 1) if a0 == 1 else (0, 1)
             elif enter == "fade":
                 al = (.35, .6, .8)[a0] if a0 < 3 else 1
-            place.append((im, x0 + wx - pad, t["y"] * H + li * lead - pad + dy, al * op))
+            place.append((im, x0 + wx - pad, Y0 + t["y"] * U + li * lead - pad + dy, al * op))
     if not place:
         return
     g = t.get("glow")
@@ -175,14 +203,14 @@ def bloque(frame, t, lf):
                 wm = im.copy(); wm[..., :3] = 255
                 _paste(tmp, wm, x, y, al)
             m = tmp[..., 0]
-            _glow(frame, m, g.get("r", .05) * H, st, _bgr(g.get("color", "#ffffff")))
+            _glow(frame, m, g.get("r", .05) * U, st, _bgr(g.get("color", "#ffffff")))
     for im, x, y, al in place:
         _paste(frame, im, x, y, al)
     if t.get("aster") and (not ev or lf >= ev[0]):
         a0 = lf - (ev[0] if ev else 0)
         al = ((.35, .6, .8)[a0] if a0 < 3 else 1) * op
         c = tuple(int(v * al + 16 * (1 - al)) for v in _bgr(color))
-        cx, cy, r = t["x"] * W - .62 * px, t["y"] * H + .55 * px, .26 * px
+        cx, cy, r = t["x"] * W - .62 * px, Y0 + t["y"] * U + .55 * px, .26 * px
         for k in range(4):
             a = math.pi * k / 4 + math.pi / 8
             cv2.line(frame, (int(cx - r * math.cos(a)), int(cy - r * math.sin(a))), (int(cx + r * math.cos(a)), int(cy + r * math.sin(a))),
@@ -351,30 +379,35 @@ def camara(frame, cx, cy, h, flash=0.0, eject=0.0, plana=False, xs=1.0, luz=1.0,
         _glow(frame, m, h * (.03 if plana else .09), flash * (.35 if plana else 1.6))
 
 _armc = {}
-def _brazo_gris(H, W):
-    """Brazo dibujado con cápsulas sombreadas (hombro arriba a la derecha, codo, muñeca y mano que cuelga). Gris 0-255."""
-    if (H, W) in _armc:
-        return _armc[(H, W)]
+def _brazo_gris(H, W, U=None, Y0=0, X0=0, Wv=None):
+    """Brazo dibujado con cápsulas sombreadas (hombro arriba a la derecha, codo, muñeca y mano que cuelga). Gris 0-255.
+    Otro formato: U, Y0 = lienzo vertical (el hombro sigue saliendo del borde de arriba del cuadro); X0, Wv = caja apaisada
+    con la proporción del original pegada a la derecha (el brazo no se estira en 16:9)."""
+    U, Wv = U or H, Wv or W
+    kk = (H, W, U, Y0, X0, Wv)
+    if kk in _armc:
+        return _armc[kk]
     g = np.zeros((H, W), np.uint8)
     def seg(p, q, r0, r1, v0, v1, n=60):
+        n = int(n * max(1, (Y0 + U) / float(U)))
         for k in range(n + 1):
             t = k / n
             x, y, r = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, r0 + (r1 - r0) * t
-            cv2.circle(g, (int(x * W), int(y * H)), max(1, int(r * H)), int(v0 + (v1 - v0) * t), -1)
-    seg((1.06, -.02), (.70, .40), .10, .058, 250, 150)            # brazo
+            cv2.circle(g, (int(X0 + x * Wv), int(Y0 + y * U)), max(1, int(r * U)), int(v0 + (v1 - v0) * t), -1)
+    seg((1.06, -.02 - Y0 / float(U)), (.70, .40), .10, .058, 250, 150)            # brazo
     seg((.70, .40), (.385, .345), .060, .036, 150, 120)           # antebrazo
     seg((.385, .345), (.315, .40), .040, .038, 150, 190)          # dorso de la mano
     for k, (dx, ln) in enumerate(((-.035, .085), (-.015, .10), (.006, .10), (.026, .085))):
         seg((.318 + dx * .8, .415), (.290 + dx, .415 + ln), .0125, .009, 200, 235, 24)
     seg((.36, .40), (.375, .47), .013, .009, 170, 200, 16)        # pulgar
     m = (g > 0).astype(np.uint8) * 255                              # luz desde arriba: borde superior claro, panza en sombra
-    sh = cv2.GaussianBlur(m, (0, 0), H * .012)
-    sh = cv2.warpAffine(sh, np.float32([[1, 0, -H * .012], [0, 1, H * .035]]), (W, H))
+    sh = cv2.GaussianBlur(m, (0, 0), U * .012)
+    sh = cv2.warpAffine(sh, np.float32([[1, 0, -U * .012], [0, 1, U * .035]]), (W, H))
     top = cv2.subtract(m, sh).astype(np.float32) / 255
     lit = (m.astype(np.float32) / 255) * (38 + 230 * top ** .8) * (g.astype(np.float32) / 255 * .5 + .5)
     lit = np.clip(cv2.GaussianBlur(lit, (0, 0), 2), 0, 255)
-    _armc[(H, W)] = lit.astype(np.uint8)
-    return _armc[(H, W)]
+    _armc[kk] = lit.astype(np.uint8)
+    return _armc[kk]
 
 def puntos(gris, seed, cell=3, gamma=1.6):
     """Nube de puntos / semitono estocástico: cada celda de `cell` px se enciende con probabilidad = luminancia^gamma."""
@@ -460,7 +493,7 @@ def tarjeta(size, kind=0, borde=3):
 # ----------------------------------------------------------------------------- escenas
 def vo_celular(R, s, i, k):
     """0-7 el celular gira (un paso por cuadro) · 8+ texto gris detrás · tap → anillo de luz · push: empuje al botón (últimos cuadros)."""
-    H, W = R.H, R.W
+    H, W, U, Y0 = _ctx(R, s)
     f = fondo(H, W, s.get("bg", "#f1f1f1"))
     ac = s.get("acento", "#e9f01a")
     tap, push = s.get("tap", 17), s.get("push", 21)
@@ -470,29 +503,29 @@ def vo_celular(R, s, i, k):
     yaws = s.get("yaws", [200, 215, 180, 195, 250, 275, 320, 340])
     yaw = yaws[i] if i < len(yaws) else 0
     cy = .5 if i < 8 else .55
-    hh = (.5 - .012 * i if i < 8 else .47) * H
-    bx, by = celular(f, .5 * W, cy * H, hh, yaw, ac)
+    hh = (.5 - .012 * i if i < 8 else .47) * U
+    bx, by = celular(f, .5 * W, Y0 + cy * U, hh, yaw, ac)
     if tap - 5 <= i < push + 2:                    # puntero (sustituye al dedo del original): disco que sube y toca
-        py = by + max(0, (tap - 1 - i)) * .07 * H + .035 * H
-        cv2.circle(f, (int(bx + .012 * H), int(py)), int(.03 * H), (150, 160, 175), -1, cv2.LINE_AA)
-        cv2.circle(f, (int(bx + .012 * H), int(py)), int(.03 * H), (90, 96, 110), 2, cv2.LINE_AA)
+        py = by + max(0, (tap - 1 - i)) * .07 * U + .035 * U
+        cv2.circle(f, (int(bx + .012 * U), int(py)), int(.03 * U), (150, 160, 175), -1, cv2.LINE_AA)
+        cv2.circle(f, (int(bx + .012 * U), int(py)), int(.03 * U), (90, 96, 110), 2, cv2.LINE_AA)
     if i >= tap:
         a = i - tap
         m = np.zeros((H, W), np.uint8)
-        cv2.circle(m, (int(bx), int(by)), int((.03 + .028 * a) * H), 255, max(3, int(.008 * H)), cv2.LINE_AA)
-        _glow(f, m, .02 * H, .9, _bgr(ac))
-        cv2.circle(f, (int(bx), int(by)), int((.03 + .028 * a) * H), _bgr(ac), max(2, int(.005 * H)), cv2.LINE_AA)
+        cv2.circle(m, (int(bx), int(by)), int((.03 + .028 * a) * U), 255, max(3, int(.008 * U)), cv2.LINE_AA)
+        _glow(f, m, .02 * U, .9, _bgr(ac))
+        cv2.circle(f, (int(bx), int(by)), int((.03 + .028 * a) * U), _bgr(ac), max(2, int(.005 * U)), cv2.LINE_AA)
     _textos(f, s, i, "frente")
     if i >= push:                                  # empuje: escala por cuadro medida ×1.2 ×1.5 ×2.2 ×4 ×6.5 ×11 ×17
         sc = s.get("escalas", [1.2, 1.5, 2.2, 4.0, 6.5, 11.0, 17.0])[min(i - push, 6)]
         if sc <= 4.5:
-            M = np.float32([[sc, 0, W / 2 - sc * bx + (bx - W / 2) * .5 / sc], [0, sc, H * (.5 + .12 / sc) - sc * by]])
+            M = np.float32([[sc, 0, W / 2 - sc * bx + (bx - W / 2) * .5 / sc], [0, sc, Y0 + U * (.5 + .12 / sc) - sc * by]])
             f = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         else:
             f[:] = _bgr(BLACK)
             r0 = hh * .47 * sc
-            cv2.circle(f, (W // 2, int(H * .5)), int(r0 * .115), (245, 245, 245), max(2, int(r0 * .02)), cv2.LINE_AA)
-            cv2.circle(f, (W // 2, int(H * .5)), int(min(r0 * .08, .075 * H * (1 + .02 * sc))), (245, 245, 245), -1, cv2.LINE_AA)
+            cv2.circle(f, (W // 2, int(Y0 + U * .5)), int(r0 * .115), (245, 245, 245), max(2, int(r0 * .02)), cv2.LINE_AA)
+            cv2.circle(f, (W // 2, int(Y0 + U * .5)), int(min(r0 * .08, .075 * U * (1 + .02 * sc))), (245, 245, 245), -1, cv2.LINE_AA)
     return f
 
 LUCES = [  # una receta por cuadro (None = solo el punto). ang 0 = derecha, 90 = abajo. Medido en el original (3.00-4.33 s)
@@ -505,50 +538,50 @@ LUCES = [  # una receta por cuadro (None = solo el punto). ang 0 = derecha, 90 =
 
 def vo_luz(R, s, i, k):
     """Punto blanco fijo + cuña de color distinta cada cuadro (estrobo). `luces` = lista de recetas; `paleta` las recolorea."""
-    H, W = R.H, R.W
+    H, W, U, Y0 = _ctx(R, s)
     f = np.full((H, W, 3), _bgr(BLACK), np.uint8)
     rec = s.get("luces", LUCES)
     q = rec[i % len(rec)]
-    cx, cy = int(s.get("x", .5) * W), int(s.get("y", .5) * H)
+    cx, cy = int(s.get("x", .5) * W), int(Y0 + s.get("y", .5) * U)
     pal = s.get("paleta")                           # p. ej. ["#ff7a1a", "#ffb060", "#ffffff"] para la versión de marca
     if q:
         c = pal[i % len(pal)] if pal else q["c"]
         e = pal[(i + 1) % len(pal)] if pal else q.get("e", q["c"])
         L = np.zeros((H // 2, W // 2, 3), np.uint8)
         if "halo" in q:
-            cv2.circle(L, (cx // 2, cy // 2), int(q["halo"] * H / 2), _bgr(c), -1, cv2.LINE_AA)
-            L = cv2.GaussianBlur(L, (0, 0), H * .02)
+            cv2.circle(L, (cx // 2, cy // 2), int(q["halo"] * U / 2), _bgr(c), -1, cv2.LINE_AA)
+            L = cv2.GaussianBlur(L, (0, 0), U * .02)
         else:
             if q.get("lleno"):
                 L[:] = _bgr(pal[(i + 2) % len(pal)] if pal else q["lleno"])
-                cv2.circle(L, (cx // 2, cy // 2), int(.3 * H / 2), (0, 0, 0), -1, cv2.LINE_AA)
-            far = W
+                cv2.circle(L, (cx // 2, cy // 2), int(.3 * U / 2), (0, 0, 0), -1, cv2.LINE_AA)
+            far = max(W, H)
             for ab, col in ((q["ab"], e), (q["ab"] * .72, c)):
                 a0, a1 = math.radians(q["ang"] - ab / 2), math.radians(q["ang"] + ab / 2)
                 n = 12
                 pts = [[cx / 2, cy / 2]] + [[cx / 2 + far * math.cos(a0 + (a1 - a0) * j / n), cy / 2 + far * math.sin(a0 + (a1 - a0) * j / n)] for j in range(n + 1)]
                 cv2.fillPoly(L, [np.array(pts, np.int32)], _bgr(col), cv2.LINE_AA)
-            L = cv2.GaussianBlur(L, (0, 0), H * .018)
+            L = cv2.GaussianBlur(L, (0, 0), U * .018)
             m = np.full((H // 2, W // 2), 255, np.uint8)       # disco negro alrededor del punto (borde suave)
-            cv2.circle(m, (cx // 2 + int(.02 * W * math.cos(math.radians(q["ang"] + 180))), cy // 2), int(q.get("rin", .1) * H / 2), 0, -1, cv2.LINE_AA)
-            m = cv2.GaussianBlur(m, (0, 0), H * .012)
+            cv2.circle(m, (cx // 2 + int(.02 * W * math.cos(math.radians(q["ang"] + 180))), cy // 2), int(q.get("rin", .1) * U / 2), 0, -1, cv2.LINE_AA)
+            m = cv2.GaussianBlur(m, (0, 0), U * .012)
             L = cv2.multiply(L, cv2.merge([m] * 3), scale=1 / 255.0)
         rng = np.random.default_rng(i + 11)                    # rayas horizontales de video: filas desplazadas y atenuadas
         for y in rng.integers(0, H // 2 - 4, 46):
             hgt = int(rng.integers(1, 4))
             L[y:y + hgt] = cv2.convertScaleAbs(L[y:y + hgt], alpha=float(rng.uniform(.55, 1.0)))
         f = cv2.add(f, cv2.resize(L, (W, H), interpolation=cv2.INTER_LINEAR))
-    r = int(s.get("r", .058) * H * (1 + .06 * math.sin(i * 2.1)))
+    r = int(s.get("r", .058) * U * (1 + .06 * math.sin(i * 2.1)))
     m = np.zeros((H, W), np.uint8)
     cv2.circle(m, (cx, cy), r, 255, -1, cv2.LINE_AA)
-    _glow(f, m, .02 * H, .35)
+    _glow(f, m, .02 * U, .35)
     cv2.circle(f, (cx, cy), r, (246, 246, 246), -1, cv2.LINE_AA)
     _textos(f, s, i)
     return f
 
 def vo_contador(R, s, i, k):
     """Cifra grande con resplandor: entra con pop (0.62→0.8→1), el símbolo cicla por cuadro, una pelota llega desde la izquierda."""
-    H, W = R.H, R.W
+    H, W, U, Y0 = _ctx(R, s)
     f = np.full((H, W, 3), _bgr(BLACK), np.uint8)
     for gx in (.17, .44, .705, .97):                # retícula tenue
         cv2.line(f, (int(gx * W), 0), (int(gx * W), H), (26, 26, 26), 1)
@@ -566,25 +599,27 @@ def vo_contador(R, s, i, k):
     if b and i >= b["start"]:
         x, y = _key(b["path"], i - b["start"])
         m = np.zeros((H, W), np.uint8)
-        cv2.circle(m, (int(x * W), int(y * H)), int(.047 * H), 255, -1, cv2.LINE_AA)
-        _glow(f, m, .012 * H, .3, _bgr(b["color"]))
-        cv2.circle(f, (int(x * W), int(y * H)), int(.047 * H), _bgr(b["color"]), -1, cv2.LINE_AA)
+        cv2.circle(m, (int(x * W), int(Y0 + y * U)), int(.047 * U), 255, -1, cv2.LINE_AA)
+        _glow(f, m, .012 * U, .3, _bgr(b["color"]))
+        cv2.circle(f, (int(x * W), int(Y0 + y * U)), int(.047 * U), _bgr(b["color"]), -1, cv2.LINE_AA)
     _textos(f, s, i)
     return f
 
 def vo_titular(R, s, i, k):
     """Genérica: bg + objeto opcional {"tipo": "foco"|"camara"|"celular", "path": [[cuadro, x, y, rot], ...], "h"} + textos.
     `dim`: [inicio, dur, hasta] atenúa todo (fundido del final). `cam_keys`: estados de la cámara plana [[cuadro, flash]]."""
-    H, W = R.H, R.W
-    f = fondo(H, W, s.get("bg", "#f0f0f0"))
+    H, W, U, Y0 = _ctx(R, s)
+    f = fondo(H, W, _foco_spec(s.get("bg", "#f0f0f0"), U, Y0, H))
     if s.get("piso"):                                # banda de piso un poco más oscura (plano de la cámara sobre claro)
-        y = int(s["piso"] * H)
+        y = int(Y0 + s["piso"] * U)
         f[y:] = cv2.subtract(f[y:], (12, 12, 12, 0))
     _textos(f, s, i, "detras")
     o = s.get("obj")
     if o:
         x, y, rot = _key(o.get("path", [[0, .8, .75, 0]]), i)
-        h = o.get("h", .2) * H
+        h = o.get("h", .2) * U
+        if Y0 or U != H:
+            y = (Y0 + y * U) / H
         if o["tipo"] == "foco":
             foco(f, x * W, y * H, h, rot, o.get("acento", "#f2c230"))
         elif o["tipo"] == "camara":
@@ -629,26 +664,26 @@ def vo_rollo(R, s, i, k):
     """Rollo que cae (0-4), rebota y se mece; la tira sube; texto a máquina con bloques amarillos dentro de un fotograma negro;
     `desliza` [inicio, fin, x0, x1] corre el rollo; `mas` = cifras «+$0.25» que aparecen; `pausa` = cuadro en que todo se congela
     al 15 % de brillo y entra el ícono de pausa (pop 0.72→0.9→1)."""
-    H, W = R.H, R.W
+    H, W, U, Y0 = _ctx(R, s)
     ps = s.get("pausa")
     j = min(i, ps - 1) if ps is not None else i
     f = fondo(H, W, s.get("bg", {"grad": ["#cfccd0", "#b2b1b4", "#dcdcdc"]}))
     ac = s.get("acento", "#e9e032")
-    cw, ch, sw = .40 * H, .27 * H, .33 * H
+    cw, ch, sw = .40 * U, .27 * U, .33 * U
     yk = s.get("caida", [[0, -.16, -24], [1, .02, -18], [2, .45, -12], [3, .72, 6], [4, .845, 0], [5, .86, -3], [6, .855, 4], [7, .855, 3], [8, .855, -2], [10, .855, 2], [13, .855, -1], [16, .855, 0]])
     cyf, rot = _key(yk, j)
     dz = s.get("desliza", [21, 24, .5, .79])
     cxf = dz[2] + (dz[3] - dz[2]) * min(1, max(0, (j - dz[0]) / float(dz[1] - dz[0])))
     sway = rot + (3.5 * math.sin(j * .8) * math.exp(-max(0, j - 8) / 14.0) if j > 4 else 0)
-    cx, cy = cxf * W, cyf * H
+    cx, cy = cxf * W, cyf * U + Y0 * min(1.0, max(0.0, (cyf + .16) / 1.005))   # cae desde fuera del cuadro
     L = np.zeros((H, W, 4), np.uint8)                 # capa del rollo (se rota entera alrededor de la base)
     top = cy - ch / 2
     if j >= 1:                                        # tira hacia arriba, con scroll
-        period = int(.32 * H)
+        period = int(.32 * U)
         st = _tira(int(sw), period * 12, period, ac)
-        off = float(_key(s.get("scroll", [[0, 0], [20, 0], [23, .23], [34, .49], [40, .57], [43, .58]]), j)[0]) * H
+        off = float(_key(s.get("scroll", [[0, 0], [20, 0], [23, .23], [34, .49], [40, .57], [43, .58]]), j)[0]) * U
         y1 = int(top + ch * .08)
-        y0 = max(0, int(y1 - min(H * 1.2, (j - .5) * .45 * H)))
+        y0 = max(0, int(y1 - min(Y0 + U * 1.2, (j - .5) * .45 * (U + Y0))))
         src0 = int(period * 4.9 + off - (y1 - y0)) % (period * 3) + period * 3
         seg = st[src0:src0 + (y1 - y0)]
         x0 = int(cx - sw / 2)
@@ -659,8 +694,8 @@ def vo_rollo(R, s, i, k):
         tx = s.get("maquina")                         # texto a máquina dentro del fotograma negro
         if tx and j >= tx["start"]:
             n = (j - tx["start"]) * tx.get("cps", 1.6)
-            px = int(tx.get("size", .034) * H)
-            ty = y1 - H * tx.get("alto", .17) - off
+            px = int(tx.get("size", .034) * U)
+            ty = y1 - U * tx.get("alto", .17) - off
             lines = tx["text"].split("\n")
             cnt = 0
             for li, ln in enumerate(lines):
@@ -692,7 +727,7 @@ def vo_rollo(R, s, i, k):
         M = cv2.getRotationMatrix2D((cx, y1), sway, 1)
         L = cv2.warpAffine(L, M, (W, H), flags=cv2.INTER_LINEAR)
     if j >= 3:
-        _sombra(f, x0 - cw * .02, y1 - ch * .04, x1, y1 + ch * .06, .4, H * .012)
+        _sombra(f, x0 - cw * .02, y1 - ch * .04, x1, y1 + ch * .06, .4, U * .012)
     _paste(f, L, 0, 0)
     for n, st0 in enumerate(s.get("mas", {}).get("ev", [])):   # «+$0.25»: entra en 3 cuadros, sube despacio; la anterior se apaga
         mm = s["mas"]
@@ -707,27 +742,27 @@ def vo_rollo(R, s, i, k):
     if ps is not None and i >= ps:
         f = cv2.convertScaleAbs(f, alpha=.11, beta=12)
         sc = (.72, .9, 1.0)[min(i - ps, 2)]
-        bw, bh, gap = .055 * W * sc, .32 * H * sc, .04 * W * sc
+        bw, bh, gap = .055 * W * sc, .32 * U * sc, .04 * W * sc
         for sx in (-1, 1):
             xc = W * .5 + sx * (gap + bw) / 2
-            cv2.rectangle(f, (int(xc - bw / 2), int(H * .5 - bh / 2)), (int(xc + bw / 2), int(H * .5 + bh / 2)), _bgr(s.get("pausa_color", "#f4f4f4")), -1)
+            cv2.rectangle(f, (int(xc - bw / 2), int(Y0 + U * .5 - bh / 2)), (int(xc + bw / 2), int(Y0 + U * .5 + bh / 2)), _bgr(s.get("pausa_color", "#f4f4f4")), -1)
     return f
 
 def vo_camara(R, s, i, k):
     """Sobre negro: 0-4 la cámara gira hasta quedar de frente, 3-10 imprime la foto, `flash` [inicio, dur] dispara,
     desde `blur` todo se desenfoca y entran los textos con resplandor. Último cuadro: destello a gris claro."""
-    H, W = R.H, R.W
-    f = fondo(H, W, s.get("bg", {"foco": ["#2c2c2e", "#101010"], "cx": .5, "cy": .62, "r": .62}))
+    H, W, U, Y0 = _ctx(R, s)
+    f = fondo(H, W, _foco_spec(s.get("bg", {"foco": ["#2c2c2e", "#101010"], "cx": .5, "cy": .62, "r": .62}), U, Y0, H))
     xs = (.5, .28, .6, .86)[i] if i < 4 else 1.0
     luz = (.3, .35, .65, .9)[i] if i < 4 else 1.0
     fl0, fld = s.get("flash", [20, 3])
     fl = (0.7, 1, 1)[min(i - fl0, 2)] if fl0 <= i < fl0 + fld else 0
     bl = s.get("blur", 23)
-    h = s.get("h", .56) * H * (1 + .0025 * min(i, bl))
+    h = s.get("h", .56) * U * (1 + .0025 * min(i, bl))
     ej = min(1, max(0, (i - 3) / 7.0))
-    camara(f, s.get("x", .5) * W, s.get("y", .5) * H, h, flash=fl, eject=ej, xs=xs, luz=luz, rot=-7 if i == fl0 + fld - 1 else 0, acento=s.get("acento", "#c0392b"))
+    camara(f, s.get("x", .5) * W, Y0 + s.get("y", .5) * U, h, flash=fl, eject=ej, xs=xs, luz=luz, rot=-7 if i == fl0 + fld - 1 else 0, acento=s.get("acento", "#c0392b"))
     if i >= bl:
-        f = cv2.GaussianBlur(f, (0, 0), .011 * H)
+        f = cv2.GaussianBlur(f, (0, 0), .011 * U)
         f = cv2.convertScaleAbs(f, alpha=.82, beta=6)
     _textos(f, s, i)
     if i == s["dur"] - 1 and s.get("destello", True):
@@ -737,14 +772,14 @@ def vo_camara(R, s, i, k):
 def vo_mesa(R, s, i, k):
     """Fotos impresas que caen una tras otra sobre la mesa (cada una entra grande y girada y se asienta en 2 cuadros);
     desde `corte` el plano cambia a una vista inclinada cercana con desenfoque de profundidad."""
-    H, W = R.H, R.W
+    H, W, U, Y0 = _ctx(R, s)
     key = ("mesa", H, W)
     if key not in _bgc:
         rng = np.random.default_rng(2)
         t = np.zeros((H, W, 3), np.uint8)
-        for y in range(0, H, int(H * .09)):
+        for y in range(0, H, int(U * .09)):
             c = np.array(_bgr("#746a55"), np.float32) * rng.uniform(.8, 1.08)
-            t[y:y + int(H * .09)] = np.clip(c, 0, 255)
+            t[y:y + int(U * .09)] = np.clip(c, 0, 255)
             cv2.line(t, (0, y), (W, y), (40, 52, 60), 2)
         n = rng.normal(0, 7, (H // 4, W)).astype(np.float32)
         t = np.clip(t.astype(np.float32) + cv2.resize(n, (W, H))[..., None], 0, 255).astype(np.uint8)
@@ -752,7 +787,7 @@ def vo_mesa(R, s, i, k):
     f = _bgc[key].copy()
     fotos = s.get("fotos", [{"f": 0, "x": .5, "y": .46, "rz": -3, "kind": 2}, {"f": 2, "x": .21, "y": .3, "rz": 12, "kind": 3},
                             {"f": 6, "x": .84, "y": .16, "rz": -16, "kind": 4}, {"f": 7, "x": .82, "y": .86, "rz": -9, "kind": 5}, {"f": 10, "x": .16, "y": .84, "rz": 6, "kind": 6}])
-    S = int(s.get("lado", .40) * H)
+    S = int(s.get("lado", .40) * U)
     for n, p in enumerate(fotos):
         a0 = i - p["f"]
         if a0 < 0:
@@ -778,7 +813,7 @@ def vo_mesa(R, s, i, k):
         src = np.float32([[0, 0], [W, 0], [W, H], [0, H]])
         dst = np.float32([[-W * .25 * z, -H * .1 * z + H * .32], [W * (1 + .1) * z * .62, -H * .38 * z + H * .32], [W * 1.25 * z * .62, H * .52 * z], [-W * .5 * z, H * .78 * z]])
         f = cv2.warpPerspective(f, cv2.getPerspectiveTransform(src, dst), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-        b = cv2.GaussianBlur(f, (0, 0), .012 * H)
+        b = cv2.GaussianBlur(f, (0, 0), .012 * U)
         m = np.zeros((H, W), np.uint8); m[:int(H * .42)] = 255
         m = cv2.GaussianBlur(m, (0, 0), H * .08)
         m3 = cv2.merge([m] * 3)
@@ -789,9 +824,9 @@ def vo_mesa(R, s, i, k):
 def vo_estela(R, s, i, k):
     """Pila de fotos que se duplica en diagonal: cada copia nueva entra DETRÁS, desplazada (dx, dy). `ev` = cuadro de cada copia.
     `base` = [[cuadro, x, y]] posición (escalonada) de la primera foto. `retira` = cuadro desde el que se quitan de atrás hacia delante."""
-    H, W = R.H, R.W
+    H, W, U, Y0 = _ctx(R, s)
     f = np.full((H, W, 3), _bgr(BLACK), np.uint8)
-    S = int(s.get("lado", .256) * H)
+    S = int(s.get("lado", .256) * U)
     ev = s.get("ev", [1, 3, 7, 10, 13, 15, 17, 19, 22, 24, 26])
     bx, by = _key(s.get("base", [[0, .336, .37], [6, .34, .47], [24, .34, .36]]), i, snap=True)
     dx, dy = s.get("dx", .077), s.get("dy", -.058)
@@ -804,7 +839,7 @@ def vo_estela(R, s, i, k):
         if c % 2 == 1 and s.get("kind2") is None:
             im = im.copy(); im[..., :3] = np.roll(im[..., :3], S // 5, 1)
             cv2.rectangle(im, (0, 0), (S - 1, S - 1), (255, 255, 255, 255), max(2, S // 90))
-        _paste(f, im, (bx + dx * c) * W, (by + dy * c) * H)
+        _paste(f, im, (bx + dx * c) * W, Y0 + (by + dy * c) * U)
     for t in s.get("textos", []):
         t2 = dict(t)
         if t.get("sigue"):                             # el texto acompaña a la foto base
@@ -815,24 +850,28 @@ def vo_estela(R, s, i, k):
 def vo_brazo(R, s, i, k):
     """Brazo en nube de puntos que entra desde arriba a la derecha (0-3) y baja la mano; celular acostado que se desliza (3-7);
     `chispa` = cuadro del toque: chispa → bola → hongo → llama. Textos encima. `dim` atenúa al final."""
-    H, W = R.H, R.W
+    H, W, U, Y0 = _ctx(R, s)
     f = np.full((H, W, 3), _bgr(BLACK), np.uint8)
-    g = _brazo_gris(H, W)
+    if U == H and W <= int(H * ASP) + 2:             # nativo
+        g = _brazo_gris(H, W)
+    else:                                            # vertical: hombro desde el borde de arriba; 16:9: caja 1.248 a la derecha
+        Wv = min(W, int(U * ASP))
+        g = _brazo_gris(H, W, U, Y0, W - Wv, Wv)
     ox, oy = ((.42, -.46), (.3, -.34), (.16, -.2), (.05, -.06))[i] if i < 4 else (0, .03 * min(1, (i - 4) / 8.0))
-    M = np.float32([[1, 0, ox * W], [0, 1, oy * H]])
+    M = np.float32([[1, 0, ox * W], [0, 1, oy * (H if oy < 0 else U)]])
     d = puntos(cv2.warpAffine(g, M, (W, H)), 31 + i, cell=s.get("celda", 3), gamma=s.get("gamma", 1.25))
     f = cv2.max(f, cv2.merge([d, d, d]))
     px0 = .03 + min(0, (i - 7) * .05)                 # celular acostado (paralelogramo claro) abajo a la izquierda
     if i >= 3:
-        y = .93 * H
-        pts = np.array([[(px0 + .02) * W, y - .012 * H], [(px0 + .165) * W, y - .012 * H], [(px0 + .15) * W, y + .012 * H], [px0 * W, y + .012 * H]], np.int32)
+        y = Y0 + .93 * U
+        pts = np.array([[(px0 + .02) * W, y - .012 * U], [(px0 + .165) * W, y - .012 * U], [(px0 + .15) * W, y + .012 * U], [px0 * W, y + .012 * U]], np.int32)
         cv2.fillPoly(f, [pts], (236, 236, 236), cv2.LINE_AA)
-        cv2.circle(f, (int((px0 + .045) * W), int(y - .003 * H)), int(.006 * H), (60, 60, 60), -1, cv2.LINE_AA)
+        cv2.circle(f, (int((px0 + .045) * W), int(y - .003 * U)), int(.006 * U), (60, 60, 60), -1, cv2.LINE_AA)
     ch = s.get("chispa", 12)
     if i >= ch:
         a = i - ch
         fase = a / 6.0 if a < 6 else 1 + (a - 6) / 9.0 if a < 15 else 2.5
-        fuego(f, (px0 + .085) * W, .925 * H, s.get("fuego_h", .27) * H * (1 if a >= 15 else .8), fase, i)
+        fuego(f, (px0 + .085) * W, Y0 + .925 * U, s.get("fuego_h", .27) * U * (1 if a >= 15 else .8), fase, i)
     _textos(f, s, i)
     if s.get("dim"):
         dd = s["dim"]
@@ -872,6 +911,9 @@ def vo_acabado(frame, p, i, s, R):
 
 SHOTS = {"vo_celular": vo_celular, "vo_luz": vo_luz, "vo_contador": vo_contador, "vo_titular": vo_titular, "vo_rollo": vo_rollo,
          "vo_camara": vo_camara, "vo_mesa": vo_mesa, "vo_estela": vo_estela, "vo_brazo": vo_brazo}
-GFX = {"vo_bloque": lambda frame, g, lf, W, H, seed, R: bloque(frame, g, lf)}
+def _gfx_bloque(frame, g, lf, W, H, seed, R):
+    _CTX[:] = list(_lienzo(W, H)) + [H]
+    bloque(frame, g, lf)
+GFX = {"vo_bloque": _gfx_bloque}
 TRANS = {"vo_cortina": vo_cortina}
 POST = {"vo_acabado": vo_acabado}

@@ -1,6 +1,6 @@
 ---
 name: animacion-papel-rojo-negro
-description: Úsala para animar por código un explicativo dibujado sobre papel arrugado en solo rojo y negro: líneas de pincel que se trazan solas, letra a mano en stop-motion, columna de texto apilado, recortes negros animados por pasos, rojo pleno, tiza sobre negro y luz que se mueve sobre el papel.
+description: Úsala para animar por código un explicativo dibujado sobre papel arrugado en solo rojo y negro: líneas de pincel que se trazan solas, letra a mano en stop-motion, columna de texto apilado, recortes negros animados por pasos, rojo pleno, tiza sobre negro y luz que se mueve sobre el papel; en 4:3, 16:9 o 9:16.
 ---
 
 # Animación «papel rojo y negro»
@@ -22,7 +22,7 @@ No se usa material externo. Mediciones completas en `references/analisis.md`; un
 9. **Etiquetas chicas:** sans negrita, mayúscula ≈ 0.02 del alto (`size` 0.03), dentro o al lado del diagrama, 3–9 cuadros después del corte.
 10. **Título:** negro rojizo `#1c0608`, a todo lo ancho (0.02–0.98), centro y 0.075, entra palabra por palabra con 5 cuadros de separación.
 11. **Ritmo de montaje:** plano mediano 0.77 s (media 1.15 s). Diagramas 0.73–1.07 s cada uno; recorte sobre rojo 0.27 s; nada dura más de 3.2 s salvo un diagrama que se va completando (hasta 6.9 s). Todos los cortes son secos.
-12. **Formato:** 1440×1080 (4:3) a 30 fps. Para vertical usa `"w":1080,"h":1920` y reduce `ancho` de las palabras a ≤ 0.9.
+12. **Formato:** medido en 1440×1080 (4:3) a 30 fps; también sale en 16:9 y 9:16 (ver «Formatos: 16:9 y 9:16»).
 
 ## Técnicas → capa del plugin
 
@@ -80,3 +80,12 @@ Unidades: x = fracción del ancho; y y tamaños = fracción del alto; `f0`/`f1` 
 - La mano real y el plumón filmado del reel se sustituyen por siluetas generadas (`sombra_mano`, `plumon`).
 - No están hechas la ventana de navegador con diagrama de flujo, el boceto a lápiz ni los andamios; `references/escenas.md` §14 dice cómo armarlas con las capas existentes.
 - Los fragmentos de la letra son pedazos por ruido, no trazos parciales reales.
+
+## Formatos: 16:9 y 9:16
+
+- `python3 build_edl.py [--ailab] --formato 4:3|16:9|9:16` → `edl.json` (4:3, nativo, sin argumento), `edl_169.json` (1920×1080) o `edl_916.json` (1080×1920); con `--ailab`: `edl_ailab.json`, `edl_ailab_169.json`, `edl_ailab_916.json`. En un EDL propio basta `"w"`/`"h"` o `"formato"`.
+- **Lienzo de diseño.** Cada escena se maqueta siempre en un lienzo 4:3 (x = fracción de su ancho; y y tamaños = fracción de su alto) que el plugin coloca dentro del cuadro: en 16:9 a todo el alto y centrado (1440×1080 dentro de 1920×1080); en 9:16 y 1:1 a todo el ancho y centrado en el área segura (1080×810 con centro en y 0.445). El papel, la luz, el grano, el borde y el patrón llenan el cuadro entero, y lo que se sale del lienzo (macros, líneas a sangre, el recorte que entra desde arriba) se dibuja hasta el borde real.
+- `"lienzo": {"s": 1.1, "x": 0.5, "y": 0.44}` en la escena lo agranda o lo mueve. En 9:16 el ejemplo usa s 1.1 en las palabras de marcador y la proporción áurea, 1.25 en la rueda y 1.06 en la tabla; no pases de 1.1 si hay texto con `ancho` ≥ 0.8 o anclado a x < 0.2.
+- **16:9**: no se cambia nada del EDL 4:3; quedan 240 px de papel libre a cada lado y los títulos con `ancho` 0.96 ocupan 72 % del ancho.
+- **9:16, lo que sí se rehace** (ramas `V` de `build_edl.py`): la retícula se redibuja como `poli` con líneas de −1.1 a +1.35 (llegan arriba y abajo del cuadro) y la columna crece (`size` 0.182, `pitch` 0.172, x 0.475) a la derecha de la línea vertical; el recorte negro sube a `s` 0.8 / 0.66; la frase larga sobre el patrón va en dos renglones (`ancho` 0.86, y 0.44 y 0.56) con `hueco_alto` 0.15; las palabras rojas chicas se meten a x 0.20 y 0.775.
+- En 9:16 una etiqueta de `size` 0.03 mide 24 px de alto: no bajes de 0.03 (0.038 en tablas).

@@ -66,11 +66,21 @@ Reglas: 2.8–3.2 palabras por segundo; frases de 3–9 palabras (una frase = un
 
 Reglas de rotación: nunca el mismo layout en dos frases seguidas, salvo `diagonal`, que hace de estribillo cada 3–5 frases. Alterna fondo oscuro y claro al menos cada 4 escenas. Las ráfagas (cambio de foto cada 4–5 cuadros) van en los listados, no en la tesis.
 
-## Formatos
+## Formatos: 9:16 y 16:9
+
+Se elige con `lienzo.formato` o con `--formato` (manda sobre el JSON y descarta su `w`/`h`):
+
+```bash
+python <skill>/plantillas/ensayo.py proyecto.json -o mudo.mp4 --formato 16:9
+```
 
 - **`4:3_en_9:16`** (por defecto, igual que la referencia): escenario de 1080×810 centrado en 1080×1920 con barras negras; en las barras cabe una nota chica (`barras.arriba`, p. ej. «post 3/10»). Se ve como «pantalla dentro del teléfono».
 - **`9:16`** nativo: los mismos layouts se reacomodan en vertical (imagen arriba y texto abajo, círculo arriba, estampilla arriba con el conector hacia el texto).
+- **`16:9`** nativo (1920×1080): los layouts horizontales a todo el cuadro (imagen a la izquierda y texto a la derecha, tarjeta al centro, estampilla con conector lateral). Los tamaños se miden contra el lado corto, así la letra es la misma que en 4:3.
+- **`4:3_en_16:9`** (1920×1080): el escenario 4:3 de 1440×1080 centrado con barras a los lados; sin notas en las barras.
 - **`4:3`** nativo (1440×1080) para YouTube o carrusel horizontal.
+
+`voz_vertical` también funciona en 16:9 (subtítulo en `y_sub` 0.80 y clave gótica al centro), pero pide planos horizontales. En 9:16 nativo deja el texto fuera del 13 % superior y del 24 % inferior; en `4:3_en_9:16` el escenario ya cae dentro de la zona libre.
 
 ## Layouts (`layout` de cada escena)
 
@@ -122,7 +132,7 @@ python <skill>/plantillas/ensayo.py proyecto.json --marcas marcas.json          
 python <skill>/plantillas/ensayo.py proyecto.json -o mudo.mp4                                     # ~1.5 s de render por s de video en 2 núcleos
 python <skill>/scripts/sonido.py marcas.json -o musica.wav --dur <dur> --revelacion <t> --cola <t_final> [--tics]
 python <skill>/scripts/mezcla.py mudo.mp4 musica.wav -o final.mp4 --voz voz.wav
-python <skill>/scripts/qa.py final.mp4 --cuadricula cuadricula.jpg        # --res 1440x1080 si es 4:3 nativo
+python <skill>/scripts/qa.py final.mp4 --cuadricula cuadricula.jpg        # --res 1440x1080 si es 4:3 nativo; 1920x1080 si es 16:9 o 4:3_en_16:9
 ```
 
 Presets en `plantillas/ejemplos/`: `01_ensayo_4x3_en_9x16`, `02_ensayo_9x16_nativo`, `03_ensayo_4x3_nativo` (el mismo ensayo de prueba, 19 escenas), `04_voz_vertical` (F9-02/03), `05_escalonado_negro` (F2-03). Si falta una imagen, el motor dibuja un marcador con su nombre para que puedas maquetar antes de tener el material. Producto o logo de marcador: `scripts/producto_generico.py`. Esquema completo en [`referencias/esquema.md`](referencias/esquema.md).

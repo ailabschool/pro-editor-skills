@@ -25,6 +25,14 @@
       0.92,
       0.6
      ],
+     "horizontal": {
+      "caja": [
+       0.24,
+       0.1,
+       0.52,
+       0.8
+      ]
+     },
      "fuente": "condensada",
      "tam": 0.15,
      "espacio": 0.22,

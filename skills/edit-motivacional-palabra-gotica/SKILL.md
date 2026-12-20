@@ -1,6 +1,6 @@
 ---
 name: edit-motivacional-palabra-gotica
-description: Úsala para editar por código un edit motivacional vertical de planos oscuros de 0.3–1.5 s con subtítulo de frase en sans negrita y una palabra clave GIGANTE en letra gótica blanca que entra por corte, con fugas de luz a blanco, barras de falla, umbral con grano y libro resaltado.
+description: Úsala para editar por código un edit motivacional (9:16 o 16:9) de planos oscuros de 0.3–1.5 s con subtítulo de frase en sans negrita y una palabra clave GIGANTE en letra gótica blanca que entra por corte, con fugas de luz a blanco, barras de falla, umbral con grano y libro resaltado.
 ---
 
 # Edit motivacional con palabra gótica
@@ -79,6 +79,24 @@ imagen para que no toquen el texto.
 5. **Stills**: `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 446 f.png`. Revisa los cuadros
    de cada palabra gótica, una fuga, la falla y el libro. Ajusta `fx.gain` de cada plano hasta su luminancia.
 6. **Render**: `python3 ../../kit/proedit.py edl.json salida.mp4` (≈4 cuadros por segundo en 2 núcleos).
+
+## Formatos: 16:9 y 9:16
+
+El estilo se midió en vertical (1080×1920) y ese camino no cambia. Para horizontal pon `"w": 1920, "h": 1080` (o
+`"formato": "16:9"`) en el EDL, o corre `python3 build_edl.py [--ailab] --formato 16:9` (escribe `edl_169.json` /
+`edl_ailab_169.json`; sin argumento o con `--formato 9:16` sale el nativo).
+
+- **Unidad de tamaños**: en vertical es el alto; en 16:9 y 1:1 es `lado corto × 16/9`. Así `mg_sub` (0.0305) mide los
+  mismos 58 px que en vertical (0.054 del alto en 1920×1080), igual que el texto del libro (48 px), la letra del CRT y
+  el `size` de `mg_gotica`.
+- **Subtítulo**: en 16:9 baja a y = 0.80 (en vertical 0.747, dentro del área segura) y se parte a 0.64 del ancho
+  (1229 px): frases de hasta ~40 caracteres caben en un renglón.
+- **Palabra gótica**: `"w"` sigue siendo fracción del ancho (la palabra llena el cuadro), pero en 16:9 el bloque se
+  limita a 0.94 del ancho y a `"maxh"` del alto (0.8 por defecto): una frase de 3–4 renglones ya no se sale.
+  Cierre del ejemplo 16:9: 4 renglones con `maxh` 0.84; versión AI Lab con 3 renglones en y 0.41 (`maxh` 0.56) y CTA en y 0.83.
+- **Líder de película** (`mg_fuga`): conserva su proporción (0.81 de ancho por alto) en vez de estirarse.
+- Fugas, barras, estática, umbral, parpadeo y marco se miden en fracciones del cuadro y sirven igual en los dos.
+- El material: en 16:9 usa los clips apaisados sin recortar; en 9:16 el motor los recorta al centro.
 
 ## QA
 

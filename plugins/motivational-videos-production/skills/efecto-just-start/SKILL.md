@@ -69,7 +69,7 @@ Variantes de estructura:
 
 ## Parámetros
 
-- **Duración**: 11–14 s (12.4 s por defecto). Formato 1080×1920, 30 fps.
+- **Duración**: 11–14 s (12.4 s por defecto). Formato 1080×1920 (o 1920×1080 con `--formato 16:9`), 30 fps.
 - **Cámara**: inmóvil. Si el clip se mueve, estabilízalo antes; el efecto se rompe con paneos.
 - **Encuadre**: sujeto pequeño o medio (20–35% de la altura) en un tercio; el texto vive en
   la zona lisa a la altura del pecho del sujeto (`y_base` 0.50–0.60). El texto va **encima** del sujeto, no detrás.
@@ -173,6 +173,18 @@ En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está 
 python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
 ```
 
+## Formatos: 9:16 y 16:9
+
+Por defecto 1080×1920. Horizontal 1920×1080: `python3 scripts/render.py config.json --formato 16:9` (también `1:1`, `4:5` o `ANCHOxALTO`), o en el JSON `"formato": {"w": 1920, "h": 1080, ...}`. `--salida ruta.mp4` evita pisar la versión vertical; `--preview` rinde a la mitad (540×960 o 960×540).
+
+Qué cambia en horizontal:
+- **Texto:** `tam_rel_ancho` es fracción del **lado corto** (0.05 → 54 px en los dos formatos). La combinación más larga se centra sola y respeta 6 % de margen a cada lado; `y_base` 0.51–0.60 sirve igual.
+- **Plano:** `encuadre: "llenar"` recorta a 16:9 (elige un plano fijo ya horizontal y mueve `centro_x` si el sujeto queda cortado); `"banda"` 4:3 solo tiene sentido en vertical.
+- **Ventanas de la transición a silueta:** van en fracción del cuadro, así que la tira central (18 % del ancho) y los dos rectángulos se conservan; si quieres ventanas más cuadradas, define `silueta.ventanas` a mano.
+- **Material de prueba:** `python3 scripts/escena_demo.py demo_h.mp4 --w 1920 --h 1080` dibuja la misma escena centrada con el muro más ancho.
+
+En vertical el texto debe quedar entre 13 % y 76 % del alto (zona libre de Reels/TikTok); el `y_base` 0.6 del ejemplo lo cumple.
+
 ## Lista de verificación final
 
 - [ ] El texto está en el cuadro 0 y cada cambio cae en un pulso (revisa `_tiempos.json` y escucha los clics).
@@ -182,7 +194,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 - [ ] Respiro sin texto de ¾ de pulso; cola limpia de 4–5 s.
 - [ ] Texto legible en móvil: si se pierde sobre el fondo, oscurece la zona del fondo (no sombra).
 - [ ] Variante silueta: máscara sin huecos ni halo; ventanas de 5–7 cuadros; una en negativo.
-- [ ] `qa.py`: 1080×1920, 30 fps, −14 LUFS ±0.5, pico ≤ −1 dBTP, sin metadatos (sólo la marca del contenedor).
+- [ ] `qa.py`: 1080×1920 (o 1920×1080), 30 fps, −14 LUFS ±0.5, pico ≤ −1 dBTP, sin metadatos (sólo la marca del contenedor).
 
 ## Errores conocidos
 

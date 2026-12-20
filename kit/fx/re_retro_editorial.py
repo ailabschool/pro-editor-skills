@@ -100,10 +100,11 @@ def _paste(dst, rgba, x0, y0, alpha=1.0):
     dst[ya:yb, xa:xb] = ((roi * (255 - a) + src[..., :3].astype(np.uint16) * a) // 255).astype(np.uint8)
 
 # ----------------------------------------------------------------------------- fondos y textura
-def re_background(W, H, color="#000000", tex="vhs", guides=None, seed=0, line_color=None, guide_color="#96875a"):
+def re_background(W, H, color="#000000", tex="vhs", guides=None, seed=0, line_color=None, guide_color="#96875a", u=None):
     """Fondo plano + textura. tex: 'vhs' (48 líneas finas por alto, periodo H/48, 2.4 px a 1080), 'paper' (motas
     suaves, sin líneas), 'paint' (manchas de pintura), 'none'. guides: {'h':[y...], 'v':[x...]} líneas guía doradas."""
-    key = ("bg", W, H, color, tex, str(guides), seed, line_color, guide_color)
+    key = ("bg", W, H, color, tex, str(guides), seed, line_color, guide_color, u)
+    u = u or H                                               # unidad de las líneas (alto 4:3 de referencia)
     if key in _cache:
         return _cache[key]
     f = np.empty((H, W, 3), np.uint8); f[:] = _bgr(color)
@@ -123,8 +124,8 @@ def re_background(W, H, color="#000000", tex="vhs", guides=None, seed=0, line_co
             m = cv2.GaussianBlur((n2 > 150).astype(np.uint8) * 90, (0, 0), 12)
             f = (f.astype(np.uint16) * (255 - m[..., None]) // 255 + tint.astype(np.uint16) * m[..., None] // 255).astype(np.uint8)
     if tex == "vhs":
-        period = H / 48.0
-        th = max(1, int(round(H * 0.0022)))
+        period = u / 48.0
+        th = max(1, int(round(u * 0.0022)))
         if line_color is None:
             lc = (70, 70, 70) if lum < 40 else tuple(int(v * 0.55) for v in _bgr(color))
         else:
@@ -137,7 +138,7 @@ def re_background(W, H, color="#000000", tex="vhs", guides=None, seed=0, line_co
         f = cv2.addWeighted(ov, 0.85, f, 0.15, 0)
     g = guides or {}
     gc = _bgr(guide_color)
-    th = max(1, int(round(H * 0.0028)))
+    th = max(1, int(round(u * 0.0028)))
     ov = f.copy()
     for yy in g.get("h", []):
         cv2.line(ov, (0, int(yy * H)), (W, int(yy * H)), gc, th, cv2.LINE_AA)
@@ -165,10 +166,27 @@ def re_block(f, it, i, W, H, face):
     Cada palabra ocupa desde el inicio su lugar final (no hay reacomodo). `oval` y `brackets` se ajustan a la línea."""
     y = it["y"] * H
     boxes = []
+    kf = 1.0
+    if it.get("_lim"):                                       # fuera de 4:3: el renglón más ancho debe caber hasta el margen
+        x0l, x1l = it["_lim"]
+        al = it.get("align", "l")
+        for ln in it["lines"]:
+            ln = {"words": ln} if isinstance(ln, list) else ln
+            cap = ln.get("size", it.get("size", 0.045)) * H
+            tw = -cap * 0.42
+            for wd in ln["words"]:
+                st = wd[2] if len(wd) > 2 else {}
+                img, ox, oy = re_text(wd[0], cap * st.get("scale", 1.0), "#ffffff", st.get("italic", ln.get("italic", it.get("italic", False))),
+                                      face, tracking=it.get("tracking", 0.0), grain=0)
+                tw += img.shape[1] - 2 * ox + cap * 0.42
+            xa = it["x"] * W + ln.get("dx", 0) * W
+            disp = (x1l - xa) if al == "l" else (xa - x0l) if al == "r" else 2 * min(x1l - xa, xa - x0l)
+            if tw > disp > 0:
+                kf = min(kf, disp / tw)
     for ln in it["lines"]:
         if isinstance(ln, list):
             ln = {"words": ln}
-        cap = ln.get("size", it.get("size", 0.045)) * H
+        cap = ln.get("size", it.get("size", 0.045)) * H * kf
         col = ln.get("color", it.get("color", "#ffffff"))
         gap = ln.get("gap", it.get("gap", 0.27))
         ital = ln.get("italic", it.get("italic", False))
@@ -326,7 +344,7 @@ def re_pop_image(f, it, i, W, H, face, R=None):
     q = _rot_rect(cx, cy, ww, hh, it.get("rz", -3))
     M = cv2.getPerspectiveTransform(np.float32([[0, 0], [ww, 0], [ww, hh], [0, hh]]), q)
     x0, y0 = max(0, int(q[:, 0].min()) - 2), max(0, int(q[:, 1].min()) - 2)
-    x1, y1 = min(W, int(q[:, 0].max()) + 3), min(H, int(q[:, 1].max()) + 3)
+    x1, y1 = min(W, int(q[:, 0].max()) + 3), min(f.shape[0], int(q[:, 1].max()) + 3)
     if x1 <= x0 or y1 <= y0:
         return
     T = np.array([[1, 0, -x0], [0, 1, -y0], [0, 0, 1]], np.float64)
@@ -427,15 +445,16 @@ def re_cutout(f, it, i, W, H, face, R=None):
         return
     pp = it.get("paper")
     if pp:
-        key = ("paper", W, H, str(pp))
+        FH = f.shape[0]                                      # el papel dentado llega al pie del cuadro real
+        key = ("paper", W, FH, str(pp))
         if key not in _cache:
-            layer = re_background(W, H, pp.get("color", "#c98a2b"), "paint", None, 5).copy()
-            m = np.zeros((H, W), np.uint8)
+            layer = re_background(W, FH, pp.get("color", "#c98a2b"), "paint", None, 5).copy()
+            m = np.zeros((FH, W), np.uint8)
             pts = [[W, 0]]
-            n = 9
+            n = 9 if FH <= W else 15
             for k in range(n + 1):
-                pts.append([int((pp["x0"] + (0.05 if k % 2 else 0) + 0.015 * math.sin(k * 2.1)) * W), int(k * H / n)])
-            pts.append([W, H])
+                pts.append([int((pp["x0"] + (0.05 if k % 2 else 0) + 0.015 * math.sin(k * 2.1)) * W), int(k * FH / n)])
+            pts.append([W, FH])
             cv2.fillPoly(m, [np.array(pts, np.int32)], 255, cv2.LINE_AA)
             _cache[key] = np.dstack([layer, m])
         _paste(f, _cache[key], 0, 0)
@@ -502,7 +521,7 @@ def re_icons(f, it, i, W, H, face):
     pitch = it.get("pitch", 0.093) * H
     cx = it["x"] * W
     step = lf // it.get("every", 3)
-    n = int(H / pitch) + 3
+    n = int(f.shape[0] / pitch) + 3                         # la columna cubre el alto real del cuadro
     off = (lf * it.get("drift", 0.004) * H) % pitch
     grow = min(n, 2 + lf // 2)                              # entra de abajo hacia arriba
     for k in range(n):
@@ -556,7 +575,7 @@ def re_pop_tile(f, it, i, W, H, face):
         _cache[key] = cv2.copyMakeBorder(im, b, b, b, b, cv2.BORDER_CONSTANT, value=(235, 235, 235))
     im = _cache[key]
     x0, y0 = int(it["x"] * W - im.shape[1] / 2), int(it["y"] * H - im.shape[0] / 2)
-    f[max(0, y0):y0 + im.shape[0], max(0, x0):x0 + im.shape[1]] = im[max(0, -y0):, max(0, -x0):][:H - max(0, y0), :W - max(0, x0)]
+    f[max(0, y0):y0 + im.shape[0], max(0, x0):x0 + im.shape[1]] = im[max(0, -y0):, max(0, -x0):][:f.shape[0] - max(0, y0), :W - max(0, x0)]
 
 def re_parens(f, it, i, W, H, face):
     """Paréntesis finos a los lados del bloque central: x0, x1 (de W), y (de H), h (de H); se abren `open` por cuadro."""
@@ -608,19 +627,69 @@ ITEMS = {"block": re_block, "link": re_link, "oval": re_oval, "brackets": re_bra
          "cutout": re_cutout, "icons": re_icons, "pop_tile": re_pop_tile, "parens": re_parens, "disc": re_disc, "brand": re_brand}
 _NEEDS_R = {"pop_image", "circle", "dots_image", "cutout"}
 
+# ----------------------------------------------------------------------------- otros formatos (16:9, 9:16, 1:1)
+# El estilo se midió en 4:3 (1440x1080): x = fracción del ancho, y = fracción del alto, tamaños = fracción del alto.
+# Fuera de 4:3 las piezas reciben como «alto» una unidad de referencia y su y ya convertida, así ninguna se deforma:
+#   16:9  misma unidad (el alto); las fotos conservan su proporción 4:3 (ancho medido sobre alto x 4/3).
+#   9:16  texto sobre el lado corto (misma altura de letra en px que en 4:3); fotos, círculos e ilustraciones sobre
+#         ancho x 3/4 (mismo tamaño relativo al ancho); x, y se llevan al área segura (y 0.10–0.82, x 0.035–0.965).
+_TEXTO = ("block", "link", "oval", "brackets", "sparkle", "brand", "parens")
+
+def _formato(W, H, s):
+    r = W / float(H)
+    if 1.25 <= r <= 1.45 or s.get("ajusta") is False:
+        return None
+    if r > 1.45:
+        return {"ut": H, "ug": H, "wr": H * 4 / 3.0, "hr": H, "fx": lambda v: v, "fy": lambda v: v, "lim": (.03 * W, .97 * W)}
+    a = PE.area_segura(W, H)
+    y0, y1 = (a[1] - .03, a[3] + .06) if r < .85 else (0.0, 1.0)
+    return {"ut": min(W, H), "ug": W * .75, "wr": W, "hr": W * .75, "fx": lambda v: .035 + .93 * v,
+            "fy": lambda v: y0 + (y1 - y0) * v, "lim": (a[0] * W, a[2] * W)}
+
+def _adapta(it, F, W, H):
+    """Copia de la pieza con x, y convertidas y la unidad («alto») que debe recibir."""
+    t = it["type"]
+    Hi = int(round(F["ut"] if t in _TEXTO else F["ug"]))
+    o = dict(it)
+    for k in ("x", "x0", "x1"):
+        if k in o:
+            o[k] = F["fx"](o[k])
+    for k in ("y", "y0", "y1"):
+        if k in o:
+            o[k] = F["fy"](o[k]) * H / Hi
+    if t == "pop_image":                                     # la foto conserva su proporción
+        o["w"] = it["w"] * F["wr"] / W
+        o["h"] = it["h"] * F["hr"] / Hi
+    elif t == "dots_image":
+        cx, cy = (o["x0"] + o["x1"]) / 2, (o["y0"] + o["y1"]) / 2
+        hw, hh = (it["x1"] - it["x0"]) / 2 * F["wr"] / W, (it["y1"] - it["y0"]) / 2 * F["hr"] / Hi
+        o.update(x0=cx - hw, x1=cx + hw, y0=cy - hh, y1=cy + hh)
+    elif t == "block":
+        o["_lim"] = F["lim"]
+    elif t == "oval" and "rx" in o and W < H:
+        o["rx"] = it["rx"] * F["wr"] / W
+    return o, int(round(Hi))
+
 def re_card(R, s, i, k):
     """Tarjeta completa. Claves del plano: bg (hex), tex ('vhs'|'paper'|'paint'|'none'), guides {'h':[],'v':[]},
     push (zoom por segundo, 0.03 medido), grain (true), face ('Fredoka' | 'Montserrat-ExtraBold'), items [...]."""
     W, H = R.W, R.H
     face = s.get("face", "Fredoka")
-    f = re_background(W, H, s.get("bg", "#000000"), s.get("tex", "vhs"), s.get("guides"), s.get("seed", k),
-                      s.get("line_color"), s.get("guide_color", "#96875a")).copy()
+    F = _formato(W, H, s)
+    g = s.get("guides")
+    if F and g:
+        g = {"h": [F["fy"](v) for v in g.get("h", [])], "v": [F["fx"](v) for v in g.get("v", [])]}
+    f = re_background(W, H, s.get("bg", "#000000"), s.get("tex", "vhs"), g, s.get("seed", k),
+                      s.get("line_color"), s.get("guide_color", "#96875a"), F["ug"] if F else None).copy()
     for it in s.get("items", []):
         fn = ITEMS[it["type"]]
+        Hi = H
+        if F:
+            it, Hi = _adapta(it, F, W, H)
         if it["type"] in _NEEDS_R:
-            fn(f, it, i, W, H, face, R)
+            fn(f, it, i, W, Hi, face, R)
         else:
-            fn(f, it, i, W, H, face)
+            fn(f, it, i, W, Hi, face)
     push = s.get("push", 0.03)
     if push:
         sc = 1.0 + push * i / R.fps

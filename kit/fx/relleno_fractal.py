@@ -41,6 +41,11 @@ CICLO = ["S", "C", "G", "P", "Z", "K", "R", "W", "L"]   # orden medido cuadro a 
 ALIAS = {"S": "abismo", "C": "cian", "G": "oro", "P": "lavanda", "Z": "espiral", "K": "rosa",
          "R": "mandala", "W": "marfil", "L": "cobre"}
 
+def _ref(W, H):
+    """Lado de referencia de los tamaños ("s", "r"): el alto en horizontal (como se midió) y el ancho en vertical,
+    para que un sujeto mida los mismos píxeles en 16:9 y en 9:16 en vez de salir al doble y cortado."""
+    return H if W >= H else W
+
 # ----------------------------------------------------------------------------- texturas
 _TEXMOD = None
 def _texmod():
@@ -352,7 +357,7 @@ def fondo_blanco(W, H, p):
 
 def fondo_halo(W, H, p, i=0):
     """Contraluz: círculo luminoso (cian claro al centro, lavanda al borde) sobre azul noche."""
-    cx, cy, r = p.get("cx", .49) * W, p.get("cy", .48) * H, p.get("r", .36) * H
+    cx, cy, r = p.get("cx", .49) * W, p.get("cy", .48) * H, p.get("r", .36) * _ref(W, H)
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     d = np.sqrt((x - cx) ** 2 + (y - cy) ** 2) / r
     bg = np.array(p.get("fondo", (30, 18, 14)), np.float32)
@@ -378,7 +383,7 @@ def fondo_estrellas(W, H, p, i=0):
     out = cv2.GaussianBlur(out, (0, 0), .7) * 2.2
     cx, cy = p.get("cx", .5) * W, p.get("cy", .48) * H
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / H
+    d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / _ref(W, H)
     pulse = 1 + .25 * math.sin(i * .9)
     glow = (np.exp(-(d / .012) ** 2) * 200 + np.exp(-(d / .09) ** 2) * 22) * pulse
     out += glow[..., None] * np.array([.55, .78, 1.0], np.float32)
@@ -443,7 +448,7 @@ def parpado(frame, p, lf):
 def _coloca(img, W, H, pl):
     """Matriz afín que coloca la fuente: centro (x,y) en fracciones, alto relativo s, giro rz, espejo flip."""
     h, w = img.shape[:2]
-    sc = pl.get("s", 1.0) * H / h
+    sc = pl.get("s", 1.0) * _ref(W, H) / h
     cx, cy = pl.get("x", .5) * W, pl.get("y", .5) * H
     M = cv2.getRotationMatrix2D((w / 2, h / 2), pl.get("rz", 0), sc)
     M[0, 2] += cx - w / 2; M[1, 2] += cy - h / 2
@@ -552,14 +557,26 @@ def _ruido(H, W, escala, seed, sigma=None):
 
 _OJO_BASE = {}
 def ojo_generado(W, H, p, i):
+    """Ojo en cualquier formato: se midió en 3:2; en cuadros más angostos (4:3, 1:1, 9:16) se dibuja sobre un lienzo
+    virtual más ancho con el ojo a escala del ancho y se recorta centrado en el ojo (no se estira ni se corta)."""
+    if W / float(H) >= 1.45 or p.get("_hk"):
+        return _ojo_generado(W, H, p, i)
+    Wv = int(min(1.5 * H, 1.92 * W)) // 2 * 2            # el ojo (0.48 del lienzo) ocupa ~0.92 del ancho en vertical
+    q = dict(p, _hk=(Wv / 1.5) / H)
+    f, m = _ojo_generado(Wv, H, q, i)
+    xo = int(min(max((p.get("x0", .23) + p.get("x1", .71)) / 2 * Wv - W / 2, 0), Wv - W))
+    return np.ascontiguousarray(f[:, xo:xo + W]), np.ascontiguousarray(m[:, xo:xo + W])
+
+def _ojo_generado(W, H, p, i):
     """Ojo macro fotorrealista por código (piel con poros, esclerótica con venas, párpado con pestañas, luz cálida,
     viñeta oscura a la derecha). Devuelve (cuadro BGR, máscara del iris sin pupila ya recortada por los párpados)."""
     ap = p.get("aperturas", [0, 0, 0, .45, 1])
     a = ap[i] if i < len(ap) else ap[-1]
     cx, cy, ri = p.get("cx", .45) * W, p.get("cy", .53) * H, p.get("r_iris", .11) * W
     x0, x1 = p.get("x0", .23) * W, p.get("x1", .71) * W
-    hu, hl = p.get("hu", .165) * H, p.get("hl", .1) * H
-    key = (W, H)
+    Hk = H * p.get("_hk", 1.0)                           # alto de referencia de párpados y pestañas
+    hu, hl = p.get("hu", .165) * Hk, p.get("hl", .1) * Hk
+    key = (W, H, p.get("_hk", 1.0))
     if key not in _OJO_BASE:
         y, x = np.mgrid[0:H, 0:W].astype(np.float32)
         xn, yn = x / W, y / H
@@ -606,22 +623,22 @@ def ojo_generado(W, H, p, i):
     xs = np.arange(W, dtype=np.float32)
     u = np.clip((xs - x0) / (x1 - x0), 0, 1)
     sh = np.clip(np.sin(np.pi * u ** p.get("sesgo", .85)), 0, 1)
-    yl = cy + hl * sh ** 1.2 + (u - .5) * p.get("incl", .03) * H
+    yl = cy + hl * sh ** 1.2 + (u - .5) * p.get("incl", .03) * Hk
     yu = yl - (hu + hl) * sh ** .8 * a
     yy = np.arange(H, dtype=np.float32)[:, None]
     inside = ((yy > yu[None]) & (yy < yl[None]) & (u[None] > 0) & (u[None] < 1)).astype(np.float32)
     inside = cv2.GaussianBlur(inside, (0, 0), 2.2)
     dist_o = cv2.distanceTransform((inside < .5).astype(np.uint8), cv2.DIST_L2, 5)
-    sock = (1 - .45 * np.exp(-dist_o / (.035 * H)))[..., None]
+    sock = (1 - .45 * np.exp(-dist_o / (.035 * Hk)))[..., None]
     skin = skin * sock
     # sombra del párpado superior sobre el ojo
-    sh_lid = np.clip((yy - yu[None]) / (.06 * H), 0, 1) ** .6
+    sh_lid = np.clip((yy - yu[None]) / (.06 * Hk), 0, 1) ** .6
     f = skin * (1 - inside[..., None]) + eye * (sh_lid * inside)[..., None] * (.55 + .45 * np.clip(1 - (xn - .5) * 1.2, 0, 1))[..., None]
     # pliegue del párpado y línea de agua
     crease = np.zeros((H, W), np.float32)
-    pts_c = np.int32([(xx, yu[xx] - .07 * H * sh[xx] - .02 * H) for xx in range(int(x0), int(x1), 6)]) if a > .1 else np.int32([(xx, yl[xx] - .07 * H * sh[xx]) for xx in range(int(x0), int(x1), 6)])
-    cv2.polylines(crease, [pts_c], False, 1.0, int(.012 * H), cv2.LINE_AA)
-    crease = cv2.GaussianBlur(crease, (0, 0), .012 * H)[..., None]
+    pts_c = np.int32([(xx, yu[xx] - .07 * Hk * sh[xx] - .02 * Hk) for xx in range(int(x0), int(x1), 6)]) if a > .1 else np.int32([(xx, yl[xx] - .07 * Hk * sh[xx]) for xx in range(int(x0), int(x1), 6)])
+    cv2.polylines(crease, [pts_c], False, 1.0, int(.012 * Hk), cv2.LINE_AA)
+    crease = cv2.GaussianBlur(crease, (0, 0), .012 * Hk)[..., None]
     f *= 1 - .45 * crease
     wl = np.zeros((H, W), np.float32)
     cv2.polylines(wl, [np.int32([(xx, yl[xx] + 3) for xx in range(int(x0), int(x1), 4)])], False, 1.0, 5, cv2.LINE_AA)
@@ -632,7 +649,7 @@ def ojo_generado(W, H, p, i):
     rnd = np.random.RandomState(9)
     for k in range(140):
         uu = rnd.uniform(.04, .97); xx = int(x0 + uu * (x1 - x0))
-        L = (.015 + .025 * math.sin(math.pi * uu)) * H * rnd.uniform(.7, 1.2)
+        L = (.015 + .025 * math.sin(math.pi * uu)) * Hk * rnd.uniform(.7, 1.2)
         if a > .2:      # abiertas: hacia arriba y afuera desde el borde superior
             ang = -math.pi / 2 + (uu - .5) * 1.6 + rnd.uniform(-.2, .2); y0_ = yu[xx]
         else:           # cerrado: pestañas abajo
@@ -640,7 +657,7 @@ def ojo_generado(W, H, p, i):
         pts = [(xx + L * t * math.cos(ang) + (L * .25 * t * t) * (1 if uu > .5 else -1), y0_ + L * t * math.sin(ang)) for t in np.linspace(0, 1, 5)]
         cv2.polylines(lash, [np.int32(pts)], False, rnd.uniform(.4, .8), 1, cv2.LINE_AA)
     for k in range(60):         # pestañas inferiores cortas
-        uu = rnd.uniform(.1, .95); xx = int(x0 + uu * (x1 - x0)); L = .015 * H * rnd.uniform(.6, 1.3)
+        uu = rnd.uniform(.1, .95); xx = int(x0 + uu * (x1 - x0)); L = .015 * Hk * rnd.uniform(.6, 1.3)
         ang = math.pi / 2 + (uu - .5) * 1.0
         cv2.line(lash, (xx, int(yl[xx] + 4)), (int(xx + L * math.cos(ang)), int(yl[xx] + 4 + L * math.sin(ang))), .5, 1, cv2.LINE_AA)
     lash = cv2.GaussianBlur(lash, (0, 0), .7)[..., None]
@@ -672,7 +689,7 @@ def mano_mascara(W, H, pl, i=0, pts=None):
     P = (MANO_SENALA if pts is None else np.float32(pts)).copy()
     if pl.get("flip"):
         P[:, 1] *= -1
-    sc = pl.get("s", .2) * H
+    sc = pl.get("s", .2) * _ref(W, H)
     ang = math.radians(pl.get("rz", 0) + pl.get("osc", 3) * math.sin(i * .25))
     Rm = np.float32([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
     P = P @ Rm.T * sc + np.float32([pl.get("x", .5) * W, pl.get("y", .5) * H])
@@ -694,7 +711,7 @@ def mano_mascara(W, H, pl, i=0, pts=None):
 def caminante(W, H, pl, i, fps=24):
     """Persona de espaldas caminando hacia el fondo: camisa clara, pantalón oscuro. Devuelve (capa BGR, máscara)."""
     p = i / max(pl.get("dur", 84) - 1, 1)
-    hgt = (pl.get("s", .37) + (pl.get("s_fin", .33) - pl.get("s", .37)) * p) * H
+    hgt = (pl.get("s", .37) + (pl.get("s_fin", .33) - pl.get("s", .37)) * p) * _ref(W, H)
     fx = (pl.get("x", .53) + (pl.get("x_fin", .54) - pl.get("x", .53)) * p) * W
     fy = (pl.get("y", .985) + (pl.get("y_fin", .955) - pl.get("y", .985)) * p) * H     # pies
     ph = 2 * math.pi * i / pl.get("periodo", 26)
@@ -744,7 +761,8 @@ def destello(f, p):
     """Destello radial blanco (bloom) sumado al cuadro."""
     H, W = f.shape[:2]
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-    d = np.sqrt(((x - p.get("cx", .5) * W) / W) ** 2 + ((y - p.get("cy", .68) * H) / H) ** 2)
+    Wd, Hd = (W, H) if W >= H else (1.5 * W, W)          # en vertical el destello conserva su forma (óvalo ancho)
+    d = np.sqrt(((x - p.get("cx", .5) * W) / Wd) ** 2 + ((y - p.get("cy", .68) * H) / Hd) ** 2)
     g = p.get("k", 1.0) * (np.exp(-(d / p.get("r", .08)) ** 2) * 255 + np.exp(-(d / (p.get("r", .08) * 4)) ** 2) * 90)
     return np.clip(f.astype(np.float32) + g[..., None], 0, 255).astype(np.uint8)
 

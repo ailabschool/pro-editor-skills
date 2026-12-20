@@ -797,12 +797,71 @@ def _logo(f, el, fr, W, H, e, zinfo):
 
 R_ = [None]
 
+# ----------------------------------------------------------------------------- otros formatos (16:9, 1:1)
+# Los tamaños se midieron en fracción del ALTO de un cuadro 9:16. En horizontal esa unidad queda a la mitad, así
+# que la capa se dibuja con una unidad de tamaño H·k ("escala") y las posiciones verticales se dejan en fracción
+# del alto real. Vertical: k = 1 y nada de esto corre (camino nativo intacto).
+_YDEF = {"clave": {"y": 0.42}, "pastel": {"y": 0.30}, "resaltado": {"y": 0.423}, "documento": {"y": 0.129},
+         "imagen": {"y": 0.125}, "logo": {"y": 0.305}}
+_WH = {"documento": (0.474, 0.36), "imagen": (0.6, 0.33), "logo": (0.40, 0.068)}
+
+def _k_escala(g, W, H):
+    k = g.get("escala")
+    if k is None:
+        fm = PE.fmt(W, H) if PE else "v"
+        # un EDL que fija estilo.sub_px ya viene calibrado a mano en fracción del alto (p. ej. edl_ailab_169.json)
+        k = 1.0 if fm == "v" or "sub_px" in g.get("estilo", {}) else (1.6 if fm == "h" else 1.25)
+    return float(k)
+
+def _reescala(g, W, H, k):
+    """Copia de la capa con las y (fracción del alto real) divididas entre k, para dibujarla con unidad H·k."""
+    if "_esc" in g:
+        return g["_esc"]
+    hz = PE.fmt(W, H) == "h"
+    ydef = (lambda y: 0.40 + (y - 0.30) * k) if hz else (lambda y: y)     # zona de gráficos centrada en y 0.40
+    q = dict(g)
+    q["frases"] = [dict(sp, y=sp["y"] / k) if "y" in sp else sp for sp in g["frases"]] if g.get("frases") else g.get("frases")
+    q["zoom"] = [dict(z, cy=z.get("cy", 0.5) / k) for z in g.get("zoom", [])]
+    els = []
+    for el in g.get("elementos", []):
+        el = dict(el); tp = el["tipo"]
+        for kk, v in _YDEF.get(tp, {}).items():
+            el[kk] = el.get(kk, ydef(v)) / k
+        if tp in _WH:                      # tarjetas: w/h explícitos son fracción del cuadro; por defecto, la forma nativa
+            w0, h0 = _WH[tp]
+            el.setdefault("w", w0 * 0.5625 * 0.5625 * k if hz else w0)
+            el["h"] = el["h"] / k if "h" in el else h0
+        if tp == "guia":
+            el["puntos"] = [[p[0], p[1] / k] for p in el["puntos"]]
+            el["ty"] = el["ty"] / k
+        if tp == "rotulo":                 # en horizontal va abajo a la izquierda
+            for kk, vv, vh in (("y0", 0.4625, 0.50), ("y1", 0.588, 0.70), ("y_nombre", 0.5225, 0.596), ("y_cargo", 0.5555, 0.649)):
+                el[kk] = el.get(kk, vh if hz else vv) / k
+            if hz:
+                el.setdefault("x", 0.06); el.setdefault("tx", 0.087)
+            el.setdefault("barra_w", 0.0075 * 1080 * k / 1.7778 / W * (H / 1080.0))
+        els.append(el)
+    q["elementos"] = els
+    q["_k"] = k
+    g["_esc"] = q
+    return q
+
 def sl_capa(frame, g, lf, W, H, seed, R):
-    """Capa completa. g: {palabras, t0, f0, frases[], cursiva[], rojas[], zoom[], elementos[], preset, estilo}.
-    lf = cuadro local de la capa (la capa global debe empezar en 0 para que los cuadros sean globales)."""
+    """Capa completa. g: {palabras, t0, f0, frases[], cursiva[], rojas[], zoom[], elementos[], preset, estilo, escala}.
+    lf = cuadro local de la capa (la capa global debe empezar en 0 para que los cuadros sean globales).
+    escala: unidad de tamaño = alto·escala (1 en vertical; 1.6 en 16:9 y 1.25 en 1:1 si no se indica)."""
     R_[0] = R
+    k = _k_escala(g, W, H)
+    if abs(k - 1) > 1e-6:
+        g = _reescala(g, W, H, k)
+        H = H * k
     fr = lf + g.get("start", 0)
     e = _st(g)
+    if g.get("_k"):                        # subtítulo: en 16:9 baja a y 0.84 si el EDL no dice otra cosa
+        if "sub_y" not in g.get("estilo", {}) and PE.fmt(W, H / k) == "h":
+            e["sub_y"] = 0.84
+        e["sub_y"] = e["sub_y"] / k
+    zinfo = _zoom_at(g, fr)
     zinfo = _zoom_at(g, fr)
     els = sorted(g.get("elementos", []), key=lambda el: el.get("z", -1 if el.get("detras") else 0))
     for el in els:
@@ -836,6 +895,8 @@ def sl_plato(R, s, i, k):
     key = ("plato", W, H, json.dumps(s.get("fondo", {})), json.dumps(s.get("piso", {})), json.dumps(s.get("mat", {})))
     if key not in _mk:
         fd = s.get("fondo", {}); ps = s.get("piso", {}); mt = s.get("mat", {})
+        if PE.fmt(W, H) == "h":            # 16:9: material más chico (alto ≈ 56 % del cuadro) y piso más abajo
+            mt = dict({"w": 0.42, "y": 0.60}, **mt); ps = dict({"y": 0.74}, **ps)
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
         cxf, cyf = fd.get("cx", 0.5) * W, fd.get("cy", 0.47) * H
         d = np.sqrt(((xx - cxf) / (0.62 * W)) ** 2 + ((yy - cyf) / (0.34 * H)) ** 2)
@@ -848,6 +909,9 @@ def sl_plato(R, s, i, k):
         bgc = np.clip(bg[..., None] * tint, 0, 255).astype(np.uint8)
         mw = int(mt.get("w", 0.66) * W); mh = int(mw * mt.get("ar", 0.75))
         my = int(mt.get("y", 0.545) * H - mh / 2); mx = (W - mw) // 2
+        if "x" in mt:                      # material a un costado (16:9 con los gráficos al otro lado)
+            mx = int(mt["x"] * W - mw / 2)
+        mx = min(max(mx, 0), W - mw); my = min(max(my, 0), max(H - mh, 0)); mh = min(mh, H)
         m = np.zeros((H, W), np.float32)
         m[my:my + mh, mx:mx + mw] = 1
         fe = mt.get("feather", 0.26)
@@ -879,7 +943,7 @@ def sl_etalon(f, p, i, s, R):
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
         yn, xn = yy / H, (xx - W / 2) / (W / 2)
         lat = 1 - p.get("lateral", 0.38) * np.clip(np.abs(xn) ** 2.2, 0, 1)
-        b0, b1 = p.get("abajo", [0.64, 0.86])
+        b0, b1 = p.get("abajo", [0.78, 1.0] if PE.fmt(W, H) == "h" else [0.64, 0.86])
         ab = 1 - (1 - p.get("abajo_min", 0.03)) * np.clip((yn - b0) / (b1 - b0), 0, 1) ** 1.25
         a0, a1 = p.get("arriba", [0.0, 0.18])
         ar = 1 - p.get("arriba_fuerza", 0.0) * (1 - np.clip((yn - a0) / max(a1 - a0, 1e-3), 0, 1))

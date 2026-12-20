@@ -44,7 +44,7 @@ Detalle de técnicas y tiempos: `referencias/tecnicas_f6.md`.
 Variantes de duración: 6–8 s (solo A, sin tarjeta, loop), 13–15 s (A+C+B), 20–30 s (catálogo B con 2 cambios de fondo).
 
 ## Parámetros
-- **Formato:** 1080×1920, 30 fps. Para showcase horizontal 4:3/1:1, cambia `salida.ancho/alto` (luego se presenta dentro del 9:16).
+- **Formato:** 1080×1920, 30 fps; horizontal 1920×1080 con `--formato 16:9` (ver «Formatos»). Para showcase 4:3/1:1, cambia `salida.ancho/alto` (luego se presenta dentro del 9:16).
 - **Fondo:** un sólido por escena, de la paleta de la marca; textura `papel` (ruido 2–3 %) o `tela`; viñeta 10–15 %. Ejemplos: rojo temporada `#851622`, salvia `#B7C4AE`, terracota `#C2683F`, turquesa `#4892A1`, beige `#D9C49A`.
 - **Luz/sombras:** dirección única para todos (`luz.angulo` 110–135° = sombra hacia abajo-derecha), sombra de caída blur ≈ 1 % del alto, opacidad 35–45 %, desplazada ≈ 1 % del alto; sombra de contacto blur 0.3 %, opacidad 50–60 %; color = fondo oscurecido (`tono` 0.25–0.3), nunca negro puro.
 - **Objetos:** 3–6 en la variante A (ancho 15–55 % del cuadro, rotaciones −15…+35°, uno o dos cortados por el borde, centro libre para el texto); 6–10 distintos repetidos hasta 12–18 planos en B (ancho 30–55 %, acentos grandes 55–70 % cada ~3 s).
@@ -116,6 +116,24 @@ En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está 
 python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
 ```
 
+## Formatos: 9:16 y 16:9
+
+Por defecto 1080×1920. Horizontal 1920×1080:
+
+```bash
+python3 plantillas/flatlay.py escena.json --formato 16:9 [--preview 0.33 | --frame 4.2]   # también 1:1, 4:5, ANCHOxALTO
+FORMATO=16:9 bash scripts/render.sh carpeta/escena.json                                  # render + música + QA
+```
+o en el JSON: `"salida": {"ancho": 1920, "alto": 1080}` o `"salida": {"formato": "16:9"}`.
+
+Qué cambia en horizontal:
+- **Disposición transpuesta:** los objetos colocados a mano intercambian `x` e `y`, así lo que rodeaba al texto arriba y abajo lo rodea a izquierda y derecha y nadie se encima. `"salida": {"transponer": false}` lo apaga; un objeto o texto con `"horizontal": {"x": ..., "y": ..., "ancho": ...}` usa esos valores.
+- **Tamaños:** `ancho` de objetos y logo es fracción del lado corto (0.55 → 594 px en ambos) y ningún objeto pasa del 62 % del alto. Texto y sombras se miden igual que en vertical (`tam` 0.038 → 73 px).
+- **Mosaico:** `columnas` cuenta el lado corto: 8×14 celdas en vertical, 14×8 en horizontal, siempre casi cuadradas.
+- **`uno_por_tiempo`:** el objeto sigue al centro (`y_objeto`), el logo en `y` 0.9.
+
+`qa.py` acepta 1080×1920 y 1920×1080 (`--res ANCHOxALTO` para otra). En vertical, texto entre 13 % y 76 % del alto; el logo ancla a `y` 0.9 queda bajo la interfaz de Reels: súbelo a 0.74 si debe leerse siempre.
+
 ## Lista de verificación final
 - [ ] Texto legible en el cuadro 0; contraste ≥ 4.5:1; ningún objeto lo tapa (centro libre en A).
 - [ ] Todas las sombras van hacia el mismo lado y tienen sombra de contacto; ningún objeto «flota» salvo durante `caer`.
@@ -123,7 +141,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 - [ ] Hay un cambio fuerte (mosaico, color o escala) antes de los 7 s.
 - [ ] El logotipo no aparece encima del mosaico de transición (ponle `inicio` después de la transición).
 - [ ] Bordes de recorte limpios sobre el color (sin halo blanco del fondo original).
-- [ ] `qa.py` en verde: 1080×1920, 30 fps, −14 ±1 LUFS, TP ≤ −1, duración, sin metadatos; mirar `cuadricula.jpg`.
+- [ ] `qa.py` en verde: 1080×1920 (o 1920×1080), 30 fps, −14 ±1 LUFS, TP ≤ −1, duración, sin metadatos; mirar `cuadricula.jpg`.
 
 ## Errores conocidos (y su arreglo)
 - **Texto claro sobre fondo claro** (pasó en la prueba): sobre salvia/beige usa tinta oscura y `sombra: 0`.

@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Motor de animación ilustrada 2D por código (reel vertical).
+"""Motor de animación ilustrada 2D por código (reel vertical 9:16 u horizontal 16:9).
 
 Uso:
   python3 ilustrada.py escena.json salida_video.mp4 [--escala 0.5] [--desde 0 --hasta 99] [--cuadro T img.jpg]
+                       [--formato 9:16|16:9|1:1|4:5|ANCHOxALTO]
+
+Formato: "W"/"H" de la escena, o "formato": "16:9", o --formato (que manda). Posiciones y personajes van en
+fracción del cuadro; el texto se mide contra el alto en vertical y contra el lado corto x 16/9 en horizontal
+(misma letra en los dos) y se encoge si una línea no cabe en el 92 % del ancho. Un texto o bloque puede traer
+"horizontal": {"y": ..., "tam": ...}: valores que sustituyen a los suyos solo en cuadro apaisado.
 
 Lee una escena JSON (ver escena_ejemplo.json) y escribe un MP4 SOLO VIDEO (sin audio).
 El audio y la mezcla final los hace scripts/render.sh.
@@ -54,6 +60,21 @@ def ruido(h, w, escala, semilla, octavas=4):
         amp *= 0.5
     acc /= tot
     return np.clip((acc - acc.min()) / (acc.max() - acc.min() + 1e-6), 0, 1)
+
+
+FORMATOS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
+
+
+def tam_formato(f):
+    if f in FORMATOS:
+        return FORMATOS[f]
+    a, b = f.lower().split("x")
+    return int(a), int(b)
+
+
+def unidad(W, H):
+    """Base del tamaño de texto: el alto en vertical; en horizontal, lado corto x 16/9."""
+    return H if H > W else min(W, H) * 16 / 9
 
 
 def fuente(nombre, px):
@@ -454,7 +475,7 @@ class TextoEventos:
 
     def __init__(self, cfg, W, H):
         self.cfg, self.W, self.H = cfg, W, H
-        self.px = cfg.get("tam", 0.034) * H
+        self.px = cfg.get("tam", 0.034) * unidad(W, H)
         self.color = hexrgb(cfg.get("color", "#F2D64B"))
         self.modo = cfg["modo"]
         if self.modo == "ruleta":
@@ -489,6 +510,11 @@ class TextoEventos:
                 partes.append((e["txt"], f))
             esp = self.px * 0.28
             ancho = sum(d.textlength(t, font=f) for t, f in partes) + esp * (len(partes) - 1)
+            if ancho > 0.92 * self.W:  # la línea no cabe: se encoge hasta el 92 % del ancho
+                k = 0.92 * self.W / ancho
+                partes = [(t, f.font_variant(size=max(8, int(f.size * k)))) for t, f in partes]
+                esp *= k
+                ancho = sum(d.textlength(t, font=f) for t, f in partes) + esp * (len(partes) - 1)
             x = (self.W - ancho) / 2
             y = y0 + ln * self.px * inter
             for t, f in partes:
@@ -523,9 +549,13 @@ class TextoEventos:
 class Texto:
     def __init__(self, cfg, W, H):
         self.cfg = cfg
-        px = cfg.get("tam", 0.05) * H
+        px = cfg.get("tam", 0.05) * unidad(W, H)
         self.f = fuente(cfg.get("fuente", "Caveat.ttf"), px)
         self.lineas = cfg["texto"].split("\n")
+        ancho = max(self.f.getlength(l) for l in self.lineas)
+        if ancho > 0.92 * W:  # la línea más larga no cabe: se encoge todo el bloque
+            px *= 0.92 * W / ancho
+            self.f = fuente(cfg.get("fuente", "Caveat.ttf"), px)
         self.color = hexrgb(cfg.get("color", "#FFF4D6"))
         self.modo = cfg.get("modo", "escritura")
         self.y = cfg.get("y", 0.2) * H
@@ -585,8 +615,15 @@ class Texto:
 class Motor:
     def __init__(self, esc, escala=1.0):
         self.e = esc
+        if esc.get("formato"):  # "formato": "16:9" manda sobre W/H
+            esc["W"], esc["H"] = tam_formato(esc["formato"])
         self.W = int(esc.get("W", 1080) * escala) // 2 * 2
         self.H = int(esc.get("H", 1920) * escala) // 2 * 2
+        # "horizontal": {...} dentro de un texto o bloque = valores que solo aplican cuando el cuadro es apaisado
+        for d in esc.get("textos", []) + esc.get("bloques", []):
+            extra = d.pop("horizontal", {})
+            if self.W > self.H:
+                d.update(extra)
         self.esc = escala
         self.fps = esc.get("fps", 30)
         self.dfps = esc.get("draw_fps", 12)
@@ -656,7 +693,7 @@ class Motor:
         ini, fin = b.get("recorrido", [0.05, 0.98])
         pos = ini + (fin - ini) * ease(min(1, u / b.get("llega_en", 0.85)), "io")
         p, ang, esc_persp = self.paisaje.punto_camino(pos)
-        h = self.H * b.get("altura_personaje", 0.075) * (0.7 + 0.3 * esc_persp)
+        h = unidad(self.W, self.H) * b.get("altura_personaje", 0.075) * (0.7 + 0.3 * esc_persp)
         llegado = u >= b.get("llega_en", 0.85)
         fase = cd / self.dfps * b.get("pasos_por_s", 1.6) * math.pi
         pose = pose_caminar(0 if llegado else fase, 0 if llegado else b.get("inclinacion", 12))
@@ -750,7 +787,7 @@ class Motor:
             return np.vstack(lados).astype(np.float32)
         if pr["tipo"] == "circulo":
             a = np.linspace(0, 2 * math.pi, 40, endpoint=False)
-            return np.stack([pr["x"] * W + pr["r"] * W * np.cos(a), pr["y"] * H + pr["r"] * W * np.sin(a)], 1).astype(np.float32)
+            return np.stack([pr["x"] * W + pr["r"] * min(W, H) * np.cos(a), pr["y"] * H + pr["r"] * min(W, H) * np.sin(a)], 1).astype(np.float32)
         pts = np.array(pr["puntos"], np.float32) * np.array([W, H], np.float32)
         out = [np.linspace(pts[i], pts[i + 1], 10) for i in range(len(pts) - 1)]
         return np.vstack(out).astype(np.float32)
@@ -808,6 +845,8 @@ def main():
     a = sys.argv[1:]
     esc = json.load(open(a[0]))
     salida = a[1]
+    if "--formato" in a:
+        esc["formato"] = a[a.index("--formato") + 1]
     escala = float(a[a.index("--escala") + 1]) if "--escala" in a else 1.0
     desde = float(a[a.index("--desde") + 1]) if "--desde" in a else 0.0
     hasta = float(a[a.index("--hasta") + 1]) if "--hasta" in a else esc["duracion"]

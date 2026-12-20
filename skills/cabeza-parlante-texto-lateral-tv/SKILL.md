@@ -1,6 +1,6 @@
 ---
 name: cabeza-parlante-texto-lateral-tv
-description: Úsala para editar por código un video-ensayo de cabeza parlante en estudio oscuro con palabras grandes gris translúcido en el espacio libre, bloque blanco a dos tamaños, cortes a película con destello, TV CRT que cambia de imagen con subtítulo encima y planos de cámara web.
+description: Úsala para editar por código un video-ensayo de cabeza parlante en estudio oscuro con palabras grandes gris translúcido en el espacio libre, bloque blanco a dos tamaños, cortes a película con destello, TV CRT que cambia de imagen con subtítulo encima y planos de cámara web; en 16:9 o 9:16.
 ---
 
 # Cabeza parlante con texto lateral y TV antigua (video-ensayo)
@@ -10,7 +10,7 @@ una ficha por técnica en `references/escenas.md`, motor en `references/EDL.md`.
 Motor: `scripts/kit/proedit.py` (EDL JSON → MP4). Plugin nuevo: `scripts/kit/fx/tl_texto_lateral_tv.py`.
 Reutiliza `cc_cabeza` y `cc_texto` de `scripts/kit/fx/cc_cabeza_cortes.py` (skill hermana `montaje-cabeza-parlante-cortes`:
 úsala si además quieres grabados, mapas, artículo web, chat o celular como apoyos).
-Ejemplo con todas las técnicas: `scripts/examples/texto_lateral_tv/` (24.8 s, 27 planos; 16:9 y 9:16 AI Lab School).
+Ejemplo con todas las técnicas: `scripts/examples/texto_lateral_tv/` (24.8 s, 27 planos; original y AI Lab School, cada uno en 16:9 y 9:16).
 
 Solo cubre lo visual. No copies personas, películas, logotipos ni textos del reel de referencia.
 
@@ -97,6 +97,21 @@ baja solo a `scripts/models/` la primera vez) y `ffmpeg`.
 - `npx hyperframes measure cuts`: mismos cuadros que tu lista; ningún corte con transición.
 - Paridad del ejemplo contra el original (mismo tramo): energy **r 0.87**, lag 0, mean_ratio 0.95; cortes 26/26;
   `measure look` global same_look true (luma ×1.10, contraste ×0.89, saturación ×0.92).
+
+## Formatos: 16:9 y 9:16
+- **Cómo pedirlo** (`build_edl.py`): sin argumentos → `edl.json` (16:9, lo medido); `--formato 9:16` → `edl_916.json`;
+  `--ailab` → `edl_ailab_9x16.json` (9:16); `--ailab --formato 16:9` → `edl_ailab_169.json`.
+  El formato elige la tabla de medidas `L`; la marca solo cambia fuente, acento y CTA.
+- **Aquí casi todo es posición explícita** (dónde está la persona, dónde queda pared libre), así que cambiar solo
+  `"w"`/`"h"` de un EDL ya hecho NO recompone: genera el otro formato con `--formato`.
+- **16:9:** persona a la derecha (`box` 0.71, 0.53, 1.25), palabras grandes en el hueco izquierdo (x 0.258, y 0.375,
+  0.152 H; con Montserrat 0.135–0.165 H), bloque blanco en x 0.477 (0.085 / 0.177 H), TV en (0.415, 0.60) ancho 0.187.
+- **9:16:** no hay «lado»: el texto sube a la pared libre de arriba (x 0.5, y 0.20, 0.062–0.074 H ≈ 0.11 del ancho),
+  bloque en y 0.165 / 0.215 (0.034 / 0.07 H), persona centrada abajo (`box` 0.50, 0.66, 0.95), TV arriba al centro
+  (0.5, 0.36, ancho 0.44) con la persona debajo (`box` 0.54, 0.93, 0.85) y el subtítulo sobre la TV en y 0.197.
+- **Valores por defecto del plugin** (si el EDL no los trae) siguen esas dos tablas según el formato del cuadro, y el
+  texto nunca se sale: `tl_lateral` y `tl_bloque` encogen la palabra o la línea a 0.94 del ancho y la recorren hacia dentro.
+- Subtítulo pequeño y planos de cámara web son `cc_texto` / `cc_cabeza` (skill `montaje-cabeza-parlante-cortes`).
 
 ## Versión AI Lab School
 
