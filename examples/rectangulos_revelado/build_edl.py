@@ -3,6 +3,7 @@
 y edl_ailab.json (versión 9:16 a cuadro completo de AI Lab School).
 
     python3 build_edl.py && python3 ../../kit/proedit.py edl.json salida.mp4
+    python3 build_edl.py --formato 16:9     ->  edl_169.json y edl_ailab_169.json (1920x1080, a cuadro completo)
 
 Todos los tiempos (cuadro local "f" de cada paso) y los rectángulos (fracción de la franja) están medidos cuadro por
 cuadro en el original; ver references/De6cEBiI2rx/analisis.md. El material es de dominio público (CREDITS.md) con un
@@ -226,8 +227,29 @@ def ailab():
             "shots": S, "captions": [], "gfx": []}
 
 
+def a_169(e, ailab_=False):
+    """16:9 (1920x1080). La franja 16:9 de la referencia llena el cuadro (el plugin la ajusta sola), así que pasos y
+    rectángulos no cambian. En la versión de marca los títulos (tamaño = fracción del alto) suben ×1.6 para medir lo
+    mismo respecto al lado corto, y sus renglones se separan en consecuencia."""
+    e["w"], e["h"] = 1920, 1080
+    if ailab_:
+        y169 = {"LA IA NO TE": .775, "REEMPLAZA": .885, "COMENTA «IA»": .455, "y sigue a AI Lab School": .56}
+        for s in e["shots"]:
+            for g in s.get("gfx", []):
+                if g.get("type") == "title":
+                    g["size"] = round(g["size"] * 1.6, 4)
+                    g["y"] = y169.get(g["text"], g["y"])
+    return e
+
+
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--formato", default="9:16", choices=["9:16", "16:9"])
+    h = ap.parse_args().formato == "16:9"
     for name, fn in (("edl.json", referencia), ("edl_ailab.json", ailab)):
         e = fn()
+        if h:
+            e, name = a_169(e, fn is ailab), name.replace(".json", "_169.json")
         json.dump(e, open(os.path.join(HERE, name), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(name, sum(s["dur"] for s in e["shots"]), "cuadros")

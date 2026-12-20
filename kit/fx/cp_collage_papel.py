@@ -53,6 +53,27 @@ def _kf(v, p):
         return v[0] + (v[1] - v[0]) * p
     return v
 
+# ----------------------------------------------------------------------------- lienzo (formato)
+# El collage se midió en 1:1. En 16:9 y 9:16 las capas se componen sobre un «lienzo» centrado que conserva la
+# proporción de marcos y distancias: 1.5 x alto en horizontal, 1.35 x ancho en vertical (anclado abajo si el plano
+# tiene personaje o arbustos, que brotan del borde). Los textos miden fracción del lado corto.
+# _G = (ox, oy, Lw, Lh, corto): X = ox + x * Lw, Y = oy + y * Lh. En 1:1 es (0, 0, W, H, H): nada cambia.
+_G = (0, 0, 1080, 1080, 1080)
+def _lienzo(W, H, s):
+    f = PE.fmt(W, H)
+    if f == "c":
+        return (0, 0, W, H, H)
+    c = min(W, H)
+    if f == "h":
+        Lw = min(W, int(c * s.get("lienzo", 1.5)))
+        return ((W - Lw) // 2, 0, Lw, H, c)
+    Lh = min(H, int(c * s.get("lienzo", 1.35)))
+    abajo = s.get("ancla") == "abajo" or (s.get("ancla") is None and
+                                          any(L.get("tipo") in ("personaje", "arbustos") for L in s.get("capas", [])))
+    return (0, H - Lh if abajo else int(H * s.get("centro_y", .48) - Lh / 2), W, Lh, c)
+def _X(v): return _G[0] + v * _G[2]
+def _Y(v): return _G[1] + v * _G[3]
+
 # ----------------------------------------------------------------------------- fondos
 _cache = {}
 def _ruido(H, W, seed, escala, amp):
@@ -245,24 +266,32 @@ def _texto_mano(t, px, fuente, color, seed, grosor=0):
 
 def texto(f, L, i, W, H):
     font = L.get("font", "sans")
-    px = int(L.get("size", .06) * H)
+    px = int(L.get("size", .06) * _G[4])
     col = L.get("color", "#000000")
+    nat = PE.fmt(W, H) == "c"
+    X, Y = _X(L["x"]), _Y(L["y"])
     if font == "sans":
         lines = L["t"].split("\n")
         for k, ln in enumerate(lines):
             rgba = PE.text_rgba(ln, px, SANS, col, L.get("tracking", -0.045), L.get("shadow", 0.0))
-            cy = L["y"] * H + (k - (len(lines) - 1) / 2) * px * L.get("lh", 1.0)
+            cy = Y + (k - (len(lines) - 1) / 2) * px * L.get("lh", 1.0)
             if L.get("anchor") == "l":
-                PE.blit(f, rgba, L["x"] * W, cy, anchor="l")
+                if not nat:
+                    rgba = PE.fit_w(rgba, W - X - W * .02)
+                PE.blit(f, rgba, X, cy, anchor="l")
             else:
-                PE.blit(f, rgba, L["x"] * W, cy)
+                if not nat:
+                    rgba = PE.fit_w(rgba, W * .96)
+                PE.blit(f, rgba, X, cy)
     else:
         seed = (i // 2) if L.get("boil", True) else 0
         rgba = _texto_mano(L["t"], px, font, col, seed, L.get("grosor", 1 if font == "marcador" else 0))
+        if not nat:
+            rgba = PE.fit_w(rgba, W * .98)
         if L.get("sombra_mano"):
             sh = rgba.copy(); sh[..., :3] = 0; sh[..., 3] = cv2.GaussianBlur(sh[..., 3], (0, 0), px * .05) // 2
-            PE.blit(f, sh, L["x"] * W + 3, L["y"] * H + 3)
-        PE.blit(f, rgba, L["x"] * W, L["y"] * H)
+            PE.blit(f, sh, X + 3, Y + 3)
+        PE.blit(f, rgba, X, Y)
 
 # ----------------------------------------------------------------------------- marcos
 def marco(R, f, L, i, W, H):
@@ -270,8 +299,8 @@ def marco(R, f, L, i, W, H):
     durL = L.get("f1", R._cp_dur) - L.get("f0", 0)
     p = _ease(L.get("ease"), li / max(1, durL - 1))
     sc = _kf(L.get("s", 1.0), p)
-    w = max(4, int(L["w"] * W * sc)); h = max(4, int(L["h"] * H * sc))
-    cx, cy = _kf(L.get("x", .5), p) * W, _kf(L.get("y", .5), p) * H
+    w = max(4, int(L["w"] * _G[2] * sc)); h = max(4, int(L["h"] * _G[3] * sc))
+    cx, cy = _X(_kf(L.get("x", .5), p)), _Y(_kf(L.get("y", .5), p))
     t = L.get("in", 0) + li / R.fps * L.get("speed", 1.0)
     srcs = L.get("srcs")
     if srcs:                                         # una foto distinta cada N cuadros (12 fps = 2)
@@ -347,8 +376,8 @@ def personaje(f, L, i, W, H):
     b = i // 2
     li = i - L.get("f0", 0)
     p = _ease(L.get("ease", "linear"), li / max(1, L.get("f1", 60) - L.get("f0", 0) - 1))
-    s = _kf(L.get("s", 1.0), p) * H
-    cx, by = _kf(L.get("x", .5), p) * W, _kf(L.get("y", 1.0), p) * H
+    s = _kf(L.get("s", 1.0), p) * _G[3]
+    cx, by = _X(_kf(L.get("x", .5), p)), _Y(_kf(L.get("y", 1.0), p))
     P = lambda x, y: (cx + x * s, by + y * s)
     g = max(2, int(s * .006))
     if L["cual"] == "claqueta":
@@ -388,7 +417,9 @@ def personaje(f, L, i, W, H):
         PE.blit(f, txt, P(-.02, -.555)[0], P(0, -.555)[1])
         # brazos azules desde la derecha con manos
         for k, (ya, yb) in enumerate([(-.66, -.25), (-.38, -.05)]):
-            arm = np.array([P(.18, ya), P(.30, ya - .02), P(.62, yb), P(.62, yb + .10), P(.30, ya + .07), P(.17, ya + .06)], np.int32)
+            far = max(.62, (W - cx) / s + .05)        # en 16:9 los brazos se alargan hasta salir del cuadro
+            dy = (far - .62) * (yb - ya + .02) / .32
+            arm = np.array([P(.18, ya), P(.30, ya - .02), P(far, yb + dy), P(far, yb + .10 + dy), P(.30, ya + .07), P(.17, ya + .06)], np.int32)
             m = np.zeros(f.shape[:2], np.uint8); cv2.fillPoly(m, [arm], 255)
             _fill_papel(f, m, (205, 160, 110), 2 + k)
             _linea(f, arm, b, 20 + k, g, cerrada=True)
@@ -420,14 +451,16 @@ def arbustos(f, L, i, W, H):
     b = i // 2
     li = i - L.get("f0", 0)
     cols = [(110, 190, 140), (150, 140, 225), (190, 170, 120), (120, 200, 170), (160, 150, 230), (110, 190, 140)]
-    for k in range(9):
-        t0 = k * 1.2
+    c = _G[4]
+    n = max(9, int(round(9 * W / c)))               # en 16:9 hacen falta más arbustos para cubrir el ancho
+    for k in range(n):
+        t0 = k * 1.2 * (9 / n)
         p = min(1, max(0, (li - t0) / 6))
         if p <= 0:
             continue
-        x = (k + .5) / 9 * W + (k % 2) * 20
-        rr = W * (.07 + .02 * (k % 3)) * (.4 + .6 * p)
-        cy = L.get("y", 1.0) * H + rr * .35
+        x = (k + .5) / n * W + (k % 2) * 20
+        rr = c * (.07 + .02 * (k % 3)) * (.4 + .6 * p)
+        cy = _Y(L.get("y", 1.0)) + rr * .35
         pts = _blob(int(x), int(cy), int(rr), int(rr * .7), 400 + k + b, n=14, rough=.22)
         m = np.zeros(f.shape[:2], np.uint8); cv2.fillPoly(m, [pts], 255)
         _fill_papel(f, m, cols[k % len(cols)], 7 + k)
@@ -436,7 +469,7 @@ def arbustos(f, L, i, W, H):
 def vaso(f, L, i, W, H):
     """Vaso dibujado a mano (contorno negro que hierve) con líquido de papel kraft que sube o baja."""
     b = i // 2
-    cx, cy, h = L["x"] * W, L["y"] * H, L["h"] * H * _kf(L.get("s", 1.0), i / max(1, L.get("dur", 60) - 1))
+    cx, cy, h = _X(L["x"]), _Y(L["y"]), L["h"] * _G[4] * _kf(L.get("s", 1.0), i / max(1, L.get("dur", 60) - 1))
     w_top, w_bot = h * .62, h * .48
     nv = np.array(L.get("nivel", [[0, .6]]), np.float32)
     lv = float(np.interp(i, nv[:, 0], nv[:, 1]))
@@ -463,8 +496,8 @@ def vaso(f, L, i, W, H):
 def recorte(f, L, i, W, H):
     li = i - L.get("f0", 0)
     dx, dy = L.get("mov", [0, 0])
-    cx, cy = (L["x"] + dx * li) * W, (L["y"] + dy * li) * H
-    pts = _blob(int(cx), int(cy), int(L["r"] * W), int(L["r"] * W * .55), 500 + L.get("seed", 0), n=16, rough=.35)
+    cx, cy = _X(L["x"] + dx * li), _Y(L["y"] + dy * li)
+    pts = _blob(int(cx), int(cy), int(L["r"] * _G[4]), int(L["r"] * _G[4] * .55), 500 + L.get("seed", 0), n=16, rough=.35)
     m = np.zeros(f.shape[:2], np.uint8); cv2.fillPoly(m, [pts], 255)
     _fill_papel(f, m, _hex(L.get("color", "#b4998c")), 13)
 
@@ -477,14 +510,19 @@ def apilado(f, L, i, W, H):
 
 # ----------------------------------------------------------------------------- escena
 def cp_collage(R, s, i, k):
+    global _G
     W, H = R.W, R.H
+    _G = _lienzo(W, H, s)
     R._cp_dur = s["dur"]
     g = s["_start"] + i
     fondo = s.get("fondo", "papel")
     if fondo == "papel":
         f = papel(W, H, g)
     elif fondo == "fieltro":
-        f = fieltro(W, H, *s.get("panel", [.03, .05, .955, .95]))
+        pn = s.get("panel", [.03, .05, .955, .95])
+        if _G[2] != W or _G[3] != H:                 # el panel va dentro del lienzo
+            pn = [_X(pn[0]) / W, _Y(pn[1]) / H, _X(pn[2]) / W, _Y(pn[3]) / H]
+        f = fieltro(W, H, *pn)
     else:
         f = _cover(_fuente_frame(R, fondo, s.get("in", 0) + i / R.fps), W, H)
     for L in s.get("capas", []):
@@ -506,7 +544,7 @@ def cp_collage(R, s, i, k):
         elif ty == "recorte":
             recorte(f, L, i, W, H)
         elif ty == "dibujo":
-            dibujo(f, L, i - L.get("f0", 0))
+            dibujo(f, L, i - L.get("f0", 0), _G[0], _G[1], _G[2], _G[3])
     return f
 
 SHOTS = {"cp_collage": cp_collage}

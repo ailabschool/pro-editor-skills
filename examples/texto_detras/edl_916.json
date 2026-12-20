@@ -1,0 +1,218 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 60,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "tb_plano",
+   "dur": 537,
+   "src": "src/conferencista_grand_design_1720.mp4",
+   "in": 0.0,
+   "plate_cam": {
+    "s": 1.0,
+    "x": -0.05,
+    "y": -0.015
+   },
+   "etalonaje": {
+    "exposicion": 0.86,
+    "vineta": 0.4
+   },
+   "mascara": {
+    "modelo": "multiclase",
+    "suaviza": 0.0025,
+    "contrae": 0.001
+   },
+   "frases": [
+    {
+     "fuente": "didona",
+     "tracking": 0.05,
+     "start": 35,
+     "dur": 43,
+     "color": "#ff0000",
+     "estados": "auto",
+     "texto": "NO ES",
+     "caja": [
+      0.07,
+      0.135,
+      0.93,
+      0.335
+     ]
+    },
+    {
+     "fuente": "didona",
+     "tracking": 0.05,
+     "start": 35,
+     "dur": 43,
+     "color": "#ff0000",
+     "estados": "auto",
+     "texto": "MAGIA",
+     "caja": [
+      0.07,
+      0.36000000000000004,
+      0.93,
+      0.56
+     ]
+    },
+    {
+     "fuente": "didona",
+     "tracking": 0.05,
+     "start": 78,
+     "dur": 156,
+     "color": "#ff0000",
+     "estados": "relevo",
+     "texto": "ES",
+     "caja": [
+      0.07,
+      0.135,
+      0.36,
+      0.335
+     ]
+    },
+    {
+     "fuente": "didona",
+     "tracking": 0.05,
+     "start": 78,
+     "dur": 156,
+     "color": "#ff0000",
+     "estados": "relevo",
+     "texto": "DISCIPLINA",
+     "caja": [
+      0.07,
+      0.36000000000000004,
+      0.93,
+      0.56
+     ],
+     "sub": {
+      "texto": "un prompt cada mañana",
+      "estilo": "caligrafica",
+      "x": 0.075,
+      "y": 0.64,
+      "alto": 0.056,
+      "start": 53,
+      "estados": "sub"
+     }
+    },
+    {
+     "texto": "A DIARIO",
+     "fuente": "sans",
+     "start": 234,
+     "dur": 83,
+     "caja": [
+      0.07,
+      0.2,
+      0.93,
+      0.34
+     ],
+     "ajuste": "ancho",
+     "color": "#ff0000",
+     "estados": "golpe",
+     "sub": {
+      "texto": "AUNQUE NADIE MIRE.",
+      "estilo": "sans",
+      "x": 0.075,
+      "y": 0.345,
+      "alto": 0.031,
+      "start": 38,
+      "estados": [
+       [
+        4,
+        "in",
+        0.4,
+        0.004
+       ],
+       [
+        3,
+        "in",
+        1,
+        0
+       ],
+       [
+        3,
+        "off",
+        0,
+        0
+       ],
+       [
+        0,
+        "in",
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "fuente": "didona",
+     "tracking": 0.05,
+     "start": 380,
+     "dur": 155,
+     "color": "#ff0000",
+     "estados": "tras_hueco",
+     "texto": "LA IA",
+     "caja": [
+      0.07,
+      0.135,
+      0.93,
+      0.335
+     ]
+    },
+    {
+     "fuente": "didona",
+     "tracking": 0.05,
+     "start": 380,
+     "dur": 155,
+     "color": "#ff0000",
+     "estados": "tras_hueco",
+     "texto": "PREMIA",
+     "caja": [
+      0.07,
+      0.36000000000000004,
+      0.93,
+      0.56
+     ],
+     "sub": {
+      "texto": "al que no se rinde",
+      "estilo": "caligrafica",
+      "x": 0.075,
+      "y": 0.64,
+      "alto": 0.056,
+      "start": 37,
+      "estados": "sub_suave"
+     }
+    }
+   ],
+   "marca": {
+    "texto": "AI LAB SCHOOL ©",
+    "x": 0.5,
+    "y": 0.745,
+    "alto": 0.0068,
+    "tracking": 0.3,
+    "opacidad": 1
+   }
+  },
+  {
+   "scene": "tb_cierre",
+   "dur": 121,
+   "clean": true,
+   "lineas": [
+    {
+     "texto": "AI LAB™",
+     "fuente": "ExtraBold",
+     "x": 0.5,
+     "y": 0.51,
+     "alto": 0.027,
+     "start": 1,
+     "cada": 1.6
+    }
+   ]
+  }
+ ]
+}

@@ -164,7 +164,7 @@ def anillo_archivo(R, s, i, k):
     p = PE.EASE[s.get("ease", "linear")](PE.clamp(i / max(s["dur"] - 1, 1)))
     cx = PE.kf(s.get("cx", .5), p) * W
     cy = PE.kf(s.get("cy", .5), p) * H
-    Rr = PE.kf(s.get("R", .6), p) * H
+    Rr = PE.kf(s.get("R", .6), p) * (H if PE.fmt(W, H) == "h" else PE.corto(W, H) * 1.25)   # vertical: radio sobre el ancho
     roll = math.radians(PE.kf(s.get("roll", 0), p))
     g = _ring(W, H, cx, cy, Rr, roll, s.get("tilt", .92), s.get("ghost", 0.0))
     g = cv2.GaussianBlur(g, (0, 0), 1.2)
@@ -223,6 +223,8 @@ def cajas_deteccion(frame, g, lf, W, H, seed, R):
     for _ in range(n):
         a = rnd.uniform(0, 2 * math.pi); r = math.sqrt(rnd.uniform(0, 1)) * .44 * H
         x, y = cx + r * math.cos(a) * 1.25, cy + r * math.sin(a)
+        if PE.fmt(W, H) != "h":                # vertical: la nube de cajas llena 0.9 W x 0.8 H
+            x, y = cx + r / (.44 * H) * math.cos(a) * .45 * W, cy + r / (.44 * H) * math.sin(a) * .4 * H
         w = rnd.randint(22, 120); h = int(w * rnd.uniform(.7, 1.4))
         boxes.append((int(x - w / 2), int(y - h / 2), w, h))
     ov = frame.copy()
@@ -321,19 +323,24 @@ def hud_cctv(R, s, i, k):
     # caja naranja (se re-centra en cada subcorte)
     rnd = random.Random(sub * 13 + 1)
     bw, bh = int(W * rnd.uniform(.2, .27)), int(H * rnd.uniform(.44, .52))
+    tk = 1.0
+    if PE.fmt(W, H) != "h":                    # vertical: caja de 0.5 W x 0.3 H y letra 1.5x
+        bw, bh, tk = int(bw * 2.2), int(bh * .62), 1.5
     bx, by = int(W * .5 - bw / 2 + rnd.randint(-60, 60)), int(H * .51 - bh / 2 + rnd.randint(-30, 30))
     cv2.rectangle(f, (bx, by), (bx + bw, by + bh), (64, 128, 208), 2, cv2.LINE_AA)
-    _mono(f, "persona", bx + 4, by - 20, 15, "#d08040", .8)
+    _mono(f, "persona", bx + 4, by - int(20 * tk), int(15 * tk), "#d08040", .8)
     # telemetría
     secs = 8 + sub // 2
     fps_ = [6.6, 6.6, 6.5, 6.7, 6.6, 6.5][sub % 6]
-    _mono(f, f"REC  \\ cam_04   10.{2 + sub}%   00:00:{secs:02d}   {fps_}fps   1.0x", int(W * .022), int(H * .018), 17, "#9fb4c0", .32)
-    _mono(f, f"det: 1  trk: {37 + sub}  q: 0.9{sub}", int(W * .022), int(H * .045), 15, "#9fb4c0", .25)
-    _mono(f, f"conf:0.{85 - sub}", int(W * .022), int(H * .935), 15, "#9fb4c0", .3)
+    _mono(f, f"REC  \\ cam_04   10.{2 + sub}%   00:00:{secs:02d}   {fps_}fps   1.0x", int(W * .022), int(H * .018) if tk == 1 else int(PE.area_segura(W, H)[1] * H), int(17 * tk), "#9fb4c0", .32)
+    _mono(f, f"det: 1  trk: {37 + sub}  q: 0.9{sub}", int(W * .022), int(H * .045) if tk == 1 else int(PE.area_segura(W, H)[1] * H + 34), int(15 * tk), "#9fb4c0", .25)
+    yb = H if tk == 1 else int((PE.area_segura(W, H)[3] + .065) * H)      # vertical: el pie sube al área segura
+    _mono(f, f"conf:0.{85 - sub}", int(W * .022), yb - int(H * .065), int(15 * tk), "#9fb4c0", .3)
     _mono(f, f"persona conf:0.{647 + sub * 13} [{135 + sub * 40},{1535 - sub * 22},{361 + sub * 9},{1774 - sub * 5}] 226x239",
-          int(W * .022), int(H * .958), 15, "#9fb4c0", .3)
-    cv2.rectangle(f, (int(W * .86), int(H * .965)), (int(W * .86 + 160 * (i + 1) / sum(cuts)), int(H * .972)), (230, 230, 230), -1)
-    cv2.rectangle(f, (int(W * .86), int(H * .965)), (int(W * .86 + 160), int(H * .972)), (120, 120, 120), 1)
+          int(W * .022), yb - int(H * .042), int((15 if tk == 1 else 13) * tk), "#9fb4c0", .3)
+    px0 = int(W * .86) if tk == 1 else int(W * .78)
+    cv2.rectangle(f, (px0, yb - int(H * .035)), (int(px0 + 160 * (i + 1) / sum(cuts)), yb - int(H * .028)), (230, 230, 230), -1)
+    cv2.rectangle(f, (px0, yb - int(H * .035)), (int(px0 + 160), yb - int(H * .028)), (120, 120, 120), 1)
     return f
 
 
@@ -348,11 +355,26 @@ def tablero_datos(R, s, i, k):
     Arriba: 2 PiP de detección (x 340-615 y 965-1785, y 40-385) con cajas naranjas que cambian cada cuadro.
     Izquierda: lista mono de estadísticas al ~30 %. Todo un poco suave/con brillo."""
     W, H = R.W, R.H
+    if PE.fmt(W, H) != "h":
+        # vertical/cuadrado: mismo tablero a escala uniforme en x (1300 unidades de diseño = W) y 1.5x en y,
+        # centrado en el alto; el PiP ancho se angosta (x 640-1250) para caber y la letra crece 1.5x
+        ky = 1.5 if PE.fmt(W, H) == "v" else 1.0
+        cw, chh = int(1916 * W / 1300), min(int(1078 * W / 1300 * ky), H)
+        c = _tablero(R, s, i, cw, chh, (640, 1250), 1.5)
+        out = np.full((H, W, 3), (3, 0, 1), np.uint8)
+        oy = (H - chh) // 2
+        x0 = int(12 * cw / 1916)
+        out[oy:oy + chh] = c[:, x0:x0 + W]
+        return out
+    return _tablero(R, s, i, W, H)
+
+
+def _tablero(R, s, i, W, H, pipb=(965, 1785), tk=1.0):
     sx, sy = W / 1916, H / 1078
     f = np.full((H, W, 3), (3, 0, 1), np.uint8)
     rnd = random.Random(i * 7 + 3)
     # PiPs superiores
-    for (x0, x1, src, t0) in ((340, 615, s.get("pip_a"), 1.0), (965, 1785, s.get("pip_b"), 2.0)):
+    for (x0, x1, src, t0) in ((340, 615, s.get("pip_a"), 1.0), (pipb[0], pipb[1], s.get("pip_b"), 2.0)):
         if not src:
             continue
         x0, x1, y0, y1 = int(x0 * sx), int(x1 * sx), int(40 * sy), int(385 * sy)
@@ -397,14 +419,14 @@ def tablero_datos(R, s, i, k):
     ov = f.copy(); cv2.fillPoly(ov, [poly], (8, 50, 110)); cv2.addWeighted(ov, .7, f, .3, 0, f)
     cv2.polylines(f, [np.stack([xs, ys], 1).astype(np.int32)], False, (40, 130, 220), 2, cv2.LINE_AA)
     cv2.line(f, (int(1000 * sx), int(900 * sy)), (int(1235 * sx), int(902 * sy)), (150, 150, 150), 1, cv2.LINE_AA)
-    _mono(f, "total pistas: 4,759", int(1000 * sx), int(455 * sy), 15, "#c8c8c8", .55)
-    _mono(f, "total pistas: 4,759", int(965 * sx), int(395 * sy), 14, "#d08040", .6)
+    _mono(f, "total pistas: 4,759", int(1000 * sx), int(455 * sy), int(15 * tk), "#c8c8c8", .55)
+    _mono(f, "total pistas: 4,759", int(pipb[0] * sx), int(395 * sy), int(14 * tk), "#d08040", .6)
     # lista de estadísticas a la izquierda
     stats = ["activos ahora      17", "personas total  2,891", "zonas              6", "alertas            3",
              "permanencia   04:12", "latencia       38 ms", "fps               24", "modelo        det-v3",
              "cola                0", "gpu              61%", "temp            58 C", "sesion       00:%02d:41" % (12 + i // 8)]
     for j, t in enumerate(stats):
-        _mono(f, t, int(30 * sx), int((430 + j * 22) * sy), 14, "#a0b4c0", .3)
+        _mono(f, t, int(30 * sx), int((430 + j * 22) * sy), int(14 * tk), "#a0b4c0", .3)
     cv2.rectangle(f, (int(30 * sx), int(700 * sy)), (int(300 * sx), int(1040 * sy)), (40, 40, 44), 1)
     for j in range(1, 8):
         cv2.line(f, (int(30 * sx), int((700 + j * 42) * sy)), (int(300 * sx), int((700 + j * 42) * sy)), (26, 26, 30), 1)
@@ -471,6 +493,11 @@ def logo_cierre(frame, g, lf, W, H, seed, R):
     Aquí: marca propia naranja #ff7a1a y texto 'AI Lab School' debajo (aparece al fijarse la marca).
     Parámetros g: fly (11), fade_start (cuadro local en que empieza el fundido), fade (13), text_at."""
     sx, sy = W / 1920, H / 1080
+    ox = oy = 0.0
+    vert = PE.fmt(W, H) != "h"
+    if vert:                                   # vertical: marca a escala uniforme (1.9x sobre el ancho), centrada
+        sx = sy = W / 1920 * 1.9
+        ox, oy = W / 2 - 976 * sx, H * .47 - 520 * sy
     fly = g.get("fly", 11)
     a_all = 1.0
     if lf >= g.get("fade_start", 55):
@@ -492,7 +519,7 @@ def logo_cierre(frame, g, lf, W, H, seed, R):
         e, e0 = ez(p), ez(p0)
         off = dist * (1 - e)
         vel = (e - e0) / (3.0 / fly)                   # 1 = velocidad del primer cuadro
-        x, y = cx * sx + ax_ * off, cy * sy + ay_ * off
+        x, y = cx * sx + ox + ax_ * off, cy * sy + oy + ay_ * off
         Lc = L * sx
         if L < 100 and p < 1:                          # pieza corta: barra "/" en vuelo -> cuadrado al llegar
             Lc = L * sx * (1 + 2.2 * (1 - e))
@@ -512,8 +539,8 @@ def logo_cierre(frame, g, lf, W, H, seed, R):
     lm = cv2.GaussianBlur(m[..., 0], (0, 0), .7)[..., None] if p >= 1 else m
     frame[:] = (frame * (1 - lm) + lay * lm).astype(np.uint8)
     if lf >= g.get("text_at", fly):
-        rg = PE.text_rgba("AI Lab School", int(.05 * H), "SemiBold", LOGO["color"], -0.01)
-        PE.blit(frame, rg, W * .5 - rg.shape[1] / 2 + 10 * sx, H * .655, a_all, anchor="l")
+        rg = PE.text_rgba("AI Lab School", int(.05 * H) if not vert else int(.075 * PE.corto(W, H)), "SemiBold", LOGO["color"], -0.01)
+        PE.blit(frame, rg, W * .5 - rg.shape[1] / 2 + (10 * sx if not vert else 0), H * .655 if not vert else H * .47 + 200 * sy, a_all, anchor="l")
 
 
 # ----------------------------------------------------------------------------- transiciones y post

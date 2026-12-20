@@ -167,6 +167,17 @@ def _variant(wd, lf):
             return v, n
     return cy[-1], len(cy) - 1
 
+def _lienzo(W, H, p):
+    """Lienzo de las medidas: (ancho, alto, x0, y0) en px. Las x/y/xh del bloque están medidas sobre un cuadro
+    9:16; en 16:9 o 1:1 se dibuja sobre un lienzo 9:16 virtual centrado (ancho = lado corto, ×1.25 en horizontal
+    para que el bloque no se pierda en el cuadro ancho), así el bloque conserva su forma y su tamaño de lectura.
+    "lienzo": "cuadro" en el plano = x/y/xh son fracciones del cuadro real (comportamiento sin adaptar)."""
+    if abs(W * 16 - H * 9) <= 2 or p.get("lienzo") == "cuadro":
+        return W, H, 0, 0
+    wv = float(p.get("lienzo_w", min(W, H) * (1.25 if W > H * 1.2 else 1.0)))
+    hv = wv * 16.0 / 9.0
+    return wv, hv, (W - wv) / 2.0, (H - hv) / 2.0
+
 def draw_block(frame, p, lf):
     """Dibuja el bloque en frame (BGR uint8) en el cuadro local lf.
     Palabra: {"w", "font", "f" (cuadro de entrada), "x" (borde izq. de la tinta, 0-1), "y" (línea base, 0-1),
@@ -176,12 +187,15 @@ def draw_block(frame, p, lf):
     su propio "xh" y usar x/y normales con "first_big": true (como en el original). Una variante puede ser un dict
     {"font", "s" (multiplica fit_w), "dy" (baja/sube el tope), "color", "tracking"}. Sin ciclo, "top" (en vez de
     "y") ancla la palabra por el tope de su tinta."""
-    H, W = frame.shape[:2]
+    Hr, Wr = frame.shape[:2]
+    W, H, xo, yo = _lienzo(Wr, Hr, p)
     col0 = p.get("color", "#f7f0d8")
     sc = float(p.get("scale", 1.0))
     ox, oy = p.get("cx", 0.5), p.get("cy", 0.5)       # el escalado se hace alrededor de este punto
-    def X(v): return (ox + (v - ox) * sc) * W
-    def Y(v): return (oy + (v - oy) * sc) * H
+    def X(v): return (ox + (v - ox) * sc) * W + xo
+    def Y(v):
+        y = (oy + (v - oy) * sc) * H + yo
+        return y if not yo else min(max(y, 0.07 * Hr), 0.94 * Hr)   # fuera de 9:16 nada se sale por arriba/abajo
     for wd in p.get("words", []):
         f0 = int(wd.get("f", 0))
         if lf < f0 or ("out" in wd and lf >= wd["out"]):
@@ -222,7 +236,7 @@ def fa_frase(R, s, i, k):
     f = np.empty((R.H, R.W, 3), np.uint8)
     f[:] = _hex(s.get("bg", "#000000"))
     draw_block(f, s, i)
-    sg = float(s.get("soft", 0.0)) * R.H / 1280.0
+    sg = float(s.get("soft", 0.0)) * _lienzo(R.W, R.H, s)[1] / 1280.0
     if sg > 0.05:
         f = cv2.GaussianBlur(f, (0, 0), sg)
     return f

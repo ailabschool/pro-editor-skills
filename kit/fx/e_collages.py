@@ -88,6 +88,15 @@ def _paste(dst, img, x0, y0, alpha=None):
         dst[ay0:ay1, ax0:ax1] = (roi * (1 - a) + s.astype(np.float32) * a).astype(np.uint8)
 
 
+def _cover(img, W, H):
+    """Escala y recorta al centro para llenar W x H sin deformar (formatos que no son 16:9)."""
+    h, w = img.shape[:2]
+    k = max(W / w, H / h)
+    im = cv2.resize(img, (max(W, int(round(w * k))), max(H, int(round(h * k)))))
+    y0, x0 = (im.shape[0] - H) // 2, (im.shape[1] - W) // 2
+    return im[y0:y0 + H, x0:x0 + W]
+
+
 def _pil_text(d, xy, text, size, fill, font_path=None, anchor="la"):
     f = ImageFont.truetype(font_path or os.path.join(PE.FONTS, "Montserrat-SemiBold.ttf"), size)
     d.text(xy, text, font=f, fill=fill, anchor=anchor)
@@ -133,12 +142,16 @@ def _card_img(n, seed):
     return _cache[key]
 
 
-def _wall_layout(seed, n):
-    """Tarjetas en espacio de mundo (unidades = ancho de cuadro a escala 1). d = profundidad relativa (1 = plano principal)."""
+def _wall_layout(seed, n, vert=False, asp=.5625):
+    """Tarjetas en espacio de mundo (unidades = ancho de cuadro a escala 1). d = profundidad relativa (1 = plano principal).
+    vert: rejilla más angosta y más alta (el retroceso vertical termina en 0.4, no en 0.22)."""
     rnd = random.Random(seed)
     cards = [dict(x=-.08, y=.07, w=.43, d=1.0, n=0)]          # la tarjeta principal (826 px de ancho al inicio)
     cards.append(dict(x=.36, y=-.27, w=.36, d=1.0, n=1))      # la de arriba a la derecha que se asoma desde f0
     cols, rows = 10, 8                                         # rejilla aproximada que llena el cuadro a 0.22
+    if vert:
+        cards = [dict(x=-.04, y=.05, w=.62, d=1.0, n=0), dict(x=.3, y=-.62, w=.5, d=1.0, n=1)]
+        cols, rows = 7, int(round(2.6 * asp / .36)) + 3
     k = 2
     for r in range(rows):
         for c in range(cols):
@@ -149,7 +162,7 @@ def _wall_layout(seed, n):
             # al inicio (cámara en 1) solo se ven la principal y la de arriba a la derecha: el resto debe caer fuera
             sc0 = 1 / d
             hw, hh = w * sc0 / 2, w * .75 * sc0 / 2
-            if abs(x * sc0) - hw < .52 and abs(y * sc0) - hh < .29:
+            if abs(x * sc0) - hw < .52 and abs(y * sc0) - hh < (asp / 2 + .01 if vert else .29):
                 continue
             cards.append(dict(x=x, y=y, w=w, d=d, n=k)); k += 1
     # dos tarjetas muy cercanas que pasan desenfocadas por la izquierda (f763–f770)
@@ -168,10 +181,13 @@ def muro_tarjetas(R, s, i, k):
     curve = s.get("curve", WALL_CURVE)
     z = curve[min(i, len(curve) - 1)]
     zprev = curve[min(max(i - 1, 0), len(curve) - 1)]
+    vert = PE.fmt(W, H) != "h"
+    if vert:                                  # vertical: el retroceso termina en 0.4 para que las tarjetas se lean
+        z, zprev = 1 - (1 - z) * .77, 1 - (1 - zprev) * .77
     D = 1 / z                                 # distancia de la cámara al plano principal
     f = np.full((H, W, 3), _hex("#0b0a0c"), np.uint8)
     cx0, cy0 = W * .5 - .03 * W * (1 - z), H * .5
-    lay = _wall_layout(s.get("seed", 7), 0)
+    lay = _wall_layout(s.get("seed", 7), 0, vert, H / W)
     for c in sorted(lay, key=lambda c: -c["d"]):
         dist = D + c["d"] - 1
         if dist <= .05:
@@ -234,6 +250,11 @@ def telefono_mano(R, s, i, k):
     m = np.zeros((H, W), np.uint8)
     pw, phh = int(W * .17), int(H * .78)
     x0, y0 = int(W * .545), int(H * .08)
+    Wo, Ho = W, H
+    if PE.fmt(W, H) != "h":                   # vertical: teléfono de 0.4 W con su proporción, centrado; la mano se mide con él
+        pw = int(W * .4); phh = int(pw * 2.05)
+        x0, y0 = int(W * .36), int(H * .46 - phh * .5)
+        W, H = int(pw / .17), int(phh / .78)  # cuadro "virtual" para las medidas de la mano
     _rounded(m, x0, y0, x0 + pw, y0 + phh, int(pw * .2))
     ph[m > 0] = _hex("#d9d6d6")
     sm = np.zeros_like(m)
@@ -249,12 +270,13 @@ def telefono_mano(R, s, i, k):
     cv2.circle(ph, (x0 + pw - 50, y0 + phh - 60), 14, (40, 40, 40), -1, cv2.LINE_AA)
     # mano: palma bajo el teléfono, pulgar a la izquierda y dedos curvos a la derecha (formas de piel suaves)
     skin, skin_d = _hex("#d6a58a"), _hex("#a8735c")
-    hm = np.zeros((H, W, 3), np.uint8); ha = np.zeros((H, W), np.uint8)
+    hm = np.zeros((Ho, Wo, 3), np.uint8); ha = np.zeros((Ho, Wo), np.uint8)
     cv2.ellipse(ha, (x0 + int(pw * .35), y0 + int(phh * .98)), (int(pw * .55), int(H * .22)), -25, 0, 360, 255, -1)
     cv2.ellipse(ha, (x0 - int(pw * .02), y0 + int(phh * .62)), (int(pw * .1), int(H * .14)), 15, 0, 360, 255, -1)
     for j in range(4):
         cv2.ellipse(ha, (x0 + pw + 4, y0 + int(phh * (.45 + .1 * j))), (int(pw * .12), int(H * .035)), 0, 0, 360, 255, -1)
     cv2.ellipse(ha, (x0 - int(pw * 1.2), y0 + int(phh * 1.05)), (int(W * .25), int(H * .12)), -32, 0, 360, 255, -1)  # antebrazo
+    W, H = Wo, Ho
     hm[:] = skin
     shade = np.linspace(1.0, .78, W)[None, :, None]
     hm = (hm * shade).astype(np.uint8)
@@ -265,7 +287,7 @@ def telefono_mano(R, s, i, k):
     f = (f * (1 - a_h[..., None]) + cv2.GaussianBlur(hm, (0, 0), 3) * a_h[..., None]).astype(np.uint8)
     # inclinación ~-12° y empuje de 0.28 %/f
     sc = 1 + .0028 * i
-    M = cv2.getRotationMatrix2D((W * .63, H * .5), 12, sc)
+    M = cv2.getRotationMatrix2D((W * .63, H * .5) if PE.fmt(W, H) == "h" else (x0 + pw / 2, y0 + phh / 2), 12, sc)
     return cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REFLECT)
 
 
@@ -303,7 +325,7 @@ def telefono_macro(R, s, i, k):
     src_q = np.float32([[0, 0], [g2.shape[1], 0], [g2.shape[1], g2.shape[0]], [0, g2.shape[0]]])
     cx = W * .5
     top, bot = H * -.05, H * 1.15
-    tw, bw = W * .55 * sc, W * 1.15 * sc
+    tw, bw = W * (.55 if PE.fmt(W, H) == "h" else .72) * sc, W * 1.15 * sc
     dst = np.float32([[cx - tw / 2, top], [cx + tw / 2, top], [cx + bw / 2, bot], [cx - bw / 2, bot]])
     Mx = cv2.getPerspectiveTransform(src_q, dst)
     f = cv2.warpPerspective(g2, Mx, (W, H), borderValue=_hex("#070406"))
@@ -465,10 +487,14 @@ def muro_duotono(R, s, i, k):
             continue
         grow = 1 + .007 * j
         bw = int(W * hd["w"] * grow); bh = int(bw * 1.25)
+        top = H * hd["top"]
+        if PE.fmt(W, H) != "h":               # vertical: bustos 1.75x, apoyados abajo con la misma parte visible
+            bw = int(W * hd["w"] * 1.75 * grow); bh = int(bw * 1.25)
+            top = H - (1 - hd["top"]) * .45 / hd["w"] * (bh / grow)
         col, al = _bust(hd["seed"], bw, bh)
         # sube desde abajo: expo-out, ~1/3 H el primer cuadro
         rise = (1 - .62) ** j if j < 8 else 0
-        y = H * hd["top"] - (grow - 1) * bh * .3 + rise * H * .9
+        y = top - (grow - 1) * bh * .3 + rise * H * .9
         x = W * hd["x"] - bw / 2
         if j < 5:
             vb = 15 * (1 - j / 5) + 1
@@ -543,17 +569,18 @@ def _band_logo(W, bh):
     return _cache[key]
 
 
-def _band_led(W, bh):
-    """Franja inferior: letrero LED de matriz de puntos 'ai lab' sobre muro de piedra con postes claros."""
-    key = ("bled", W, bh)
+def _band_led(W, bh, wide=False):
+    """Franja inferior: letrero LED de matriz de puntos 'ai lab' sobre muro de piedra con postes claros.
+    wide: el panel ocupa 0.12–0.88 W (vertical)."""
+    key = ("bled", W, bh, wide)
     if key not in _cache:
         rng = np.random.default_rng(4)
         stone = rng.normal(70, 18, (bh // 6, W // 6)).astype(np.float32)
         stone = cv2.resize(cv2.GaussianBlur(stone, (0, 0), 1.5), (W, bh))
         f = cv2.merge([stone * .9, stone * .95, stone]).clip(0, 255).astype(np.uint8)
-        x0, x1 = int(W * .3), int(W * .7)
+        x0, x1 = (int(W * .3), int(W * .7)) if not wide else (int(W * .12), int(W * .88))
         f[:, x0:x1] = (12, 12, 14)
-        for xx in (int(W * .045), x0 - 40, x1 + 20, int(W * .94)):
+        for xx in ((int(W * .045), x0 - 40, x1 + 20, int(W * .94)) if not wide else (x0 - 40, x1 + 12)):
             f[:, xx:xx + 28] = (205, 210, 215)
         tx = Image.new("L", (x1 - x0, bh), 0)
         ImageDraw.Draw(tx).text(((x1 - x0) // 2, bh // 2), "ai lab", font=ImageFont.truetype(os.path.join(PE.FONTS, "Montserrat-Bold.ttf"), int(bh * .55)), fill=255, anchor="mm")
@@ -583,19 +610,23 @@ def triptico(R, s, i, k):
     bh = int(H / 3)
     f = np.full((H, W, 3), _hex("#03070b"), np.uint8)
     edge = TRIP_EDGE[min(i, len(TRIP_EDGE) - 1)] * sx
-    logo = _band_logo(W, bh - 6)
+    vert = PE.fmt(W, H) != "h"
+    hb = bh - 6 if not vert else int(W * .36)         # vertical: franjas de 0.36 W de alto centradas en su tercio
+    logo = _band_logo(W, hb)
     lx = edge - logo.shape[1] * .82
+    if vert:
+        lx = edge * 1.28 - logo.shape[1]              # termina centrado (0.03–0.97 W)
     band = logo
     if i < len(TRIP_EDGE):
         v = (TRIP_EDGE[i] - TRIP_EDGE[i - 1]) * sx if i > 0 else 57
         if v > 100:
             band = PE.dir_blur(logo, min(v * .35, 140), 0)
-    _paste(f, band, lx, 0)
+    _paste(f, band, lx, 0 if not vert else H * .2 - hb / 2)
     if i >= 11:
         name = s.get("name", "Modelo 5.5")
         im = Image.new("L", (W, bh), 0)
         d = ImageDraw.Draw(im)
-        fnt = ImageFont.truetype(SERIF, int(72 / .68 * sx))       # cap 72 px
+        fnt = ImageFont.truetype(SERIF, int(72 / .68 * (sx if not vert else W / 1078 * 1.1)))       # cap 72 px
         d.text((W // 2, int(574 * H / 1078) - bh), name, font=fnt, fill=255, anchor="ms")
         ghost = Image.new("L", (W, bh), 0)
         ImageDraw.Draw(ghost).text((W // 2, int(574 * H / 1078) - bh), "modelo  ·  agente  ·  " + name + "  ·  nube", font=fnt, fill=255, anchor="ms")
@@ -608,8 +639,13 @@ def triptico(R, s, i, k):
         mid = f[bh:2 * bh].astype(np.float32)
         f[bh:2 * bh] = (mid * (1 - a[..., None]) + np.array(_hex("#d5d0c5"), np.float32) * a[..., None]).astype(np.uint8)
     if i >= 16:
-        led = _band_led(W, H - 2 * bh - 6)
-        f[2 * bh + 6:] = led
+        if vert:
+            led = _band_led(W, hb, True)
+            y_ = int(H * .82 - hb / 2) if H > W * 1.5 else H - hb
+            f[y_:y_ + hb] = led
+        else:
+            led = _band_led(W, H - 2 * bh - 6)
+            f[2 * bh + 6:] = led
     if i >= s["dur"] - 2:
         q = i - (s["dur"] - 3)
         f = PE.dir_blur(f, 40 * q, 0)
@@ -632,7 +668,8 @@ def caballo_hud(R, s, i, k):
     W, H = R.W, R.H
     t = s.get("in", 1.0) + i / 24
     src = _horse_src(t)
-    bg = cv2.resize(src, (W, H))
+    vert = PE.fmt(W, H) != "h"
+    bg = cv2.resize(src, (W, H)) if not vert else _cover(src, W, H)
     bg = _gmap(cv2.GaussianBlur(bg, (0, 0), 18), [(0, "#05080c"), (.6, "#1d2731"), (1, "#56616b")])
     rnd = random.Random(k * 100 + i)
     sc = 1 + .14 * i / max(s["dur"] - 1, 1)
@@ -640,7 +677,10 @@ def caballo_hud(R, s, i, k):
     cw, ch = int((1705 - 570) / 1916 * W * sc), int(H * .83 * sc)
     cx0 = int(570 / 1916 * W + jx - (cw - (1705 - 570) / 1916 * W) / 2)
     cy0 = int(H * .17 + jy)
-    card = cv2.resize(src, (cw, ch))
+    if vert:                                    # vertical: tarjeta de 0.84 W, casi cuadrada, bajo el centro
+        cw = int(.84 * W * sc); ch = int(cw * 1.1)
+        cx0 = int(W * .5 - cw / 2 + jx * .5); cy0 = int(H * .56 - ch / 2 + jy)
+    card = cv2.resize(src, (cw, ch)) if not vert else _cover(src, cw, ch)
     card = _gmap(card, [(0, "#010005"), (.45, "#203a44"), (.8, "#afbebe"), (1, "#f2f8f8")])
     if i < 2:                                   # barrido de filas: columnas estiradas
         col = card[:, ::8]
@@ -653,7 +693,7 @@ def caballo_hud(R, s, i, k):
     # HUD
     im = Image.fromarray(f[..., ::-1].copy())
     d = ImageDraw.Draw(im, "RGBA")
-    mono = PE.mono_font(int(22 / .73 * W / 1916 * .55))
+    mono = PE.mono_font(int(22 / .73 * (W / 1916 if not vert else W / 1078 * .85) * .55))
     bx0, by0 = cx0 + int(cw * rnd.uniform(.12, .2)), cy0 + int(ch * rnd.uniform(.1, .18))
     bx1, by1 = cx0 + int(cw * rnd.uniform(.72, .8)), cy0 + int(ch * rnd.uniform(.42, .5))
     crim = (168, 30, 70, 230)
@@ -692,7 +732,7 @@ def siluetas(R, s, i, k):
     Las siluetas salen del material invirtiendo y umbralizando suave la luma del clip de caballos."""
     W, H = R.W, R.H
     src = _horse_src(s.get("in", 3.0) + i / 24)
-    g = cv2.cvtColor(cv2.resize(src, (W, H)), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+    g = cv2.cvtColor(cv2.resize(src, (W, H)) if PE.fmt(W, H) == "h" else _cover(src, W, H), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
     g = cv2.GaussianBlur(g, (0, 0), 3)
     m = np.clip((g - g.mean()) * 3.2 + .5, 0, 1)
     if s.get("flip_luma", True):

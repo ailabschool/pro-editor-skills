@@ -1,0 +1,139 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "sa_silueta_roja",
+   "dur": 144,
+   "clean": true,
+   "look": "none",
+   "src": "src/conferencista.mp4",
+   "matte": "src/conferencista_matte.mp4",
+   "in": 0.2,
+   "camara": {
+    "s": [
+     1.0,
+     1.05
+    ]
+   },
+   "rojo": "#e60000",
+   "sol": {
+    "x": 0.7,
+    "y": 0.24,
+    "r": 0.11,
+    "color": "#ff5a4a"
+   },
+   "patron": [
+    [
+     30,
+     "color"
+    ],
+    [
+     4,
+     "silueta"
+    ],
+    [
+     4,
+     "color"
+    ],
+    [
+     4,
+     "silueta"
+    ],
+    [
+     4,
+     "color"
+    ],
+    [
+     8,
+     "silueta",
+     {
+      "tipo": "franja",
+      "de": 0.5,
+      "a": 0.5,
+      "ancho": 0.2
+     }
+    ],
+    [
+     8,
+     "silueta",
+     {
+      "tipo": "lineal",
+      "de": 0,
+      "a": 1,
+      "ease": "out"
+     }
+    ],
+    [
+     16,
+     "silueta"
+    ],
+    [
+     4,
+     "color"
+    ],
+    [
+     4,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x": 0.5,
+      "y": 0.56,
+      "w": 0.6,
+      "h": 0.2
+     }
+    ],
+    [
+     4,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x": 0.5,
+      "y": 0.56,
+      "w": 0.9,
+      "h": 0.34
+     }
+    ],
+    [
+     6,
+     "silueta",
+     {
+      "tipo": "lineal",
+      "ang": 90,
+      "de": 0,
+      "a": 1
+     }
+    ],
+    [
+     4,
+     "color"
+    ],
+    [
+     4,
+     "silueta"
+    ],
+    [
+     4,
+     "color"
+    ],
+    [
+     36,
+     "silueta"
+    ]
+   ],
+   "banda": [
+    0.0,
+    1.0
+   ]
+  }
+ ]
+}

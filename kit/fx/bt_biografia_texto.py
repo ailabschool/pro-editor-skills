@@ -33,6 +33,22 @@ AZUL = "#0d37f6"            # azul del plano (medido BGR 246,55,13)
 NEGRO = "#020001"           # negro del fondo (medido)
 
 # ----------------------------------------------------------------------------- utilidades
+def _hz(W, H):
+    """True en 16:9 (formato medido): ese camino no cambia."""
+    return PE.fmt(W, H) == "h"
+
+def _U(W, H):
+    """Unidad de los tamaños (em, grosores, radios): el alto en 16:9; en 9:16 y 1:1 el lado corto, para que la letra
+    mida lo mismo respecto al lado corto que en el original."""
+    return H if _hz(W, H) else PE.corto(W, H)
+
+def _cabe(W, H, lineas, px, peso, tracking, x, x1=None):
+    """Factor ≤ 1 para que el renglón más ancho quepa entre x (px) y el borde derecho seguro. En 16:9 siempre 1."""
+    if _hz(W, H):
+        return 1.0
+    lim = (PE.area_segura(W, H)[2] * W if x1 is None else x1) - x
+    an = max([_texto(l, px, peso, "#ffffff", tracking).shape[1] - 8 for l in lineas if l] or [1])
+    return min(1.0, max(lim, 1) / float(an))
 def _ease(name, t):
     t = 0.0 if t < 0 else 1.0 if t > 1 else t
     if name == "out2":                      # ease-out cuadrático: la curva medida en el fundido del bloque
@@ -249,7 +265,9 @@ def bt_palabra_gigante(R, s, i, k):
     tx = est.get("texto")
     if tx:
         peso = s.get("peso", FUENTE)
-        alto = est.get("alto", s.get("alto", 0.667)) * H
+        hz = _hz(W, H)
+        U = _U(W, H)
+        alto = est.get("alto", s.get("alto", 0.667)) * U
         px0 = 400
         ref = _tinta(_texto("H1", px0, peso, "#ffffff", 0))
         px = int(px0 * alto / (ref[3] - ref[1]))
@@ -260,20 +278,27 @@ def bt_palabra_gigante(R, s, i, k):
                 peor = 1.0
                 for e in s["estados"]:
                     if e.get("texto"):
-                        a_ = e.get("alto", s.get("alto", 0.667)) * H
+                        a_ = e.get("alto", s.get("alto", 0.667)) * U
                         t_ = _tinta(_texto(e["texto"], int(px0 * a_ / (ref[3] - ref[1])), peso, "#ffffff", s.get("tracking", TRACK)))
                         peor = min(peor, s.get("ancho", 0.85) * W / max(t_[2] - t_[0], 1))
                 s["_cond"] = peor
             cond = s["_cond"]
-        if cond < 0.999:
+        if cond < 0.999 and not hz:            # vertical/cuadrado: la palabra se reduce entera (no se aplasta) hasta caber
+            px = max(int(px * cond), 8); alto *= cond
+            im = _texto(tx, px, peso, s.get("color", "#ffffff"), s.get("tracking", TRACK))
+        elif cond < 0.999:
             im = cv2.resize(im, (max(int(im.shape[1] * cond), 1), im.shape[0]), interpolation=cv2.INTER_AREA)
         if s.get("suave", 1.2):                # el texto del reel tiene el borde ligeramente blando
-            im = cv2.GaussianBlur(im, (0, 0), s.get("suave", 1.2) * H / 1080)
+            im = cv2.GaussianBlur(im, (0, 0), s.get("suave", 1.2) * U / 1080)
         x0, y0, x1, y1 = _tinta(im)
         # el centro vertical se mide sobre el alto de mayúscula: usa la línea base de la fuente
         asc = _linea_base(px, peso)
         base_y = est.get("y", 0.516) * H + alto / 2
-        _pon(f, im, est.get("x", 0.075) * W - x0, base_y - asc - 4)
+        xi = est.get("x", 0.075) * W
+        if not hz:                             # nunca se sale por la derecha: se recorre hacia dentro del área segura
+            a = PE.area_segura(W, H)
+            xi = max(min(xi, a[2] * W - (x1 - x0)), a[0] * W)
+        _pon(f, im, xi - x0, base_y - asc - 4)
     return f
 
 # ----------------------------------------------------------------------------- SHOT: texto detrás del sujeto
@@ -294,10 +319,13 @@ def bt_detras(R, s, i, k):
     rc = s.get("recorte", [0.5, 0.5, 1.0])
     img = _look(_cover(src, w, h, rc[0], rc[1], rc[2] * (em[0] + (em[1] - em[0]) * p)), s.get("look_foto"))
     capa = img.copy()
-    px = s.get("size", 0.368) * H
+    U = _U(W, H)
+    px = s.get("size", 0.368) * U
     lineas = [l["texto"] if l["f"] <= i else "" for l in s.get("lineas", [])]
-    _renglones(capa, lineas, s.get("x", 0.135) * W - x0, s.get("y0", 0.354) * H - y0, px, s.get("paso", 0.275) * H,
-               s.get("peso"), s.get("color", "#ffffff"), s.get("tracking", TRACK), suave=s.get("suave", 1.0) * H / 1080)
+    xt = s.get("x", 0.135) * W
+    kf = _cabe(W, H, [l["texto"] for l in s.get("lineas", [])], px, s.get("peso"), s.get("tracking", TRACK), xt, x1 - (xt - x0))
+    _renglones(capa, lineas, xt - x0, s.get("y0", 0.354) * H - y0 - (1 - kf) * px * .7, px * kf, s.get("paso", 0.275) * U * kf,
+               s.get("peso"), s.get("color", "#ffffff"), s.get("tracking", TRACK), suave=s.get("suave", 1.0) * U / 1080)
     modo = s.get("mascara", "persona")
     if modo == "persona":
         m = persona(img, (s["src"], round(t, 3), w, h, tuple(rc)), s.get("umbral", 0.4))
@@ -330,17 +358,18 @@ def bt_foto(R, s, i, k):
         img = _look(_cover(src, W, H, rc[0], rc[1], z), s.get("look_foto"))
         fo = s.get("foco")
         if fo:
-            bl = cv2.GaussianBlur(img, (0, 0), fo.get("blur", 14) * H / 1080)
+            bl = cv2.GaussianBlur(img, (0, 0), fo.get("blur", 14) * _U(W, H) / 1080)
             m = np.zeros((H, W), np.uint8)
             xa, xb = int((fo["x"] - fo["w"] / 2) * W), int((fo["x"] + fo["w"] / 2) * W)
             m[:, max(xa, 0):xb] = 255
-            m = cv2.GaussianBlur(m, (0, 0), fo.get("pluma", 60) * H / 1080)
+            m = cv2.GaussianBlur(m, (0, 0), fo.get("pluma", 60) * _U(W, H) / 1080)
             img = _mix(img, bl, m)
         return img
-    bx, by, bw, bh = s.get("caja", [0.183, 0.126, 0.629, 0.748])
+    # marco por defecto: el medido en 16:9; en 9:16 uno apaisado arriba (deja sitio al bloque debajo); en 1:1 centrado
+    bx, by, bw, bh = s.get("caja") or {"h": [0.183, 0.126, 0.629, 0.748], "v": [0.08, 0.15, 0.84, 0.42]}.get(PE.fmt(W, H), [0.14, 0.1, 0.72, 0.6])
     w, h = int(bw * W), int(bh * H)
     img = _look(_cover(src, w, h, rc[0], rc[1], z), s.get("look_foto")).copy()
-    u = H / 1080
+    u = _U(W, H) / 1080
     if s.get("borde", True):                   # canto cálido tenue de foto impresa + viñeta interior
         cv2.rectangle(img, (0, 0), (w - 1, h - 1), PE.hex2bgr(s.get("borde_color", "#e9d9c2")), max(int(3 * u), 1))
     m = _rrect_mask(w, h, s.get("radio", 10) * u)
@@ -455,10 +484,17 @@ def bt_carga(R, s, i, k):
     paso = s.get("paso", 2)
     n = i // paso
     pct = min(s.get("desde", 0) + n * s.get("por_paso", 10.8), 100)
-    c = max(int(round(24 * H / 1080 * s.get("escala", 1.0))), 2)
+    c = max(int(round(24 * _U(W, H) / 1080 * s.get("escala", 1.0))), 2)
     col = PE.hex2bgr(s.get("color", "#3a2416"))
-    x0, x1 = int(.175 * W) // c * c, int(.825 * W) // c * c
-    y0, y1 = int(.39 * H) // c * c, int(.61 * H) // c * c
+    if _hz(W, H):
+        x0, x1 = int(.175 * W) // c * c, int(.825 * W) // c * c
+        y0, y1 = int(.39 * H) // c * c, int(.61 * H) // c * c
+        yr, yp = .30 * H, .70 * H
+    else:                                      # vertical/cuadrado: barra de 0.10 a 0.90 del ancho, misma celda y mismo alto en px
+        U = _U(W, H); yc = s.get("y", 0.45) * H
+        x0, x1 = int(.10 * W) // c * c, int(.90 * W) // c * c
+        y0, y1 = int(yc - .11 * U) // c * c, int(yc + .11 * U) // c * c
+        yr, yp = yc - .20 * U, yc + .20 * U
     # contorno escalonado (esquinas a 45° en 2 escalones)
     cv2.rectangle(f, (x0 + c, y0), (x1 - c, y0 + c - 1), col, -1); cv2.rectangle(f, (x0 + c, y1 - c), (x1 - c, y1 - 1), col, -1)
     for xx in (x0, x1 - c):
@@ -473,8 +509,8 @@ def bt_carga(R, s, i, k):
         xs_ = xa + j * (seg + hueco)
         cv2.rectangle(f, (xs_, y0 + 2 * c), (xs_ + seg - 1, y1 - 2 * c - 1), col, -1)
     puntos = "." * min(1 + n // max(s.get("cada_punto", 3), 1), 3)
-    _pixtexto(f, s.get("texto", "CARGANDO") + puntos, W / 2, .30 * H, max(int(c * .4), 2), col, 2)
-    _pixtexto(f, f"{int(pct)}%", W / 2, .70 * H, max(int(c * .33), 2), PE.hex2bgr(s.get("color_pct", "#d9c8f0")), 2)
+    _pixtexto(f, s.get("texto", "CARGANDO") + puntos, W / 2, yr, max(int(c * .4), 2), col, 2)
+    _pixtexto(f, f"{int(pct)}%", W / 2, yp, max(int(c * .33), 2), PE.hex2bgr(s.get("color_pct", "#d9c8f0")), 2)
     return f
 
 # ----------------------------------------------------------------------------- SHOT: sitio web antiguo
@@ -581,9 +617,9 @@ def bt_sitio(R, s, i, k):
         vis = vis.copy()
         d = s.get("desenfoque_izq", 0.16)       # el reel desenfoca la columna izquierda (profundidad de campo falsa)
         if d:
-            bl = cv2.GaussianBlur(vis, (0, 0), 7 * H / 1080)
+            bl = cv2.GaussianBlur(vis, (0, 0), 7 * _U(W, H) / 1080)
             m = np.zeros((H, W), np.uint8); m[:, int(d * W):] = 255
-            m = cv2.GaussianBlur(m, (0, 0), 50 * H / 1080)
+            m = cv2.GaussianBlur(m, (0, 0), 50 * _U(W, H) / 1080)
             vis = _mix(vis, bl, m)
         return vis
     f = np.full((H, W, 3), PE.hex2bgr(s.get("fondo", NEGRO)), np.uint8)
@@ -628,7 +664,7 @@ def bt_logo(R, s, i, k):
     f = np.full((H, W, 3), PE.hex2bgr(s.get("fondo", "#fbfbfd")), np.uint8)
     p = i / max(s["dur"] - 1, 1)
     em = s.get("empuje", [1.0, 1.05])
-    S = int(s.get("alto", 0.80) * H * (em[0] + (em[1] - em[0]) * p))
+    S = int(s.get("alto", 0.80) * _U(W, H) * (em[0] + (em[1] - em[0]) * p))
     if s.get("src"):
         lg = cv2.imread(_path(R, s["src"]), cv2.IMREAD_UNCHANGED)
         lg = cv2.resize(lg, (int(lg.shape[1] * S / lg.shape[0]), S), interpolation=cv2.INTER_AREA)
@@ -675,15 +711,16 @@ def _cursor(frame, g, lf, W, H):
     tipo = g.get("tipo", "flecha")
     if g.get("mano_desde") is not None and lf >= g["mano_desde"]:
         tipo = "mano"
-    alto = g.get("alto", 0.12) * H
+    U = _U(W, H)
+    alto = g.get("alto", 0.12) * U
     ck = g.get("clic")
     if ck is not None and 0 <= lf - ck < 2:
         alto *= 0.9                              # se encoge 10 % dos cuadros: el "apretón" del clic
     im, punta = _cursor_img(tipo, alto)
     if ck is not None and 0 <= lf - ck < 5:
-        r = int((0.02 + 0.018 * (lf - ck)) * H)
+        r = int((0.02 + 0.018 * (lf - ck)) * U)
         ov = frame.copy()
-        cv2.circle(ov, (int(x * W), int(y * H)), r, (255, 255, 255), max(int(H * .006), 2), cv2.LINE_AA)
+        cv2.circle(ov, (int(x * W), int(y * H)), r, (255, 255, 255), max(int(U * .006), 2), cv2.LINE_AA)
         cv2.addWeighted(ov, 1 - (lf - ck) / 5, frame, (lf - ck) / 5, 0, frame)
     _pon(frame, im, x * W - punta[0] * im.shape[1], y * H - punta[1] * im.shape[0])
 
@@ -698,12 +735,13 @@ def bt_boton(R, s, i, k):
     texto · color "#57a639" (verde medido; AI Lab: #ff7a1a) · caja [x0, y0, x1, y1] · deriva (−0.09) · cursor {...} (ver bt_cursor)."""
     W, H = R.W, R.H
     f = np.full((H, W, 3), PE.hex2bgr(s.get("fondo", "#0d0d0e")), np.uint8)
-    u = H / 1080
+    U = _U(W, H); u = U / 1080
     # siluetas oscuras apenas visibles detrás (en el reel es una captura ampliada de un sitio oscuro)
     cv2.rectangle(f, (int(.18 * W), 0), (int(.62 * W), int(.22 * H)), (5, 5, 5), -1)
     cv2.rectangle(f, (int(.2 * W), int(.93 * H)), (int(.85 * W), H), (4, 4, 4), -1)
-    x0, y0, x1, y1 = s.get("caja", [0.09, 0.37, 0.93, 0.78])
-    dv = s.get("deriva", -0.09) * i / max(s["dur"] - 1, 1)       # la página sube mientras llega el cursor (medido −0.09 en 14 cuadros)
+    # en 9:16 el botón conserva su proporción apaisada (0.82 del ancho) en vez de estirarse a lo alto
+    x0, y0, x1, y1 = s.get("caja") or {"h": [0.09, 0.37, 0.93, 0.78], "v": [0.09, 0.385, 0.91, 0.512]}.get(PE.fmt(W, H), [0.09, 0.39, 0.91, 0.62])
+    dv = s.get("deriva", -0.09) * U / H * i / max(s["dur"] - 1, 1)       # la página sube mientras llega el cursor (medido −0.09 en 14 cuadros)
     y0, y1 = y0 + dv, y1 + dv
     X0, Y0, X1, Y1 = int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H)
     col = PE.hex2bgr(s.get("color", "#57a639"))
@@ -713,8 +751,10 @@ def bt_boton(R, s, i, k):
         col = tuple(int(c * .8) for c in col)   # el botón se oscurece 3 cuadros al clic
     bt = np.full((Y1 - Y0, X1 - X0, 3), col, np.uint8)
     f[Y0:Y1, X0:X1] = _mix(bt, f[Y0:Y1, X0:X1].copy(), _rrect_mask(X1 - X0, Y1 - Y0, 14 * u))
-    px = s.get("size", 0.135) * H
+    px = s.get("size", 0.135) * U
     im = _texto(s.get("texto", "Crea tu agente"), px, s.get("peso", "Inter-Medium"), "#f4f7f0", s.get("tracking", 0.02))
+    if not _hz(W, H):
+        im = PE.fit_w(im, int((X1 - X0) * .84), int((Y1 - Y0) * .7))
     PE.blit(f, im, (X0 + X1) / 2, (Y0 + Y1) / 2)
     f = cv2.GaussianBlur(f, (0, 0), s.get("blando", 2.2) * u)        # captura ampliada: se ve blanda
     if cur:
@@ -733,7 +773,9 @@ def bt_cierre(R, s, i, k):
             cur = t
     if cur and cur.get("texto"):
         lineas = cur["texto"].split("\n")
-        px = cur.get("size", s.get("size", 0.054)) * H
+        px = cur.get("size", s.get("size", 0.054)) * _U(W, H)
+        a = PE.area_segura(W, H)
+        px *= _cabe(W, H, lineas, px, cur.get("peso", s.get("peso", "Inter-SemiBold")), s.get("tracking", -0.02), a[0] * W)
         for n, ln in enumerate(lineas):
             im = _texto(ln, px, cur.get("peso", s.get("peso", "Inter-SemiBold")), cur.get("color", "#ffffff"), s.get("tracking", -0.02))
             PE.blit(f, im, W / 2, s.get("y", 0.49) * H + (n - (len(lineas) - 1) / 2) * px * 1.25)
@@ -750,10 +792,13 @@ def bt_bloque(frame, g, lf, W, H, seed, R):
     dur = g.get("dur", 10 ** 6)
     if lf < 0 or lf >= dur:
         return
-    px = g.get("size", 0.10) * H
-    paso = g.get("paso", 0.89 * g.get("size", 0.10)) * H
+    U = _U(W, H)
+    px = g.get("size", 0.10) * U
+    paso = g.get("paso", 0.89 * g.get("size", 0.10)) * U
     peso = g.get("peso"); col = g.get("color", "#ffffff"); tr = g.get("tracking", TRACK)
     x = g.get("x", 0.08) * W; y = g.get("y", 0.60) * H
+    kf = _cabe(W, H, g["lineas"], px, peso, tr, x)           # fuera de 16:9: el bloque se reduce si un renglón no cabe
+    px *= kf; paso *= kf
     asc = _linea_base(px, peso)
     modo = g.get("modo", "fade")
     fout = 1.0
@@ -814,7 +859,8 @@ def bt_flecha(frame, g, lf, W, H, seed, R):
     pts = _curva(p0, p1, g.get("comba", 0.28))
     q = min((lf + 1) / max(g.get("trazo", 2), 1), 1.0)
     nseg = max(int(len(pts) * q), 2)
-    gr = max(int(g.get("grosor", 0.021) * H), 2)
+    U = _U(W, H)
+    gr = max(int(g.get("grosor", 0.021) * U), 2)
     rnd = random.Random(seed + 11)
     tem = [(x + rnd.uniform(-1, 1) * gr * .06, y + rnd.uniform(-1, 1) * gr * .06) for x, y in pts]      # temblor de mano
     capa = np.zeros((H, W), np.uint8)
@@ -825,14 +871,14 @@ def bt_flecha(frame, g, lf, W, H, seed, R):
     if q >= 1.0:                                  # cabeza abierta: dos trazos desde la punta
         ax, ay = P[-1]; bx, by = P[-6]
         ang = math.atan2(ay - by, ax - bx)
-        L = g.get("cabeza", 0.055) * H
+        L = g.get("cabeza", 0.055) * U
         for da in (2.45, -2.45):
             ex, ey = ax + L * math.cos(ang + da), ay + L * math.sin(ang + da)
             cv2.line(capa, (int(ax), int(ay)), (int(ex), int(ey)), 255, gr, cv2.LINE_AA)
             cv2.circle(capa, (int(ex), int(ey)), gr // 2, 255, -1, cv2.LINE_AA)
     et = g.get("etiqueta")
     if et and lf >= g.get("et_f", 0):
-        px = g.get("size", 0.092) * H
+        px = g.get("size", 0.092) * U
         im = _texto(et, px, g.get("peso"), g.get("et_color", g.get("color", "#ffffff")), g.get("tracking", TRACK))
         x0, y0, x1, y1 = _tinta(im)
         ex = g.get("et_x", g["de"][0] - 0.05) * W; ey = g.get("et_y", g["de"][1] + 0.085) * H

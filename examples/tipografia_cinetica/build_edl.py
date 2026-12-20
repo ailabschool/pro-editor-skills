@@ -2,9 +2,12 @@
 Texto propio en español; las cifras son inventadas, solo de ejemplo.
   python3 build_edl.py            -> edl.json        (paridad con el original: Inter/Archivo, blanco)
   python3 build_edl.py --ailab    -> edl_ailab.json  (Versión AI Lab School: Montserrat, naranja #ff7a1a, cierre con CTA)
+  python3 build_edl.py --formato 9:16 [--ailab]  -> edl_916.json / edl_ailab_916.json  (vertical 1080×1920)
 Cada tramo anota entre corchetes los cuadros del original que reproduce."""
 import json, sys
 AILAB = "--ailab" in sys.argv
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "16:9"
+assert FORMATO in ("16:9", "9:16"), "--formato 16:9 | 9:16"
 F = "SemiBold" if AILAB else "Inter-Medium"          # texto chico
 FB = "Black" if AILAB else "Inter-SemiBold"          # cifras y palabras gigantes
 FX = "ExtraBold" if AILAB else "Archivo-125-800"     # dígitos anchos
@@ -148,6 +151,49 @@ if AILAB:   # cierre: CTA de comentar y seguir (el título en pantalla va solo e
 
 edl = {"w": 1920, "h": 1080, "fps": 24, "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1},
        "shots": shots, "gfx": gfx}
+def vertical(edl):
+    """Ajustes de composición para 9:16. El plugin ya mide los tamaños contra el lado corto (1080), reparte en renglones
+    las filas que no caben y apila los paneles; aquí solo se recoloca lo que en 16:9 iba lado a lado."""
+    edl["w"], edl["h"] = 1080, 1920
+    det = [s for s in edl["shots"] if s.get("scene") == "kt_detras"]
+    det[0]["textos"][0].update(x=.06, y=.27, cap=.2)          # «siete» arriba y «días» debajo, detrás de la persona
+    det[0]["textos"][1].update(x=.36, y=.42, cap=.2)
+    det[0]["caja"] = [[9, .44, .47, .56, .53], [11, .36, .3, .64, .6], [17, .25, .22, .75, .7], [19, .06, .14, .94, .86],
+                      [21, .1, .5, .9, .84], [29, .05, .52, .95, .86], [41, .05, .52, .95, .86]]
+    det[1]["textos"][0].update(x=.05, y=.2, cap=.2)           # «Marzo» arriba, «12» debajo a la derecha
+    det[1]["textos"][1].update(x=.6, y=.36, cap=.2)
+    pan = [s for s in edl["shots"] if s.get("scene") == "kt_paneles"]
+    for s in pan:                                             # paneles apilados en y 0.10–0.68: la fila baja a 0.745
+        for g in s["gfx"]:
+            if g["type"] == "kt_fila":
+                g.update(y=.745, size=.066)
+    g1 = {g["type"]: g for g in pan[0]["gfx"] if g["type"] != "kt_fila"}
+    g1["kt_cifra"].update(x=.5, y=.37, ancho=.8)              # cifra centrada en el panel único y sus palabras debajo
+    g1["kt_bajo"].update(y=.5, size=.05, words=[dict(w, x=x) for w, x in zip(g1["kt_bajo"]["words"], (.11, .29, .53, .68))])
+    g2 = {g["type"]: g for g in pan[1]["gfx"] if g["type"] != "kt_fila"}
+    g2["kt_cifra"].update(x=.5, y=.575, ancho=.3)             # «30» dentro del tercer panel (el de abajo)
+    g2["kt_bajo"].update(y=.645, size=.034, words=[dict(w, x=x) for w, x in zip(g2["kt_bajo"]["words"], (.345, .47, .54))])
+    for s in edl["shots"]:
+        for g in s.get("gfx", []):
+            if g["type"] == "kt_fila" and s.get("scene") != "kt_paneles":
+                g["size"] = round(g.get("size", .062) * 1.3, 4)   # filas sueltas: letra 1.3× para leerse en celular
+            if g["type"] == "kt_logo":
+                g["cap"] = round(g.get("cap", .11) * 1.4, 3)
+            if g["type"] == "kt_fila" and g.get("x", .5) > .6:
+                g.update(x=.5, y=.69)                         # la palabra que iba a la derecha de la gráfica baja al centro
+            if g["type"] == "kt_grafica":                     # la gráfica ocupa la franja central, no todo el alto
+                g["pts"] = [[x, .2 + y * .42] for x, y in g["pts"]]
+            if g["type"] == "kt_iconos":
+                g.update(cols=4, rows=5, celda=1.25)                # retícula 6×3 -> 4×5, celdas con la misma proporción
+        if s.get("scene") == "kt_circular":
+            s.update(escala=[[0, 1.7], [21, 1.2, "linear"]], y=.45)
+        if s.get("scene") == "kt_titular":                    # la tarjeta llena el ancho: escalas a 0.8 de las de 16:9
+            s["cam_k"] = [[k[0], round(.56 + (k[1] - .62) * .29, 3), k[2], round(k[3] * .15, 3)] + k[4:] for k in s["cam_k"]]
+            s.update(escala_v=1, y_v=1)                       # lejos 0.56 del ancho, cerca 0.96–1.1 (el titular se lee entero)
+    return edl
+
 out = "edl_ailab.json" if AILAB else "edl.json"
+if FORMATO == "9:16":
+    edl, out = vertical(edl), out.replace(".json", "_916.json")
 json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(out, T(), "cuadros =", round(T() / 24, 2), "s")

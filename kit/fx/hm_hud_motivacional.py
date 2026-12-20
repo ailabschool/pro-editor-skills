@@ -514,6 +514,7 @@ def hm_hud(R, s, i, k):
     et = s.get("etiquetas", {})
     lab = np.zeros((H, W), np.uint8)
     ph = s.get("etq_size", .028) * H * (wf / s.get("ancho", [.77, .6213])[1]) ** .5
+    ph = min(ph, .031 * rw)                                      # los rótulos siguen al marco: no crecen más que él (9:16)
     fn = s.get("etq_font", "reg")
     seg = i / R.fps
 

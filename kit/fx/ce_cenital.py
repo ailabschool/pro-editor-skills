@@ -41,6 +41,10 @@ def _ss(a, b, x):
     return t * t * (3 - 2 * t)
 
 # ----------------------------------------------------------------------------- cámara
+def _wr(W, H):
+    """Ancho de referencia de trazos y rayados: el ancho en vertical; en apaisado o cuadrado, el de la focal (ver Cam)."""
+    return W if PE is None or PE.fmt(W, H) == "v" else min(W, H * 9 / 16.0 * 1.3)
+
 class Cam:
     def __init__(self, W, H, az, el, dist, tgt, foco, cx=.5, cy=.45):
         self.W, self.H = W, H
@@ -50,7 +54,9 @@ class Cam:
         rt = np.cross(fw, [0, 0, 1.0]); rt /= np.linalg.norm(rt)
         up = np.cross(rt, fw)
         self.fw, self.rt, self.up = fw, rt, up
-        self.f = foco * W
+        # apaisado o cuadrado: la focal se mide contra un 9:16 con el alto del cuadro (x1.3: el héroe llena el alto) y no
+        # contra el ancho; así el héroe entra completo y el piso y el texto curvo se abren a los lados
+        self.f = foco * _wr(W, H)
         self.ox, self.oy = cx * W, cy * H
 
     def p(self, P):
@@ -118,7 +124,7 @@ def dibuja_heroe(f, cam, pal, fase, tick, s):
             piezas.append(((za + zb) / 2, tipo, (xa, ya), (xb, yb), r * cam.f / za, r * cam.f / zb, parte))
     piezas.sort(key=lambda q: -q[0])                       # de lejos a cerca
     mask = np.zeros((H, W), np.uint8)
-    gro = max(int(s.get("trazo", .0065) * W * (2.6 / max(piezas[-1][0], 1.2)) ** .5), 3)
+    gro = max(int(s.get("trazo", .0065) * _wr(W, H) * (2.6 / max(piezas[-1][0], 1.2)) ** .5), 3)
     def forma(img, q, extra, color):
         _, tipo, pa, pb, ra, rb, _ = q
         if tipo == "esf":
@@ -143,7 +149,7 @@ def dibuja_heroe(f, cam, pal, fase, tick, s):
     m1 = cv2.bitwise_and(mask, cv2.bitwise_not(B.desplaza(mask, int(lx * .10 * esc), int(ly * .10 * esc))))
     m2 = cv2.bitwise_and(mask, cv2.bitwise_not(B.desplaza(mask, int(lx * .21 * esc), int(ly * .21 * esc))))
     B.over_color(f, tinta, m1)
-    ray = B.rayado(cv2.multiply(m2, .62), s.get("rayado_paso", 9) * W / 1080, -38, fase=(tick * 3) % 9)
+    ray = B.rayado(cv2.multiply(m2, .62), s.get("rayado_paso", 9) * _wr(W, H) / 1080, -38, fase=(tick * 3) % 9)
     B.over_color(f, tinta, cv2.bitwise_and(ray, cv2.bitwise_and(m2, cv2.bitwise_not(m1))))
     # visor y cresta: solo si el frente del casco mira a la cámara
     cab = np.array((.03, 0, 1.76))
@@ -219,7 +225,7 @@ def dibuja_piso(f, cam, pal, s, tick, fase):
     # rayado a pluma que muerde los bordes del emblema + tinta gastada (cambia a 12 fps)
     sm = cv2.GaussianBlur(cv2.resize(E, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 7)
     tono = cv2.subtract(np.full((H, W), 205, np.uint8), cv2.resize(sm, (W, H)))
-    ray = B.rayado(cv2.multiply(tono, 1.25), s.get("rayado_paso", 9) * W / 1080, -38, fase=(tick * 2) % 9)
+    ray = B.rayado(cv2.multiply(tono, 1.25), s.get("rayado_paso", 9) * _wr(W, H) / 1080, -38, fase=(tick * 2) % 9)
     E = cv2.bitwise_and(E, cv2.bitwise_not(ray))
     tx = B.tinta_textura(W, H, 3 + tick % 2, .16)
     E = cv2.multiply(E, tx, scale=1 / 255.0)

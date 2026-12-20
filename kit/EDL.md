@@ -9,7 +9,12 @@ Un EDL es un JSON con esta forma. Los tiempos van en **cuadros** (24 por segundo
   "shots": [ ... ], "captions": [ ... ], "gfx": [ ... ] }
 ```
 
-En vertical (`"w":1080,"h":1920`) usa `caption_style.size` 0.036 y títulos a la mitad de tamaño: los tamaños son fracción del alto.
+**Formato.** En lugar de `w`/`h` puedes poner `"formato": "16:9"` · `"9:16"` · `"1:1"` · `"4:5"` (1920×1080, 1080×1920, 1080×1080, 1080×1350). El motor y las escenas de plugin componen en horizontal y en vertical. Lo que debes saber al escribir un EDL vertical:
+
+- `caption_style.size` y `title.size` son fracción del **alto**: en 9:16 usa 0.036 para el subtítulo (es el valor por defecto si no pones `size`) y títulos a la mitad. Un `title` que no cabe en el ancho se reduce solo (`"max_w": 0.94`; `"fit": false` lo deja salirse).
+- El resto de los gráficos (`counter`, `flip`, `wordbuild`, `dotmatrix`, `scramble`, `bigtype`, `sting`, `image`, `corners`, `telemetry`, `textfield`) se mide sobre el **lado corto**: el mismo `size` se ve igual en los dos formatos y nunca pasa del ancho.
+- Se recomponen solos en vertical: `flip` (paneles apilados), `split` (filas en lugar de columnas; `"split_dir": "cols"|"rows"` lo fuerza), retículas `tiles` / `tiles_in` / `glitch` / `grid` (8×4 → 4×8; `"fijo": true` las deja), `window` (si no cabe a lo ancho queda al 94 % del ancho con su proporción; en 9:16 queda mejor `{"ar": 0.8, "h": 0.6}`), `wall` (tarjetas más anchas) y `counter` (la etiqueta baja si no cabe a la derecha).
+- Posiciones (`x`, `y`, `cards.x`, `bars.x0`…) siguen siendo fracción del cuadro: en vertical ponlas dentro del área segura de Reels/TikTok/Shorts (x 0.07–0.93, y 0.13–0.76). `cam.x` es fracción del ancho del cuadro: con material 16:9 en 9:16 multiplícala por 3.16 para conservar el encuadre.
 
 ## Plano (`shots[]`)
 
@@ -26,10 +31,10 @@ En vertical (`"w":1080,"h":1920`) usa `caption_style.size` 0.036 y títulos a la
 | `tin` | Transición de entrada (tabla abajo). |
 | `tout` | Salida: `zoom`, `ink`, `fadeout {to}`, `pixel`, `tiles_in`. |
 | `cards` | Tarjetas flotantes: `{src,w,x,y,rz,rx,ry,s,start,look,pop,border,shadow}`. |
-| `split` | Lista de sub-planos para pantalla partida; `gap`. |
+| `split` | Lista de sub-planos para pantalla partida; `gap`. En vertical se apilan en filas (`split_dir`). |
 | `burst` + `tags` | Un clip por cuadro; etiqueta mono centrada por clip. `burst_hold`. |
 | `wall` | Muro de tarjetas con retroceso: `{srcs,n,frames,s:[1,0.22]}`. |
-| `window` | Ventana sobre negro: `{ar:1.333,h:0.84,feather,grid:[4,3]}`. |
+| `window` | Ventana sobre negro: `{ar:1.333,h:0.84,feather,grid:[4,3]}`. Si no cabe a lo ancho se ajusta al 94 % del ancho. |
 | `gfx` | Gráficos del plano (`start` y `dur` relativos al plano). |
 | `clean` | `true` = sin acabado (tarjetas negras de marca). |
 
@@ -66,6 +71,7 @@ Look propio: `{"stops":[[0,"#000"],[0.5,"#296b6a"],[1,"#b1afa0"]],"mix":1,"gamma
 {"f": 300, "w": "nunca", "new": true, "grow": [1, 1.62]}, {"f": 340, "clear": true}
 ```
 `new` abre frase (borra la anterior en el mismo cuadro). `grow` hace crecer la frase entera. `big`, `x`, `y` por frase.
+Si la frase completa (con su `grow`) pasa de `caption_style.max_w` (0.9 del ancho; en 9:16 usa 0.86) se parte en renglones centrados y cada palabra aparece en su lugar final; una palabra sola que no cabe se reduce. `"wrap": false` en `caption_style` lo desactiva. Pasa sobre todo en vertical: frases de 2–3 palabras caben en un renglón.
 
 ## Escenas de plugin (`kit/fx/*.py`)
 
@@ -79,6 +85,7 @@ Cada archivo de `kit/fx/` (los que empiezan con `_` no se cargan) puede registra
 | `POST` | `fn(frame, p, i, s, R) -> cuadro` | `"post": [{"type": "nombre", "start": 0, "dur": 4, "pre": false}]`; `pre: true` corre antes de los gráficos |
 
 El cargador inyecta `PE` (este módulo) con los helpers: `grade`, `text_rgba`, `blit`, `zoom_blur`, `rot_blur`, `dir_blur`, `tilt_dof`, `quad`, `warp`, `EASE`, `font`, `hex2bgr`…
+Toda escena debe componer en 16:9 y en 9:16. Helpers de formato: `PE.fmt(W, H)` → `"h"` (W/H ≥ 1.2), `"v"` (≤ 0.85) o `"c"`; `PE.corto(W, H)` (lado corto: mide ahí el texto); `PE.area_segura(W, H)` → `(x0, y0, x1, y1)` en fracción (en vertical deja libre la interfaz de la app); `PE.fit_w(rgba, maxw, maxh=None)` reduce un texto o tarjeta que no cabe; `PE.grid_fmt(cols, rows, W, H)` voltea una retícula en vertical; `PE.FORMATOS`. Ramifica con `PE.fmt` y deja intacto el camino del formato en que se midió la escena.
 En el plano de una escena no uses claves llamadas `hold` ni `step` para tus parámetros. Plantilla: `kit/fx/_ejemplo.py`.
 Catálogo de escenas existentes: `skills/escenas-hipercorte-catalogo`.
 

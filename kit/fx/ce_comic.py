@@ -1,4 +1,4 @@
-"""comic-edit · escenas del montaje estilo cómic (16:9 o 9:16). Usa ce_base.py.
+"""comic-edit · escenas del montaje estilo cómic (nativo 16:9; en 9:16 los tamaños se miden contra el ancho: B.unidad). Usa ce_base.py.
 
 Escenas (SHOTS):
   ce_periodicos   apertura: páginas de periódico inventado en 3D con luz cálida que crece
@@ -85,7 +85,7 @@ def ce_periodicos(R, s, i, k):
     for n, pg in enumerate(s.get("paginas", [{}])):
         tex = B.periodico(cabecera=pg.get("cabecera", "LA GACETA IA"), titular=pg.get("titular", "LA IA YA ESTÁ AQUÍ"),
                           foto=_foto(R, pg.get("foto"), pg.get("t", .5)), seed=pg.get("seed", n + 1))
-        sc = (pg.get("s", .78) + pg.get("ds", .05) * p) * H / tex.shape[0]
+        sc = (pg.get("s", .78) + pg.get("ds", .05) * p) * B.unidad(W, H) / tex.shape[0]
         q = B.quad3d(tex.shape[1], tex.shape[0], W, H, pg.get("x", .55) + pg.get("dx", 0) * p, pg.get("y", .55) + pg.get("dy", 0) * p,
                      sc, pg.get("rz", -10) + pg.get("drz", 0) * p, pg.get("rx", 22), pg.get("ry", -8))
         a = np.full(tex.shape[:2], 255, np.uint8)
@@ -127,7 +127,7 @@ def ce_emblema(R, s, i, k):
         _C[key] = (halo, cv2.merge([core, core, core]))
     halo, core = _C[key]
     f = cv2.addWeighted(halo, on * 1.25, core, on ** 2 * 1.0, 0)
-    sz = int(s.get("tam", .52) * H * (s.get("zoom", [1.0, 1.06])[0] + (s.get("zoom", [1.0, 1.06])[1] - s.get("zoom", [1.0, 1.06])[0]) * p))
+    sz = int(s.get("tam", .52) * B.unidad(W, H) * (s.get("zoom", [1.0, 1.06])[0] + (s.get("zoom", [1.0, 1.06])[1] - s.get("zoom", [1.0, 1.06])[0]) * p))
     em = cv2.resize(B.emblema_mask(900), (sz, sz), interpolation=cv2.INTER_AREA)
     B.pega(f, (6, 5, 3), em, W / 2 - sz / 2, H * .51 - sz / 2)
     # polvo y rayones finos que solo se ven con la luz
@@ -218,7 +218,7 @@ def ce_pagina(R, s, i, k):
         box = B.caja_texto(c["txt"], int(c.get("px", .05) * PH), c.get("fill", "#f6a31c"), fnt=c.get("fnt", "Bangers"))
         B.pon_caja(pg, box, c["x"], c["y"], c.get("rz", -6), .55 + .45 * u)
     cam, vel = _cam_claves(s.get("camara", [{"f": 0, "cx": .5, "cy": .5, "s": 1, "rz": 0}]), i)
-    sc = cam.get("s", 1.0) * H / PH
+    sc = cam.get("s", 1.0) * B.unidad(W, H) / PH
     # la página se centra en (cx, cy): desplazo sus esquinas respecto de ese punto
     cx, cy = cam.get("cx", .5) * PW, cam.get("cy", .5) * PH
     pts = np.array([[-cx, -cy, 0], [PW - cx, -cy, 0], [PW - cx, PH - cy, 0], [-cx, PH - cy, 0]], np.float64) * sc
@@ -251,7 +251,7 @@ def ce_tarjeta_gira(R, s, i, k):
     u0 = B.ease(max(i - 1, 0) / max(n, 1), "out")
     v = {key_: de[key_] + (a_[key_] - de[key_]) * u for key_ in de}
     drift = max(i - n, 0) / max(s["dur"] - n, 1)
-    sc = (v["s"] + .07 * drift) * H / tex.shape[0]
+    sc = (v["s"] + .07 * drift) * B.unidad(W, H) / tex.shape[0]
     q = B.quad3d(tex.shape[1], tex.shape[0], W, H, v["x"], v["y"], sc, v["rz"] + 4 * drift, v["rx"], v["ry"])
     wb, wa = B.warp_capa(tex, np.full(tex.shape[:2], 255, np.uint8), q, W, H)
     wb = cv2.addWeighted(wb, .92, np.full_like(wb, (120, 160, 235)), .08, 0)        # el papel toma el calor del fondo
@@ -337,7 +337,7 @@ def ce_visor(R, s, i, k):
         m = B.rayos_estallido(W, H, .5, .5, 12, 2, ry_.get("seed", 9), 3, escala=.5 + .08 * v)
         B.luz_lineas(f, cv2.multiply(m, v * .85), (150, 170, 255), 10, .8)
     sep = s.get("separa", .155) * sc
-    w, h = .30 * H * sc * 1.25, .30 * H * sc
+    w, h = .30 * B.unidad(W, H) * sc * 1.25, .30 * B.unidad(W, H) * sc
     marco = np.zeros((H, W), np.uint8); nuc = np.zeros((H, W), np.uint8)
     for lado in (-1, 1):
         m_, n_ = _lente(W, H, .5 - lado * sep, s.get("y", .5), w, h, lado, .25 + .75 * u)
@@ -382,7 +382,7 @@ def ce_palabra_luz(R, s, i, k):
     pa = s.get("pausa", [q - 8, q])
     hot = i >= q
     tm = B.texto_mask(s.get("txt", "IMPARABLE"), 400, s.get("fnt", "Black"), s.get("tracking", .04))
-    th = int(s.get("alto", .42) * H)
+    th = int(s.get("alto", .42) * B.unidad(W, H))
     tm = cv2.resize(tm, (int(tm.shape[1] * th / tm.shape[0]), th), interpolation=cv2.INTER_AREA)
     tw = tm.shape[1]
     lm = np.zeros((H, W), np.uint8)
@@ -434,14 +434,14 @@ def ce_retrato(R, s, i, k):
         f = B.tinte_plano(fr, B.hexc(s.get("tinte", "#1a1ad8")), s.get("celda", 9), s.get("osc", .30))
     if s.get("matte"):
         dx, dy = s.get("desfase", [.035, -.012])
-        somb = B.desplaza(B.contorno(mt, .012 * H), int(dx * W), int(dy * H))
+        somb = B.desplaza(B.contorno(mt, .012 * B.unidad(W, H)), int(dx * W), int(dy * H))
         B.over_color(f, B.hexc(s.get("sombra", "#d070e8")), somb)
         suj = _duotono(fr, *s["sujeto"]) if s.get("sujeto") else _contraste(fr, 1.15, -8)
         B.over(f, suj, mt)
     et = s.get("etiqueta")
     if et and i >= et.get("f", en - 2):
         u = B.ease((i - et.get("f", en - 2)) / 5.0, "back")
-        box = B.caja_texto(et["txt"], int(et.get("px", .058) * H), et.get("fill", "#f6a31c"), fnt=et.get("fnt", "Bangers"))
+        box = B.caja_texto(et["txt"], int(et.get("px", .058) * B.unidad(W, H)), et.get("fill", "#f6a31c"), fnt=et.get("fnt", "Bangers"))
         B.pon_caja(f, box, et.get("x", .68), et.get("y", .48), et.get("rz", -3), .6 + .4 * u)
     px = s.get("pixel")
     if px and px[0] <= i < px[1]:                                   # disolvencia en bloques sobre el sujeto
@@ -487,7 +487,7 @@ def ce_glitch(R, s, i, k):
     if asp and i >= asp.get("f", 8):
         u = B.ease((i - asp["f"]) / 7.0, "out")
         m = np.zeros((H, W), np.uint8); bd = np.zeros((H, W), np.uint8)
-        gro = int(asp.get("grosor", .13) * H)
+        gro = int(asp.get("grosor", .13) * B.unidad(W, H))
         for sg in (-1, 1):
             c0 = (int(W / 2 - sg * W * .5), int(H * .46 - H * .62)); c1 = (int(W / 2 + sg * W * .5), int(H * .46 + H * .62))
             mid = (W // 2, int(H * .46))
@@ -504,7 +504,7 @@ def ce_glitch(R, s, i, k):
         n_ok = int(B.clamp((i - fd) / max(et.get("dur", 10), 1)) * len(txt) + .5) if i >= fd else 0
         rnd = random.Random(i // 2)
         show = "".join(ch if (n < n_ok or ch == " ") else rnd.choice("XXXXMW#") for n, ch in enumerate(txt))
-        box = B.caja_texto(show, int(et.get("px", .075) * H), et.get("fill", "#f7e215"), fnt=et.get("fnt", "Bangers"), irregular=0)
+        box = B.caja_texto(show, int(et.get("px", .075) * B.unidad(W, H)), et.get("fill", "#f7e215"), fnt=et.get("fnt", "Bangers"), irregular=0)
         B.pon_caja(f, box, et.get("x", .5), et.get("y", .27), et.get("rz", 0), 1.0)
     for a_, b_ in s.get("fallas", []):
         if a_ <= i < b_:
@@ -595,7 +595,7 @@ def ce_titulo_detras(R, s, i, k):
         _C[key] = bg
     f = _C[key].copy()
     tm = B.texto_mask(s.get("txt", "IMPARABLE"), 400, s.get("fnt", "Anton"), s.get("tracking", .01))
-    th = int(s.get("alto", .25) * H)
+    th = int(s.get("alto", .25) * B.unidad(W, H))
     tm = cv2.resize(tm, (int(tm.shape[1] * th / tm.shape[0]), th), interpolation=cv2.INTER_AREA)
     if tm.shape[1] > W * .92:
         tm = cv2.resize(tm, (int(W * .92), th), interpolation=cv2.INTER_AREA)
@@ -610,7 +610,7 @@ def ce_titulo_detras(R, s, i, k):
     B.pega(f, col, tm, x0, y0)
     fr, mt = _persona(R, s, i / R.fps, W, H, s.get("zoom", 1.0) + .03 * i / s["dur"], s.get("cx", .5), s.get("cy", .5), s.get("flip", False))
     if s.get("matte"):
-        B.over_color(f, (12, 8, 30), B.desplaza(B.contorno(mt, .008 * H), 0, 0))
+        B.over_color(f, (12, 8, 30), B.desplaza(B.contorno(mt, .008 * B.unidad(W, H)), 0, 0))
         suj = _duotono(fr, *s["sujeto"]) if s.get("sujeto") else _contraste(fr, 1.2, -10)
         B.over(f, suj, mt)
     if alt and i - cam["f"] < 2:
@@ -640,7 +640,7 @@ def ce_cierre(R, s, i, k):
             B.over(bg, wb, wa)
         bg = _grado_calido(bg)
         # tarjeta central de papel rasgado con el logotipo
-        cwf, chf = s.get("tarjeta", [.40, .25])
+        cwf, chf = s.get("tarjeta", [.40, .25] if PE.fmt(W, H) == "h" else [.74, .15])    # vertical: tarjeta a lo ancho
         cw, ch = int(CW * cwf), int(CH * chf)
         card = B.papel(cw, ch, "#f4efe4", 2, fibra=.1).copy()
         ca = np.full((ch, cw), 255, np.uint8)
@@ -665,7 +665,7 @@ def ce_cierre(R, s, i, k):
     bg = _C[key]
     p = i / max(s["dur"] - 1, 1)
     z0, z1 = s.get("zoom", [1.0, .9])
-    q = B.quad3d(bg.shape[1], bg.shape[0], W, H, .5, .5, (z0 + (z1 - z0) * B.ease(p, "out")) * H / bg.shape[0] * 1.0, s.get("rz", 2) * (1 - p), 0, 0)
+    q = B.quad3d(bg.shape[1], bg.shape[0], W, H, .5, .5, (z0 + (z1 - z0) * B.ease(p, "out")) * max(H, W * 9 / 16.0) / bg.shape[0] * 1.0, s.get("rz", 2) * (1 - p), 0, 0)
     M = cv2.getPerspectiveTransform(np.float32([[0, 0], [bg.shape[1], 0], [bg.shape[1], bg.shape[0]], [0, bg.shape[0]]]), q)
     f = cv2.warpPerspective(bg, M, (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT_101)
     cv2.addWeighted(f, 1, _luz_calida(W, H, "der"), s.get("luz", .55) * (1 - .5 * p), 0, dst=f)

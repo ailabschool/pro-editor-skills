@@ -1,6 +1,9 @@
 """Reconstrucción completa de De7QfA0T7fO (8.92 s, 25 fps, 223 cuadros): mismos cortes cuadro a cuadro,
-material propio (código + archivo de dominio público). Uso: python3 build_edl.py && python3 ../../kit/proedit.py edl.json out.mp4"""
-import json
+material propio (código + archivo de dominio público). Uso: python3 build_edl.py && python3 ../../kit/proedit.py edl.json out.mp4
+python3 build_edl.py --formato 16:9 -> edl_169.json (1920×1080: la imagen llena el cuadro en vez de ir en franja; mismos cortes)"""
+import json, sys
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "9:16"
+assert FORMATO in ("16:9", "9:16"), "--formato 16:9 | 9:16"
 U = {"contraste": 1.9, "pivote": 118, "bloom": 0.55, "radio": 0.028}
 def P(scene, dur, **k):
     d = {"scene": scene, "dur": dur, "clean": True, "look": "none"}
@@ -41,5 +44,8 @@ shots = [
 assert sum(s["dur"] for s in shots) == 223
 edl = {"w": 1080, "h": 1920, "fps": 25, "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1},
        "shots": shots}
-json.dump(edl, open("edl.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("edl.json", sum(s["dur"] for s in shots), "cuadros")
+out = "edl.json"
+if FORMATO == "16:9":                    # sin "banda" en los planos el plugin usa el cuadro completo en horizontal
+    edl["w"], edl["h"], out = 1920, 1080, "edl_169.json"
+json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(out, sum(s["dur"] for s in shots), "cuadros")

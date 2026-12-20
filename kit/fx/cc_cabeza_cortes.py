@@ -26,6 +26,22 @@ MODELS = os.environ.get("CC_MODELS") or next((p for p in (_MODELS_HERE, os.path.
                                               if os.path.exists(os.path.join(p, "selfie_segmenter.tflite"))), _MODELS_HERE)
 SEG_URL = "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite"
 
+# ----------------------------------------------------------------------------- formato
+# El estilo se midió en 4:3 (1440×1080); ese camino no cambia. En 16:9, 1:1 y 9:16:
+def _nativo(W, H):
+    return abs(W / float(H) - 4 / 3) < .01
+
+def _vert(W, H):
+    return W / float(H) < .9
+
+def _ref(W, H, g=None):
+    """Lado de referencia de los tamaños de texto y adornos: el alto; en vertical 1.15 × ancho (misma lectura).
+    Los GFX solo se adaptan si el gráfico trae "adapta": true (lo ponen los EDL de otro formato de build_edl.py):
+    sin esa clave todo mide fracción del alto, como siempre, para no mover EDL ya calibrados a mano."""
+    if g is not None and not g.get("adapta"):
+        return H
+    return min(W, H) * 1.15 if _vert(W, H) else H
+
 # ----------------------------------------------------------------------------- utilidades
 _IMG = {}
 def _img(R, path):
@@ -221,7 +237,7 @@ def g_texto(frame, g, lf, W, H, seed, R):
     for it in g.get("items", []):
         if not (it.get("at", 0) <= lf < it.get("until", 10 ** 6)):
             continue
-        px = max(8, int(it.get("size", g.get("size", .068)) * H))
+        px = max(8, int(it.get("size", g.get("size", .068)) * _ref(W, H, g)))
         rg = texto_rgba(it["t"], px, it.get("kind", g.get("kind", "bold")), it.get("color", g.get("color", "#ffffff")),
                         it.get("tracking", g.get("tracking", -0.045)), it.get("shadow", g.get("shadow", .05)),
                         it.get("shadow_a", g.get("shadow_a", .55)))
@@ -235,10 +251,15 @@ def g_texto(frame, g, lf, W, H, seed, R):
             q = _ease((lf - it.get("at", 0) + 1) / sc[1])
             k_ = sc[0] + (1 - sc[0]) * q
             rg = cv2.resize(rg, None, fx=k_, fy=k_, interpolation=cv2.INTER_LINEAR)
+        adapta = g.get("adapta") and not _nativo(W, H)
+        if adapta:                               # nunca más ancho ni más alto que el cuadro
+            rg = PE.fit_w(rg, W * .94, H * .8)
         h, w = rg.shape[:2]
         cx, cy = it.get("x", .5) * W, it.get("y", .72) * H
         an = it.get("anchor", "c")
         x0 = cx - w / 2 if an == "c" else (cx if an == "l" else cx - w)
+        if adapta and not it.get("libre"):       # y completo dentro del cuadro
+            x0 = min(max(x0, W * .02), W * .98 - w)
         mo = None
         if it.get("detras"):
             if mask is None:
@@ -290,7 +311,7 @@ def g_libros(frame, g, lf, W, H, seed, R):
     n, cada (cuadros entre libros), size (fracción del alto)."""
     rng = np.random.default_rng(g.get("seed", 11))
     n, cada = g.get("n", 12), g.get("cada", 2)
-    px = int(g.get("size", .068) * H)
+    px = int(g.get("size", .068) * _ref(W, H, g))
     x0, x1, y0, y1 = g.get("zona", [.06, .26, .78, .96])
     modo = g.get("modo", "monton")
     for j in range(n):
@@ -320,7 +341,7 @@ def g_flecha(frame, g, lf, W, H, seed, R):
     """Arco con punta, color #f00002, grosor ~0.006 del alto. x,y = inicio (abajo), size = ancho del arco."""
     col = PE.hex2bgr(g.get("color", "#f00002"))
     x, y, sz = g.get("x", .3) * W, g.get("y", .5) * H, g.get("size", .07) * W
-    th = max(2, int(g.get("grosor", .0065) * H))
+    th = max(2, int(g.get("grosor", .0065) * _ref(W, H, g)))
     S = 4
     pts = []
     for j in range(24):
@@ -353,7 +374,10 @@ def g_telefono(frame, g, lf, W, H, seed, R):
     xs = g.get("x", [.70, 1.25])
     cx = (xs[0] + (xs[1] - xs[0]) * q) * W
     cy = g.get("y", .55) * H
-    ph = int(g.get("h", .62) * H); pw = int(ph * .48)
+    ph = int(g.get("h", .62) * H)
+    if g.get("adapta") and _vert(W, H):
+        ph = min(ph, int(.56 * W / .48))             # en vertical el celular no pasa de ~media pantalla de ancho
+    pw = int(ph * .48)
     pad = int(ph * .2)
     cw, ch = pw + 2 * pad, ph + 2 * pad
     can = np.zeros((ch, cw, 4), np.uint8)
@@ -405,7 +429,7 @@ def s_cabeza(R, s, i, k):
     src = R.source(s["src"]).frame(t)
     jit = s.get("pulso", .0015)
     f = _cover(src, W, H, s.get("s", 1.0), s.get("ox", 0) + math.sin(i * .21 + k) * jit, s.get("oy", 0) + math.cos(i * .17 + k) * jit)
-    m = persona(f, (s["src"], round(t * R.fps), s.get("s", 1.0), s.get("ox", 0), s.get("oy", 0), i % 2 if jit else 0))
+    m = persona(f, (s["src"], round(t * R.fps), s.get("s", 1.0), s.get("ox", 0), s.get("oy", 0), i % 2 if jit else 0, W, H))
     R._cc_mask = m
     bl = s.get("blur", .010) * W
     if s.get("color") == "natural":
@@ -435,7 +459,7 @@ def s_negativo_numero(R, s, i, k):
     if s.get("planeta"):
         pl = _img(R, s["planeta"])
         pc = _crop(pl, s.get("planeta_crop", [.30, .25, .80, .62]))
-        ph = int(H * s.get("planeta_h", .55))
+        ph = int((min(W, H) if _vert(W, H) else H) * s.get("planeta_h", .55))
         pc = cv2.resize(pc, (int(pc.shape[1] * ph / pc.shape[0]), ph))
         pn = 255 - pc
         x0 = int(W * s.get("planeta_x", .62)); y0 = int(-H * .05)
@@ -448,12 +472,16 @@ def s_negativo_numero(R, s, i, k):
     if i >= s.get("at", 0):
         num = str(s.get("numero", "1956"))
         px = int(s.get("size", .62) * H)
-        f_ = _font(s.get("kind", "black"), px)
-        tr = s.get("tracking", -0.06) * px
-        xs, x = [], 0.0
-        for ch in num:
-            xs.append(x); x += f_.getlength(ch) + tr
-        tw = x - tr
+        for _ in range(2):                          # 2.ª vuelta: si no cabe a lo ancho (vertical), se reduce
+            f_ = _font(s.get("kind", "black"), px)
+            tr = s.get("tracking", -0.06) * px
+            xs, x = [], 0.0
+            for ch in num:
+                xs.append(x); x += f_.getlength(ch) + tr
+            tw = x - tr
+            if _nativo(W, H) or tw <= W * .96:
+                break
+            px = int(px * W * .96 / tw)
         asc, desc = f_.getmetrics()
         im = Image.new("L", (W, H), 0)
         d = ImageDraw.Draw(im)
@@ -472,12 +500,32 @@ def s_negativo_numero(R, s, i, k):
         bg = ((bg.astype(np.uint16) * (255 - m3) + fill.astype(np.uint16) * m3) // 255).astype(np.uint8)
     return bg
 
+def _caja(W, H, bw, bh, im=None):
+    """Tamaño en px de una caja [w, h] (h None = proporción de la imagen). Fuera del 4:3 nativo la caja conserva la
+    proporción que tenía en 4:3: el ancho sin alto se mide sobre alto × 4/3 en horizontal, y con alto se ajusta al
+    alto pedido sin pasar de ~1.8 veces su ancho (tope 0.94 del cuadro)."""
+    if _nativo(W, H):
+        w = max(4, int(bw * W))
+        return w, (max(4, int(bh * H)) if bh else max(4, int(w * im.shape[0] / im.shape[1])))
+    if not bh:
+        w = max(4, int(bw * (W if W < H * 4 / 3 else H * 4 / 3)))
+        return w, max(4, int(w * im.shape[0] / im.shape[1]))
+    if bw >= .98 and bh >= .98:
+        return max(4, int(bw * W)), max(4, int(bh * H))
+    asp = (bw * 4 / 3) / bh
+    h = bh * H; w = h * asp
+    wmax = min(.94, bw * 1.8) * W
+    if w > wmax:
+        w = wmax; h = w / asp
+    return max(4, int(w)), max(4, int(h))
+
 def _layer_paste(dst, im, box, rz=0.0, borde="rect", sombra=.35, mezcla="normal", seed=0):
     """Pega una imagen en caja [cx,cy,w,h] (fracción del cuadro; h=None conserva proporción)."""
     H, W = dst.shape[:2]
     cx, cy, bw, bh = box
-    w = max(4, int(bw * W))
-    h = max(4, int(bh * H)) if bh else max(4, int(w * im.shape[0] / im.shape[1]))
+    w, h = _caja(W, H, bw, bh, im)
+    if bh and not _nativo(W, H) and bw >= .98 and bh >= .98:     # a cuadro completo: se recorta, no se estira
+        im = _cover(im, w, h)
     r = cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA if w < im.shape[1] else cv2.INTER_LINEAR)
     m = _torn_mask(w, h, seed) if borde == "rasgado" else np.full((h, w), 255, np.uint8)
     pad = int(max(w, h) * .12)
@@ -541,9 +589,16 @@ def s_papel(R, s, i, k):
                 box = bx
         im = _crop(_img(R, c["img"]), c.get("crop"))
         _layer_paste(f, im, box, c.get("rz", 0), c.get("borde", "rect"), c.get("sombra", .35), c.get("mezcla", "normal"), j + 3)
+    caps = s.get("capas", [])
+    b0 = caps[0].get("box") if caps else None
     for j, p in enumerate(s.get("pines", [])):
         if i >= p.get("at", 0):
-            _pin(f, p["x"] * W, p["y"] * H, s.get("pin_size", .032) * W, j)
+            px_, py_ = p["x"] * W, p["y"] * H
+            if not _nativo(W, H) and b0 and b0[3]:   # los pines siguen a la primera capa (el mapa) cuando cambia de tamaño
+                w0, h0 = _caja(W, H, b0[2], b0[3])
+                px_ = b0[0] * W + (p["x"] - b0[0]) / b0[2] * w0
+                py_ = b0[1] * H + (p["y"] - b0[1]) / b0[3] * h0
+            _pin(f, px_, py_, s.get("pin_size", .032) * (W if W < H * 4 / 3 else H * 4 / 3), j)
     cs = s.get("cam_s")
     if cs:
         z = cs[0] + (cs[1] - cs[0]) * i / max(s["dur"] - 1, 1)
@@ -571,21 +626,28 @@ def _wrap(d, text, f, maxw):
     return lines
 
 _ART = {}
-def _articulo_base(R, s, W2, H2):
+def _articulo_base(R, s, W2, H2, U=None):
+    """Devuelve (página BGR, resaltado | None, foco). Con U dado dibuja la versión «móvil» (una columna, para vertical):
+    título en dos renglones, tarjeta con imagen a todo el ancho y texto debajo; foco = centro de lo importante (px)."""
     key = (W2, H2, s.get("modo", "imagen"), s.get("img"), s.get("titulo"), s.get("frase"))
     if key in _ART:
         return _ART[key]
     im = Image.new("RGB", (W2, H2), (251, 251, 250))
     d = ImageDraw.Draw(im)
-    U = H2 / 1000
+    movil = U is not None
+    foco = None
+    U = U or H2 / 1000
     fb = ImageFont.truetype(os.path.join(FONTS, "PTSerif-Bold.ttf"), int(46 * U))
     fr = ImageFont.truetype(os.path.join(FONTS, "PTSerif-Regular.ttf"), int((30 if s.get("modo") == "resaltado" else 25) * U))
     fs = _font("medium", int(18 * U))
     hl_boxes = []
     if s.get("modo") == "resaltado":
-        x0, y0, lh = int(60 * U), int(40 * U), int(44 * U)
-        lines = _wrap(d, ART_TXT, fr, W2 * .62)
+        x0, y0, lh = int((40 if movil else 60) * U), int(40 * U), int(44 * U)
         frase = s.get("frase", "aprender de los datos")
+        if movil:                                    # la frase a resaltar no se parte entre renglones
+            lines = [ln.replace("~", " ") for ln in _wrap(d, ART_TXT.replace(frase, frase.replace(" ", "~")), fr, W2 - 2 * x0)]
+        else:
+            lines = _wrap(d, ART_TXT, fr, W2 * .62)
         for n_, ln in enumerate(lines):
             y = y0 + n_ * lh
             d.text((x0, y), ln, font=fr, fill=(40, 40, 40))
@@ -594,7 +656,7 @@ def _articulo_base(R, s, W2, H2):
                 b = a + d.textlength(frase, font=fr)
                 hl_boxes.append((x0 + a - 3 * U, y - 2 * U, x0 + b + 3 * U, y + lh * .86, ln, ln.index(frase), frase, x0, y))
         # tarjeta lateral con imagen
-        if s.get("img"):
+        if s.get("img") and not movil:
             pim = _crop(_img(R, s["img"]), s.get("crop"))
             pw = int(W2 * .26)
             ph_ = int(pw * .55)
@@ -603,6 +665,25 @@ def _articulo_base(R, s, W2, H2):
             d.text((int(W2 * .71), int(30 * U) + ph_ + 10 * U), "Grabado del siglo XVI", font=_font("bold", int(17 * U)), fill=(40, 90, 170))
         d.rounded_rectangle([x0, y0 + len(lines) * lh + 20 * U, x0 + 170 * U, y0 + len(lines) * lh + 52 * U], 6, fill=(40, 140, 90))
         d.text((x0 + 14 * U, y0 + len(lines) * lh + 25 * U), "Resumen rápido", font=_font("bold", int(18 * U)), fill=(255, 255, 255))
+    elif movil:
+        mx = int(40 * U)
+        d.text((mx, int(30 * U)), "Para un recorrido completo, ve ", font=fs, fill=(90, 90, 90))
+        d.text((mx + d.textlength("Para un recorrido completo, ve ", font=fs), int(30 * U)), "historia de la computación", font=fs, fill=(40, 90, 170))
+        d.text((mx, int(75 * U)), s.get("titulo", "Origen y auge del ").strip(), font=fb, fill=(30, 30, 30))
+        d.text((mx, int(130 * U)), s.get("titulo_link", "aprendizaje"), font=fb, fill=(40, 90, 170))
+        y = int(215 * U)
+        if s.get("img"):
+            pim = _crop(_img(R, s["img"]), s.get("crop"))
+            bw_ = W2 - 2 * mx
+            bh_ = min(int(bw_ * pim.shape[0] / pim.shape[1]), int(bw_ * 1.15))
+            d.rounded_rectangle([mx - 8 * U, y - 8 * U, mx + bw_ + 8 * U, y + bh_ + 8 * U], 8, fill=(238, 238, 236))
+            im.paste(Image.fromarray(cv2.cvtColor(_cover(pim, bw_, bh_), cv2.COLOR_BGR2RGB)), (mx, y))
+            d.ellipse([mx + bw_ - 34 * U, y + 10 * U, mx + bw_ - 10 * U, y + 34 * U], fill=(250, 250, 250))
+            d.text((mx, y + bh_ + 16 * U), "Retrato, grabado.", font=_font("medium", int(17 * U)), fill=(40, 90, 170))
+            foco = (W2 / 2, y + bh_ / 2)
+            y += bh_ + int((60 + s.get("hueco", 170)) * U)      # hueco en blanco bajo la tarjeta para el rótulo
+        for n_, ln in enumerate(_wrap(d, ART_TXT + " " + ART_TXT, fr, W2 - 2 * mx)):
+            d.text((mx, y + n_ * 38 * U), ln, font=fr, fill=(45, 45, 45))
     else:
         d.text((int(40 * U), int(30 * U)), "Para un recorrido completo, ve ", font=fs, fill=(90, 90, 90))
         d.text((int(40 * U) + d.textlength("Para un recorrido completo, ve ", font=fs), int(30 * U)), "historia de la computación", font=fs, fill=(40, 90, 170))
@@ -628,15 +709,22 @@ def _articulo_base(R, s, W2, H2):
         d2.rectangle([x0b, y0b, x1b, y1b], fill=(19, 88, 157))
         d2.text((xl + d2.textlength(ln[:idx], font=fr), yl), frase, font=fr, fill=(255, 255, 255))
         hl = (cv2.cvtColor(np.asarray(im2), cv2.COLOR_RGB2BGR), (x0b, x1b, y0b, y1b))
-    _ART[key] = (out, hl)
+        foco = ((x0b + x1b) / 2, (y0b + y1b) / 2)
+    _ART[key] = (out, hl, foco)
     return _ART[key]
 
 def s_articulo(R, s, i, k):
     """Artículo web dibujado. modo "imagen" (texto + tarjeta con grabado) o "resaltado" (párrafo de cerca y una frase
     que se resalta en azul #13589d de 'hl_at' a 'hl_fin'). cam_s y cam_x: empuje/deriva lenta; dof: desenfoque de bordes."""
     W, H = R.W, R.H
-    W2, H2 = int(W * 1.15), int(H * 1.15)
-    base, hl = _articulo_base(R, s, W2, H2)
+    vert = W / float(H) < 1.2                         # vertical o cuadrado: página propia y vista centrada en lo importante
+    if vert:
+        U = W / 620.0
+        W2, H2 = W, int(max(H * 1.2, 1500 * U))
+        base, hl, foco = _articulo_base(R, s, W2, H2, U)
+    else:
+        W2, H2 = int(W * 1.15), int(H * 1.15)
+        base, hl, foco = _articulo_base(R, s, W2, H2)
     pg = base
     if hl is not None:
         img_hl, (x0b, x1b, y0b, y1b) = hl
@@ -648,10 +736,20 @@ def s_articulo(R, s, i, k):
             pg[int(y0b):int(y1b), int(x0b):xe] = img_hl[int(y0b):int(y1b), int(x0b):xe]
     cs = s.get("cam_s", [1.0, 1.04]); cx_ = s.get("cam_x", [0, -.01]); cy_ = s.get("cam_y", [0, 0])
     p = i / max(s["dur"] - 1, 1)
-    f = _cover(pg, W, H, cs[0] + (cs[1] - cs[0]) * p, cx_[0] + (cx_[1] - cx_[0]) * p, cy_[0] + (cy_[1] - cy_[0]) * p, fit="cover")
+    if vert:
+        # "vista": [x, y (px de la página), zoom]. Por defecto se centra la frase resaltada o la tarjeta con imagen,
+        # a 0.8 de cam_s (la página móvil ya llena el ancho). La deriva lenta sale del cambio de cam_x.
+        vx, vy = (W2 / 2, foco[1]) if foco else (W2 / 2, 400 * U)
+        vx, vy, vz = s.get("vista", [vx, vy, .8 if hl is None else .62])
+        z = (cs[0] + (cs[1] - cs[0]) * p) * vz
+        fy_ = s.get("vista_y", .40)
+        M = np.float32([[z, 0, W / 2 - z * vx + (cx_[1] - cx_[0]) * p * W], [0, z, H * fy_ - z * vy]])
+        f = cv2.warpAffine(pg, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(250, 251, 251))
+    else:
+        f = _cover(pg, W, H, cs[0] + (cs[1] - cs[0]) * p, cx_[0] + (cx_[1] - cx_[0]) * p, cy_[0] + (cy_[1] - cy_[0]) * p, fit="cover")
     dof = s.get("dof", .6)
     if dof > 0:
-        fx, fy = s.get("foco", [.62, .42])
+        fx, fy = s.get("foco", [.62, .42]) if not vert else (.5, s.get("vista_y", .40))
         yy, xx = np.mgrid[0:H:4, 0:W:4].astype(np.float32)
         dd = np.sqrt(((xx / W - fx) / .55) ** 2 + ((yy / H - fy) / .55) ** 2)
         m = np.clip((dd - .35) / .55, 0, 1) * dof
@@ -674,6 +772,7 @@ def s_chat(R, s, i, k):
         d.line([(0, y), (W, y)], fill=(int(70 + 90 * t), int(130 + 80 * t), int(225 + 20 * t)))
     d.ellipse([-W * .3, H * .78, W * 1.3, H * 1.6], fill=(70, 150, 60))
     fm = PE.mono_font(int(17 * U)); fsn = _font("medium", int(17 * U)); fbt = _font("bold", int(17 * U))
+    dxl = int(250 * U) if _vert(W, H) else 0         # vertical: el registro queda como franja y el chat ocupa el ancho
     def ventana(x0, y0, x1, y1, titulo):
         d.rounded_rectangle([x0, y0, x1, y1], int(10 * U), fill=(0, 84, 227))
         for j in range(int(34 * U)):
@@ -686,12 +785,12 @@ def s_chat(R, s, i, k):
             d.rounded_rectangle([bx - 18 * U, y0 + 6 * U, bx + 2 * U, y0 + 27 * U], 3, fill=col, outline=(255, 255, 255))
         d.rectangle([x0 + 5 * U, y0 + 34 * U, x1 - 5 * U, y1 - 5 * U], fill=(236, 242, 252))
     # log izquierdo
-    ventana(int(-20 * U), int(40 * U), int(330 * U), int(960 * U), "Registro")
+    ventana(int(-20 * U) - dxl, int(40 * U), int(330 * U) - dxl, int(960 * U), "Registro")
     rng = np.random.default_rng(4)
     for j in range(36):
-        d.text((10 * U, (84 + j * 23) * U), f"S: MSG {rng.integers(1000, 9999)} usuario{rng.integers(1, 99)}@red.local", font=fm, fill=(20, 20, 30))
+        d.text((10 * U - dxl, (84 + j * 23) * U), f"S: MSG {rng.integers(1000, 9999)} usuario{rng.integers(1, 99)}@red.local", font=fm, fill=(20, 20, 30))
     # ventana principal
-    x0, y0, x1, y1 = int(345 * U * 1.0), int(30 * U), int(W - 60 * U), int(580 * U)
+    x0, y0, x1, y1 = int(345 * U * 1.0) - dxl, int(30 * U), int(W - (60 * U if not dxl else 25 * U)), int(580 * U)
     ventana(x0, y0, x1, y1, s.get("titulo", "Ana.R"))
     for j in range(9):
         cx = x0 + (34 + j * 40) * U
@@ -741,6 +840,9 @@ def s_alambre(R, s, i, k):
     rz grados sobre negro (encuadre girado)."""
     W, H = R.W, R.H
     cw, ch = int(W * 1.0), int(H * .95)
+    esc = 1.0
+    if W / float(H) < 1.2:                            # vertical o cuadrado: el cuadro girado conserva su proporción 4:3
+        ch = int(cw * .7125); esc = min(1.45, H / float(W))
     can = np.full((ch, cw, 3), (14, 18, 14), np.uint8)
     hw, hh = int(cw * .55), int(ch * .9)
     mL = _mano_mask(hw, hh)
@@ -785,7 +887,7 @@ def s_alambre(R, s, i, k):
         cv2.line(can, (cxp, cyp), (int(cxp + L * math.cos(ang)), int(cyp + L * math.sin(ang))), col, 1, cv2.LINE_AA)
     cv2.circle(can, (cxp, cyp), int(ch * .012), (230, 230, 255), -1, cv2.LINE_AA)
     out = np.zeros((H, W, 3), np.uint8)
-    M = cv2.getRotationMatrix2D((cw / 2, ch / 2), s.get("rz", 28), s.get("s", 1.18))
+    M = cv2.getRotationMatrix2D((cw / 2, ch / 2), s.get("rz", 28), s.get("s", 1.18) * esc)
     M[0, 2] += (W - cw) / 2; M[1, 2] += (H - ch) / 2
     return cv2.warpAffine(can, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0))
 

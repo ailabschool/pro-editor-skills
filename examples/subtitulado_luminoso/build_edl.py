@@ -7,6 +7,7 @@ Tramos del original que se rehacen con sus tiempos exactos (cuadros del original
   T4  577–749 → 289–461  tarjeta de video con borde que se dibuja + palabra roja delante, frase alta, palabra clave
                           en dos tiempos, pastel con porcentajes animados y palabra roja en el subtítulo
 Uso:  python3 build_edl.py   →  edl.json + palabras.json      (python3 build_edl.py ailab → versión AI Lab School)
+      python3 build_edl.py --formato 16:9   →  edl_169.json (1920x1080, misma capa reacomodada; ver a_169)
 """
 import json, os, sys
 
@@ -110,7 +111,56 @@ def edl(preset=None):
             "finish": {"vignette": 0, "grain": 0.02, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0},
             "shots": shots, "gfx": [capa(preset)]}
 
+# ---- 16:9: la misma capa reacomodada. El material va a la derecha y la zona de gráficos (que en vertical vive en el
+# tercio de arriba) a la izquierda; el subtítulo baja a y 0.86 y el rótulo queda abajo a la izquierda.
+# En horizontal el plugin dibuja con unidad de tamaño = alto·1.6 ("escala"), así que px/alto/r no se tocan.
+K = 1.6                                   # escala de tamaños en 16:9
+GX, GY = 0.27, 0.40                       # centro de la zona de gráficos en 16:9 (en vertical es x 0.5, y 0.30)
+FX = 1080 * (K * 1080 / 1920) / 1920      # 1 de ancho vertical → fracción del ancho horizontal (0.506)
+X = lambda x: round(GX + (x - 0.5) * FX, 4)
+Y = lambda y: round(GY + (y - 0.30) * K, 4)
+
+def a_169(e):
+    e["w"], e["h"] = 1920, 1080
+    for s in e["shots"]:
+        if s.get("scene") == "sl_plato":
+            s["mat"] = {"x": 0.68, "w": 0.44, "y": 0.47}
+            s["piso"] = {"y": 0.66}
+        else:
+            s["post"][0]["abajo"] = [0.80, 1.0]
+    g = e["gfx"][0]
+    g["escala"] = K
+    for sp in g["frases"]:
+        if sp.get("mundo"):               # frases altas: viven en la zona de gráficos
+            sp["y"] = Y(sp["y"]); sp["x"] = GX
+            if sp.get("modo") == "repartida":
+                sp["x0"], sp["x1"] = X(0.12), X(0.88)
+        else:
+            sp["y"] = 0.86
+    for el in g["elementos"]:
+        if el["tipo"] == "rotulo":        # posición por defecto del plugin en horizontal (abajo-izquierda)
+            for k in ("x", "y0", "y1", "tx"):
+                el.pop(k, None)
+            continue
+        el["x"] = X(el["x"]) if "x" in el else el.get("x")
+        if el.get("x") is None: el.pop("x")
+        if "y" in el: el["y"] = Y(el["y"])
+        if "w" in el: el["w"] = round(el["w"] * FX, 4)
+        if "h" in el: el["h"] = round(el["h"] * K, 4)
+        if "puntos" in el:
+            el["puntos"] = [[X(a), Y(b)] for a, b in el["puntos"]]
+            el["tx"], el["ty"] = X(el["tx"]), Y(el["ty"])
+    return e
+
 if __name__ == "__main__":
-    pre = "ailab" if len(sys.argv) > 1 and sys.argv[1] == "ailab" else None
-    json.dump(edl(pre), open(os.path.join(AQUI, "edl.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("edl.json listo,", sum(s["dur"] for s in edl()["shots"]), "cuadros")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("preset", nargs="?", choices=["ailab"])
+    ap.add_argument("--formato", default="9:16", choices=["9:16", "16:9"])
+    a = ap.parse_args()
+    e = edl(a.preset)
+    out = "edl.json"
+    if a.formato == "16:9":
+        e, out = a_169(e), "edl_169.json"
+    json.dump(e, open(os.path.join(AQUI, out), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(out, "listo,", sum(s["dur"] for s in e["shots"]), "cuadros")

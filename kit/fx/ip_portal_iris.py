@@ -59,7 +59,7 @@ def placa_ojo(W, H, p=None):
         img = cv2.imread(cache)
         if img is not None:
             _PLACA[key] = (img, q, y0); return _PLACA[key]
-    PW, PH = int(W * q), int(H * q) + y0
+    PW, PH = int(W * q), int(H * q) + y0 + int(o.get("abajo", 0) * H * q)     # "abajo": altos extra de piel bajo el cuadro (vertical)
     hq = H * q                                              # un alto de cuadro en px de placa
     y, x = np.mgrid[0:PH, 0:PW].astype(np.float32)
     xn = x / PW; yn = (y - y0) / hq                          # yn: 0..1 dentro del cuadro, negativo arriba
@@ -168,8 +168,17 @@ def placa_ojo(W, H, p=None):
     _PLACA[key] = (img, q, y0)
     return _PLACA[key]
 
+def _unidad(W, H):
+    """El efecto se midió en 16:9, con radios y barridos en altos de cuadro. En vertical y cuadrado la unidad es el lado
+    corto: el iris (0.455) llena el ancho como en 16:9 llena el alto. -> (U, nativo)."""
+    nat = PE is None or PE.fmt(W, H) == "h"
+    return (H if nat else min(W, H)), nat
+
 def vista_ojo(W, H, o, S, dy):
     """Cuadro del ojo a escala S (anclada en la pupila) con barrido vertical dy (en altos de cuadro)."""
+    U, nat = _unidad(W, H)
+    if not nat:
+        return _vista_ojo_v(W, H, o, S, dy, U)
     if o.get("src"):
         key = ("foto", o["src"])
         if key not in _PLACA:
@@ -542,6 +551,21 @@ def variante(img, var):
         return 255 - g if g.mean() < 127 else g
     return img
 
+def _gen_fmt(fn, W, H, it):
+    """Vertical: los generadores apaisados se rehacen. Las dos manos se dibujan apaisadas y se giran 90° (una entra por
+    arriba y otra por abajo); el ojo de puntos / ASCII se dibuja 16:9 más ancho que el cuadro y se centra sobre negro."""
+    if PE is None or PE.fmt(W, H) != "v":
+        return fn(W, H, it)
+    if fn in (g_manos_lineas, g_termico):
+        return np.ascontiguousarray(cv2.rotate(fn(H, W, it), cv2.ROTATE_90_CLOCKWISE))
+    if fn in (g_ojo_ascii, g_ojo_puntos):
+        ww, hh = int(W * 1.6) // 2 * 2, int(W * .9) // 2 * 2
+        im = fn(ww, hh, it)[:, (ww - W) // 2:(ww - W) // 2 + W]
+        out = np.zeros((H, W, 3), np.uint8)
+        out[(H - hh) // 2:(H - hh) // 2 + hh] = im
+        return out
+    return fn(W, H, it)
+
 def contenido(R, it, W, H):
     """Cuadro de contenido ya con variante, zoom (`z`), desenfoque (`blur`), mezcla y bulto. Con caché."""
     key = repr(sorted((k, repr(v)) for k, v in it.items())) + f"{W}x{H}"
@@ -551,7 +575,7 @@ def contenido(R, it, W, H):
     bkey = "B" + repr(sorted((k, repr(v)) for k, v in base_it.items())) + f"{W}x{H}"
     if bkey not in _CONT:
         fn = GEN[it.get("gen", "negro")]
-        _CONT[bkey] = fn(W, H, base_it, R) if fn is g_imagen else fn(W, H, base_it)
+        _CONT[bkey] = fn(W, H, base_it, R) if fn is g_imagen else _gen_fmt(fn, W, H, base_it)
     img = variante(_CONT[bkey], it.get("var"))
     if it.get("mezcla"):                                             # disolvencia fija con otro contenido: [item, alfa]
         b = contenido(R, it["mezcla"][0], W, H)
@@ -571,6 +595,28 @@ def contenido(R, it, W, H):
             _CONT.pop(k_)
     _CONT[key] = img
     return img
+
+def _vista_ojo_v(W, H, o, S, dy, U):
+    """Vertical / cuadrado: el cuadro es una ventana sobre el mismo ojo 16:9 (de alto U), con más piel arriba y abajo."""
+    oo = dict(OJO); oo.update({kk: v for kk, v in o.items() if kk in OJO})
+    cx, cy = oo["cx"] * W, oo["cy"] * H
+    if o.get("src"):
+        key = ("foto", o["src"])
+        if key not in _PLACA:
+            _PLACA[key] = (cv2.imread(o["src"]), None, 0)
+        img = _PLACA[key][0]
+        ph, pw = img.shape[:2]
+        cxp, cyp = o.get("centro", [.5, .5])[0] * pw, o.get("centro", [.5, .5])[1] * ph
+        qq = (o.get("r_pantalla", OJO["r_pupila"]) * U) / (o.get("r_pupila", .117) * ph)
+        M = np.float32([[S * qq, 0, cx - S * qq * cxp], [0, S * qq, cy - S * qq * cyp + dy * U]])
+        return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+    Wv, Hv = int(round(U * 16 / 9.)), U
+    ab = max(0.0, (H - cy) / U - (1 - oo["cy"]))
+    img, q, y0 = placa_ojo(Wv, Hv, dict(o, abajo=round(ab + .08, 2), arriba=max(oo["arriba"], 2.0)) if ab > 0 else o)
+    cxv, cyv = oo["cx"] * Wv, oo["cy"] * Hv
+    k = S / q
+    M = np.float32([[k, 0, cx - S * cxv], [0, k, cy - S * cyv - k * y0 + dy * U]])
+    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR if k >= .8 else cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT_101)
 
 # ============================================================================ ventana
 _POLI = {}
@@ -593,6 +639,7 @@ def mascara_ventana(W, H, cx, cy, r, dentado=.03, seed=3):
 
 def ip_portal(R, s, i, k):
     W, H = R.W, R.H
+    U, _ = _unidad(W, H)                                              # = H en 16:9
     o = dict(s.get("ojo", {}))
     if o.get("src") and not os.path.isabs(o["src"]):
         o["src"] = os.path.join(R.base, o["src"])
@@ -616,7 +663,7 @@ def ip_portal(R, s, i, k):
     # desenfoques de movimiento: látigo vertical y empuje de zoom
     d_dy = abs(dy - _kf(s.get("pan", []), i - 1)) if i > 0 else 0
     if d_dy > .01 and PE:
-        f = PE.dir_blur(f, d_dy * H * s.get("obturador", .5), 90)
+        f = PE.dir_blur(f, d_dy * U * s.get("obturador", .5), 90)
     rprev = _kf(s.get("radio", [[0, rp]]), i - 1) if i > 0 else r
     dz = abs(r / max(rprev, 1e-6) - 1)
     if dz > .03 and PE:
@@ -629,13 +676,13 @@ def ip_portal(R, s, i, k):
         ccx, ccy = cx + (W / 2 - cx) * t, cy + (H / 2 - cy) * t                         # y se centra al llenar
         M = np.float32([[kc, 0, ccx - kc * W / 2], [0, kc, ccy - kc * H / 2]])
         C = cv2.warpAffine(C, M, (W, H), flags=cv2.INTER_AREA if kc < .8 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
-        m, pts = mascara_ventana(W, H, cx, cy + dy * H, r * H, s.get("dentado", .018))
+        m, pts = mascara_ventana(W, H, cx, cy + dy * U, r * U, s.get("dentado", .018))
         cv2.copyTo(C, m, f)
         if m.max() and m.min() == 0:                                 # antialias del canto
             pass
         b = s.get("borde")
         if b:                                                        # aro de color (versión AI Lab School)
-            col = _bgr(b.get("color", "#ff7a1a")); px = max(2, int(b.get("px", .006) * H))
+            col = _bgr(b.get("color", "#ff7a1a")); px = max(2, int(b.get("px", .006) * U))
             if b.get("brillo", 0):
                 g = np.zeros((H, W, 3), np.uint8)
                 cv2.polylines(g, [np.int32(pts * 8)], True, col, px * 3, cv2.LINE_AA, shift=3)

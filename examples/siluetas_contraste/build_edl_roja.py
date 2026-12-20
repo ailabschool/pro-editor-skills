@@ -1,8 +1,11 @@
 """Demo propia de la técnica «silueta roja» del tutorial DdpGgJpO6Gs (6 s, 24 fps).
 python3 build_edl_roja.py          -> edl_roja.json   (rojo #e60000, como el tutorial)
-python3 build_edl_roja.py ailab    -> edl_ailab.json  (naranja #ff7a1a, palabra del gancho en Montserrat, CTA)"""
+python3 build_edl_roja.py ailab    -> edl_ailab.json  (naranja #ff7a1a, palabra del gancho en Montserrat, CTA)
+python3 build_edl_roja.py [ailab] --formato 16:9 -> edl_roja_169.json / edl_ailab_169.json (1920×1080, plano a cuadro completo)"""
 import json, sys
-ailab = len(sys.argv) > 1 and sys.argv[1] == "ailab"
+ailab = "ailab" in sys.argv[1:]
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "9:16"
+assert FORMATO in ("16:9", "9:16"), "--formato 16:9 | 9:16"
 color = "#ff7a1a" if ailab else "#e60000"
 sol = {"x": .7, "y": .24, "r": .15, "color": "#ffb37a" if ailab else "#ff5a4a"}
 # ritmo medido en el tutorial: piezas de ~0.17 s (4 cuadros a 24 fps) cuando alterna; planos largos entre ráfagas
@@ -28,5 +31,11 @@ if ailab:
     ]
 edl = {"w": 1080, "h": 1920, "fps": 24, "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1}, "shots": [shot]}
 out = "edl_ailab.json" if ailab else "edl_roja.json"
+if FORMATO == "16:9":                    # horizontal: sin franja (cuadro completo), sol más chico y texto en fracción del alto
+    edl["w"], edl["h"], out = 1920, 1080, out.replace(".json", "_169.json")
+    shot["banda"] = [0.0, 1.0]
+    shot["sol"] = dict(sol, r=.11)
+    for g, (size, y) in zip(shot.get("gfx", []), ((.12, .12), (.05, .88))):
+        g.update(size=size, y=y)
 json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(out, dur, "cuadros")

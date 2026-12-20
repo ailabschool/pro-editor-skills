@@ -79,6 +79,25 @@ def _txt(text, px, spec="Inter-Medium", color=BLANCO, tracking=-0.055):
     _tc[key] = (out, w, pad)
     return _tc[key]
 
+def _nat(W, H):
+    return PE.fmt(W, H) == "h"
+
+def _U(W, H):
+    """Unidad de los tamaños. El estilo se midió en 16:9 (fracción del alto); en vertical y cuadrado es el lado corto,
+    así un texto mide los mismos píxeles en 1920×1080 y en 1080×1920."""
+    return H if _nat(W, H) else PE.corto(W, H)
+
+def _UW(W, H):
+    """Unidad de las distancias que en 16:9 se dan en fracción del ancho (separaciones, pasos de estela)."""
+    return W if _nat(W, H) else PE.corto(W, H) * 16 / 9.
+
+def _cabe(im, maxw):
+    """Reduce un texto (img, ancho, pad) si pasa de maxw px."""
+    if im[1] <= maxw:
+        return im
+    k = maxw / float(im[1])
+    return (cv2.resize(im[0], None, fx=k, fy=k, interpolation=cv2.INTER_AREA), int(im[1] * k), im[2] * k)
+
 def _cap_px(spec, cap_h):
     """Tamaño de fuente (px) para que la mayúscula mida cap_h px."""
     f = _font(spec, 200)
@@ -113,11 +132,16 @@ def kt_fila(frame, g, lf, W, H, seed=0, R=None):
     m = g.get("margin", .033)
     ims = []
     for w in words:
-        ims.append(_txt(w["w"], size * H * w.get("big", 1), w.get("font", font), w.get("color", col), w.get("tracking", trk)))
+        ims.append(_txt(w["w"], size * _U(W, H) * w.get("big", 1), w.get("font", font), w.get("color", col), w.get("tracking", trk)))
     n = len(words)
     ws = [im[1] for im in ims]
     modo = g.get("modo", "cuartos")
-    if modo == "cuartos":
+    cys = None
+    if not _nat(W, H):                   # vertical: la fila que no cabe a lo ancho se reparte en renglones
+        ims = [_cabe(im, W * (1 - 2 * m)) for im in ims]
+        ws = [im[1] for im in ims]
+        cx, cys = _fila_v(g, ws, modo, m, size * _U(W, H), W, H)
+    elif modo == "cuartos":
         cx = [(k + 1) / (n + 1) * W for k in range(n)]
     elif modo == "justificado":
         libre = (W * (1 - 2 * m) - sum(ws)) / max(n - 1, 1)
@@ -135,28 +159,74 @@ def kt_fila(frame, g, lf, W, H, seed=0, R=None):
             cx.append(x + w_ / 2)
             x += w_ + gap
     y = g.get("y", .5) * H
-    for w, (im, _, _), c in zip(words, ims, cx):
+    sH = size * _U(W, H)
+    for j, (w, (im, _, _), c) in enumerate(zip(words, ims, cx)):
         a = lf - w.get("f", 0)
         if a < 0 or lf >= w.get("out", 10 ** 6):
             continue
+        if cys:
+            y = cys[j]
         im2, al = _entrada(im, a)
         if w.get("dim"):
             al *= w["dim"]
         if w.get("caja"):                # etiqueta: caja de color detrás de la palabra
             x0, x1 = int(c - im.shape[1] / 2 - .004 * W), int(c + im.shape[1] / 2 + .004 * W)
-            hh = int(size * H * .62)
+            hh = int(sH * .62)
             cv2.rectangle(frame, (x0, int(y - hh)), (x1, int(y + hh)), PE.hex2bgr(w["caja"]), -1)
         if g.get("sombra"):              # sombra suave para leer sobre metraje claro
-            sh = cv2.GaussianBlur(im, (0, 0), size * H * .12)
+            sh = cv2.GaussianBlur(im, (0, 0), sH * .12)
             sh[..., :3] = 0
-            PE.blit(frame, sh, c, y + size * H * .03, al * g["sombra"])
+            PE.blit(frame, sh, c, y + sH * .03, al * g["sombra"])
         PE.blit(frame, im2, c, y, al)
+
+def _fila_v(g, ws, modo, m, px, W, H):
+    """Reparto de una fila fuera de 16:9 -> (centros x, centros y). Mismo modo dentro de cada renglón; los renglones se
+    apilan centrados en "y" (hacia arriba si "y" pasa de 0.7, para no salir del área segura)."""
+    n, util, sep = len(ws), W * (1 - 2 * m), .32 * px
+    gap = min(g.get("gap", .037) * _UW(W, H), .6 * px) if modo == "centro" else sep
+    rows = [[]]
+    for k in range(n):
+        if rows[-1] and sum(ws[j] for j in rows[-1]) + gap * len(rows[-1]) + ws[k] > util:
+            rows.append([])
+        rows[-1].append(k)
+    if len(rows) > 1:                    # renglones parejos: se reparte de nuevo con el ancho medio como tope
+        tope = max((sum(ws) + gap * (n - 1)) / len(rows) * 1.12, max(ws))
+        r2 = [[]]
+        for k in range(n):
+            if r2[-1] and sum(ws[j] for j in r2[-1]) + gap * len(r2[-1]) + ws[k] > tope and len(r2) < len(rows):
+                r2.append([])
+            r2[-1].append(k)
+        rows = r2
+    cx, cy = [0.0] * n, [0.0] * n
+    y, paso = g.get("y", .5) * H, px * 1.28
+    y0 = y - (len(rows) - 1) * paso * (1.0 if g.get("y", .5) > .7 else (0.0 if g.get("y", .5) < .3 else .5))
+    for r, row in enumerate(rows):
+        tot = sum(ws[j] for j in row)
+        nr = len(row)
+        if modo == "cuartos" and len(rows) == 1 and all(ws[j] < W / (nr + 1) - sep for j in row):
+            xs = [(q + 1) / (nr + 1) * W for q in range(nr)]
+        elif modo == "justificado" and nr > 1:
+            libre = (util - tot) / (nr - 1)
+            xs, x = [], m * W
+            for j in row:
+                xs.append(x + ws[j] / 2); x += ws[j] + libre
+            if nr == 3:
+                xs[1] = W / 2
+        else:
+            x = (g.get("x", .5) if modo == "centro" else .5) * W - (tot + gap * (nr - 1)) / 2
+            x = min(max(x, m * W), W * (1 - m) - (tot + gap * (nr - 1)))
+            xs = []
+            for j in row:
+                xs.append(x + ws[j] / 2); x += ws[j] + gap
+        for j, xx in zip(row, xs):
+            cx[j], cy[j] = xx, y0 + r * paso
+    return cx, cy
 
 # ----------------------------------------------------------------------------- GFX: cifra gigante
 _EST = [3.2, 2.7, 1.7, 1.25, 1.08, 1.02]
 def kt_cifra(frame, g, lf, W, H, seed=0, R=None):
     parts = g["parts"]
-    cap = g.get("cap", .30) * H
+    cap = g.get("cap", .30) * _U(W, H)
     col = g.get("color", BLANCO)
     z = 1.0
     if g.get("zoom"):                    # [cuadro en que empieza, escala final, cuadros]
@@ -170,7 +240,7 @@ def kt_cifra(frame, g, lf, W, H, seed=0, R=None):
             ims.append(_txt(p["t"], _cap_px(sp, cap) * k * p.get("s", 1), sp, p.get("color", col), p.get("tracking", g.get("tracking", -0.06))))
         return ims
     ims = medidas(1.0)
-    gap = g.get("gap", .012) * W
+    gap = g.get("gap", .012) * _UW(W, H)
     tot = sum(im[1] for im in ims) + gap * (len(ims) - 1)
     k = min(1.0, ancho / tot) * z
     if k != 1.0:
@@ -199,18 +269,26 @@ def kt_cifra(frame, g, lf, W, H, seed=0, R=None):
     for key, dy in (("arriba", -1), ("abajo", 1)):
         s = g.get(key)
         if s and lf >= s.get("f", 0):
-            px = s.get("size", .125) * H
+            px = s.get("size", .125) * _U(W, H)
             im, _, _ = _txt(s["t"], px, s.get("font", "Inter-Medium"), s.get("color", col), -0.06)
+            capz = cap * z
+            if not _nat(W, H):           # la palabra chica cabe en el ancho y se pega a la cifra ya reducida
+                im, capz = _cabe((im, im.shape[1], 6), .92 * W)[0], cap * k
             im2, al = _entrada(im, lf - s.get("f", 0))
-            PE.blit(frame, im2, s.get("x", g.get("x", .5)) * W, y + dy * (cap * .5 * z + px * s.get("sep", .62)), al)
+            PE.blit(frame, im2, s.get("x", g.get("x", .5)) * W, y + dy * (capz * .5 + px * s.get("sep", .62)), al)
 
 def kt_bajo(frame, g, lf, W, H, seed=0, R=None):
     """Palabras chicas con x izquierda fija cada una: {"words": [{"w","x","f"}], "y", "size"}."""
+    px = g.get("size", .046) * _U(W, H)
+    if not _nat(W, H):                   # las x son fijas: si las palabras se enciman se achica la letra (hasta 0.6)
+        ww = sorted((w["x"] * W, _txt(w["w"], px, g.get("font", "Inter-Medium"), g.get("color", BLANCO), -0.055)[1]) for w in g["words"])
+        ks = [(xb - xa - .25 * px) / max(wa, 1) for (xa, wa), (xb, _) in zip(ww, ww[1:])] + [(.97 * W - ww[-1][0]) / max(ww[-1][1], 1)]
+        px *= min(1.0, max(min(ks), .6))
     for w in g["words"]:
         a = lf - w.get("f", 0)
         if a < 0:
             continue
-        im, w_, pad = _txt(w["w"], g.get("size", .046) * H, g.get("font", "Inter-Medium"), g.get("color", BLANCO), -0.055)
+        im, w_, pad = _txt(w["w"], px, g.get("font", "Inter-Medium"), g.get("color", BLANCO), -0.055)
         im2, al = _entrada(im, a)
         PE.blit(frame, im2, w["x"] * W - pad, g.get("y", .707) * H, al, anchor="l")
 
@@ -219,8 +297,11 @@ def kt_codigo(frame, g, lf, W, H, seed=0, R=None):
     words = [w for w in g["words"] if lf >= w.get("f", 0)]
     if not words:
         return
-    px = g.get("size", .058) * H
+    px = g.get("size", .058) * _U(W, H)
     font = g.get("font", "Plex")
+    if not _nat(W, H):                   # la línea completa (todas las palabras) debe caber en 0.88 del ancho
+        full = sum(_txt(w["w"], px, font, BLANCO, g.get("tracking", -0.02))[1] for w in g["words"]) + px * .55 * (len(g["words"]) - 1)
+        px *= min(1.0, .88 * W / max(full, 1))
     ims = [_txt(w["w"], px, font, w.get("color", g.get("color", BLANCO)), g.get("tracking", -0.02)) for w in words]
     sp = px * .55
     tot = sum(im[1] for im in ims) + sp * (len(ims) - 1)
@@ -235,7 +316,7 @@ def kt_codigo(frame, g, lf, W, H, seed=0, R=None):
         x += w_ + sp
     if g.get("esquinas", True):         # marcas de esquina de 2 px alrededor del bloque
         c = PE.hex2bgr(BLANCO)
-        t = max(int(.003 * H), 2)
+        t = max(int(.003 * _U(W, H)), 2)
         xa, xb, ya, yb = int(x0 - px * .25), int(x - sp + px * .25), int(y - px * .55), int(y + px * .55)
         for (cx, cy) in ((xa, ya), (xb, ya), (xa, yb), (xb, yb)):
             cv2.rectangle(frame, (cx - t, cy - t), (cx + t, cy + t), c, -1)
@@ -248,7 +329,7 @@ def kt_grafica(frame, g, lf, W, H, seed=0, R=None):
     L = seg.sum() * p
     caida = g.get("caida", len(pts))    # índice del punto desde el que la línea cambia de color
     lay = np.zeros_like(frame)
-    th = max(int(g.get("grosor", .007) * H), 2)
+    th = max(int(g.get("grosor", .007) * _U(W, H)), 2)
     acc = 0.0
     for j, s_ in enumerate(seg):
         if acc >= L:
@@ -332,6 +413,15 @@ def kt_iconos(frame, g, lf, W, H, seed=0, R=None):
     rng = np.random.default_rng(seed + 5)
     orden_out = rng.permutation(n)
     cw, ch = (x1 - x0) * W / cols, (y1 - y0) * H / rows
+    abre = g.get("abre", 2.3)
+    if not _nat(W, H):                   # vertical: la retícula conserva la proporción de sus celdas y ocupa el ancho
+        asp = g.get("celda", ((y1 - y0) * 9 / rows) / ((x1 - x0) * 16 / cols))      # alto/ancho de la celda
+        bw = min(max(x1 - x0, .8), .88)
+        cw = bw * W / cols
+        ch = min(cw * asp, .62 * H / rows)
+        xc, yc = (x0 + x1) / 2, (y0 + y1) / 2
+        abre = max((x1 - x0) * (1 + abre) / bw - 1, .12)          # al dispersarse llega igual de lejos respecto al cuadro
+        x0, x1, y0, y1 = xc - bw / 2, xc + bw / 2, yc - ch * rows / 2 / H, yc + ch * rows / 2 / H
     side = int(min(cw, ch) * .94)
     pd = _ease("out_expo", (lf - disp) / 6) if lf >= disp else 0
     for j in range(n):
@@ -344,7 +434,7 @@ def kt_iconos(frame, g, lf, W, H, seed=0, R=None):
         cy = y0 * H + (j // cols + .5) * ch
         sc = 1.0
         if pd > 0:                       # se abren desde el centro y se encogen
-            cx = W / 2 + (cx - W / 2) * (1 + pd * g.get("abre", 2.3))
+            cx = W / 2 + (cx - W / 2) * (1 + pd * abre)
             cy = H / 2 + (cy - H / 2) * (1 + pd * .55)
             sc = 1 - pd * .42
         tw, th_ = max(int(cw * .95 * sc), 8), max(int(ch * .95 * sc), 8)      # tarjeta vertical que llena su celda
@@ -387,12 +477,18 @@ def _sprite(px, modo="puntos", dens=1.0, seed=0, color="#f6f5f0"):
     return out
 
 def kt_estela(frame, g, lf, W, H, seed=0, R=None):
-    px = g.get("size", .16) * H
+    px = g.get("size", .16) * _U(W, H)
     cols = g.get("colores", ["#f6f5f0", "#bdbdbd", "#8f8f8f", "#3fae8f", "#2f8fbf", "#2b6fd0", "#1e4fa8"])
     n = len(cols)
     f0 = g.get("estela_f", 14)          # cuadro en que empiezan a salir las copias (una por cuadro)
-    dx = g.get("dx", .017) * W
+    dx = g.get("dx", .017) * _UW(W, H)
     x = (_kf(g["xk"], lf)[0] if g.get("xk") else g.get("x", .5)) * W
+    if not _nat(W, H):                   # el recorrido (medido desde el centro) y la estela siguen a la unidad, y caben
+        x = W / 2 + (x / W - .5) * _UW(W, H)
+        dx = min(dx, (.94 * W - px) / max(n - 1, 1))
+        cola = (n - 1) * dx
+        izq = g.get("sentido", 1) < 0
+        x = min(max(x, .03 * W + px / 2 + (cola if izq else 0)), .97 * W - px / 2 - (0 if izq else cola))
     y = g.get("y", .5) * H
     dens = PE.clamp((lf + 1) / max(g.get("revela", 8), 1))
     modo = g.get("modo", "puntos")
@@ -412,7 +508,7 @@ def kt_estela(frame, g, lf, W, H, seed=0, R=None):
 # ----------------------------------------------------------------------------- barra de progreso
 def kt_barra(frame, g, lf, W, H, seed=0, R=None):
     p = _ease("inout", (lf + 1) / max(g.get("frames", 24), 1))
-    w, h = g.get("w", .09) * W, g.get("h", .014) * H
+    w, h = min(g.get("w", .09) * _UW(W, H), .8 * W), g.get("h", .014) * _U(W, H)
     cx, cy = g.get("x", .5) * W, g.get("y", .5) * H
     x0, x1 = int(cx - w / 2), int(cx - w / 2 + w * max(p, .08))
     ca, cb = np.array(PE.hex2bgr(g.get("color", "#3b6cff")), np.float32), np.array(PE.hex2bgr(g.get("color2", "#c05cff")), np.float32)
@@ -429,7 +525,8 @@ def kt_logo(frame, g, lf, W, H, seed=0, R=None):
     """Monograma genérico (dos glifos + rótulo espaciado). Entra como punto, gira -18°->0 y escala con out-expo en 6 cuadros,
     luego crece despacio. "datos": [{"k","v","lado":-1|1,"f"}] aparecen a los lados."""
     col = g.get("color", "#0b0b0d")
-    cap0 = g.get("cap", .11) * H
+    U, UW = _U(W, H), _UW(W, H)
+    cap0 = g.get("cap", .11) * U
     p = _ease("out_expo", (lf + 1) / 6)
     grow = 1 + g.get("crece", .9) * _ease("inout", (lf - 6) / max(g.get("frames", 30) - 6, 1)) if lf > 6 else 1
     cap = max(cap0 * (.06 + .94 * p) * grow, 3)
@@ -452,12 +549,16 @@ def kt_logo(frame, g, lf, W, H, seed=0, R=None):
         a = lf - d.get("f", 8)
         if a < 0:
             continue
-        kx = cx + d.get("lado", 1) * (w_ / 2 + .075 * W * grow)
-        k1, _, _ = _txt(d["k"], .026 * H * grow, "Inter-Regular", "#8a8a8a", -0.04)
-        v1, _, _ = _txt(d["v"], .046 * H * grow, "Inter-SemiBold", d.get("color", col), -0.05)
+        kx = cx + d.get("lado", 1) * (w_ / 2 + .075 * UW * grow)
+        k1, _, _ = _txt(d["k"], .026 * U * grow, "Inter-Regular", "#8a8a8a", -0.04)
+        v1, _, _ = _txt(d["v"], .046 * U * grow, "Inter-SemiBold", d.get("color", col), -0.05)
         k2, al = _entrada(k1, a)
-        PE.blit(frame, k2, kx, cy - .03 * H * grow, al)
-        PE.blit(frame, v1, kx, cy + .012 * H * grow, al)
+        ky = cy
+        if not _nat(W, H) and not (.04 * W + v1.shape[1] / 2 < kx < .96 * W - v1.shape[1] / 2):
+            kx = cx + d.get("lado", 1) * .22 * W             # no caben a los lados: van debajo del logotipo, en dos columnas
+            ky = cy + lay.shape[0] * .5 + .075 * U * grow
+        PE.blit(frame, k2, kx, ky - .03 * U * grow, al)
+        PE.blit(frame, v1, kx, ky + .012 * U * grow, al)
 
 # ----------------------------------------------------------------------------- POST: glitch
 def kt_glitch(f, p, i, s, R):
@@ -510,11 +611,19 @@ def kt_resalte(R, s, i, k):
         papel = (sum(1 for f_ in s["flips"] if f_ <= i) % 2 == 1) != s.get("papel0", False)
     bg, fg = (PE.hex2bgr("#f1efea"), "#16161a") if papel else (PE.hex2bgr(NEGRO), "#e9e7e2")
     f = np.full((H, W, 3), bg, np.uint8)
-    px = s.get("size", .15) * H
+    px = s.get("size", .15) * _U(W, H)
     y = s.get("y", .46) * H
     xk = s.get("x", .345) * W            # x fija donde empieza la palabra clave en todas las variantes
     font = v.get("font", "PTSerif-Bold")
     font = os.path.join(HERE, "..", "fonts", font + ".ttf") if font.startswith("PTSerif") else font
+    if not _nat(W, H):                   # la palabra clave (la más larga de las variantes) cabe entera: letra y x se ajustan
+        key = ("res", id(s), W, H)
+        if key not in _ic:
+            fq = lambda vv: (os.path.join(HERE, "..", "fonts", vv.get("font", "PTSerif-Bold") + ".ttf") if vv.get("font", "PTSerif-Bold").startswith("PTSerif") else vv["font"])
+            mw = max(_txt(vv["clave"], px, fq(vv), "#000000", -0.02)[1] for vv in vs)
+            kq = min(1.0, .84 * W / mw)
+            _ic[key] = (kq, min(xk, .93 * W - mw * kq))
+        px, xk = px * _ic[key][0], max(_ic[key][1], .07 * W)
     cl, cw, pad = _txt(v["clave"], px, font, fg, -0.02)
     an, aw, _ = _txt(v.get("antes", ""), px, font, fg, -0.02)
     de, dw, _ = _txt(v.get("despues", ""), px, font, fg, -0.02)
@@ -542,10 +651,13 @@ def kt_resalte(R, s, i, k):
         reg[:] = tmp[y0:y1, x0:x1]
     if s.get("etiqueta"):               # etiqueta fija a la izquierda (caja negra, texto blanco)
         e = s["etiqueta"]
-        im, w_, pd = _txt(e["t"], e.get("size", .062) * H, "Inter-Medium", "#f6f5f0", -0.055)
-        ex = e.get("x", .262) * W
-        cv2.rectangle(f, (int(ex - w_ / 2 - .008 * W), int(y - .04 * H)), (int(ex + w_ / 2 + .008 * W), int(y + .042 * H)), PE.hex2bgr("#0b0b0d"), -1)
-        PE.blit(f, im, ex, y)
+        U = _U(W, H)
+        im, w_, pd = _txt(e["t"], e.get("size", .062) * U, "Inter-Medium", "#f6f5f0", -0.055)
+        ex, ey = e.get("x", .262) * W, y
+        if not _nat(W, H):               # la etiqueta va encima de la palabra clave, alineada a su inicio
+            ex, ey = xk + w_ / 2 + .008 * U, y - px * .5 - .06 * U
+        cv2.rectangle(f, (int(ex - w_ / 2 - .008 * _UW(W, H)), int(ey - .04 * U)), (int(ex + w_ / 2 + .008 * _UW(W, H)), int(ey + .042 * U)), PE.hex2bgr("#0b0b0d"), -1)
+        PE.blit(f, im, ex, ey)
     f = cv2.multiply(f, _viñeta(W, H, s.get("vineta", .55)), scale=1 / 255)
     return f
 
@@ -584,7 +696,7 @@ def kt_detras(R, s, i, k):
         if i >= s["caja"][0][0]:
             xa, ya, xb, yb = int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H)
             f[ya:yb, xa:xb] = bg[ya:yb, xa:xb]
-            t = max(int(.004 * H), 2); L = int(.012 * H)
+            t = max(int(.004 * _U(W, H)), 2); L = int(.012 * H)
             for (cx, cy) in ((xa, ya), (xb, ya), (xa, yb), (xb, yb)):   # marcas de esquina
                 cv2.rectangle(f, (cx - t, cy - t), (cx + t, cy + t), (245, 244, 240), -1)
     for tx in s.get("textos", []):       # palabras gigantes DETRÁS del sujeto
@@ -592,7 +704,9 @@ def kt_detras(R, s, i, k):
         if a < 0:
             continue
         sp = tx.get("font", "Inter-SemiBold")
-        im, w_, pad = _txt(tx["t"], _cap_px(sp, tx.get("cap", .2) * H), sp, tx.get("color", BLANCO), tx.get("tracking", -0.065))
+        im, w_, pad = _txt(tx["t"], _cap_px(sp, tx.get("cap", .2) * _U(W, H)), sp, tx.get("color", BLANCO), tx.get("tracking", -0.065))
+        if not _nat(W, H):               # la palabra gigante completa dentro del ancho (desde su x hasta el 96 %)
+            im, w_, pad = _cabe((im, w_, pad), (.96 - tx.get("x", .04)) * W)
         if a < 2 and tx.get("mosaico", True):
             q = 22 if a == 0 else 10
             sm = cv2.resize(im, (max(im.shape[1] // q, 1), max(im.shape[0] // q, 1)), interpolation=cv2.INTER_AREA)
@@ -624,7 +738,10 @@ def kt_texto_video(R, s, i, k):
         a = im[..., 3]
         ys, xs = np.where(a > 20)
         a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-        a = cv2.resize(a, (int(s.get("ancho", .97) * W), int(s.get("alto", .56) * H)), interpolation=cv2.INTER_AREA)
+        alto = s.get("alto", .56) * H
+        if not _nat(W, H):               # las letras se estiran a lo alto como mucho 2× su proporción de 16:9
+            alto = min(alto, s.get("ancho", .97) * W * s.get("alto", .56) * 9 / (s.get("ancho", .97) * 16) * s.get("estira_v", 2.0))
+        a = cv2.resize(a, (int(s.get("ancho", .97) * W), int(alto)), interpolation=cv2.INTER_AREA)
         if s.get("pixel", 10):           # borde pixelado de las letras (bloques)
             q = s.get("pixel", 10)
             a = cv2.resize(cv2.resize(a, (a.shape[1] // q, a.shape[0] // q), interpolation=cv2.INTER_AREA), (a.shape[1], a.shape[0]), interpolation=cv2.INTER_NEAREST)
@@ -697,8 +814,9 @@ def kt_circular(R, s, i, k):
     W, H = R.W, R.H
     rings = s["anillos"]
     rmax = max(r["r"] + r.get("size", .1) for r in rings)
-    S = int(2 * rmax * H) + 8
-    lay = _anillos(rings, S, H, s.get("font", "Inter-Medium"), s.get("color", BLANCO))
+    U = _U(W, H)                         # radios y letra de los anillos, en la unidad del formato
+    S = int(2 * rmax * U) + 8
+    lay = _anillos(rings, S, U, s.get("font", "Inter-Medium"), s.get("color", BLANCO))
     ang = s.get("ang0", 0) + s.get("vel", 1.0) * i            # grados por cuadro (positivo = horario en pantalla)
     sc = _kf(s["escala"], i)[0] if s.get("escala") else 1.0
     cx, cy = s.get("x", .5) * W, s.get("y", .5) * H
@@ -711,7 +829,7 @@ def kt_circular(R, s, i, k):
     f = np.full((H, W, 3), PE.hex2bgr(s.get("fondo", "#151b21")), np.uint8)
     if s.get("icono", True):             # punto central: cuadro redondeado con brillo
         ic = np.zeros((H, W, 3), np.uint8)
-        r_ = int(.028 * H)
+        r_ = int(.028 * U)
         cv2.rectangle(ic, (int(cx - r_), int(cy - r_)), (int(cx + r_), int(cy + r_)), PE.hex2bgr(s.get("icono_color", "#ff7a1a")), max(r_ // 5, 2), cv2.LINE_AA)
         cv2.circle(ic, (int(cx), int(cy)), r_ // 3, (245, 244, 240), -1, cv2.LINE_AA)
         f = cv2.add(f, cv2.add(ic, cv2.GaussianBlur(ic, (0, 0), 9)))
@@ -746,6 +864,8 @@ def kt_paneles(R, s, i, k):
     """paneles: [{"src","in","f": cuadro en que entra,"look","etq_izq","etq_der","ins":[[cuadro, segundo],...]}].
     El área útil es x 0.033–0.967, y 0.057–0.83; al entrar un panel los demás se angostan en 8 cuadros (out-expo)."""
     W, H = R.W, R.H
+    if PE.fmt(W, H) == "v":
+        return _paneles_v(R, s, i)
     f = np.full((H, W, 3), PE.hex2bgr(s.get("color", NEGRO)), np.uint8)
     mx, y0, y1 = s.get("margin", .033), s.get("y0", .057), s.get("y1", .83)
     gap = s.get("gap", .014) * W
@@ -799,16 +919,74 @@ def kt_paneles(R, s, i, k):
             if a < 0:
                 continue
             txt = e["t"][:max(1, a // 2 + 1)] if e.get("teclea") else e["t"]
-            im, w_, pad = _txt(txt, .028 * H, "Inter-Regular", e.get("color", "#b9bcc2" if anc == "l" else "#e9e9e6"), -0.03)
+            im, w_, pad = _txt(txt, .028 * _U(W, H), "Inter-Regular", e.get("color", "#b9bcc2" if anc == "l" else "#e9e9e6"), -0.03)
             tx = xi + .022 * W - pad if anc == "l" else xi + wi - .022 * W - w_ - pad
             if 0 <= tx < W - 4:
-                PE.blit(f, im, tx, ya + .058 * H, .85, anchor="l")
+                PE.blit(f, im, tx, ya + .058 * _U(W, H), .85, anchor="l")
+    return f
+
+def _paneles_v(R, s, i):
+    """Vertical: los paneles se APILAN (cada uno a todo el ancho) y el que entra sube desde abajo; los demás se acortan.
+    Área útil x 0.045–0.955, y "y0_v" 0.10 – "y1_v" 0.68 (debajo queda la fila de texto, dentro del área segura)."""
+    W, H = R.W, R.H
+    U = W
+    f = np.full((H, W, 3), PE.hex2bgr(s.get("color", NEGRO)), np.uint8)
+    mx, y0, y1 = s.get("margin_v", .045), s.get("y0_v", .10), s.get("y1_v", .68)
+    gap = s.get("gap", .014) * U * 16 / 9.
+    ps = s["paneles"]
+    def layout(n):
+        h = ((y1 - y0) * H - gap * (n - 1)) / n
+        return [(y0 * H + j * (h + gap), h) for j in range(n)]
+    nvis = sum(1 for p in ps if i >= p.get("f", 0))
+    if nvis == 0:
+        return f
+    cur = layout(nvis)
+    last_f = max(p.get("f", 0) for p in ps if i >= p.get("f", 0))
+    t = _ease("out_expo", (i - last_f + 1) / s.get("entra", 8)) if nvis > 1 or s.get("desliza_primero") else 1.0
+    prev = layout(nvis - 1) if nvis > 1 else [(H * 1.02, cur[0][1])]
+    xi, wi = int(mx * W), int(W * (1 - 2 * mx))
+    for j in range(nvis):
+        p = ps[j]
+        ya_, ha = prev[j] if j < len(prev) else (H * 1.02, cur[j][1])
+        yb_, hb = cur[j]
+        yi, hi = int(round(ya_ + (yb_ - ya_) * t)), int(round(ha + (hb - ha) * t))
+        if yi >= H or hi < 8:
+            continue
+        li = i - p.get("f", 0)
+        tin, base = p.get("in", 0), 0
+        for fr, sec in p.get("ins", []):
+            if li >= fr:
+                tin, base = sec, fr
+        sp = {"src": p["src"], "in": tin, "speed": p.get("speed", 1.0), "cam": p.get("cam", {"s": [1.0, 1.04]}), "flip": p.get("flip")}
+        img = R.plate(sp, li - base, max(s["dur"] - p.get("f", 0), 2), W=wi, H=hi)
+        img = PE.grade(img, p.get("look", "none"))
+        if p.get("bn"):
+            img = cv2.merge([cv2.convertScaleAbs(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), alpha=p.get("bn", .7))] * 3)
+        rm = _redondo(wi, hi, int(s.get("radio", .012) * U * 16 / 9.))
+        img = cv2.multiply(img, rm, scale=1 / 255)
+        ye = min(yi + hi, H)
+        reg = f[yi:ye, xi:xi + wi]
+        reg[:] = cv2.add(img[:ye - yi], cv2.multiply(reg, cv2.bitwise_not(rm[:ye - yi]), scale=1 / 255))
+        for key, anc in (("etq_izq", "l"), ("etq_der", "r")):
+            e = p.get(key)
+            if not e:
+                continue
+            if isinstance(e, str):
+                e = {"t": e}
+            a = li - e.get("f", 0)
+            if a < 0:
+                continue
+            txt = e["t"][:max(1, a // 2 + 1)] if e.get("teclea") else e["t"]
+            im, w_, pad = _txt(txt, .032 * U, "Inter-Regular", e.get("color", "#b9bcc2" if anc == "l" else "#e9e9e6"), -0.03)
+            tx = xi + .035 * U - pad if anc == "l" else xi + wi - .035 * U - w_ - pad
+            if yi + .055 * U < H - 4:
+                PE.blit(f, im, tx, yi + .055 * U, .85, anchor="l")
     return f
 
 # ----------------------------------------------------------------------------- ESCENA: titular de noticia en perspectiva
 def kt_titular(R, s, i, k):
     W, H = R.W, R.H
-    cw, chh = int(s.get("card_w", .41) * W * 1.6), int(s.get("card_h", .86) * H * 1.6)
+    cw, chh = int(s.get("card_w", .41) * _UW(W, H) * 1.6), int(s.get("card_h", .86) * _U(W, H) * 1.6)   # la tarjeta conserva su proporción
     key = ("tit", str(s.get("lineas")), s.get("kicker"), s.get("pie"), cw, chh, s.get("acento"))
     if key not in _ic:
         card = np.full((chh, cw, 3), PE.hex2bgr("#f4f3ef"), np.uint8)
@@ -845,6 +1023,8 @@ def kt_titular(R, s, i, k):
         img[:n] = (img[:n] * fade + card[yi:yi + n] * (1 - fade)).astype(np.uint8)
         card[yi:] = img
     sc, x, y, rz, ry, rx = _kf(s["cam_k"], i, s.get("cam_ease", "out"))
+    if PE.fmt(W, H) == "v":              # en vertical la tarjeta se ajusta por ancho: a escala 1 ya lo llena
+        sc, y = sc * s.get("escala_v", .5), y * s.get("y_v", .3)
     q = PE.quad(cw, chh, W, H, sc, x, y, rz, rx, ry, "contain")
     M = cv2.getPerspectiveTransform(np.float32([[0, 0], [cw, 0], [cw, chh], [0, chh]]), q)
     f = np.full((H, W, 3), PE.hex2bgr(s.get("fondo", "#151b21")), np.uint8)

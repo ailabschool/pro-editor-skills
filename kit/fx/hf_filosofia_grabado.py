@@ -11,7 +11,8 @@ Escenas (SHOTS), todas dibujan el cuadro completo y se usan con "clean": true:
   hf_emblema   grabado sepia + emblema circular blanco que parpadea y sube + subtítulo chico
   hf_logo      logotipo degradado por código sobre negro: entra grande, se asienta y parpadea al salir
   hf_liso      color liso (blanco de destello, negro)
-Todo va en fracciones del cuadro: el mismo EDL sirve en 16:9 y 9:16 (u = min(H, 1.15·W) es la unidad de tamaño).
+Todo va en fracciones del cuadro (u = min(H, 1.15·W) es la unidad de tamaño). Los valores de composición (escala del título,
+caja, ventana, zoom, y del subtítulo) cambian con el formato: build_edl.py --formato 16:9|9:16 los escribe para cada uno.
 """
 import os, math
 import numpy as np, cv2
@@ -573,7 +574,10 @@ def hf_titulo(R, s, i, k):
         col = "#ffffff" if negra else tinta
     if s.get("manchas") is not None:
         _tinta(f, manchas(W, H, s["manchas"], s.get("nivel", "media"), s.get("n")), s.get("color_manchas", tinta))
-    _pega(f, _bloque_titulo(R, s, col), cx, cy, 1.0, s.get("escala", 1.0))
+    bl, esc = _bloque_titulo(R, s, col), s.get("escala", 1.0)
+    if bl.shape[1] * esc > W:                                  # el título nunca pasa del ancho del cuadro
+        esc = W / bl.shape[1]
+    _pega(f, bl, cx, cy, 1.0, esc)
     return f
 
 
@@ -824,6 +828,7 @@ def hf_emblema(R, s, i, k):
     for sb in s.get("subs", []):
         if sb["desde"] <= i < sb.get("hasta", s["dur"]):
             t = _texto(sb["texto"], st.get("tam", .04) * u * 1.25, st.get("fuente", "sub"), st.get("color", "#ffffff"), st.get("tracking", 0.0), st.get("wght"))
+            t = PE.fit_w(t, .88 * W)                               # en vertical la frase no se sale del ancho
             al_s = PE.clamp((i - sb["desde"] + 1) / max(sb.get("entra", st.get("entra", 4)), 1))
             sh = t.copy(); sh[..., :3] = 0
             _pega(f, cv2.GaussianBlur(sh, (0, 0), 2.5), st.get("x", .5) * W, st.get("y", .947) * H + 1, al_s * .6)
@@ -899,7 +904,7 @@ def hf_logo(R, s, i, k):
     for tx in s.get("textos", []):                          # rótulos opcionales (marca, llamada a la acción)
         if i >= tx.get("desde", 0):
             t = _texto(tx["texto"], tx.get("tam", .05) * u * 1.3, tx.get("fuente", "montserrat"), tx.get("color", "#ffffff"), tx.get("tracking", 0.0))
-            _pega(f, t, tx.get("x", .5) * W, tx.get("y", .9) * H, PE.clamp((i - tx.get("desde", 0) + 1) / 4))
+            _pega(f, PE.fit_w(t, .88 * W), tx.get("x", .5) * W, tx.get("y", .9) * H, PE.clamp((i - tx.get("desde", 0) + 1) / 4))
     return f
 
 

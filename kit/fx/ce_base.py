@@ -18,6 +18,11 @@ def hexc(h):
     h = h.lstrip("#")
     return (int(h[4:6], 16), int(h[2:4], 16), int(h[0:2], 16))
 
+def unidad(W, H):
+    """Unidad de los tamaños «fracción del alto» del montaje (nativo 16:9): el alto en apaisado; en vertical y cuadrado
+    0.95 x ancho, para que cajas, títulos, periódicos y viñetas quepan a lo ancho (las alturas siguen en fracción del alto)."""
+    return H if PE is None or PE.fmt(W, H) == "h" else int(min(H, W * .95))
+
 def clamp(x, a=0.0, b=1.0):
     return max(a, min(b, x))
 

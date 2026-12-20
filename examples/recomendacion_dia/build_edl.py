@@ -2,6 +2,7 @@
 """«Recomendación del día N» — reconstrucción de 23.4 s (561 cuadros a 24 fps) con todas las piezas del reel DPr3iaLjNdA.
 Genera edl.json (estilo del original) y edl_ailab.json (versión AI Lab School).
     python3 hacer_cartel.py && python3 build_edl.py
+    python3 build_edl.py --formato 16:9    →  edl_169.json y edl_ailab_169.json (1920×1080)
     python3 ../../kit/proedit.py edl.json salida.mp4
 Material: «A Is for Atom» (1953), dominio público (ver CREDITS.md). Todos los tiempos en cuadros."""
 import json, os
@@ -81,7 +82,24 @@ def construir(ailab=False):
     edl["gfx"] = [titulo1, titulo2, subs] + ([cta] if ailab else [])
     return edl
 
+def a_169(e):
+    """16:9 (1920×1080): el material ya es apaisado, así que los planos van a cuadro completo sin reencuadre lateral.
+    El plugin mide título y subtítulo con el lado corto (mismos «tam»), baja el subtítulo a y 0.84 y ajusta las
+    tarjetas al alto (DÍA N: ancho × lado corto, centro y 0.45; cartel: 70 % del alto, centro y 0.41)."""
+    e["w"], e["h"] = 1920, 1080
+    for s in e["shots"]:
+        if "cam" in s and "x" in s["cam"]:
+            s["cam"]["x"] = [0.0, 0.0]
+    for g in e["gfx"]:
+        if g["type"] == "rd_titulo":
+            g["y"] = 0.46 if g["y"] > 0.45 else 0.36       # título un poco arriba del centro; CTA en el tercio alto
+    return e
+
+import sys
+H169 = "--formato" in sys.argv and sys.argv[sys.argv.index("--formato") + 1] == "16:9"
 for nombre, flag in (("edl.json", False), ("edl_ailab.json", True)):
     e = construir(flag)
+    if H169:
+        e, nombre = a_169(e), nombre.replace(".json", "_169.json")
     json.dump(e, open(os.path.join(HERE, nombre), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(nombre, sum(s["dur"] for s in e["shots"]), "cuadros,", len(e["shots"]), "planos")

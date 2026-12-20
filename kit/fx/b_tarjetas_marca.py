@@ -145,7 +145,8 @@ def _tunnel(W, H, t):
     key = ("tun", w, h)
     if key not in _C:
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-        dx, dy = (xx - w * .5) / (h * .5), (yy - h * .53) / (h * .5)
+        nr = h * .5 if PE.fmt(W, H) == "h" else w * .8      # vertical: radio sobre el ancho (el túnel no se encoge)
+        dx, dy = (xx - w * .5) / nr, (yy - h * .53) / nr
         r = np.sqrt(dx * dx + dy * dy) + 1e-4
         ang = (np.arctan2(dy, dx) / (2 * np.pi) + .5)
         tex = _noise(1024, 256, 11, (4, 8, 16, 64), (.2, .3, .3, .2))
@@ -205,6 +206,12 @@ def bt_tarjetas(R, s, i, k):
     → (960,560), giro → 0°; las otras salen por el empuje. Cadencia ~18 fps: "step": 4 en el plano."""
     W, H = R.W, R.H
     u = W / 1920
+    vert = PE.fmt(W, H) != "h"
+    # lienzo de diseño: 1920x1080; en vertical 1080x1920 (o 1080x1080) con las tarjetas apiladas en zigzag
+    DW, DH = (1920, 1080) if not vert else (1080, int(round(1080 * H / W)))
+    if vert:
+        u = W / 1080
+    C0 = np.array([DW / 2, DH / 2], np.float32)
     i = i * 4 / 3 if s.get("step") == 4 else i          # el motor pasa i escalonado; las medidas van en cuadros reales
     f = _tunnel(W, H, i)
     p0 = PE.EASE["out_expo"](min(i / 8, 1))
@@ -217,16 +224,24 @@ def bt_tarjetas(R, s, i, k):
     pe = _interp(i, [16, 26, 34, 40], [0, .37, 1, 1.02])   # centro medido: (1410,320) f16 -> (1237,452) f26 -> (932,545) f34
     code0 = np.array([1395, 315], np.float32)
     target = np.array([932, 545], np.float32)
-    anchor = code0 + (target - code0) * pe                # dónde queda la tarjeta de código
     cards = [("entrevista", _interview_image(R, i), (420, 330), 960),
              ("notas", _notes_image(), (1160, 930), 760),
              ("codigo", _doc_image(), (1395, 315), 760)]
+    if vert:
+        code0 = np.array([640, DH * .47], np.float32)
+        target = np.array([DW * .49, DH * .5], np.float32)
+        cards = [("entrevista", cards[0][1], (420, DH * .22), 720),
+                 ("notas", cards[1][1], (450, DH * .77), 660),
+                 ("codigo", cards[2][1], (640, DH * .47), 680)]
+        ws = [(a_, 1 + (b_ - 1) * .75) for a_, b_ in ws]
+        push = _interp(i, [a for a, _ in ws], [b for _, b in ws]) if i >= 16 else 1.0
+    anchor = code0 + (target - code0) * pe                # dónde queda la tarjeta de código
     for name, img, (x, y), w in cards:
         # posición tras cámara de entrada (escala+giro de todo el arreglo alrededor del centro)
-        v = np.array([x - 960, y - 540], np.float32) * cs
+        v = np.array([x - C0[0], y - C0[1]], np.float32) * cs
         a = math.radians(-(rot + 6))
         v = np.array([v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a)])
-        pos = np.array([960, 540]) + v
+        pos = C0 + v
         # empuje alrededor de la tarjeta de código
         pos = anchor + (pos - code0) * push
         if name != "codigo" and i > 17:                  # las otras salen volando (ya no están en f26)
@@ -234,7 +249,7 @@ def bt_tarjetas(R, s, i, k):
             pos = pos + dv * 1500 * min((i - 17) / 8, 1) ** 2
         ww = w * cs * push
         r_ = rot * (1 - pe) if name == "codigo" else rot
-        edge = max(0, (np.hypot(pos[0] - 960, pos[1] - 540) - 500) / 500)
+        edge = max(0, (np.hypot(pos[0] - C0[0], pos[1] - C0[1]) - 500) / 500)
         bl = (2.5 * edge + (3 if i < 6 else 0)) if name != "codigo" else (2.0 * math.sin(math.pi * pp) * (1 if 18 < i < 32 else 0))
         mb = 30 * (1 - min(i / 6, 1)) if i < 6 else (18 * math.sin(math.pi * pp) if i >= 16 else 0)
         _card(f, img, pos[0] * u, pos[1] * u, ww * u, r_, bl * u, mb * u)
@@ -254,7 +269,8 @@ def bt_codigo(R, s, i, k):
     cw, ch = W / sc, H / sc
     x0 = 60 + 2.2 * i
     y0 = 30 - 1.6 * i
-    M = np.float32([[sc * W / 1920, 0, -x0 * sc * W / 1920], [0, sc * W / 1920, -max(y0, -20) * sc * W / 1920]])
+    ku = W / 1920 if PE.fmt(W, H) == "h" else H / 1240      # vertical: la página cubre el alto (texto más grande)
+    M = np.float32([[sc * ku, 0, -x0 * sc * ku], [0, sc * ku, -max(y0, -20) * sc * ku]])
     f = cv2.warpAffine(doc, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     if "_edge" not in _C or _C["_edge"].shape[:2] != (H, W):
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -276,6 +292,8 @@ def _flap_glyphs(text, W, H):
     key = ("flap", text, W, H)
     if key in _C:
         return _C[key]
+    if PE.fmt(W, H) != "h":                 # vertical: mes arriba y día abajo; la letra se mide sobre el ancho
+        H = int(W * 1.0)
     px = int(880 * H / 1080)
     fnt = ImageFont.truetype(os.path.join(os.path.dirname(PE.__file__), "fonts", "Montserrat-ExtraBold.ttf"), px)
     im = Image.new("L", (int(px * 2.2), int(px * 1.2)), 0)
@@ -297,6 +315,8 @@ def bt_flap(R, s, i, k):
     vertical de rodillo y fantasma del valor anterior; acelera al final. Negativo de 1 f: accent."""
     W, H = R.W, R.H
     u = W / 1920
+    if PE.fmt(W, H) != "h":
+        return _flap_vertical(R, s, i, k)
     f = np.full((H, W, 3), _hx("#010407"), np.uint8)
     cv2.rectangle(f, (0, int(90 * u)), (int(930 * u), int(1000 * u)), tuple(int(v) for v in _hx("#0b1014")), -1)
     cv2.rectangle(f, (int(990 * u), int(90 * u)), (W, int(1000 * u)), tuple(int(v) for v in _hx("#0b1014")), -1)
@@ -333,12 +353,52 @@ def bt_flap(R, s, i, k):
     return cv2.GaussianBlur(f, (0, 0), 3.5 * u)
 
 
+def _flap_vertical(R, s, i, k):
+    """bt_flap en vertical/cuadrado: dos paneles apilados (mes arriba, día abajo), letra de ~0.57 W de alto
+    centrada en cada panel, costura horizontal a media letra y bisagra entre paneles. Mismo ritmo y rodillo."""
+    W, H = R.W, R.H
+    u = W / 1080
+    f = np.full((H, W, 3), _hx("#010407"), np.uint8)
+    gap = int(30 * u)
+    pan = [(int(H * .03), H // 2 - gap), (H // 2 + gap, int(H * .97))]
+    for a, b in pan:
+        cv2.rectangle(f, (int(50 * u), a), (W - int(50 * u), b), tuple(int(v) for v in _hx("#0b1014")), -1)
+    ii = min(i, len(FLAP_VALUES) - 1)
+    val = FLAP_VALUES[ii]
+    prev = FLAP_VALUES[ii - 1] if ii > 0 else val
+    lay = np.zeros((H, W), np.float32)
+
+    def put(text, n, alpha=1.0, dy=0):
+        g = _flap_glyphs(text, W, H)
+        g = PE.fit_w(g, W * .9, (pan[n][1] - pan[n][0]) * .86).astype(np.float32) / 255 * alpha
+        gh, gw = g.shape
+        y0 = int((pan[n][0] + pan[n][1]) / 2 - gh / 2) + dy
+        x0 = int(W / 2 - gw / 2)
+        ya, yb = max(y0, 0), min(y0 + gh, H)
+        lay[ya:yb, x0:x0 + gw] = np.maximum(lay[ya:yb, x0:x0 + gw], g[ya - y0:yb - y0])
+
+    for n, (cur, old) in enumerate(zip(val.split(), prev.split())):
+        if cur != old:
+            put(old, n, .35, int(-60 * u))
+        put(cur, n)
+        if cur != old:                       # rodillo solo en el panel que cambia
+            a, b = (0, H // 2) if n == 0 else (H // 2, H)
+            lay[a:b] = PE.dir_blur(lay[a:b], int(46 * u), 90)
+    grad = np.linspace(1.15, .8, H, dtype=np.float32)[:, None]
+    col = _hx("#666d6e") * .8
+    f = np.clip(f.astype(np.float32) * (1 - lay[..., None]) + (lay * grad)[..., None] * col, 0, 255).astype(np.uint8)
+    for a, b in pan:                         # costura a media letra de cada panel
+        cv2.line(f, (0, (a + b) // 2), (W, (a + b) // 2), (3, 6, 8), max(int(7 * u), 2))
+    cv2.line(f, (0, H // 2), (W, H // 2), (1, 3, 5), max(gap, 2))
+    return cv2.GaussianBlur(f, (0, 0), 3.5 * u)
+
+
 # ============================================================================ escena 4
 def _brand(W, H, text="AI LAB"):
     key = ("brand", W, H, text)
     if key in _C:
         return _C[key]
-    u = W / 1920
+    u = W / 1920 * (1 if PE.fmt(W, H) == "h" else 1.12)     # vertical: la palabra ocupa ~0.85 W
     px = int(440 * u)
     fnt = ImageFont.truetype(os.path.join(os.path.dirname(PE.__file__), "fonts", "Montserrat-Medium.ttf"), px)
     tw = ImageDraw.Draw(Image.new("L", (1, 1))).textlength(text, font=fnt)
@@ -358,7 +418,7 @@ def _brand(W, H, text="AI LAB"):
     for li, (x0, m, cs) in enumerate(cnts):
         for c in cs:
             c = c[:, 0, :]
-            step = int(185 * u)
+            step = int(185 * u * (1 if PE.fmt(W, H) == "h" else .8))
             for q in range(rnd.randint(0, step), len(c), step):
                 x, y = c[q]
                 dvec = c[(q + 7) % len(c)] - c[q]
@@ -376,7 +436,7 @@ def bt_marca_puntos(R, s, i, k):
     izq.→der.; f11–14 relleno #C3C2C1 izq.→der.; puntos encima; f15–16 barrido horizontal ~150 px con
     estelas naranjas y ampliación ~1.25. Ancho de la palabra ≈ 1450 px, centro y≈520."""
     W, H = R.W, R.H
-    u = W / 1920
+    u = W / 1920 * (1 if PE.fmt(W, H) == "h" else 1.6)      # vertical: puntos y trazos legibles
     mask, cnts, dots = _brand(W, H)
     f = np.zeros((H, W, 3), np.uint8)
     nL = len(cnts)
@@ -480,11 +540,13 @@ def bt_simbolo(R, s, i, k):
     medios #657274, altas #C2C5C4, relleno #C49080."""
     W, H = R.W, R.H
     u = W / 1920
+    if PE.fmt(W, H) != "h":                  # vertical: el símbolo se mide sobre el ancho (asienta en 0.65 W)
+        u = W / 1080
     ang, dang = _sym_angle(i)
     D = _interp(i, SYM_F, SYM_D) * u
     wv = _waves()
     n = wv.shape[0]
-    bs = 1.35 * (D / (1230 * u)) ** .5 * W / n * 1.6
+    bs = 1.35 * (D / (1230 * u)) ** .5 * max(W, H * 16 / 9) / n * 1.6
     M = cv2.getRotationMatrix2D((n / 2 + i * 6, n / 2), ang, bs)
     M[0, 2] += W / 2 - n / 2; M[1, 2] += H / 2 - n / 2
     f = cv2.warpAffine(wv, M, (W, H), borderMode=cv2.BORDER_REFLECT_101)
@@ -565,8 +627,12 @@ def bt_fluido(R, s, i, k):
     W, H = R.W, R.H
     u = W / 1920
     x0, y0, x1, y1 = int(150 * u), int(45 * u), int(1890 * u), int(975 * u)
+    vert = PE.fmt(W, H) != "h"
+    if vert:                                 # vertical: la ventana llena el cuadro y la simulación va girada 90°
+        u = W / 1080 * 1.5
+        x0, y0, x1, y1 = int(.1 * W), int(.07 * H), int(.95 * W), int(.9 * H)
     f = np.full((H, W, 3), _hx("#cacfd1"), np.uint8)
-    d = _fluid_dye(28 + max(i, 0), x1 - x0, y1 - y0)
+    d = np.rot90(_fluid_dye(28 + max(i, 0), y1 - y0, x1 - x0)).copy() if vert else _fluid_dye(28 + max(i, 0), x1 - x0, y1 - y0)
     d = cv2.GaussianBlur(d, (0, 0), 1.3 * u)
     edge = np.clip(cv2.Laplacian(d, cv2.CV_32F, ksize=3) * -1.5, 0, 1)
     bg = _hx("#d3d7d9")[None, None]
@@ -586,7 +652,7 @@ def bt_fluido(R, s, i, k):
         dr.text((xx - 8 * u, y1 + 8 * u), f"{q * 50}", font=fn, fill=(110, 114, 118))
     hdr = f"FPS: {2.1 + .03 * (i % 5):.3f}   Frame: {27790 + i * 5}   Particles: 1505332"
     tw = dr.textlength(hdr, font=fn)
-    dr.text((W / 2 - tw / 2, 30 * u), hdr, font=fn, fill=(80, 84, 88))
+    dr.text((W / 2 - tw / 2, 30 * u if not vert else y0 - 30 * u), hdr, font=fn, fill=(80, 84, 88))
     f = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
     if s.get("xfade_in") and i == 0:                       # disolvencia de 2 f: 2.º cuadro (85 % simulación)
         f = cv2.addWeighted(f, .85, bt_simbolo(R, {"dur": 21}, 21, k), .15, 0)

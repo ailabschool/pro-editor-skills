@@ -161,6 +161,11 @@ def _wordmark(text, px, scramble=None, visible=None, slash_mode=0, slash_stretch
     return np.asarray(im, np.float32) / 255, boxes
 
 
+def _wm_k(W, H):
+    """Vertical/cuadrado: la marca ocupa 1.4x más ancho (0.84-0.95 W en el empuje, 0.63 W asentada)."""
+    return 1.0 if _pe().fmt(W, H) == "h" else 1.4
+
+
 def shot_tarjeta_marca(R, s, i, k):
     """Tarjeta crema con marca que se DECODIFICA (T3, 17.458-17.917, 12 f).
     Medido: fondo #b3afa5 con viñeta ovalada (esquinas ~74 %); tinta #0a141b con franja cian/azul de 6-8 px
@@ -171,6 +176,7 @@ def shot_tarjeta_marca(R, s, i, k):
     text = s.get("text", "AI LAB\\SCHOOL")
     i = min(i, 13)
     widths = [.60, .61, .62, .63, .66, .68, .446, .448, .450, .452, .454, .456, .458, .46]
+    widths = [w_ * _wm_k(W, H) for w_ in widths]
     rng = random.Random(7 + i)
     n = len(text)
     vis = {0: {0}, 1: {0, 1, 2}, 2: set(range(6))}.get(i)
@@ -226,7 +232,7 @@ def _slash_center(R, s):
     full, _ = _wordmark(text, 200)
     _, boxes = _wordmark(text, 200, None, None, 1, 1.31)
     cols = np.where(full.max(0) > .1)[0]
-    sc = .458 * W / (cols[-1] - cols[0])
+    sc = .458 * _wm_k(W, H) * W / (cols[-1] - cols[0])
     bx = (boxes[0][0] + boxes[0][2]) / 2
     return W / 2 + (bx - (cols[0] + cols[-1]) / 2) * sc, H * .49
 
@@ -423,6 +429,9 @@ def shot_pantalla_virtual(R, s, i, k):
         yaw = yaw0 + (yaw1 - yaw0) * tt
     pg = _page(R, kind, i)
     pwid = (PLAYER[2] - PLAYER[0]) / PW
+    vert = P.fmt(W, H) != "h"
+    if vert:                              # vertical: el reproductor ocupa más ancho (0.61 W al abrir, 1.15 W en las páginas)
+        s0 = min(s0 * 1.7, max(s0, 1.15))
     scale = s0 * cum / pwid * W / PW      # px de pantalla por px de página
     # quad 3D: página centrada en (u,v) -> centro de pantalla, girada en Y (guiñada)
     pts = np.array([[0, 0], [PW, 0], [PW, PH], [0, PH]], np.float64)
@@ -432,6 +441,8 @@ def shot_pantalla_virtual(R, s, i, k):
     foc = 1.6 * W
     kk = foc / (foc + Z)
     sx = .38 if j == 0 else (.5 if j < 5 else .34)
+    if vert:                              # centrado; con HUD se corre a la izquierda para que quepa la cámara
+        sx = .5 if j < 5 else .4
     q = np.stack([X * kk + W * sx, pts[:, 1] * kk + H / 2], 1).astype(np.float32)
     M = cv2.getPerspectiveTransform(np.float32([[0, 0], [PW, 0], [PW, PH], [0, PH]]), q)
     f = cv2.warpPerspective(pg, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(6, 1, 0))
@@ -455,13 +466,14 @@ def shot_pantalla_virtual(R, s, i, k):
         def pp(x, y):
             v_ = Mp @ np.array([x, y, 1.0]); return (v_[0] / v_[2], v_[1] / v_[2])
         a_ = pp(PLAYER[2], PLAYER[1]); b_ = pp(PLAYER[2], PLAYER[3])
-        apex = (a_[0] + .30 * W * cum, (a_[1] + b_[1]) / 2)
+        apex = (a_[0] + (.30 if not vert else .2) * W * cum, (a_[1] + b_[1]) / 2)
+        ku = W / 1916 if not vert else W / 1078 * .85
         ov = f.copy()
         cv2.line(ov, (int(a_[0]), int(a_[1])), (int(apex[0]), int(apex[1])), (235, 235, 235), 2, cv2.LINE_AA)
         cv2.line(ov, (int(b_[0]), int(b_[1])), (int(apex[0]), int(apex[1])), (235, 235, 235), 2, cv2.LINE_AA)
-        cam_icon(ov, apex[0] + 6, apex[1], 70 * W / 1916 * min(cum, 1.3))
+        cam_icon(ov, apex[0] + 6, apex[1], 70 * ku * min(cum, 1.3))
         im = Image.fromarray(ov); d = ImageDraw.Draw(im)
-        d.text((apex[0] - 95 * W / 1916, apex[1] - 26 * H / 1078), "16mm", font=F("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", int(17 * W / 1916)), fill=(230, 230, 230))
+        d.text((apex[0] - 95 * ku, apex[1] - 26 * (H / 1078 if not vert else ku)), "16mm", font=F("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", int(17 * ku)), fill=(230, 230, 230))
         ov = np.asarray(im)
         f = cv2.addWeighted(ov, .72, f, .28, 0)
     f = apply_vig(f, .25, .55, .62)
@@ -497,19 +509,29 @@ def shot_ventana_losetas(R, s, i, k):
     ww, hh = int(1212 * sx), int(909 * sy)
     x0 = (W - ww) // 2 + int(WIN_DX[min(i, 10)] * sx)
     y0 = int(80 * sy) + int(WIN_DY[min(i, 11)] * sy)
+    tc, tr = 4, 3
+    if P.fmt(W, H) != "h":                # vertical: ventana 3:4 de 0.86 W con losetas 3x4 (cuadrado: 4:3 de 0.86 W)
+        vv = P.fmt(W, H) == "v"
+        tc, tr = (3, 4) if vv else (4, 3)
+        ww = int(.86 * W); hh = ww * tr // tc
+        x0 = (W - ww) // 2 + int(WIN_DX[min(i, 10)] * W / 1078 * .6)
+        y0 = (H - hh) // 2 + int(WIN_DY[min(i, 11)] * W / 1078)
     out = np.full((H, W, 3), hexc("#09060a"), np.uint8)
     img = P.Source(s["src"] if s["src"].startswith("/") else R.base + "/" + s["src"], R.fps) if False else R.source(s["src"])
     fr = img.frame(s.get("in", 0) + i / R.fps)
     cam = s.get("crop", [0, 0, 1, 1])
     hh0, ww0 = fr.shape[:2]
     fr = fr[int(cam[1] * hh0):int(cam[3] * hh0), int(cam[0] * ww0):int(cam[2] * ww0)]
+    if tc != 4:                           # recorte centrado a 3:4 en lugar de deformar
+        cw_ = min(fr.shape[1], int(fr.shape[0] * ww / hh))
+        fr = fr[:, (fr.shape[1] - cw_) // 2:(fr.shape[1] - cw_) // 2 + cw_]
     fr = cv2.resize(fr, (ww, hh))
     fr = P.grade(fr, s.get("inner_look", "amber"))
     cnt = TILES_AT[min(i, 10)]
     m = np.zeros((hh, ww), np.uint8)
     for t in range(cnt):
-        r_, c_ = divmod(t, 4)
-        m[r_ * hh // 3:(r_ + 1) * hh // 3, c_ * ww // 4:(c_ + 1) * ww // 4] = 1
+        r_, c_ = divmod(t, tc)
+        m[r_ * hh // tr:(r_ + 1) * hh // tr, c_ * ww // tc:(c_ + 1) * ww // tc] = 1
     xa, ya = max(0, x0), max(0, y0)
     xb, yb = min(W, x0 + ww), min(H, y0 + hh)
     reg = out[ya:yb, xa:xb]
@@ -518,8 +540,8 @@ def shot_ventana_losetas(R, s, i, k):
     out[ya:yb, xa:xb] = np.where(mm > 0, sub, reg)
     ov = out.copy()
     for t in range(cnt):
-        r_, c_ = divmod(t, 4)
-        cv2.rectangle(ov, (x0 + c_ * ww // 4, y0 + r_ * hh // 3), (x0 + (c_ + 1) * ww // 4, y0 + (r_ + 1) * hh // 3), (255, 255, 255), 1, cv2.LINE_AA)
+        r_, c_ = divmod(t, tc)
+        cv2.rectangle(ov, (x0 + c_ * ww // tc, y0 + r_ * hh // tr), (x0 + (c_ + 1) * ww // tc, y0 + (r_ + 1) * hh // tr), (255, 255, 255), 1, cv2.LINE_AA)
     cv2.addWeighted(ov, .45, out, .55, 0, out)
     return out
 
@@ -578,6 +600,9 @@ def shot_ajedrez(R, s, i, k):
     w2, h2 = W // sc, H // sc
     im = Image.new("RGB", (w2, h2), (8, 3, 1))
     d = ImageDraw.Draw(im)
+    kv = 1.0 if _pe().fmt(W, H) == "h" else min(1.0, w2 * 1.3 / h2)     # vertical: piezas medidas sobre el ancho
+    _pw0 = globals()["_pawn"]
+    _pawn = lambda d_, cx, by, h, fill, king=False: _pw0(d_, cx, by, h * kv, fill, king)
     if mode == "peones":
         hz = h2 * .52
         for y in range(int(hz), h2):
@@ -659,7 +684,9 @@ def gfx_hud_ajedrez(frame, g, lf, W, H, seed, R):
         im = Image.fromarray(ov); d = ImageDraw.Draw(im)
         for (x, y) in (pts[0], pts[-1]):
             d.rectangle((x - 4, y + 10, x + 4, y + 18), outline=(210, 210, 210))
-            d.text((x - 4, y - 8), f"x: {int(x * 1916 / W)}  y: {int(y * 1078 / H)}", font=F(MONO, max(int(11 * H / 1078), 9)), fill=(210, 215, 220))
+            fn_ = F(MONO, max(int(11 * (H if _pe().fmt(W, H) == "h" else _pe().corto(W, H) * 1.4) / 1078), 9))
+            tx_ = f"x: {int(x * 1916 / W)}  y: {int(y * 1078 / H)}"
+            d.text((max(4, min(x - 4, W - 4 - d.textlength(tx_, font=fn_))) if _pe().fmt(W, H) != "h" else x - 4, y - 8), tx_, font=fn_, fill=(210, 215, 220))
         ov = np.asarray(im).copy()
     cv2.line(ov, (0, int(g.get("scan_y", .61) * H)), (W, int(g.get("scan_y", .61) * H)), (230, 220, 90), 1, cv2.LINE_AA)
     cv2.addWeighted(ov, .62, frame, .38, 0, frame)
@@ -669,16 +696,19 @@ def gfx_hud_ajedrez(frame, g, lf, W, H, seed, R):
 def gfx_marca_fondo(frame, g, lf, W, H, seed, R):
     """Rótulo gigante del telón (Montserrat Black, azul marino casi negro) que puede quedar recortado
     arriba. Parámetros: text, size (fracción de H), y (centro), x, opacity."""
-    rg = _pe().text_rgba(g.get("text", "AI LAB SCHOOL"), int(g.get("size", .2) * H), "Black", g.get("color", "#0d1a24"), .04)
+    rg = _pe().text_rgba(g.get("text", "AI LAB SCHOOL"), int(g.get("size", .2) * _pe().corto(W, H)), "Black", g.get("color", "#0d1a24"), .04)
     _pe().blit(frame, rg, g.get("x", .5) * W, g.get("y", .06) * H, g.get("opacity", .92))
 
 
 def gfx_nombre_pantalla(frame, g, lf, W, H, seed, R):
     """Nombre en una pantalla de escenario con separación RGB fuerte y brillo azul-violeta."""
     P = _pe()
-    px = int(g.get("size", .07) * H)
+    px = int(g.get("size", .07) * P.corto(W, H))
     rg = P.text_rgba(g.get("text", "Equipo AI LAB"), px, "Medium", g.get("color", "#9fb2ff"), -0.01, 0, .25, "#5a50ff")
     x, y = g.get("x", .58) * W, g.get("y", .2) * H
+    if P.fmt(W, H) != "h":                # vertical: cabe en 0.86 W y no se sale por la derecha
+        rg = P.fit_w(rg, W * .86)
+        x = max(rg.shape[1] / 2 + W * .04, min(x, W * .96 - rg.shape[1] / 2))
     r = rg.copy(); r[..., :2] = 0
     b = rg.copy(); b[..., 1:] = 0
     P.blit(frame, r, x + 6, y, .6, add=True)
@@ -691,8 +721,12 @@ def gfx_rotulo_43(frame, g, lf, W, H, seed, R):
     dorada ~22 px + cargo en versalitas espaciadas diminutas."""
     im = Image.fromarray(frame); d = ImageDraw.Draw(im)
     x, y = g.get("x", .27) * W, g.get("y", .83) * H
-    d.text((x, y), g.get("name", "Ana Ruiz"), font=F(SERIF_I, int(.03 * H)), fill=(70, 170, 215))
-    d.text((x, y + .042 * H), g.get("role", "C O F U N D A D O R A ,  A I  L A B"), font=F(MONO, int(.0095 * H)), fill=(70, 170, 215))
+    U = H if _pe().fmt(W, H) == "h" else _pe().corto(W, H) * 1.5     # vertical: letra 1.5x sobre el lado corto
+    fr_ = F(MONO, int(.0095 * U))
+    if U != H:
+        x = max(W * .05, min(x, W * .95 - d.textlength(g.get("role", "C O F U N D A D O R A ,  A I  L A B"), font=fr_)))
+    d.text((x, y), g.get("name", "Ana Ruiz"), font=F(SERIF_I, int(.03 * U)), fill=(70, 170, 215))
+    d.text((x, y + .042 * U), g.get("role", "C O F U N D A D O R A ,  A I  L A B"), font=fr_, fill=(70, 170, 215))
     frame[:] = np.asarray(im)
 
 

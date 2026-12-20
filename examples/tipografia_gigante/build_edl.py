@@ -1,9 +1,15 @@
 """Reconstrucción completa (12.44 s, 311 cuadros a 25 fps, 1620x1080) del reel DcGS94iz3xD:
 montaje rápido de detalles en tungsteno + palabras rojas gigantes una por golpe.
 Uso:  python3 build_edl.py  &&  python3 ../../kit/proedit.py edl.json out.mp4
+      python3 build_edl.py --formato 16:9  -> edl_169.json (1920x1080)   |   --formato 9:16 -> edl_916.json (1080x1920)
+      (misma tabla de planos: el plugin ajusta la palabra al ancho y recorta las escenas generadas, ver SKILL.md)
 Material: Prelinger / archive.org (dominio público, ver CREDITS.md) + escenas generadas por código (kit/fx/tg_tipografia_gigante.py).
 """
-import json, os
+import json, os, argparse
+_ap = argparse.ArgumentParser(); _ap.add_argument("--formato", choices=["3:2", "16:9", "9:16"], default="3:2")
+FMT = _ap.parse_args().formato
+WH = {"3:2": (1620, 1080), "16:9": (1920, 1080), "9:16": (1080, 1920)}[FMT]
+OUT = {"3:2": "edl.json", "16:9": "edl_169.json", "9:16": "edl_916.json"}[FMT]
 
 # ---------------------------------------------------------------- looks medidos (mapa de degradado sobre la luminancia)
 TUNG = {"stops": [[0, "#030100"], [0.3, "#401204"], [0.6, "#b04614"], [0.85, "#e8843c"], [1, "#ffd09a"]], "mix": 0.92, "gamma": 1.0}
@@ -141,9 +147,9 @@ for dur, sp in P:
     sp = dict(sp); sp["dur"] = dur; shots.append(sp)
 assert sum(s["dur"] for s in shots) == 311, sum(s["dur"] for s in shots)
 
-edl = {"w": 1620, "h": 1080, "fps": 25,
+edl = {"w": WH[0], "h": WH[1], "fps": 25,
        "finish": {"vignette": 0.45, "grain": 0.045, "bloom": 0.12, "soft": 0.35, "ca": 0.0015, "cap": 0.92, "contrast": 1.55, "pivot": 8, "saturation": 0.86},
        "shots": shots,
        "gfx": [dict(PAL, w=w, start=f0, dur=d) for f0, d, w in FRASE]}
-json.dump(edl, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "edl.json"), "w"), ensure_ascii=False, indent=1)
-print("edl.json:", len(shots), "planos,", sum(s["dur"] for s in shots), "cuadros,", len(FRASE), "palabras")
+json.dump(edl, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), OUT), "w"), ensure_ascii=False, indent=1)
+print(OUT + ":", len(shots), "planos,", sum(s["dur"] for s in shots), "cuadros,", len(FRASE), "palabras")

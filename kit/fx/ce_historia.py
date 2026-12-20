@@ -1176,7 +1176,47 @@ def ce_h_cierre(R, s, i, k):
     _cajas(f, s.get("cajas"), i, H)
     return f
 
+# ----------------------------------------------------------------------------- otros formatos (16:9, 1:1)
+class _RV:
+    """El Render visto con otro tamaño de cuadro (lo demás se delega)."""
+    def __init__(self, R, W, H):
+        self._R, self.W, self.H = R, W, H
+
+    def __getattr__(self, n):
+        return getattr(self._R, n)
+
+
+def _en_vineta(fn):
+    """Las escenas de historia están compuestas en vertical. En 9:16 salen tal cual. En apaisado o cuadrado se dibujan en un
+    cuadro vertical 4:5 del alto del cuadro (texto y personajes conservan su tamaño relativo) y ese cuadro va al centro como
+    una viñeta con filete de tinta; a los lados sigue la misma imagen ampliada, oscurecida y en trama de puntos."""
+    def g(R, s, i, k):
+        W, H = R.W, R.H
+        if PE is None or PE.fmt(W, H) == "v" or s.get("vineta") is False:
+            return fn(R, s, i, k)
+        vh = H - 2 * int(H * .03)
+        vw = int(min(W * .8, vh * s.get("vineta_asp", .8))) // 2 * 2
+        v = fn(_RV(R, vw, vh), s, i, k)
+        sc = max(W / float(vw), H / float(vh)) * 1.08                    # fondo: la misma viñeta ampliada
+        b = cv2.resize(v, (int(vw * sc / 8), int(vh * sc / 8)), interpolation=cv2.INTER_AREA)
+        b = cv2.GaussianBlur(b, (0, 0), 5)
+        b = cv2.resize(b, (int(vw * sc), int(vh * sc)), interpolation=cv2.INTER_LINEAR)
+        y0, x0 = (b.shape[0] - H) // 2, (b.shape[1] - W) // 2
+        f = cv2.convertScaleAbs(b[y0:y0 + H, x0:x0 + W], alpha=.42)
+        f = np.ascontiguousarray(f)
+        pt = _memo(("vineta_pts", W, H), lambda: cv2.merge([cv2.convertScaleAbs(B.pantalla_puntos(W, H, 14), alpha=.5, beta=110)] * 3))
+        f = cv2.multiply(f, pt, scale=1 / 255.0)
+        x0, y0 = (W - vw) // 2, (H - vh) // 2
+        g_ = max(int(H * .008), 4)
+        cv2.rectangle(f, (x0 - g_ + int(H * .012), y0 - g_ + int(H * .012)), (x0 + vw + g_ + int(H * .012), y0 + vh + g_ + int(H * .012)), (8, 6, 6), -1)   # sombra dura
+        cv2.rectangle(f, (x0 - g_, y0 - g_), (x0 + vw + g_ - 1, y0 + vh + g_ - 1), (17, 17, 17), -1)
+        f[y0:y0 + vh, x0:x0 + vw] = v
+        return f
+    return g
+
+
 SHOTS = {"ce_h_acecho": ce_h_acecho, "ce_h_ficha": ce_h_ficha, "ce_h_crimenes": ce_h_crimenes, "ce_h_reloj": ce_h_reloj, "ce_h_pero": ce_h_pero,
          "ce_h_kapow": ce_h_kapow, "ce_h_agente": ce_h_agente, "ce_h_trabajo": ce_h_trabajo, "ce_h_segundos": ce_h_segundos,
          "ce_h_eres_tu": ce_h_eres_tu, "ce_h_siguenos": ce_h_siguenos, "ce_h_cierre": ce_h_cierre}
+SHOTS = {n: _en_vineta(f) for n, f in SHOTS.items()}
 GFX, TRANS, POST = {}, {}, {}

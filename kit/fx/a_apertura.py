@@ -332,8 +332,9 @@ def draw_field(f, g, W, H):
     cx, cy = W / 2, H / 2
     # polvo / bokeh
     zd = (dust[:, 2] - VZ * g - ZNEAR) % (ZMAX - ZNEAR) + ZNEAR
-    sx = cx + dust[:, 0] * FOC / zd
-    sy = cy + dust[:, 1] * FOC / zd
+    vert = PE.fmt(W, H) != "h"                  # vertical: el campo se reparte a lo alto (X e Y intercambiadas)
+    sx = cx + dust[:, 1 if vert else 0] * FOC / zd
+    sy = cy + dust[:, 0 if vert else 1] * FOC / zd
     lay = np.zeros_like(f, np.float32)
     for x, y, z in zip(sx, sy, zd):
         if -40 < x < W + 40 and -40 < y < H + 40:
@@ -352,8 +353,8 @@ def draw_field(f, g, W, H):
         tw, th = int(ww * sc), int(hh * sc)
         if tw < 6 or th < 4 or tw > 5000:
             continue
-        x = cx + it["X"] * FOC / z - tw / 2
-        y = cy + it["Y"] * FOC / z - th / 2
+        x = cx + it["Y" if vert else "X"] * FOC / z - tw / 2
+        y = cy + it["X" if vert else "Y"] * FOC / z - th / 2
         if x > W or y > H or x + tw < 0 or y + th < 0:
             continue
         # recortar sprites gigantes al área visible antes de escalar (barato)
@@ -408,8 +409,12 @@ def _interp(tab, f):
     return float(np.interp(f, xs, ys))
 
 
-def card_M(g, W):
-    """Matriz afín tarjeta(px) → pantalla para el cuadro g de la escena 1 (0..47)."""
+def card_M(g, W, H=None):
+    """Matriz afín tarjeta(px) → pantalla para el cuadro g de la escena 1 (0..47).
+    En vertical/cuadrado la tarjeta va arriba, centrada y 1.4x más ancha (termina en 0.92 W); el título queda debajo."""
+    if H and PE.fmt(W, H) != "h":
+        s = _interp(_CARD_W, g) / 1916 * W / CW * 1.4
+        return np.float32([[s, 0, W / 2 - s * CW / 2], [0, s, H * .36 - s * CH / 2]]), s
     s = _interp(_CARD_W, g) / 1916 * W / CW
     cx = _interp(_CARD_CX, g) / 1916 * W
     cy = _interp(_CARD_CY, g) / 1078 * (W * 9 / 16)
@@ -463,10 +468,13 @@ def title_layers(W, H):
     """Título de 3 piezas alineado a la izquierda (borde x≈100/1916): pieza chica arriba ("El", altura de mayúscula
     ~45 px), palabra grande (altura de mayúscula ~104–110 px = 9.6 % H, línea base y≈662–684, interletrado −3 %),
     pieza chica abajo alineada al borde derecho de la grande y montada sobre ella. Blanco puro."""
-    k = ("title", W)
+    k = ("title", W, H)
     if k in _cache:
         return _cache[k]
     sc = H / 1078
+    vert = PE.fmt(W, H) != "h"
+    if vert:                                    # vertical: mismo bloque 1.25x, bajo la tarjeta y dentro del área segura
+        sc = W / 1078 * 1.25
     big_f = _font("title", int(152 * sc))
     sm_f = _font("small", int(62 * sc))
     big, basc = _text_mask("Teorema", big_f, -0.035, pad=12)
@@ -474,6 +482,9 @@ def title_layers(W, H):
     t3, a3 = _text_mask("Imposible", sm_f, -0.02, pad=8)
     x_big = 92 * sc
     base_big = 680 * sc
+    if vert:
+        x_big = (W - big.shape[1]) / 2
+        base_big = min(H * .36 + W * .307 + 215 * sc, PE.area_segura(W, H)[3] * H - 70 * sc)
     lay = []
     y_big = base_big - basc - 12
     lay.append((_rgba(big, (255, 255, 255)), x_big, y_big, 4))
@@ -506,6 +517,15 @@ def draw_stack(f, g):
         return
     H, W = f.shape[:2]
     sc = H / 1078
+    if PE.fmt(W, H) != "h":                     # vertical: la pila va bajo la tarjeta, donde estuvo el título
+        sc = W / 1078 * 1.25
+        fnt = _font("small", int(58 * sc))
+        y0 = min(H * .36 + W * .307 + 60 * sc, PE.area_segura(W, H)[3] * H - 200 * sc)
+        for n, (w, on) in enumerate(STACK):
+            if g >= on:
+                m, asc = _text_mask(w, fnt, -0.02, pad=6)
+                _over(f, _rgba(m, (250, 245, 236)), W * .12, y0 + 60 * n * sc)
+        return
     fnt = _font("small", int(58 * sc))
     for n, (w, on) in enumerate(STACK):
         if g >= on:
@@ -558,9 +578,12 @@ def draw_counter(f, g, persp=None):
         return None
     H, W = f.shape[:2]
     dh = int(294 / 1078 * H)
+    cx, cy = 895 / 1916 * W, 515 / 1078 * H
+    if PE.fmt(W, H) != "h":                     # vertical: cifra medida sobre el ancho, corrida a la izquierda para "años"
+        dh = int(294 / 1078 * W * 1.1)
+        cx = .41 * W
     rgba, asc = emboss_number(str(v), dh)
     hh, ww = rgba.shape[:2]
-    cx, cy = 895 / 1916 * W, 515 / 1078 * H
     if persp:
         rz, rx, ry, s = persp
         q = PE.quad(ww, hh, W, H, s, (cx - W / 2) / W, (cy - H / 2) / H + .02, rz, rx, ry, "contain", box=(ww, hh))
@@ -580,9 +603,9 @@ def draw_anos(f, g, right, base):
     if g < 86 or right is None:
         return
     H, W = f.shape[:2]
-    fnt = _font("title", int(64 / 1078 * H))
+    fnt = _font("title", int(64 / 1078 * PE.corto(W, H) * (1.1 if PE.fmt(W, H) != "h" else 1)))
     m, asc = _text_mask("años", fnt, -0.02, pad=6)
-    _over(f, _rgba(m, (250, 245, 236)), right + 10, 540 / 1078 * H - asc - 6)
+    _over(f, _rgba(m, (250, 245, 236)), min(right + 10, W * .95 - m.shape[1]), 540 / 1078 * H - asc - 6)
 
 
 # ----------------------------------------------------------------------------- escenas
@@ -598,7 +621,7 @@ def ap_tarjeta(R, s, i, k):
     g = s["_start"] + i
     f = dark_bg(W, H, g).clip(0, 255).astype(np.uint8)
     draw_field(f, g, W, H)
-    M, sc = card_M(g, W)
+    M, sc = card_M(g, W, H)
     draw_card(f, M, sc, g)
     f = _cap(f)
     draw_title(f, g)
@@ -633,7 +656,7 @@ def ap_zambullida(R, s, i, k):
     W, H = R.W, R.H
     g = s["_start"] + i
     j = i
-    M47, s47 = card_M(47, W)
+    M47, s47 = card_M(47, W, H)
     e47 = M47[:, :2] @ np.float32(EYE) + M47[:, 2]
     cum = _cum_scale(j)
     sc = s47 * cum
@@ -728,6 +751,8 @@ def polar_grid(W, H):
     GW, GH = int(W * S), int(H * S)
     ox, oy = 880 / 1916 * GW + (GW - W * S) / 2, GH / 2
     unit = 190 / 1916 * GW
+    if PE.fmt(W, H) != "h":                     # vertical: origen al centro y unidad sobre el alto, para que llene el cuadro
+        ox, unit = GW / 2, 190 / 1916 * GH * .8
     lay = np.zeros((GH, GW), np.float32)
     def circ(cx, cy, r, val, th=1):
         cv2.circle(lay, (int(round(ox + cx * unit)), int(round(oy + cy * unit))), int(round(abs(r) * unit)), val, th, cv2.LINE_AA)
@@ -749,7 +774,7 @@ def polar_grid(W, H):
         cv2.circle(lay, (int(sx + r * .8), int(sy + r * .3 * math.sin(q))), int(r), .7, 1, cv2.LINE_AA)
     pil = Image.fromarray((lay * 255).clip(0, 255).astype(np.uint8))
     d = ImageDraw.Draw(pil)
-    fnt = _font("serif", int(34 / 1078 * H))
+    fnt = _font("serif", int(34 / 1078 * PE.corto(W, H)))
     for n_ in range(-4, 6):
         if n_ == 0:
             continue
@@ -811,7 +836,7 @@ def ap_reticula(R, s, i, k):
     # vetas de partículas hacia afuera
     rng = np.random.default_rng(9)
     lay = np.zeros((H, W, 3), np.float32)
-    cx, cy = 880 / 1916 * W, H / 2
+    cx, cy = (880 / 1916 * W if PE.fmt(W, H) == "h" else W / 2), H / 2
     for p in range(260):
         a0 = rng.uniform(0, 2 * math.pi)
         r0 = rng.uniform(20, 700) * rng.uniform(.3, 1)

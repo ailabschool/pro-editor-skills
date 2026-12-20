@@ -30,6 +30,34 @@ def _hex(h):
     return (int(h[4:6], 16), int(h[2:4], 16), int(h[0:2], 16))
 
 
+def _ref(W, H):
+    """Tamaño de referencia de las medidas «fracción del ancho/alto» que NO deben cambiar con el formato (alto de letra,
+    lápiz, pestañas): el propio cuadro en apaisado (nativo 16:9); en vertical y cuadrado, un 16:9 con el mismo lado corto."""
+    if PE is None or PE.fmt(W, H) == "h":
+        return W, H
+    c = min(W, H)
+    return c * 16 / 9.0, c
+
+
+def _placa_xy(R, placa, W, H):
+    """Vertical/cuadrado: la placa se recorta distinto (cubre el alto). Devuelve (fx, k): fx(x, y) lleva un punto dado en
+    fracciones del cuadro 16:9 al cuadro actual, y k es cuánto más grande se ve la placa. En apaisado: identidad."""
+    if PE is None or PE.fmt(W, H) == "h":
+        return (lambda x, y: (x, y)), 1.0
+    key = ("placa_wh", placa.get("src"))
+    if key not in _C:
+        try:
+            sh, sw = R.source(placa["src"]).frame(0).shape[:2]
+        except Exception:
+            sh, sw = 9, 16
+        _C[key] = (sw, sh)
+    sw, sh = _C[key]
+    Wn, Hn = _ref(W, H)
+    sn, sv = max(Wn / sw, Hn / sh), max(W / float(sw), H / float(sh))
+    k = sv / sn
+    return (lambda x, y: (.5 + (x - .5) * Wn * k / W, .5 + (y - .5) * Hn * k / H)), k
+
+
 def _fpath(name):
     if os.path.isabs(name) and os.path.exists(name):
         return name
@@ -153,7 +181,7 @@ def _pega(dst, rgba, cx, cy, mask_no=None, alpha=1.0):
 
 
 def _palabra_en(frame, t, W, H, p, mask_no=None):
-    rgba = palabra_rgba(t, p.get("alto", .186) * H, p.get("tracking", .42), p.get("fuente", "PlayfairDisplay-var.ttf"),
+    rgba = palabra_rgba(t, p.get("alto", .186) * _ref(W, H)[1], p.get("tracking", .42), p.get("fuente", "PlayfairDisplay-var.ttf"),
                         p.get("color", "#ffffff"), int(p.get("ancho_max", .847) * W), p.get("wght"))
     _pega(frame, rgba, p.get("x", .497) * W, p.get("y", .473) * H, mask_no, p.get("opacity", 1.0))
 
@@ -194,17 +222,21 @@ def _sobre(dst, lay):
 
 
 # ----------------------------------------------------------------------------- 1 · gancho
-def _mascara_frente(gray, p, W, H):
+def _mascara_frente(gray, p, W, H, fx=None):
     """Máscara de lo que queda DELANTE del texto. tipo 'luma': banda de brillo [lo, hi] dentro de `zona` (x0,y0,x1,y1)."""
     m = cv2.inRange(gray, int(p.get("lo", 0) * 255), int(p.get("hi", 1) * 255))
     z = p.get("zona")
     if z:
         zz = np.zeros_like(m)
         if isinstance(z[0], (list, tuple)):
-            cv2.fillPoly(zz, [np.array([[q[0] * W, q[1] * H] for q in z], np.int32)], 255)
+            zp = [fx(q[0], q[1]) for q in z] if fx else z
+            cv2.fillPoly(zz, [np.array([[q[0] * W, q[1] * H] for q in zp], np.int32)], 255)
         else:
-            zz[int(z[1] * H):int(z[3] * H), int(z[0] * W):int(z[2] * W)] = 255
+            if fx:
+                z = list(fx(z[0], z[1])) + list(fx(z[2], z[3]))
+            zz[max(0, int(z[1] * H)):max(0, int(z[3] * H)), max(0, int(z[0] * W)):max(0, int(z[2] * W))] = 255
         m = cv2.bitwise_and(m, zz)
+    H = _ref(W, H)[1]
     k = max(3, int(p.get("limpia", .008) * H) | 1)
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1)))
@@ -226,7 +258,8 @@ def cm_gancho(R, s, i, k):
     if s.get("luz"):
         l = s["luz"]
         f = cv2.multiply(f, _luz(W, H, l.get("ang", -160), l.get("lo", .35), l.get("hi", 1.1), l.get("vig", .5)), scale=1 / 128)
-    mask = _mascara_frente(gray, s["frente"], W, H) if s.get("frente") else None
+    fx, _k = _placa_xy(R, s["placa"], W, H)
+    mask = _mascara_frente(gray, s["frente"], W, H, None if _k == 1.0 else fx) if s.get("frente") else None
     t, tx = None, dict(s.get("texto", {}))
     for pw in s.get("palabras", []):              # [cuadro, "PALABRA"] o [cuadro, "PALABRA", tracking_em] (el original varía 0-0.54)
         if i >= pw[0]:
@@ -240,7 +273,8 @@ def cm_gancho(R, s, i, k):
         ang = lz.get("ang0", 15) + lz.get("vel", 10.6) * i + lz.get("vaiven", 22) * math.sin(i * .37)
         cx = (lz.get("x", .5) + .012 * math.sin(i * .21)) * W
         cy = (lz.get("y", .34) + .02 * math.sin(i * .29 + 1)) * H
-        _sobre(f, _lapiz(W, H, cx, cy, ang, lz.get("largo", .33) * W, lz.get("grosor", .024) * H, lz.get("color", "#8f5fe8"),
+        Wr, Hr = _ref(W, H)
+        _sobre(f, _lapiz(W, H, cx, cy, ang, lz.get("largo", .33) * min(Wr, W * 1.2), lz.get("grosor", .024) * Hr, lz.get("color", "#8f5fe8"),
                          desenfoque=lz.get("desenfoque", 2.2)))
     return f
 
@@ -483,11 +517,12 @@ def cm_dibujo(R, s, i, k):
     pt = zona * (1 - s.get("sigue", .15)) + pts[min(n, len(pts) - 1)] * s.get("sigue", .15)
     tip = cv2.perspectiveTransform(np.float32([[pt * [hw, hh]]]), Mp)[0, 0]
     rng = np.random.default_rng(1000 + i)
-    tip = tip + rng.normal(0, H * s.get("temblor", .002), 2)
+    Wr, Hr = _ref(W, H)
+    tip = tip + rng.normal(0, Hr * s.get("temblor", .002), 2)
     ang = -52 + rng.normal(0, .7)                                                              # lápiz: punta abajo-izquierda
-    L = .46 * W
+    L = .46 * min(Wr, W * 1.25)
     c = (tip[0] + math.cos(math.radians(ang)) * L * .5, tip[1] + math.sin(math.radians(ang)) * L * .5)
-    lap = _lapiz(W, H, c[0], c[1], ang + 180, L, .03 * H, s.get("lapiz", "#2a2422"), punta="#c9763a", desenfoque=1.6)
+    lap = _lapiz(W, H, c[0], c[1], ang + 180, L, .03 * Hr, s.get("lapiz", "#2a2422"), punta="#c9763a", desenfoque=1.6)
     mano = np.zeros((H, W, 4), np.uint8)                                                         # mano y brazo en silueta (sombra cálida)
     ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
     def Q(u, v):
@@ -510,6 +545,13 @@ def cm_ojo(R, s, i, k):
         f = PE.grade(f, s["tinte"])
     o = s.get("ojo", {})
     cx, cy, rx, ry = o.get("cx", .5) * W, o.get("cy", .55) * H, o.get("rx", .2) * W, o.get("ry", .12) * H
+    fx, kp = _placa_xy(R, s["placa"], W, H)
+    Hn = H
+    if kp != 1.0:                                          # otro formato: el ojo está donde lo deja el recorte de la placa
+        Wr, Hr = _ref(W, H)
+        cx, cy = fx(o.get("cx", .5), o.get("cy", .55))
+        cx, cy, rx, ry = cx * W, cy * H, o.get("rx", .2) * Wr * kp, o.get("ry", .12) * Hr * kp
+        H = int(Hr * kp)                                   # grosores de pestaña y desenfoques, a la escala de la placa
     a0, n = s.get("abre", 9), s.get("abre_n", 3)
     p = min(1.0, max(0.0, (i - a0 + 1) / n))                   # 0 cerrado, 1 abierto
     if p < 1:
@@ -523,11 +565,11 @@ def cm_ojo(R, s, i, k):
             piel = tuple(int(v) for v in np.median(f[y:y + 12, int(cx - rx * .6):int(cx + rx * .6)].reshape(-1, 3), axis=0))
         else:
             piel = _hex(piel)
-        lay = np.zeros((H, W, 4), np.uint8)
+        lay = np.zeros((Hn, W, 4), np.uint8)
         cv2.fillPoly(lay, [np.array(up + lo[::-1], np.int32)], piel + (255,), cv2.LINE_AA)
         tex = cv2.GaussianBlur(np.roll(f, int(ry * o.get("corre", 2.3)), 0), (0, 0), H * .004)   # piel de arriba corrida hacia abajo
         lay[..., :3] = cv2.addWeighted(tex, o.get("textura", .75), lay[..., :3], 1 - o.get("textura", .75), 0)
-        sh = np.zeros((H, W, 4), np.uint8)                                     # pliegue y pestañas
+        sh = np.zeros((Hn, W, 4), np.uint8)                                     # pliegue y pestañas
         cv2.polylines(sh, [np.array(lo, np.int32)], False, _hex(o.get("pestana", "#1a0e0b")) + (255,), max(3, int(H * .012)), cv2.LINE_AA)
         rng = np.random.default_rng(5)
         for u in np.linspace(-.9, .9, 46):
@@ -538,11 +580,16 @@ def cm_ojo(R, s, i, k):
         _sobre(f, cv2.GaussianBlur(lay, (0, 0), H * .006))
         _sobre(f, cv2.GaussianBlur(sh, (0, 0), H * .0025))
     if s.get("sombra_izq"):
+        H = Hn
         key = ("ojosombra", W, H, s["sombra_izq"])
         if key not in _C:
             g = np.clip((np.linspace(0, 1, W, dtype=np.float32) - s["sombra_izq"] + .12) / .2, 0.04, 1)
+            if kp != 1.0:                                  # la sombra sigue pegada al mismo punto de la placa
+                x0 = fx(s["sombra_izq"], .5)[0]
+                g = np.clip((np.linspace(0, 1, W, dtype=np.float32) - x0) / (.2 * kp * _ref(W, H)[0] / W) + .6, 0.04, 1)
             _C[key] = cv2.merge([np.repeat((g * 255).astype(np.uint8)[None], H, 0)] * 3)
         f = cv2.multiply(f, _C[key], scale=1 / 255)
+    H = Hn
     l = s.get("luz")
     if l:
         f = cv2.multiply(f, _luz(W, H, l.get("ang", 0), l.get("lo", .6), l.get("hi", 1.1), l.get("vig", .4)), scale=1 / 128)
@@ -631,7 +678,8 @@ def cm_arrugado(R, s, i, k):
             if "cm_mapa" in R.e:
                 n = s.get("hasta", len(R.e["cm_mapa"]["nodos"]))
                 t = _tinta(R, n, sorted(s.get("tachadas", [])), sorted(s.get("garabatos", [])))
-                hoja = _vista(R, s, t, hoja_w, hoja_h, {"x": .5, "y": .5, "ancho": 1.0})
+                anc = min(1.0, hoja_w * (PY1 - PY0) / float(hoja_h * (PX1 - PX0)))    # vertical: el papel llena el alto de la hoja
+                hoja = _vista(R, s, t, hoja_w, hoja_h, {"x": .5, "y": .5, "ancho": anc})
             else:
                 hoja = cv2.resize(_papel(900, 640), (hoja_w, hoja_h))
             _C[key] = hoja

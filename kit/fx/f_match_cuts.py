@@ -242,6 +242,8 @@ def fm_ocular(R, s, i, k):
     diam = s.get("diam", [1660, 1627, 1590, 1560, 1525, 1491, 1430, 1416, 1399, 1354, 1314, 1265])
     kinds = s.get("kinds", DISC_KINDS)
     sc = H / 1078
+    if PE.fmt(W, H) != "h":                    # vertical: la apertura se mide sobre el lado largo (se ve arriba y abajo)
+        sc = max(W, H) / 1916
     cx, cy = 962 * W / 1916, 540 * H / 1078
     if i < 12:
         r = diam[i] / 2 * sc
@@ -284,7 +286,8 @@ def fm_moonsky(R, s, i, k):
     """Cielo teal con luna creciente y nubes crema (57.250-57.917, 16 f). Paleta #14485F/#1B5D76/#217292,
     nubes #AFA69B; luna arriba al centro-izquierda (x≈0.45 W, y≈0.36 H, Ø≈0.19 H); empuje lento 1.00->1.025."""
     W, H = R.W, R.H
-    if "sky" not in _C:
+    ksky = ("sky", W, H)
+    if ksky not in _C:
         yy = np.linspace(0, 1, H)[:, None, None]
         top, bot = np.array(_hex("#14485f"), np.float32), np.array(_hex("#2a82a2"), np.float32)
         sky = np.broadcast_to(top * (1 - yy) + bot * yy, (H, W, 3)).copy()
@@ -307,10 +310,10 @@ def fm_moonsky(R, s, i, k):
         # la luna queda detrás de las nubes
         a = a * (1 - cl[my - mr:my + mr, mx - mr:mx + mr, None])
         sky[my - mr:my + mr, mx - mr:mx + mr] = roi * (1 - a) + np.clip(mm, 0, 255) * a
-        _C["sky"] = np.clip(sky, 0, 255).astype(np.uint8)
+        _C[ksky] = np.clip(sky, 0, 255).astype(np.uint8)
     sc = 1 + .025 * i / max(s["dur"] - 1, 1)
     M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, sc)
-    return cv2.warpAffine(_C["sky"], M, (W, H), borderMode=cv2.BORDER_REFLECT)
+    return cv2.warpAffine(_C[ksky], M, (W, H), borderMode=cv2.BORDER_REFLECT)
 
 
 def fm_split(R, s, i, k):
@@ -318,6 +321,21 @@ def fm_split(R, s, i, k):
     (#A8BBA2 con brillo) que deriva ±5 px. s: {"a": plate, "b": plate}"""
     W, H = R.W, R.H
     dx = int(5 * math.sin(i * .45) + 2 * math.sin(i * 1.3))
+    if PE.fmt(W, H) == "v":                    # vertical: los dos retratos se apilan y el divisor es horizontal
+        ym = H // 2 + dx
+        f = np.zeros((H, W, 3), np.uint8)
+        for j, key in enumerate(("a", "b")):
+            sp = s[key]
+            pl = PE.grade(R.plate(sp, i, s["dur"], 1.0, W, H // 2 + 12), sp.get("look", "teal"))
+            if j == 0:
+                f[:ym] = pl[pl.shape[0] - ym:] if ym <= pl.shape[0] else cv2.resize(pl, (W, ym))
+            else:
+                f[ym:] = pl[:H - ym] if H - ym <= pl.shape[0] else cv2.resize(pl, (W, H - ym))
+        glow = np.zeros_like(f)
+        cv2.line(glow, (0, ym), (W, ym), _hex("#a8bba2"), 4)
+        f = cv2.add(f, cv2.GaussianBlur(glow, (0, 0), 6))
+        cv2.line(f, (0, ym), (W, ym), _hex("#b8c8b4"), 3)
+        return f
     xm = W // 2 + dx
     f = np.zeros((H, W, 3), np.uint8)
     for j, key in enumerate(("a", "b")):
@@ -390,9 +408,26 @@ def fm_bills_count(R, s, i, k):
     return _map(f, _lut3(stops))
 
 
+def _vcanvas(W, H):
+    """Vertical/cuadrado: las figuras centradas se dibujan en un lienzo W x 1.3 W (medidas sobre el ancho) y
+    _vplace lo coloca en el cuadro. Devuelve el alto del lienzo (H en horizontal)."""
+    return H if PE.fmt(W, H) == "h" else min(H, int(W * 1.3))
+
+
+def _vplace(m, W, H, cy=.44):
+    """Coloca el lienzo m (Hv x W) en un cuadro H x W repitiendo la primera y la última fila."""
+    hv = m.shape[0]
+    if hv >= H:
+        return m, 0
+    top = int((H - hv) * cy)
+    return cv2.copyMakeBorder(m, top, H - hv - top, 0, 0, cv2.BORDER_REPLICATE), top
+
+
 def _mannequin(W, H):
-    if "mann" in _C:
-        return _C["mann"]
+    kk = ("mann", W, H)
+    if kk in _C:
+        return _C[kk]
+    H0, H = H, _vcanvas(W, H)
     m = np.zeros((H, W), np.float32)
     cx = W // 2
     cv2.ellipse(m, (cx, int(H * .30)), (int(H * .17), int(H * .26)), 0, 0, 360, 1.0, -1, cv2.LINE_AA)   # cabeza
@@ -407,7 +442,8 @@ def _mannequin(W, H):
     nose = np.zeros_like(m)
     cv2.ellipse(nose, (cx + 8, int(H * .36)), (int(H * .012), int(H * .05)), 0, 0, 360, .12, -1)
     m = np.clip(m + cv2.GaussianBlur(nose, (0, 0), 6), 0, 1)
-    _C["mann"] = m
+    m = _vplace(m, W, H0)[0]
+    _C[kk] = m
     return m
 
 
@@ -418,14 +454,16 @@ def fm_mannequin(R, s, i, k):
     m = _mannequin(W, H)
     img = _map((m * 255).astype(np.uint8), _lut3([(0, "#020308"), (.5, "#737474"), (1, "#c4c3c0")]))
     sc = 1.13 if i >= s.get("punch", 11) else 1.0
-    M = cv2.getRotationMatrix2D((W / 2, H * .38), 0, sc)
+    hv = _vcanvas(W, H)
+    M = cv2.getRotationMatrix2D((W / 2, int((H - hv) * .44) + hv * .38), 0, sc)
     return cv2.warpAffine(img, M, (W, H))
 
 
 def _robot(W, H, tone):
-    key = ("robot", tone)
+    key = ("robot", tone, W, H)
     if key in _C:
         return _C[key]
+    H0, H = H, _vcanvas(W, H)
     cx = W // 2
     base = np.zeros((H, W), np.float32)
     cv2.ellipse(base, (cx, int(H * .48)), (int(H * .34), int(H * .58)), 0, 0, 360, .22, -1, cv2.LINE_AA)
@@ -439,7 +477,7 @@ def _robot(W, H, tone):
     under = np.clip(1 - np.abs(yy - .33) * 2.6, 0, 1) if tone == "orange" else np.clip(1 - np.abs(yy - .37) * 1.6, 0, 1)
     face = base * (.4 + under) + cv2.GaussianBlur(light, (0, 0), 3) * .8 + cv2.GaussianBlur(light, (0, 0), 25) * .6
     face = cv2.GaussianBlur(face, (0, 0), 2)
-    _C[key] = np.clip(face, 0, 1)
+    _C[key] = _vplace(np.clip(face, 0, 1), W, H0)[0]
     return _C[key]
 
 
@@ -457,8 +495,9 @@ def fm_robot(R, s, i, k):
     g = (face * 255).astype(np.uint8)
     img = _map(g, _lut3([(0, "#001a26"), (.35, "#1a2a36"), (.75, "#61787f"), (1, "#c8e4ea")])).astype(np.float32)
     yy = np.arange(H, dtype=np.float32)[:, None]
-    sig = 260 / 2.355 * H / 1078
-    band = np.exp(-.5 * ((yy - 400 * H / 1078) / sig) ** 2)[..., None]
+    hv = _vcanvas(W, H)                        # la banda sigue a la cara (lienzo W x 1.3 W en vertical)
+    sig = 260 / 2.355 * hv / 1078
+    band = np.exp(-.5 * ((yy - int((H - hv) * .44) - 400 * hv / 1078) / sig) ** 2)[..., None]
     col = np.array(_hex("#a3a39c"), np.float32)
     img = 255 - (255 - img) * (1 - band * col / 255 * 1.05)
     return np.clip(img, 0, 255).astype(np.uint8)
@@ -474,12 +513,12 @@ def fm_card(R, s, i, k):
     content = s.get("content", "plate")
     f = np.full((H, W, 3), _hex("#06070c"), np.uint8)
     if content == "chip":
-        side = int(790 * H / 1078)
+        side = int(790 * PE.corto(W, H) / 1078)
         chip = chip_texture(900)
         chip = cv2.resize(chip, (side, side))
         chip = PE.grade(chip, {"stops": [[0, "#06070c"], [.5, "#3a5a66"], [.8, "#848b8b"], [1, "#e0c070"]], "mix": .75})
         cx, cy = W / 2, H / 2
-        tw = side / 2 + 13 * H / 1078 / 2
+        tw = side / 2 + 13 * PE.corto(W, H) / 1078 / 2
         q = np.float32([[cx - side / 2, cy - side / 2], [cx + side / 2, cy - side / 2], [cx + tw, cy + side / 2], [cx - tw, cy + side / 2]])
         f = cv2.add(f, PE.warp(chip, q, W, H, cv2.BORDER_CONSTANT))
         x0, y0, x1, y1 = cx - side / 2, cy - side / 2, cx + side / 2, cy + side / 2
@@ -494,6 +533,10 @@ def fm_card(R, s, i, k):
                 hi = cv2.threshold(pl, 110, 255, cv2.THRESH_TOZERO)[1]
                 pl = cv2.max(pl, PE.dir_blur(hi, int(300 * env) + 2, 90))
         cw, ch = sc * W, min(H, sc * W * .71)
+        if PE.fmt(W, H) != "h":                # vertical: de cuadro completo a tarjeta 4:5 de 0.8 W
+            t_ = (sc - .47) / .53
+            cw = W * (.8 + .2 * t_)
+            ch = H * t_ + cw * 1.25 * (1 - t_)
         x0, y0, x1, y1 = W / 2 - cw / 2, H / 2 - ch / 2, W / 2 + cw / 2, H / 2 + ch / 2
         small = cv2.resize(pl, (max(int(cw), 2), max(int(ch), 2)), interpolation=cv2.INTER_AREA) if ch < H else cv2.resize(pl, (int(cw), int(ch)))
         if sc < 1:
@@ -502,7 +545,7 @@ def fm_card(R, s, i, k):
             f = small[:H, :W].copy()
         if sc >= .999:
             return f
-    sq, off = int(27 * H / 1078), int(12 * H / 1078)
+    sq, off = int(27 * PE.corto(W, H) / 1078), int(12 * PE.corto(W, H) / 1078)
     for (px, py, dx, dy) in ((x0, y0, -1, -1), (x1, y0, 1, -1), (x1, y1, 1, 1), (x0, y1, -1, 1)):
         ax = int(px + dx * off - (sq if dx < 0 else 0))
         ay = int(py + dy * off - (sq if dy < 0 else 0))
@@ -566,7 +609,7 @@ def fm_bars3d(R, s, i, k):
     plane = s.get("plane", "a")
     p = i / max(s["dur"] - 1, 1)
     if plane == "a":
-        f, _ = _bars_layer(W, H, s.get("n", 20), 3, H * .78, 1.0)
+        f, _ = _bars_layer(W, H, s.get("n", 20 if PE.fmt(W, H) == "h" else 12), 3, H * .78, 1.0)
         car = np.zeros((H, W), np.uint8)
         cv2.ellipse(car, (W // 2, int(H * .86)), (int(W * .17), int(H * .16)), 0, 180, 360, 255, -1)
         cv2.rectangle(car, (int(W * .33), int(H * .82)), (int(W * .67), H), 255, -1)
@@ -577,7 +620,7 @@ def fm_bars3d(R, s, i, k):
             cv2.circle(f, (W // 2 + ex * int(W * .12), int(H * .9)), 26, _hex("#7af0c0"), -1, cv2.LINE_AA)
         f = cv2.add(f, cv2.GaussianBlur(cv2.threshold(f, 200, 255, cv2.THRESH_TOZERO)[1], (0, 0), 30))
     else:
-        f, _ = _bars_layer(W, H, s.get("n", 22), 9, H * .62, 1.0 + .02 * p)
+        f, _ = _bars_layer(W, H, s.get("n", 22 if PE.fmt(W, H) == "h" else 13), 9, H * .62, 1.0 + .02 * p)
         roof = np.int32([[0, H], [int(W * .08), int(H * .62)], [int(W * .92), int(H * .62)], [W, H]])
         cv2.fillPoly(f, [roof], _hex("#0c3a3e"))
         top = np.int32([[int(W * .22), int(H * .78)], [int(W * .3), int(H * .64)], [int(W * .7), int(H * .64)], [int(W * .78), int(H * .78)]])
@@ -618,7 +661,7 @@ def fm_chip_hand(R, s, i, k):
         cv2.ellipse(blob, (int(x * W), int(y * H)), (int(a * W), int(b * W)), ang, 0, 360, 1.0, -1)
     blob = cv2.GaussianBlur(blob, (0, 0), 40)
     f += blob[..., None] * np.array(_hex("#377188"), np.float32)
-    side = int(H * .62)
+    side = int(H * .62) if PE.fmt(W, H) == "h" else int(W * .74)
     chip = cv2.resize(chip_texture(900), (side, side)).astype(np.float32)
     ang = 32 + i * .4
     cx, cy = W * .5 + i * 1.2, H * .48 - i * .8
@@ -658,6 +701,10 @@ def g_bigword(frame, g, lf, W, H, seed, R):
     """TÍTULO GRANDE de una palabra sobre el rostro (51.750-52.542, 20 f, cruza un corte).
     Medido: Bold, interletrado −4 %, #FFFFFF, bbox ≈ 41 % W, altura de x 97 px (9 % H), línea base y≈632 (58.6 % H)."""
     px = int(g.get("size", .168) * H)
+    if PE.fmt(W, H) != "h":                    # vertical: la palabra llena 0.88 W como máximo
+        px = int(g.get("size", .168) * PE.corto(W, H))
+        w0 = PE.text_rgba(g["text"], px, g.get("weight", "Bold"), "#ffffff", -0.04).shape[1]
+        px = int(px * min(1.0, .88 * W / w0))
     rg = PE.text_rgba(g["text"], px, g.get("weight", "Bold"), "#ffffff", -0.04)
     asc = PE.font(g.get("weight", "Bold"), px).getmetrics()[0]
     pad = (rg.shape[0] - (asc + PE.font(g.get("weight", "Bold"), px).getmetrics()[1])) // 2

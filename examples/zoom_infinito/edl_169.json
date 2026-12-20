@@ -1,0 +1,1144 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 29.97,
+ "finish": {
+  "vignette": 0.22,
+  "grain": 0.018,
+  "bloom": 0.18,
+  "soft": 0.15,
+  "ca": 0,
+  "cap": 1.0,
+  "contrast": 1.1,
+  "saturation": 1.22
+ },
+ "shots": [
+  {
+   "scene": "zi_zoom_infinito",
+   "dur": 108,
+   "look": "none",
+   "niveles": [
+    {
+     "src": "src/guardabosques.mp4",
+     "in": 0.0,
+     "cx": 0.5,
+     "cy": 0.47,
+     "zoom": [
+      1.28,
+      1.08
+     ],
+     "zoom_f": [
+      0,
+      13
+     ],
+     "textos": [
+      {
+       "fuente": "Inter-SemiBold",
+       "tracking": -0.055,
+       "lineas": [
+        [
+         [
+          "así",
+          2
+         ],
+         [
+          "se",
+          4,
+          {
+           "dy": 0.07
+          }
+         ],
+         [
+          "aprende",
+          6,
+          {
+           "dy": 0.1
+          }
+         ]
+        ]
+       ],
+       "x": 0.5,
+       "y": 0.52,
+       "ancho": 0.42
+      }
+     ]
+    },
+    {
+     "src": "src/costa.mp4",
+     "f": 14,
+     "caja": [
+      0.2497,
+      0.2393,
+      0.1492
+     ],
+     "textos": [
+      {
+       "fuente": "Inter-SemiBold",
+       "tracking": -0.055,
+       "lineas": [
+        [
+         [
+          "un paso",
+          16
+         ]
+        ],
+        [
+         [
+          "dentro",
+          20
+         ]
+        ],
+        [
+         [
+          "de otro",
+          22
+         ]
+        ]
+       ],
+       "ancla": "l",
+       "x": 0.171,
+       "y": 0.5,
+       "ancho": 0.225,
+       "interlinea": 0.8
+      }
+     ]
+    },
+    {
+     "src": "src/rayos.mp4",
+     "f": 38,
+     "caja": [
+      0.26,
+      0.74,
+      0.16
+     ],
+     "textos": [
+      {
+       "fuente": "InstrumentSerif-Italic.ttf",
+       "tracking": -0.02,
+       "x": 0.8,
+       "y": 0.46,
+       "ancho": 0.225,
+       "interlinea": 0.74,
+       "sombra": 0.2,
+       "degradado": [
+        [
+         0,
+         "#f3d21c"
+        ],
+        [
+         0.3,
+         "#58c832"
+        ],
+        [
+         0.62,
+         "#f2c41c"
+        ],
+        [
+         1,
+         "#f0641e"
+        ]
+       ],
+       "desliza": {
+        "de": [
+         0.22,
+         0.0
+        ],
+        "f": 44,
+        "frames": 7
+       },
+       "lineas": [
+        [
+         [
+          "práctica",
+          44
+         ]
+        ],
+        [
+         [
+          "infinita",
+          44,
+          {
+           "fuente": "PlayfairDisplay-var.ttf",
+           "tracking": -0.04
+          }
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "src": "src/sendero.mp4",
+     "f": 62,
+     "caja": [
+      0.84,
+      0.2,
+      0.16
+     ],
+     "textos": [
+      {
+       "fuente": "Inter-SemiBold",
+       "tracking": -0.055,
+       "lineas": [
+        [
+         [
+          "sin",
+          72
+         ],
+         [
+          "prisa",
+          68
+         ]
+        ]
+       ],
+       "x": 0.5,
+       "y": 0.5,
+       "ancho": 0.54,
+       "espacio": 1.5
+      }
+     ]
+    },
+    {
+     "src": "src/guardabosques.mp4",
+     "in": 0.0,
+     "cx": 0.5,
+     "cy": 0.47,
+     "zoom": [
+      1.02,
+      1.02
+     ],
+     "f": 86,
+     "caja": [
+      0.8,
+      0.7,
+      0.16
+     ],
+     "textos": [
+      {
+       "fuente": "Inter-SemiBold",
+       "tracking": -0.055,
+       "lineas": [
+        [
+         [
+          "todos",
+          86
+         ],
+         [
+          "los",
+          86
+         ],
+         [
+          "días",
+          86
+         ]
+        ]
+       ],
+       "x": 0.5,
+       "y": 0.505,
+       "ancho": 0.3337
+      }
+     ]
+    }
+   ],
+   "paso_fps": 12,
+   "expo": [
+    0.84,
+    1.16
+   ]
+  },
+  {
+   "scene": "zi_cabeza",
+   "dur": 30,
+   "look": "none",
+   "src": "src/guardabosques.mp4",
+   "in": 3.6036036036036037,
+   "cx": 0.5,
+   "cy": 0.47,
+   "zoom": [
+    1.12,
+    1.0
+   ],
+   "tin": {
+    "type": "zi_latigo",
+    "frames": 3
+   },
+   "textos": [
+    {
+     "una": true,
+     "fuente": "Inter-Medium",
+     "tracking": -0.03,
+     "x": 0.5,
+     "y": 0.5,
+     "size": 0.044,
+     "sombra": 0.45,
+     "lineas": [
+      [
+       [
+        "primero",
+        3
+       ],
+       [
+        "elige",
+        8
+       ],
+       [
+        "un",
+        12
+       ],
+       [
+        "tema",
+        16
+       ],
+       [
+        "y",
+        22
+       ],
+       [
+        "junta",
+        24
+       ]
+      ]
+     ]
+    }
+   ],
+   "expo": [
+    0.84,
+    1.16
+   ]
+  },
+  {
+   "scene": "zi_mosaico",
+   "dur": 125,
+   "curva_dur": 116,
+   "look": "none",
+   "centro": {
+    "src": "src/guardabosques.mp4",
+    "in": 4.604604604604605,
+    "cx": 0.5,
+    "cy": 0.47,
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "celdas": [
+    "src/costa.mp4",
+    "src/rayos.mp4",
+    "src/tronco.mp4",
+    "src/rio_vuelo_canon.mp4",
+    "src/sendero.mp4",
+    "src/niebla_mar.mp4",
+    "src/acantilado_excursionistas.mp4",
+    "src/bosque_niebla.mp4",
+    "src/farallones.mp4",
+    "src/rayos_azul.mp4",
+    "src/risco_redwall_sol.mp4",
+    "src/pradera.mp4",
+    "src/canon_aereo_desert_view.mp4"
+   ],
+   "cols": 7,
+   "rows": 7,
+   "separacion": 0.03,
+   "radio": 0.035,
+   "paso_fps": 15,
+   "fondo": "#050505",
+   "textos": [
+    {
+     "una": true,
+     "fuente": "Inter-Medium",
+     "tracking": -0.03,
+     "x": 0.5,
+     "y": 0.5,
+     "size": 0.044,
+     "sombra": 0.45,
+     "hasta": 100,
+     "lineas": [
+      [
+       [
+        "tus",
+        0
+       ],
+       [
+        "ejemplos",
+        5
+       ],
+       [
+        "entre",
+        12
+       ],
+       [
+        "más",
+        30
+       ],
+       [
+        "mejor",
+        36
+       ],
+       [
+        "cada",
+        60
+       ],
+       [
+        "uno",
+        66
+       ],
+       [
+        "suma",
+        74
+       ],
+       [
+        "",
+        92
+       ]
+      ]
+     ]
+    },
+    {
+     "fuente": "Inter-SemiBold",
+     "tracking": -0.055,
+     "lineas": [
+      [
+       [
+        "un paso",
+        104
+       ],
+       [
+        "a la",
+        106
+       ],
+       [
+        "vez",
+        108
+       ]
+      ]
+     ],
+     "x": 0.5,
+     "y": 0.505,
+     "ancho": 0.5677
+    }
+   ],
+   "expo": [
+    0.84,
+    1.16
+   ]
+  },
+  {
+   "scene": "zi_cabeza",
+   "dur": 100,
+   "look": "none",
+   "src": "src/guardabosques.mp4",
+   "in": 8.775442108775442,
+   "cx": 0.5,
+   "cy": 0.47,
+   "zoom": [
+    1.12,
+    1.02
+   ],
+   "tin": {
+    "type": "zi_latigo",
+    "frames": 3
+   },
+   "textos": [
+    {
+     "una": true,
+     "fuente": "Inter-Medium",
+     "tracking": -0.03,
+     "x": 0.5,
+     "y": 0.5,
+     "size": 0.044,
+     "sombra": 0.45,
+     "hasta": 30,
+     "sale": [
+      19,
+      9
+     ],
+     "lineas": [
+      [
+       [
+        "lo",
+        3
+       ],
+       [
+        "que",
+        7
+       ],
+       [
+        "necesitas",
+        9
+       ],
+       [
+        "es",
+        15
+       ]
+      ]
+     ]
+    },
+    {
+     "una": true,
+     "fuente": "Inter-Medium",
+     "tracking": -0.03,
+     "x": 0.05,
+     "y": 0.5,
+     "size": 0.03,
+     "sombra": 0.45,
+     "ancla": "l",
+     "lineas": [
+      [
+       [
+        "cuando",
+        98
+       ]
+      ]
+     ]
+    }
+   ],
+   "iconos": [
+    {
+     "f": 79,
+     "pop": 4,
+     "x": 0.536,
+     "y": 0.502,
+     "lado": 0.168,
+     "color": "#12123a",
+     "glifo": "Ed",
+     "tinta": "#9aa0ff",
+     "gira": -7
+    },
+    {
+     "f": 13,
+     "sube": 22,
+     "x": 0.5,
+     "y": 0.5,
+     "lado": 0.175,
+     "color": "#5b4bdb",
+     "glifo": "destello",
+     "cursor": [
+      13,
+      62
+     ],
+     "mueve": [
+      77,
+      0.4715,
+      5
+     ]
+    }
+   ],
+   "expo": [
+    0.84,
+    1.16
+   ]
+  },
+  {
+   "scene": "zi_pantalla",
+   "dur": 225,
+   "look": "none",
+   "tin": {
+    "type": "zi_bloques",
+    "frames": 5
+   },
+   "lienzo": 1.75,
+   "ui": 1.35,
+   "finish": {
+    "vignette": 0,
+    "grain": 0.006,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "acento": "#7a5cff",
+   "saludo": "Buenas tardes, Ana",
+   "modelo": "Lumen 2",
+   "miniaturas": [
+    "src/costa.mp4",
+    "src/rayos.mp4",
+    "src/tronco.mp4",
+    "src/rio_vuelo_canon.mp4",
+    "src/sendero.mp4",
+    "src/niebla_mar.mp4",
+    "src/acantilado_excursionistas.mp4",
+    "src/bosque_niebla.mp4",
+    "src/farallones.mp4"
+   ],
+   "adjuntos": [
+    "src/costa.mp4",
+    "src/rayos.mp4",
+    "src/tronco.mp4",
+    "src/rio_vuelo_canon.mp4",
+    "src/sendero.mp4",
+    "src/niebla_mar.mp4",
+    "src/acantilado_excursionistas.mp4"
+   ],
+   "caja_chat": [
+    0.27,
+    0.06,
+    0.95,
+    0.88
+   ],
+   "caja_explorador": [
+    0.02,
+    0.2,
+    0.5,
+    0.56
+   ],
+   "camara": [
+    [
+     0,
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     45,
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     58,
+     1.45,
+     0.33,
+     0.43
+    ],
+    [
+     88,
+     1.45,
+     0.36,
+     0.43
+    ],
+    [
+     100,
+     1.4,
+     0.61,
+     0.42
+    ],
+    [
+     128,
+     1.4,
+     0.61,
+     0.42
+    ],
+    [
+     140,
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     224,
+     1.0,
+     0.5,
+     0.5
+    ]
+   ],
+   "vista": {
+    "caja": [
+     0.24,
+     0.22,
+     0.81,
+     0.79
+    ],
+    "niveles": [
+     {
+      "src": "src/guardabosques.mp4",
+      "in": 0.0,
+      "cx": 0.5,
+      "cy": 0.47,
+      "zoom": [
+       1.28,
+       1.08
+      ],
+      "zoom_f": [
+       0,
+       13
+      ],
+      "textos": [
+       {
+        "fuente": "Inter-SemiBold",
+        "tracking": -0.055,
+        "lineas": [
+         [
+          [
+           "así",
+           2
+          ],
+          [
+           "se",
+           4,
+           {
+            "dy": 0.07
+           }
+          ],
+          [
+           "aprende",
+           6,
+           {
+            "dy": 0.1
+           }
+          ]
+         ]
+        ],
+        "x": 0.5,
+        "y": 0.52,
+        "ancho": 0.42
+       }
+      ]
+     },
+     {
+      "src": "src/costa.mp4",
+      "f": 14,
+      "caja": [
+       0.2497,
+       0.2393,
+       0.1492
+      ],
+      "textos": [
+       {
+        "fuente": "Inter-SemiBold",
+        "tracking": -0.055,
+        "lineas": [
+         [
+          [
+           "un paso",
+           16
+          ]
+         ],
+         [
+          [
+           "dentro",
+           20
+          ]
+         ],
+         [
+          [
+           "de otro",
+           22
+          ]
+         ]
+        ],
+        "ancla": "l",
+        "x": 0.171,
+        "y": 0.5,
+        "ancho": 0.225,
+        "interlinea": 0.8
+       }
+      ]
+     },
+     {
+      "src": "src/rayos.mp4",
+      "f": 38,
+      "caja": [
+       0.26,
+       0.74,
+       0.16
+      ],
+      "textos": [
+       {
+        "fuente": "InstrumentSerif-Italic.ttf",
+        "tracking": -0.02,
+        "x": 0.8,
+        "y": 0.46,
+        "ancho": 0.225,
+        "interlinea": 0.74,
+        "sombra": 0.2,
+        "degradado": [
+         [
+          0,
+          "#f3d21c"
+         ],
+         [
+          0.3,
+          "#58c832"
+         ],
+         [
+          0.62,
+          "#f2c41c"
+         ],
+         [
+          1,
+          "#f0641e"
+         ]
+        ],
+        "desliza": {
+         "de": [
+          0.22,
+          0.0
+         ],
+         "f": 44,
+         "frames": 7
+        },
+        "lineas": [
+         [
+          [
+           "práctica",
+           44
+          ]
+         ],
+         [
+          [
+           "infinita",
+           44,
+           {
+            "fuente": "PlayfairDisplay-var.ttf",
+            "tracking": -0.04
+           }
+          ]
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "src": "src/sendero.mp4",
+      "f": 62,
+      "caja": [
+       0.84,
+       0.2,
+       0.16
+      ],
+      "textos": [
+       {
+        "fuente": "Inter-SemiBold",
+        "tracking": -0.055,
+        "lineas": [
+         [
+          [
+           "sin",
+           72
+          ],
+          [
+           "prisa",
+           68
+          ]
+         ]
+        ],
+        "x": 0.5,
+        "y": 0.5,
+        "ancho": 0.54,
+        "espacio": 1.5
+       }
+      ]
+     },
+     {
+      "src": "src/guardabosques.mp4",
+      "in": 0.0,
+      "cx": 0.5,
+      "cy": 0.47,
+      "zoom": [
+       1.02,
+       1.02
+      ],
+      "f": 86,
+      "caja": [
+       0.8,
+       0.7,
+       0.16
+      ],
+      "textos": [
+       {
+        "fuente": "Inter-SemiBold",
+        "tracking": -0.055,
+        "lineas": [
+         [
+          [
+           "todos",
+           86
+          ],
+          [
+           "los",
+           86
+          ],
+          [
+           "días",
+           86
+          ]
+         ]
+        ],
+        "x": 0.5,
+        "y": 0.505,
+        "ancho": 0.3337
+       }
+      ]
+     }
+    ],
+    "f0": 0
+   },
+   "textos": [
+    {
+     "una": true,
+     "fuente": "Inter-Medium",
+     "tracking": -0.03,
+     "x": 0.03,
+     "y": 0.5,
+     "size": 0.03,
+     "sombra": 0.45,
+     "ancla": "l",
+     "lineas": [
+      [
+       [
+        "cuando",
+        0
+       ],
+       [
+        "tengas",
+        5
+       ],
+       [
+        "tus",
+        9
+       ],
+       [
+        "clips",
+        15
+       ],
+       [
+        "abre",
+        35
+       ],
+       [
+        "tu",
+        40
+       ],
+       [
+        "asistente",
+        50
+       ],
+       [
+        "arrastra",
+        55
+       ],
+       [
+        "todos",
+        60
+       ],
+       [
+        "los",
+        70
+       ],
+       [
+        "clips",
+        75
+       ],
+       [
+        "o",
+        80
+       ],
+       [
+        "fotos",
+        82
+       ],
+       [
+        "y",
+        90
+       ],
+       [
+        "escribe",
+        95
+       ],
+       [
+        "lo",
+        100
+       ],
+       [
+        "que",
+        105
+       ],
+       [
+        "quieres",
+        107
+       ],
+       [
+        "con",
+        119
+       ],
+       [
+        "detalle",
+        131
+       ],
+       [
+        "déjalo",
+        143
+       ],
+       [
+        "trabajar",
+        155
+       ],
+       [
+        "un",
+        159
+       ],
+       [
+        "rato",
+        167
+       ],
+       [
+        "y",
+        175
+       ],
+       [
+        "listo",
+        179
+       ],
+       [
+        "este",
+        203
+       ],
+       [
+        "es el",
+        215
+       ],
+       [
+        "resultado",
+        219
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "zi_cabeza",
+   "dur": 96,
+   "look": "none",
+   "src": "src/guardabosques.mp4",
+   "in": 19.61961961961962,
+   "cx": 0.5,
+   "cy": 0.47,
+   "zoom": [
+    1.34,
+    1.02
+   ],
+   "zoom_k": 3.0,
+   "tin": {
+    "type": "zi_destello",
+    "frames": 5,
+    "corte": 2,
+    "color": "#d8f0a0"
+   },
+   "textos": [
+    {
+     "fuente": "Inter-SemiBold",
+     "tracking": -0.055,
+     "interlinea": 0.8,
+     "sale": [
+      23,
+      6
+     ],
+     "sombra": 0.35,
+     "ancla": "l",
+     "x": 0.069,
+     "y": 0.533,
+     "ancho": 0.1185,
+     "lineas": [
+      [
+       [
+        "y si",
+        2
+       ]
+      ],
+      [
+       [
+        "tú",
+        4
+       ]
+      ],
+      [
+       [
+        "también",
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "fuente": "Inter-SemiBold",
+     "tracking": -0.055,
+     "interlinea": 0.8,
+     "sale": [
+      23,
+      6
+     ],
+     "sombra": 0.35,
+     "ancla": "r",
+     "x": 0.926,
+     "y": 0.533,
+     "ancho": 0.1125,
+     "lineas": [
+      [
+       [
+        "quieres",
+        10
+       ]
+      ],
+      [
+       [
+        "aprender",
+        14
+       ]
+      ],
+      [
+       [
+        "IA",
+        16
+       ]
+      ]
+     ]
+    }
+   ],
+   "gigante": {
+    "t": "clase",
+    "f": 45,
+    "frames": 4,
+    "ancho": 0.3555,
+    "y": 0.543,
+    "rugoso": 1.0,
+    "encima": {
+     "t": "comenta",
+     "f": 29,
+     "size": 0.036,
+     "y": 0.487
+    }
+   },
+   "expo": [
+    0.84,
+    1.16
+   ]
+  },
+  {
+   "scene": "zi_cabeza",
+   "dur": 6,
+   "look": "none",
+   "src": "src/guardabosques.mp4",
+   "in": 22.822822822822825,
+   "cx": 0.5,
+   "cy": 0.47,
+   "zoom": [
+    1.24,
+    1.24
+   ],
+   "textos": [
+    {
+     "fuente": "Inter-Bold",
+     "tracking": -0.05,
+     "x": 0.5,
+     "y": 0.505,
+     "ancho": 0.4178,
+     "sombra": 0.5,
+     "color": "#ffffff",
+     "lineas": [
+      [
+       [
+        "listo",
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "expo": [
+    0.84,
+    1.16
+   ]
+  }
+ ]
+}

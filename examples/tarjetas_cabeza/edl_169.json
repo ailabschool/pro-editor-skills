@@ -1,0 +1,469 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "vignette": 0,
+  "grain": 0.03,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "src": "src/cabeza_sound_tests.mp4",
+   "dur": 5,
+   "in": 0.4,
+   "finish": {
+    "vignette": 0,
+    "grain": 0,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "cam": {
+    "s": [
+     1.2,
+     1.2
+    ],
+    "x": [
+     -0.098,
+     -0.098
+    ],
+    "y": [
+     -0.098,
+     -0.098
+    ]
+   },
+   "look": {
+    "stops": [
+     [
+      0,
+      "#15110e"
+     ],
+     [
+      0.5,
+      "#8a7d6c"
+     ],
+     [
+      1,
+      "#efe7da"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   }
+  },
+  {
+   "scene": "tc_rafaga_caras",
+   "dur": 38,
+   "imgs": [
+    "src/retrato_05_cma144976.jpg",
+    "src/retrato_01_cma127573.jpg",
+    "src/retrato_07_cma157105.jpg",
+    "src/retrato_08_cma97167.jpg",
+    "src/retrato_03_cma153406.jpg",
+    "src/retrato_04_cma122348.jpg",
+    "src/retrato_11_cma119701.jpg",
+    "src/retrato_06_cma152263.jpg",
+    "src/retrato_09_cma150086.jpg",
+    "src/retrato_13_cma97156.jpg",
+    "src/retrato_00_cma125246.jpg",
+    "src/retrato_12_cma302194.jpg",
+    "src/retrato_02_cma149423.jpg",
+    "src/retrato_10_cma155822.jpg",
+    "src/retrato_14_cma139730.jpg"
+   ],
+   "durs": [
+    3,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2,
+    2,
+    3,
+    2,
+    3,
+    2,
+    1,
+    5
+   ],
+   "fantasma": [
+    2,
+    7,
+    12,
+    17,
+    22,
+    28,
+    29,
+    32,
+    33,
+    34
+   ],
+   "looks": [
+    null,
+    "bw",
+    null,
+    null,
+    null,
+    null,
+    "bw"
+   ],
+   "ojos": [
+    0.5,
+    0.3
+   ],
+   "alto_cara": 0.155,
+   "enderezar": 0.0,
+   "fondo": {
+    "giro": 20,
+    "zoom": 0.12
+   },
+   "fondo_inicial": {
+    "src": "src/cabeza_sound_tests.mp4",
+    "in": 0.6
+   },
+   "grano": 0.05,
+   "nitidez": 0.6,
+   "look": "none",
+   "ventana": {
+    "ancho": 0.82,
+    "arriba": 0.16,
+    "abajo": 0.48
+   }
+  },
+  {
+   "src": "src/cabeza_sound_tests.mp4",
+   "dur": 81,
+   "in": 1.8,
+   "finish": {
+    "vignette": 0,
+    "grain": 0,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   },
+   "look": {
+    "stops": [
+     [
+      0,
+      "#15110e"
+     ],
+     [
+      0.5,
+      "#8a7d6c"
+     ],
+     [
+      1,
+      "#efe7da"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "gfx": [
+    {
+     "type": "tc_tarjetas",
+     "start": 0,
+     "auto": {
+      "srcs": [
+       "src/tarjeta_a00_cma159467.jpg",
+       "src/tarjeta_a01_cma162786.jpg",
+       "src/tarjeta_a02_cma167668.jpg",
+       "src/tarjeta_a03_cma169038.jpg",
+       "src/tarjeta_a04_cma285671.jpg",
+       "src/tarjeta_a05_cma307214.jpg",
+       "src/tarjeta_a06_cma313232.jpg",
+       "src/tarjeta_a07_cma325419.jpg",
+       "src/tarjeta_b00_cma313228.jpg",
+       "src/tarjeta_b01_cma127571.jpg",
+       "src/tarjeta_b02_cma153753.jpg",
+       "src/tarjeta_b03_cma151298.jpg",
+       "src/tarjeta_b04_cma449707.jpg",
+       "src/tarjeta_b05_cma135238.jpg",
+       "src/tarjeta_b06_cma167142.jpg",
+       "src/tarjeta_b07_cma150507.jpg"
+      ],
+      "n": 20,
+      "cada": 2,
+      "inicio": 0,
+      "zona": [
+       0.0,
+       0.46,
+       1.0,
+       1.0
+      ],
+      "evitar": [
+       0.36,
+       0.0,
+       0.64,
+       0.56
+      ],
+      "tam": [
+       [
+        0.125,
+        0.3
+       ],
+       [
+        0.19,
+        0.44
+       ]
+      ],
+      "fases": 2,
+      "semilla": 7,
+      "looks": [
+       "bw",
+       "bw",
+       "bw",
+       "bw",
+       "bw",
+       "bw",
+       "bw",
+       "bw"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "dur": 62,
+   "look": "none",
+   "gfx": [
+    {
+     "type": "tc_tarjetas",
+     "start": 0,
+     "tarjetas": [
+      {
+       "src": "src/pintura_incendio_cma122351.jpg",
+       "f": 0,
+       "x": 0.4,
+       "y": 0.3,
+       "w": 0.2,
+       "h": 0.4,
+       "z": 3,
+       "recorte": [
+        0.5,
+        0.42,
+        2.0
+       ]
+      },
+      {
+       "src": "src/pintura_incendio_cma122351.jpg",
+       "f": 1,
+       "x": 0.62,
+       "y": 0.58,
+       "w": 0.17,
+       "h": 0.25,
+       "z": 4,
+       "recorte": [
+        0.62,
+        0.78,
+        3.2
+       ]
+      },
+      {
+       "src": "src/pintura_incendio_cma122351.jpg",
+       "f": 2,
+       "x": 0.16,
+       "y": 0.1,
+       "w": 0.17,
+       "h": 0.38,
+       "z": 1,
+       "recorte": [
+        0.22,
+        0.62,
+        2.6
+       ]
+      },
+      {
+       "src": "src/pintura_incendio_cma122351.jpg",
+       "f": 2,
+       "x": 0.22,
+       "y": 0.72,
+       "w": 0.4,
+       "h": 0.25,
+       "z": 0,
+       "recorte": [
+        0.45,
+        0.6,
+        1.25
+       ]
+      },
+      {
+       "src": "src/pintura_incendio_cma122351.jpg",
+       "f": 4,
+       "x": 0.3,
+       "y": 0.08,
+       "w": 0.37,
+       "h": 0.21,
+       "z": 5,
+       "recorte": [
+        0.5,
+        0.28,
+        1.5
+       ]
+      },
+      {
+       "src": "src/pintura_incendio_cma122351.jpg",
+       "f": 4,
+       "x": 0.72,
+       "y": 0.06,
+       "w": 0.145,
+       "h": 0.32,
+       "z": 6,
+       "recorte": [
+        0.7,
+        0.4,
+        3.6
+       ]
+      }
+     ],
+     "base": "cuadro"
+    },
+    {
+     "type": "tc_palabras",
+     "modo": "parrafo",
+     "start": 0,
+     "lineas": [
+      [
+       [
+        "Porque",
+        0
+       ],
+       [
+        "querer",
+        5
+       ],
+       [
+        "aprender",
+        14
+       ]
+      ],
+      [
+       [
+        "todo",
+        25
+       ],
+       [
+        "a la vez",
+        29
+       ],
+       [
+        "también",
+        33
+       ]
+      ],
+      [
+       [
+        "puede",
+        39
+       ],
+       [
+        "frenarte",
+        46
+       ]
+      ]
+     ],
+     "x": 0.07,
+     "y0": 0.555,
+     "paso": 0.037,
+     "size": 0.036,
+     "espacio": 0.4,
+     "over_finish": true
+    }
+   ]
+  }
+ ],
+ "captions": [],
+ "gfx": [
+  {
+   "type": "tc_palabras",
+   "modo": "columnas",
+   "start": 0,
+   "dur": 39,
+   "over_finish": true,
+   "palabras": [
+    {
+     "w": "Con",
+     "f": 0,
+     "col": 0,
+     "lin": 0
+    },
+    {
+     "w": "IA",
+     "f": 5,
+     "col": 1,
+     "lin": 0
+    },
+    {
+     "w": "puedes",
+     "f": 14,
+     "col": 0,
+     "lin": 1
+    },
+    {
+     "w": "ser",
+     "f": 23,
+     "col": 1,
+     "lin": 1
+    },
+    {
+     "w": "mil",
+     "f": 25,
+     "col": 0,
+     "lin": 2
+    },
+    {
+     "w": "personas",
+     "f": 32,
+     "col": 1,
+     "lin": 2
+    }
+   ],
+   "x_izq": 0.215,
+   "x_der": 0.785,
+   "y0": 0.47,
+   "paso": 0.0585,
+   "size": 0.064
+  },
+  {
+   "type": "tc_subtitulo",
+   "start": 39,
+   "dur": 85,
+   "over_finish": true,
+   "x": 0.2,
+   "y0": 0.3,
+   "paso": 0.03,
+   "size": 0.03,
+   "frases": [
+    {
+     "t": "y aprender cosas que\nnunca imaginaste",
+     "f": 0,
+     "hasta": 35
+    },
+    {
+     "t": "sin empezar de cero",
+     "f": 35,
+     "hasta": 55
+    },
+    {
+     "t": "aunque hoy no sepas\nnada de código",
+     "f": 55
+    }
+   ]
+  }
+ ]
+}

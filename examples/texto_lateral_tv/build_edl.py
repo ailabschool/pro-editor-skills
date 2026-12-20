@@ -5,7 +5,11 @@ Material de dominio público en src/ (ver CREDITS.md); textos propios en españo
 Uso:
   python3 build_edl.py            -> edl.json            (16:9, estilo del original)
   python3 build_edl.py --ailab    -> edl_ailab_9x16.json (9:16, versión AI Lab School: Montserrat, naranja, CTA)
+  python3 build_edl.py --formato 9:16          -> edl_916.json       (el estilo del original en vertical)
+  python3 build_edl.py --ailab --formato 16:9  -> edl_ailab_169.json (AI Lab School en horizontal)
   (agrega --previa para la mitad de resolución: edl_previa.json)
+El formato solo cambia la tabla de medidas L (dónde va la persona, el texto «lateral», el televisor y los subtítulos);
+la marca (--ailab) solo cambia fuente, color de acento y CTA.
   python3 ../../kit/proedit.py edl.json out.mp4          (o --still N out.png)
 """
 import json, sys
@@ -15,10 +19,15 @@ PREVIA = "--previa" in sys.argv                     # mitad de resolución para 
 BANQ, MUJER = "src/persona_banquero.mp4", "src/persona_mujer.mp4"
 NARANJA = "#ff7a1a"
 
-if not AILAB:
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else ("9:16" if AILAB else "16:9")
+assert FORMATO in ("16:9", "9:16"), FORMATO
+VERT = FORMATO == "9:16"
+FUENTE = "Montserrat" if AILAB else None            # None = Inter (la más cercana a la grotesca apretada del original)
+KIND = "montserrat" if AILAB else "bold"            # subtítulo con cc_texto
+OUT = {(False, False): "edl.json", (False, True): "edl_916.json", (True, True): "edl_ailab_9x16.json",
+       (True, False): "edl_ailab_169.json"}[(AILAB, VERT)]
+if not VERT:
     W, H = 1920, 1080
-    FUENTE = None                      # Inter (la más cercana a la grotesca apretada del original)
-    KIND = "bold"                      # subtítulo con cc_texto
     L = dict(                          # medidas del original (fracción del cuadro)
         lat=dict(x=.258, y=.375, size=.152), lat2=dict(x=.283, y=.315, size=.18), lat3=dict(x=.283, y=.33, size=.187),
         blo=dict(x=.477, y_ch=.24, y_gr=.335, s_ch=.085, s_gr=.177),
@@ -27,11 +36,11 @@ if not AILAB:
         sub_web=dict(y=.50, size=.043), sub_tv=dict(x=.411, y=.371, size=.054), sub_cerca=dict(y=.52, size=.092),
         tv=[.415, .60, .187], pivote=[.446, .495], per_tv=[.76, .90, 1.7],
         web=dict(s=1.45, ox=.02, oy=.16), cerca=dict(s=2.0, ox=.03, oy=.30))
-    OUT = "edl.json"
+    if AILAB:                          # Montserrat es más ancha que Inter: el texto lateral baja para no salirse por la izquierda
+        L.update(lat=dict(x=.262, y=.375, size=.135), lat2=dict(x=.283, y=.315, size=.15), lat3=dict(x=.283, y=.33, size=.165),
+                 blo=dict(x=.477, y_ch=.20, y_gr=.335, s_ch=.072, s_gr=.16), sub_cerca=dict(y=.52, size=.080))
 else:
     W, H = 1080, 1920
-    FUENTE = "Montserrat"
-    KIND = "montserrat"
     L = dict(                          # en vertical el «lateral» sube al tercio alto, sobre la pared libre
         lat=dict(x=.5, y=.20, size=.062), lat2=dict(x=.5, y=.20, size=.068), lat3=dict(x=.5, y=.20, size=.074),
         blo=dict(x=.5, y_ch=.165, y_gr=.215, s_ch=.034, s_gr=.07),
@@ -40,7 +49,6 @@ else:
         sub_web=dict(y=.62, size=.030), sub_tv=dict(x=.5, y=.197, size=.032), sub_cerca=dict(y=.60, size=.046),
         tv=[.5, .36, .44], pivote=[.5, .20], per_tv=[.54, .93, .85],
         web=dict(s=1.5, ox=.02, oy=.18), cerca=dict(s=2.0, ox=.03, oy=.28))
-    OUT = "edl_ailab_9x16.json"
 
 # tonos para material en B/N (con material propio a color usa "color": "natural" y quita estos tonos)
 TONO_WEB = [[0, "#2a1c15"], [.3, "#7a5a48"], [.6, "#c9a58c"], [.85, "#ecd8c6"], [1, "#fbf3ea"]]        # cámara web: piel clara
@@ -108,7 +116,7 @@ estudio(24, 0.3, L["ent"], src=MUJER, luz=.2, recorte=[0, 0, .62, 1], ganancia=.
 estudio(13, 3.4, L["est_c"], luz=.3, mesa=L["mesa_c"])
 b = L["blo"]
 blo = {"type": "tl_bloque", "start": 86, "dur": 38, "x": b["x"], "until": 37, "cola": [1, .5],
-       "lineas": [{"size": b["s_gr"], "y": b["y_gr"] - (.02 if not AILAB else .01), "palabras": [["Es solo", 0]], "until": 8},
+       "lineas": [{"size": b["s_gr"], "y": b["y_gr"] - (.02 if not VERT else .01), "palabras": [["Es solo", 0]], "until": 8},
                   {"size": b["s_gr"], "y": b["y_gr"], "palabras": [["hábito", 8]]},
                   {"size": b["s_ch"], "y": b["y_ch"], "peso": 600, "palabras": [["un", 13], ["nuevo", 21]]}]}
 if FUENTE:
@@ -147,7 +155,7 @@ sub([("Nadie nace", 291), ("sabiendo", 310), ("usar IA.", 317), ("Se aprende", 3
 CARTEL_A = ["#1d3b8f", "#e2382d", "#f2b632", "#f4ead2"]
 CARTEL_B = ["#27306b", "#d23f6a", "#f0a53a", "#bfe1ea"]
 CARTEL_C = ["#12264f", "#2c6fb7", "#e2382d", "#f7efe0"]
-add({"scene": "tl_tv", "dur": 119, "tv": L["tv"], "pivote": L["pivote"], "cam_s": [1.0, 1.21] if not AILAB else [1.0, 1.1],
+add({"scene": "tl_tv", "dur": 119, "tv": L["tv"], "pivote": L["pivote"], "cam_s": [1.0, 1.21] if not VERT else [1.0, 1.1],
      "pantallas": [{"src": "src/sage_0330.mp4", "in": 0.2, "at": 0, "paleta": CARTEL_A},
                    {"src": "src/sage_radar.mp4", "in": 1.0, "at": 40, "paleta": CARTEL_B},
                    {"src": "src/sage_0150.mp4", "in": 0.5, "at": 50, "paleta": CARTEL_C},

@@ -1,0 +1,1286 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 30,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "scanlines": 0
+ },
+ "shots": [
+  {
+   "scene": "re_card",
+   "dur": 1,
+   "bg": "#ff7a1a",
+   "tex": "paper",
+   "items": [
+    {
+     "type": "disc",
+     "at": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "r": 0.39,
+     "color": "#0b0b0b"
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "0-0",
+   "push": 0
+  },
+  {
+   "scene": "re_card",
+   "dur": 30,
+   "bg": "#0b0b0b",
+   "tex": "vhs",
+   "items": [
+    {
+     "type": "parens",
+     "at": 0,
+     "x0": 0.115,
+     "x1": 0.885,
+     "y": 0.5,
+     "h": 0.065
+    },
+    {
+     "type": "block",
+     "x": 0.55,
+     "y": 0.27,
+     "align": "c",
+     "size": 0.088,
+     "gap": 0.36,
+     "color": "#ffffff",
+     "lines": [
+      [
+       [
+        "NO",
+        0
+       ]
+      ],
+      [
+       [
+        "CREO",
+        4
+       ]
+      ],
+      [
+       [
+        "EN LA",
+        12
+       ],
+       [
+        "IDEA",
+        16
+       ]
+      ],
+      [
+       [
+        "DE",
+        23
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "sparkle",
+     "at": 7,
+     "x": 0.335,
+     "y": 0.39,
+     "size": 0.035,
+     "dur": 9
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "1-30",
+   "push": 0.03
+  },
+  {
+   "scene": "re_card",
+   "dur": 64,
+   "bg": "#000000",
+   "tex": "vhs",
+   "items": [
+    {
+     "type": "block",
+     "x": 0.048,
+     "y": 0.151,
+     "align": "l",
+     "size": 0.061,
+     "gap": 0.27,
+     "lines": [
+      [
+       [
+        "APRENDER",
+        2
+       ]
+      ],
+      [
+       [
+        "IA",
+        11
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.917,
+     "y": 0.5,
+     "align": "r",
+     "lines": [
+      {
+       "words": [
+        [
+         "CON",
+         23
+        ],
+        [
+         "SOLO",
+         32
+        ]
+       ],
+       "size": 0.045,
+       "gap": 0.42
+      },
+      {
+       "words": [
+        [
+         "UN",
+         43
+        ]
+       ],
+       "size": 0.113,
+       "gap": 0.16,
+       "color": "#ff7a1a"
+      },
+      {
+       "words": [
+        [
+         "CURSO.",
+         48
+        ]
+       ],
+       "size": 0.113,
+       "color": "#ff7a1a"
+      }
+     ]
+    },
+    {
+     "type": "sparkle",
+     "at": 43,
+     "x": 0.8,
+     "y": 0.6,
+     "size": 0.035
+    },
+    {
+     "type": "sparkle",
+     "at": 52,
+     "x": 0.935,
+     "y": 0.8,
+     "size": 0.028
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "31-94",
+   "guides": {
+    "h": [
+     0.419,
+     0.835
+    ],
+    "v": [
+     0.003,
+     0.993
+    ]
+   },
+   "push": 0.0258
+  },
+  {
+   "scene": "re_card",
+   "dur": 56,
+   "bg": "#ffffff",
+   "tex": "none",
+   "items": [
+    {
+     "type": "block",
+     "x": 0.222,
+     "y": 0.437,
+     "align": "l",
+     "size": 0.037,
+     "color": "#000000",
+     "grain": 0,
+     "lines": [
+      [
+       [
+        "TEORÍA",
+        3
+       ],
+       [
+        "PRÁCTICA",
+        18,
+        {
+         "color": "#ff7a1a",
+         "italic": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.222,
+     "y": 0.4895,
+     "align": "l",
+     "size": 0.037,
+     "color": "#000000",
+     "grain": 0,
+     "lines": [
+      [
+       [
+        "LENTO",
+        31
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "link",
+     "at": 32,
+     "dur": 11,
+     "x0": 0.355,
+     "y0": 0.509,
+     "x1": 0.475,
+     "color": "#ff7a1a"
+    },
+    {
+     "type": "block",
+     "x": 0.485,
+     "y": 0.4895,
+     "align": "l",
+     "size": 0.037,
+     "color": "#ff7a1a",
+     "italic": true,
+     "grain": 0,
+     "lines": [
+      [
+       [
+        "RÁPIDO",
+        43
+       ]
+      ]
+     ]
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "95-150",
+   "grain": false,
+   "push": 0.0295
+  },
+  {
+   "scene": "re_card",
+   "dur": 72,
+   "bg": "#000000",
+   "tex": "vhs",
+   "items": [
+    {
+     "type": "block",
+     "x": 0.05,
+     "y": 0.196,
+     "align": "l",
+     "size": 0.043,
+     "gap": 0.42,
+     "lines": [
+      [
+       [
+        "PORQUE",
+        2
+       ]
+      ],
+      [
+       [
+        "NADIE",
+        15
+       ],
+       [
+        "APRENDE",
+        23
+       ]
+      ],
+      [
+       [
+        "DE UNA",
+        35
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.925,
+     "y": 0.588,
+     "align": "r",
+     "size": 0.082,
+     "gap": 0.42,
+     "color": "#ff7a1a",
+     "lines": [
+      {
+       "words": [
+        [
+         "SOLA",
+         38
+        ]
+       ],
+       "dx": -0.012,
+       "oval": {
+        "dur": 6
+       }
+      },
+      [
+       [
+        "MANERA",
+        46
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "sparkle",
+     "at": 47,
+     "x": 0.555,
+     "y": 0.7,
+     "size": 0.03
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "151-222",
+   "guides": {
+    "h": [
+     0.419,
+     0.835
+    ],
+    "v": [
+     0.003,
+     0.993
+    ]
+   },
+   "push": 0.0229
+  },
+  {
+   "scene": "re_card",
+   "dur": 34,
+   "bg": "#000000",
+   "tex": "vhs",
+   "items": [
+    {
+     "type": "pop_image",
+     "at": 0,
+     "src": "src/retrato_bouts.jpg",
+     "x": 0.225,
+     "y": 0.53,
+     "w": 0.45,
+     "h": 0.98,
+     "rz": -1.5,
+     "rise": 7,
+     "rise_from": 0.9,
+     "shadow": {
+      "color": "#ff7a1a",
+      "dx": 0.035,
+      "dy": -0.03,
+      "rz": 5,
+      "sx": 1.04
+     }
+    },
+    {
+     "type": "block",
+     "x": 0.535,
+     "y": 0.445,
+     "align": "l",
+     "lines": [
+      {
+       "words": [
+        [
+         "PUEDES",
+         1
+        ],
+        [
+         "LEER",
+         5
+        ],
+        [
+         "UN",
+         10
+        ]
+       ],
+       "size": 0.027,
+       "gap": 0.55
+      },
+      {
+       "words": [
+        [
+         "CLÁSICO",
+         19
+        ]
+       ],
+       "size": 0.07,
+       "color": "#ff7a1a"
+      }
+     ]
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "223-256",
+   "guides": {
+    "h": [
+     0.006
+    ],
+    "v": []
+   },
+   "push": 0.03
+  },
+  {
+   "scene": "re_card",
+   "dur": 49,
+   "bg": "#0b0b0b",
+   "tex": "vhs",
+   "items": [
+    {
+     "type": "pop_image",
+     "at": 1,
+     "srcs": [
+      "src/grabado_erasmo.jpg",
+      "src/retrato_tintoretto.jpg",
+      "src/grabado_pirckheimer.jpg",
+      "src/grabado_taller.jpg"
+     ],
+     "every": 5,
+     "swap_from": 9,
+     "x": 0.495,
+     "y": 0.585,
+     "w": 0.4,
+     "h": 0.57,
+     "rz": -4,
+     "rise": 9,
+     "rise_from": 0.48,
+     "look": "bw",
+     "shadow": {
+      "color": "#ff7a1a",
+      "dx": 0.022,
+      "dy": -0.012,
+      "rz": 3
+     }
+    },
+    {
+     "type": "block",
+     "x": 0.036,
+     "y": 0.188,
+     "align": "l",
+     "lines": [
+      {
+       "words": [
+        [
+         "SER",
+         0
+        ]
+       ],
+       "size": 0.02,
+       "gap": 0.5,
+       "color": "#ff7a1a"
+      },
+      {
+       "words": [
+        [
+         "EXPERTO",
+         11
+        ]
+       ],
+       "size": 0.078,
+       "color": "#ff7a1a"
+      }
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.93,
+     "y": 0.445,
+     "align": "r",
+     "size": 0.047,
+     "gap": 0.3,
+     "color": "#ff7a1a",
+     "lines": [
+      [
+       [
+        "Y",
+        25
+       ]
+      ],
+      [
+       [
+        "AÚN",
+        29
+       ]
+      ],
+      [
+       [
+        "ASÍ",
+        34
+       ]
+      ],
+      [
+       [
+        "SER",
+        39
+       ]
+      ]
+     ]
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "290-338",
+   "guides": {
+    "h": [
+     0.3,
+     0.91
+    ],
+    "v": []
+   },
+   "push": 0.03
+  },
+  {
+   "scene": "re_card",
+   "dur": 30,
+   "bg": "#000000",
+   "tex": "vhs",
+   "items": [
+    {
+     "type": "circle",
+     "at": 0,
+     "x": 0.3,
+     "y": 0.44,
+     "r": 0.385,
+     "every": 3,
+     "stop": false,
+     "srcs": [
+      "src/grabado_imprenta.jpg",
+      "src/mapa_monte.jpg",
+      "src/pintura_musicos.jpg",
+      "src/manuscrito_1.jpg",
+      "src/pintura_segadores.jpg",
+      "src/grabado_taller.jpg",
+      "src/retrato_tintoretto.jpg",
+      "src/pintura_cielo.jpg",
+      "src/grabado_erasmo.jpg",
+      "src/manuscrito_2.jpg"
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.955,
+     "y": 0.765,
+     "align": "r",
+     "size": 0.062,
+     "gap": 0.3,
+     "color": "#ff7a1a",
+     "lines": [
+      {
+       "words": [
+        [
+         "ETERNO",
+         4
+        ]
+       ],
+       "dx": -0.07
+      },
+      [
+       [
+        "APRENDIZ",
+        8
+       ]
+      ]
+     ]
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "368-397",
+   "guides": {
+    "h": [],
+    "v": [
+     0.003,
+     0.73,
+     0.993
+    ]
+   },
+   "push": 0.03
+  },
+  {
+   "scene": "re_card",
+   "dur": 53,
+   "bg": "#ff7a1a",
+   "tex": "paper",
+   "items": [
+    {
+     "type": "icons",
+     "at": 3,
+     "x": 0.5,
+     "r": 0.047,
+     "pitch": 0.093
+    },
+    {
+     "type": "block",
+     "x": 0.04,
+     "y": 0.085,
+     "align": "l",
+     "size": 0.08,
+     "gap": 0.36,
+     "color": "#f4efe6",
+     "lines": [
+      [
+       [
+        "PUEDES",
+        1
+       ]
+      ],
+      [
+       [
+        "PROBAR",
+        5
+       ]
+      ],
+      [
+       [
+        "MÁS",
+        9
+       ],
+       [
+        "DE",
+        12
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.955,
+     "y": 0.64,
+     "align": "r",
+     "color": "#ffffff",
+     "lines": [
+      {
+       "words": [
+        [
+         "100",
+         18
+        ]
+       ],
+       "size": 0.115,
+       "gap": 0.2,
+       "italic": true
+      },
+      {
+       "words": [
+        [
+         "COSAS",
+         22
+        ]
+       ],
+       "size": 0.045,
+       "gap": 0.35
+      },
+      {
+       "words": [
+        [
+         "DISTINTAS",
+         28
+        ]
+       ],
+       "size": 0.045
+      }
+     ]
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "437-489",
+   "guides": {
+    "h": [
+     0.345,
+     0.8
+    ],
+    "v": []
+   },
+   "guide_color": "#f0a030",
+   "push": 0.03
+  },
+  {
+   "scene": "re_card",
+   "dur": 46,
+   "bg": "#ffffff",
+   "tex": "paper",
+   "items": [
+    {
+     "type": "block",
+     "x": 0.052,
+     "y": 0.425,
+     "align": "l",
+     "size": 0.036,
+     "gap": 0.42,
+     "color": "#ff7a1a",
+     "grain": 0,
+     "lines": [
+      [
+       [
+        "ESA",
+        2
+       ],
+       [
+        "ES",
+        8
+       ]
+      ],
+      [
+       [
+        "LA",
+        12
+       ],
+       [
+        "GRACIA",
+        15
+       ]
+      ],
+      [
+       [
+        "DE",
+        18
+       ],
+       [
+        "SER",
+        21
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "link",
+     "at": 25,
+     "dur": 2,
+     "x0": 0.285,
+     "y0": 0.497,
+     "x1": 0.497,
+     "color": "#ff7a1a"
+    },
+    {
+     "type": "block",
+     "x": 0.94,
+     "y": 0.438,
+     "align": "r",
+     "size": 0.118,
+     "color": "#ff7a1a",
+     "grain": 0.1,
+     "lines": [
+      {
+       "words": [
+        [
+         "CURIOSO",
+         26
+        ]
+       ],
+       "oval": {
+        "dur": 4
+       }
+      }
+     ]
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "544-589",
+   "guides": {
+    "h": [
+     0.003,
+     0.997
+    ],
+    "v": [
+     0.003,
+     0.997
+    ]
+   },
+   "guide_color": "#ff7a1a",
+   "push": 0.03
+  },
+  {
+   "scene": "re_card",
+   "dur": 46,
+   "bg": "#000000",
+   "tex": "vhs",
+   "items": [
+    {
+     "type": "cutout",
+     "at": 0,
+     "art": "bulb",
+     "x": 0.76,
+     "y": 0.52,
+     "size": 0.74,
+     "every": 6,
+     "paper": {
+      "x0": 0.46,
+      "color": "#c98a2b"
+     },
+     "star": {
+      "r": 0.37,
+      "color": "#0b0b0b"
+     }
+    },
+    {
+     "type": "block",
+     "x": 0.07,
+     "y": 0.145,
+     "align": "l",
+     "size": 0.052,
+     "gap": 0.3,
+     "color": "#ff7a1a",
+     "lines": [
+      [
+       [
+        "UNOS",
+        3
+       ]
+      ],
+      [
+       [
+        "DÍAS",
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.07,
+     "y": 0.445,
+     "align": "l",
+     "size": 0.052,
+     "gap": 0.3,
+     "color": "#ffffff",
+     "lines": [
+      [
+       [
+        "QUIERES",
+        12
+       ]
+      ],
+      [
+       [
+        "UNA",
+        18
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "sparkle",
+     "at": 23,
+     "x": 0.045,
+     "y": 0.69,
+     "size": 0.085,
+     "dur": 60,
+     "color": "#ffffff"
+    },
+    {
+     "type": "block",
+     "x": 0.065,
+     "y": 0.63,
+     "align": "l",
+     "size": 0.105,
+     "color": "#ff7a1a",
+     "lines": [
+      [
+       [
+        "¡IDEA!",
+        23
+       ]
+      ]
+     ]
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "718-763",
+   "push": 0.03
+  },
+  {
+   "scene": "re_card",
+   "dur": 36,
+   "bg": "#000000",
+   "tex": "vhs",
+   "items": [
+    {
+     "type": "dots_image",
+     "at": 0,
+     "swap_from": 1,
+     "x0": 0.47,
+     "y0": 0.02,
+     "x1": 0.975,
+     "y1": 0.975,
+     "every": 3,
+     "stop": false,
+     "color": "#ff7a1a",
+     "dot": "#0b0b0b",
+     "srcs": [
+      "src/pintura_musicos.jpg",
+      "src/pintura_cielo.jpg",
+      "src/manuscrito_2.jpg",
+      "src/pintura_segadores.jpg",
+      "src/grabado_imprenta.jpg",
+      "src/mapa_monte.jpg"
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.085,
+     "y": 0.375,
+     "align": "l",
+     "size": 0.066,
+     "gap": 0.36,
+     "color": "#ff7a1a",
+     "lines": [
+      [
+       [
+        "OTROS",
+        1
+       ]
+      ],
+      [
+       [
+        "DÍAS",
+        4
+       ]
+      ],
+      [
+       [
+        "CALMA",
+        10
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "link",
+     "at": 5,
+     "dur": 18,
+     "x0": 0.265,
+     "y0": 0.505,
+     "x1": 0.7,
+     "y1": 0.52,
+     "color": "#d8d8d8"
+    },
+    {
+     "type": "sticker",
+     "at": 1,
+     "x": 0.725,
+     "y": 0.525,
+     "r": 0.085,
+     "color": "#f08a1c"
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "764-799",
+   "push": 0.03
+  },
+  {
+   "scene": "re_card",
+   "dur": 45,
+   "bg": "#ff7a1a",
+   "tex": "vhs",
+   "items": [
+    {
+     "type": "block",
+     "x": 0.425,
+     "y": 0.425,
+     "align": "l",
+     "size": 0.05,
+     "gap": 0.36,
+     "color": "#ffffff",
+     "lines": [
+      [
+       [
+        "PORQUE",
+        4
+       ]
+      ],
+      [
+       [
+        "TÚ",
+        10
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "circle",
+     "at": 19,
+     "x": 0.49,
+     "y": 0.49,
+     "r": 0.2,
+     "every": 3,
+     "stop": false,
+     "slide": 4,
+     "slide_dx": 0.12,
+     "ring": null,
+     "srcs": [
+      "src/mapa_monte.jpg",
+      "src/pintura_cielo.jpg",
+      "src/grabado_taller.jpg",
+      "src/pintura_musicos.jpg"
+     ]
+    },
+    {
+     "type": "pop_tile",
+     "at": 0,
+     "x": 0.29,
+     "y": 0.49,
+     "size": 0.4,
+     "every": 3
+    },
+    {
+     "type": "block",
+     "x": 0.215,
+     "y": 0.745,
+     "align": "l",
+     "size": 0.058,
+     "color": "#ffffff",
+     "lines": [
+      [
+       [
+        "Y",
+        22
+       ],
+       [
+        "TU",
+        27
+       ],
+       [
+        "RITMO",
+        36
+       ]
+      ]
+     ]
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "1135-1179",
+   "guides": {
+    "h": [
+     0.21,
+     0.865
+    ],
+    "v": []
+   },
+   "guide_color": "#ffffff",
+   "line_color": "#d9620f",
+   "push": 0.03
+  },
+  {
+   "scene": "re_card",
+   "dur": 85,
+   "bg": "#000000",
+   "tex": "vhs",
+   "items": [
+    {
+     "type": "block",
+     "x": 0.047,
+     "y": 0.205,
+     "align": "l",
+     "size": 0.05,
+     "gap": 0.42,
+     "lines": [
+      [
+       [
+        "LOS DOS",
+        2
+       ]
+      ],
+      [
+       [
+        "NO ESTÁN",
+        19
+       ]
+      ],
+      [
+       [
+        "HECHOS",
+        31
+       ],
+       [
+        "PARA",
+        37
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.93,
+     "y": 0.505,
+     "align": "r",
+     "lines": [
+      {
+       "words": [
+        [
+         "CABER",
+         43
+        ]
+       ],
+       "size": 0.047,
+       "gap": 0.45,
+       "color": "#ffffff"
+      },
+      {
+       "words": [
+        [
+         "EN LA",
+         49
+        ]
+       ],
+       "size": 0.047,
+       "gap": 0.55,
+       "color": "#ffffff",
+       "dx": -0.02
+      },
+      {
+       "words": [
+        [
+         "CAJA",
+         54
+        ]
+       ],
+       "size": 0.105,
+       "color": "#ff7a1a",
+       "dx": -0.035,
+       "brackets": {}
+      }
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.955,
+     "y": 0.676,
+     "align": "r",
+     "size": 0.105,
+     "color": "#ff7a1a",
+     "lines": [
+      [
+       [
+        ".",
+        54
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.592,
+     "y": 0.735,
+     "align": "r",
+     "size": 0.04,
+     "color": "#ffffff",
+     "lines": [
+      [
+       [
+        "¡EH!",
+        59
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "sparkle",
+     "at": 43,
+     "x": 0.865,
+     "y": 0.5,
+     "size": 0.022
+    },
+    {
+     "type": "sparkle",
+     "at": 62,
+     "x": 0.965,
+     "y": 0.81,
+     "size": 0.03
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "1180-1264",
+   "guides": {
+    "h": [
+     0.419,
+     0.835
+    ],
+    "v": [
+     0.003,
+     0.993
+    ]
+   },
+   "push": 0.0194
+  },
+  {
+   "scene": "re_card",
+   "dur": 75,
+   "bg": "#000000",
+   "tex": "none",
+   "items": [
+    {
+     "type": "brand",
+     "at": 0,
+     "x": 0.5,
+     "y": 0.36,
+     "name": "AI LAB SCHOOL",
+     "tag": "#APRENDE IA HACIENDO",
+     "fade": 10,
+     "color": "#ffffff",
+     "cta": [
+      [
+       "COMENTA «RITMO»",
+       0.05,
+       "#ff7a1a"
+      ],
+      [
+       "Y SÍGUENOS PARA MÁS",
+       0.032,
+       "#ffffff"
+      ]
+     ]
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Montserrat-ExtraBold",
+   "_ref": "1265-1339",
+   "push": 0,
+   "grain": false
+  }
+ ]
+}

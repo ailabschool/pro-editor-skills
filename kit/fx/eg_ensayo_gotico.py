@@ -110,6 +110,15 @@ def _pegar(frame, rgba, x0, y0, alpha=1.0):
     PE.blit(frame, rgba, x0 + w / 2, y0 + h / 2, alpha)
 
 
+def _lienzo(W, H):
+    """Lienzo de medida. Todo se midió en 9:16 (anchos en fracción del ancho, altos en fracción del alto): en vertical es el
+    cuadro; en horizontal o cuadrado es una columna 9:16 virtual de alto 1.6·H (ancho 0.9·H), para que letras, sello y
+    foto conserven su proporción en vez de estirarse a lo ancho."""
+    if PE.fmt(W, H) == "v":
+        return W, H
+    return int(H * .9), int(H * 1.6)
+
+
 # ----------------------------------------------------------------------------- GFX: titular
 def _armar_titular(g, W, H):
     """Calcula una vez la posición y la imagen de cada segmento. Devuelve lista de (f, rgba, x, y)."""
@@ -161,10 +170,20 @@ def eg_titular(frame, g, lf, W, H, seed, R):
     Cada segmento aparece en su cuadro "f" (relativo al inicio del gráfico) y queda fijo; los 2 primeros cuadros
     sale doble (medido). "x0"/"x1" bordes del bloque, "y" borde superior."""
     k = ("tit", repr(g["rows"]), g.get("y"), g.get("x0"), g.get("x1"), g.get("color"), g.get("rojo"), W, H)
+    Wv, Hv = _lienzo(W, H)
     if k not in _c:
-        _c[k] = _armar_titular(g, W, H)
+        its = _armar_titular(g, Wv, Hv)
+        if (Wv, Hv) != (W, H) and its:               # horizontal: el bloque apilado va centrado y completo dentro del cuadro
+            bx0, by0 = min(x for _, _, x, _ in its), min(y for _, _, _, y in its)
+            bx1, by1 = max(x + im.shape[1] for _, im, x, _ in its), max(y + im.shape[0] for _, im, _, y in its)
+            kk = min(1.0, g.get("alto_h", .74) * H / (by1 - by0), .9 * W / (bx1 - bx0))
+            ox = g.get("cx_h", .5) * W - (bx1 - bx0) * kk / 2
+            oy = g.get("cy_h", .45) * H - (by1 - by0) * kk / 2
+            its = [(f0, im if kk >= 1 else cv2.resize(im, None, fx=kk, fy=kk, interpolation=cv2.INTER_AREA),
+                    ox + (x - bx0) * kk, oy + (y - by0) * kk) for f0, im, x, y in its]
+        _c[k] = its
     nd = g.get("doble", 2)
-    dx = g.get("doble_px", .012) * W
+    dx = g.get("doble_px", .012) * Wv
     for f0, im, x, y in _c[k]:
         a = lf - f0
         if a < 0:
@@ -180,7 +199,7 @@ def eg_titular(frame, g, lf, W, H, seed, R):
 # ----------------------------------------------------------------------------- GFX: subtítulo, palabra, sello
 def eg_sub(frame, g, lf, W, H, seed, R):
     """Frase en mono (Courier Prime Bold), amarillo pálido #e6dba3, centrada en y 0.821, tamaño 0.0266 del alto."""
-    px = int(g.get("size", .0266) * H)
+    px = int(g.get("size", .0266) * _lienzo(W, H)[1])
     fn = g.get("font", "mono")
     k = ("sub", g["text"], px, fn, g.get("color", "#e6dba3"), g.get("tracking", 0.0))
     if k not in _c:
@@ -188,7 +207,7 @@ def eg_sub(frame, g, lf, W, H, seed, R):
         pad = int(px * .6)
         m = cv2.copyMakeBorder(m, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
         sh = cv2.convertScaleAbs(cv2.GaussianBlur(m, (0, 0), px * .16), alpha=g.get("sombra", .75))
-        _c[k] = (_rgba(sh, "#000000"), _rgba(m, g.get("color", "#e6dba3")))
+        _c[k] = (PE.fit_w(_rgba(sh, "#000000"), .94 * W), PE.fit_w(_rgba(m, g.get("color", "#e6dba3")), .94 * W))
     sh, tx = _c[k]
     cx, cy = g.get("x", .5) * W, g.get("y", .821) * H
     PE.blit(frame, sh, cx, cy + px * .06, 1.0)
@@ -201,7 +220,7 @@ def eg_palabra(frame, g, lf, W, H, seed, R):
          g.get("rugoso", 0), g.get("arco", 0))
     if k not in _c:
         m, _ = _tinta(g["text"], g.get("font", "serif"), 300, g.get("tracking", 0.0))
-        s = g.get("w", .47) * W / m.shape[1]
+        s = g.get("w", .47) * _lienzo(W, H)[0] / m.shape[1]
         m = cv2.resize(m, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
         m = _rugoso(m, g.get("rugoso", 0))
         pad = int(max(m.shape) * .25)
@@ -280,11 +299,15 @@ def _sello_capas(g, W):
 def eg_sello(frame, g, lf, W, H, seed, R):
     """Sello circular. Entra por corte a tamaño final; solo gira el aro de texto ("vel" grados por cuadro, medido
     ≈ −0.25). "r" radio exterior (fracción del ancho), "x","y" centro, "text" (se reparte en 360°), "centro"."""
-    k = ("sello", g.get("text"), g.get("centro"), g.get("r"), g.get("color"), g.get("marca"), g.get("font"), W)
+    Wv = _lienzo(W, H)[0]
+    k = ("sello", g.get("text"), g.get("centro"), g.get("r"), g.get("color"), g.get("marca"), g.get("font"), Wv)
     if k not in _c:
-        _c[k] = _sello_capas(g, W)
+        _c[k] = _sello_capas(g, Wv)
     fija, anillo = _c[k]
     cx, cy = g.get("x", .5) * W, g.get("y", .4266) * H
+    if Wv != W:                                      # horizontal: el sello entero dentro del cuadro, sobre el subtítulo
+        rr = fija.shape[0] / 2
+        cy = min(max(cy, rr + .02 * H), .77 * H - rr) if 2 * rr < .75 * H else H / 2
     op = g.get("opacity", 1.0)
     PE.blit(frame, fija, cx, cy, op)
     ang = g.get("ang0", 0) + g.get("vel", -.25) * lf
@@ -303,6 +326,8 @@ def eg_vhs(R, s, i, k):
         f = np.full((H, W, 3), _bgr(s.get("fondo", "#121011")), np.uint8)
         m, _ = _tinta(s.get("text", "TRACKING NORMAL"), "vhs", 240)
         cap = s.get("alto", .052) * H
+        if PE.fmt(W, H) != "v":                      # horizontal: misma proporción de letra que en 9:16 (no se aplasta)
+            cap *= (W / H) * 16 / 9 * .55
         sc = cap / m.shape[0]
         m = cv2.resize(m, (int(W * s.get("w", 1.10)), int(m.shape[0] * sc)), interpolation=cv2.INTER_NEAREST)
         m = cv2.GaussianBlur(m, (0, 0), 1.4)
@@ -328,13 +353,21 @@ def eg_foto(R, s, i, k):
     "radio" (fracción del ancho), borde interior suave. El material va en "img" con "cam"/"in" propios."""
     W, H = R.W, R.H
     x0, y0, x1, y1 = s.get("caja", [.093, .283, .906, .682])
+    Wv, Hv = _lienzo(W, H)
+    if (Wv, Hv) != (W, H) and not s.get("caja_h"):   # horizontal: la tarjeta conserva su proporción, centrada
+        bh_ = min(s.get("alto_h", .72) * H, .86 * W * ((y1 - y0) * 16) / ((x1 - x0) * 9))
+        bw_ = bh_ * ((x1 - x0) * 9) / ((y1 - y0) * 16)
+        cy_ = s.get("cy_h", .45)
+        x0, x1, y0, y1 = .5 - bw_ / W / 2, .5 + bw_ / W / 2, cy_ - bh_ / H / 2, cy_ + bh_ / H / 2
+    elif s.get("caja_h") and (Wv, Hv) != (W, H):
+        x0, y0, x1, y1 = s["caja_h"]
     bw, bh = int((x1 - x0) * W), int((y1 - y0) * H)
     sp = {"src": s["img"], "in": s.get("in", 0), "cam": s.get("cam_img", {"s": [1.0, 1.04]})}
     im = PE.grade(R.plate(sp, i, s["dur"], W=bw, H=bh), s.get("look_img", "none"))
     key = ("fotom", bw, bh, s.get("radio", .04), W)
     if key not in _c:
         m = np.zeros((bh, bw), np.uint8)
-        r = int(s.get("radio", .04) * W)
+        r = int(s.get("radio", .04) * Wv)
         cv2.rectangle(m, (r, 0), (bw - r, bh), 255, -1)
         cv2.rectangle(m, (0, r), (bw, bh - r), 255, -1)
         for cx_, cy_ in ((r, r), (bw - r, r), (r, bh - r), (bw - r, bh - r)):
@@ -357,7 +390,8 @@ def eg_nota(R, s, i, k):
     if key not in _c:
         lin = s.get("lineas") or ["miedo = no saber", "empezar chico", "1 prompt al día", "preguntar", "equivocarse",
                                   "→ repetir", "30 días", "ya no da miedo"]
-        w, h = H, W                                  # se dibuja apaisada y luego se gira
+        gira = PE.fmt(W, H) == "v"                   # en vertical se dibuja apaisada y luego se gira; en horizontal va derecha
+        w, h = (H, W) if gira else (W, H)
         rng = np.random.default_rng(11)
         base = np.full((h, w, 3), _bgr(s.get("papel", "#a9c9b5")), np.uint8)
         n = cv2.resize(rng.integers(0, 255, (h // 6, w // 6), dtype=np.uint8), (w, h), interpolation=cv2.INTER_CUBIC)
@@ -378,7 +412,7 @@ def eg_nota(R, s, i, k):
             d.line([(xa, ya), (xb, yb)], fill=(246, 250, 246), width=5)
             d.line([(xb, yb), (xb - 34, yb - 10)], fill=(246, 250, 246), width=5)
             d.line([(xb, yb), (xb - 12, yb - 34)], fill=(246, 250, 246), width=5)
-        _c[key] = cv2.rotate(np.asarray(im), cv2.ROTATE_90_CLOCKWISE)
+        _c[key] = cv2.rotate(np.asarray(im), cv2.ROTATE_90_CLOCKWISE) if gira else np.asarray(im).copy()
     return _c[key].copy()
 
 

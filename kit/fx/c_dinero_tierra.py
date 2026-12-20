@@ -417,13 +417,13 @@ def rafaga(R, s, i, k):
         f = cv2.convertScaleAbs(cv2.bitwise_not(f), alpha=.85, beta=30)
     if i == s.get("iris", 0):
         f = cv2.convertScaleAbs(f, alpha=.35)
-        cv2.circle(f, (int(W * .47), int(H * .55)), int(H * .62), (2, 3, 4), -1, cv2.LINE_AA)
+        cv2.circle(f, (int(W * .47), int(H * .55)), int(.62 * (H if PEm.fmt(W, H) == "h" else max(W, H) * .6)), (2, 3, 4), -1, cv2.LINE_AA)
         f = cv2.GaussianBlur(f, (0, 0), 6)
     tags = s.get("tags", [])
     if tags:
         from PIL import Image, ImageDraw
         img = Image.fromarray(f); d = ImageDraw.Draw(img, "RGBA")
-        fnt = _font(MONO, int(.024 * H)); t = "\\ " + tags[i % len(tags)] + " \\"
+        fnt = _font(MONO, int(.024 * (H if PEm.fmt(W, H) == "h" else PEm.corto(W, H) * 1.25))); t = "\\ " + tags[i % len(tags)] + " \\"
         tw = d.textlength(t, font=fnt)
         d.text((W / 2 - tw / 2, H * .505 - .014 * H), t, font=fnt, fill=(225, 230, 232, 150))
         f = np.asarray(img).copy()
@@ -456,6 +456,9 @@ def tiza(R, s, i, k):
         p = np.clip(prog * len(strokes) - si, 0, 1)
         if p <= 0: continue
         pts = np.array(st) * [W, H]
+        if _pe().fmt(W, H) != "h":             # vertical: la letra conserva su proporción (caja 16:9 de 1.5 W centrada)
+            bw = W * 1.5; bh = bw * 9 / 16
+            pts = np.array(st) * [bw, bh] + [W * .5 - .32 * bw, H * .42 - .4 * bh]
         tt = np.linspace(0, 1, 60)
         idx = tt * (len(pts) - 1)
         xs = np.interp(idx, np.arange(len(pts)), pts[:, 0]); ys = np.interp(idx, np.arange(len(pts)), pts[:, 1])
@@ -521,8 +524,12 @@ def formulas(R, s, i, k):
     if li == 0 and prv is not None:          # morph: el anterior se va desenfocado al 45 %, el nuevo entra suave
         layers = [(prv, .45, 4.0), (cur, .75, 1.5)]
     col = hexc("#2fb5a8")
+    vert = _pe().fmt(W, H) != "h"
     for (tex, _, x, y, px), a, bl in layers:
         m = _formula_rgba(tex, px)
+        if vert:                               # vertical: la fórmula cabe en 0.86 W, centrada y encima del subtítulo
+            m = _pe().fit_w(m, W * .86)
+            x, y = .5, y - .17
         if bl: m = cv2.GaussianBlur(m, (0, 0), bl)
         h_, w_ = m.shape
         X0, Y0 = int(x * W - w_ / 2), int(y * H - h_ / 2)

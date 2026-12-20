@@ -31,6 +31,16 @@ GOTICAS = {
 _cache = {}
 
 
+def _v(W, H):
+    return PE is None or PE.fmt(W, H) == "v"
+
+
+def _u(W, H):
+    """Unidad de los tamaños «fracción del alto»: el alto en vertical (nativo); en 16:9 y 1:1 el lado corto x 16/9,
+    para que el texto mida los mismos px que en un cuadro vertical de ese ancho."""
+    return H if _v(W, H) else min(W, H) * 16 / 9.0
+
+
 def _hex(h):
     h = h.lstrip("#")
     return (int(h[4:6], 16), int(h[2:4], 16), int(h[0:2], 16))
@@ -122,7 +132,7 @@ def mg_gotica(frame, g, lf, W, H, seed, R):
     fname = g.get("font", "cook")
     tr = g.get("tracking", 0.0)
     if g.get("size"):
-        px = int(g["size"] * H)
+        px = int(g["size"] * _u(W, H))
     else:
         key = ("gw", tuple(lines), fname, tr, g.get("w", .79), W)
         if key not in _cache:
@@ -130,6 +140,8 @@ def mg_gotica(frame, g, lf, W, H, seed, R):
             _cache[key] = max(int(200 * g.get("w", .79) * W / max(w200, 1)), 8)
         px = _cache[key]
     blk = _block(lines, px, fname, g.get("color", "#ffffff"), tr, g.get("leading", 1.32), g.get("shadow", 0.0), g.get("shadow_a", .5))
+    if not _v(W, H) or g.get("maxh"):                     # apaisado: varios renglones a lo ancho no caben de alto
+        blk = PE.fit_w(blk, .94 * W, g.get("maxh", .8) * H)
     PE.blit(frame, blk, g.get("x", .5) * W, g.get("y", .5) * H, g.get("opacity", 1.0))
 
 
@@ -149,7 +161,7 @@ def _wrap(text, f, tr, maxw):
 def mg_sub(frame, g, lf, W, H, seed, R):
     """Subtítulo de frase completa (no palabra por palabra): se parte solo a "maxw" (0.64 del ancho) o con \\n,
     bloque centrado en y 0.747, interlínea 1.11, sombra suave. Cruza los cortes si va en el gfx global."""
-    px = int(g.get("size", .0305) * H)
+    px = int(g.get("size", .0305) * _u(W, H))
     fname = g.get("weight", "Inter-Bold")
     tr = g.get("tracking", 0.0)
     key = ("sw", g["text"], px, fname, tr, g.get("maxw", .64), W)
@@ -157,7 +169,7 @@ def mg_sub(frame, g, lf, W, H, seed, R):
         f = _font(fname, px)
         _cache[key] = _lines(g["text"]) if "\n" in g["text"] else _wrap(g["text"], f, tr * px, g.get("maxw", .64) * W)
     blk = _block(_cache[key], px, fname, g.get("color", "#ffffff"), tr, g.get("leading", 1.11), g.get("shadow", .16), g.get("shadow_a", .55))
-    PE.blit(frame, blk, g.get("x", .5) * W, g.get("y", .747) * H, g.get("opacity", 1.0))
+    PE.blit(frame, blk, g.get("x", .5) * W, g.get("y", .747 if _v(W, H) else .8) * H, g.get("opacity", 1.0))
 
 
 # ----------------------------------------------------------------------------- fugas de luz
@@ -228,18 +240,22 @@ def _lider(f, L, W, H):
     """Rectángulo redondeado del líder de película: relleno (sobre blanco) o solo contorno (sobre negro)."""
     x, y, w, h = L.get("x", .22), L.get("y", .485), L.get("w", .36), L.get("h", .25)
     x0, y0, x1, y1 = int((x - w / 2) * W), int((y - h / 2) * H), int((x + w / 2) * W), int((y + h / 2) * H)
-    r = int(L.get("r", .045) * W)
+    if not _v(W, H):                                      # conserva la proporción del rectángulo (0.81 de ancho por alto)
+        wp = (y1 - y0) * (w * 1080) / (h * 1920.0)
+        x0, x1 = int(x * W - wp / 2), int(x * W + wp / 2)
+    C = min(W, H)                                         # lado corto: radio, grosor y resplandor
+    r = int(L.get("r", .045) * C)
     m = np.zeros((H, W), np.uint8)
     cv2.rectangle(m, (x0 + r, y0), (x1 - r, y1), 255, -1); cv2.rectangle(m, (x0, y0 + r), (x1, y1 - r), 255, -1)
     for cx, cy in ((x0 + r, y0 + r), (x1 - r, y0 + r), (x0 + r, y1 - r), (x1 - r, y1 - r)):
         cv2.circle(m, (cx, cy), r, 255, -1, cv2.LINE_AA)
     col = _hex(L.get("color", "#c8203a"))
     if L.get("fill", True):
-        glow = cv2.GaussianBlur(m, (0, 0), W * .012)
+        glow = cv2.GaussianBlur(m, (0, 0), C * .012)
         a = cv2.merge([glow] * 3)
         f[:] = cv2.add(cv2.multiply(f, 255 - a, scale=1 / 255), cv2.multiply(np.full_like(f, col), a, scale=1 / 255))
     else:
-        t = max(int(W * .004), 2)
+        t = max(int(C * .004), 2)
         edge = cv2.subtract(m, cv2.erode(m, np.ones((2 * t + 1, 2 * t + 1), np.uint8)))
         glow = cv2.max(edge, cv2.convertScaleAbs(cv2.GaussianBlur(edge, (0, 0), t * 2), alpha=1.6))
         a = cv2.merge([glow] * 3)
@@ -269,7 +285,9 @@ def mg_crt(R, s, i, k):
         base[:] = _hex(s.get("fondo", "#0b2f9e"))
         grad = np.linspace(0.55, 1.15, H, dtype=np.float32)[:, None]
         base = np.clip(base * grad[..., None], 0, 255).astype(np.uint8)
-        blk = _block([s.get("text", "IA")], int(H * s.get("size", .30)), "Black", s.get("color", "#7fc0ee"))
+        blk = _block([s.get("text", "IA")], int(_u(W, H) * s.get("size", .30)), "Black", s.get("color", "#7fc0ee"))
+        if not _v(W, H):
+            blk = PE.fit_w(blk, .9 * W, .56 * H)
         PE.blit(base, blk, W * .5, H * s.get("y", .30))
         base = cv2.GaussianBlur(base, (0, 0), 3)
         rng = np.random.default_rng(k)
@@ -318,7 +336,7 @@ _TITULOS = ["El primer intento", "Preguntar bien", "La costumbre", "Medir y deci
 def _pagina(W, H, frase, hx, hy, seed, color_res="#e8f23c"):
     rng = random.Random(seed)
     sc = rng.uniform(1.0, 1.28)                    # cada página a distinta escala: el resaltado es el ancla
-    px = int(H * .025 * sc)
+    px = int(_u(W, H) * .025 * sc)
     f = _font(os.path.join(_FONTS, "PTSerif-Regular.ttf"), px)
     fb = _font(os.path.join(_FONTS, "PTSerif-Bold.ttf"), px)
     fn = _font(os.path.join(_FONTS, "PTSerif-Bold.ttf"), int(px * 2.6))
@@ -423,7 +441,7 @@ def mg_marco(frame, p, i, s, R):
     key = ("marco", W, H)
     if key not in _cache:
         m = np.zeros((H, W), np.uint8)
-        y0, y1, r = int(H * .012), int(H * .957), int(W * .035)
+        y0, y1, r = int(H * .012), int(H * .957), int(min(W, H) * .035)
         cv2.rectangle(m, (r, y0), (W - r, y1), 255, -1); cv2.rectangle(m, (0, y0 + r), (W, y1 - r), 255, -1)
         for cx, cy in ((r, y0 + r), (W - r, y0 + r), (r, y1 - r), (W - r, y1 - r)):
             cv2.circle(m, (cx, cy), r, 255, -1, cv2.LINE_AA)
@@ -501,7 +519,7 @@ def mg_umbral(frame, p, i, s, R):
     H, W = frame.shape[:2]
     g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     if p.get("suave"):
-        g = cv2.GaussianBlur(g, (0, 0), p["suave"] * W / 1080)
+        g = cv2.GaussianBlur(g, (0, 0), p["suave"] * min(W, H) / 1080)
     g = cv2.convertScaleAbs(g, alpha=p.get("contraste", 1.6), beta=-(p.get("contraste", 1.6) - 1) * p.get("pivote", 90))
     ga = p.get("grano", .9)
     if ga > 0:

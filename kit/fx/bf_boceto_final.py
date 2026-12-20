@@ -25,6 +25,18 @@ SANS_IT = os.path.join(_FONTS, "Montserrat-SemiBoldItalic.ttf")
 # ------------------------------------------------------------------ medidas del reel (fracción de 1080×1920)
 CAJA_BOCETO = (0.0296, 0.3630, 0.3907, 0.3547)     # x, y, w, h  → 32,697 · 422×681 px
 CAJA_FINAL = (0.4463, 0.2365, 0.5287, 0.4813)      # x, y, w, h  → 482,454 · 571×924 px (los dos bordes de abajo coinciden)
+# 16:9: dos tarjetas apaisadas (16:9) lado a lado, el final más grande y los bordes de abajo alineados
+CAJA_BOCETO_H = (0.0250, 0.4150, 0.4000, 0.4000)   # 48,448 · 768×432 px en 1920×1080
+CAJA_FINAL_H = (0.4450, 0.2800, 0.5350, 0.5350)    # 854,302 · 1027×578 px
+# 1:1: tarjetas 4:5 lado a lado
+CAJA_BOCETO_C = (0.0300, 0.3325, 0.3900, 0.4875)
+CAJA_FINAL_C = (0.4450, 0.1575, 0.5300, 0.6625)
+
+def _unidad(W, H):
+    """Unidad de los tamaños (etiquetas, título, panel): el alto en vertical; fuera de él, lado corto × 16/9,
+    para que el texto mida lo mismo respecto al lado corto que en el 9:16 medido."""
+    return H if PE.fmt(W, H) == "v" else int(round(min(W, H) * 16 / 9))
+
 # escala global por cuadro durante la entrada (centro del cuadro), medida cuadro a cuadro; después 1.0
 ENTRADA = [1.330, 1.229, 1.182, 1.150, 1.125, 1.103, 1.084, 1.069, 1.057, 1.046, 1.037, 1.029, 1.022, 1.016, 1.012,
            1.007, 1.004, 1.002]
@@ -195,13 +207,14 @@ def _fondo(W, H, p):
     k = ("fondo", W, H, repr(sorted(p.items())))
     if k in _cache:
         return _cache[k]
+    U, C = _unidad(W, H), min(W, H)
     base = PE.hex2bgr(p.get("color", "#090909"))
     f = np.full((H, W, 3), base, np.uint8)
     if p.get("panel", True):
         rnd = random.Random(p.get("seed", 3))
         lay = Image.new("L", (W, H), 0)
         d = ImageDraw.Draw(lay)
-        paso = p.get("paso", 0.01406) * H                      # 27 px entre filas
+        paso = p.get("paso", 0.01406) * U                      # 27 px entre filas
         fn = _font(os.path.join(_FONTS, "Montserrat-Bold.ttf"), int(paso * 0.62))
         colores = []
         y, n = paso * 0.2, 100
@@ -231,7 +244,7 @@ def _fondo(W, H, p):
     if p.get("reticula"):                                   # retícula opcional (versión de marca)
         r = p["reticula"]
         c = PE.hex2bgr(r.get("color", "#1c1c1c"))
-        st = int(r.get("paso", 0.05) * W)
+        st = int(r.get("paso", 0.05) * C)
         for x in range(0, W, st):
             cv2.line(f, (x, 0), (x, H), c, 1)
         for y in range(0, H, st):
@@ -274,7 +287,12 @@ def gen_terminal(w, h, li, c, n, p, R):
             d.ellipse([xx, yy, xx + 6, yy + 6], fill=p.get("puntos", "#e9b48c"))
     z = 1.0 + 0.06 * c / max(n - 1, 1)
     cw, ch = w * S * 0.80 * z, h * S * 0.34 * z
-    x0, y0 = w * S / 2 - cw / 2, h * S * 0.46 - ch / 2
+    wr = w                                                           # ancho de referencia del teclado
+    if w > h:                                                        # tarjeta apaisada: la ventana conserva su forma
+        ch = h * S * 0.50 * z
+        cw = ch * 1.454
+        wr = cw / (0.80 * z * S)
+    x0, y0 = w * S / 2 - cw / 2, h * S * (0.46 if w <= h else 0.40) - ch / 2
     d.rounded_rectangle([x0 + 14, y0 + 18, x0 + cw + 14, y0 + ch + 18], 18, fill="#3a2a22")
     d.rounded_rectangle([x0, y0, x0 + cw, y0 + ch], 18, fill="#fff7ee", outline="#1a1a1a", width=6)
     d.rounded_rectangle([x0, y0, x0 + cw, y0 + ch * 0.17], 18, fill=p.get("barra", "#ff7a1a"), outline="#1a1a1a", width=6)
@@ -301,7 +319,9 @@ def gen_terminal(w, h, li, c, n, p, R):
     for r in range(4):
         for q in range(11):
             kx = w * S * 0.12 + q * w * S * 0.07 + r * 8
-            d.rounded_rectangle([kx, ky + r * 44, kx + w * S * 0.058, ky + r * 44 + 34], 6,
+            if w > h:
+                kx = w * S / 2 + (q - 5.5) * wr * S * 0.07 + r * 8
+            d.rounded_rectangle([kx, ky + r * 44, kx + wr * S * 0.058, ky + r * 44 + 34], 6,
                                 fill="#fff7ee" if (q + r) % 4 else p.get("barra", "#ff7a1a"), outline="#1a1a1a", width=3)
     return cv2.cvtColor(cv2.resize(np.asarray(im), (w, h), interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2BGR)
 
@@ -320,7 +340,7 @@ def gen_estallido(w, h, li, c, n, p, R):
     pts = []
     for j in range(24):                                              # rayos desde los bordes
         ang = rot + j * math.pi / 12
-        r = (h * 0.95) if j % 2 == 0 else h * (0.30 + 0.06 * ((j * 7) % 3))
+        r = (max(w, h) * 0.95) if j % 2 == 0 else max(w, h) * (0.30 + 0.06 * ((j * 7) % 3))
         pts.append([cx + math.cos(ang) * r, cy + math.sin(ang) * r * 1.0])
     m = np.zeros((h, w), np.uint8)
     cv2.fillPoly(m, [np.int32(pts)], 255)
@@ -328,10 +348,10 @@ def gen_estallido(w, h, li, c, n, p, R):
     pts = []
     for j in range(28):
         ang = -rot + j * math.pi / 14
-        r = w * (0.30 if j % 2 == 0 else 0.17)
+        r = min(w, h) * (0.30 if j % 2 == 0 else 0.17)
         pts.append([cx + math.cos(ang) * r, cy + math.sin(ang) * r])
     cv2.fillPoly(f, [np.int32(pts)], PE.hex2bgr(est), cv2.LINE_AA)
-    s = int(w * 0.20)
+    s = int(min(w, h) * 0.20)
     cv2.rectangle(f, (int(cx - s / 2), int(cy - s * 0.42)), (int(cx + s / 2), int(cy + s * 0.42)), (238, 247, 255), -1)
     cv2.rectangle(f, (int(cx - s / 2), int(cy - s * 0.42)), (int(cx + s / 2), int(cy + s * 0.42)), (26, 26, 26), 3)
     t = _texto(p.get("texto", "¡LISTO!"), int(s * 0.24), PIXEL, "#1a1a1a", 0, 700)
@@ -354,7 +374,7 @@ def gen_vuelo(w, h, li, c, n, p, R):
         if e <= 0:
             continue
         dist = e * vel * prof * 0.62
-        lado = int(w * (0.035 + 0.44 * e * prof * vel * 0.8))
+        lado = int(min(w, h) * (0.035 + 0.44 * e * prof * vel * 0.8))
         if lado < 6:
             continue
         if srcs:
@@ -397,6 +417,10 @@ def gen_boton(w, h, li, c, n, p, R):
     d.rectangle([0, py, W2, H2], fill=p.get("panel", "#1d1e23"))
     d.line([0, py, W2, py], fill="#2c2e36", width=4)
     bw, bh = W2 * 0.86 * z, H2 * 0.034 * z
+    Wr = W2
+    if w > h:                                                        # tarjeta apaisada: botón y yema con su forma
+        Wr = H2 * 1.25
+        bw, bh = Wr * 0.86 * z, Wr / 0.618 * 0.034 * z
     by = H2 * (0.555 - 0.07 * e)
     hund = 6 * S * min(1.0, t * 2.2)
     col = p.get("color", "#1c6dff") if t < 0.45 else p.get("color_on", "#3b8bff")
@@ -406,13 +430,15 @@ def gen_boton(w, h, li, c, n, p, R):
     txt = p.get("texto", "Empezar hoy")
     d.text((W2 / 2 - fn.getlength(txt) / 2, by + hund + bh * 0.12), txt, font=fn, fill="#e8f1ff")
     # yema (forma generada: cápsula con degradado)
-    fw = W2 * 0.44
+    fw = Wr * 0.44
     fy = by - H2 * 0.012 + hund - (1 - _ease_out(t * 2.0, 2)) * H2 * 0.05
     a = np.asarray(im).copy()
     yema = np.zeros((H2, W2), np.uint8)
     cv2.rectangle(yema, (int(W2 / 2 - fw / 2), -10), (int(W2 / 2 + fw / 2), int(fy - fw / 2)), 255, -1)
     cv2.ellipse(yema, (int(W2 / 2), int(fy - fw / 2)), (int(fw / 2), int(fw / 2 * 1.05)), 0, 0, 180, 255, -1, cv2.LINE_AA)
     xx = np.abs(np.linspace(-1, 1, W2))[None, :]
+    if w > h:
+        xx = xx * (W2 / Wr)
     lum = np.clip(1.0 - np.clip((xx - 0.05) / 0.42, 0, 1) ** 2 * 0.55, 0, 1)
     piel = np.zeros((H2, W2, 3), np.float32)
     for j, v in enumerate((176, 112, 86)):                          # RGB piel
@@ -489,27 +515,32 @@ def gen_cierre(w, h, li, c, n, p, R):
     f = np.full((h, w, 3), PE.hex2bgr(p.get("fondo", "#0a0a0a")), np.uint8)
     pasos = p.get("anima", 16)
     e = _ease_out(min(c, pasos) / pasos, 2.5)
-    cel = max(2, int(round(w * (0.021 + 0.010 * e))))
+    wt = w                                                           # ancho de referencia de icono y texto
+    if w > h:
+        wt = int(h * 1.15)
+    cel = max(2, int(round(wt * (0.021 + 0.010 * e))))
     pal = {"Y": p.get("oro", "#f7c21a"), "y": p.get("oro_luz", "#ffe14d"), "K": "#141414", "O": p.get("oro_sombra", "#d9900f")}
     iw, ih = len(_ICONO[0]) * cel, len(_ICONO) * cel
     ix, iy = int(w / 2 - iw / 2), int(h * (0.47 - 0.10 * e) - ih / 2)
+    if w > h:
+        iy = int(h * (0.42 - 0.07 * e) - ih / 2)
     for r, fila in enumerate(_ICONO):
         for q, ch in enumerate(fila):
             if ch != ".":
                 cv2.rectangle(f, (ix + q * cel, iy + r * cel), (ix + (q + 1) * cel - 1, iy + (r + 1) * cel - 1), PE.hex2bgr(pal[ch]), -1)
     yb = iy + ih + h * 0.035
     fuente = p.get("fuente", PIXEL)
-    t1 = _texto(p.get("texto", "Sigue"), int(w * p.get("size", 0.11)), fuente, "#ffffff", 0.04)
+    t1 = _texto(p.get("texto", "Sigue"), int(wt * p.get("size", 0.11)), fuente, "#ffffff", 0.04)
     _pega(f, t1, w / 2, yb)
     if c >= p.get("remate_en", 8):
-        t2 = _texto(p.get("remate", "APRENDIENDO"), int(w * p.get("size_remate", 0.105)), fuente, p.get("color_remate", "#f7c21a"), 0.03)
+        t2 = _texto(p.get("remate", "APRENDIENDO"), int(wt * p.get("size_remate", 0.105)), fuente, p.get("color_remate", "#f7c21a"), 0.03)
         if t2.shape[1] > w * 0.9:
             kk = w * 0.9 / t2.shape[1]
             t2 = cv2.resize(t2, None, fx=kk, fy=kk, interpolation=cv2.INTER_AREA)
         _pega(f, t2, w / 2, yb + t1.shape[0] * 0.5 + h * 0.012 + t2.shape[0] * 0.5)
     for j, linea in enumerate(p.get("extra", [])):                   # CTA de marca (opcional)
         if c >= linea.get("en", 12):
-            t3 = _texto(linea["t"], int(w * linea.get("size", 0.05)), linea.get("fuente", fuente), linea.get("color", "#ffffff"), 0.0)
+            t3 = _texto(linea["t"], int(wt * linea.get("size", 0.05)), linea.get("fuente", fuente), linea.get("color", "#ffffff"), 0.0)
             if t3.shape[1] > w * 0.92:
                 kk = w * 0.92 / t3.shape[1]
                 t3 = cv2.resize(t3, None, fx=kk, fy=kk, interpolation=cv2.INTER_AREA)
@@ -556,7 +587,7 @@ def _final(R, s, par, lp, g, w, h):
             continue
         q = min(1.0, (c - tx.get("en", 0) + 1) / max(tx.get("fade", 3), 1))
         fuente = {"serif": SERIF_IT, "sans": SANS_IT, "pixel": PIXEL}.get(tx.get("fuente", "serif"), tx.get("fuente"))
-        t = _texto(tx["t"], int(w * tx.get("size", 0.11)), fuente, tx.get("color", "#ffffff"), tx.get("tracking", 0.0))
+        t = _texto(tx["t"], int(min(w, h) * tx.get("size", 0.11)), fuente, tx.get("color", "#ffffff"), tx.get("tracking", 0.0))
         dx = tx.get("deriva", 0.0) * (c - tx.get("en", 0)) / max(n, 1)
         _pega(f, t, w * (tx.get("x", 0.5) + dx), h * tx.get("y", 0.2), q)
         if tx.get("arco"):                                           # línea punteada curva de la palabra al sujeto
@@ -618,8 +649,11 @@ def bf_comparativa(R, s, i, k):
     W, H = R.W, R.H
     pares = s["pares"]
     f = _fondo(W, H, s.get("fondo", {})).copy()
-    bx, by, bw, bh = [int(round(v * d)) for v, d in zip(s.get("caja_boceto", CAJA_BOCETO), (W, H, W, H))]
-    fx, fy, fw, fh = [int(round(v * d)) for v, d in zip(s.get("caja_final", CAJA_FINAL), (W, H, W, H))]
+    fm = PE.fmt(W, H)
+    U = _unidad(W, H)                                                 # unidad de tamaños (= H en vertical)
+    cb0, cf0 = {"h": (CAJA_BOCETO_H, CAJA_FINAL_H), "c": (CAJA_BOCETO_C, CAJA_FINAL_C)}.get(fm, (CAJA_BOCETO, CAJA_FINAL))
+    bx, by, bw, bh = [int(round(v * d)) for v, d in zip(s.get("caja_boceto", cb0), (W, H, W, H))]
+    fx, fy, fw, fh = [int(round(v * d)) for v, d in zip(s.get("caja_final", cf0), (W, H, W, H))]
     # par activo del final y del boceto (pueden ir desfasados 1–2 cuadros)
     kf_ = max([q for q, p in enumerate(pares) if p["f"] <= i] or [0])
     kb_ = max([q for q, p in enumerate(pares) if p.get("fb", p["f"]) <= i] or [0])
@@ -633,12 +667,12 @@ def bf_comparativa(R, s, i, k):
         cv2.rectangle(f, (bx - 1, by - 1), (bx + bw, by + bh), PE.hex2bgr(bb.get("color", "#ffffff")), bb["px"])
     et = s.get("etiquetas", {})
     fuente = et.get("fuente", PIXEL)
-    hueco = et.get("hueco", 0.0151) * H                              # 29 px entre la etiqueta y su tarjeta
-    for txt, size, cx, top in ((et.get("boceto", "Boceto"), et.get("size_boceto", 0.0307), bx + bw / 2 + et.get("dx_boceto", -0.012) * W, by),
-                               (et.get("final", "Video final"), et.get("size_final", 0.0380), fx + fw / 2 + et.get("dx_final", -0.009) * W, fy)):
+    hueco = et.get("hueco", 0.0151) * U                              # 29 px entre la etiqueta y su tarjeta
+    for txt, size, cx, top in ((et.get("boceto", "Boceto"), et.get("size_boceto", 0.0307), bx + bw / 2 + et.get("dx_boceto", -0.012 if fm == "v" else 0) * W, by),
+                               (et.get("final", "Video final"), et.get("size_final", 0.0380), fx + fw / 2 + et.get("dx_final", -0.009 if fm == "v" else 0) * W, fy)):
         if not txt:
             continue
-        t = _texto(txt, int(size * H), fuente, et.get("color", "#ffffff"), et.get("tracking", 0.045), et.get("peso"))
+        t = _texto(txt, int(size * U), fuente, et.get("color", "#ffffff"), et.get("tracking", 0.045), et.get("peso"))
         _pega(f, t, cx, top - hueco - t.shape[0] / 2)
     en = s.get("entrada", ENTRADA)
     if en and i < len(en) and en[i] != 1.0:                          # zoom-out único de entrada (todo el cuadro, fondo incluido)
@@ -649,8 +683,13 @@ def bf_comparativa(R, s, i, k):
         q = min(1.0, (ti.get("hasta", 60) - i) / 5.0)
         for j, linea in enumerate(ti["t"] if isinstance(ti["t"], list) else [ti["t"]]):
             col = ti.get("colores", [ti.get("color", "#ffffff")] * 9)[j]
-            t = _texto(linea, int(ti.get("size", 0.040) * H), ti.get("fuente", os.path.join(_FONTS, "Montserrat-ExtraBold.ttf")), col, -0.01)
-            _pega(f, t, W * ti.get("x", 0.5), H * (ti.get("y", 0.10) + j * ti.get("size", 0.040) * 1.25), q)
+            t = _texto(linea, int(ti.get("size", 0.040) * U), ti.get("fuente", os.path.join(_FONTS, "Montserrat-ExtraBold.ttf")), col, -0.01)
+            if fm == "v":
+                _pega(f, t, W * ti.get("x", 0.5), H * (ti.get("y", 0.10) + j * ti.get("size", 0.040) * 1.25), q)
+            else:      # apaisado/cuadrado: sobre el boceto (hueco libre a la izquierda), sin pisar la etiqueta del final
+                tx_ = W * ti["x"] if "x" in ti else bx + bw / 2
+                t = PE.fit_w(t, bw * 1.02)
+                _pega(f, t, tx_, H * ti.get("y", 0.10) + j * ti.get("size", 0.040) * 1.25 * U, q)
     return f
 
 def g_bf_boceto(frame, g, lf, W, H, seed, R):

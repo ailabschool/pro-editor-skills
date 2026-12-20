@@ -2,8 +2,11 @@
   edl.json        reel Dfph8HIJt_d, cuadros 35–497 del original (1.17–16.6 s) + cierre 648–766 (21.6–25.6 s), 30 fps
   edl_b.json      reel DXB-_QLCAEs, cuadros 23–245 del original (0.77–8.2 s)
   edl_ailab.json  versión AI Lab School (Montserrat Black, naranja #ff7a1a, HUD de marca, CTA)
+  python3 build_edl.py --formato 9:16  -> edl_916.json, edl_b_916.json, edl_ailab_916.json (vertical 1080×1920)
 Cada tabla es [(cuadro_inicial_en_el_original, plano)]; la duración sale de la diferencia con el siguiente."""
-import json, copy
+import json, copy, sys
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "16:9"
+assert FORMATO in ("16:9", "9:16"), "--formato 16:9 | 9:16"
 W, H, FPS = 1920, 1080, 30
 MATTE = "src/silueta_matte.mp4"
 OCE, NUB, RIO = "src/rio.mp4", "src/nubes.mp4", "src/rio.mp4"
@@ -250,7 +253,24 @@ def ailab():
                 {"type": "sx_fade", "start": 545, "dur": 37, "mode": "mono", "text": "[comenta · sigue · AI Lab School]"}]
     return e
 
+def vertical(e):
+    """9:16. El plugin ya ajusta la palabra por ancho, mide siluetas y manchas con la media geométrica (1440) y mete HUD y
+    frase al área segura; aquí la palabra gana ancho (fit ×1.18, tope 0.9) y las frases suben a y 0.70 / 0.60."""
+    e["w"], e["h"] = 1080, 1920
+    for s in e["shots"]:
+        if s.get("text"):
+            s["fit"] = round(min(s.get("fit", .74) * 1.18, max(.9, s.get("fit", .74))), 3)
+    for g in e["gfx"]:
+        if g["type"] == "sx_frase":
+            g["y"] = .60 if g.get("y", .865) < .8 else .70
+        if g["type"] == "sx_fade" and g.get("mode", "mono") == "mono":
+            g["y"] = .6
+    return e
+
 if __name__ == "__main__":
-    for name, e in (("edl.json", reel_a()), ("edl_b.json", reel_b()), ("edl_ailab.json", ailab())):
+    salidas = (("edl.json", reel_a()), ("edl_b.json", reel_b()), ("edl_ailab.json", ailab()))
+    if FORMATO == "9:16":
+        salidas = tuple((n.replace(".json", "_916.json"), vertical(e)) for n, e in salidas)
+    for name, e in salidas:
         json.dump(e, open(name, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(name, len(e["shots"]), "planos,", sum(s["dur"] for s in e["shots"]), "cuadros")

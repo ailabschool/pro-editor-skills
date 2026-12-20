@@ -218,17 +218,89 @@ def _entrada(ent, lf):
         return t, (1 - t) * .12
     return 1.0, 0.0
 
-def _dibuja_item(f, it, lf, W, H, R):
+def _nat(W, H):
+    """El estilo se midió en 16:9: ahí los tamaños son fracción del alto. En vertical y cuadrado, del lado corto."""
+    return PE.fmt(W, H) == "h"
+
+def _cabe(im, x, px, W, anchor="c"):
+    """(solo fuera de 16:9) reduce el texto si no cabe a lo ancho y lo recorre para que no se salga del cuadro."""
+    pad = int(px * .5) + 6
+    ink = im.shape[1] - 2 * pad
+    if ink > .94 * W:
+        im = PE.fit_w(im, int(im.shape[1] * .94 * W / ink))
+        ink = .94 * W
+    if anchor == "c":
+        x = min(max(x, .03 * W + ink / 2), .97 * W - ink / 2)
+    return im, x
+
+def _dibuja_item(f, it, lf, W, H, R, pos=None):
     partes = it.get("partes") or [it]
     a, b = _entrada(it.get("ent", "corte"), lf)
     a *= it.get("alpha", 1.0)
+    nat = _nat(W, H)
+    U = H if nat else PE.corto(W, H)
+    x0, y0 = pos or (it.get("x", .5) * W, it.get("y", .5) * H)
     for p in partes:
         size = p.get("size", it.get("size", .04))
-        px = int(size * H)
+        px = int(size * U)
         im = texto(p["t"], px, p.get("e", it.get("e", "sans")), p.get("color", it.get("color")), p.get("brillo", it.get("brillo", .5)), R)
-        x = (it.get("x", .5) + p.get("dx", 0)) * W if p is not it else it.get("x", .5) * W
-        y = (it.get("y", .5) + p.get("dy", 0)) * H if p is not it else it.get("y", .5) * H
+        if nat:
+            x = (it.get("x", .5) + p.get("dx", 0)) * W if p is not it else it.get("x", .5) * W
+            y = (it.get("y", .5) + p.get("dy", 0)) * H if p is not it else it.get("y", .5) * H
+        else:                                # los desfases de las partes siguen al tamaño del texto, no al cuadro
+            x = x0 + (p.get("dx", 0) * U * 16 / 9. if p is not it else 0)
+            y = y0 + (p.get("dy", 0) * U if p is not it else 0)
+            im, x = _cabe(im, x, px, W, p.get("anchor", it.get("anchor", "c")))
         pegar(f, im, x, y, a, b * px, p.get("anchor", it.get("anchor", "c")))
+
+def _filas(g, items, W, H, R):
+    """(solo fuera de 16:9) Las filas que se suman con "mas" y ya no caben a lo ancho se reparten en renglones centrados.
+    -> {id(item): (x, y)} con la posición nueva; el reparto se calcula con la fila completa para que no brinque."""
+    key = "_filas_%dx%d" % (W, H)
+    if key in g:
+        return g[key]
+    U, out, runs = PE.corto(W, H), {}, []
+    for it in items:
+        if it.get("fin"):
+            continue
+        if it.get("mas") and runs:
+            runs[-1].append(it)
+        else:
+            runs.append([it])
+    for run in runs:
+        if len(run) < 2 or any(it.get("partes") for it in run):
+            continue
+        bx = []
+        for it in run:
+            px = int(it.get("size", .04) * U)
+            im = texto(it["t"], px, it.get("e", "sans"), it.get("color"), it.get("brillo", .5), R)
+            bx.append([it.get("x", .5) * W, it.get("y", .5) * H, im.shape[1] - 2 * (int(px * .5) + 6), px])
+        mal = any(x - w / 2 < .03 * W or x + w / 2 > .97 * W for x, y, w, px in bx)
+        for a in range(len(bx)):
+            for b in range(a + 1, len(bx)):
+                (xa, ya, wa, pa), (xb, yb, wb, pb) = bx[a], bx[b]
+                if abs(xa - xb) < (wa + wb) / 2 + .2 * min(pa, pb) and abs(ya - yb) < (pa + pb) * .45:
+                    mal = True
+        if not mal:
+            continue
+        pm = max(b[3] for b in bx)
+        gap, maxw, lines = .3 * pm, .86 * W, [[]]
+        for k, b in enumerate(bx):
+            wl = sum(bx[j][2] for j in lines[-1]) + gap * len(lines[-1])
+            if lines[-1] and wl + b[2] > maxw:
+                lines.append([])
+            lines[-1].append(k)
+        tot = max(sum(bx[j][2] for j in ln) + gap * (len(ln) - 1) for ln in lines)
+        cxm = min(max(sum(b[0] for b in bx) / len(bx), .05 * W + tot / 2), .95 * W - tot / 2) if len(lines) == 1 else .5 * W
+        cym = sum(b[1] for b in bx) / len(bx)
+        for r, ln in enumerate(lines):
+            wl = sum(bx[j][2] for j in ln) + gap * (len(ln) - 1)
+            x = cxm - wl / 2
+            for j in ln:
+                out[id(run[j])] = (x + bx[j][2] / 2, cym + (r - (len(lines) - 1) / 2.) * 1.28 * pm)
+                x += bx[j][2] + gap
+    g[key] = out
+    return out
 
 def da_palabras(frame, g, lf, W, H, seed, R):
     """items: [{"f": cuadro, "t": "palabra", "e": estilo, "size": .04, "x": .5, "y": .5, "ent": "corte", "mas": true}]
@@ -244,8 +316,9 @@ def da_palabras(frame, g, lf, W, H, seed, R):
             vis.append(it)
         else:
             vis = [it]
+    pos = {} if _nat(W, H) else _filas(g, items, W, H, R)
     for it in vis:
-        _dibuja_item(frame, it, lf - it["f"], W, H, R)
+        _dibuja_item(frame, it, lf - it["f"], W, H, R, pos.get(id(it)))
 
 def da_numero(frame, g, lf, W, H, seed, R):
     """Número que se completa: {"text": "1956", "inicial": 2, "pasos": [0, 5, 10], "size": .2}. Siempre centrado."""
@@ -256,13 +329,25 @@ def da_numero(frame, g, lf, W, H, seed, R):
             n += 1
     if n < g.get("inicial", 2):
         return
-    im = texto(t[:min(n, len(t))], int(g.get("size", .2) * H), g.get("e", "serif_negra"), g.get("color"), g.get("brillo", .45), R)
-    pegar(frame, im, g.get("x", .5) * W, g.get("y", .5) * H, 1.0)
+    px = int(g.get("size", .2) * (H if _nat(W, H) else PE.corto(W, H)))
+    im = texto(t[:min(n, len(t))], px, g.get("e", "serif_negra"), g.get("color"), g.get("brillo", .45), R)
+    x = g.get("x", .5) * W
+    if not _nat(W, H):                       # el número completo debe caber: se mide con todos los dígitos
+        full = texto(t, px, g.get("e", "serif_negra"), g.get("color"), g.get("brillo", .45), R)
+        k = min(1.0, .9 * W / max(full.shape[1] - 2 * (int(px * .5) + 6), 1))
+        if k < 1:
+            im = PE.fit_w(im, int(im.shape[1] * k))
+    pegar(frame, im, x, g.get("y", .5) * H, 1.0)
 
 def da_esquinas(frame, g, lf, W, H, seed, R):
     """4 etiquetas en esquinas: {"textos": ["ARCHIVO", "ROLLO 03", "1956", "AI LAB"], "size": .027, "mx": .012, "my": .03}."""
     tx = g["textos"]
     px, mx, my = int(g.get("size", .027) * H), g.get("mx", .012) * W, g.get("my", .032) * H
+    yb = H - my
+    if not _nat(W, H):                       # vertical: letra por lado corto y dentro del área que no tapa la interfaz
+        sx0, sy0, sx1, sy1 = PE.area_segura(W, H, texto=False)
+        px = int(g.get("size", .027) * PE.corto(W, H) * 1.15)
+        mx, my, yb = max(mx, sx0 * W), max(my, sy0 * H + px * .5), min(H - my, sy1 * H - px * .5)
     for k, t in enumerate(tx[:4]):
         if not t:
             continue
@@ -270,15 +355,22 @@ def da_esquinas(frame, g, lf, W, H, seed, R):
         w = im.shape[1]
         pad = int(px * .5) + 6
         x = mx - pad + w / 2 if k % 2 == 0 else W - mx + pad - w / 2
-        y = my if k < 2 else H - my
+        y = my if k < 2 else yb
         pegar(frame, im, x, y, g.get("alpha", .95))
 
 def da_logo(frame, g, lf, W, H, seed, R):
     """Palabra blanca grande con brillo (en lugar de un logotipo). {"text": "FUTURO", "size": .12, "ent": "corte", "linea": true}."""
-    px = int(g.get("size", .12) * H)
+    nat = _nat(W, H)
+    px = int(g.get("size", .12) * (H if nat else PE.corto(W, H)))
     a, b = _entrada(g.get("ent", "corte"), lf)
     im = texto(g["text"], px, g.get("e", "logo"), g.get("color", "#ffffff"), g.get("brillo", .8), R)
     cx, cy = g.get("x", .5) * W, g.get("y", .5) * H
+    if not nat:                              # la palabra-logo completa dentro del ancho (88 %)
+        ink = im.shape[1] - 2 * (int(px * .5) + 6)
+        if ink > .88 * W:
+            kf = .88 * W / ink
+            im, px = PE.fit_w(im, int(im.shape[1] * kf)), int(px * kf)
+        im, cx = _cabe(im, cx, px, W)
     pegar(frame, im, cx, cy, a, b * px)
     if g.get("linea"):                       # trazo curvo que cruza la palabra (remate gráfico genérico)
         w = im.shape[1] * .5
@@ -369,8 +461,13 @@ def da_recorte(R, s, i, k):
     suj = virar(im, s.get("virado", "bn"))
     suj = _grano(suj, i, s.get("grano_sujeto", 0), 1)
     h, w = suj.shape[:2]
-    kk = _kf(s.get("alto", 1.0), i, n) * H / h
+    al = _kf(s.get("alto", 1.0), i, n)
+    kk = al * H / h
     cx, cy = _kf(s.get("cx", .5), i, n) * W, _kf(s.get("cy", .5), i, n) * H
+    if not _nat(W, H):                       # vertical: la fuente no cubre el alto (el sujeto saldría enorme y sin hombros);
+        F = s.get("alto_v", .62 if PE.fmt(W, H) == "v" else .8) * H     # se mide contra 0.62 del alto y se ancla por abajo
+        kk = al * F / h
+        cy = H + (_kf(s.get("cy", .5), i, n) + al / 2 - 1) * F - al * F / 2
     M = np.float32([[kk, 0, cx - kk * w / 2], [0, kk, cy - kk * h / 2]])
     sw = cv2.warpAffine(suj, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     mw = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
@@ -384,11 +481,12 @@ def da_recorte(R, s, i, k):
     return niveles(f, s.get("blanco", CREMA), s.get("negro", "#120a0a")) if s.get("niveles", True) else f
 
 _LET = {}
-def _letrero_base(s, R):
-    key = str([s.get("lineas"), s.get("sub")])
+def _letrero_base(s, R, fm="h"):
+    key = str([s.get("lineas"), s.get("sub"), fm])
     if key in _LET:
         return _LET[key]
-    W, H = 1920, 1080
+    W, H = {"h": (1920, 1080), "v": (1080, 1920), "c": (1080, 1080)}[fm]
+    U = min(W, H)                                        # en vertical el muro se dibuja de pie y las letras se ajustan al ancho
     rng = np.random.default_rng(5)
     f = np.full((H, W), 92, np.uint8)
     bh, bw = 46, 150                                     # ladrillos
@@ -409,6 +507,8 @@ def _letrero_base(s, R):
             pass
         im = Image.new("L", (W, H), 0); d = ImageDraw.Draw(im)
         tw = sum(fn.getlength(ch) + tr * px for ch in t) - tr * px
+        if fm != "h" and tw > .84 * W:                   # no cabe a lo ancho: se achica la letra
+            return relieve(t, int(px * .84 * W / tw), cy, tr, bar)
         x = (W - tw) / 2
         x0 = x
         for ch in t:
@@ -420,15 +520,18 @@ def _letrero_base(s, R):
         for dd in range(2, 20, 2):                       # extrusión: copia desplazada en diagonal
             sh = cv2.max(sh, cv2.warpAffine(a, np.float32([[1, 0, dd], [0, 1, dd]]), (W, H)))
         return a, sh
-    y = .24 * H
+    y = .24 * H if fm == "h" else .5 * H - .3 * U
     for j, t in enumerate(lineas[:2]):
-        px = int((.2 if j == 0 else .13) * H)
+        px = int((.2 if j == 0 else .13) * U)
         a, sh = relieve(t, px, y + px * .3, .1 if j == 0 else .06, bar=(j == 0))
         f[sh > 128] = 30
         f = cv2.max(f, cv2.convertScaleAbs(a, alpha=.94))
         y += px * (1.75 if j == 0 else 1.0)
-    if s.get("sub"):
-        a, sh = relieve(s["sub"], int(.05 * H), y + .07 * H, .04)
+    subs = [s["sub"]] if s.get("sub") else []
+    if subs and fm != "h" and " · " in subs[0]:          # el pie largo se parte en dos renglones
+        subs = subs[0].split(" · ", 1)
+    for j, t in enumerate(subs):
+        a, sh = relieve(t, int(.05 * U), y + .07 * U + j * .075 * U, .04)
         f[sh > 128] = 34
         f = cv2.max(f, cv2.convertScaleAbs(a, alpha=.6))
     f = cv2.merge([f, f, f])
@@ -441,7 +544,7 @@ def _letrero_base(s, R):
 def da_letrero(R, s, i, k):
     """Tarjeta de título de archivo dibujada por código. Claves: lineas [grande, mediana], sub, zoom [a,b], desenfoque, virado."""
     W, H, n = R.W, R.H, s["dur"]
-    f = _cover(_letrero_base(s, R), W, H, _kf(s.get("zoom", [1.02, 1.08]), i, n), _kf(s.get("x", 0), i, n), _kf(s.get("y", 0), i, n))
+    f = _cover(_letrero_base(s, R, PE.fmt(W, H)), W, H, _kf(s.get("zoom", [1.02, 1.08]), i, n), _kf(s.get("x", 0), i, n), _kf(s.get("y", 0), i, n))
     jit = int(round(math.sin(i * 2.1) * 1.5))            # gate weave: la película baila 1–2 px
     f = np.roll(f, jit, 0)
     f = cv2.GaussianBlur(f, (0, 0), max(_kf(s.get("desenfoque", 2.2), i, n), .4))
@@ -472,7 +575,8 @@ def da_tv(R, s, i, k):
     W, H, n = R.W, R.H, s["dur"]
     sc = _kf(s.get("escala", 1.0), i, n)
     cx, cy = _kf(s.get("cx", .5), i, n) * W, _kf(s.get("cy", .47), i, n) * H
-    tw, th = .40 * W * sc, .40 * W * sc * .78
+    kw = {"h": .40, "v": .62, "c": .5}[PE.fmt(W, H)]      # vertical: el televisor ocupa más ancho (0.62; de cerca casi todo)
+    tw, th = kw * W * sc, kw * W * sc * .78
     x0, y0, x1, y1 = int(cx - tw / 2), int(cy - th / 2), int(cx + tw / 2), int(cy + th / 2)
     f = np.full((H, W, 3), (14, 10, 12), np.uint8)
     cv2.rectangle(f, (int(cx - tw * .75), int(y1 - th * .02)), (int(cx + tw * .75), H), (24, 20, 22), -1)      # mueble
@@ -582,7 +686,7 @@ def da_documento(R, s, i, k):
     PH, PW = page.shape[:2]
     corte, ent = s.get("corte", int(n * .5)), s.get("entrada", 12)
     if i < corte:                                        # vista general: la hoja sube y se asienta
-        kk = .8 * W / PW
+        kk = (.8 if _nat(W, H) else .92) * W / PW
         t = min(1.0, i / max(ent, 1)); t = 1 - (1 - t) ** 3
         top = (.52 - .2 * t - .04 * i / max(corte, 1)) * H
         cxp = .5 * W

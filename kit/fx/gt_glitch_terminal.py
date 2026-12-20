@@ -33,6 +33,24 @@ PLAT = (0.522, 0.812, 0.928, 0.881)  # x0, y0, x1, y1 (x / ancho; y / alto de la
 
 _cache = {}
 
+def _franja(s, W, H):
+    """Franja (y0, y1) y unidad de medida u. Vertical: franja apaisada 1080x787 sobre negro (el original) y u = ancho.
+    Horizontal: la franja llena el cuadro y u = alto x 1080/787, así texto, etiquetas y cierre conservan su tamaño
+    relativo al alto de la franja. Cuadrado: franja centrada con la proporción del original."""
+    f = PE.fmt(W, H) if PE else "v"
+    if "franja" in s:
+        fy0, fy1 = s["franja"]
+    elif f == "h":
+        fy0, fy1 = 0.0, 1.0
+    elif f == "c":
+        a = min(1.0, 787.0 / 1080.0 * W / H)
+        fy0, fy1 = 0.5 - a / 2, 0.5 + a / 2
+    else:
+        fy0, fy1 = FRANJA
+    Y0, Y1 = int(round(fy0 * H)), int(round(fy1 * H))
+    u = W if f != "h" else min(W, int(round((Y1 - Y0) * 1080.0 / 787.0)))
+    return Y0, Y1, u
+
 def _rng(*k):
     return np.random.default_rng(zlib.crc32(repr(k).encode()))
 
@@ -249,7 +267,8 @@ def _capa_texto(lineas, n, parcial, bw, cfg):
             da.text((0, j * paso), t, font=f, fill=255)
     return np.asarray(im), np.asarray(ac)
 
-def _texto(band, tref, bw, bh, cfg, lineas):
+def _texto(band, tref, bw, bh, cfg, lineas, u=None):
+    u = u or bw
     pag_len = cfg.get("pagina", PAGINA)
     pag = int(tref // pag_len)
     tp = (tref - pag * pag_len) / 60.0
@@ -259,12 +278,12 @@ def _texto(band, tref, bw, bh, cfg, lineas):
     parcial = n_f - int(n_f) if n_f < por_pag else 1.0
     ini = (pag * por_pag) % max(1, len(lineas))
     ls = [lineas[(ini + j) % len(lineas)] for j in range(por_pag + 1)]
-    k = ("txt", id(lineas), pag, n, int(parcial * 4), bw)
+    k = ("txt", id(lineas), pag, n, int(parcial * 4), u)
     if k not in _cache:
         if len([c for c in _cache if c[0] == "txt"]) > 40:
             for c in [c for c in _cache if c[0] == "txt"]:
                 del _cache[c]
-        _cache[k] = _capa_texto(ls, n, parcial, bw, cfg)
+        _cache[k] = _capa_texto(ls, n, parcial, u, cfg)
     a, ac = _cache[k]
     x0 = int(cfg.get("x", TXT_X) * bw); y0 = int(cfg.get("y", TXT_Y) * bh)
     h = min(a.shape[0], bh - y0); w = min(a.shape[1], bw - x0)
@@ -290,13 +309,14 @@ def _texto(band, tref, bw, bh, cfg, lineas):
             out = np.where(sel[..., None], out2, out)
     band[y0:y0 + h, x0:x0 + w] = out
 
-def _etiquetas(band, ciclo, bw, bh, cfg, semilla):
+def _etiquetas(band, ciclo, bw, bh, cfg, semilla, u=None):
+    u = u or bw
     rng = _rng("et", semilla, ciclo)
     niveles = cfg.get("niveles", [0, 0, 0, 5, 10, 18, 30, 42])
     n = int(niveles[int(rng.integers(0, len(niveles)))])
     if n == 0:
         return
-    f = _font(cfg.get("fuente", "sans"), max(6, int(round(cfg.get("px", 0.0065) * bw))))
+    f = _font(cfg.get("fuente", "sans"), max(6, int(round(cfg.get("px", 0.0065) * u))))
     im = Image.new("L", (bw, bh), 0); d = ImageDraw.Draw(im)
     for _ in range(n):
         x = int(rng.random() * bw * 0.96); y = int(rng.random() * bh * 0.92)
@@ -311,10 +331,12 @@ def _etiquetas(band, ciclo, bw, bh, cfg, semilla):
     a3 = cv2.merge([a, a, a])
     band[:] = np.where((lum > 165)[..., None], cv2.subtract(band, a3 // 2), cv2.add(band, a3))
 
-def _plataforma(band, ciclo, bw, bh, cfg, semilla, encendida):
+def _plataforma(band, ciclo, bw, bh, cfg, semilla, encendida, u=None):
     rng = _rng("pl", semilla, ciclo)
     x0, y0, x1, y1 = [cfg.get(k, v) for k, v in zip(("x0", "y0", "x1", "y1"), PLAT)]
     X0, X1 = int(x0 * bw), int(x1 * bw); Y0, Y1 = int(y0 * bh), int(y1 * bh)
+    if u and u != bw:                                     # franja a cuadro completo: la losa conserva su largo relativo al alto
+        X1 = min(bw - 8, X0 + int((x1 - x0) * u))
     w = X1 - X0; h = Y1 - Y0
     losa = int(h * 0.52)                                  # la losa ocupa la mitad baja; el «relieve» la mitad alta
     modo = cfg.get("modo") or ("linea" if rng.random() < 0.08 else "relieve")
@@ -410,8 +432,7 @@ def _evento(R, s, e, idx, bw, bh):
 def gt_escena(R, s, i, k):
     W, H, fps = R.W, R.H, R.fps
     f = np.zeros((H, W, 3), np.uint8)
-    fy0, fy1 = s.get("franja", FRANJA)
-    Y0, Y1 = int(round(fy0 * H)), int(round(fy1 * H))
+    Y0, Y1, u = _franja(s, W, H)
     bw, bh = W, Y1 - Y0
     tl = i / fps * 60.0 + 0.01                       # cuadro local en la escala del original (60 fps); a 30 fps toma los pares, igual que ffmpeg fps=30
     tref = s.get("t0", 0) + tl                       # cuadro absoluto del original (fase del texto)
@@ -455,13 +476,13 @@ def gt_escena(R, s, i, k):
             gt_lineas(band, int(_rng("ln", semilla, ciclo).integers(0, nl + 1)), _rng("ln2", semilla, ciclo), brillo=70)
     pc = s.get("plataforma", {})
     if pc is not None and not pc.get("oculta"):
-        _plataforma(band, ciclo, bw, bh, pc, semilla, encendida)
+        _plataforma(band, ciclo, bw, bh, pc, semilla, encendida, u)
     ec = s.get("etiquetas", {})
     if ec is not None:
-        _etiquetas(band, ciclo, bw, bh, ec, semilla)
+        _etiquetas(band, ciclo, bw, bh, ec, semilla, u)
     tc = s.get("texto", {})
     if tc is not None and s.get("lineas"):
-        _texto(band, tref, bw, bh, tc, s["lineas"])
+        _texto(band, tref, bw, bh, tc, s["lineas"], u)
     gr = s.get("grano", 5)
     if gr:
         k2 = ("grano", bw, bh)
@@ -479,15 +500,14 @@ def gt_escena(R, s, i, k):
 def gt_cierre(R, s, i, k):
     W, H = R.W, R.H
     f = np.zeros((H, W, 3), np.uint8)
-    fy0, fy1 = s.get("franja", FRANJA)
-    Y0, Y1 = int(round(fy0 * H)), int(round(fy1 * H))
+    Y0, Y1, u = _franja(s, W, H)
     bh = Y1 - Y0
     band = np.zeros((bh, W, 3), np.uint8)
     t = i / R.fps
     y = bh * s.get("y", 0.30)
     for j, (txt, peso, tam, color) in enumerate(s.get("lineas", [])):
         ap = s.get("entra", 0.0) + j * s.get("escalon", 0.2)
-        px = int(tam * W)
+        px = int(tam * u)
         if t >= ap:
             rgba = PE.text_rgba(txt, px, weight=peso, color=color, tracking=-0.01)
             PE.blit(band, rgba, W / 2, y + px * 0.5)
@@ -497,7 +517,7 @@ def gt_cierre(R, s, i, k):
         band = gt_aberracion(gt_bloques(band, 6, 60, _rng("c", i)), int(18 * (1 - q / 0.2)) + 2)
     pc = s.get("plataforma", {})
     if pc is not None:
-        _plataforma(band, int(t * 4), W, bh, pc, s.get("semilla", 0), False)
+        _plataforma(band, int(t * 4), W, bh, pc, s.get("semilla", 0), False, u)
     f[Y0:Y1] = band
     return f
 

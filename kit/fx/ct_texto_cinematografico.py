@@ -46,7 +46,15 @@ HUECO = {("serif", "serif"): 0.0078, ("serif", "grande"): 0.0130, ("grande", "gr
          ("golpe", "golpe"): 0.0150, ("sub", "sub"): 0.0080}
 CENTRO_Y = {"golpe": 0.4995, "bloque": 0.4995, "frase": 0.4955, "sub": 0.681}
 
+# En horizontal el subtítulo pequeño baja al tercio inferior (en 9:16 va a 0.681 para librar el pie de Reels).
+CENTRO_Y_H = {"sub": 0.855}
+
 _fc, _ref, _capas, _maq = {}, {}, {}, {}
+
+def _alto_ref(W, H):
+    """Alto de referencia de las medidas (tomadas a 1080x1920). En vertical es el alto del cuadro (camino nativo);
+    en 16:9 y cuadrado es lado corto × 16/9, así la letra mide lo mismo respecto al lado corto."""
+    return H if PE.fmt(W, H) == "v" else PE.corto(W, H) * 16 / 9.0
 
 def _fuente(nombre, px):
     k = (nombre, px)
@@ -94,8 +102,32 @@ def _maqueta(g, pi, W, H):
     if k in _maq:
         return _maq[k]
     p = g["piezas"][pi]
-    esc = float(p.get("esc", 1.0))
     tipo = p.get("t", "frase")
+    Hr = _alto_ref(W, H)
+    esc = float(p.get("esc", 1.0))
+    lineas, total = _lineas(g, p, W, Hr, esc)
+    amax = max([ln["ancho"] for ln in lineas] or [0])
+    lim = 0.94 * W if PE.fmt(W, H) == "v" else (PE.area_segura(W, H)[2] - PE.area_segura(W, H)[0]) * W
+    if amax > lim:                              # la línea más ancha no cabe: se reduce la pieza entera
+        lineas, total = _lineas(g, p, W, Hr, esc * lim / amax)
+    cen = dict(CENTRO_Y, **({"v": {}, "c": {"sub": 0.79}}.get(PE.fmt(W, H), CENTRO_Y_H)))
+    cy = p.get("y", (g.get("centros") or {}).get(tipo, cen.get(tipo, 0.5))) * H
+    cx = p.get("x", 0.5) * W
+    y0 = cy - total / 2
+    x0b, x1b, y0b, y1b = 1e9, -1e9, 1e9, -1e9
+    for ln in lineas:
+        ln["base"] = y0 + ln["y"]
+        ln["x0"] = cx - ln["ancho"] / 2 + ln["dx"]
+        x0b = min(x0b, ln["x0"]); x1b = max(x1b, ln["x0"] + ln["ancho"])
+        y0b = min(y0b, ln["base"] - ln["alto"] * 1.25); y1b = max(y1b, ln["base"] + ln["alto"] * 0.5)
+    pad = int(0.05 * Hr)
+    caja = (max(0, int(x0b) - pad), max(0, int(y0b) - pad), min(W, int(x1b) + pad), min(H, int(y1b) + pad))
+    frames = sorted({w["f"] for ln in lineas for w in ln["ws"]})
+    _maq[k] = {"lineas": lineas, "caja": caja, "frames": frames}
+    return _maq[k]
+
+def _lineas(g, p, W, H, esc):
+    """Líneas de la pieza con el ancho y la posición de cada palabra (H = alto de referencia)."""
     lineas, y, prev = [], 0.0, None
     for ln in p["lineas"]:
         en = ln.get("e", "serif")
@@ -119,21 +151,7 @@ def _maqueta(g, pi, W, H):
         ancho = x - esp
         lineas.append({"e": e, "y": y, "ws": ws, "ancho": ancho, "alto": alto, "dx": ln.get("dx", 0) * W})
         prev = en
-    total = y                                   # del tope de la primera línea a la base de la última
-    cy = p.get("y", (g.get("centros") or {}).get(tipo, CENTRO_Y.get(tipo, 0.5))) * H
-    cx = p.get("x", 0.5) * W
-    y0 = cy - total / 2
-    x0b, x1b, y0b, y1b = 1e9, -1e9, 1e9, -1e9
-    for ln in lineas:
-        ln["base"] = y0 + ln["y"]
-        ln["x0"] = cx - ln["ancho"] / 2 + ln["dx"]
-        x0b = min(x0b, ln["x0"]); x1b = max(x1b, ln["x0"] + ln["ancho"])
-        y0b = min(y0b, ln["base"] - ln["alto"] * 1.25); y1b = max(y1b, ln["base"] + ln["alto"] * 0.5)
-    pad = int(0.05 * H)
-    caja = (max(0, int(x0b) - pad), max(0, int(y0b) - pad), min(W, int(x1b) + pad), min(H, int(y1b) + pad))
-    frames = sorted({w["f"] for ln in lineas for w in ln["ws"]})
-    _maq[k] = {"lineas": lineas, "caja": caja, "frames": frames}
-    return _maq[k]
+    return lineas, y                            # y = del tope de la primera línea a la base de la última
 
 def _capa(g, pi, W, H, hasta):
     """Capa premultiplicada (color uint8, 255-alfa uint8) con las palabras cuyo cuadro <= hasta."""
@@ -143,6 +161,7 @@ def _capa(g, pi, W, H, hasta):
     m = _maqueta(g, pi, W, H)
     x0, y0, x1, y1 = m["caja"]
     w, h = x1 - x0, y1 - y0
+    H = _alto_ref(W, H)                         # el resplandor y la sombra escalan con la letra
     grupos = {}
     for ln in m["lineas"]:
         e = ln["e"]

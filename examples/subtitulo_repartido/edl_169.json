@@ -1,0 +1,249 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 50,
+   "in": 0.0,
+   "speed": 0.6,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#191f03",
+     "mids": "#b18f3f",
+     "highs": "#eed088",
+     "sat": 0.92,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14
+    }
+   ]
+  },
+  {
+   "src": "src/canon_cielo_bruma.mp4",
+   "dur": 50,
+   "in": 0.0,
+   "speed": 0.6,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#16302a",
+     "mids": "#7f7b4c",
+     "highs": "#e6d69c",
+     "sat": 0.92,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14
+    }
+   ]
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 40,
+   "in": 0.0,
+   "speed": 0.6,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#09271e",
+     "mids": "#756942",
+     "highs": "#daddb9",
+     "sat": 0.92,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14
+    }
+   ]
+  },
+  {
+   "src": "src/risco_redwall_sol.mp4",
+   "dur": 40,
+   "in": 0.0,
+   "speed": 0.6,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#193208",
+     "mids": "#7c7d46",
+     "highs": "#d9d0b7",
+     "sat": 0.92,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14
+    }
+   ]
+  },
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "dur": 47,
+   "in": 0.0,
+   "speed": 0.6,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#16302a",
+     "mids": "#8a7648",
+     "highs": "#e8d3a0",
+     "sat": 0.92,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14
+    }
+   ]
+  },
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 43,
+   "in": 0.0,
+   "speed": 0.6,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#191f03",
+     "mids": "#b18f3f",
+     "highs": "#eed088",
+     "sat": 0.92,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14
+    }
+   ]
+  }
+ ],
+ "gfx": [
+  {
+   "type": "sr_subtitulo",
+   "over_finish": true,
+   "start": 0,
+   "dur": 270,
+   "palabras": "palabras.json",
+   "modo": "alternar",
+   "xh": 0.056,
+   "font": "sans_xb",
+   "tracking": -0.065,
+   "color": "auto",
+   "shadow": [
+    0.011,
+    0.25
+   ]
+  }
+ ]
+}

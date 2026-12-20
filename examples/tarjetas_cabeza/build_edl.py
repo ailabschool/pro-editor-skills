@@ -2,8 +2,13 @@
 Técnica 1: ráfaga de match cuts por cara + texto serif fijo a ambos lados (cuadros 5–42).
 Técnica 2: ráfaga de tarjetas que se acomodan sobre la cabeza parlante (43–123) y collage sobre negro (124–185).
 Uso:  python3 build_edl.py && python3 ../../kit/proedit.py edl.json out.mp4   (o --still 30 s.png)
+      python3 build_edl.py --formato 16:9   -> edl_169.json (1920x1080): tarjeta de la cara más chica con el texto a los
+      lados, pila repartida a lo ancho con "auto" y collage negro recompuesto en horizontal (ver HZ más abajo).
 """
-import json, os, sys
+import json, os, sys, argparse
+_ap = argparse.ArgumentParser(); _ap.add_argument("--formato", choices=["9:16", "16:9"], default="9:16")
+_ap.add_argument("--auto", action="store_true")
+HZ = _ap.parse_args().formato == "16:9"
 HERE = os.path.dirname(os.path.abspath(__file__))
 HEAD = "src/cabeza_sound_tests.mp4"
 RETR = sorted(f"src/{f}" for f in os.listdir(os.path.join(HERE, "src")) if f.startswith("retrato_"))
@@ -44,7 +49,7 @@ shots = [
     {"src": HEAD, "dur": 5, "in": 0.4, "finish": FIN_CABEZA, "cam": {"s": [1.2, 1.2], "x": [-0.098, -0.098], "y": [-0.098, -0.098]}, "look": LOOK_CABEZA},
     {"scene": "tc_rafaga_caras", "dur": 38, "imgs": [RETR[n] for n in ORDEN], "durs": DURS, "fantasma": FANTASMA,
      "looks": [None, "bw", None, None, None, None, "bw"],   # en el reel las imágenes 2 y 7 son fotos en blanco y negro
-     "ojos": [0.49, 0.288], "alto_cara": 0.155, "enderezar": 0.0, "fondo": {"giro": 20, "zoom": 0.12},
+     "ojos": [0.5, 0.30] if HZ else [0.49, 0.288], "alto_cara": 0.155, "enderezar": 0.0, "fondo": {"giro": 20, "zoom": 0.12},
      "fondo_inicial": {"src": HEAD, "in": 0.6}, "grano": 0.05, "nitidez": 0.6, "look": "none",
      "ventana": {"ancho": 0.82, "arriba": 0.16, "abajo": 0.48}},
     {"src": HEAD, "dur": 81, "in": 1.8, "finish": FIN_CABEZA, "cam": {"s": [1.0, 1.0]}, "look": LOOK_CABEZA,
@@ -57,21 +62,34 @@ shots = [
              {"type": "tc_palabras", "modo": "parrafo", "start": 0, "lineas": PARRAFO, "x": 0.12, "y0": 0.648,
               "paso": 0.037, "size": 0.036, "espacio": 0.40, "over_finish": True}]},
 ]
-if "--auto" in sys.argv:   # variante: el plugin reparte solo las 16 tarjetas (sin tapar la cara) con el mismo ritmo
+if HZ:
+    # pila: 20 tarjetas verticales repartidas en la franja de abajo, sin tapar la cara (fracciones del cuadro 16:9)
+    shots[2]["gfx"] = [{"type": "tc_tarjetas", "start": 0, "auto": {
+        "srcs": TA + TB, "n": 20, "cada": 2, "inicio": 0, "zona": [0.0, 0.46, 1.0, 1.0], "evitar": [0.36, 0.0, 0.64, 0.56],
+        "tam": [[0.125, 0.30], [0.19, 0.44]], "fases": 2, "semilla": 7, "looks": ["bw"] * 8}}]
+    # collage negro: los mismos 6 recortes y el mismo orden, acomodados a lo ancho; el párrafo va en el hueco de la izquierda
+    NEGRO_H = [(.40, .30, .20, .40), (.62, .58, .17, .25), (.16, .10, .17, .38), (.22, .72, .40, .25), (.30, .08, .37, .21), (.72, .06, .145, .32)]
+    g_ = shots[3]["gfx"]
+    g_[0]["base"] = "cuadro"
+    for c, (x, y, w, h) in zip(g_[0]["tarjetas"], NEGRO_H):
+        c.update(x=x, y=y, w=w, h=h)
+    g_[1].update(x=0.07, y0=0.555)
+elif "--auto" in sys.argv:   # variante: el plugin reparte solo las 16 tarjetas (sin tapar la cara) con el mismo ritmo
     shots[2]["gfx"] = [{"type": "tc_tarjetas", "start": 0, "auto": {
         "srcs": TA + TB, "n": 16, "cada": 2, "inicio": 0, "zona": [0.0, 0.5, 1.0, 1.0], "evitar": [0.40, 0.12, 0.82, 0.50],
         "tam": [[0.26, 0.19], [0.37, 0.27]], "fases": 2, "semilla": 7, "looks": ["bw"] * 8}}]
 gfx = [
     {"type": "tc_palabras", "modo": "columnas", "start": 0, "dur": 39, "over_finish": True,
      "palabras": [{"w": w, "f": f, "col": c, "lin": l} for (w, f, c, l) in PALABRAS],
-     "x_izq": 0.124, "x_der": 0.870, "y0": 0.480, "paso": 0.0585, "size": 0.064},
-    {"type": "tc_subtitulo", "start": 39, "dur": 85, "over_finish": True, "x": 0.26, "y0": 0.418, "paso": 0.0234, "size": 0.023,
+     "x_izq": 0.215 if HZ else 0.124, "x_der": 0.785 if HZ else 0.870, "y0": 0.47 if HZ else 0.480, "paso": 0.0585, "size": 0.064},
+    {"type": "tc_subtitulo", "start": 39, "dur": 85, "over_finish": True, "x": 0.2 if HZ else 0.26, "y0": 0.30 if HZ else 0.418, "paso": 0.03 if HZ else 0.0234, "size": 0.03 if HZ else 0.023,
      "frases": [{"t": "y aprender cosas que\nnunca imaginaste", "f": 0, "hasta": 35},
                 {"t": "sin empezar de cero", "f": 35, "hasta": 55},
                 {"t": "aunque hoy no sepas\nnada de código", "f": 55}]},
 ]
-edl = {"w": 1080, "h": 1920, "fps": 24,
+OUT = "edl_169.json" if HZ else "edl.json"
+edl = {"w": 1920 if HZ else 1080, "h": 1080 if HZ else 1920, "fps": 24,
        "finish": {"vignette": 0, "grain": 0.03, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0},
        "shots": shots, "captions": [], "gfx": gfx}
-json.dump(edl, open(os.path.join(HERE, "edl.json"), "w"), ensure_ascii=False, indent=1)
-print("edl.json:", sum(s["dur"] for s in shots), "cuadros")
+json.dump(edl, open(os.path.join(HERE, OUT), "w"), ensure_ascii=False, indent=1)
+print(OUT + ":", sum(s["dur"] for s in shots), "cuadros")

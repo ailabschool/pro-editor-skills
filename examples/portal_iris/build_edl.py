@@ -3,12 +3,16 @@ Tiempos, radios y cadencia medidos cuadro a cuadro (references/DfSJ2P5hE-3/anali
 
   python3 build_edl.py            # reconstrucción fiel (sin borde ni texto)
   python3 build_edl.py --ailab    # versión AI Lab School: aro naranja #ff7a1a + una palabra en Montserrat en el gancho
+  python3 build_edl.py --formato 9:16 [--ailab]   # vertical 1080×1920 -> edl_916.json / edl_ailab_916.json
   python3 ../../kit/proedit.py edl.json --still 44 cuadro.png
   python3 ../../kit/proedit.py edl.json salida.mp4
 """
 import json, os, sys
 D = os.path.dirname(os.path.abspath(__file__))
 AILAB = "--ailab" in sys.argv
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "16:9"
+assert FORMATO in ("16:9", "9:16"), "--formato 16:9 | 9:16"
+V = FORMATO == "9:16"       # en vertical el plugin mide radios y barrido contra el ancho (lado corto): RADIO y PAN no cambian
 
 # ---- cámara: radio de la pupila/ventana en altos de cuadro (escala del ojo = r / 0.117)
 RADIO = [[0, .117], [8, .117], [22, .118], [23, .119], [32, .131],                       # espera con respiración (+1 %)
@@ -75,6 +79,10 @@ if AILAB:
     # una sola palabra, solo en el gancho (cuadros 8-22, antes de que la pupila se abra)
     shot["gfx"] = [{"type": "title", "text": "MIRA", "size": .15, "weight": "Black", "color": "#ffffff", "x": .5, "y": .8,
                     "start": 8, "dur": 15, "fade_in": 2, "fade_out": 0, "tracking": -.02, "shadow": .06}]
-out = os.path.join(D, "edl_ailab.json" if AILAB else "edl.json")
+if V:
+    edl["w"], edl["h"] = 1080, 1920
+    for g in shot.get("gfx", []):                          # el título del motor va en fracción del alto: mitad de tamaño y dentro del área segura
+        g.update(size=.085, y=.7)
+out = os.path.join(D, ("edl_ailab" if AILAB else "edl") + ("_916" if V else "") + ".json")
 json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("escrito", out, "| cambios de contenido:", len(C))

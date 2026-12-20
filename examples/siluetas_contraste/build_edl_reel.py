@@ -2,12 +2,16 @@
 python3 build_edl_reel.py           -> edl_reel.json        (rojo medido, igual que la referencia)
 python3 build_edl_reel.py ailab     -> edl_reel_ailab.json  (naranja #ff7a1a, palabra del gancho y CTA en Montserrat)
 python3 build_edl_reel.py vertical  -> edl_reel_vertical.json (1080×1920, mismos tiempos; se puede combinar con ailab)
+python3 build_edl_reel.py --formato 9:16   es lo mismo que `vertical` (y --formato 16:9, lo mismo que no poner nada)
 
 Tiempos, ventanas y acabados son los medidos cuadro a cuadro. La persona se dibuja por código (`figura`) y el cielo son dos
 fotos de dominio público pasadas por el mapa de degradado del plano natural. Para usar una toma propia: quita `figura`,
 pon tu clip en `src` y su máscara en `matte` (python3 hacer_matte.py clip.mp4 clip_matte.mp4)."""
 import json, sys
 ailab, vertical = "ailab" in sys.argv[1:], "vertical" in sys.argv[1:]
+if "--formato" in sys.argv:
+    assert sys.argv[sys.argv.index("--formato") + 1] in ("16:9", "9:16"), "--formato 16:9 | 9:16"
+    vertical = vertical or sys.argv[sys.argv.index("--formato") + 1] == "9:16"
 V = lambda x0, y0, x1, y1, **kw: {"tipo": "rect", "x0": x0, "y0": y0, "x1": x1, "y1": y1, **kw}
 
 # ── Plano 1 · busto de espaldas (cuadros 0–121): rojo → 3 ventanas → natural

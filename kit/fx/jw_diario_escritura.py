@@ -47,6 +47,18 @@ def _fnt(key, px):
         _fc[k] = ImageFont.truetype(p, int(px))
     return _fc[k]
 
+def _nat(W, H):
+    return PE.fmt(W, H) == "v"
+
+def _U(W, H):
+    """Unidad de los tamaños. El estilo se midió en vertical (fracción del alto, 1920). En 16:9 y cuadrado es 1.5 × lado
+    corto (1620): letra y trazos casi de los mismos píxeles, sin llenar el alto."""
+    return H if _nat(W, H) else int(PE.corto(W, H) * 1.5)
+
+def _UW(W, H):
+    """Ancho del cuadro vertical equivalente (para lo que en vertical se mide contra el ancho)."""
+    return W if _nat(W, H) else int(_U(W, H) * 9 / 16.)
+
 def _bgr(h):
     return PE.hex2bgr(h)
 
@@ -187,7 +199,7 @@ def jw_manuscrita(frame, g, lf, W, H, seed, R):
     modo "reemplaza": cada palabra borra la anterior (rótulo que cambia), con `pausa` cuadros de espera entre palabras."""
     fps = R.fps if R is not None else 30
     lf2 = lf // 2 * 2 if g.get("doses", True) else lf
-    px = int(g.get("alto", .034) * H)
+    px = int(g.get("alto", .034) * _U(W, H))
     fu = g.get("fuente", "mano")
     col = _bgr(g.get("color", "#ffffff"))
     vel, gb = g.get("vel", 20), g.get("garabato", 4)
@@ -250,7 +262,7 @@ def jw_firma(frame, g, lf, W, H, seed, R):
     """Firma grande sobre negro. guion: [[variante, cuadros], ...] con variantes
     garabato · fina · media · gruesa · gruesa_roja · tenue · gigante. Cada variante «hierve» a doses."""
     lf2 = lf // 2 * 2
-    px = int(g.get("alto", .10) * H)
+    px = int(g.get("alto", .10) * _U(W, H))
     E = escritura(g.get("texto", "Firma"), g.get("fuente", "mano"), px)
     col = _bgr(g.get("color", "#e9e5dc"))
     cx, cy = g.get("x", .5) * W, g.get("y", .44) * H
@@ -289,12 +301,13 @@ def jw_garabatos(frame, g, lf, W, H, seed, R):
     al = g.get("opacity", .6)
     th = g.get("grosor", 1)
     ov = frame.copy()
+    UW, U = _UW(W, H), _U(W, H)                         # los trazos conservan su tamaño; la región sigue al cuadro
     for _ in range(g.get("n", 2)):
         if g.get("gordo"):
-            garabato(ov, rng, rng.uniform(x0, x1) * W, rng.uniform(y0, y1) * H, W * rng.uniform(.3, .5), H * .035, col, th, n=16)
+            garabato(ov, rng, rng.uniform(x0, x1) * W, rng.uniform(y0, y1) * H, UW * rng.uniform(.3, .5), U * .035, col, th, n=16)
             continue
         cx, cy = rng.uniform(x0, x1) * W, rng.uniform(y0, y1) * H
-        s = rng.uniform(.04, .16) * W
+        s = rng.uniform(.04, .16) * UW
         tipo = rng.integers(0, 6)
         if tipo == 0:      # corchete abierto
             pts = np.float32([[cx, cy + s * .2], [cx, cy], [cx + s * 1.6, cy - s * .05], [cx + s * 1.62, cy + s * .25]])
@@ -326,8 +339,8 @@ def jw_chispas(frame, g, lf, W, H, seed, R):
     col = _bgr(g.get("color", "#ffffff"))
     for _ in range(n):
         a = rng.uniform(0, 2 * np.pi)
-        r0 = (rng.uniform(.12, .5) + q * .55) * H
-        ln = rng.uniform(.015, .11) * H * (1 - q) ** 1.5
+        r0 = (rng.uniform(.12, .5) + q * .55) * _U(W, H)
+        ln = rng.uniform(.015, .11) * _U(W, H) * (1 - q) ** 1.5
         if ln < 2:
             continue
         p0 = (int(cx + np.cos(a) * r0), int(cy + np.sin(a) * r0))
@@ -356,7 +369,7 @@ def jw_palabra(frame, g, lf, W, H, seed, R):
     act = [(f, w) for f, w in pal if f <= lf]
     if not act:
         return
-    cap = g.get("cap", .0344) * H
+    cap = g.get("cap", .0344) * _U(W, H)
     col = g.get("color", "#f3380b")
     kw = dict(peso=g.get("peso", "Bold"), tracking=g.get("tracking", -0.035), glow=g.get("halo", .16), glow_color=g.get("halo_color"))
     if g.get("modo") == "acumula":
@@ -383,7 +396,7 @@ def jw_columna(frame, g, lf, W, H, seed, R):
     y0 .084 · paso .1385 · cap .0208 · color blanco con halo suave."""
     pal = g.get("palabras", [])
     ent = g.get("entradas") or [33 + int(j * 7.7) for j in range(len(pal))]
-    cap = g.get("cap", .0208) * H
+    cap = g.get("cap", .0208) * _U(W, H)
     for j, w in enumerate(pal):
         if lf >= ent[j]:
             im = _sans(w, cap, g.get("color", "#ffffff"), g.get("peso", "Bold"), g.get("tracking", -0.02), g.get("halo", .22), g.get("halo_color", "#ffffff"))
@@ -419,7 +432,7 @@ def _hoja(s, W, H):
     n = cv2.resize(n, (PW, PH)).astype(np.int16) - 128
     for c in range(3):
         base[..., c] = np.clip(papel[c] + n // 9, 0, 255)
-    rg = int(s.get("renglon", .075) * H)
+    rg = int(s.get("renglon", .075) * _U(W, H))
     if s.get("cuadricula", True):
         gcol = tuple(int(v * .86) for v in papel)
         for y in range(rg // 2, PH, rg // 2):
@@ -432,7 +445,10 @@ def _hoja(s, W, H):
     d = ImageDraw.Draw(im)
     f = _fnt(s.get("fuente", "mano"), int(rg * 1.05))
     tinta = tuple(_bgr(s.get("tinta", "#120c0a")))
-    lineas = s.get("texto") or _renglones(rng, PH // rg + 1, s.get("por", 5))
+    por = s.get("por", 5)
+    if not _nat(W, H):                                   # hoja apaisada: renglones más largos para que la tinta llene el ancho
+        por = max(por, int(round(por * (PW / float(rg)) / (.84375 / s.get("renglon", .075)) * 1.45)))   # 0.84375 = 1.5·1080/1920; ×1.45 llena el ancho
+    lineas = s.get("texto") or _renglones(rng, PH // rg + 1, por)
     cy0 = PH // 2 - (len(lineas) * rg) // 2 if s.get("texto") else rg // 3
     for j, ln in enumerate(lineas):
         x = PW * .5 - f.getlength(ln) / 2 + rng.normal(0, rg * .25) if s.get("texto") else rng.normal(-rg * .4, rg * .3)
@@ -446,8 +462,8 @@ def _hoja_cuadro(s, i, dur, W, H):
     p = PE.EASE[s.get("ease", "linear")](PE.clamp(i / max(dur - 1, 1)))
     esc = PE.kf(s.get("zoom", [1.0, 1.03]), p)
     rot = PE.kf(s.get("giro", 0), p)
-    px = PE.kf(s.get("pan_x", 0), p) * W
-    py = PE.kf(s.get("pan_y", 0), p) * H
+    px = PE.kf(s.get("pan_x", 0), p) * _UW(W, H)         # el paneo sigue al tamaño de la letra (en vertical: al cuadro)
+    py = PE.kf(s.get("pan_y", 0), p) * _U(W, H)
     M = cv2.getRotationMatrix2D((pg.shape[1] / 2 + px, pg.shape[0] / 2 + py), rot, esc)
     M[0, 2] += W / 2 - (pg.shape[1] / 2 + px)
     M[1, 2] += H / 2 - (pg.shape[0] / 2 + py)
@@ -545,7 +561,11 @@ def jw_cuaderno(R, s, i, k):
     ds = s.get("destello", 2)
     if i < ds:
         z *= .82 + .09 * i
-    sp = _cuaderno_sprite(W, H, s)
+    if _nat(W, H):
+        sp = _cuaderno_sprite(W, H, s)
+    else:                                                # horizontal: el cuaderno conserva su proporción y ocupa ~0.45 del alto
+        hv = int(H * s.get("alto_h", 1.8))
+        sp = _cuaderno_sprite(int(hv * 9 / 16.), hv, s)
     PE.blit(f, sp, W * .5, H * s.get("y", .50), 1.0, z)
     if i < ds:
         f = cv2.convertScaleAbs(f, alpha=1.5 - .2 * i, beta=18)
@@ -573,13 +593,14 @@ def jw_velocimetro(R, s, i, k):
     v = int(round(a + (b - a) * (i // pc * pc) / max(s["dur"] - 1, 1)))
     col = s.get("color", "#efe9d2")
     ly = np.zeros((H, W, 3), np.uint8)
-    num = PE.text_rgba(str(v), int(H * .30), "Medium", col, -0.03)
+    U = _U(W, H)
+    num = PE.text_rgba(str(v), int(U * .30), "Medium", col, -0.03)
     PE.blit(ly, num, W * .5, H * s.get("y", .5))
     if i > 0:
         v0 = int(round(a + (b - a) * (max(i - 1, 0) // pc * pc) / max(s["dur"] - 1, 1)))
         if v0 != v:
-            PE.blit(ly, PE.text_rgba(str(v0), int(H * .30), "Medium", "#5fa3c4", -0.03), W * .5, H * s.get("y", .5), .45)
-    PE.blit(ly, PE.text_rgba(s.get("rotulo", "km/h"), int(H * .085), "Medium", col, -0.02), W * .5, H * (s.get("y", .5) - .165))
+            PE.blit(ly, PE.text_rgba(str(v0), int(U * .30), "Medium", "#5fa3c4", -0.03), W * .5, H * s.get("y", .5), .45)
+    PE.blit(ly, PE.text_rgba(s.get("rotulo", "km/h"), int(U * .085), "Medium", col, -0.02), W * .5, H * s.get("y", .5) - .165 * U)
     M = cv2.getRotationMatrix2D((W / 2, H / 2), s.get("giro", -4), 1.0)
     ly = cv2.GaussianBlur(cv2.warpAffine(ly, M, (W, H)), (0, 0), 1.6)
     return cv2.add(f, ly)
@@ -616,8 +637,11 @@ def jw_vineta(frame, p, i, s, R):
     key = ("vin", W, H, p.get("x", .5), p.get("y", .56), p.get("rx", .40), p.get("ry", .17), p.get("suave", .5))
     if key not in _cache:
         m = np.zeros((H // 4, W // 4), np.uint8)
-        cv2.ellipse(m, (int(p.get("x", .5) * W / 4), int(p.get("y", .56) * H / 4)), (int(p.get("rx", .40) * W / 4), int(p.get("ry", .17) * H / 4)), 0, 0, 360, 255, -1)
-        m = cv2.GaussianBlur(m, (0, 0), p.get("suave", .5) * p.get("rx", .40) * W / 4 * .35)
+        rx, ry = p.get("rx", .40) * W, p.get("ry", .17) * H
+        if not _nat(W, H):                               # la elipse conserva su proporción (1.32:1) y cubre ~0.8 del alto
+            rx, ry = p.get("rx", .40) * _UW(W, H) * 1.6, p.get("ry", .17) * _U(W, H) * 1.6
+        cv2.ellipse(m, (int(p.get("x", .5) * W / 4), int(p.get("y", .56) * H / 4)), (int(rx / 4), int(ry / 4)), 0, 0, 360, 255, -1)
+        m = cv2.GaussianBlur(m, (0, 0), p.get("suave", .5) * rx / 4 * .35)
         _cache[key] = cv2.merge([cv2.resize(m, (W, H))] * 3)
     return cv2.multiply(frame, _cache[key], scale=1 / 255)
 

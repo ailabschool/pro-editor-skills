@@ -1,0 +1,437 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 25,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "sa_blanco",
+   "dur": 7,
+   "clean": true,
+   "look": "none"
+  },
+  {
+   "scene": "sa_figura",
+   "dur": 12,
+   "clean": true,
+   "look": "none",
+   "modo": "cruz"
+  },
+  {
+   "scene": "sa_contador",
+   "dur": 15,
+   "clean": true,
+   "look": "none",
+   "base": "0:15",
+   "base2": "0:14",
+   "baja": 13,
+   "escala": 0.82,
+   "dx": 0.03,
+   "dy": 0.0,
+   "sacudida": {
+    "px": 2,
+    "cada": 1,
+    "eje": "xy"
+   }
+  },
+  {
+   "scene": "sa_plano",
+   "dur": 16,
+   "clean": true,
+   "look": "none",
+   "src": "src/cohete.mp4",
+   "in": 0.2,
+   "sacudida": {
+    "deriva": [
+     0,
+     0.6
+    ],
+    "cada": 3
+   },
+   "umbral": {
+    "contraste": 2.4,
+    "pivote": 185,
+    "bloom": 0.55,
+    "radio": 0.028
+   },
+   "niveles": [
+    0.31,
+    0.44
+   ]
+  },
+  {
+   "scene": "sa_plano",
+   "dur": 14,
+   "clean": true,
+   "look": "none",
+   "src": "src/fabrica.mp4",
+   "in": 1.3,
+   "speed": 0.5,
+   "camara": {
+    "s": [
+     1.25,
+     1.25
+    ]
+   },
+   "umbral": {
+    "contraste": 1.9,
+    "pivote": 60,
+    "bloom": 0.55,
+    "radio": 0.028,
+    "gamma": 0.6
+   },
+   "sacudida": {
+    "golpes": [
+     [
+      7,
+      0,
+      52,
+      2
+     ],
+     [
+      9,
+      41,
+      48,
+      2
+     ],
+     [
+      11,
+      28,
+      52,
+      1
+     ],
+     [
+      12,
+      16,
+      54,
+      2
+     ]
+    ]
+   },
+   "niveles": [
+    0.17,
+    0.54
+   ]
+  },
+  {
+   "scene": "sa_plano",
+   "dur": 17,
+   "clean": true,
+   "look": "none",
+   "src": "src/multitud.mp4",
+   "in": 0.2,
+   "sacudida": {
+    "deriva": [
+     0,
+     -0.35
+    ],
+    "cada": 2
+   },
+   "umbral": {
+    "contraste": 1.9,
+    "pivote": 100,
+    "bloom": 0.55,
+    "radio": 0.028
+   },
+   "niveles": [
+    0.31,
+    0.31
+   ]
+  },
+  {
+   "scene": "sa_plano",
+   "dur": 14,
+   "clean": true,
+   "look": "none",
+   "src": "src/nubes_atardecer.mp4",
+   "in": 0.2,
+   "umbral": {
+    "contraste": 1.9,
+    "pivote": 70,
+    "bloom": 0.55,
+    "radio": 0.028,
+    "gamma": 0.7
+   },
+   "niveles": [
+    0.18,
+    0.45
+   ]
+  },
+  {
+   "scene": "sa_plano",
+   "dur": 14,
+   "clean": true,
+   "look": "none",
+   "src": "src/radar.mp4",
+   "in": 0.2,
+   "umbral": {
+    "contraste": 1.5,
+    "pivote": 140,
+    "bloom": 0.55,
+    "radio": 0.028
+   },
+   "niveles": [
+    0.21,
+    0.07
+   ]
+  },
+  {
+   "scene": "sa_letreros",
+   "dur": 7,
+   "clean": true,
+   "look": "none",
+   "palabra": "ALERTA",
+   "cuenta": [
+    2,
+    2,
+    2,
+    4,
+    5,
+    5,
+    8
+   ]
+  },
+  {
+   "scene": "sa_espiral",
+   "dur": 7,
+   "clean": true,
+   "look": "none"
+  },
+  {
+   "scene": "sa_figura",
+   "dur": 6,
+   "clean": true,
+   "look": "none",
+   "modo": "cruz",
+   "valor": 210,
+   "umbral": {
+    "contraste": 1.9,
+    "pivote": 118,
+    "bloom": 0.2,
+    "radio": 0.028
+   }
+  },
+  {
+   "scene": "sa_plano",
+   "dur": 8,
+   "clean": true,
+   "look": "none",
+   "src": "src/conferencista.mp4",
+   "in": 1.0,
+   "camara": {
+    "s": [
+     1.9,
+     1.9
+    ],
+    "y": [
+     0.12,
+     0.12
+    ]
+   },
+   "umbral": {
+    "contraste": 1.5,
+    "pivote": 110,
+    "bloom": 0.55,
+    "radio": 0.028
+   },
+   "niveles": [
+    0.2,
+    0.29
+   ]
+  },
+  {
+   "scene": "sa_plano",
+   "dur": 6,
+   "clean": true,
+   "look": "none",
+   "src": "src/conferencista.mp4",
+   "in": 4.0,
+   "flip": true,
+   "camara": {
+    "s": [
+     1.3,
+     1.3
+    ],
+    "y": [
+     0.05,
+     0.05
+    ]
+   },
+   "umbral": {
+    "contraste": 1.9,
+    "pivote": 100,
+    "bloom": 0.55,
+    "radio": 0.028
+   },
+   "niveles": [
+    0.31,
+    0.35
+   ]
+  },
+  {
+   "scene": "sa_figura",
+   "dur": 8,
+   "clean": true,
+   "look": "none",
+   "modo": "busto"
+  },
+  {
+   "scene": "sa_ojo",
+   "dur": 14,
+   "clean": true,
+   "look": "none"
+  },
+  {
+   "scene": "sa_plano",
+   "dur": 7,
+   "clean": true,
+   "look": "none",
+   "src": "src/fabrica.mp4",
+   "in": 0.5,
+   "umbral": {
+    "contraste": 1.9,
+    "pivote": 150,
+    "bloom": 0.55,
+    "radio": 0.028
+   },
+   "niveles": [
+    0.64,
+    0.06
+   ]
+  },
+  {
+   "scene": "sa_plano",
+   "dur": 7,
+   "clean": true,
+   "look": "none",
+   "src": "src/tierra.mp4",
+   "in": 0.2,
+   "sacudida": {
+    "px": 1.5,
+    "cada": 2
+   },
+   "umbral": {
+    "contraste": 1.9,
+    "pivote": 135,
+    "bloom": 0.55,
+    "radio": 0.028
+   },
+   "niveles": [
+    0.43,
+    0.24
+   ]
+  },
+  {
+   "scene": "sa_plano",
+   "dur": 7,
+   "clean": true,
+   "look": "none",
+   "src": "src/barco.mp4",
+   "in": 0.3,
+   "umbral": {
+    "contraste": 1.9,
+    "pivote": 120,
+    "bloom": 0.55,
+    "radio": 0.028
+   },
+   "niveles": [
+    0.44,
+    0.31
+   ]
+  },
+  {
+   "scene": "sa_espiral",
+   "dur": 9,
+   "clean": true,
+   "look": "none",
+   "modo": "rayos",
+   "estrobo": {
+    "cada": 1,
+    "gain": 0.35
+   }
+  },
+  {
+   "scene": "sa_esfera",
+   "dur": 6,
+   "clean": true,
+   "look": "none"
+  },
+  {
+   "scene": "sa_plano",
+   "dur": 7,
+   "clean": true,
+   "look": "none",
+   "src": "src/huracan.mp4",
+   "in": 0.2,
+   "umbral": {
+    "contraste": 1.9,
+    "pivote": 125,
+    "bloom": 0.55,
+    "radio": 0.028
+   },
+   "niveles": [
+    0.46,
+    0.2
+   ]
+  },
+  {
+   "scene": "sa_figura",
+   "dur": 8,
+   "clean": true,
+   "look": "none",
+   "modo": "lejos"
+  },
+  {
+   "scene": "sa_plano",
+   "dur": 6,
+   "clean": true,
+   "look": "none",
+   "src": "src/tierra.mp4",
+   "in": 1.2,
+   "flip": true,
+   "camara": {
+    "s": [
+     1.4,
+     1.4
+    ],
+    "y": [
+     -0.3,
+     -0.3
+    ]
+   },
+   "sacudida": {
+    "golpes": [
+     [
+      2,
+      0,
+      2,
+      4
+     ]
+    ]
+   },
+   "umbral": {
+    "contraste": 2.4,
+    "pivote": 150,
+    "bloom": 0.55,
+    "radio": 0.028
+   },
+   "niveles": [
+    0.37,
+    0.36
+   ]
+  },
+  {
+   "scene": "sa_blanco",
+   "dur": 1,
+   "clean": true,
+   "look": "none"
+  }
+ ]
+}
