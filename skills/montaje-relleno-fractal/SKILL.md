@@ -1,6 +1,6 @@
 ---
 name: montaje-relleno-fractal
-description: Úsala para editar por código el efecto «relleno fractal en máscara»: un sujeto (iris de un ojo, silueta, persona, manos, alguien caminando) se rellena con texturas fractales psicodélicas que cambian cada cuadro en un ciclo de 9 estilos, con ritmo de prendido/apagado; incluye recorte automático con MediaPipe, biblioteca de texturas y las 6 escenas de referencia.
+description: Úsala para editar por código el efecto «relleno fractal en máscara»: un sujeto (iris de un ojo, silueta, persona, manos, alguien caminando) se rellena con texturas fractales psicodélicas que cambian cada cuadro en un ciclo de 9 estilos, con ritmo de prendido/apagado; incluye recorte automático con MediaPipe, biblioteca de texturas y las 6 escenas de referencia; funciona en 16:9 y 9:16 (y el 3:2 de la referencia).
 ---
 
 # Montaje «relleno fractal en máscara»
@@ -76,6 +76,15 @@ Máscaras disponibles: `persona`, `multiclase` (pelo/piel/ropa), `piel`, `iris`,
 3. Arma el EDL con las duraciones de la plantilla, ciclo de 9 y los patrones de prendido/apagado.
 4. Hoja de contacto **cada 1 cuadro** en las escenas con relleno (cada cuadro es distinto: la hoja a 12 fps engaña).
 5. Render. El audio, aparte; el original pide un golpe por cuadro encendido o un pulso grave en cada apagado largo.
+
+## Formatos: 16:9 y 9:16
+- Cómo pedirlo: `python3 build_edl.py --formato 16:9` escribe `edl_169.json` (1920×1080) y `--formato 9:16` escribe `edl_916.json` (1080×1920); sin argumento sale el 3:2 medido (`edl.json`, 1620×1080). En un EDL propio basta `"w"`/`"h"` o `"formato": "9:16"`.
+- Los tamaños (`sujeto.s`, `s` de las manos y del caminante, `r` del halo, brillo de las estrellas) son fracción del **alto en horizontal y del ancho en vertical**: el sujeto mide los mismos píxeles en los dos formatos en vez de salir al doble y cortado. Las posiciones `x`, `y` siguen siendo fracción del cuadro.
+- El ojo generado (`fondo.tipo: "ojo"`) se dibuja en vertical sobre un lienzo más ancho, con el ojo a ~0.92 del ancho, y se recorta centrado en él: no se estira ni pierde los lagrimales.
+- Medidas del 9:16 de ejemplo (recolocadas en `build_edl.py`, variable `V`): perfil `x .22, y .68, s 1.5`; cuarto `plate_cam s 1.5, x −1.06, y .1` (la persona al centro del recorte vertical); manos `s .30` y `.22` en `(.12, .70)` y `(.86, .24)`; halo `r .44` con silueta `s 1.35, y .76` (el busto sale por abajo); caminante `s .60 → .52`.
+- En 16:9 valen las medidas del 3:2 sin cambios.
+- Con material propio en vertical: encuadra con `plate_cam` para que el sujeto quede entero dentro del ancho y, si es una silueta recortada, baja `y` hasta que el corte del busto quede fuera del cuadro.
+- `POST relleno_mascara` y las texturas no dependen del formato (la textura se ajusta a la caja de la máscara).
 
 ## Control de calidad
 

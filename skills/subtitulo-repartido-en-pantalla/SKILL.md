@@ -1,0 +1,98 @@
+---
+name: subtitulo-repartido-en-pantalla
+description: Úsala para subtitular por código un video con el texto repartido en distintas partes de la pantalla: cada frase de la voz se arma palabra por palabra como bloque apretado de palabras de tamaños mezclados, en cascada o en renglones, y cada frase cae en otra zona; desde palabras.json, en 16:9, 9:16 o 1:1.
+---
+
+# Subtítulo repartido en pantalla
+
+Capa de subtítulo medida en el gancho de dos reels de Instagram
+([DdNV-5dRAqI](https://www.instagram.com/reel/DdNV-5dRAqI/) y [Df_HqhsOl46](https://www.instagram.com/reel/Df_HqhsOl46/))
+y generalizada a todo el video: en vez de una franja fija abajo, **cada frase se acomoda como un bloque de palabras
+de tamaños distintos y aparece en otra parte del cuadro**. Plugin `sr_subtitulo_repartido` (gráfico `sr_subtitulo`)
+sobre el motor `proedit`. Solo visual: la voz y la música van aparte.
+
+Si además quieres que una palabra cambie de tipografía muchas veces, carga `subtitulo-palabra-cambia-tipografia`
+(mismo gráfico, con `cicla`). Para el montaje completo de viaje con una sola palabra al centro, `montaje-palabra-centrada-viaje`.
+
+## Qué hay
+- `scripts/kit/proedit.py` (motor EDL → MP4), `scripts/kit/fx/sr_subtitulo_repartido.py` (este subtítulo) y
+  `scripts/kit/fx/pv_palabra_viaje.py` (dibuja las palabras y trae el etalonaje `pv_pelicula`); fuentes en `scripts/kit/fonts/`.
+- `scripts/examples/subtitulo_repartido/`: `build_edl.py`, `palabras.json`, `src/` (5 planos de dominio público) y los EDL
+  `edl_169.json`, `edl_916.json`, `edl_11.json` (más `edl_ciclo_*` y `edl_ailab_*`).
+- `references/subtitulo-repartido.md` (medidas), `references/EDL.md` (formato del motor).
+
+En el repo: `kit/`, `examples/subtitulo_repartido/` y `references/DdNV-5dRAqI/subtitulo-repartido.md`.
+
+## Reglas medidas
+- **Entrada en seco**: cada palabra aparece entera en el cuadro en que se dice (≈ 3 por segundo). Sin fundidos, sin
+  rebotes. El bloque se va de golpe cuando empieza la frase siguiente.
+- **Tres tamaños por rol** (alto de x, fracción del lado corto): función («de», «la», «un») 0.017–0.032; normal
+  0.037–0.055; fuerte 0.065–0.083. Una sola fuerte por frase.
+- **Cascada**: casi una palabra por renglón; cada una arranca donde terminó la anterior y baja ~0.8 de su alto de x; al
+  tocar el borde regresa hacia la izquierda. Las palabras de función se pegan a la anterior como superíndice.
+- **Renglones**: 3–4 palabras pegadas por renglón, sangría distinta en cada uno, renglones que casi se tocan.
+- Minúsculas y sin puntuación (las siglas como IA se quedan en mayúsculas). Tracking −0.065.
+- Blanco #ffffff con sombra suave (σ 0.011 del lado corto, opacidad 0.25) sobre fondo oscuro o medio; **negro #0b0d0c
+  sin sombra** sobre cielo o fondo claro. Nunca contorno ni caja.
+- Se dibuja después del etalonaje (`"over_finish": true`): blanco o negro puros.
+
+## Formatos: 16:9, 9:16 y 1:1
+El mismo gráfico sirve en los tres; solo cambia `"w"`/`"h"` (o `"formato": "16:9"` / `"9:16"` / `"1:1"` / `"4:5"`).
+Todas las medidas van en fracción del **lado corto**, así que el texto mide lo mismo en px en cualquier formato.
+| | 16:9 (1920×1080) | 9:16 (1080×1920) | 1:1 |
+|---|---|---|---|
+| Área segura del bloque (x0, y0, x1, y1) | 0.055, 0.08, 0.945, 0.88 | 0.07, 0.13, 0.93, 0.76 (libra la interfaz de Reels/TikTok/Shorts) | 0.06, 0.07, 0.93, 0.82 |
+| Ancho máximo del bloque | 0.88 del alto (≈ mitad del cuadro) | todo el ancho seguro | 0.87 del lado |
+| Dónde cae cada frase | izquierda, derecha, abajo-izquierda, arriba-derecha, centro | arriba, abajo, medio, arriba-derecha, abajo-izquierda | igual que vertical |
+En 16:9 el bloque ocupa media pantalla y deja libre el otro lado para el sujeto: elige `zonas` del lado contrario a
+donde está la persona. En 9:16 el bloque ocupa el ancho y lo que cambia de frase a frase es la altura.
+Genera cualquiera con `python3 build_edl.py` (los tres) o `python3 build_edl.py --w 1080 --h 1350 --nombre edl_45.json`.
+
+## EDL
+Gráfico global (en `"gfx"` de la raíz, cruza los cortes):
+```json
+{"type": "sr_subtitulo", "over_finish": true, "start": 0, "dur": 270,
+ "palabras": "palabras.json", "modo": "alternar", "xh": 0.056,
+ "font": "sans_xb", "tracking": -0.065, "color": "auto", "shadow": [0.011, 0.25]}
+```
+| Clave | Qué hace |
+|---|---|
+| `palabras` | Ruta a la transcripción por palabra: `[{"w": "Nadie", "s": 0.08, "e": 0.42}, ...]` (segundos) o la salida de faster-whisper. Alternativa: `"words": [[cuadro, "palabra"], ...]`. |
+| `modo` | `"cascada"`, `"renglones"`, `"alternar"` (una frase y una) o una lista por frase. |
+| `xh` | Alto de x base (0.056). Sube a 0.062 si el video se verá en teléfono y las frases son cortas. |
+| `ancho` | Ancho máximo del bloque en lados cortos (0.88). |
+| `max_palabras`, `pausa` | Tope de palabras por frase (8) y pausa de voz que corta frase (0.4 s). |
+| `zonas` | Lista `[[ax, ay], ...]` dentro del área segura: 0 = pegado al inicio, 1 = al final. Una por frase, en ciclo. |
+| `area` | Área segura propia `[x0, y0, x1, y1]` (por ejemplo, para dejar libre la mitad donde está la persona). |
+| `color` | `"#ffffff"`, `"#0b0d0c"` o `"auto"` (mide el fondo bajo el bloque y decide por frase). |
+| `fuertes`, `color_fuerte`, `fuerte_auto` | Palabras fuertes a mano, su color, y si se elige sola la más larga (true). |
+| `cola`, `max_cola` | Cuadros que dura la última frase (18) y tope tras la última palabra de cualquier frase. |
+Por palabra (dentro de `palabras.json`): `"rol": "fuerte"|"normal"|"chica"`, `"s"` (tamaño relativo), `"color"`, `"font"`,
+`"fin": true` (cierra frase), `"nueva": true` (abre frase), `"zona": [ax, ay]` y `"modo"` (en la primera de la frase).
+Tipografías: `sans`, `sans_xb`, `sans_bk`, `serif`, `slab`, `mono`, `pixel`, `display`, `italic` o cualquier `.ttf` de `kit/fonts/`.
+
+## Receta
+1. Voz grabada → transcripción con tiempos por palabra (faster-whisper o ElevenLabs) → `palabras.json`.
+2. Planos de fondo: cortes en el cuadro donde empieza una frase (cada 2–5 s). Evita fondos con mucho detalle fino
+   justo donde cae el bloque.
+3. Elige formato y `modo`. Mira dónde está el sujeto en cada plano y pon `zonas` o `"zona"` por frase del lado libre.
+4. Marca a mano la palabra fuerte de las frases importantes (`"rol": "fuerte"`); deja el resto en automático.
+5. Prueba: `python3 scripts/kit/proedit.py edl.json --still 44 prueba.png` en varios cuadros; render:
+   `python3 scripts/kit/proedit.py edl.json salida.mp4`.
+
+## QA
+- Ninguna palabra toca el borde ni sale del área segura; en 9:16 nada en el 13 % de arriba ni en el 24 % de abajo.
+- Cada palabra entra en el cuadro en que se dice (compara con `palabras.json`); ninguna frase se queda sin terminar
+  porque la siguiente la borró antes.
+- El bloque no tapa la cara ni el objeto del plano; dos frases seguidas no caen en la misma zona.
+- Se lee en teléfono: la palabra más chica no baja de 0.017 del lado corto.
+
+## Versión AI Lab School
+`"font": "Montserrat-ExtraBold.ttf"`, `"tracking": -0.04`, blanco y la palabra fuerte en naranja
+(`"color_fuerte": "#ff7a1a"`). Cierre: última frase «comenta IA y síguenos». Ejemplos: `edl_ailab_169.json`, `edl_ailab_916.json`.
+
+## Errores ya vistos
+- Frases de más de 8 palabras: el bloque crece más que el área segura y se encoge entero; corta la frase.
+- Dos palabras fuertes en la misma frase se pelean: deja una.
+- `color: "auto"` decide con el primer cuadro de la frase; si el plano cambia de claro a oscuro a media frase, fija el color.
+- Sombra más fuerte que 0.35 o contorno: deja de parecer el estilo y se ve de plantilla.

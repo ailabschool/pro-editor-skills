@@ -1,6 +1,6 @@
 ---
 name: montaje-documental-archivo-tipografico
-description: Úsala para editar por código un mini-documental de archivo (foto y película de los 50–60) con virado por plano (rojo, sepia, menta, crema), una palabra que cambia con la voz en tipografías mezcladas, número serif que se completa, frase cursiva detrás del sujeto, letrero, TV CRT y documento.
+description: Úsala para editar por código un mini-documental de archivo (foto y película de los 50–60) con virado por plano (rojo, sepia, menta, crema), una palabra que cambia con la voz en tipografías mezcladas, número serif que se completa, frase cursiva detrás del sujeto, letrero, TV CRT y documento; en 16:9 o 9:16.
 ---
 
 # Montaje «documental de archivo tipográfico»
@@ -81,6 +81,19 @@ python3 ../../kit/proedit.py edl.json --still 160 /tmp/prueba.png
 - En el recorte no se ve el fondo original (halo gris alrededor del pelo = máscara mala: cambia `in` o de clip).
 - Blancos en crema: mide un still, el máximo debe rondar `#fbece0`.
 - Cero logotipos, marcas o textos del reel de referencia.
+
+## Formatos: 16:9 y 9:16
+
+El estilo se midió en 16:9 (1920×1080) y también sale en vertical 9:16 (1080×1920) con la misma composición rehecha.
+
+- **Cómo pedirlo**: `python3 build_edl.py --formato 9:16` escribe `edl_916.json`, `edl_tv_916.json` y `edl_ailab_916.json` (sin argumento escribe los 16:9 de siempre). En un EDL propio: `"w": 1080, "h": 1920` o `"formato": "9:16"`.
+- **Tamaños**: en 16:9 `size` es fracción del alto; en vertical el plugin lo mide contra el **lado corto** (1080), así que el mismo `size` da los mismos píxeles. Para celular sube la letra chica ×1.55 (palabra de 0.038 → 0.059; rojo cursivo 0.062 → 0.096) y el número a `size` 0.30. Ningún texto pasa del 94 % del ancho: si no cabe, se reduce solo.
+- **Filas que se suman (`"mas"`)**: si en vertical las palabras se enciman, el plugin las reparte solo en renglones centrados; mejor dales `x`/`y` en dos renglones (TV: 0.665 y 0.705, sobre el mueble, debajo del televisor).
+- **`da_recorte`**: el sujeto se mide contra 0.62 del alto (`alto_v`, 0.75 para el recorte rojo) y se ancla abajo. La frase que cruzaba el cuadro («todo eso · viene · de una · sola · idea») pasa a **columna centrada** en y 0.165–0.45, encima y detrás de la cabeza; la palabra gigante se ajusta al ancho. El texto que iba al lado del perfil sube a y 0.24.
+- **`da_letrero`**: el muro se dibuja de pie; cada línea se ajusta al 84 % del ancho y el pie se parte en dos renglones por el « · ».
+- **`da_tv`**: el televisor ocupa 0.62 del ancho (0.40 en 16:9); con `escala` 1.5 casi lo llena. **`da_documento`**: la hoja ocupa 0.92 del ancho y el título resaltado cabe completo.
+- **`da_esquinas`** y **`da_logo`**: las etiquetas se meten al área segura (6 %–90 % del alto) y la palabra-logo se limita al 88 % del ancho.
+- Deja la palabra por golpe en y 0.5 (dentro del área segura 13 %–76 %); no pongas texto debajo de y 0.76.
 
 ## Versión AI Lab School
 

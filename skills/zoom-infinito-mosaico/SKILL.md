@@ -1,6 +1,6 @@
 ---
 name: zoom-infinito-mosaico
-description: Úsala para editar por código un reel de «zoom infinito» (cada plano se encoge a foto chica dentro del siguiente, sin corte), mosaico de clips que se aleja y gira, texto grande palabra por palabra, ícono que sube, chat en pantalla dibujado y palabra gigante entre comillas; incluye 9:16 AI Lab School.
+description: Úsala para editar por código un reel de «zoom infinito» (cada plano se encoge a foto chica dentro del siguiente, sin corte), mosaico de clips que se aleja y gira, texto grande palabra por palabra, ícono que sube, chat en pantalla dibujado y palabra gigante entre comillas; en 16:9, 9:16 o 4:3, con versión AI Lab School.
 ---
 
 # Zoom infinito + mosaico (persona a cámara, texto grande y demo en pantalla)
@@ -19,7 +19,7 @@ clips, una demo en pantalla y un CTA con una palabra gigante entre comillas.
 |---|---|
 | Motor (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
 | Plugin | `scripts/kit/fx/zi_zoom_infinito.py`: escenas `zi_zoom_infinito`, `zi_mosaico`, `zi_cabeza`, `zi_pantalla`; transiciones `zi_latigo`, `zi_bloques`, `zi_destello`; gráfico `zi_bloque` |
-| Ejemplo: los 690 cuadros del reel con sus tiempos | `scripts/examples/zoom_infinito/build_edl.py` (`--ailab` para la versión 9:16 de marca) |
+| Ejemplo: los 690 cuadros del reel con sus tiempos | `scripts/examples/zoom_infinito/build_edl.py` (`--ailab` para la versión de marca, `--formato 16:9|9:16` para el otro formato) |
 | Mediciones y fichas | `references/analisis.md` (curvas, tabla de tiempos, texto, paridad), `references/escenas.md` (claves de cada escena) |
 
 ```bash
@@ -102,6 +102,29 @@ python3 build_edl.py --ailab && python3 ../../kit/proedit.py edl_ailab.json aila
    de `t` siguen a la voz: mueve cada uno al cuadro en que se dice.
 7. **CTA**: una palabra corta (4–6 letras) en `gigante.t`.
 8. Render completo solo al final. Anota cada fuente en `CREDITS.md`.
+
+## Formatos: 16:9 y 9:16
+
+`--formato` elige la composición (`4:3` nativo por defecto, `16:9`, `9:16`) y `--ailab` la marca; son independientes:
+
+```bash
+python3 build_edl.py                          # réplica 4:3 (1440×1080)  -> edl.json
+python3 build_edl.py --formato 16:9           # réplica 1920×1080        -> edl_169.json
+python3 build_edl.py --formato 9:16           # réplica 1080×1920        -> edl_916.json
+python3 build_edl.py --ailab                  # AI Lab School 9:16       -> edl_ailab.json
+python3 build_edl.py --ailab --formato 16:9   # AI Lab School 16:9       -> edl_ailab_169.json
+```
+
+En un EDL a mano pon `"w"`/`"h"` (o `"formato"`). El plugin trabaja en fracciones (las `caja` del zoom, las celdas del
+mosaico y las fotos anidadas toman la proporción del cuadro), así que solo cambian estos valores:
+
+- **16:9**: los `ancho` de texto del 4:3 se multiplican por 0.75 (mismos px: «así se aprende» .56 → .42, título del mosaico
+  .757 → .568, palabra gigante .474 → .356, cierre .557 → .418) y lo que va pegado a algo centrado conserva su distancia al
+  centro (`x' = .5 + (x − .5)·.75`, p. ej. los dos íconos). Las pilas laterales siguen en los bordes (x .069 y .926); zooms,
+  `size`, cámara y cajas de la interfaz quedan como en 4:3.
+- **9:16**: textos por `ancho` .74–.86 (pilas .30), bloque lateral en x .10, serif en (.66, .40), `zoom` fijo [1.0, 1.0],
+  subtítulo `size` .026, íconos `lado` .105/.10, interfaz `ui` 1.0 con `caja_chat` [.10, .20, .93, .78], subtítulo de la
+  pantalla en y .86 y pilas del cierre en y .60.
 
 ## QA
 

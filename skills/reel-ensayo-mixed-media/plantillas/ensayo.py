@@ -8,6 +8,11 @@ Uso:
   python ensayo.py proyecto.json --cuadro 7.9 -o p.png  # un cuadro suelto para revisar
   python ensayo.py proyecto.json --escala 0.5 ...       # previa más rápida
   python ensayo.py proyecto.json --marcas marcas.json   # sólo escribe tiempos de claves y escenas (para el sonido)
+  python ensayo.py proyecto.json --formato 16:9 ...     # cambia el formato del lienzo sin tocar el JSON
+
+Formatos ("lienzo": {"formato"} o --formato): 4:3_en_9:16 (1080x1920, escenario 4:3 con barras arriba y abajo),
+9:16 (1080x1920 nativo), 4:3 (1440x1080), 16:9 (1920x1080 nativo: los layouts horizontales a todo el cuadro) y
+4:3_en_16:9 (1920x1080 con el escenario 4:3 centrado y barras a los lados).
 
 El esquema del JSON está en ../referencias/esquema.md. Todas las rutas son relativas al proyecto.
 Ideas tomadas del motor de reel-texto-es-la-imagen (alineado con words.json, maqueta fija con la frase
@@ -449,18 +454,25 @@ def estampilla(img, im_src, x, y, w, h, color, diente):
 
 # ---------------------------------------------------------------- motor
 class Motor:
-    def __init__(self, proy, base, escala=1.0):
+    def __init__(self, proy, base, escala=1.0, formato=None):
         self.P = proy; self.base = base
         L = proy["lienzo"]
         self.fps = L.get("fps", 30)
         self.formato = L.get("formato", "4:3_en_9:16")
+        if formato:  # --formato manda sobre el JSON (y sobre su w/h, que eran del formato anterior)
+            self.formato = formato; L = {k: v for k, v in L.items() if k not in ("w", "h")}
         W, H = L.get("w", 1080), L.get("h", 1920)
         if self.formato == "4:3":
             W, H = L.get("w", 1440), L.get("h", 1080)
+        if self.formato in ("16:9", "4:3_en_16:9"):
+            W, H = L.get("w", 1920), L.get("h", 1080)
         self.W, self.H = int(W * escala), int(H * escala)
         if self.formato == "4:3_en_9:16":
             sw = self.W; sh = int(round(sw * 3 / 4 / 2)) * 2
             self.stage = (0, (self.H - sh) // 2, sw, sh)
+        elif self.formato == "4:3_en_16:9":  # escenario 4:3 a todo el alto, barras a los lados
+            sh = self.H; sw = int(round(sh * 4 / 3 / 2)) * 2
+            self.stage = ((self.W - sw) // 2, 0, sw, sh)
         else:
             self.stage = (0, 0, self.W, self.H)
         self.SW, self.SH = self.stage[2], self.stage[3]
@@ -1010,10 +1022,12 @@ def main():
     ap.add_argument("proyecto"); ap.add_argument("-o", "--out")
     ap.add_argument("--cuadro", type=float); ap.add_argument("--escala", type=float, default=1.0)
     ap.add_argument("--marcas"); ap.add_argument("--desde", type=float, default=0); ap.add_argument("--hasta", type=float)
+    ap.add_argument("--formato", default=None, choices=["4:3_en_9:16", "9:16", "4:3", "16:9", "4:3_en_16:9"],
+                    help="formato del lienzo (por defecto el del proyecto)")
     a = ap.parse_args()
     base = os.path.dirname(os.path.abspath(a.proyecto))
     P = json.load(open(a.proyecto))
-    M = Motor(P, base, a.escala)
+    M = Motor(P, base, a.escala, a.formato)
     if a.marcas:
         json.dump(M.marcas(), open(a.marcas, "w"), indent=1); print(a.marcas)
         if not a.out:

@@ -1,6 +1,6 @@
 ---
 name: tinta-particulas-tipografia
-description: Úsala para editar por código una pieza en blanco y negro a 18 fps con un solo color: fotos que se deshacen en partículas, brochazos de tinta que crecen, garabatos de tiza, texto a máquina, bloque collage editorial con fotos incrustadas, papel arrugado y frase serif que se dobla en anillo.
+description: Úsala para editar por código una pieza en blanco y negro a 18 fps con un solo color: fotos que se deshacen en partículas, brochazos de tinta que crecen, garabatos de tiza, texto a máquina, bloque collage editorial con fotos incrustadas, papel arrugado y frase serif que se dobla en anillo; en 16:9 o 9:16.
 ---
 
 # Tinta, partículas y tipografía
@@ -81,7 +81,7 @@ Fuentes por nombre corto (`font`): `sans`, `sans_m`, `sans_b` (Inter), `serif`, 
    oscuro con árboles, un cielo de nubes y dos más para miniaturas. Recórtalas a 16:9 en `src/` y anótalas en `CREDITS.md`.
 3. Copia `build_edl.py` y cambia textos y rutas. Ajusta `emisor` a la cabeza de tu figura y `frente`/`revela_mascara` a tu foto.
 4. Valida con `--still` en un cuadro de cada escena (20, 70, 116, 160, 175, 190, 220, 260, 290, 318) antes de renderizar.
-5. Render único al final. Para vertical (1080×1920) reduce los tamaños de texto a la mitad y recoloca `x`/`y`.
+5. Render único al final. Para vertical (1080×1920): `--formato 9:16` (ver «Formatos: 16:9 y 9:16»).
 
 ## QA
 
@@ -105,3 +105,14 @@ Fuentes por nombre corto (`font`): `sans`, `sans_m`, `sans_b` (Inter), `serif`, 
 - **Cierre de comentar y seguir** (54 cuadros = 3 s) con el mismo bloque collage: `COMENTA “palabra”` + «y te mando la guía» +
   `SÍGUENOS` + `@ailabschool`. Cambia la palabra clave en `build_edl.py`.
 - Textos en español de México sobre IA y aprendizaje; nada del guion original.
+
+## Formatos: 16:9 y 9:16
+
+- `python3 build_edl.py [--ailab]` → `edl.json` / `edl_ailab.json` (1920×1080, lo medido); `python3 build_edl.py [--ailab] --formato 9:16` → `edl_916.json` / `edl_ailab_916.json` (1080×1920). En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`.
+- **Vista.** Fuera de 16:9 cada escena se dibuja en su lienzo 16:9 virtual (las mismas coordenadas de siempre) y el cuadro real ve una parte:
+  - escenas de foto (`tp_enjambre`, `tp_tinta`, `tp_disolucion`, `tp_cruz`, `tp_garabato` con `src`): el lienzo cubre el cuadro, igual que la foto; en 9:16 se ve la franja x 0.342–0.658 del lienzo y todo lo anclado a la foto (emisor, cruz, óvalo `frente`, máscara de revelado) sigue sobre el sujeto. Para pasar una x del cuadro vertical al lienzo: `0.5 + (x − 0.5) × 0.316` (`LX()` en `build_edl.py`); los anchos y radios se multiplican por 0.4–0.5 (`r` del enjambre 0.085, espiral 0.105, brochazos `w` 0.05);
+  - escenas de bloque (`tp_collage`, `tp_papel`, `tp_texto_curvo`, `tp_garabato` sin `src`): se ve más ancho del lienzo y queda una banda centrada en el área segura sobre el color de fondo (collage: 72 % del lienzo; papel, garabato y anillo: 56 %, o sea el anillo ocupa 94 % del ancho).
+  - `"vista": {"a": 0.72, "cx": 0.535, "cy": 0.5, "y": 0.445}` en la escena cambia el ancho visible, el centro en el lienzo y la altura de la banda.
+- **Textos a máquina y texto de la disolución**: en vista de foto NO van en el lienzo: `x`, `y` son fracción del cuadro real y `size` fracción del lado corto (0.105 = 113 px en ambos formatos); si el renglón no cabe hasta x 0.93 se reduce solo. En el ejemplo vertical bajan a y 0.66–0.70 con x 0.07 / 0.46, fuera de los brochazos.
+- Los GFX `tp_maquina` y `tp_garabato` sobre otros planos usan el cuadro real (tamaño de texto sobre el lado corto).
+- Costo: una escena de foto en 9:16 se dibuja a 3412×1920 antes de recortar (≈ 3 veces más lenta que en 16:9).

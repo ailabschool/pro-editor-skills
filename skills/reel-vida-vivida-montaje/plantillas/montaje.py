@@ -3,12 +3,16 @@
 
     python3 montaje.py proyecto.json               # analiza la cancion, planea, renderiza y mezcla
     python3 montaje.py proyecto.json --solo-plan   # solo escribe plan.json (EDL) para revisar
-    python3 montaje.py proyecto.json --previa      # 540x960 rapido para iterar
+    python3 montaje.py proyecto.json --previa      # 540x960 (o 960x540) rapido para iterar
+    python3 montaje.py proyecto.json --formato 16:9   # horizontal 1920x1080 (9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO)
     python3 montaje.py proyecto.json --conservar-mudo   # guarda <salida>_mudo.mp4 para remezclar
     python3 montaje.py proyecto.json --solo-mezcla      # rehace solo audio + entrega con el mudo y el plan guardados
 
 Todo se controla desde el JSON (ver plantillas/ejemplos/*.json y referencias/parametros.md).
 Presets: film_your_life | recap_meses | dia_timestamps | hopecore_cine | notas_celular
+Formato: "ancho"/"alto" del JSON, o "formato": "16:9", o --formato (que manda). En horizontal la banda 16:9 llena
+el cuadro y la 4:3 queda centrada con barras a los lados, la tarjeta se ajusta al alto, el tablero de recap pasa
+de 2 columnas x 3 filas a 3 x 2 y la letra mide lo mismo respecto al lado corto que en vertical.
 Regla de oro: cada corte cae en un golpe detectado de la pista (o en una subdivision exacta),
 cuantizado al cuadro mas cercano. El plan nunca inventa cortes fuera de la rejilla.
 """
@@ -35,6 +39,21 @@ FUENTES = {
     "mono": ["/usr/share/fonts/truetype/google-fonts/ofl/anonymouspro/AnonymousPro-Regular.ttf", "DejaVuSansMono.ttf"],
     "mano": [os.path.join(SKILL, "assets", "fonts", "Caveat.ttf"), "DejaVuSans.ttf"],
 }
+
+FORMATOS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
+
+
+def tam_formato(f):
+    if f in FORMATOS:
+        return FORMATOS[f]
+    a, b = f.lower().split("x")
+    return int(a), int(b)
+
+
+def unidad(W, H):
+    """Base del tamano de letra (alto_pct): el alto en vertical; en horizontal, el lado corto x 16/9."""
+    return H if H > W else min(W, H) * 16 / 9
+
 
 # ---------------------------------------------------------------- presets
 BASE = {
@@ -442,7 +461,7 @@ class Texto:
         key = (txt, nombre, alto_pct, tuple(color), x, y, ancho_max, json.dumps(caja), sombra, alinear)
         if key in self.cache:
             return self.cache[key]
-        px = alto_pct / 100 * self.H
+        px = alto_pct / 100 * unidad(self.W, self.H)
         f = fuente(nombre, px)
         lineas = envolver(txt, f, ancho_max * self.W)
         asc, desc = f.getmetrics(); lh = int((asc + desc) * interlineado)
@@ -533,6 +552,14 @@ class Fuente:
 
 def geometria_area(cfg, W, H):
     a = cfg["area"]
+    if W > H:  # lienzo horizontal: mismas areas, ajustadas al alto y centradas
+        if a["tipo"] in ("banda", "mosaico"):
+            bh = min(H, int(round(W / a["aspect"] / 2) * 2)); bw = min(W, int(round(bh * a["aspect"] / 2) * 2))
+            return (W - bw) // 2, int(a.get("y", 0.5) * H - bh / 2), bw, bh
+        if a["tipo"] == "tarjeta":
+            bh = int(H * 0.62) // 2 * 2; bw = int(bh / 0.75) // 2 * 2
+            return (W - bw) // 2, (H - bh) // 2, bw, bh
+        return 0, 0, W, H
     if a["tipo"] in ("banda", "mosaico"):
         bw = W; bh = int(round(W / a["aspect"] / 2) * 2)
         y0 = int(a.get("y", 0.5) * H - bh / 2)
@@ -726,7 +753,7 @@ def componer_mosaico(teselas, aw, ah, espejo=False):
 
 
 def tx_ancho(tx, txt, nombre, alto_pct):
-    return fuente(nombre, alto_pct / 100 * tx.H).getlength(txt)
+    return fuente(nombre, alto_pct / 100 * unidad(tx.W, tx.H)).getlength(txt)
 
 
 def dibujar_tablero(lienzo, cfg, tab, estado, pl, i, img, tx, W, H, ax, ay, aw, ah, planos):
@@ -735,6 +762,12 @@ def dibujar_tablero(lienzo, cfg, tab, estado, pl, i, img, tx, W, H, ax, ay, aw, 
     cols = 2; filas = (nper + 1) // 2
     mx = 0.07 * W; top = 0.20 * H; gy = 0.62 * H / filas
     sw = (W - 2 * mx - 0.05 * W) / 2; sh = sw * 0.75
+    u = unidad(W, H)   # = H en vertical
+    if W > H:  # horizontal: la reticula se acuesta (2 x 3 -> 3 x 2) y las casillas se miden por el alto
+        filas = 2; cols = (nper + 1) // 2
+        top = 0.24 * H; gy = 0.70 * H / filas
+        sh = gy - 0.075 * H; sw = sh / 0.75
+        mx = (W - cols * sw - (cols - 1) * 0.05 * W) / 2
     gris = [40, 40, 40]
     t0 = 0.07; tp = tab.get("alto_pct", 1.4)
     for j, l in enumerate(tab.get("titulo", [])):  # linea 1 a la izquierda, linea 2 a la derecha y un poco abajo
@@ -761,10 +794,10 @@ def dibujar_tablero(lienzo, cfg, tab, estado, pl, i, img, tx, W, H, ax, ay, aw, 
     for j, l in enumerate(per):
         c, r = j % cols, j // cols
         x = mx + c * (sw + 0.05 * W); y = top + r * gy
-        pegar(lienzo, tx.capa(l, "mono", tp * 0.85, gris, (x) / W, (y - 0.014 * H) / H, alinear="izq"))
+        pegar(lienzo, tx.capa(l, "mono", tp * 0.85, gris, (x) / W, (y - 0.014 * u) / H, alinear="izq"))
         if j in estado["tablero"]:
             th = cv2.resize(estado["tablero"][j], (int(sw), int(sh)), interpolation=cv2.INTER_AREA)
-            yy, xx = int(y + 0.008 * H), int(x)
+            yy, xx = int(y + 0.008 * u), int(x)
             lienzo[yy:yy + th.shape[0], xx:xx + th.shape[1]] = th
     if img is None:  # cierre de tablero: solo casillas llenas
         return
@@ -827,6 +860,9 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     cfg = cargar_config(sys.argv[1])
+    fmt = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else cfg.get("formato")
+    if fmt:
+        cfg["ancho"], cfg["alto"] = tam_formato(fmt)
     previa = "--previa" in sys.argv
     medios = listar_medios(cfg)
     rej = analizar_musica(cfg)

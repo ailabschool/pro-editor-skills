@@ -1,6 +1,6 @@
 ---
 name: recomendacion-dia-n-cartel
-description: Úsala para editar por código un reel «recomendación del día N» (película, libro, herramienta), con gancho en ráfaga de planos de 3 cuadros y título palabra por corte, tarjeta «DÍA N» sobre retícula, tarjeta con cartel y fotogramas 9:16 con subtítulo serif amarillo por bloques.
+description: Úsala para editar por código un reel «recomendación del día N» (película, libro, herramienta), con gancho en ráfaga de planos de 3 cuadros y título palabra por corte, tarjeta «DÍA N» sobre retícula, tarjeta con cartel y fotogramas con subtítulo serif amarillo por bloques; en 9:16 o 16:9.
 ---
 
 # Reel «recomendación del día N» con tarjeta y cartel
@@ -93,6 +93,19 @@ bloques siguen a la voz, no a los cortes. Desde la primera tarjeta nunca hay un 
 - En los cuadros 2–3 de la fuga fuerte el cartel apenas se ve y en el cuadro 8 ya está limpio.
 - Ningún plano del cuerpo dura menos de 12 cuadros ni más de 94; no más de 1 de cada 4 lleva empuje.
 - Compara con la referencia: `npx hyperframes measure energy REF.mp4 TUYO.mp4` (objetivo r ≥ 0.75, mean_ratio 0.8–1.25).
+
+## Formatos: 16:9 y 9:16
+- **Cómo pedirlo:** `python3 build_edl.py` → `edl.json` y `edl_ailab.json` (1080×1920, lo medido);
+  `python3 build_edl.py --formato 16:9` → `edl_169.json` y `edl_ailab_169.json` (1920×1080). A mano: `"w"`/`"h"`.
+- **Texto** (`rd_titulo`, `rd_subtitulos`): los `tam` no cambian; fuera de vertical se miden con lado corto × 16/9, así
+  que en 1920×1080 dan los mismos píxeles que en 1080×1920 (serif 52 px, grande 120 px, subtítulo 42 px).
+  El subtítulo baja de y 0.74 a **y 0.84** si no le pones `y`.
+- **Tarjeta «DÍA N»:** `ancho` y `paso` de la retícula se multiplican por el lado corto (no por el ancho) y el centro
+  sube a y 0.45: el texto llega a 832 px de ancho × ~680 de alto y deja libre el subtítulo.
+- **Tarjeta del cartel:** el cartel 2:3 se ajusta al ALTO (llega al 70 % al final del empuje; `"alto"` lo cambia) y se
+  centra en y 0.41, con el subtítulo debajo en vez de encima del cartel.
+- **Planos de película:** en 16:9 el material apaisado entra completo: `cam.x` a 0 (lo hace `a_169`); en 9:16 sigue
+  siendo el reencuadre lateral. Títulos del gancho en y 0.46 y CTA en y 0.36.
 
 ## Versión AI Lab School
 `build_edl.py` genera también `edl_ailab.json` (vertical 9:16) con estos cambios:

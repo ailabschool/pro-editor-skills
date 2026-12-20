@@ -68,7 +68,7 @@ Variante B: 0 s manos + tarjeta + título de serie → 5 s loop. Variante C: 8 s
 
 ## Parámetros
 
-- **Formato:** 1080×1920, 30 fps, sin cortes en A (la figura no se mueve; la cámara tampoco).
+- **Formato:** 1080×1920 (o 1920×1080 con `--formato 16:9`), 30 fps, sin cortes en A (la figura no se mueve; la cámara tampoco).
 - **Figura:** caja `[0.13, 0.20, 0.74, 0.52]` (centro del cuadro, deja arriba la cabecera y abajo la frase); perfil procedural mirando a la derecha y 8° hacia arriba, o tu PNG (`"silueta": {"tipo":"png","archivo":…}`: alfa o negro sobre blanco).
 - **Tinta de letras:** Anonymous Pro Bold (monoespaciada, OFL), 1.25–1.65 % de la altura (≈ 1 100–1 200 letras), MAYÚSCULAS, separador « · », interlineado 1.06. Brillo por letra = luz de borde (de arriba a la derecha) + luminancia de la nebulosa; titileo ±22 %.
 - **Nebulosa:** fondo `#07061A`, nubes `#3B2A8C` y `#B5487F`, filamentos `#5FB3E8`; 900 estrellas, 7 % con destello en cruz; deriva 6 px/s. La figura oscurece la nebulosa 55 % detrás de las letras y lleva halo `#6B5BD6`.
@@ -104,7 +104,7 @@ plantillas/figura_palabras.py   variante A: silueta + letras-tinta + nebulosa + 
 plantillas/serie.json           lo FIJO de la serie (no se toca)
 plantillas/nuevo_episodio.py    arma episodio_NNN.json desde serie.json + frase; lleva serie.csv; impide repetir frases
 plantillas/episodio_ejemplo.json episodio armado (el de la prueba)
-plantillas/titulo_serie.py      variantes B/D/E: firma de serie sobre un clip grabado (recorte 9:16, loudnorm, sin metadatos)
+plantillas/titulo_serie.py      variantes B/D/E: firma de serie sobre un clip grabado (recorte 9:16 o 16:9, loudnorm, sin metadatos)
 plantillas/poema_borrado.py     variante C: poema de borrado posicional → PNG 4:5 y MP4 de 8 s
 scripts/musica.py               pad + piano + motivo de 4 notas + efectos (lee "audio")
 scripts/render.sh               episodio → video + audio + loudnorm 2 pasadas + entrega sin metadatos + QA
@@ -125,6 +125,27 @@ En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está 
 python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
 ```
 
+## Formatos: 9:16 y 16:9
+
+Por defecto 1080×1920. Horizontal 1920×1080:
+
+```bash
+python3 plantillas/figura_palabras.py episodio.json v.mp4 --formato 16:9 [--cuadro 7 c.jpg]
+FORMATO=16:9 sh scripts/render.sh episodio.json final.mp4          # render completo + QA con esa resolución
+python3 plantillas/nuevo_episodio.py serie.json --frase "…" --clave "…" --formato 16:9   # queda en el episodio
+python3 plantillas/titulo_serie.py clip.mp4 out.mp4 --linea1 "…" --linea2 "…" --formato 16:9
+python3 plantillas/poema_borrado.py poema.json poema.png --video poema.mp4 --formato 16:9
+```
+o en el JSON: `"W": 1920, "H": 1080` o `"formato": "16:9"`. Si la serie es horizontal, ponlo en `serie.json` para que todos los episodios salgan iguales.
+
+Qué cambia en horizontal:
+- **Figura de palabras:** pasa de «figura arriba, frase debajo» a **figura a la izquierda y frase a la derecha**: caja `[0.12, 0.13, 0.33, 0.74]`, `x_frase` 0.70, `y_frase` 0.40, velo oscuro detrás de la columna de la frase. La letra de la figura se ajusta para dar las mismas ~38 filas. `"horizontal": {"silueta": {...}, "x_frase": ..., "y_frase": ...}` cambia esos valores.
+- **Cabecera, pie y tarjetas:** misma letra que en vertical (se miden contra el lado corto × 16/9); la tarjeta se encoge si no cabe en su columna.
+- **`titulo_serie.py`:** recorta el clip a 1920×1080, título a `y` 0.38 y el evento a 0.60.
+- **`poema_borrado.py`:** la lámina 4:5 entra completa y centrada (864×1080) sobre su mismo fondo.
+
+En vertical, lo que deba leerse va entre 13 % y 76 % del alto. La cabecera (`y` 0.06), la frase (`y_frase` 0.785) y el usuario (0.865) del ejemplo siguen a la referencia y quedan bajo la interfaz de Reels: muévelos si hace falta.
+
 ## Lista de verificación final
 
 - [ ] Cabecera con nombre de serie y número legible en el cuadro 0; número correcto según `serie.csv`.
@@ -133,7 +154,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 - [ ] Remate dorado entra 0.2 s antes de la revelación; las tarjetas no se pisan con la cabecera ni con el pie.
 - [ ] Motivo sonoro idéntico al de los episodios anteriores (mismas notas, mismo volumen).
 - [ ] Frase propia, ≤ 12 palabras, no repetida (lo verifica `nuevo_episodio.py`).
-- [ ] `qa.py` en verde: 1080×1920, 30 fps, H.264 + AAC, −14 ±1 LUFS, pico ≤ −1 dBTP, sin metadatos.
+- [ ] `qa.py` en verde: 1080×1920 (o 1920×1080), 30 fps, H.264 + AAC, −14 ±1 LUFS, pico ≤ −1 dBTP, sin metadatos.
 - [ ] Variantes B/D: permiso de las personas que salen; sin logos ni música de terceros sin licencia.
 
 ## Errores conocidos (vistos en la prueba)

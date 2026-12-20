@@ -1,6 +1,6 @@
 ---
 name: montaje-biografia-texto-grande
-description: Úsala para editar por código una mini-biografía 16:9 con texto sans negrita enorme y apretado: palabras gigantes sobre plano azul, texto detrás del sujeto, fotos en marco sobre negro, flecha con nombre, bloques gris→blanco, barra de carga retro, sitio web antiguo, cursor y cierre negro.
+description: Úsala para editar por código una mini-biografía (16:9 o 9:16) con texto sans negrita enorme y apretado: palabras gigantes sobre plano azul, texto detrás del sujeto, fotos en marco sobre negro, flecha con nombre, bloques gris→blanco, barra de carga retro, sitio web antiguo, cursor y cierre negro.
 ---
 
 # Montaje «biografía con texto grande»
@@ -79,8 +79,7 @@ Todo plano lleva `"look":"none"` y `"finish":LIMPIO` (si no, el motor aplica `te
   (`"resalta"`), logotipo y botón naranjas, barra de carga naranja.
 - **Título en pantalla solo en el gancho** (la palabra/cifra gigante); después, solo bloques y etiquetas.
 - **Sin zooms repetidos:** el empuje lento queda solo en el logotipo; fotos y marcos estáticos, cortes secos.
-- En vertical 9:16: marcos 0.84 × 0.42 centrados en y 0.40, bloques debajo del marco (x 0.08, em 0.050–0.058 del alto),
-  palabra gigante con alto 0.20 del alto y cifra limitada a 0.85 del ancho.
+- En vertical 9:16: `python3 build_edl.py --ailab --formato 9:16` (ver «Formatos: 16:9 y 9:16»).
 - **Cierre:** `bt_cierre` con «¿Quieres aprender IA desde cero?» y, por corte, «Comenta APRENDER y síguenos» en naranja.
 
 ## Limitaciones conocidas
@@ -88,3 +87,17 @@ Todo plano lleva `"look":"none"` y `"finish":LIMPIO` (si no, el motor aplica `te
 - El archivo del ejemplo es B/N teñido en cálido (640×480); con fotos a color pon `look_foto` en `none`.
 - Sitios, cielo y logotipo son ilustración por código (CASI en paridad con las capturas reales del original).
 - La flecha del original aparece casi de golpe; `trazo` mayor que 2 es una variante, no lo medido.
+
+## Formatos: 16:9 y 9:16
+
+- `python3 build_edl.py [--ailab]` → `edl.json` / `edl_ailab.json` (1920×1080, lo medido). `python3 build_edl.py [--ailab] --formato 9:16` → `edl_916.json` / `edl_ailab_916.json` (1080×1920). En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`.
+- **Los tamaños no se cambian.** `size`, `alto`, `paso`, grosores y radios son fracción del alto en 16:9 y del LADO CORTO en 9:16 y 1:1: un bloque `size` 0.092 mide 99 px de em en los dos. Las posiciones (`x`, `y`, `caja`, `de`, `a`) siguen siendo fracción del cuadro y sí se rehacen.
+- Fuera de 16:9 el plugin protege solo: la palabra gigante se reduce entera (no se condensa) hasta 0.85 del ancho (≈ 0.20 del alto para una cifra de 4 dígitos) y nunca sale del área segura; bloques, texto detrás del sujeto, cierre y botón se reducen si un renglón no cabe (borde derecho en x 0.93).
+- **Composición 9:16 del ejemplo** (función `F(horizontal, vertical)` de `build_edl.py`):
+  - fotos en marco apaisado arriba, `caja` [0.08, 0.15, 0.84, 0.42]; el bloque va DEBAJO del marco (x 0.08, y 0.635), no encima; la foto que desliza entra con `dx` −0.95;
+  - texto detrás del sujeto con `caja` a pantalla [0, 0, 1, 1], x 0.07, y0 0.30 (tres renglones de ≈ 270 px de em);
+  - flecha + nombre: `de` [0.30, 0.50] → `a` [0.45, 0.40]; flecha + número bajo el marco: `de` [0.30, 0.665] → `a` [0.47, 0.545], número en (0.25, 0.725);
+  - barra de carga de 0.10 a 0.90 del ancho centrada en y 0.45 (`"y"` la mueve), misma celda de 24 px;
+  - sitios en ventana: [0.12, 0.16, 0.76, 0.56] y [0.06, 0.20, 0.88, 0.44]; bloques sobre plano oscuro en x 0.08, y 0.36 / 0.60;
+  - logotipo `alto` 0.72 en y 0.54 con la cifra ARRIBA (y 0.185), ya no encima del logotipo; botón apaisado [0.09, 0.385, 0.91, 0.512] con el cursor llegando a (0.50, 0.455).
+- Todo el texto queda entre y 0.13 y 0.76 (área segura de Reels); la palabra gigante va centrada en y 0.50.

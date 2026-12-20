@@ -1,6 +1,6 @@
 ---
 name: montaje-cabeza-parlante-cortes
-description: Úsala para editar por código un video-ensayo de cabeza parlante con cortes de apoyo cada 1–3 s (grabados, pinturas, mapas, páginas, artículo web, chat, celular), subtítulo de 1–3 palabras que cambia de lugar, palabra roja o cursiva y texto detrás de la persona.
+description: Úsala para editar por código un video-ensayo de cabeza parlante con cortes de apoyo cada 1–3 s (grabados, pinturas, mapas, páginas, artículo web, chat, celular), subtítulo de 1–3 palabras que cambia de lugar, palabra roja o cursiva y texto detrás de la persona; en 16:9, 9:16 o el 4:3 de la referencia.
 ---
 
 # Montaje «cabeza parlante con cortes de apoyo» (video-ensayo)
@@ -55,6 +55,15 @@ Todo plano lleva `"look":"none"` (si no, el motor aplica `teal`).
    `nice python3 ../../kit/proedit.py edl.json out.mp4` (~3 min para 26 s en 2 núcleos).
 5. Material: solo dominio público (Met Open Access API v1.1, archive.org Prelinger/NASA) o dibujado por código. Anota todo en `CREDITS.md`.
    Pantallas (artículo, chat, celular) siempre dibujadas con textos propios: nunca capturas reales, logos ni noticieros.
+
+## Formatos: 16:9 y 9:16
+- Cómo pedirlo: `python3 build_edl.py --formato 16:9` → `edl_169.json` (1920×1080); `--formato 9:16` → `edl_916.json` (1080×1920); sin argumento, el 4:3 medido (`edl.json`, 1440×1080). En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`, y **`"adapta": true` en cada gráfico `cc_*`**.
+- `"adapta": true` (lo pone `build_edl.py` en los dos formatos nuevos) hace que `cc_texto`, `cc_libros` y `cc_flecha` midan en vertical fracción de 1.15 × ancho (subtítulo 0.084 → 104 px) y que ningún texto pase de 0.94 del ancho ni se salga del cuadro (se reduce y se recorre solo; `"libre": true` en el elemento lo evita). Sin la clave los gráficos miden fracción del alto, como siempre: los EDL ya calibrados a mano no cambian.
+- `cc_papel`: una caja sin alto (`[cx, cy, w, null]`) mide sobre alto × 4/3 en 16:9 y sobre el ancho en 9:16; con alto conserva la proporción que tenía en 4:3 (el mapa 0.50×0.90 queda de 972×1313 en vertical) y los pines la siguen. A cuadro completo (1×1) recorta en vez de estirar.
+- `cc_articulo` en vertical dibuja la página «móvil»: título en dos renglones, tarjeta con imagen a todo el ancho, un hueco en blanco para el rótulo (`"hueco": 170`) y el texto debajo; la vista se centra sola en la tarjeta o en la frase resaltada (`"vista": [x, y, zoom]`, `"vista_y": 0.40`).
+- `cc_chat` en vertical deja el registro como franja a la izquierda y el chat ocupa el ancho. `cc_alambre` conserva su proporción 4:3 girada. `cc_negativo_numero` reduce el número para caber en el ancho. `cc_telefono` (con `adapta`) no pasa de ~media pantalla de ancho.
+- Composición del 9:16 de ejemplo (`F(nativo, vertical)` en `build_edl.py`): lo que iba lado a lado se apila — retrato arriba (`[.5, .32, .6]`) y las 4 palabras debajo alineadas a la izquierda en x 0.20 (y 0.585–0.75); «100 alumnos» en x 0.22; «2.000.000» girado en x 0.93; «el / Aprendizaje» en dos renglones centrados; todo el texto entre 0.19 y 0.76 del alto (área segura).
+- En 16:9, `build_edl.py` cierra hacia el centro (× 0.75) las x de los planos de papel para conservar la distancia medida entre imagen, texto y flecha; el resto de los planos llena el ancho tal cual.
 
 ## QA
 - `npx hyperframes measure cuts` del resultado: planos de 0.25–2 s, media ≈ 0.9 s; ningún corte con transición.

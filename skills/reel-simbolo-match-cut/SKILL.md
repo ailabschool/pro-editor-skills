@@ -50,7 +50,7 @@ Se combinan: la prueba de la skill encadena A → B → C → logotipo en 12.5 s
 Variantes: 7–9 s (solo A o B + logotipo); 20–30 s (D, collage, con frase palabra por palabra en tiempos de 0.67 s).
 
 ## Parámetros
-- **Formato:** 1080×1920, 30 fps (24 fps si el material es cinematográfico). `marco.tipo = "banda"` con `aspecto` 1.5 para el look de las referencias (3:2 con barras negras).
+- **Formato:** 1080×1920 o 1920×1080 (`--formato 16:9`), 30 fps (24 fps si el material es cinematográfico). `marco.tipo = "banda"` con `aspecto` 1.5 para el look de las referencias (3:2 con barras negras).
 - **Ancla:** `cx 0.5`, `cy 0.45–0.50`, `tam 0.55–0.65` del ancho (diámetro del símbolo). Línea: altura `cy` y ángulo 0°, grosor 0.6–1.5 % del alto.
 - **Duración de plano:** ráfaga 3–5 cuadros (`"4f"`), bisagra 12–16 cuadros, plano lento 3–5 s, logotipo 3–4 s. Varía 3/4/5 cuadros para que no sea mecánico.
 - **Color:** el símbolo es el único elemento muy saturado (rojo `#C8141E` en el hilo) o el único claro sobre oscuro; el resto con saturación media.
@@ -113,13 +113,31 @@ En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está 
 python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
 ```
 
+## Formatos: 9:16 y 16:9
+
+Por defecto 1080×1920. Horizontal 1920×1080:
+
+```bash
+python3 plantillas/simbolo.py proyecto.json --formato 16:9 [--preview 0.33 | --frame 3.2 | --hoja]
+FORMATO=16:9 bash scripts/render.sh carpeta/proyecto.json            # hoja + render + música + QA
+```
+o en el JSON: `"salida": {"ancho": 1920, "alto": 1080}` o `"salida": {"formato": "16:9"}`.
+
+Qué cambia en horizontal:
+- **Símbolo:** sigue en el ancla (centro); `ancla.tam` es fracción del lado corto (0.62 → 670 px en ambos formatos).
+- **Textos a los costados:** los que en vertical iban arriba del símbolo pasan a la columna izquierda (un poco arriba del ancla) y los de abajo, a la derecha (un poco abajo); conservan su separación y se encogen si no caben en la columna. Un texto con `x` propia o con `"horizontal": {"x": ..., "y": ..., "tam": ...}` se queda donde diga; `"salida": {"textos_a_los_lados": false}` lo apaga.
+- **Relleno:** con material vertical el reflejo duplicaría el símbolo, así que los costados se llenan con el borde de la imagen extendido y desenfocado. Lo mejor sigue siendo material horizontal con margen.
+- **Marco `banda`:** si la banda (3:2) no cabe a lo ancho, queda centrada con barras a los lados.
+
+`qa.py` acepta 1080×1920 y 1920×1080 (`--res` para otra). En vertical, texto entre 13 % y 76 % del alto.
+
 ## Lista de verificación final
 - [ ] `hoja_alineacion.jpg`: en todos los planos el círculo verde del ancla coincide con el símbolo (si uno falla, corrige el método o escribe `alineacion.json`).
 - [ ] La línea del hilo no salta más de ±1 % de alto entre planos; ningún plano tiene el hilo cortado o fuera del ancla.
 - [ ] El match final: misma silueta, mismo centro, mismo tamaño (revisa el cuadro anterior y el siguiente al corte, superpuestos al 50 %).
 - [ ] Ningún borde reflejado visible en planos de más de 6 cuadros (en ráfagas de 4 cuadros se tolera).
 - [ ] Texto fuera del símbolo y legible en el cuadro 0.
-- [ ] Música entra/acentúa en el match; `qa.py` en verde (1080×1920, 30 fps, −14 ±1 LUFS, TP ≤ −1, sin metadatos); mira `cuadricula.jpg`.
+- [ ] Música entra/acentúa en el match; `qa.py` en verde (1080×1920 o 1920×1080, 30 fps, −14 ±1 LUFS, TP ≤ −1, sin metadatos); mira `cuadricula.jpg`.
 
 ## Errores conocidos (y su arreglo)
 - **Hough elige el círculo equivocado** (borde de la taza en vez del café, o uno gigante fantasma): por defecto se toma el de más votos; acota `r_min/r_max` y usa `concentrico`. Si el hilo rodea el borde, la toma se confunde: usa `igual_que` con la toma limpia (pasó en la prueba).

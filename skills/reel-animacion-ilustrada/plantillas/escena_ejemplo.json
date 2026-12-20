@@ -186,6 +186,9 @@
    "t1": 15.0,
    "tam": 0.046,
    "y": 0.135,
+   "horizontal": {
+    "y": 0.174
+   },
    "color": "#FFE9A8",
    "hervor": 0,
    "color_brillo": "#FFB45E",

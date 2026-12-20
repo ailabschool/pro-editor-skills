@@ -1,6 +1,6 @@
 ---
 name: montaje-collage-papel
-description: Úsala para editar por código un video estilo «collage sobre papel»: fondo crema con motas, fotos y videos en marcos que cambian por corte, palabra por palabra en sans negrita, letra a mano, garabatos y manchas a 12 fps, recortes rasgados, personajes de papel y frases apiladas.
+description: Úsala para editar por código un video estilo «collage sobre papel»: fondo crema con motas, fotos y videos en marcos que cambian por corte, palabra por palabra en sans negrita, letra a mano, garabatos y manchas a 12 fps, recortes rasgados, personajes de papel y frases apiladas; en 1:1, 16:9 o 9:16.
 ---
 
 # Montaje «collage sobre papel» (referencia: reel DfsWa0dpXb5)
@@ -55,6 +55,14 @@ Acabado global casi nulo: `"finish":{"vignette":0,"grain":0.012,"bloom":0,"soft"
 4. Copia `scripts/examples/collage_papel/build_edl.py` y edita las capas. Ejecuta:
    `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 8` y luego
    `python3 ../../kit/proedit.py edl.json salida.mp4`.
+
+## Formatos: 16:9 y 9:16
+- Cómo pedirlo: `python3 build_edl.py --formato 16:9` → `edl_169.json` (1920×1080); `--formato 9:16` → `edl_916.json` (1080×1920); sin argumento, el 1:1 medido (`edl.json`). En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`. Las medidas de las capas son las MISMAS en los tres.
+- El plugin compone las capas sobre un **lienzo** centrado, no sobre el cuadro entero: en 16:9 mide 1.5 × alto (1620×1080) y en 9:16 mide ancho × 1.35 ancho (1080×1458, centrado a 0.48 del alto). `x`, `y`, `w`, `h` de marcos, textos, vaso, recortes y panel de fieltro son fracción de ese lienzo, así los marcos conservan una proporción cercana a la medida (horizontal 0.90×0.72 → 1458×778 en 16:9 y 972×1050 en 9:16) y las palabras sueltas siguen pegadas a su marco.
+- Los textos (sans y a mano), garabatos, vaso y recortes miden fracción del **lado corto**: igual de grandes en los tres formatos; si una línea no cabe en el ancho se reduce sola.
+- Planos con `personaje` o `arbustos`: en 9:16 el lienzo se ancla ABAJO (brotan del borde inferior); se puede forzar con `"ancla": "abajo"` en el plano. En 16:9 los arbustos pasan de 9 a 16 para cubrir el ancho y los brazos del personaje «claqueta» se alargan hasta salir del cuadro.
+- Ajustes por plano: `"lienzo": 1.5` (factor del lienzo) y `"centro_y": 0.48` (centro del lienzo en vertical). El papel, las motas y un `fondo` de foto llenan siempre el cuadro completo.
+- En 9:16 el lienzo va de 0.10 a 0.86 del alto y los subtítulos se miden cerca de su centro, dentro del área segura; no pongas texto importante por debajo de `y` 0.85 del lienzo.
 
 ## QA
 - Hoja de contacto cada 8 cuadros: ningún texto blanco sobre papel (no se lee), ningún texto negro sobre foto oscura.

@@ -1,6 +1,6 @@
 ---
 name: ojo-pez-texto-curvo
-description: Úsala para editar por código el efecto «ojo de pez con texto curvo», con un plano que se abomba de tarjeta a disco con viñeta y aro de luz, palabras en arco sobre el borde (blancas con una clave de color) que entran una por una, fichas 1·2·3 sobre bokeh, gancho cómic y subtítulo de una palabra.
+description: Úsala para editar por código el efecto «ojo de pez con texto curvo», con un plano que se abomba de tarjeta a disco con viñeta y aro de luz, palabras en arco sobre el borde (blancas con una clave de color) que entran una por una, fichas 1·2·3 sobre bokeh, gancho cómic y subtítulo de una palabra; en 16:9, 9:16 o el 4:3 del original.
 ---
 
 # Ojo de pez con texto curvo
@@ -19,7 +19,7 @@ borde del disco**, palabra por palabra, blanco con resplandor y una sola palabra
 |---|---|
 | Motor de edición | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
 | Plugin | `scripts/kit/fx/fe_ojo_pez_texto_curvo.py` (la cabecera documenta todas las claves) |
-| Ejemplo 4:3 fiel y 9:16 AI Lab School | `scripts/examples/ojo_pez/build_edl.py` |
+| Ejemplo 4:3 fiel, 16:9, 9:16 y AI Lab School (9:16 y 16:9) | `scripts/examples/ojo_pez/build_edl.py` |
 | Mattes de persona | `scripts/examples/ojo_pez/hacer_mattes.py` (MediaPipe; modelo en `scripts/models/`) |
 | Mediciones y fichas por escena | `references/analisis.md`, `references/escenas.md` |
 
@@ -88,6 +88,28 @@ escenas va en `"camara"`, no en `"cam"`. Pon siempre `"look": "none"` y el `fini
 4. **Estructura** (la del original): gancho cómic → título en el disco → «hay N formas» con fichas → por cada forma, plano
    de ficha activa (26–29 cuadros) + lente con su texto → persona a cámara con arcos → demostración en pantalla → cierre.
 5. Copia `build_edl.py`, cambia textos, `src` y cuadros. Revisa con `--previa` y stills antes del render final.
+
+## Formatos: 16:9 y 9:16
+
+`--formato` elige la composición (`4:3` nativo por defecto, `16:9`, `9:16`) y `--vertical` (o `--ailab`) la marca AI Lab School:
+
+```bash
+python3 build_edl.py                              # original 4:3 (1440×1080) -> edl.json
+python3 build_edl.py --formato 16:9               # original 1920×1080       -> edl_169.json
+python3 build_edl.py --formato 9:16               # original 1080×1920       -> edl_916.json
+python3 build_edl.py --vertical                   # AI Lab School 9:16        -> edl_vertical.json
+python3 build_edl.py --vertical --formato 16:9    # AI Lab School 16:9        -> edl_ailab_169.json
+```
+
+En un EDL a mano pon `"w"`/`"h"` (o `"formato"`) y coloca con estas medidas (tamaños en U = lado corto; `x` en fracción del ancho):
+
+- **16:9**: el disco y las fichas siguen midiendo en U, así que lo que los rodea se acerca al centro: `x' = .5 + (x − .5)·.75`
+  para los bloques apilados junto al disco. Tarjeta que se abomba con `cy: .50` y disco final `.88 × .68` U (en 4:3 `.48` y
+  `.88 × .72`) para que el arco de arriba (`radio: 1.09`) no toque el borde. El látigo de «3 formas» y el paso entre fichas se
+  calculan con el `W`/`H` reales (`build_edl.py` lo hace); un EDL 4:3 estirado a 16:9 deja las fichas corridas.
+- **9:16**: disco centrado arriba (`cx: .5, cy: .42`, `.86 × .78` U), figura del gancho más chica (`alto: .60`), miniaturas
+  en dos filas arriba, textos del gancho entre y .30 y .64, bloque de «3 formas» con `"sale": 64`, interfaz con
+  `zoom` 1.35→1.0 (en horizontal 3.2→1.7) y subtítulo en `sub_y: .60`.
 
 ## QA
 

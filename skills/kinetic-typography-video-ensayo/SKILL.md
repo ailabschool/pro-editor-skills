@@ -1,6 +1,6 @@
 ---
 name: kinetic-typography-video-ensayo
-description: Úsala para editar por código un video-ensayo de noticias con tipografía cinética sobre negro y sobre metraje (palabra por golpe, filas de palabras, cifras gigantes, texto detrás de la persona, video dentro de letras, texto circular, titulares, terminal, falla digital, gráfica, paneles con HUD).
+description: Úsala para editar por código un video-ensayo de noticias con tipografía cinética sobre negro y sobre metraje (palabra por golpe, filas de palabras, cifras gigantes, texto detrás de la persona, video dentro de letras, texto circular, titulares, terminal, falla digital, gráfica, paneles con HUD), en 16:9 o 9:16.
 ---
 
 # Tipografía cinética de video-ensayo
@@ -76,6 +76,21 @@ Detalle de cada técnica con sus tiempos: `references/escenas.md`. Mediciones y 
 - Un solo negativo por plano, de 1 cuadro (4 como máximo).
 - Sin marcas, logotipos reales ni personajes con derechos en el metraje (revisa letreros dentro de los clips de archivo).
 - Texto circular: la palabra mayor puede salirse del cuadro, las demás no.
+
+## Formatos: 16:9 y 9:16
+
+El estilo se midió en 16:9 (1920×1080); el plugin rehace cada composición en vertical 9:16 (1080×1920).
+
+- **Cómo pedirlo**: `python3 build_edl.py --formato 9:16` (o con `--ailab`) escribe `edl_916.json` / `edl_ailab_916.json`; sin argumento escribe el 16:9 de siempre. En un EDL propio: `"w": 1080, "h": 1920` o `"formato": "9:16"`.
+- **Tamaños**: en 16:9 `size` y `cap` son fracción del alto; en vertical se miden contra el **lado corto** (1080): mismos píxeles. Para celular sube las filas sueltas ×1.3 (0.062 → 0.08) y el logotipo ×1.4.
+- **`kt_fila`**: la fila que no cabe a lo ancho se reparte sola en renglones parejos (paso 1.28 × letra), centrados en `y` (hacia arriba si `y` > 0.7). **`kt_cifra`** se ajusta a `ancho` y sus palabras chicas se pegan a la cifra ya reducida. **`kt_bajo`**: da `x` nuevas; si se enciman la letra baja hasta 0.6. **`kt_codigo`** cabe en 0.88 del ancho.
+- **`kt_paneles`**: los paneles se **apilan** a todo el ancho (x 0.045–0.955, y 0.10–0.68; claves `y0_v`, `y1_v`) y el que entra sube desde abajo. La fila inferior va en `y` 0.745; la cifra, centrada en su panel (`x` 0.5).
+- **`kt_iconos`**: retícula 6×3 → 4×5 (`cols`, `rows`, `celda` 1.25 = alto/ancho de celda); ocupa 0.8 del ancho y al dispersarse llega igual de lejos. **`kt_grafica`**: comprime `y` a la franja central (0.2 + y × 0.42) y baja la palabra a `y` 0.69.
+- **`kt_detras`**: las palabras gigantes se reducen para caber desde su `x` hasta el 96 %; ponlas una arriba y otra debajo (y 0.27 y 0.42), no lado a lado, y rehaz las claves de `caja`.
+- **`kt_resalte`**: la palabra clave se ajusta al 84 % del ancho y la etiqueta pasa encima de ella. **`kt_texto_video`**: las letras llenan el ancho y se estiran a lo alto como mucho 2× (`estira_v`).
+- **`kt_titular`**: la tarjeta conserva su proporción y se ajusta por ancho; usa escalas 0.56 (lejos) a 1.0–1.1 (cerca) con `escala_v` 1, o deja las de 16:9 (el plugin las multiplica por 0.5). **`kt_circular`**: `escala` 1.7 → 1.2.
+- **`kt_estela`**, **`kt_barra`**, **`kt_logo`**: pasos y anchos siguen al lado corto; los datos del logotipo bajan a dos columnas si no caben a los lados.
+- Texto principal entre y 0.13 y 0.76 (área segura de Reels/TikTok/Shorts).
 
 ## Versión AI Lab School
 

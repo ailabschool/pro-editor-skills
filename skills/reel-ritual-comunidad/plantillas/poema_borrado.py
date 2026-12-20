@@ -14,7 +14,8 @@ poema.json:
  "fuente": "CormorantGaramond.ttf", "tam": 0.036}
 Cada grupo de letras sin espacios se busca entero en la base (de izquierda a derecha); las letras sueltas
 se buscan una a una. Cada carácter se dibuja en la x exacta que tenía en la base.
-El lienzo por defecto es 4:5 (1080×1350); con --video se centra en 1080×1920 sobre el mismo fondo.
+El lienzo por defecto es 4:5 (1080×1350); con --video se centra en 1080×1920 sobre el mismo fondo
+(o en 1920×1080 con --formato 16:9: la lámina entra completa, sin recortar).
 """
 import argparse, json, os, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont
@@ -88,14 +89,17 @@ def main():
     ap.add_argument("poema"); ap.add_argument("salida")
     ap.add_argument("--video", default=""); ap.add_argument("--dur", type=float, default=8.0)
     ap.add_argument("--musica", default="")
+    ap.add_argument("--formato", default="9:16", help="lienzo del video: 9:16 (por defecto) | 16:9 | 1:1 | 4:5")
     a = ap.parse_args()
+    VW, VH = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}[a.formato]
     p = json.load(open(a.poema))
     im = render(p)
     im.save(a.salida)
     if a.video:
-        lienzo = Image.new("RGB", (1080, 1920), p.get("fondo", "#FBFAF7"))
-        im2 = im.resize((1080, int(im.height * 1080 / im.width)))
-        lienzo.paste(im2, (0, (1920 - im2.height) // 2))
+        lienzo = Image.new("RGB", (VW, VH), p.get("fondo", "#FBFAF7"))
+        s = min(VW / im.width, VH / im.height)   # la lámina entra completa
+        im2 = im.resize((int(im.width * s), int(im.height * s)))
+        lienzo.paste(im2, ((VW - im2.width) // 2, (VH - im2.height) // 2))
         tmp = tempfile.mkdtemp(); png = os.path.join(tmp, "p.png"); lienzo.save(png)
         if a.musica:
             aud = ["-i", a.musica]; af = ["-af", "loudnorm=I=-14:TP=-1:LRA=11,aresample=48000", "-c:a", "aac", "-b:a", "192k"]

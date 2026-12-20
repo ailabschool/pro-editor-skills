@@ -26,7 +26,7 @@ los acentos (la palabra con tilde baja 14 px). `"estilo": "original"` ya da la v
 | Plugin | `scripts/kit/fx/pd_palabra_detras.py`: GFX/POST `pd_palabra`, escena `pd_plano` |
 | Tipografía del reel | `scripts/kit/fonts/pd/OverusedGrotesk-VF.ttf` (OFL 1.1, `OverusedGrotesk-OFL.txt`) |
 | Modelo de recorte | `scripts/models/selfie_segmenter.tflite` (si falta se baja solo) |
-| Ejemplo (fiel 16:9 y AI Lab 9:16) | `scripts/examples/palabra_detras/build_edl.py` |
+| Ejemplo (fiel y AI Lab, cada uno en 16:9 y 9:16) | `scripts/examples/palabra_detras/build_edl.py` |
 | Mediciones y fichas | `references/analisis.md`, `references/escenas.md`, `references/tiempos_palabras.txt` |
 
 ```bash
@@ -95,6 +95,29 @@ original no tiene) y deja que las pausas largas queden sin texto.
    ensucie; un gfx global `pd_palabra` de `start` 0 y `dur` = total.
 4. `--still` en 3 cuadros: palabra sobre fondo oscuro, palabra sobre el sujeto, palabra más larga. Luego render.
 
+## Formatos: 16:9 y 9:16
+
+`pd_palabra` y `pd_plano` leen el formato del cuadro: basta poner `"w"`/`"h"` (o `"formato": "9:16"`) en el EDL. Los
+dos estilos del ejemplo existen en los dos formatos:
+
+```bash
+python3 build_edl.py                        # fiel 16:9          -> edl.json
+python3 build_edl.py --formato 9:16         # fiel 9:16          -> edl_916.json
+python3 build_edl.py ailab                  # AI Lab 9:16        -> edl_ailab.json
+python3 build_edl.py ailab --formato 16:9   # AI Lab 16:9        -> edl_ailab_169.json
+```
+
+| | 16:9 (1920×1080) | 9:16 (1080×1920) |
+|---|---|---|
+| `original` | alto 0.116 H (125 px), centro y 0.483, ancho máx. 0.94 W | alto 0.052 H (100 px), centro y 0.45, ancho máx. **0.86 W** |
+| `ailab` | alto 0.105 H, centro y 0.47, ancho máx. 0.90 W | alto 0.058 H, centro y 0.30 (cabeza), ancho máx. 0.86 W |
+
+- En 9:16 el ancho máximo es 0.86 W (área segura de Reels: 0.07–0.93): una palabra larga («TRANSFORMANDO») se reduce
+  entera y ya no toca los bordes. En 4:5 la letra mide lo mismo que en 9:16 (0.0925 del ancho); en 1:1 usa la regla 16:9.
+- Lo único que cambia el ejemplo entre formatos es el encuadre de los planos: en 9:16 `cam` sin zoom (el recorte ya
+  acerca al sujeto y lo deja al centro, a la altura de la palabra); en 16:9, los `cam` del original.
+- Cualquier valor (`alto`, `y`, `ancho_max`) puesto en el gfx manda sobre el del formato.
+
 ## Control de calidad
 
 - [ ] La palabra cambia en el cuadro en que empieza la palabra hablada (±1 cuadro) y desaparece en las pausas.
@@ -102,7 +125,7 @@ original no tiene) y deja que las pausas largas queden sin texto.
 - [ ] Sobre negro: banda clara arriba, filo brillante abajo, bisel oscuro abajo/derecha; pocas marcas, sin vetas que se vean de lejos.
 - [ ] Sobre el sujeto claro la palabra se oscurece (fiel) o queda detrás (AI Lab), pero siempre se lee.
 - [ ] Sin fundidos, sin zoom, sin sombra; la palabra no se mueve con la cámara.
-- [ ] Ninguna palabra pasa de 0.94 W (16:9) / 0.86–0.9 W (9:16).
+- [ ] Ninguna palabra pasa de 0.94 W (16:9) / 0.86 W (9:16).
 - [ ] Medir con HyperFrames contra la referencia: `measure cuts` (mismos cortes), `measure energy` (lag 0),
       `measure look --compare` sobre la banda del texto (`crop=W:0.28H:0:0.36H`) → `same_look: true`.
 

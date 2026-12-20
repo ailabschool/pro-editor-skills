@@ -112,6 +112,22 @@ Sin `frases`, la capa corta sola cada 4 palabras o en pausas de más de 0.35 s.
 - Logos y nombres inventados; nada de marcas reales ni de las personas del original.
 - Paridad con HyperFrames: `measure look REF --compare TUYO` (luma 0.98) y `measure energy` (r 0.76, lag 0).
 
+## Formatos: 16:9 y 9:16
+- **Cómo pedirlo:** `python3 build_edl.py` → `edl.json` (9:16, el medido); `python3 build_edl.py --formato 16:9` → `edl_169.json`.
+  Marca: `build_edl_ailab.py` (9:16) y `build_edl_ailab.py 169` (16:9). `render.py` toma el tamaño del EDL (`"w"`/`"h"`).
+- **Tamaños:** las medidas son fracción del ALTO de un 9:16. En horizontal `sl_capa` dibuja con unidad = alto × `"escala"`
+  (1.6 en 16:9, 1.25 en 1:1 si no la pones; 1 en vertical): subtítulo 0.0285 → 49 px en 1080 de alto, misma lectura
+  respecto al lado corto. `px`, `alto`, `r`, halos y grosores NO se cambian; las `x`/`y` siguen siendo fracción del cuadro.
+  Un EDL que fija `estilo.sub_px` se toma como calibrado a mano (así está `edl_ailab_169.json`) y no se escala.
+- **Composición 16:9** (función `a_169` de `build_edl.py`): el material de `sl_plato` va a la derecha
+  (`"mat": {"x": 0.68, "w": 0.44, "y": 0.47}`, piso en y 0.66) y la zona de gráficos, que en vertical vive en el tercio
+  de arriba (centro x 0.5, y 0.30), pasa a la izquierda con centro (0.27, 0.40): `x' = 0.27 + (x − 0.5)·0.506`,
+  `y' = 0.40 + (y − 0.30)·1.6`, anchos de tarjeta × 0.506 y altos × 1.6. Subtítulo en y 0.86; frases «mundo» y
+  «repartida» dentro de la zona de gráficos; rótulo abajo a la izquierda (x 0.06, barra y 0.50–0.70).
+- **Por defecto en 16:9** (sin tocar el EDL): `sl_plato` usa material 0.42 del ancho centrado en y 0.60 y piso en 0.74;
+  `sl_etalon` oscurece de y 0.78 a 1.0; el subtítulo sin `y` cae en 0.84.
+- Un EDL vertical renderizado tal cual a 1920×1080 se lee, pero conserva sus posiciones: pásalo por `a_169`.
+
 ## Versión AI Lab School
 Preset `"preset": "ailab"` en la capa (ejemplo: `build_edl_ailab.py`, 7 s vertical; `169` para 16:9):
 - Subtítulo en **Montserrat SemiBold** blanca con el mismo halo; acentos en **Montserrat ExtraBold Italic**.

@@ -1,6 +1,6 @@
 ---
 name: transiciones-de-impacto
-description: Úsala para elegir, programar o revisar transiciones y acentos de corte rápido por código — cuadro blanco, negativo, retícula de losetas 8×4, empuje exponencial, inserciones de 1–2 cuadros, pixelado, tinta, barrido — con los valores medidos cuadro por cuadro.
+description: Úsala para elegir, programar o revisar transiciones y acentos de corte rápido por código — cuadro blanco, negativo, retícula de losetas 8×4, empuje exponencial, inserciones de 1–2 cuadros, pixelado, tinta, barrido — con los valores medidos cuadro por cuadro, en 16:9 y 9:16.
 ---
 
 # Transiciones de impacto
@@ -58,6 +58,17 @@ Una palabra nueva del subtítulo cae en el primer cuadro de la retícula o en el
 ## Corte por coincidencia de círculos
 
 Un aro fijo (ocular) y dentro una imagen circular distinta por cuadro (12), con la abertura cerrándose de 77 % a 59 % del alto con ease-out; se sostiene 6 cuadros en la última y sale hacia abajo. `"burst":[...]`, `"fx":{"iris":[0.77,0.585]}`. Elige imágenes cuyo círculo principal llene la abertura.
+
+## Formatos: 16:9 y 9:16
+
+Las transiciones se piden igual en los dos formatos (`"w"`/`"h"` o `"formato"` en el EDL; `build_edl.py --formato 9:16` en los ejemplos). Lo que cambia en vertical:
+
+- **Retícula de losetas:** 8×4 se voltea a 4×8 para que las losetas sigan casi cuadradas (270×240 px en vez de 240×270). Vale para `tin.tiles` (`cream`, `black`, `swap`), `tout.tiles_in`, las costuras (`seams`), `glitch` (10×6 → 6×10) y el gráfico `grid`. `"fijo": true` conserva la retícula escrita.
+- **Lectura por losetas en ventana** (`tiles` modo `read` + `window.grid`): la ventana conserva su proporción; en 9:16 usa ventana 4:5 (`"ar": 0.8, "h": 0.6`) con `grid` `[3, 4]` y `tin` con `"cols": 3, "rows": 4`.
+- **Iris / ocular:** el radio de `fx.iris` es fracción del lado corto (en 16:9 es el alto, como siempre); `fm_ocular` mide su apertura sobre el lado largo y se ve arriba y abajo.
+- **Barrido, deslizamiento y separación RGB** (`streak`, `slide`, `rgb`) van en píxeles: los mismos valores sirven; en vertical 150 px es 14 % del ancho en vez de 8 %, baja a ~100 si se ve brusco.
+- **Blanco, negativo, tinta, pixelado y empuje exponencial** no dependen del formato.
+- Los acentos caen igual sobre el subtítulo: en vertical la frase puede ir en dos renglones y el negativo la incluye completa.
 
 ## Errores ya vistos
 

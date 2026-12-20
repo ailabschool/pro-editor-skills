@@ -1,6 +1,6 @@
 ---
 name: montaje-tipografia-gigante
-description: Úsala para editar por código un montaje cinematográfico rápido en tungsteno con palabras rojas gigantes que llenan el cuadro una por golpe, detalles macro (ojo con reflejo, manos, pantallas de editor), destellos quemados de 1 cuadro, negativos y barridos.
+description: Úsala para editar por código un montaje cinematográfico rápido en tungsteno con palabras rojas gigantes que llenan el cuadro una por golpe, detalles macro (ojo con reflejo, manos, pantallas de editor), destellos quemados de 1 cuadro, negativos y barridos; en 16:9 o 9:16.
 ---
 
 # Montaje cinematográfico con tipografía gigante
@@ -70,6 +70,15 @@ python3 ../../kit/proedit.py edl.json salida.mp4                  # ~35 s de ren
 3. Copia `build_edl.py`, cambia la tabla `P` (duración, plano) y `FRASE` (cuadro, duración, palabra). El `assert` comprueba el total.
 4. Pon un destello `pop()` al entrar a la frase y 3–5 más en golpes; 2–4 negativos `hicon()`; barridos en los cambios de bloque.
 5. Revisa con `--still` y `--sheet` antes del render completo.
+
+## Formatos: 16:9 y 9:16
+- Cómo pedirlo: `python3 build_edl.py --formato 16:9` → `edl_169.json` (1920×1080); `--formato 9:16` → `edl_916.json` (1080×1920); sin argumento, el 3:2 medido (`edl.json`, 1620×1080). En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`. La tabla de planos y las palabras son las mismas.
+- `tg_palabra` en horizontal llena el ALTO (como se midió). En vertical llena el ANCHO: las palabras cortas (2–4 letras) siguen ocupando todo el alto; las largas no se aplastan más que `xscale_min` (0.22): bajan de alto y quedan centradas (`APRENDES` ≈ 0.42 del alto, `USAR` ≈ 0.85). `"ancla_y": 0` las pega arriba, `1` abajo.
+- Escenas generadas (`tg_ui`, `tg_reloj`, `tg_noche`): en vertical se dibujan sobre un lienzo 3:2 del alto del cuadro y se recorta la franja centrada en lo importante (el cabezal del timeline, el celular, el reloj…): un detalle macro sin deformar. `"foco_x": 0–1` en el plano elige otra franja.
+- `tg_ojo`: en vertical el ojo se escala al ancho (≈0.94) y se recorta centrado; el reflejo de la pantalla sigue en el iris.
+- `tg_lente`: en vertical el círculo se mide sobre 0.75 × ancho (casi toca los lados) en vez de sobre medio ancho.
+- `tg_portada` y `tg_dobleexp`: en vertical la portada ocupa 0.07–0.93 del ancho y el título se reduce para caber en ella.
+- En este estilo la palabra gigante NO respeta el área segura (llena el cuadro a propósito); no pongas texto pequeño importante arriba o abajo en vertical.
 
 ## QA
 - Ninguna palabra con tilde cortada; rojo medido en pantalla ≈ (254, 3, 0) en RGB.

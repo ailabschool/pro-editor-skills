@@ -1,6 +1,6 @@
 ---
 name: video-ensayo-perfil-biografico
-description: Úsala para editar por código un video-ensayo biográfico de cortes rápidos con subtítulo de 1–3 palabras con halo, tarjetas, título rojo gigante, virados por plano, foto sobre blanco con haz de luz, palabra sola sobre blanco, collage verde, billetes, carta y logo de rombos de luz.
+description: Úsala para editar por código un video-ensayo biográfico de cortes rápidos con subtítulo de 1–3 palabras con halo, tarjetas, título rojo gigante, virados por plano, foto sobre blanco con haz de luz, palabra sola sobre blanco, collage verde, billetes, carta y logo de rombos de luz; en 16:9 o 9:16.
 ---
 
 # Video-ensayo «perfil biográfico»
@@ -8,7 +8,7 @@ description: Úsala para editar por código un video-ensayo biográfico de corte
 Referencia medida: Instagram De9yb6rMm2s (82.7 s, 16:9, 24 fps). Mediciones en `references/analisis.md`, una ficha por técnica en
 `references/escenas.md`, motor en `references/EDL.md`.
 Motor: `scripts/kit/proedit.py` (EDL JSON → MP4) + plugin `scripts/kit/fx/pb_perfil_biografico.py`.
-Ejemplo con todas las técnicas: `scripts/examples/perfil_biografico/` (24.1 s, 34 planos; genera también `edl_ailab.json` en 9:16).
+Ejemplo con todas las técnicas: `scripts/examples/perfil_biografico/` (24.1 s, 34 planos; genera también `edl_ailab.json` en 9:16; con `--formato` la base en 9:16 y el AI Lab en 16:9).
 
 Solo cubre lo visual. La voz y el audio van aparte; los cuadros de `caps` salen de los tiempos de la voz (palabras.json).
 
@@ -68,6 +68,32 @@ Parámetros y JSON de cada una: `references/escenas.md`.
    palabra sobre blanco → collage → billetes → carta → tubo → negro → logo.
 5. **Previsualiza** con `python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 6` y cuadros sueltos con `--still N out.png`.
    Render final: `python3 ../../kit/proedit.py edl.json salida.mp4` (≈ 2 min por 24 s en 2 núcleos).
+
+## Formatos: 16:9 y 9:16
+
+```bash
+python3 build_edl.py                   # edl.json (base 16:9) y edl_ailab.json (AI Lab School 9:16)
+python3 build_edl.py --formato 9:16    # edl_916.json        (base en vertical, 1080×1920)
+python3 build_edl.py --formato 16:9    # edl_ailab_169.json  (AI Lab School en horizontal, 1920×1080)
+```
+
+En un EDL a mano pon `"w"`/`"h"` (o `"formato": "9:16"`). Si no das el valor, el plugin usa el de su formato:
+
+| Valor (fracción del alto salvo nota) | 16:9 | 9:16 |
+|---|---|---|
+| `pb_sub` `size` (em) | .079 | .036 (≈ .064 del ancho) |
+| `pb_titulo_rojo` `w` × `alto` | .84 × .50 | .92 × .20 |
+| `pb_columnas` `filas` / `pb_mosaico` `cols`×`rows` | 1 / 3×2 | 2 / 2×3 |
+| `pb_marco_luz` `rect` y haz | [.20, .22, .80, .825], cuñas en diagonal | [.09, .36, .91, .64], cuñas arriba y abajo |
+| `pb_palabra` `size` | .172 | .085 |
+| `pb_billete` `zoom` | [1.7, 2.9] | [3.2, 5.0] |
+| `pb_carta` `cx`, `tx`, `alto`, `ancho_max` | .345, .49, .25, .40 | .24, .44, .11, .50 |
+| `pb_collage` `alto` de la persona / `pb_logo` `escala` | .92 / .70 | .56 / .50 |
+| Subtítulo de diálogo `y` · CTA de marca `y` · rótulo del logo `texto_y` | .65 · .90 · .80 | .60 · .74 · .64 |
+
+Protecciones: el subtítulo se acota a 0.055–0.085 del lado corto y se reduce si pasa de 0.92 del ancho; el título rojo no se
+deforma más de 0.9–1.7× y la palabra sola nunca pasa de 0.92 del ancho. Un EDL escrito para el otro formato no truena, pero
+la composición buena sale de `build_edl.py --formato`.
 
 ## QA
 - Ningún subtítulo con más de 3 palabras ni dos cambios a menos de 4 cuadros.

@@ -75,7 +75,7 @@ Todas están en `plantillas/presets.json`; un proyecto escoge una con `"preset"`
 
 ## Parámetros
 
-- **Lienzo:** 1080×1920, 30 fps (24 fps solo si todo el material es 24 y el look es de película).
+- **Lienzo:** 1080×1920 (o 1920×1080 con `--formato 16:9`), 30 fps (24 fps solo si todo el material es 24 y el look es de película).
 - **Duración:** 8–12 s (frase fija), 10–25 s (contemplativo o sin texto), 25–65 s (voz).
 - **Planos:** toma única, 1.2–3 s (vertical), 3–8 s (banda/voz), 4–8 cuadros (Super 8 relámpago).
 - **Cámara:** quieta o deriva casi imperceptible: zoom 1.00→1.03–1.06 en todo el plano, pan ≤ 1 % del cuadro. Nunca movimientos rápidos salvo una salida en látigo final.
@@ -135,8 +135,8 @@ Flujo:
 ```bash
 cd mi-proyecto/
 cp <skill>/plantillas/ejemplo_vertical.json proyecto.json     # edita frase, planos, preset
-python3 <skill>/scripts/render.py proyecto.json --borrador     # 540×960 para revisar encuadre y tiempos
-python3 <skill>/scripts/render.py proyecto.json                # final 1080×1920
+python3 <skill>/scripts/render.py proyecto.json --borrador     # 540×960 para revisar encuadre y tiempos (--formato 16:9 → 960×540)
+python3 <skill>/scripts/render.py proyecto.json                # final 1080×1920 (o --formato 16:9 → 1920×1080)
 python3 <skill>/scripts/qa.py salida.mp4 --cuadricula cuadricula.jpg
 ```
 
@@ -171,6 +171,24 @@ En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está 
 python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
 ```
 
+## Formatos: 9:16 y 16:9
+
+Por defecto el lienzo es 1080×1920. Horizontal 1920×1080: `python3 scripts/render.py proyecto.json --formato 16:9` (también `1:1`, `4:5`, `ANCHOxALTO`), o en el proyecto `"lienzo": "16:9"` o `"W": 1920, "H": 1080`. `--borrador` rinde a la mitad en cualquiera.
+
+Ojo: `"formato": {"tipo": ...}` sigue siendo el **área de la imagen** (vertical, banda, marco, cuadrado, franjas), no el lienzo. En horizontal cada área se rehace:
+
+| Área | 9:16 | 16:9 |
+|---|---|---|
+| `vertical` | cuadro completo | cuadro completo (encuadra con `mov.pan` si el sujeto se corta) |
+| `banda` 16:9 | 1080×608 entre barras | llena el cuadro |
+| `banda` 4:3 / 5:4 | 1080×810 / 1080×864 | 1440×1080 / 1350×1080 con barras a los lados |
+| `marco` Super 8 | 950×760 | 88 % del alto (1188×950) |
+| `cuadrado` | 700×700 | 65 % del alto (702×702) |
+| `franjas` | 3 franjas 2.39:1 apiladas | 3 columnas lado a lado (80 % del alto) |
+
+- **Texto:** `tam` se mide contra el lado corto × 16/9, así la letra es la misma (0.02 → 38 px). El texto que en vertical caía en las barras (p. ej. subtítulos con `y` > 1 respecto a la banda) se mete al cuadro con 3 % de margen.
+- **QA:** `qa.py` acepta 1080×1920 y 1920×1080 (`--res` para otra). Las zonas seguras de Reels (texto entre 13 % y 76 % del alto) solo se exigen en vertical.
+
 ## Lista de verificación final
 
 - [ ] La frase se lee completa en el cuadro 0 (o la primera palabra, si es palabra-por-palabra) y cabe en ≤ 7 palabras visibles en los primeros 2 s.
@@ -182,7 +200,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 - [ ] Grano visible a tamaño de teléfono pero sin «hervir» en cielos lisos (baja `grano` si el cielo es >30 % del cuadro).
 - [ ] Último plano empata con el primero (loop) o tiene cola ≥ 1.2 s.
 - [ ] −14 LUFS ±1, pico ≤ −1 dBTP, música sin corte seco.
-- [ ] 1080×1920, 30 fps, yuv420p, H.264 CRF 20, AAC 192 kb/s; sin metadatos (`qa.py` OK).
+- [ ] 1080×1920 (o 1920×1080), 30 fps, yuv420p, H.264 CRF 20, AAC 192 kb/s; sin metadatos (`qa.py` OK).
 - [ ] Nada de letras de canciones, frases largas de terceros, voces de entrevistas sin licencia ni tomas ajenas.
 
 ## Errores conocidos
@@ -192,7 +210,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 - **Texto en la línea de horizonte u orilla:** en `gen:atardecer` la orilla está en y = horizonte + 0.2; pon subtítulos en y ≥ 0.85 del área (sobre la orilla negra) o en el cielo alto.
 - **Grano que parpadea en bloques:** pasa si el banco de grano es muy chico o si `grano_px` < 0.8 a baja resolución; deja 16 cuadros y ≥ 1.0 px.
 - **Halación que lava todo:** con fondos muy claros (contraluz) baja `halacion` a ≤ 0.1.
-- **La banda «baila» en el feed:** el archivo final siempre es 1080×1920 con la banda dentro; no subas el 4:3 suelto si quieres controlar dónde caen las barras y el texto.
+- **La banda «baila» en el feed:** en vertical el archivo final siempre es 1080×1920 con la banda dentro; no subas el 4:3 suelto si quieres controlar dónde caen las barras y el texto.
 - **loudnorm de una pasada** deja picos > −1 dBTP con pads largos: usa siempre las dos pasadas (ya implementado) y revisa con qa.py.
 - **x264 escribe su configuración en el flujo (SEI):** `render.py` la quita con `filter_units=remove_types=6`; si exportas con otro programa, repite ese paso.
 - **Voz sin archivo:** el render no falla, sale sin voz. Revisa que `audio.voz.archivo` exista antes del render final.
@@ -201,7 +219,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ## Entrega
 
-- Archivo: `nombre.mp4`, 1080×1920, 30 fps, H.264 yuv420p `-preset veryfast -crf 20`, AAC 192 kb/s 48 kHz.
+- Archivo: `nombre.mp4`, 1080×1920 (o 1920×1080), 30 fps, H.264 yuv420p `-preset veryfast -crf 20`, AAC 192 kb/s 48 kHz.
 - Sin metadatos: `-map_metadata -1 -map_chapters -1 -fflags +bitexact -flags:v +bitexact -flags:a +bitexact` y sin SEI de x264 (ya en `render.py`).
 - Junto al video: `cuadricula.jpg` (qa.py) y el `proyecto.json` usado, para poder repetir o versionar.
 - El pie de foto lleva la versión larga de la idea (las referencias ponen ahí el poema, la definición o los créditos de tomas ajenas).

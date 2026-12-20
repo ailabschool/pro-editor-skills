@@ -1,6 +1,6 @@
 ---
 name: look-duotono-por-plano
-description: Úsala para etalonar por código cada plano de un video de corte rápido con mapas de degradado (azul petróleo y crema, ámbar, granate, blanco y negro de archivo), viñeta fuerte y acabado final, o para corregir un video que se ve plano o con looks que no pegan entre sí.
+description: Úsala para etalonar por código cada plano de un video de corte rápido con mapas de degradado (azul petróleo y crema, ámbar, granate, blanco y negro de archivo), viñeta fuerte y acabado final, o para corregir un video que se ve plano o con looks que no pegan entre sí; sirve igual en 16:9 y 9:16.
 ---
 
 # Look duotono por plano
@@ -48,6 +48,18 @@ Look a medida en el EDL: `"look": {"stops": [[0,"#010206"],[0.5,"#296b6a"],[1,"#
 ## Acabado (`finish`)
 
 `{"vignette": 0.5, "grain": 0.035, "bloom": 0.25, "soft": 0.5, "ca": 0.0022, "cap": 0.84}`. Las tarjetas negras de marca van con `"clean": true`.
+
+## Formatos: 16:9 y 9:16
+
+El color no depende del formato: los mismos `look`, `finish` y recursos sirven con `"w": 1920, "h": 1080` y con `"w": 1080, "h": 1920` (o `"formato": "9:16"`; en los ejemplos, `build_edl.py --formato 9:16`). Ten en cuenta al pasar a vertical:
+
+- **Viñeta:** es elíptica y se ajusta al cuadro; en 9:16 oscurece más arriba y abajo que a los lados. Si tapa texto en el tercio inferior baja `finish.vignette` de 0.5 a 0.4.
+- **Grano, brillo y suavizado** (`grain`, `bloom`, `soft`) se calculan en píxeles: mismo aspecto en 1080 de lado corto.
+- **Aberración** (`ca` 0.0022) es radial: 2–4 px en las orillas largas; en vertical se nota en el borde superior e inferior.
+- **Líneas de barrido** (`fx.scan`, `finish.scanlines`) siguen horizontales con el mismo periodo.
+- **Banda de luz** (`gfx band`): `y0`/`y1`/`thick` son fracción del alto; en 9:16 usa `thick` 0.07 para la misma banda de ~130 px.
+- **Material 16:9 recortado a 9:16:** queda ampliado 3.16×, así que el grano y la compresión del archivo se ven más; conviene `fx.dof` suave o `look` con `mix` 1 para taparlos.
+- La comprobación es la misma, sobre cuadros del formato de entrega.
 
 ## Cómo comprobar
 

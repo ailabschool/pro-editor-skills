@@ -76,8 +76,9 @@ def main():
     rep = {"archivo": os.path.basename(p), **{k: info[k] for k in ("w", "h", "fps", "dur", "audio", "vcodec")}}
     rep["metadatos_formato"] = {k: v for k, v in info["tags_formato"].items() if k not in ("major_brand", "minor_version", "compatible_brands")}
     fallas = []
-    if (info["w"], info["h"]) != (1080, 1920):
-        fallas.append(f"resolucion {info['w']}x{info['h']} (se espera 1080x1920)")
+    res = [tuple(int(x) for x in arg("--res").lower().split("x"))] if arg("--res") else [(1080, 1920), (1920, 1080)]
+    if (info["w"], info["h"]) not in res:  # vertical u horizontal; --res ANCHOxALTO para otra (p. ej. previa)
+        fallas.append(f"resolucion {info['w']}x{info['h']} (se espera {' o '.join(f'{w}x{h}' for w, h in res)})")
     if info["audio"]:
         I, TP = loudness(p)
         rep["lufs"], rep["pico_dbtp"] = I, TP

@@ -1,6 +1,6 @@
 ---
 name: montaje-tarjetas-apiladas
-description: Úsala para editar por código una ráfaga de match cuts con la cara alineada (MediaPipe) y texto serif fijo a dos columnas, o una ráfaga de tarjetas que aparecen una tras otra en seco y se acomodan sobre la cabeza parlante o en collage sobre negro.
+description: Úsala para editar por código una ráfaga de match cuts con la cara alineada (MediaPipe) y texto serif fijo a dos columnas, o una ráfaga de tarjetas que aparecen una tras otra en seco y se acomodan sobre la cabeza parlante o en collage sobre negro; en 9:16 o 16:9.
 ---
 
 # Ráfaga de match cuts por cara + ráfaga de tarjetas que se acomodan
@@ -83,13 +83,22 @@ plugin usa `face_landmarker.task` de `PROEDIT_MODELS`, de `scripts/models/` o lo
 
 ## Receta
 
-1. **Cabeza parlante** vertical (plano medio, sentado). Mide sus ojos y alto de cara con MediaPipe (o usa los valores de la regla 2)
+1. **Cabeza parlante** vertical u horizontal (plano medio, sentado). Mide sus ojos y alto de cara con MediaPipe (o usa los valores de la regla 2)
    y pásalos como `ojos`/`alto_cara`: así la ráfaga «sale» de su cara.
 2. **Ráfaga**: 15 retratos de frente o 3/4 (Met / Cleveland CC0 / Rijksmuseum / Wikimedia PD), caras ≥ 120 px. Ordénalos
    alternando claro/oscuro; 2 en BN. Texto: frase propia de 6 palabras repartida izq/der.
 3. **Pila**: 8 fotos BN + 8 color; rectángulos medidos (`PILA` del ejemplo) o `auto` con `evitar` = caja de la cara.
 4. **Collage negro**: una pintura con varias zonas legibles y 6 `recorte` distintos (detalle con zoom 3–4, general con 1.2).
 5. Stills en 0, 7, 20, 41, 58, 74, 126, 185; luego hoja de contacto; un solo render con `nice`.
+
+## Formatos: 16:9 y 9:16
+- Cómo pedirlo: `python3 build_edl.py` escribe el 9:16 medido (`edl.json`, 1080×1920) y `--formato 16:9` escribe `edl_169.json` (1920×1080). En un EDL propio: `"w"`/`"h"` o `"formato": "16:9"`.
+- En horizontal los TAMAÑOS (alto de cara, ventana, letra, interlínea) se miden sobre una caja 9:16 de alto 1.44 × alto del cuadro (875×1555): la cara mide 0.155 × 1555 = 241 px y su tarjeta 717×995, entera dentro del cuadro. Las POSICIONES (`ojos`, `x_izq`, `x_der`, `y0`, `x`, `y`) siguen siendo fracción del cuadro.
+- `tc_rafaga_caras` 16:9: `ojos [0.5, 0.30]`; el texto serif flanquea la tarjeta: `x_izq 0.215`, `x_der 0.785`, `y0 0.47` (letra 0.064 → 99 px).
+- `tc_tarjetas` manuales (medidas en 9:16): fuera del 9:16 conservan su proporción — el centro queda en su fracción del cuadro y el tamaño sale de la caja 9:16 × `"escala"`. Con `"base": "cuadro"` (y siempre en `auto`) `x, y, w, h` son fracción del cuadro real.
+- Pila sobre la cabeza en 16:9: usa `auto` con tarjetas verticales repartidas a lo ancho — `n 20`, `zona [0, .46, 1, 1]`, `evitar [.36, 0, .64, .56]`, `tam [[.125, .30], [.19, .44]]`.
+- Collage negro en 16:9 (`base: "cuadro"`): `[.40,.30,.20,.40]`, `[.62,.58,.17,.25]`, `[.16,.10,.17,.38]`, `[.22,.72,.40,.25]`, `[.30,.08,.37,.21]`, `[.72,.06,.145,.32]`; párrafo en `x 0.07, y0 0.555`.
+- `tc_subtitulo` 16:9: `x 0.2, y0 0.30, size 0.03, paso 0.03` (47 px; con 0.023 queda demasiado chico en un cuadro de 1920).
 
 ## QA
 

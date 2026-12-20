@@ -1,0 +1,7 @@
+# cachés y descargas que generan los renders (se regeneran solos)
+__pycache__/
+*.pyc
+.cache/
+.hf_cache/
+_cache_*/
+/models/

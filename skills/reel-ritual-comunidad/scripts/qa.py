@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """QA de entrega: resolución, fps, duración, LUFS integrados, pico real, metadatos y cuadrícula.
-Uso: python3 qa.py video.mp4 [cuadricula.jpg]
-Sale con código 1 si algo no cumple (1080x1920, 30 fps, −14±1 LUFS, TP ≤ −1 dBTP, sin metadatos de título/encoder)."""
+Uso: python3 qa.py video.mp4 [cuadricula.jpg] [--res 1920x1080]
+Sale con código 1 si algo no cumple (1080x1920 o 1920x1080, o la de --res; 30 fps, −14±1 LUFS, TP ≤ −1 dBTP, sin metadatos de título/encoder)."""
 import json, re, subprocess, sys, os
 
+RES = None
+if "--res" in sys.argv:  # resolución esperada; sin ella vale vertical 1080x1920 u horizontal 1920x1080
+    k = sys.argv.index("--res"); RES = tuple(int(x) for x in sys.argv[k + 1].lower().split("x")); del sys.argv[k:k + 2]
 v = sys.argv[1]
 grid = sys.argv[2] if len(sys.argv) > 2 else os.path.splitext(v)[0] + "_cuadricula.jpg"
 pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", v],
@@ -23,7 +26,7 @@ def chk(c, msg):
     global ok
     print(("OK   " if c else "FALLA ") + msg)
     ok &= c
-chk(vs["width"] == 1080 and vs["height"] == 1920, f"resolución {vs['width']}x{vs['height']}")
+chk((vs["width"], vs["height"]) in ([RES] if RES else [(1080, 1920), (1920, 1080)]), f"resolución {vs['width']}x{vs['height']}")
 chk(abs(fps - 30) < 0.01, f"fps {fps:.2f}")
 chk(vs["codec_name"] == "h264", f"video {vs['codec_name']}")
 chk(any(s["codec_type"] == "audio" and s["codec_name"] == "aac" for s in pr["streams"]), "audio AAC")

@@ -1,6 +1,6 @@
 ---
 name: portal-iris-zoom
-description: Úsala para editar por código el efecto “portal en el iris”: zoom a un ojo macro hasta que la pupila se vuelve una ventana circular a otra imagen, la ventana crece, corta a una ráfaga de planos de 2 cuadros en positivo/negativo y regresa a la pupila.
+description: Úsala para editar por código el efecto “portal en el iris”: zoom a un ojo macro hasta que la pupila se vuelve una ventana circular a otra imagen, la ventana crece, corta a una ráfaga de planos de 2 cuadros en positivo/negativo y regresa a la pupila; en 16:9 o 9:16.
 ---
 
 # Portal en el iris (zoom a la pupila)
@@ -65,6 +65,16 @@ Generadores (`gen`): `blanco`, `negro`, `marmol`, `nube`, `venas`, `multitud`, `
 - Con HyperFrames: `measure energy REF.mp4 TUYO.mp4` debe dar r ≥ 0.9 y lag 0 (la reconstrucción da r 0.927,
   mean_ratio 1.05; look: luma ×1.10, contraste ×0.93, saturación ×1.21).
 - Nada de fotogramas, personas ni marcas del reel original.
+
+## Formatos: 16:9 y 9:16
+
+Medido en 16:9 (1920×1080); el mismo EDL sale en vertical 9:16 (1080×1920) sin cambiar `radio` ni `pan`.
+
+- **Cómo pedirlo**: `python3 build_edl.py --formato 9:16` (o con `--ailab`) escribe `edl_916.json` / `edl_ailab_916.json`; sin argumento escribe los 16:9 de siempre. En un EDL propio: `"w": 1080, "h": 1920` o `"formato": "9:16"`.
+- **Unidad**: en 16:9 `radio`, `pan` y `borde.px` van en altos de cuadro; en vertical (y 1:1) el plugin los mide contra el **lado corto** (el ancho, 1080). El iris (0.455) llena el ancho igual que en 16:9 llena el alto, y la ventana con `radio` 0.78 cubre todo el ancho y el 88 % del alto antes del corte a cuadro completo.
+- **Ojo**: es el mismo ojo 16:9 visto por una ventana vertical; la placa se dibuja con más piel arriba (ceja) y abajo (párpado inferior y mejilla). La pupila queda en x 46 %, y 44.5 % del cuadro. Con foto (`ojo.src`) la escala también sigue al lado corto: usa una foto con piel suficiente arriba y abajo.
+- **Ráfaga a cuadro completo**: `manos_lineas` y `termico` se giran 90° (una mano entra por arriba y otra por abajo); `ojo_puntos` y `ojo_ascii` se dibujan apaisados y centrados sobre negro; las imágenes (`imagen`) se recortan a cubrir: revisa que el `recorte` deje el motivo al centro.
+- **Texto** (solo versión de marca): el título del motor va en fracción del alto; en vertical usa `size` 0.085 y `y` 0.70 (dentro del área segura, 13 %–76 %).
 
 ## Versión AI Lab School
 

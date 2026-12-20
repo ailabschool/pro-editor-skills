@@ -60,3 +60,9 @@ Mensaje final: rutas + tabla de paridad (escena | estado) + cambios de núcleo q
 - Output of the reverse-engineering video tool (rea-video) for the original: <trabajo>/rea/ → read VIDEO.md,
   video/timeline.md and video/rhythm.md for your range; shots/shot_XXX.jpg has keyframes for each shot. Use it as a second
   reference next to the earlier analysis.
+
+## Formatos
+Tu plugin debe componer bien en 16:9 y en 9:16, no solo en el formato del video de referencia: tamaños en fracción del
+lado corto (`PE.corto(W, H)`) o ajustados al ancho (`PE.fit_w`), texto dentro de `PE.area_segura(W, H)` y, si hay que
+recolocar elementos, ramifica con `PE.fmt(W, H)`. La paridad se mide en el formato del original; en el otro formato
+revisa una hoja de cuadros y confirma que nada se corta ni queda minúsculo.

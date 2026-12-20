@@ -1,6 +1,6 @@
 ---
 name: siluetas-alto-contraste
-description: Úsala para editar por código un «edit» de siluetas en alto contraste: blanco y negro 1‑bit con punteado y resplandor, cortes de 6–16 cuadros, sacudidas y contador; o la silueta negra sobre rojo que alterna con el plano a color, con ventanas rectangulares que cambian por corte.
+description: Úsala para editar por código un «edit» de siluetas en alto contraste: blanco y negro 1‑bit con punteado y resplandor, cortes de 6–16 cuadros, sacudidas y contador; o la silueta negra sobre rojo que alterna con el plano a color, con ventanas rectangulares que cambian por corte; en 9:16 o 16:9.
 ---
 
 # Siluetas de alto contraste
@@ -8,7 +8,7 @@ description: Úsala para editar por código un «edit» de siluetas en alto cont
 Dos técnicas del mismo tipo de «edit» estilizado, medidas en tres referencias y reconstruidas con el motor `proedit`. Solo visual.
 
 - **A · Edit 1‑bit** (reel de 8.9 s medido cuadro a cuadro): todo es blanco puro o negro puro; los grises se vuelven punteado; los
-  blancos brillan; los cortes van al ritmo; la imagen vive en una franja horizontal dentro del cuadro vertical.
+  blancos brillan; los cortes van al ritmo; la imagen vive en una franja horizontal dentro del cuadro vertical (en 16:9 llena el cuadro).
 - **B · Silueta roja** (tutorial de CapCut): un sólido rojo multiplicado sobre el plano, la persona recortada y llevada a negro con la
   curva, y el corte alterna rápido entre el plano a color y la silueta; a veces una máscara revela la silueta por partes; un sol detrás.
 
@@ -132,6 +132,16 @@ claves `hold` ni `step` en estos planos; la cámara de una fuente va en `camara`
   los cortes caen en 58·63·68·73·122·210·217·222·227 si rehaces el reel; el cielo natural queda en #96a9d7 o #9ea8bb (±6 por canal).
 - HyperFrames: `npx hyperframes measure energy REF.mp4 TUYO.mp4` (r ≥ 0.9, lag 0) y `measure look REF.mp4 --compare TUYO.mp4` (luma y contraste 0.9–1.1).
 - Nada con derechos: ni fotogramas de los reels de referencia ni personajes de animación. Todo el material en `CREDITS.md`.
+
+## Formatos: 16:9 y 9:16
+
+A y B se midieron en vertical (1080×1920) y C en horizontal (1920×1080); las tres familias salen en los dos formatos.
+
+- **A · Edit 1‑bit**: `python3 build_edl.py --formato 16:9` escribe `edl_169.json` (sin argumento, el `edl.json` vertical de siempre). En vertical la imagen vive en la franja y 31.7 %–68.3 %; en 16:9 **llena el cuadro** (el plugin elige la franja si el plano no trae `"banda"`; en 1:1 deja una franja 1.534:1 centrada). El tablero del contador conserva su proporción medida y queda centrado. Mismos cortes, sacudidas y umbrales.
+- **B · Silueta roja**: `python3 build_edl_roja.py [ailab] --formato 16:9` escribe `edl_roja_169.json` / `edl_ailab_169.json`: `"banda": [0, 1]` (plano a cuadro completo), sol con `r` 0.11 (0.15 en vertical) y las mismas máscaras en fracción del cuadro.
+- **C · Reel con ventanas**: `python3 build_edl_reel.py --formato 9:16` equivale a `vertical` (`edl_reel_vertical.json`, `edl_reel_ailab_vertical.json`); `--formato 16:9` o nada, el horizontal. En vertical la figura se recorta de la fuente (`recorte`) y las ventanas se recalculan.
+- **Texto (`sa_texto`)**: `size` es fracción del alto. En 16:9 usa 0.12 para la palabra del gancho (y 0.12) y 0.05 para el cierre (y 0.88); en vertical 0.075 (y 0.20) y 0.03. Ningún texto pasa del 90 % del ancho. En vertical deja el cierre arriba de y 0.76 si lo vas a publicar en Reels/TikTok/Shorts.
+- En un EDL propio basta `"w"`/`"h"` (o `"formato": "9:16"`); quita `"banda"` de los planos A para que el plugin la elija.
 
 ## Versión AI Lab School
 - **Color**: rojo → **naranja #ff7a1a** (`"rojo": "#ff7a1a"`), sol en naranja claro `#ffb37a`; el resto negro y blanco. En A se queda en blanco y negro puro.

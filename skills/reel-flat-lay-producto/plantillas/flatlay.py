@@ -7,6 +7,12 @@ Uso:
   python3 flatlay.py escena.json                 # render completo -> video mudo + eventos.json
   python3 flatlay.py escena.json --preview 0.33  # 1/3 de resolución para iterar rápido
   python3 flatlay.py escena.json --frame 4.2     # un cuadro suelto a PNG (revisión)
+  python3 flatlay.py escena.json --formato 16:9  # horizontal 1920x1080 (9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO)
+
+Formato: "salida": {"ancho", "alto"} o "salida": {"formato": "16:9"} o --formato (que manda). Los anchos de
+objeto y de logo son fracción del lado corto y los textos se miden igual en los dos formatos. En horizontal
+la disposición se transpone (lo de arriba pasa a la izquierda: x<->y), cada objeto se limita al 62 % del
+alto y el mosaico pasa de 8x14 a 14x8. Un objeto o texto puede fijar lo suyo con "horizontal": {"x", "y", ...}.
 
 Todo se controla desde el JSON (ver escena_ejemplo.json y SKILL.md). Las rutas del JSON
 son relativas a la carpeta del propio JSON.
@@ -23,6 +29,21 @@ FUENTES = os.path.join(AQUI, "..", "assets", "fuentes")
 def hex2rgb(h):
     h = h.lstrip("#")
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+FORMATOS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
+
+
+def tam_formato(f):
+    if f in FORMATOS:
+        return FORMATOS[f]
+    a, b = f.lower().split("x")
+    return int(a), int(b)
+
+
+def unidad(W, H):
+    """Base de tamaños de texto y sombras: el alto en vertical; en horizontal, lado corto x 16/9."""
+    return H if H > W else min(W, H) * 16 / 9
 
 
 def ease_out_back(p, s=1.4):
@@ -84,8 +105,9 @@ def hacer_fondo(cfg, W, H, seed=7):
 class Sprites:
     """Carga PNG con alfa, escala/rota con caché y fabrica sus sombras."""
 
-    def __init__(self, base_dir, catalogo, W):
-        self.W = W
+    def __init__(self, base_dir, catalogo, W, alto_max=None):
+        self.W = W            # base de los anchos: lado corto del cuadro (= ancho en vertical)
+        self.alto_max = alto_max  # tope de alto en px (solo en horizontal)
         self.src = {}
         for k, v in catalogo.items():
             ruta = v if isinstance(v, str) else v["png"]
@@ -100,6 +122,8 @@ class Sprites:
             im = self.src[oid]
             w = max(2, key[1])
             h = max(2, round(im.height * w / im.width))
+            if self.alto_max and h > self.alto_max:  # objeto alto en cuadro apaisado: se encoge entero
+                w, h = max(2, round(w * self.alto_max / h)), int(self.alto_max)
             im = im.resize((w, h), Image.LANCZOS)
             if key[2]:
                 im = im.rotate(key[2], resample=Image.BICUBIC, expand=True)
@@ -163,7 +187,7 @@ def estado_objeto(o, t, cfg, W, H, frame_anim):
         e = ease_out_back(p, 1.1) if o.get("rebote", True) else ease_out_cubic(p)
         off = {"izquierda": (-1, 0), "derecha": (1, 0), "arriba": (0, -1), "abajo": (0, 1)}[d]
         # distancia justa para empezar fuera de cuadro (no más: con stop-motion cada paso debe verse)
-        media = o.get("ancho", 0.3) * W * 0.75
+        media = o.get("ancho", 0.3) * min(W, H) * 0.75
         dist = {"izquierda": x + media, "derecha": W - x + media, "arriba": y + media * 1.6, "abajo": H - y + media * 1.6}[d]
         x += off[0] * dist * (1 - e)
         y += off[1] * dist * (1 - e)
@@ -181,15 +205,16 @@ def estado_objeto(o, t, cfg, W, H, frame_anim):
     j = cfg.get("hervor_px", 1.5)
     if j > 0 and cfg.get("stopmotion", True):
         r = random.Random(zlib.crc32(f"{o['id']}|{o.get('x')}|{o.get('y')}|{frame_anim}".encode()))
-        x += r.uniform(-j, j) * W / 1080
-        y += r.uniform(-j, j) * W / 1080
+        x += r.uniform(-j, j) * min(W, H) / 1080
+        y += r.uniform(-j, j) * min(W, H) / 1080
         rot += r.uniform(-0.25, 0.25)
     return x, y, rot, esc, elev, opac
 
 
 # ----------------------------------------------------------------- texto
 def dibujar_texto(canvas, tx, W, H):
-    f = fuente(tx.get("fuente", "InstrumentSerif-Regular.ttf"), int(tx.get("tam", 0.034) * H))
+    U = unidad(W, H)
+    f = fuente(tx.get("fuente", "InstrumentSerif-Regular.ttf"), int(tx.get("tam", 0.034) * U))
     d = ImageDraw.Draw(canvas)
     lineas = []
     maxw = tx.get("ancho_max", 0.8) * W
@@ -228,10 +253,10 @@ def dibujar_texto(canvas, tx, W, H):
             dc.text((x, y), ln, font=f, fill=col + (alfa,))
     so = tx.get("sombra", 0.35)
     if so > 0:  # sombra difusa para legibilidad sobre fondos claros
-        a = capa.getchannel("A").filter(ImageFilter.GaussianBlur(max(1, H * 0.002)))
+        a = capa.getchannel("A").filter(ImageFilter.GaussianBlur(max(1, U * 0.002)))
         sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
         sh.putalpha(a.point(lambda v: int(v * so)))
-        canvas.alpha_composite(sh, (0, int(H * 0.0012)))
+        canvas.alpha_composite(sh, (0, int(U * 0.0012)))
     canvas.alpha_composite(capa)
 
 
@@ -271,10 +296,12 @@ def dibujar_reticula(canvas, cols, filas, color=(0, 0, 0), alfa=0.35, grosor=2):
 
 # ----------------------------------------------------------------- render
 class Render:
-    def __init__(self, ruta_json, escala=1.0):
+    def __init__(self, ruta_json, escala=1.0, formato=None):
         self.base = os.path.dirname(os.path.abspath(ruta_json))
         self.cfg = json.load(open(ruta_json))
         s = self.cfg["salida"]
+        if formato or s.get("formato"):  # --formato o "salida": {"formato": "16:9"} mandan sobre ancho/alto
+            s["ancho"], s["alto"] = tam_formato(formato or s["formato"])
         self.W, self.H = int(s.get("ancho", 1080) * escala) // 2 * 2, int(s.get("alto", 1920) * escala) // 2 * 2
         self.fps = s.get("fps", 30)
         self.dur = s["duracion"]
@@ -282,10 +309,43 @@ class Render:
         bpm = self.ritmo.get("bpm", 0)
         self.tb = 60.0 / bpm if bpm else None
         self.off = self.ritmo.get("desfase", 0.0)
-        self.spr = Sprites(self.base, self.cfg.get("objetos", {}), self.W)
+        self.horiz = self.W > self.H * 1.2
+        self.corto = min(self.W, self.H)
+        self.U = unidad(self.W, self.H)
+        self.spr = Sprites(self.base, self.cfg.get("objetos", {}), self.corto, 0.62 * self.H if self.horiz else None)
         self.fondos = {}
         self.escenas = self.cfg["escenas"]
+        self._adaptar_formato()
         self._resolver_tiempos()
+
+    def _adaptar_formato(self):
+        """Horizontal: aplica "horizontal": {...} de cada objeto/texto; a los objetos colocados a mano que no lo
+        traen les transpone la posición (x<->y): lo que rodeaba al texto arriba y abajo lo rodea a los lados."""
+        tr = self.cfg["salida"].get("transponer", True)
+        txs = self.cfg.get("textos", []) + ([self.cfg["logo"]] if self.cfg.get("logo") else [])
+        for e in self.escenas:
+            txs += e.get("textos", [])
+            for o in e.get("objetos", []) + [it for it in e.get("secuencia", []) if isinstance(it, dict)]:
+                extra = o.pop("horizontal", None)
+                if not self.horiz:
+                    continue
+                if extra:
+                    o.update(extra)
+                elif tr and "x" in o and "y" in o:
+                    o["x"], o["y"] = o["y"], o["x"]
+        for tx in txs:
+            extra = tx.pop("horizontal", None)
+            if self.horiz and extra:
+                tx.update(extra)
+
+    def _reticula(self, tr):
+        """Columnas y filas del mosaico con celdas casi cuadradas; en horizontal `columnas` cuenta el lado corto."""
+        cols = tr.get("columnas", 9)
+        if "filas" in tr:
+            return cols, tr["filas"]
+        if self.horiz:
+            return round(cols * self.W / self.H), cols
+        return cols, round(cols * self.H / self.W)
 
     def T(self, v):
         """Acepta segundos (número) o tiempos de compás («b12» = tiempo 12)."""
@@ -348,7 +408,7 @@ class Render:
         for _, o, (x, y, rot, esc, elev, opac) in vis:
             ancho = o.get("ancho", 0.3) * esc
             spr = self.spr.get(o["id"], ancho, rot)
-            pegar_objeto(c, spr, x, y, luz, bgc, elev, opac, self.H)
+            pegar_objeto(c, spr, x, y, luz, bgc, elev, opac, self.U)
         for tx in e.get("textos", []):  # textos propios de la escena (p. ej. tarjeta final)
             dibujar_texto(c, tx, self.W, self.H)
         return c
@@ -373,14 +433,13 @@ class Render:
                 pasos = max(1, int(d * tr.get("pasos_por_s", 7.5)))
                 pq = math.floor(p * pasos) / pasos  # avanza a saltos (cada 4 cuadros a 7.5 pasos/s)
                 vieja = self.escena_en(prev, prev["fin"] - 1e-3, frame_anim)
-                cols = tr.get("columnas", 9)
-                filas = tr.get("filas", round(cols * self.H / self.W))
+                cols, filas = self._reticula(tr)
                 m = mascara_mosaico(self.W, self.H, cols, filas, pq, tr.get("semilla", 3), tuple(tr.get("sesgo", (0.6, -0.4))))
                 img = Image.composite(img, vieja, m)
             if tr.get("reticula", True) and p < 1 + tr.get("reticula_extra", 0.3):
-                cols = tr.get("columnas", 9)
-                dibujar_reticula(img, cols, tr.get("filas", round(cols * self.H / self.W)), alfa=tr.get("reticula_alfa", 0.3),
-                                 grosor=max(1, int(self.W / 700)))
+                cols, filas = self._reticula(tr)
+                dibujar_reticula(img, cols, filas, alfa=tr.get("reticula_alfa", 0.3),
+                                 grosor=max(1, int(self.corto / 700)))
         # textos globales (secuenciales)
         for tx in self.cfg.get("textos", []):
             if tx["inicio"] <= t < tx["fin"]:
@@ -393,7 +452,7 @@ class Render:
         if lg and lg.get("inicio", 0) <= t < lg.get("fin", 1e9):
             if "png" in lg:
                 im = Image.open(os.path.join(self.base, lg["png"])).convert("RGBA")
-                w = int(lg.get("ancho", 0.08) * self.W)
+                w = int(lg.get("ancho", 0.08) * self.corto)
                 im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
                 img.alpha_composite(im, (int(lg.get("x", 0.5) * self.W - w / 2), int(lg.get("y", 0.91) * self.H - im.height / 2)))
             else:
@@ -437,7 +496,8 @@ if __name__ == "__main__":
     esc = 1.0
     if "--preview" in sys.argv:
         esc = float(sys.argv[sys.argv.index("--preview") + 1])
-    r = Render(ruta, esc)
+    fmt = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else None
+    r = Render(ruta, esc, fmt)
     if "--frame" in sys.argv:
         t = float(sys.argv[sys.argv.index("--frame") + 1])
         out = os.path.join(r.base, f"cuadro_{t:05.2f}.png")

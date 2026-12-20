@@ -1,6 +1,6 @@
 ---
 name: transicion-rectangulos-revelado
-description: Úsala para editar por código la transición «revelado por rectángulos» de los edits de anime: el plano siguiente se asoma por ventanas de borde duro que saltan, se suman o se multiplican hasta cubrir, queda encogido con el anterior de marco y parpadea 1 cuadro; franja 16:9 o 9:16.
+description: Úsala para editar por código la transición «revelado por rectángulos» de los edits de anime: el plano siguiente se asoma por ventanas de borde duro que saltan, se suman o se multiplican hasta cubrir, queda encogido con el anterior de marco y parpadea 1 cuadro; en video 9:16 o 16:9, a cuadro completo o en franja.
 ---
 
 # Transición «revelado por rectángulos»
@@ -102,6 +102,18 @@ Una placa es un plano normal del motor (`src`, `in`, `speed`, `cam`, `look`) o `
 - La ventana registrada no «salta» de contenido al pasar a B completo (mismo trozo, mismo sitio).
 - Negro de la franja en 0: `finish` sin grano ni viñeta.
 - Paridad contra una referencia: `npx hyperframes measure energy REF.mp4 TUYO.mp4` (r ≥ 0.85, lag 0) y `measure look REF.mp4 --compare TUYO.mp4`.
+
+## Formatos: 16:9 y 9:16
+- **Cómo pedirlo:** `python3 build_edl.py` → `edl.json` (franja 16:9 dentro de 1080×1920) y `edl_ailab.json` (9:16 a
+  cuadro completo); `python3 build_edl.py --formato 16:9` → `edl_169.json` y `edl_ailab_169.json` (1920×1080).
+- **Rectángulos, `inset`, `de`, HUD y patrones `auto`** son fracción de la franja (o del cuadro): no cambian con el formato.
+- **Franja:** ocupa el ancho (`"w"`) y toma el alto de su `ar`. Si así no cabe de alto, se ajusta al alto y queda
+  centrada con bandas a los lados: la franja 16:9 del ejemplo **llena** un cuadro 16:9, y una franja vertical
+  (`"ar": 0.5625`) o 4:3 dentro de 16:9 queda como columna centrada de 608×1080 / 1440×1080. Igual en `tin` `rr_rectangulos`.
+- **Cuadro completo:** omite `franja`; el material se recorta al cuadro (cover) y las ventanas se estiran con él.
+  En vertical usa bloques más altos que anchos o tiras a lo ancho; en horizontal, columnas y bloques apaisados.
+- **Títulos** (gráfico `title` del motor, tamaño = fracción del alto): en 16:9 multiplica `size` × 1.6 y separa los
+  renglones (0.05/0.062 en y 0.80/0.855 → 0.08/0.099 en y 0.775/0.885); lo hace `a_169` en `build_edl.py`.
 
 ## Versión AI Lab School
 

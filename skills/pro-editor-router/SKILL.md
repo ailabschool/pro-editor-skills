@@ -16,13 +16,15 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 | collage sobre papel crema: fotos y video en marcos que cambian por corte, letra a mano, garabatos, recortes rasgados, personajes de papel (ref. DfsWa0dpXb5) | `montaje-collage-papel` |
 | «como el reel de la carrera de la IA», documental de corte rápido con archivo, texto mínimo al centro, 16:9 o 9:16 | `edit-documental-hipercorte` |
 | subtítulo de una línea que se arma palabra por palabra | `subtitulo-acumulativo-centrado` |
+| subtítulo con el texto repartido en distintas partes de la pantalla, palabras de tamaños mezclados en cascada o renglones (ref. DdNV-5dRAqI, Df_HqhsOl46) | `subtitulo-repartido-en-pantalla` |
+| lo mismo y además una palabra clave que cambia de tipografía muchas veces (ref. DdNV-5dRAqI) | `subtitulo-palabra-cambia-tipografia` |
 | destellos, negativos, losetas, empujes, pixelado, disolvencias | `transiciones-de-impacto` |
 | color por plano, duotonos, viñeta, acabado | `look-duotono-por-plano` |
 | mover cámara sobre fotos, capturas o documentos; tarjetas; pantalla partida | `camara-virtual-y-tarjetas` |
 | contador, fechas gigantes, logotipo que se construye, HUD, barras, cierre | `graficos-contador-marca-datos` |
 | una escena concreta: campo 3D de fórmulas, tarjeta CRT, zambullida, túnel con tarjetas, split-flap, símbolo que gira, pantalla virtual 3D, muro de tarjetas, muro duotono con recortes, match cut de círculos, tarjeta con esquinas, HUD, tablero | `escenas-hipercorte-catalogo` |
 | palabras rojas gigantes que llenan el cuadro, montaje rápido en tungsteno, destellos de 1 cuadro | `montaje-tipografia-gigante` |
-| video-ensayo de cabeza parlante con insertos cada 1–3 s y subtítulo que cambia de lugar | `montaje-cabeza-parlante-cortes` |
+| video-ensayo de cabeza parlante con el texto en distintas partes del cuadro e hipercortes de apoyo cada 1–3 s (ref. DbDyLzSRqMI) | `montaje-cabeza-parlante-cortes` |
 | B-roll de viaje con una sola palabra blanca al centro | `montaje-palabra-centrada-viaje` |
 | ráfaga de match cuts con la cara alineada o tarjetas que se acomodan en pantalla | `montaje-tarjetas-apiladas` |
 | texto tipo neón, golpes de una palabra, bloque serif + sans que se arma | `cinematographic-text` |
@@ -79,6 +81,8 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 | `DcGS94iz3xD` | Tipografía gigante en tungsteno | `montaje-tipografia-gigante` | `references/DcGS94iz3xD/` |
 | `DbDyLzSRqMI` | Cabeza parlante con cortes de apoyo | `montaje-cabeza-parlante-cortes` | `references/DbDyLzSRqMI/` |
 | `DdNV-5dRAqI, Df_HqhsOl46` | B-roll de viaje con palabra centrada | `montaje-palabra-centrada-viaje` | `references/DdNV-5dRAqI/` |
+| `DdNV-5dRAqI, Df_HqhsOl46` | Subtítulo repartido en pantalla | `subtitulo-repartido-en-pantalla` | `references/DdNV-5dRAqI/subtitulo-repartido.md` |
+| `DdNV-5dRAqI` | Palabra que cambia de tipografía | `subtitulo-palabra-cambia-tipografia` | `references/DdNV-5dRAqI/subtitulo-repartido.md` |
 | `DfTSYM_NBV7` | Match cuts y tarjetas apiladas | `montaje-tarjetas-apiladas` | `references/DfTSYM_NBV7/` |
 | `DgNl2dyTFm7` | Texto cinematográfico neón | `cinematographic-text` | `references/DgNl2dyTFm7/` |
 | `DfFjNVpIR1A` | Texto detrás del personaje | `cinematic-text-behind-character` | `references/DfFjNVpIR1A/` |
@@ -114,6 +118,14 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 | `De9p0GAKVAV` | Edit motivacional con HUD de palabras | `edit-motivacional-hud-palabras` | `references/De9p0GAKVAV/` |
 
 Al añadir un estilo, agrega su fila aquí.
+
+## Formato del video: 16:9 o 9:16
+
+Todas las skills del repo editan en horizontal (1920×1080) y en vertical (1080×1920). Antes de cargar la skill de estilo:
+1. Decide el formato por el destino: Reels, TikTok y Shorts → 9:16; YouTube largo, web y presentaciones → 16:9. Si no lo dicen y no se deduce, pregunta una vez.
+2. Pásalo a la skill: `python3 build_edl.py --formato 9:16` (o `16:9`) en su ejemplo, o `"w"`/`"h"` (o `"formato": "9:16"`) en la raíz del EDL.
+3. Lee la sección «Formatos» de su `SKILL.md`: dice qué cambia de composición y las medidas de cada formato.
+4. Un clip vertical se compone en vertical nativo; nunca se mete un video horizontal dentro de un cuadro vertical.
 
 ## Reglas fijas
 

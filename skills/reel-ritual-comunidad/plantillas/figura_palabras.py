@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Figura de palabras en nebulosa: pieza semanal de ritual (reel vertical 9:16).
+"""Figura de palabras en nebulosa: pieza semanal de ritual (reel vertical 9:16 u horizontal 16:9).
 
 Una silueta fija al centro (perfil humano por defecto, o tu máscara PNG) se rellena con las letras de
 la frase de la semana como si fueran tinta (texto tipo ASCII en rejilla monoespaciada). El brillo de
 cada letra sale de la luz cósmica; detrás, nebulosa procedural con estrellas que titilan.
 
 Uso:
-  python3 figura_palabras.py episodio.json salida_video.mp4 [--escala 0.5] [--cuadro T img.jpg]
+  python3 figura_palabras.py episodio.json salida_video.mp4 [--escala 0.5] [--cuadro T img.jpg] [--formato 16:9]
+
+Formato: "W"/"H" del episodio, o "formato": "16:9", o --formato (9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO).
+En vertical la figura va arriba y la frase debajo; en horizontal la figura va a la izquierda (caja
+[0.12, 0.13, 0.33, 0.74]) y la frase a la derecha (x_frase 0.70, y_frase 0.40). "horizontal": {...} en el
+episodio sustituye esos valores (silueta, x_frase, y_frase, cabecera…) solo en cuadro apaisado.
 Escribe MP4 SOLO VIDEO; scripts/render.sh agrega música, loudnorm y entrega sin metadatos.
 
 Línea de tiempo (claves en episodio.json -> "tiempos"):
@@ -22,6 +27,21 @@ from PIL import Image, ImageDraw, ImageFont
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FUENTES = os.path.join(AQUI, "..", "assets", "fuentes")
+
+
+FORMATOS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
+
+
+def tam_formato(f):
+    if f in FORMATOS:
+        return FORMATOS[f]
+    a, b = f.lower().split("x")
+    return int(a), int(b)
+
+
+def unidad(W, H):
+    """Base del tamaño de texto: el alto en vertical; en horizontal, lado corto x 16/9."""
+    return H if H > W else min(W, H) * 16 / 9
 
 
 def hexrgb(h):
@@ -115,7 +135,7 @@ class Nebulosa:
         M = int(0.12 * W)
         self.M = M
         Hh, Ww = H + 2 * M, W + 2 * M
-        e = W / 1080
+        e = min(W, H) / 1080
         n1 = ruido(Hh, Ww, 700 * e, semilla, 5) ** 1.5
         n2 = ruido(Hh, Ww, 420 * e, semilla + 1, 5)
         fil = (1 - np.abs(2 * ruido(Hh, Ww, 380 * e, semilla + 2, 6) - 1)) ** 8
@@ -155,7 +175,7 @@ class Letras:
     def __init__(self, ep, mascara, neb, W, H, esc):
         self.W, self.H = W, H
         cfg = ep.get("figura", {})
-        px = cfg.get("tam_letra", 0.0165) * H
+        px = cfg.get("tam_letra", 0.0165) * (H if H > W else unidad(W, H) * 0.78)  # apaisado: mismas filas que en vertical
         self.f = fuente(cfg.get("fuente", "AnonymousPro-Bold.ttf"), px)
         cw = self.f.getlength("M")
         ch = px * cfg.get("interlineado", 1.08)
@@ -250,14 +270,18 @@ class Letras:
 
 
 # ----------------------------------------------------------------------------- textos
-def bloque_texto(W, H, lineas, f, color, y, inter=1.18, sombra=True):
+def bloque_texto(W, H, lineas, f, color, y, inter=1.18, sombra=True, x=0.5, ancho=0.92):
+    """Líneas centradas en x (fracción del ancho); si una no cabe en `ancho`, se encoge el bloque."""
     m = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(m)
+    mx = max(d.textlength(ln, font=f) for ln in lineas)
+    if mx > ancho * W:
+        f = f.font_variant(size=max(8, int(f.size * ancho * W / mx)))
     px = f.size
     yy = y * H
     for ln in lineas:
         w = d.textlength(ln, font=f)
-        d.text(((W - w) / 2, yy), ln, font=f, fill=255)
+        d.text((x * W - w / 2, yy), ln, font=f, fill=255)
         yy += px * inter
     return np.asarray(m, np.float32) / 255.0
 
@@ -265,8 +289,16 @@ def bloque_texto(W, H, lineas, f, color, y, inter=1.18, sombra=True):
 class Motor:
     def __init__(self, ep, escala=1.0):
         self.ep = ep
+        if ep.get("formato"):  # "formato": "16:9" manda sobre W/H
+            ep["W"], ep["H"] = tam_formato(ep["formato"])
         self.W = int(ep.get("W", 1080) * escala) // 2 * 2
         self.H = int(ep.get("H", 1920) * escala) // 2 * 2
+        self.horiz = self.W > self.H * 1.2
+        extra = ep.pop("horizontal", {})
+        if self.horiz:  # figura a la izquierda, frase a la derecha
+            ep["silueta"] = dict(ep.get("silueta", {}), caja=[0.12, 0.13, 0.33, 0.74])
+            ep["x_frase"], ep["y_frase"] = 0.70, 0.40
+            ep.update(extra)
         self.fps = ep.get("fps", 30)
         self.dur = ep["duracion"]
         sem = ep.get("semilla", 1)
@@ -274,13 +306,14 @@ class Motor:
         self.masc = mascara_silueta(ep.get("silueta", {}), self.W, self.H)
         self.letras = Letras(ep, self.masc, self.neb, self.W, self.H, escala)
         print(f"letras en la figura: {self.letras.n}", file=sys.stderr)
-        self.halo = cv2.GaussianBlur(self.masc, (0, 0), self.W * 0.06)  # halo de la figura (fijo)
+        self.halo = cv2.GaussianBlur(self.masc, (0, 0), min(self.W, self.H) * 0.06)  # halo de la figura (fijo)
         self.acento = hexrgb(ep.get("color_acento", "#FFD27A"))
-        S = self.H
+        S = unidad(self.W, self.H)  # = alto en vertical
+        xf = ep.get("x_frase", 0.5)
         self.tarjetas = []
         for tj in ep.get("tarjetas", []):
             f = fuente(tj.get("fuente", ep.get("fuente_frase", "CrimsonText-SemiBold.ttf")), tj.get("tam", 0.034) * S)
-            m = bloque_texto(self.W, self.H, tj["texto"].split("\n"), f, None, tj.get("y", ep.get("y_frase", 0.79)))
+            m = bloque_texto(self.W, self.H, tj["texto"].split("\n"), f, None, tj.get("y", ep.get("y_frase", 0.79)), x=xf, ancho=0.92 if not self.horiz else 2 * min(xf, 1 - xf) - 0.06)
             self.tarjetas.append((tj, m))
         cab = ep.get("cabecera", {})
         self.cab = []
@@ -291,7 +324,7 @@ class Motor:
             self.cab.append((bloque_texto(self.W, self.H, [txt], f1, None, cab.get("y", 0.06)), hexrgb(cab.get("color", "#E9E4FF")), cab.get("opacidad", 0.85)))
             if cab.get("sub"):
                 f2 = fuente(cab.get("fuente_sub", "CormorantGaramond.ttf"), cab.get("tam_sub", 0.022) * S)
-                self.cab.append((bloque_texto(self.W, self.H, [cab["sub"]], f2, None, cab.get("y", 0.06) + 0.028), hexrgb(cab.get("color", "#E9E4FF")), 0.7))
+                self.cab.append((bloque_texto(self.W, self.H, [cab["sub"]], f2, None, cab.get("y", 0.06) + 0.028 * S / self.H), hexrgb(cab.get("color", "#E9E4FF")), 0.7))
         pie = ep.get("pie")
         self.pie = None
         if pie:
@@ -300,6 +333,9 @@ class Motor:
         y = np.linspace(0, 1, self.H, dtype=np.float32)[:, None]
         yf = ep.get("y_frase", 0.79)
         self.velo = (np.exp(-((y - (yf + 0.03)) / 0.10) ** 2) * 0.45)  # oscurece detrás de la frase
+        if self.horiz:  # en apaisado el velo es una mancha detrás de la columna de la frase, no una franja
+            x = np.linspace(0, 1, self.W, dtype=np.float32)[None, :]
+            self.velo = np.exp(-((y - (yf + 0.07)) / 0.20) ** 2) * np.exp(-((x - xf) / 0.24) ** 2) * 0.45
 
     def cuadro(self, i):
         t = i / self.fps
@@ -312,7 +348,8 @@ class Motor:
         # brillo de las letras (glow aditivo a media resolución)
         sm = cv2.resize(al, (self.W // 2, self.H // 2), interpolation=cv2.INTER_AREA)
         smc = cv2.resize(rgb * al[..., None], (self.W // 2, self.H // 2), interpolation=cv2.INTER_AREA)
-        glow = cv2.GaussianBlur(smc, (0, 0), self.W * 0.004) * 0.9 + cv2.GaussianBlur(smc, (0, 0), self.W * 0.015) * 0.6
+        c = min(self.W, self.H)
+        glow = cv2.GaussianBlur(smc, (0, 0), c * 0.004) * 0.9 + cv2.GaussianBlur(smc, (0, 0), c * 0.015) * 0.6
         glow = cv2.resize(glow, (self.W, self.H), interpolation=cv2.INTER_LINEAR)
         img = img + glow * self.ep.get("brillo", 1.0)
         img = img * (1 - al[..., None]) + rgb * al[..., None]
@@ -322,7 +359,7 @@ class Motor:
         for tj, m in self.tarjetas:
             if tj["t0"] <= t < tj["t1"]:
                 col = hexrgb(tj.get("color", self.ep.get("color_frase", "#C9C2FF")))
-                sh = cv2.GaussianBlur(m, (0, 0), self.W * 0.006)
+                sh = cv2.GaussianBlur(m, (0, 0), min(self.W, self.H) * 0.006)
                 img = img * (1 - 0.6 * sh[..., None])
                 img = img * (1 - m[..., None]) + col * m[..., None]
         for m, col, op in self.cab:
@@ -342,6 +379,8 @@ class Motor:
 def main():
     a = sys.argv[1:]
     ep = json.load(open(a[0]))
+    if "--formato" in a:
+        ep["formato"] = a[a.index("--formato") + 1]
     esc = float(a[a.index("--escala") + 1]) if "--escala" in a else 1.0
     mot = Motor(ep, esc)
     if "--cuadro" in a:

@@ -1,6 +1,6 @@
 ---
 name: subtitulo-acumulativo-centrado
-description: Úsala para poner o revisar el subtítulo mínimo de una sola línea centrada que se arma palabra por palabra (estilo documental de hipercorte): tamaño, posición, cortes de frase, sincronía con cortes y la línea de énfasis que crece.
+description: Úsala para poner o revisar el subtítulo mínimo de una sola línea centrada que se arma palabra por palabra (estilo documental de hipercorte): tamaño, posición, cortes de frase, sincronía con cortes y la línea de énfasis que crece, en 16:9 y 9:16.
 ---
 
 # Subtítulo acumulativo centrado
@@ -53,6 +53,22 @@ Tarjeta negra `#010306` de ~26 cuadros. La frase crece entera alrededor de su ce
 ]
 ```
 Con voz: saca los tiempos por palabra de la transcripción alineada y conviértelos a cuadros (`round(t*24)`); parte frases en pausas y nunca pases de 4 palabras.
+
+## Formatos: 16:9 y 9:16
+
+El subtítulo es el mismo en los dos formatos: mide lo mismo sobre el lado corto y va al centro.
+
+| | 16:9 (1920×1080) | 9:16 (1080×1920) |
+|---|---|---|
+| `caption_style.size` (fracción del alto) | 0.064 (≈69 px) | 0.036 (≈69 px; es el valor por defecto si no pones `size`) |
+| `caption_style.max_w` | 0.9 | 0.86 (área segura) |
+| Posición | `y` 0.505 | `y` 0.505; entre 0.13 y 0.76 si lo mueves |
+| Frase | ≤ 4 palabras en un renglón | 2–3 palabras por renglón; si no cabe se parte sola en renglones centrados |
+
+- Se pide con `"w"`/`"h"` (o `"formato": "9:16"`) en el EDL; en los ejemplos, `build_edl.py --formato 9:16`.
+- El corte en renglones conserva la regla del estilo: cada palabra aparece de golpe en su lugar final y las anteriores no se mueven. Una palabra sola más ancha que `max_w` se reduce. `"wrap": false` lo apaga.
+- La línea de énfasis (`grow` 1 → 1.62) se maqueta para su tamaño final: en vertical déjala en 2–3 palabras cortas o saldrá en dos renglones.
+- `big` por frase también es fracción del alto: multiplícalo por 0.5625 al pasar a 9:16.
 
 ## Errores ya vistos
 

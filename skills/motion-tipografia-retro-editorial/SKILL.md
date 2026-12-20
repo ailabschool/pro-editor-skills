@@ -1,6 +1,6 @@
 ---
 name: motion-tipografia-retro-editorial
-description: Úsala para editar por código un video de motion typography retro editorial, con tarjetas de color plano y textura de escaneo, texto redondeado que se arma palabra por palabra en esquinas opuestas, palabra clave dorada, línea, óvalo, corchetes e imágenes pop recortadas.
+description: Úsala para editar por código un video de motion typography retro editorial, con tarjetas de color plano y textura de escaneo, texto redondeado que se arma palabra por palabra en esquinas opuestas, palabra clave dorada, línea, óvalo, corchetes e imágenes pop recortadas; en 4:3, 16:9 o 9:16.
 ---
 
 # Motion tipografía retro editorial
@@ -60,8 +60,7 @@ Funciones Python reutilizables del plugin: `re_background`, `re_text`, `re_block
    `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 80 prueba.png`.
 4. Revisa stills de cada tarjeta en su último cuadro (ahí el empuje es máximo) y luego renderiza una sola vez:
    `nice python3 ../../kit/proedit.py edl.json salida.mp4 --crf 20` (≈ 0.17 s por cuadro a 1440×1080).
-5. Vertical 9:16: `W, H = 1080, 1920`; baja los tamaños a ~0.6 (son fracción del alto) y revisa que ningún bloque pase de
-   0.9 del ancho.
+5. Otros formatos: `--formato 16:9` o `--formato 9:16` (ver «Formatos: 16:9 y 9:16»).
 6. Material: solo dominio público (Met Open Access, grabados, ilustración científica) o gráficos por código; anótalo en
    `CREDITS.md`. No uses fotos de actores, carteles ni marcas.
 
@@ -94,3 +93,15 @@ Funciones Python reutilizables del plugin: `re_background`, `re_text`, `re_block
 - Fredoka no trae cursiva: se inclina 12° por código. La J de la original lleva barra; la de Fredoka no.
 - Ilustración, iconos, calcomanía y tarjeta pop son gráficos por código más simples que los del original; para más detalle
   pasa un PNG con alfa a `cutout` o fotos a `pop_image`.
+
+## Formatos: 16:9 y 9:16
+
+- `python3 build_edl.py [--ailab] --formato 4:3|16:9|9:16` → `edl.json` (4:3, nativo, sin argumento), `edl_169.json` (1920×1080), `edl_916.json` (1080×1920); con `--ailab`: `edl_ailab.json`, `edl_ailab_169.json`, `edl_ailab_916.json`. En un EDL propio basta `"w"`/`"h"` o `"formato"`; las piezas se escriben igual (x de ancho, y de alto, tamaños de alto 4:3).
+- **16:9**: mismo EDL que 4:3. Los textos siguen en sus esquinas y miden lo mismo; fotos, marco de puntos y tarjetas conservan su proporción 4:3 (su ancho se mide sobre alto × 4/3, no se estiran).
+- **9:16** (lo hace el plugin): x, y se llevan al área segura (y 0.10–0.82, x 0.035–0.965, también las guías); el texto se mide sobre el lado corto (cap 0.045 = 49 px, igual que en 4:3); fotos, círculos, ilustración, iconos y tarjeta pop sobre ancho × 3/4 (mismo tamaño relativo al ancho); las líneas de escaneo conservan su periodo; un bloque que no cabe hasta el margen se reduce solo. `"ajusta": false` en la tarjeta apaga todo esto.
+- **9:16, lo que se retoca a mano** (`V(4:3, 9:16)` en `build_edl.py`), porque el texto crece respecto al ancho y dos piezas separadas ya no se tocan igual:
+  - líneas que unen dos palabras: recoloca `x0`/`x1` al final real de la palabra (ej. 0.33 → 0.47);
+  - bloque grande junto a otra pieza: baja `size` un 20–25 % (0.088 → 0.066, 0.105 → 0.082) o apila (texto chico en y 0.30, palabra con óvalo en y 0.47);
+  - piezas pegadas a un bloque (punto final, «¡EH!», paréntesis): la distancia vertical se multiplica por 0.78 (y 0.676 → 0.6156);
+  - columna de iconos entre los dos bloques (x 0.50) con el bloque de arriba en `size` 0.058.
+- Verifica cada tarjeta con `--still` en el cuadro final de su texto: es donde se ven los choques.

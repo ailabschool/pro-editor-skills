@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Render de un reel «imagen casi quieta + frase» desde un proyecto JSON.
 
-  python3 render.py proyecto.json [--borrador] [--salida x.mp4] [--sin-audio]
+  python3 render.py proyecto.json [--borrador] [--salida x.mp4] [--sin-audio] [--formato 9:16|16:9]
 
---borrador renderiza a 540×960 para iterar rápido (mismo encuadre, texto proporcional).
+--borrador renderiza a la mitad (540×960 o 960×540) para iterar rápido (mismo encuadre, texto proporcional).
+--formato cambia el lienzo sin tocar el proyecto (9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO); en el JSON es
+"lienzo": "16:9" o "W"/"H". En horizontal la banda llena el cuadro (16:9) o lleva barras a los lados (4:3),
+el marco y el cuadrado se ajustan al alto, las franjas van lado a lado y el texto que en vertical caía en
+las barras se mete al cuadro. La letra mide lo mismo respecto al lado corto en los dos formatos.
 El proyecto se mezcla sobre un preset de plantillas/presets.json ("preset": "nombre").
 Salida: H.264 yuv420p, preset veryfast, CRF 20, AAC 192 kHz 48k, −14 LUFS, sin metadatos.
 """
@@ -28,10 +32,25 @@ def cargar(path):
         p = merge(presets[p["preset"]], {k: v for k, v in p.items() if k != "preset"})
     p["_base"] = base; return p
 
+FORMATOS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
+
+def tam_formato(f):
+    if f in FORMATOS: return FORMATOS[f]
+    a, b = f.lower().split("x"); return int(a), int(b)
+
 def area_de(fmt, W, H):
     """Rectángulo (x, y, w, h) donde vive la imagen dentro del lienzo."""
     t = fmt.get("tipo", "vertical")
     if t == "vertical": return (0, 0, W, H)
+    if W > H:   # lienzo horizontal: las mismas áreas, ajustadas al alto
+        if t == "banda":   # 16:9 llena el cuadro; 4:3 o 5:4 quedan centradas con barras a los lados
+            a, b = map(float, fmt.get("aspecto", "4:3").split(":")); h = min(H, int(round(W*b/a/2)*2)); w = min(W, int(round(h*a/b/2)*2))
+            return ((W-w)//2, int((H-h)*fmt.get("y", 0.5))//2*2, w, h)
+        if t == "marco":
+            a, b = map(float, fmt.get("aspecto", "5:4").split(":")); h = int(H*fmt.get("ancho", 0.88))//2*2; w = min(int(W*0.9), int(h*a/b))//2*2
+            return ((W-w)//2, int((H-h)*fmt.get("y", 0.5))//2*2, w, h)
+        if t == "cuadrado":
+            w = int(H*fmt.get("ancho", 0.65))//2*2; return ((W-w)//2, int((H-w)*fmt.get("y", 0.5))//2*2, w, w)
     if t == "banda":
         a, b = map(float, fmt.get("aspecto", "4:3").split(":")); w = W; h = int(round(W*b/a/2)*2)
         return (0, int((H-h)*fmt.get("y", 0.5))//2*2, w, h)
@@ -97,8 +116,9 @@ class Fuente:
             f = cv2.warpAffine(f, M, (self.w, self.h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         return f
 
-def render(p, borrador=False, salida=None, sin_audio=False):
+def render(p, borrador=False, salida=None, sin_audio=False, formato=None):
     W, H, fps = p.get("W", 1080), p.get("H", 1920), p.get("fps", 30)
+    if formato or p.get("lienzo"): W, H = tam_formato(formato or p["lienzo"])
     if borrador: W, H = W//2, H//2
     fmt = p.get("formato", {"tipo": "vertical"}); ax, ay, aw, ah = area_de(fmt, W, H)
     planos = p["planos"]; dur = p.get("duracion") or sum(pl["dur"] for pl in planos)
@@ -109,6 +129,9 @@ def render(p, borrador=False, salida=None, sin_audio=False):
         n = fmt.get("franjas", 2); sep = int(fmt.get("sep", 0.008)*H); a, b = map(float, fmt.get("aspecto", "2.39:1").split(":"))
         fh = int(W*b/a)//2*2; tot = n*fh + (n-1)*sep; y0 = (H-tot)//2
         rects = [(0, y0 + i*(fh+sep), W, fh) for i in range(n)]
+        if W > H:   # horizontal: las franjas van lado a lado (columnas) en vez de apiladas
+            sep = int(fmt.get("sep", 0.008)*W); fw = int((W*0.94 - (n-1)*sep)/n)//2*2; fh = min(int(H*0.80), int(fw*1.5))//2*2
+            x0 = (W - n*fw - (n-1)*sep)//2; rects = [(x0 + i*(fw+sep), (H-fh)//2, fw, fh) for i in range(n)]
     else: rects = [(ax, ay, aw, ah)]
     looks = {}
     def get_look(name, w, h):
@@ -185,5 +208,7 @@ def render(p, borrador=False, salida=None, sin_audio=False):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("proyecto"); ap.add_argument("--borrador", action="store_true")
-    ap.add_argument("--salida"); ap.add_argument("--sin-audio", action="store_true"); a = ap.parse_args()
-    render(cargar(a.proyecto), a.borrador, a.salida, a.sin_audio)
+    ap.add_argument("--salida"); ap.add_argument("--sin-audio", action="store_true")
+    ap.add_argument("--formato", default=None, help="9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO (por defecto el del proyecto: 1080x1920)")
+    a = ap.parse_args()
+    render(cargar(a.proyecto), a.borrador, a.salida, a.sin_audio, a.formato)

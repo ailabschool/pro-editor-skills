@@ -2,7 +2,8 @@
 """Control de calidad de la entrega: resolución, fps, duración, códecs, loudness, pico verdadero,
 metadatos y cuadrícula de control (un cuadro cada --cada segundos con tiempo).
 
-Uso:  python qa.py final.mp4 [--cuadricula cuadricula.jpg] [--cada 1.0] [--words words.json]
+Uso:  python qa.py final.mp4 [--cuadricula cuadricula.jpg] [--cada 1.0] [--words words.json] [--res 1920x1080]
+Resolución válida: 1080x1920 (vertical) o 1920x1080 (horizontal), o la que diga --res.
 Con --words imprime, palabra por palabra, el tiempo de la voz para cotejarlo a ojo con la cuadrícula.
 """
 import argparse, json, re, subprocess, sys
@@ -15,7 +16,7 @@ def sh(c):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video"); ap.add_argument("--cuadricula"); ap.add_argument("--cada", type=float, default=1.0)
-    ap.add_argument("--words")
+    ap.add_argument("--words"); ap.add_argument("--res", default=None)
     a = ap.parse_args()
     pr = json.loads(sh(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", a.video]).stdout)
     v = [s for s in pr["streams"] if s["codec_type"] == "video"][0]
@@ -23,8 +24,9 @@ def main():
     d = float(pr["format"]["duration"])
     ok = True
     print(f"video: {v['codec_name']} {v['width']}x{v['height']} {v['r_frame_rate']} fps, {d:.2f} s")
-    if (v["width"], v["height"]) != (1080, 1920):
-        print("  ! no es 1080x1920"); ok = False
+    validas = [tuple(int(x) for x in a.res.lower().split("x"))] if a.res else [(1080, 1920), (1920, 1080)]
+    if (v["width"], v["height"]) not in validas:
+        print("  ! no es " + " ni ".join(f"{w}x{h}" for w, h in validas)); ok = False
     if v["r_frame_rate"] not in ("30/1", "30000/1001"):
         print("  ! fps distinto de 30"); ok = False
     if au:

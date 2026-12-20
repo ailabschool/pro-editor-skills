@@ -1,6 +1,6 @@
 ---
 name: reel-texto-es-la-imagen
-description: Úsala para producir reels verticales donde la frase es la imagen: serif sobre pared de color, texto escalonado, palabra por palabra con voz, palabra clave que cambia de fuente, collage 3x3 o díptico.
+description: Úsala para producir reels verticales u horizontales donde la frase es la imagen: serif sobre pared de color, texto escalonado, palabra por palabra con voz, palabra clave que cambia de fuente, collage 3x3 o díptico.
 ---
 
 # Reel «el texto es la imagen» (frase editorial)
@@ -65,7 +65,7 @@ Variantes (presets en `plantillas/ejemplos/`, cada uno renderiza solo):
 
 ## Parámetros
 
-- **Lienzo**: 1080x1920, 30 fps. Marco `completo`, `banda` (alto 0.30–0.42 de la altura, centrada; F2-01/02/07/09) o `caja`.
+- **Lienzo**: 1080x1920 (o 1920x1080 con `--formato 16:9`), 30 fps. Marco `completo`, `banda` (alto 0.30–0.42 de la altura, centrada; F2-01/02/07/09) o `caja`.
 - **Duración**: 5–15 s sin voz (loop); con voz, la locución + 0.5–1.5 s de cola.
 - **Ritmo**: una palabra cada corchea: 60/BPM/2 (100 BPM → 0.30 s; 107 BPM → 0.28 s). Con voz: el tiempo de inicio de cada palabra menos 0–0.03 s. Cambio de fuente de la palabra clave: 0.2–0.27 s por variante. Celdas de collage: un tiempo o dos (0.6–1.1 s). Estrobo de libreta: 0.13 s.
 - **Tipografía** (alias incluidos, todos OFL; ver `assets/CREDITOS.md`):
@@ -112,6 +112,24 @@ En [`referencias/busqueda-material.md`](referencias/busqueda-material.md) está 
 python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos
 ```
 
+## Formatos: 9:16 y 16:9
+
+Por defecto 1080x1920. Horizontal 1920x1080:
+
+```bash
+python <skill>/plantillas/texto_imagen.py proyecto.json -o h.mp4 --formato 16:9    # también 1:1, 4:5, ANCHOxALTO
+python <skill>/plantillas/texto_imagen.py proyecto.json --cuadro 3.2 -o c.png --formato 16:9
+```
+o en el JSON: `"lienzo": {"w": 1920, "h": 1080}` o `"lienzo": {"formato": "16:9"}`.
+
+Qué cambia en horizontal:
+- **Tamaños:** `tam`, `radio`, `lomo`, `hueco` y pies se miden contra el **lado corto** del marco (en vertical, contra su ancho): `tam` 0.09 da 97 px en los dos formatos. Las `caja` siguen en fracción, así que el bloque se ensancha y la frase se reparte en menos renglones.
+- **Marco `banda`:** conserva su proporción (alto 0.317 = 16:9) y crece hasta llenar el cuadro, con todo su contenido a escala.
+- **Ajustes por formato:** el marco, una escena o una capa aceptan `"horizontal": {"caja": [...], "tam": ..., ...}`, valores que solo aplican en lienzo apaisado. Úsalo cuando una maqueta pensada en columna quede achatada: `03_diptico_libreta` (libreta `[0.2, 0.21, 0.6, 0.58]`, patrones de 0.15 de alto) y `05_palabra_por_palabra_voz` (bloque justificado `[0.24, 0.1, 0.52, 0.8]`) ya lo traen.
+- **Collage 3x3, pila y tarjetas:** van en fracción del marco; las celdas quedan apaisadas.
+
+`qa.py` acepta 1080x1920 y 1920x1080 (`--res` para otra). En vertical a pantalla completa, texto entre 13 % y 76 % del alto; con marco `banda` ya queda dentro.
+
 ## Lista de verificación final
 
 - [ ] Cuadro 0 con texto; gancho legible en 3 s sin sonido.
@@ -120,7 +138,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 - [ ] Con voz: cada palabra aparece a ±2 cuadros de su sonido (`qa.py --words` + cuadros sueltos).
 - [ ] Palabra clave: termina en una variante legible (`parar_en`) antes de que acabe la escena: `espera + ciclo × variantes × vueltas` < duración.
 - [ ] Duración = múltiplo del ciclo si es loop (libreta, collage).
-- [ ] `qa.py` en OK: 1080x1920, 30 fps, −14 ±1 LUFS, pico ≤ −1 dBTP, sin metadatos.
+- [ ] `qa.py` en OK: 1080x1920 (o 1920x1080), 30 fps, −14 ±1 LUFS, pico ≤ −1 dBTP, sin metadatos.
 - [ ] Créditos de imágenes y fuentes anotados.
 
 ## Errores conocidos

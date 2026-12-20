@@ -5,7 +5,7 @@ description: Úsala para editar por código un video con montaje de documental d
 
 # Montaje documental de hipercorte
 
-Estilo medido cuadro por cuadro en un reel de referencia (16:9, 75.7 s, 137 planos) y reconstruido escena por escena. La reconstrucción, medida con HyperFrames contra el original, coincide en movimiento (r = 0.919, desfase 0), luma (×0.99), saturación (×0.99) y contraste (×0.88). Solo lo visual: voz, música y efectos de sonido llegan hechos o se hacen con otras skills.
+Estilo medido cuadro por cuadro en un reel de referencia (16:9, 75.7 s, 137 planos) y reconstruido escena por escena; el kit lo compone también en 9:16. La reconstrucción, medida con HyperFrames contra el original, coincide en movimiento (r = 0.919, desfase 0), luma (×0.99), saturación (×0.99) y contraste (×0.88). Solo lo visual: voz, música y efectos de sonido llegan hechos o se hacen con otras skills.
 
 Todo se edita con el motor de esta skill: un EDL en JSON → MP4.
 
@@ -58,7 +58,18 @@ python3 $K/proedit.py edl.json salida.mp4                    # render (~25 cuadr
 | 45–60 s | Contraste: pantalla partida, billete que gira, título de una palabra, match cut de círculos, tarjeta con esquinas | `fm_*` |
 | 60–75 s | Remate: insertos, cohetes, tarjeta negra de énfasis, HUD, tablero, llamada a la acción, cierre de marca | `g_cierre` |
 
-Para piezas de 20–30 s: gancho, aceleración, una pieza grande, énfasis y cierre. En 9:16 usa `"w": 1080, "h": 1920`; los tamaños son fracción del alto, así que baja subtítulo (`size` 0.036) y títulos a la mitad.
+Para piezas de 20–30 s: gancho, aceleración, una pieza grande, énfasis y cierre. Sirve igual en 16:9 y en 9:16: ver «Formatos» abajo.
+
+## Formatos: 16:9 y 9:16
+
+El motor y las siete familias de escenas (`a_`…`g_`) componen en horizontal y en vertical; el reel de referencia es 16:9 y ese camino no cambia.
+
+- **Pedir el formato:** `"w": 1920, "h": 1080` o `"w": 1080, "h": 1920` en el EDL (o `"formato": "16:9" | "9:16"`). En los ejemplos: `python3 build_edl.py --formato 9:16` escribe `edl_916.json` (sin argumento, el `edl.json` 16:9 de siempre); `examples/paridad/unir.py --formato 9:16` une los siete tramos verticales.
+- **Subtítulo y títulos** son fracción del alto: en 9:16 `caption_style.size` 0.036 (≈69 px, igual que en 16:9 sobre el lado corto), `max_w` 0.86 y títulos a la mitad. Una frase que no cabe se parte en renglones; un título que no cabe se reduce.
+- **Qué se recompone solo en vertical:** losetas 8×4 → 4×8; pantalla partida y tablero de fechas apilados (arriba/abajo); ventana 4:3 → 4:5 de 0.85 del ancho (`ventana_losetas` pasa a 3:4 con losetas 3×4); tarjetas sobre túnel en zigzag vertical; tarjeta CRT arriba con el título debajo; cabezas del muro duotono apoyadas abajo; franjas del tríptico de 0.36 del ancho; marca de cierre centrada a escala uniforme.
+- **Medidas en 9:16:** contador 0.3 del ancho de alto de cifra, palabra de marca ≤ 0.88 del ancho, título de una palabra ≤ 0.88 del ancho, tarjetas flotantes 0.62–0.72 del ancho, texto dentro de x 0.07–0.93 e y 0.13–0.76 (área segura de Reels/TikTok/Shorts).
+- **Material 16:9 en vertical:** se recorta al centro; multiplica `cam.x` por 3.16 para conservar el sujeto (lo hace `examples/paridad/_formato.py`).
+- **Revisa siempre** una hoja de contacto del formato que entregas: `proedit.py edl_916.json --sheet hoja.jpg --every 12`.
 
 ## Flujo de trabajo
 

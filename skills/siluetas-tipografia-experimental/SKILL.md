@@ -1,6 +1,6 @@
 ---
 name: siluetas-tipografia-experimental
-description: Úsala para editar por código un video musical/ensayo experimental de siluetas y tipografía gigante: una palabra por golpe con video dentro de las letras, siluetas de color plano delante o detrás del texto, figuras luminosas, bocetos técnicos, HUD fijo en las esquinas y negativos de 1–2 cuadros.
+description: Úsala para editar por código un video musical/ensayo experimental de siluetas y tipografía gigante: una palabra por golpe con video dentro de las letras, siluetas de color plano delante o detrás del texto, figuras luminosas, bocetos técnicos, HUD fijo en las esquinas y negativos de 1–2 cuadros; en 16:9 o 9:16.
 ---
 
 # Siluetas + tipografía experimental
@@ -22,7 +22,7 @@ blanco), un boceto técnico o una cuadrícula con farol, casi siempre 1–5 cuad
 
 ## Reglas medidas
 
-1. **30 fps, 16:9.** Corte seco siempre; ninguna disolvencia. 3 cortes por segundo en el tramo de palabras; planos de relleno de 1–5 cuadros.
+1. **30 fps; medido en 16:9 (también sale en 9:16).** Corte seco siempre; ninguna disolvencia. 3 cortes por segundo en el tramo de palabras; planos de relleno de 1–5 cuadros.
 2. **Una palabra por golpe**, 4–19 cuadros (0.13–0.63 s). Dentro de la palabra cambia el fondo o el relleno 1–3 veces.
 3. **Tamaño por número de letras** (`fit`, fracción del ancho): 2 letras 0.22–0.30 · 3 letras 0.36–0.50 · 4–5 letras 0.72–0.80 · 8–9 letras 0.93–0.96.
    Tope de alto de mayúscula `maxh` 0.42 (0.27 en palabras largas). Centro y = 0.50. Tracking −0.045.
@@ -75,7 +75,7 @@ blanco), un boceto técnico o una cuadrícula con farol, casi siempre 1–5 cuad
 4. `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 8` y mira la hoja. Luego stills de cada técnica (`--still N`).
 5. Un solo render final: `python3 ../../kit/proedit.py edl.json salida.mp4`.
 
-En vertical (1080×1920) baja `fit` un 10 % no hace falta: el ajuste es por ancho; sube `maxh` a 0.2 como tope y pon la silueta con `h` 0.5.
+En vertical (1080×1920) usa `python3 build_edl.py --formato 9:16` y lee «Formatos: 16:9 y 9:16».
 
 ## QA
 
@@ -85,6 +85,17 @@ En vertical (1080×1920) baja `fit` un 10 % no hace falta: el ajuste es por anch
 - Los negativos duran 1–2 cuadros y no hay dos seguidos de más de 5 cuadros.
 - No hay personas identificables, logotipos ni textos del reel; todo el material está en CREDITS.md.
 - `npx hyperframes measure energy REF.mp4 TUYO.mp4` y `measure look REF.mp4 --compare TUYO.mp4` si rehaces una referencia.
+
+## Formatos: 16:9 y 9:16
+
+El estilo se midió en 16:9 (1920×1080) y sale igual de diseñado en vertical 9:16 (1080×1920).
+
+- **Cómo pedirlo**: `python3 build_edl.py --formato 9:16` escribe `edl_916.json`, `edl_b_916.json` y `edl_ailab_916.json` (sin argumento, los 16:9 de siempre). En un EDL propio: `"w": 1080, "h": 1920` o `"formato": "9:16"`.
+- **Palabra gigante**: el ajuste ya es por ancho (`fit`); en vertical sube `fit` ×1.18 (0.74 → 0.87, tope 0.9). `maxh` casi nunca limita; las palabras alargadas que en 16:9 se salen por la derecha se siguen saliendo (es el estilo).
+- **Objetos** (silueta `h`, figuras, tinta, estrellas, disco, bokeh): en 16:9 son fracción del alto; en vertical el plugin usa la media geométrica de ancho y alto (1440 px): la silueta con `h` 0.78 mide 1123 px (58 % del alto). El `sol` asoma lo mismo por abajo.
+- **Texto chico** (HUD, etiqueta, frase, «[fundido a negro]»): se mide contra 1.3 × lado corto y nunca pasa del 88–90 % del ancho. `sx_frase` se parte en renglones y no baja de y 0.74; ponla en `y` 0.70 (o 0.60 sobre el eclipse).
+- **`sx_hud`**: esquinas dentro del 6 %–90 % del alto (fuera de la interfaz de Reels/TikTok/Shorts), logo bajo la etiqueta derecha y pie repartido en renglones.
+- **`bars`** (ventana 4:3): en vertical las barras negras van arriba y abajo. **`sx_boceto`**: el dibujo se hace en un cuadrado del ancho del cuadro, centrado en `y_v` 0.45. **`sx_cuadricula`**: 14 columnas → 6. **`sx_cono`**: el cono se abre casi a todo el ancho.
 
 ## Versión AI Lab School
 
