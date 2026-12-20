@@ -57,6 +57,10 @@ Acabado global casi nulo: `"finish":{"vignette":0,"grain":0.012,"bloom":0,"soft"
    `python3 ../../kit/proedit.py edl.json salida.mp4`.
 
 ## Formatos: 16:9 y 9:16
+
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - Cómo pedirlo: `python3 build_edl.py --formato 16:9` → `edl_169.json` (1920×1080); `--formato 9:16` → `edl_916.json` (1080×1920); sin argumento, el 1:1 medido (`edl.json`). En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`. Las medidas de las capas son las MISMAS en los tres.
 - El plugin compone las capas sobre un **lienzo** centrado, no sobre el cuadro entero: en 16:9 mide 1.5 × alto (1620×1080) y en 9:16 mide ancho × 1.35 ancho (1080×1458, centrado a 0.48 del alto). `x`, `y`, `w`, `h` de marcos, textos, vaso, recortes y panel de fieltro son fracción de ese lienzo, así los marcos conservan una proporción cercana a la medida (horizontal 0.90×0.72 → 1458×778 en 16:9 y 972×1050 en 9:16) y las palabras sueltas siguen pegadas a su marco.
 - Los textos (sans y a mano), garabatos, vaso y recortes miden fracción del **lado corto**: igual de grandes en los tres formatos; si una línea no cabe en el ancho se reduce sola.

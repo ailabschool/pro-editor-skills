@@ -127,6 +127,10 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ## Formatos: 9:16 y 16:9
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 Por defecto 1080×1920. Horizontal 1920×1080:
 
 ```bash

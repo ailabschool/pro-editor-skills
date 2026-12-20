@@ -45,6 +45,10 @@ Si lo que buscas es una frase sobre fondo liso cuya ÚLTIMA palabra cicla tipogr
 | `cicla_fin` | Tipografía en la que se asienta al terminar `cicla_dur` (por defecto, la del resto del texto). |
 
 ## Formatos: 16:9, 9:16 y 1:1
+
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 Igual que la skill base: cambia `"w"`/`"h"` o `"formato"` y el bloque se acomoda en el área segura de cada formato
 (tabla en `subtitulo-repartido-en-pantalla`). El ciclo no depende del formato: los tamaños van en fracción del lado
 corto. En 9:16 la palabra que cicla con la tipografía más ancha (píxel, losa) puede llegar al borde del área segura:

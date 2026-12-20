@@ -97,6 +97,10 @@ original no tiene) y deja que las pausas largas queden sin texto.
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 `pd_palabra` y `pd_plano` leen el formato del cuadro: basta poner `"w"`/`"h"` (o `"formato": "9:16"`) en el EDL. Los
 dos estilos del ejemplo existen en los dos formatos:
 

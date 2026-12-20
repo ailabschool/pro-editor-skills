@@ -61,6 +61,10 @@ Un aro fijo (ocular) y dentro una imagen circular distinta por cuadro (12), con 
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 Las transiciones se piden igual en los dos formatos (`"w"`/`"h"` o `"formato"` en el EDL; `build_edl.py --formato 9:16` en los ejemplos). Lo que cambia en vertical:
 
 - **Retícula de losetas:** 8×4 se voltea a 4×8 para que las losetas sigan casi cuadradas (270×240 px en vez de 240×270). Vale para `tin.tiles` (`cream`, `black`, `swap`), `tout.tiles_in`, las costuras (`seams`), `glitch` (10×6 → 6×10) y el gráfico `grid`. `"fijo": true` conserva la retícula escrita.

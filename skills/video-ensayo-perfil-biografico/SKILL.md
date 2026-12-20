@@ -71,6 +71,10 @@ Parámetros y JSON de cada una: `references/escenas.md`.
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 ```bash
 python3 build_edl.py                   # edl.json (base 16:9) y edl_ailab.json (AI Lab School 9:16)
 python3 build_edl.py --formato 9:16    # edl_916.json        (base en vertical, 1080×1920)

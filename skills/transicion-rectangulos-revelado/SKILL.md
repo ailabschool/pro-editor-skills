@@ -104,6 +104,10 @@ Una placa es un plano normal del motor (`src`, `in`, `speed`, `cam`, `look`) o `
 - Paridad contra una referencia: `npx hyperframes measure energy REF.mp4 TUYO.mp4` (r ≥ 0.85, lag 0) y `measure look REF.mp4 --compare TUYO.mp4`.
 
 ## Formatos: 16:9 y 9:16
+
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - **Cómo pedirlo:** `python3 build_edl.py` → `edl.json` (franja 16:9 dentro de 1080×1920) y `edl_ailab.json` (9:16 a
   cuadro completo); `python3 build_edl.py --formato 16:9` → `edl_169.json` y `edl_ailab_169.json` (1920×1080).
 - **Rectángulos, `inset`, `de`, HUD y patrones `auto`** son fracción de la franja (o del cuadro): no cambian con el formato.

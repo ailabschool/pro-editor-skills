@@ -80,6 +80,10 @@ Tipografías por clave: `sans` (Inter 700), `sans_xb` (800), `sans_bk` (900), `d
    render: `nice python3 ../../kit/proedit.py edl.json salida.mp4` (≈ 1 min por 14 s en 2 núcleos).
 
 ## Formatos: 16:9 y 9:16
+
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - Cómo pedirlo: `python3 build_edl.py --formato 16:9` → `edl_169.json` y `edl_Df_H_169.json` (1920×1080); `--formato 9:16` → `edl_916.json` y `edl_Df_H_916.json` (1080×1920); sin argumento, los 1:1 medidos. En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`. Las medidas (`x`, `y`, `xh`) no cambian.
 - `pv_palabra`: el alto de x y la sombra son fracción del **lado corto** (0.058 → 63 px en los tres formatos); la palabra sigue al centro (`y` 0.502 del alto, dentro del área segura en vertical) y `max_w` la reduce si no cabe.
 - `pv_nota`: el bloque del gancho se lee sobre un cuadrado de lado corto colocado en el cuadro con `"ancla": [ax, ay]` (0–1 del espacio sobrante; por defecto `[0.5, 0.42]`): centrado a lo ancho en 16:9 y, en 9:16, a todo el ancho y a 0.42 del alto sobrante.

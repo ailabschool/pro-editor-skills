@@ -68,6 +68,10 @@ Generadores (`gen`): `blanco`, `negro`, `marmol`, `nube`, `venas`, `multitud`, `
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 Medido en 16:9 (1920×1080); el mismo EDL sale en vertical 9:16 (1080×1920) sin cambiar `radio` ni `pan`.
 
 - **Cómo pedirlo**: `python3 build_edl.py --formato 9:16` (o con `--ailab`) escribe `edl_916.json` / `edl_ailab_916.json`; sin argumento escribe los 16:9 de siempre. En un EDL propio: `"w": 1080, "h": 1920` o `"formato": "9:16"`.

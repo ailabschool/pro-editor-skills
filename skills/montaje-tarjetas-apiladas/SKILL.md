@@ -92,6 +92,10 @@ plugin usa `face_landmarker.task` de `PROEDIT_MODELS`, de `scripts/models/` o lo
 5. Stills en 0, 7, 20, 41, 58, 74, 126, 185; luego hoja de contacto; un solo render con `nice`.
 
 ## Formatos: 16:9 y 9:16
+
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - Cómo pedirlo: `python3 build_edl.py` escribe el 9:16 medido (`edl.json`, 1080×1920) y `--formato 16:9` escribe `edl_169.json` (1920×1080). En un EDL propio: `"w"`/`"h"` o `"formato": "16:9"`.
 - En horizontal los TAMAÑOS (alto de cara, ventana, letra, interlínea) se miden sobre una caja 9:16 de alto 1.44 × alto del cuadro (875×1555): la cara mide 0.155 × 1555 = 241 px y su tarjeta 717×995, entera dentro del cuadro. Las POSICIONES (`ojos`, `x_izq`, `x_der`, `y0`, `x`, `y`) siguen siendo fracción del cuadro.
 - `tc_rafaga_caras` 16:9: `ojos [0.5, 0.30]`; el texto serif flanquea la tarjeta: `x_izq 0.215`, `x_der 0.785`, `y0 0.47` (letra 0.064 → 99 px).

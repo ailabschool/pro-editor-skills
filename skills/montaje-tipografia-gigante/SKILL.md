@@ -72,6 +72,10 @@ python3 ../../kit/proedit.py edl.json salida.mp4                  # ~35 s de ren
 5. Revisa con `--still` y `--sheet` antes del render completo.
 
 ## Formatos: 16:9 y 9:16
+
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - Cómo pedirlo: `python3 build_edl.py --formato 16:9` → `edl_169.json` (1920×1080); `--formato 9:16` → `edl_916.json` (1080×1920); sin argumento, el 3:2 medido (`edl.json`, 1620×1080). En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`. La tabla de planos y las palabras son las mismas.
 - `tg_palabra` en horizontal llena el ALTO (como se midió). En vertical llena el ANCHO: las palabras cortas (2–4 letras) siguen ocupando todo el alto; las largas no se aplastan más que `xscale_min` (0.22): bajan de alto y quedan centradas (`APRENDES` ≈ 0.42 del alto, `USAR` ≈ 0.85). `"ancla_y": 0` las pega arriba, `1` abajo.
 - Escenas generadas (`tg_ui`, `tg_reloj`, `tg_noche`): en vertical se dibujan sobre un lienzo 3:2 del alto del cuadro y se recorta la franja centrada en lo importante (el cabezal del timeline, el celular, el reloj…): un detalle macro sin deformar. `"foco_x": 0–1` en el plano elige otra franja.

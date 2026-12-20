@@ -96,6 +96,10 @@ Funciones Python reutilizables del plugin: `re_background`, `re_text`, `re_block
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 - `python3 build_edl.py [--ailab] --formato 4:3|16:9|9:16` → `edl.json` (4:3, nativo, sin argumento), `edl_169.json` (1920×1080), `edl_916.json` (1080×1920); con `--ailab`: `edl_ailab.json`, `edl_ailab_169.json`, `edl_ailab_916.json`. En un EDL propio basta `"w"`/`"h"` o `"formato"`; las piezas se escriben igual (x de ancho, y de alto, tamaños de alto 4:3).
 - **16:9**: mismo EDL que 4:3. Los textos siguen en sus esquinas y miden lo mismo; fotos, marco de puntos y tarjetas conservan su proporción 4:3 (su ancho se mide sobre alto × 4/3, no se estiran).
 - **9:16** (lo hace el plugin): x, y se llevan al área segura (y 0.10–0.82, x 0.035–0.965, también las guías); el texto se mide sobre el lado corto (cap 0.045 = 49 px, igual que en 4:3); fotos, círculos, ilustración, iconos y tarjeta pop sobre ancho × 3/4 (mismo tamaño relativo al ancho); las líneas de escaneo conservan su periodo; un bloque que no cabe hasta el margen se reduce solo. `"ajusta": false` en la tarjeta apaga todo esto.

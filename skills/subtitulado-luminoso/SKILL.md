@@ -113,6 +113,10 @@ Sin `frases`, la capa corta sola cada 4 palabras o en pausas de más de 0.35 s.
 - Paridad con HyperFrames: `measure look REF --compare TUYO` (luma 0.98) y `measure energy` (r 0.76, lag 0).
 
 ## Formatos: 16:9 y 9:16
+
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - **Cómo pedirlo:** `python3 build_edl.py` → `edl.json` (9:16, el medido); `python3 build_edl.py --formato 16:9` → `edl_169.json`.
   Marca: `build_edl_ailab.py` (9:16) y `build_edl_ailab.py 169` (16:9). `render.py` toma el tamaño del EDL (`"w"`/`"h"`).
 - **Tamaños:** las medidas son fracción del ALTO de un 9:16. En horizontal `sl_capa` dibuja con unidad = alto × `"escala"`

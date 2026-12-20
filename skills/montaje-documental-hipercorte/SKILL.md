@@ -62,6 +62,10 @@ Para piezas de 20–30 s: gancho, aceleración, una pieza grande, énfasis y cie
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 El motor y las siete familias de escenas (`a_`…`g_`) componen en horizontal y en vertical; el reel de referencia es 16:9 y ese camino no cambia.
 
 - **Pedir el formato:** `"w": 1920, "h": 1080` o `"w": 1080, "h": 1920` en el EDL (o `"formato": "16:9" | "9:16"`). En los ejemplos: `python3 build_edl.py --formato 9:16` escribe `edl_916.json` (sin argumento, el `edl.json` 16:9 de siempre); `examples/paridad/unir.py --formato 9:16` une los siete tramos verticales.

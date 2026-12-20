@@ -157,6 +157,10 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ## Formatos: 9:16 y 16:9
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 Por defecto 1080×1920. Horizontal 1920×1080: `python3 montaje.py mi_reel.json --formato 16:9` (también `1:1`, `4:5`, `ANCHOxALTO`; combina con `--previa`, que rinde a 960×540), o en el JSON `"formato": "16:9"` o `"ancho": 1920, "alto": 1080`. El plan de cortes no depende del formato.
 
 | Preset | 9:16 | 16:9 |

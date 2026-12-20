@@ -135,6 +135,10 @@ claves `hold` ni `step` en estos planos; la cámara de una fuente va en `camara`
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 A y B se midieron en vertical (1080×1920) y C en horizontal (1920×1080); las tres familias salen en los dos formatos.
 
 - **A · Edit 1‑bit**: `python3 build_edl.py --formato 16:9` escribe `edl_169.json` (sin argumento, el `edl.json` vertical de siempre). En vertical la imagen vive en la franja y 31.7 %–68.3 %; en 16:9 **llena el cuadro** (el plugin elige la franja si el plano no trae `"banda"`; en 1:1 deja una franja 1.534:1 centrada). El tablero del contador conserva su proporción medida y queda centrado. Mismos cortes, sacudidas y umbrales.

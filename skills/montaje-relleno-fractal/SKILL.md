@@ -78,6 +78,10 @@ Máscaras disponibles: `persona`, `multiclase` (pelo/piel/ropa), `piel`, `iris`,
 5. Render. El audio, aparte; el original pide un golpe por cuadro encendido o un pulso grave en cada apagado largo.
 
 ## Formatos: 16:9 y 9:16
+
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - Cómo pedirlo: `python3 build_edl.py --formato 16:9` escribe `edl_169.json` (1920×1080) y `--formato 9:16` escribe `edl_916.json` (1080×1920); sin argumento sale el 3:2 medido (`edl.json`, 1620×1080). En un EDL propio basta `"w"`/`"h"` o `"formato": "9:16"`.
 - Los tamaños (`sujeto.s`, `s` de las manos y del caminante, `r` del halo, brillo de las estrellas) son fracción del **alto en horizontal y del ancho en vertical**: el sujeto mide los mismos píxeles en los dos formatos en vez de salir al doble y cortado. Las posiciones `x`, `y` siguen siendo fracción del cuadro.
 - El ojo generado (`fondo.tipo: "ojo"`) se dibuja en vertical sobre un lienzo más ancho, con el ojo a ~0.92 del ancho, y se recorta centrado en él: no se estira ni pierde los lagrimales.

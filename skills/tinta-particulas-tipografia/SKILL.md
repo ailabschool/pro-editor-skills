@@ -108,6 +108,10 @@ Fuentes por nombre corto (`font`): `sans`, `sans_m`, `sans_b` (Inter), `serif`, 
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 - `python3 build_edl.py [--ailab]` → `edl.json` / `edl_ailab.json` (1920×1080, lo medido); `python3 build_edl.py [--ailab] --formato 9:16` → `edl_916.json` / `edl_ailab_916.json` (1080×1920). En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`.
 - **Vista.** Fuera de 16:9 cada escena se dibuja en su lienzo 16:9 virtual (las mismas coordenadas de siempre) y el cuadro real ve una parte:
   - escenas de foto (`tp_enjambre`, `tp_tinta`, `tp_disolucion`, `tp_cruz`, `tp_garabato` con `src`): el lienzo cubre el cuadro, igual que la foto; en 9:16 se ve la franja x 0.342–0.658 del lienzo y todo lo anclado a la foto (emisor, cruz, óvalo `frente`, máscara de revelado) sigue sobre el sujeto. Para pasar una x del cuadro vertical al lienzo: `0.5 + (x − 0.5) × 0.316` (`LX()` en `build_edl.py`); los anchos y radios se multiplican por 0.4–0.5 (`r` del enjambre 0.085, espiral 0.105, brochazos `w` 0.05);

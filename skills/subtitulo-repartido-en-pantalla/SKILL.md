@@ -37,6 +37,10 @@ En el repo: `kit/`, `examples/subtitulo_repartido/` y `references/DdNV-5dRAqI/su
 - Se dibuja después del etalonaje (`"over_finish": true`): blanco o negro puros.
 
 ## Formatos: 16:9, 9:16 y 1:1
+
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 El mismo gráfico sirve en los tres; solo cambia `"w"`/`"h"` (o `"formato": "16:9"` / `"9:16"` / `"1:1"` / `"4:5"`).
 Todas las medidas van en fracción del **lado corto**, así que el texto mide lo mismo en px en cualquier formato.
 | | 16:9 (1920×1080) | 9:16 (1080×1920) | 1:1 |
