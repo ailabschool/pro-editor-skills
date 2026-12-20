@@ -81,6 +81,10 @@ Con logotipo real: `{"type": "image", "src": "logo.png", "h": 0.17, "fade_in": 6
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 Se pide con `"w"`/`"h"` (o `"formato": "9:16"`) en el EDL; en los ejemplos, `build_edl.py --formato 9:16`. Los gráficos se miden sobre el **lado corto** (en 16:9 es el alto, como en las tablas de arriba), salvo `title`, que es fracción del alto.
 
 | Gráfico | 9:16 (1080×1920) |

@@ -63,6 +63,10 @@ encuadre del mapa se llama `vista` y la toma de fondo va dentro de `placa`. Pon 
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 El original es 16:9 (1920×1080) y ese camino no cambia. Vertical: `"w": 1080, "h": 1920` (o `"formato": "9:16"`) en el
 EDL, o `python3 build_edl.py [--ailab|--traza] --formato 9:16` (escribe `edl_916.json`, `edl_ailab_916.json`,
 `edl_traza_916.json`; sin argumento o con `--formato 16:9` sale el nativo).

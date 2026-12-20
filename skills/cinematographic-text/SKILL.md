@@ -64,6 +64,10 @@ Opciones de `ct_texto`: `estilos` (sobrescribe por estilo: `fuente`, `acento`, `
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 - Nativo 9:16 (`"w": 1080, "h": 1920`): `python3 build_edl.py [--ailab]` → `edl.json` / `edl_ailab.json`, tal como se midió.
 - Horizontal 16:9: `python3 build_edl.py --formato 16:9 [--ailab]` → `edl_169.json` / `edl_ailab_169.json` (`"w": 1920, "h": 1080`). En un EDL propio basta cambiar `w`/`h` (o `"formato": "16:9"`); las piezas no se tocan.
 - Todas las alturas de `ESTILOS`, los huecos, el resplandor y la sombra se miden contra un alto de referencia: en vertical es el alto del cuadro; en 16:9 y 1:1 es lado corto × 16/9. Así la letra mide lo mismo respecto al lado corto: golpe 130 px de mayúscula, grande 117 px, serif 56 px, sub 35 px, tanto en 1080×1920 como en 1920×1080.

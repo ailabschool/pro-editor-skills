@@ -172,6 +172,10 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ## Formatos: 9:16 y 16:9
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 Por defecto el lienzo es 1080×1920. Horizontal 1920×1080: `python3 scripts/render.py proyecto.json --formato 16:9` (también `1:1`, `4:5`, `ANCHOxALTO`), o en el proyecto `"lienzo": "16:9"` o `"W": 1920, "H": 1080`. `--borrador` rinde a la mitad en cualquiera.
 
 Ojo: `"formato": {"tipo": ...}` sigue siendo el **área de la imagen** (vertical, banda, marco, cuadrado, franjas), no el lienzo. En horizontal cada área se rehace:

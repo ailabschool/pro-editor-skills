@@ -51,6 +51,10 @@ Look a medida en el EDL: `"look": {"stops": [[0,"#010206"],[0.5,"#296b6a"],[1,"#
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 El color no depende del formato: los mismos `look`, `finish` y recursos sirven con `"w": 1920, "h": 1080` y con `"w": 1080, "h": 1920` (o `"formato": "9:16"`; en los ejemplos, `build_edl.py --formato 9:16`). Ten en cuenta al pasar a vertical:
 
 - **Viñeta:** es elíptica y se ajusta al cuadro; en 9:16 oscurece más arriba y abajo que a los lados. Si tapa texto en el tercio inferior baja `finish.vignette` de 0.5 a 0.4.

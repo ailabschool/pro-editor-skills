@@ -99,6 +99,10 @@ baja solo a `scripts/models/` la primera vez) y `ffmpeg`.
   `measure look` global same_look true (luma ×1.10, contraste ×0.89, saturación ×0.92).
 
 ## Formatos: 16:9 y 9:16
+
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - **Cómo pedirlo** (`build_edl.py`): sin argumentos → `edl.json` (16:9, lo medido); `--formato 9:16` → `edl_916.json`;
   `--ailab` → `edl_ailab_9x16.json` (9:16); `--ailab --formato 16:9` → `edl_ailab_169.json`.
   El formato elige la tabla de medidas `L`; la marca solo cambia fuente, acento y CTA.

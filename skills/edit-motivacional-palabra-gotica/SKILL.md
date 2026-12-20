@@ -82,6 +82,10 @@ imagen para que no toquen el texto.
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 El estilo se midió en vertical (1080×1920) y ese camino no cambia. Para horizontal pon `"w": 1920, "h": 1080` (o
 `"formato": "16:9"`) en el EDL, o corre `python3 build_edl.py [--ailab] --formato 16:9` (escribe `edl_169.json` /
 `edl_ailab_169.json`; sin argumento o con `--formato 9:16` sale el nativo).

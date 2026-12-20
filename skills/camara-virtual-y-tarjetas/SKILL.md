@@ -60,6 +60,10 @@ El plano completo se encoge a 0.47 (cada cuadro recorre 40 % de lo que falta) y 
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 Se pide con `"w"`/`"h"` (1920×1080 o 1080×1920) o `"formato"` en el EDL; en los ejemplos, `build_edl.py --formato 9:16` escribe `edl_916.json`.
 
 | Recurso | 16:9 | 9:16 |

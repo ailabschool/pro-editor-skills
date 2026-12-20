@@ -98,6 +98,10 @@ y se guarda en `<carpeta del EDL>/_cache_tb/`. Las tildes sobre mayúsculas sobr
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 Los dos ejemplos existen en ambos formatos (el EDL lleva `"w"`/`"h"`; `caja`, `x`, `y` y `alto` son fracción del cuadro y `alto` es fracción del ALTO):
 
 | Comando | Salida | Formato |

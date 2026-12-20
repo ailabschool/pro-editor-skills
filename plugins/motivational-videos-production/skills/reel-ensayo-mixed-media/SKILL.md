@@ -68,6 +68,10 @@ Reglas de rotación: nunca el mismo layout en dos frases seguidas, salvo `diagon
 
 ## Formatos: 9:16 y 16:9
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 Se elige con `lienzo.formato` o con `--formato` (manda sobre el JSON y descarta su `w`/`h`):
 
 ```bash

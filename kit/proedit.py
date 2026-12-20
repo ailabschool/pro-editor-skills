@@ -480,8 +480,9 @@ _ink = {}
 def tr_ink(f, q, seed):
     """Disolvencia de tinta a negro: manchas orgánicas (ruido de baja frecuencia umbralizado) crecen en ~4 cuadros."""
     H, W = f.shape[:2]
+    seed = (seed, W, H)          # la mancha depende del tamaño: sin esto truena al renderizar dos formatos en un proceso
     if seed not in _ink:
-        rng = np.random.default_rng(seed)
+        rng = np.random.default_rng(seed[0])
         n = rng.random((H // 90 + 2, W // 90 + 2)).astype(np.float32)
         n = cv2.GaussianBlur(cv2.resize(n, (W, H), interpolation=cv2.INTER_CUBIC), (0, 0), 12)
         n = (n - n.min()) / (n.max() - n.min())

@@ -243,6 +243,7 @@ python3 build_edl.py --formato 9:16          # escribe edl_916.json (16:9 escrib
 python3 ../../kit/proedit.py edl_916.json --sheet hoja.jpg --every 12
 ```
 
+- **[Cómo se ve cada skill en ambos formatos](docs/FORMATOS.md)**: una imagen por skill con la salida en 16:9 y en 9:16; la misma imagen está en la sección «Formatos» de cada `SKILL.md` (`skills/<nombre>/formatos.jpg`).
 - En cada ejemplo, `edl.json` es el formato del reel y `edl_169.json` / `edl_916.json` el otro (con `_ailab` para la versión de marca).
 - En un EDL propio: `"w"`/`"h"` o `"formato": "16:9" | "9:16" | "1:1" | "4:5"` en la raíz. Si el EDL trae tamaños y posiciones escritos para un formato, genera el otro con `--formato` en vez de solo cambiar `w`/`h`.
 - Las skills de videos motivacionales usan sus propios scripts con el mismo `--formato`.

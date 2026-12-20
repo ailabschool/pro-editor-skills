@@ -90,6 +90,10 @@ y la palabra serif van con `"over_finish": true`. Los POST de imagen llevan `"pr
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 El estilo se midió en 9:16 y ese es el formato por defecto. Para horizontal:
 
 ```bash

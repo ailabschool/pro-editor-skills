@@ -102,6 +102,10 @@ python3 build_edl.py --ailab && python3 ../../kit/proedit.py edl_ailab.json aila
 - [ ] `measure cuts` de HyperFrames da los cortes en los cuadros de tu tabla; `measure energy` contra el original r ≥ 0.8.
 
 ## Formatos: 16:9 y 9:16
+
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - **Cómo pedirlo:** `python3 build_edl.py [--ailab]` → 1080×1920 (lo medido); agrega `--formato 16:9` →
   `edl_169.json` / `edl_ailab_169.json` (1920×1080). A mano basta cambiar `"w"`/`"h"`: el plugin recompone solo.
 - **Composición 16:9:** las dos tarjetas pasan a apaisadas 16:9, lado a lado y con los bordes de abajo alineados:

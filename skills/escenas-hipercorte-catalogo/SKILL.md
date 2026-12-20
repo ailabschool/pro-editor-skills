@@ -59,6 +59,10 @@ Las 75.7 s del original (`DgseSddIpQy`) se rehicieron **escena por escena** con 
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 Todas las escenas del catálogo se midieron en 16:9 (ese render no cambia) y se recomponen solas en 9:16 según `"w"`/`"h"` del EDL. Para generar el vertical de un tramo: `python3 build_edl.py --formato 9:16` → `edl_916.json`.
 
 | Escena | Qué cambia en 9:16 |

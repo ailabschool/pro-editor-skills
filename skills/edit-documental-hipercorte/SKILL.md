@@ -67,6 +67,10 @@ Para piezas de 20–30 s usa gancho, aceleración, una pieza grande, énfasis y 
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 El estilo se midió en 16:9, pero el kit lo compone igual en vertical para Reels, TikTok y Shorts.
 
 - **Cómo pedirlo:** `"w": 1920, "h": 1080` (o `"formato": "16:9"`) y `"w": 1080, "h": 1920` (o `"formato": "9:16"`). La demo: `python3 build_edl.py --formato 9:16` → `edl_916.json`.

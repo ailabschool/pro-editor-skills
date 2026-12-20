@@ -128,6 +128,10 @@ por eso la c√°mara de `ce_pagina` se llama `camara`. La clave `cam` del motor s√
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 Cada pieza tiene un formato de origen, pero las tres sirven en horizontal y en vertical. Se pide con `"w"`/`"h"` (o
 `"formato"`) en el EDL, o con `--formato` en los scripts:
 

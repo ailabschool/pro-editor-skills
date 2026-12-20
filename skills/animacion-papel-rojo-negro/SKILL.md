@@ -83,6 +83,10 @@ Unidades: x = fracción del ancho; y y tamaños = fracción del alto; `f0`/`f1` 
 
 ## Formatos: 16:9 y 9:16
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+
 - `python3 build_edl.py [--ailab] --formato 4:3|16:9|9:16` → `edl.json` (4:3, nativo, sin argumento), `edl_169.json` (1920×1080) o `edl_916.json` (1080×1920); con `--ailab`: `edl_ailab.json`, `edl_ailab_169.json`, `edl_ailab_916.json`. En un EDL propio basta `"w"`/`"h"` o `"formato"`.
 - **Lienzo de diseño.** Cada escena se maqueta siempre en un lienzo 4:3 (x = fracción de su ancho; y y tamaños = fracción de su alto) que el plugin coloca dentro del cuadro: en 16:9 a todo el alto y centrado (1440×1080 dentro de 1920×1080); en 9:16 y 1:1 a todo el ancho y centrado en el área segura (1080×810 con centro en y 0.445). El papel, la luz, el grano, el borde y el patrón llenan el cuadro entero, y lo que se sale del lienzo (macros, líneas a sangre, el recorte que entra desde arriba) se dibuja hasta el borde real.
 - `"lienzo": {"s": 1.1, "x": 0.5, "y": 0.44}` en la escena lo agranda o lo mueve. En 9:16 el ejemplo usa s 1.1 en las palabras de marcador y la proporción áurea, 1.25 en la rueda y 1.06 en la tabla; no pases de 1.1 si hay texto con `ancho` ≥ 0.8 o anclado a x < 0.2.
