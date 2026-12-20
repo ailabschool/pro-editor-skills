@@ -96,6 +96,11 @@ edl = {"w": 1920, "h": 1080, "fps": 24,
        "shots": shots, "captions": caps,
        # título grande de 1 palabra: entra en el corte del robot naranja (139), cruza el corte (150) y sale en el siguiente (159)
        "gfx": [{"type": "fm_bigword", "text": "inteligencia", "start": 139, "dur": 20}]}
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "edl.json")
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from _formato import formato_arg, adaptar, nombre
+FMT = formato_arg()          # --formato 16:9 (nativo, edl.json) | 9:16 (edl_916.json)
+edl = adaptar(edl, FMT)
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), nombre(FMT))
 json.dump(edl, open(out, "w"), indent=1, ensure_ascii=False)
 print(out, sum(s["dur"] for s in shots), "cuadros")

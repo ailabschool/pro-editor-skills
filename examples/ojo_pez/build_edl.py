@@ -2,6 +2,8 @@
 
   python3 build_edl.py                 # original: Inter Bold + amarillo        -> edl.json
   python3 build_edl.py --vertical      # 9:16 AI Lab School (Montserrat, naranja) -> edl_vertical.json
+  python3 build_edl.py --formato 16:9  # original en 16:9 -> edl_169.json   ·   --formato 9:16 -> edl_916.json
+  python3 build_edl.py --vertical --formato 16:9   # AI Lab School en 16:9 -> edl_ailab_169.json   (--formato 4:3 = nativo)
   python3 build_edl.py --previa        # lo mismo a media resolución (revisión rápida) -> edl_previa.json
   python3 ../../kit/proedit.py edl.json salida.mp4      |      --still 160 cuadro.png
 
@@ -11,12 +13,19 @@ Tramos (cuadros del original entre paréntesis): gancho cómic (0–52) · silue
 Los tiempos de cada palabra son los medidos; el texto es propio (aprender IA).
 """
 import json, math, os, sys
-V = "--vertical" in sys.argv
-W, H = (1080, 1920) if V else (1440, 1080)
+AILAB = "--vertical" in sys.argv or "--ailab" in sys.argv      # marca: Montserrat + naranja y cierre de comentar/seguir
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else None
+assert FORMATO in (None, "4:3", "16:9", "9:16"), "--formato 4:3 | 16:9 | 9:16"
+if FORMATO is None:
+    FORMATO = "9:16" if AILAB else "4:3"                      # nativos: original 4:3, AI Lab School 9:16
+V = FORMATO == "9:16"                                          # composición vertical (no depende de la marca)
+W, H = {"4:3": (1440, 1080), "16:9": (1920, 1080), "9:16": (1080, 1920)}[FORMATO]
 if "--previa" in sys.argv:          # media resolución para revisar rápido (todo se mide en fracciones)
     W, H = W // 2, H // 2
 U = min(W, H)
-EST = "ailab" if V else "original"
+H169 = FORMATO == "16:9"
+X = lambda x: .5 + (x - .5) * .75 if H169 else x      # en 16:9 lo que rodea al disco conserva su distancia al centro (en U)
+EST = "ailab" if AILAB else "original"
 K = lambda w, f, **k: dict(w=w, f=f, **k)          # palabra
 C = lambda w, f, **k: dict(w=w, f=f, clave=True, **k)   # palabra clave (color de acento)
 
@@ -48,7 +57,7 @@ tar2 = [("src/computers.mp4", 1, .66, .30, -6), ("src/factory.mp4", 2, .90, .26,
 if V:
     tar2 = [(a, b, .5 + (x - .78) * 1.5, .06 + (y - .26) * .34, r) for a, b, x, y, r in tar2[:4]]
 add(scene="fe_comic", dur=71, fondo=[[0, "negro"], [18, "rayos"]], centro=[sx + .02, .46], flash=[[15, "negativo"]],
-    figura=dict(src="src/banquero.mp4", matte="src/banquero_matte.mp4", modo="silueta", color="#f7b21e" if not V else "#141414", x=sx, base=1.0,
+    figura=dict(src="src/banquero.mp4", matte="src/banquero_matte.mp4", modo="silueta", color="#f7b21e" if not AILAB else "#141414", x=sx, base=1.0,
                 alto=.86 if not V else .56, recorta=[.17, .06, .74, .74], **{"in": 1.5}),
     tarjetas=[dict(src=a, **{"in": b}, x=x, y=y, w=.34 if not V else .30, rot=r, f=19, cambia=20 if n == 0 else 0)
               for n, (a, b, x, y, r) in enumerate(tar2)],
@@ -89,7 +98,7 @@ add(scene="fe_tres", dur=96, n=3, fichas=dict(f=[1, 3, 5], **ficha),
                 rot=[[0, 0], [62, 4, "lin"], [69, ROT, "out"], [95, ROT + 1.5, "lin"]],
                 zoom=[[0, 1.0], [62, 1.04, "lin"], [69, ZOOM, "out"], [95, ZOOM * 1.02, "lin"]]),
     icono=dict(tipo="guardar", x=g2[0], y=g2[1], alto=.14, f=69, rot=ROT),
-    textos=[dict(tipo="linea", x=ficha["x"], y=.27 if not V else .34, px=.068 if not V else .06, entra="cae", color="#f5d92e" if not V else "#ff7a1a",
+    textos=[dict(tipo="linea", x=ficha["x"], y=.27 if not V else .34, px=.068 if not V else .06, entra="cae", color="#f5d92e" if not AILAB else "#ff7a1a",
                  palabras=[K("Y", 3), K("hay", 5), K("3", 7), K("formas", 9), K("claras", 11)]),
             dict(tipo="apilado", x=.13 if not V else .10, y=.66 if not V else .545, px=.05, inter=1.0,
                  **({"sale": 64} if V else {}),
@@ -105,9 +114,9 @@ def fichas_plano(n, dur, f1):
         camara=dict(zoom=[[0, 1.12], [dur, 1.2, "lin"]], x=[[0, .5 + (n - 2) * .27 * U / W * .8], [dur, .5 + (n - 2) * .27 * U / W]]))
 fichas_plano(2, 29, 15)
 cxl = .46 if not V else .5
-cyl = .48 if not V else .42
+cyl = (.50 if H169 else .48) if not V else .42          # en 16:9 baja un poco: el arco de arriba no toca el borde
 A0, B0 = (1.12, .86) if not V else (.94, .72)
-A1, B1 = (.88, .72) if not V else (.84, .70)
+A1, B1 = (.88, .68 if H169 else .72) if not V else (.84, .70)
 add(scene="fe_lente", dur=92, src="src/joven.mp4", foco=[.42, .50], zoom=1.0, **{"in": 2.0}, cx=cxl, cy=cyl, entrada="glitch_blanco",
     ancho=[[0, A0], [36, A0], [56, A1]], alto=[[0, B0], [36, B0], [56, B1]],
     forma=[[0, 14], [36, 14], [46, 4, "in"], [56, 2.3, "out"]], fuerza=[[0, .16], [36, .16], [56, 1.0]],
@@ -124,9 +133,9 @@ add(scene="fe_lente", dur=85, src="src/joven.mp4", foco=[.42, .50], **{"in": 5.2
     ancho=[[0, .86], [28, .87, "lin"], [58, 1.02], [83, 1.05, "lin"]] if not V else [[0, .78], [28, .80, "lin"], [58, .95], [83, .98, "lin"]],
     alto=[[0, .85], [28, .86, "lin"], [58, .95], [83, .97, "lin"]] if not V else [[0, .78], [28, .80, "lin"], [58, .95], [83, .98, "lin"]],
     forma=2.0, fuerza=[[0, 1.0], [28, 1.05], [83, 1.4]], vineta=.7, pluma=.04, aro=1.0, aro_ang=-62, ca=[[0, 0], [28, .004], [70, .03]],
-    textos=[dict(tipo="apilado", x=(.19 if not V else .14), y=(.74 if not V else .50), px=.058, inter=.8,
+    textos=[dict(tipo="apilado", x=(X(.19) if not V else .14), y=(.74 if not V else .50), px=.058, inter=.8,
                  palabras=[K("Deja", 2, l=0, dx=.25), K("que", 4, l=1, dx=0), C("la práctica", 10, l=2, dx=.35), K("crezca", 24, l=1, dx=2.15)]),
-            dict(tipo="apilado", x=(.60 if not V else .58), y=(.42 if not V else .33), px=.058, inter=.8,
+            dict(tipo="apilado", x=(X(.60) if not V else .58), y=(.42 if not V else .33), px=.058, inter=.8,
                  palabras=[K("si", 34, l=0, dx=.9), K("la", 40, l=1, dx=.2), C("curiosidad", 46, l=2, dx=0), K("aprieta.", 64, l=3, dx=2.3)])])
 
 # ---------------------------------------------------------------- 7 · a cámara con arcos alrededor (50 cuadros)
@@ -145,14 +154,17 @@ add(scene="fe_pantalla", dur=60, busca="editor de video", busca_f=4, cps_f=2.6,
     subtitulo=[K("Una", 0), K("forma", 8), K("de", 13), K("hacerlo", 18), K("es", 23), K("pedirle", 28), K("a", 33),
                C("la IA", 43), K("un", 53)])
 
-if V:   # cierre AI Lab School: comentar y seguir (sin título en pantalla fuera del gancho)
+if AILAB:   # cierre AI Lab School: comentar y seguir (sin título en pantalla fuera del gancho)
     add(scene="fe_cabeza", dur=66, src="src/joven.mp4", foco=[.40, .44], zoom=1.22, latigo=4, tinte="#1a1a1a", tinte_mix=.35, **{"in": 3.0},
-        sub_y=.60, sub_px=.075,
+        sub_y=.60 if V else .66, sub_px=.075,
         subtitulo=[K("Comenta", 2), C("«IA»", 12), K("y", 26), K("síguenos", 30), K("en", 42), C("AI Lab School", 46, px=.06)])
 
 edl = {"w": W, "h": H, "fps": 30,
        "finish": {"vignette": 0, "grain": 0.012, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0},
        "shots": shots}
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), ("edl_vertical" if V else "edl") + ("_previa" if "--previa" in sys.argv else "") + ".json")
+nom = "edl_vertical" if AILAB else "edl"                       # nombres de siempre para los nativos
+if FORMATO != ("9:16" if AILAB else "4:3"):
+    nom = ("edl_ailab" if AILAB else "edl") + {"16:9": "_169", "9:16": "_916", "4:3": "_43"}[FORMATO]
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), nom + ("_previa" if "--previa" in sys.argv else "") + ".json")
 json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(out, sum(s["dur"] for s in shots), "cuadros")

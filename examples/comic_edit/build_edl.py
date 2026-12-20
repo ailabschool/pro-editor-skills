@@ -1,9 +1,14 @@
 """comic-edit · EDL del montaje estilo cómic (16:9, 24 fps, 615 cuadros = 25.6 s).
 Cada tramo respeta los tiempos medidos en el reel de referencia (ver references/DduRKPCy5Bd/analisis.md).
 Uso: python3 build_edl.py [--ailab]  ->  edl.json | edl_ailab.json
+     python3 build_edl.py [--ailab] --formato 9:16  ->  edl_916.json | edl_ailab_916.json (1080x1920, recompuesto: ver VERTICAL)
 Todo el texto es propio (IA / aprendizaje). Personas: «Using the Bank» (1947, dominio público)."""
 import json, sys
 AILAB = "--ailab" in sys.argv
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "16:9"
+if FORMATO not in ("16:9", "9:16"):
+    raise SystemExit("--formato 16:9 | 9:16")
+V916 = FORMATO == "9:16"
 ROJO = "#ff7a1a" if AILAB else "#e5322a"
 AMAR = "#ffffff" if AILAB else "#f6a31c"
 FNT_T = "Black" if AILAB else "Anton"           # título condensado (Montserrat Black en la versión AI Lab School)
@@ -106,12 +111,46 @@ shots.append({"scene": "ce_cierre", "dur": 36, "titulo": "AI LAB SCHOOL" if AILA
               "color": ROJO, "sombra": "#111111" if AILAB else "#2440c8",
               "fotos": ["src/crowd.mp4", "src/factory.mp4", "src/computers.mp4"], "luz": .38, "tin": {"type": "flash", "frames": 3}})
 
-edl = {"w": 1920, "h": 1080, "fps": 24,
+def vertical(shots):
+    """9:16: el plugin ya mide cajas, títulos, periódicos y viñetas contra el ancho; aquí se recoloca lo que en 16:9
+    vive a un costado (todo hacia el centro) y se agranda lo que tiene sitio de sobra a lo alto."""
+    al_centro = lambda x, k=.45: round(.5 + (x - .5) * k, 3)
+    for s in shots:
+        e = s["scene"]
+        if e == "ce_periodicos":                       # la página entera, centrada
+            for pg in s["paginas"]:
+                pg.update(x=al_centro(pg["x"], .3), y=.56, s=pg["s"] * .68, ds=pg["ds"] * .5, dx=pg["dx"] * .5)
+        elif e == "ce_pagina":                         # la cámara sigue a la caja de texto de cada viñeta
+            c1, c2, c3 = s["cajas"]
+            c3.update(x=.615, y=.24, f=44)             # la tercera caja baja a la misma viñeta (en 16:9 va en la de al lado)
+            k = s["camara"]
+            k[3].update(cx=c1["x"] - .005, cy=.37, s=2.3); k[4].update(cx=c1["x"] + .01, cy=.40, s=2.6)
+            k[5].update(cx=c2["x"], cy=.78, s=1.95); k[6].update(cx=c2["x"] + .01, cy=.80, s=2.1)
+        elif e == "ce_tipo_video":                     # bloques de letras al doble de ancho y en columna
+            for b in s["bloques"]:
+                b["ancho"] = round(b["ancho"] * 2.1, 3)
+                for c in b["claves"]:
+                    if 0 <= c["x"] <= 1:
+                        c["x"] = al_centro(c["x"], .5)
+            s["rayos"]["cx"] = .6
+        elif e == "ce_retrato":                        # etiqueta centrada bajo la cara, dentro del área segura
+            s["etiqueta"].update(x=al_centro(s["etiqueta"]["x"], .25), y=.62, px=.07)
+        elif e == "ce_glitch":
+            s["etiqueta"].update(y=.30, px=.085)
+        elif e == "ce_titulo_detras":
+            s.update(alto=.24, y=.36)
+    return shots
+
+if V916:
+    shots = vertical(shots)
+edl = {"w": 1080 if V916 else 1920, "h": 1920 if V916 else 1080, "fps": 24,
        "finish": {"vignette": .18, "grain": .03, "bloom": .22, "soft": .45, "ca": .0016, "cap": 1.0, "contrast": 1.06, "saturation": 1.0},
        "shots": shots, "captions": [], "gfx": []}
 if AILAB:   # título en pantalla solo en el gancho
     edl["gfx"] = [{"type": "title", "text": "LA IA YA ESTÁ AQUÍ", "start": 4, "dur": 44, "x": .5, "y": .86, "size": .085, "weight": "Black",
                    "color": "#ffffff", "shadow": .04, "fade_in": 3, "fade_out": 4, "over_finish": True}]
-out = "edl_ailab.json" if AILAB else "edl.json"
+    if V916:
+        edl["gfx"][0].update(size=.042, y=.74)
+out = ("edl_ailab" if AILAB else "edl") + ("_916" if V916 else "") + ".json"
 json.dump(edl, open(out, "w"), ensure_ascii=False, indent=1)
 print(out, sum(s["dur"] for s in shots), "cuadros")

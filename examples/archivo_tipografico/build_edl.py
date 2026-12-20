@@ -3,10 +3,14 @@
   python3 build_edl.py            -> edl.json       (18.3 s: tramos 0–8.1, 36.9–43.6 y 62.0–65.5 s de DfhzVs8q9NH)
                                      edl_tv.json    (11.4 s: TV, perfil, documento, esquinas y palabra-logo de DgLsl-oOTR_)
                                      edl_ailab.json (mismo montaje con la marca AI Lab School: naranja #ff7a1a + Montserrat)
+  python3 build_edl.py --formato 9:16  -> edl_916.json, edl_tv_916.json, edl_ailab_916.json (1080×1920; no toca los 16:9)
   python3 ../../kit/proedit.py edl.json out.mp4      |  --still N out.png
 Texto propio (mini-historia de la IA). Material: ver CREDITS.md.
 """
-import json, os, copy
+import json, os, copy, argparse
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--formato", choices=["16:9", "9:16"], default="16:9")
+FORMATO = _ap.parse_args().formato
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIN = {"vignette": .42, "grain": .045, "bloom": .3, "soft": 1.0, "ca": .0028, "cap": 1.0}
 P = lambda src, dur, **k: dict({"scene": "da_plano", "src": "src/" + src, "dur": dur, "look": "none"}, **k)
@@ -106,6 +110,53 @@ for s in ailab["shots"]:                                 # el rojo de marca pasa
     if isinstance(s.get("virado"), list) and s["virado"] and s["virado"][-1][1] == "rojo":
         s["virado"] = [[3, "bn"], [22, "naranja"]]
 
-for name, e in (("edl.json", edl), ("edl_tv.json", edl_tv), ("edl_ailab.json", ailab)):
+# ------------------------------------------------------------------ versión vertical 9:16 (1080×1920)
+# En vertical el plugin mide los tamaños contra el lado corto (1080), así que "size" vale lo mismo que en 16:9; aquí solo
+# se sube la letra chica (×1.55: se lee en celular), se apilan las frases que iban a lo ancho y se sube el texto que iba al lado.
+def vertical(e):
+    e = copy.deepcopy(e)
+    e["w"], e["h"] = 1080, 1920
+    for g in e["gfx"]:
+        if g["type"] == "da_numero":
+            g["size"] = .3
+        for it in g.get("items", []):
+            for p in [it] + it.get("partes", []):
+                if "size" in p:
+                    p["size"] = round(p["size"] * 1.55, 4)
+                for d in ("dx", "dy"):
+                    if d in p:
+                        p[d] = round(p[d] * 1.55, 4)
+    return e
+
+def vertical_principal(e):
+    e = vertical(e)
+    rojo, crema = [s for s in e["shots"] if s.get("scene") == "da_recorte"]
+    rojo["alto_v"] = .75                                  # sujeto más grande: las palabras gigantes quedan detrás de la cabeza
+    rojo["textos"][0].update(y=.3)
+    rojo["textos"][1].update(y=.62)
+    col = [("todo eso", .055, .165), ("viene", .2, .225), ("de una", .055, .297), ("sola", .2, .357), ("idea", .2, .45)]
+    for t, (_, size, y) in zip(crema["textos"], col):     # la frase que cruzaba el cuadro pasa a columna centrada
+        t.update(x=.5, y=y, size=size)
+    for it in e["gfx"][0]["items"]:                       # cierre: «que nadie» encima de «entendía», al centro
+        if it.get("t") in ("que", "que nadie"):
+            it.update(x=.5, y=.462, size=.06)
+        if it.get("t") == "entendía":
+            it.update(x=.5, y=.515)
+    return e
+
+def vertical_tv(e):
+    e = vertical(e)
+    e["shots"][2]["textos"][0].update(x=.5, y=.24, size=.062)     # «Así empezó» arriba, sobre el perfil
+    pos = {"nos": (.3, .665), "prometieron": (.6, .665), "máquinas": (.27, .705), "que": (.52, .705), "piensan": (.72, .705),
+           "y": (.22, .7), "solo": (.4, .7), "tenemos": (.69, .7), "preguntas": (.5, .7)}
+    for it in e["gfx"][0]["items"]:                       # la fila que cruzaba el televisor baja al mueble, en dos renglones
+        if it.get("t") in pos:
+            it["x"], it["y"] = pos[it["t"]]
+    return e
+
+salidas = (("edl.json", edl), ("edl_tv.json", edl_tv), ("edl_ailab.json", ailab))
+if FORMATO == "9:16":
+    salidas = (("edl_916.json", vertical_principal(edl)), ("edl_tv_916.json", vertical_tv(edl_tv)), ("edl_ailab_916.json", vertical_principal(ailab)))
+for name, e in salidas:
     json.dump(e, open(os.path.join(HERE, name), "w"), ensure_ascii=False, indent=1)
     print(name, sum(s["dur"] for s in e["shots"]), "cuadros")

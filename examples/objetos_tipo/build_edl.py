@@ -4,13 +4,34 @@ Genera:
   edl.json        reconstrucción con los tiempos EXACTOS del original (13 tramos, 404 cuadros = 33.7 s a 12 fps)
   edl_ailab.json  misma estructura en versión AI Lab School (Montserrat ExtraBold + serif cursiva, naranja #ff7a1a, CTA)
 Uso:  python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 90 prueba.png
+      python3 build_edl.py --formato 16:9   -> edl_169.json y edl_ailab_169.json (1920x1080)
+      python3 build_edl.py --formato 9:16   -> edl_916.json y edl_ailab_916.json (1080x1920, recompuesto: ver VERTICAL)
+      (sin argumento o --formato nativo: el 1348x1080 del original)
 Todo el material se dibuja por código (kit/fx/vo_objetos_tipo.py): no hay carpeta src/. Textos propios en español.
 Cada tramo anota entre paréntesis los cuadros del original que reproduce (cuadro = segundo × 12).
 """
-import json, os, copy
+import json, os, sys, copy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W, H, FPS = 1348, 1080, 12
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "nativo"
+TAM = {"nativo": (1348, 1080, ""), "16:9": (1920, 1080, "_169"), "9:16": (1080, 1920, "_916")}
+if FORMATO not in TAM:
+    raise SystemExit("--formato nativo | 16:9 | 9:16")
+W, H, SUF = TAM[FORMATO]
+FPS = 12
+
+# 9:16: el plugin mide todo contra el ANCHO (unidad U = ancho / 1.248) y centra la composición en el área segura.
+# Aquí se aprovecha el alto: "u" agranda la unidad del plano (objeto y texto juntos) y algunos bloques se recolocan.
+# Clave = número de plano (0-12). "textos" = cambios por bloque, en orden.
+VERTICAL = {
+    0: {"u": 1.3}, 1: {"u": 1.45}, 2: {"u": 1.5},
+    4: {"u": 1.3, "desliza": [21, 24, .5, .72]},
+    5: {"lado": .5},
+    6: {"u": 1.35}, 7: {"u": 1.1},
+    8: {"u": 1.7}, 9: {"u": 1.6, "textos": [{"x": .16}]},
+    10: {"u": 1.2}, 11: {"u": 1.25},
+    12: {"u": 1.6, "textos": [{"y": .37}]},
+}
 NEGRO = "#101010"
 
 def plano(scene, dur, **kw):
@@ -74,6 +95,15 @@ def construir(m):
               textos=[T(m["t13"], .062, .5, .44, 400, anchor="c", leading=.97, ev=m["ev13"],
                         glow={"r": .05, "a": .9, "decay": 6, "start": 0}, **blanco)]),
     ]
+    if FORMATO == "9:16":
+        for n, cambios in VERTICAL.items():
+            for k_, v in dict(cambios, **m.get("vertical", {}).get(n, {})).items():
+                if k_ == "textos":
+                    for t, c in zip(shots[n]["textos"], v):
+                        t.update(c)
+                else:
+                    shots[n][k_] = v
+        shots[7]["obj"]["path"] = [[0, .52, .6, 0], [1, .54, .63, 0], [2, .55, .7, 0]]   # la cámara clara cabe entera
     return {"w": W, "h": H, "fps": FPS, "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1}, "shots": shots}
 
 REF = {  # tipografía del original: grotesca apretada (Inter Tight, OFL) con cursiva de la MISMA familia
@@ -95,6 +125,7 @@ REF = {  # tipografía del original: grotesca apretada (Inter Tight, OFL) con cu
 AILAB = dict(REF)
 AILAB.update({  # Versión AI Lab School: Montserrat ExtraBold apretada + serif cursiva, naranja en luces y contadores, CTA al cierre
     "sans": lambda w: "montserrat:ExtraBold" if (w or 800) >= 600 else "montserrat:SemiBold", "ital": "instrument-italic", "tracking": -0.07,
+    "vertical": {0: {"u": 1.08}, 7: {"u": 1.0}},      # Montserrat es más ancha: en 9:16 estos dos planos crecen menos
     "acento": "#ff7a1a", "paleta": ["#ff7a1a", "#ffb060", "#ffffff", "#ff4d00"], "foco": "#ff7a1a", "rollo": "#ff7a1a", "boton": "#ff7a1a",
     "contador": {"pelota": {"start": 9, "color": "#ff7a1a", "path": [[0, -.02, .80], [1, .03, .75], [2, .10, .69], [3, .2, .61], [4, .33, .58]]},
                  "simbolos": ["+", "+", "+", "×", "×", "÷", "÷", "−", "−", "+", "$", "$", "$", "$"]},
@@ -102,7 +133,11 @@ AILAB.update({  # Versión AI Lab School: Montserrat ExtraBold apretada + serif 
     "t13": "Comenta *INTENCIÓN* y te mando la guía.\nSíguenos: *AI* *Lab* *School.*", "ev13": [0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 8, 9],
 })
 
+if FORMATO == "9:16":      # el cierre de dos líneas largas se parte en cuatro (mismas palabras, mismos tiempos)
+    REF["t13"] = "No dejes de *usar*\n*la* *IA,* claro.\nSolo úsala con\nmás *intención.*"
+    AILAB["t13"] = "Comenta *INTENCIÓN*\ny te mando la guía.\nSíguenos:\n*AI* *Lab* *School.*"
+
 if __name__ == "__main__":
-    for name, m in (("edl.json", REF), ("edl_ailab.json", AILAB)):
+    for name, m in (("edl%s.json" % SUF, REF), ("edl_ailab%s.json" % SUF, AILAB)):
         json.dump(construir(m), open(os.path.join(HERE, name), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("listo: edl.json, edl_ailab.json")
+    print("listo: edl%s.json, edl_ailab%s.json" % (SUF, SUF))

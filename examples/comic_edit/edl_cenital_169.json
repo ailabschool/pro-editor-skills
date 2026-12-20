@@ -1,0 +1,31 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 30,
+ "finish": {
+  "vignette": 0,
+  "grain": 0.02,
+  "bloom": 0,
+  "soft": 0.25,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "ce_cenital",
+   "dur": 302,
+   "ciclo": 100,
+   "paletas": "comic",
+   "palabras": [
+    "INTELIGENCIA",
+    "ARTIFICIAL"
+   ],
+   "fnt": "Anton",
+   "textura_fps": 12,
+   "arrugas": 0.8,
+   "pasos": 2
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}

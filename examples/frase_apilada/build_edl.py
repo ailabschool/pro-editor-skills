@@ -4,6 +4,7 @@ Genera:
   edl.json        reconstrucción fiel (720×1280 → 1080×1920, 30 fps): tiempos, posiciones y tamaños medidos
                   cuadro a cuadro; texto propio en español.
   edl_ailab.json  versión AI Lab School 9:16 (Montserrat, naranja/negro/blanco, bloque más grande, CTA al final).
+      python3 build_edl.py --formato 16:9  →  edl_169.json y edl_ailab_169.json (1920×1080, mismo bloque centrado)
 Uso:  python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 200 prueba.png
 No usa material externo (todo es tipografía); fuentes y licencias en CREDITS.md.
 """
@@ -108,7 +109,23 @@ def edl_ailab():
     return {"w": W, "h": H, "fps": FPS, "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0},
             "shots": shots, "captions": [], "gfx": []}
 
+def a_169(e, marca_y=None):
+    """16:9: mismas medidas. El plugin dibuja el bloque sobre un lienzo 9:16 virtual centrado de 1350×2400 px
+    (lado corto × 1.25), así que x / y / xh no cambian; solo se recoloca lo que vive lejos del bloque (la marca)."""
+    e["w"], e["h"] = 1920, 1080
+    if marca_y is not None:                 # y real deseada -> y del lienzo virtual
+        hv = 1080 * 1.25 * 16 / 9
+        for wd in e["shots"][-1]["words"]:
+            if wd["w"] == "AI LAB SCHOOL":
+                wd["y"] = round(0.5 + (marca_y - 0.5) * 1080 / hv, 5)
+    return e
+
 if __name__ == "__main__":
-    for name, e in (("edl.json", edl_fiel()), ("edl_ailab.json", edl_ailab())):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--formato", default="9:16", choices=["9:16", "16:9"])
+    h = ap.parse_args().formato == "16:9"
+    for name, e in ((("edl_169.json", a_169(edl_fiel())), ("edl_ailab_169.json", a_169(edl_ailab(), 0.90))) if h else
+                    (("edl.json", edl_fiel()), ("edl_ailab.json", edl_ailab()))):
         json.dump(e, open(os.path.join(HERE, name), "w"), ensure_ascii=False, indent=1)
         print(name, sum(s["dur"] for s in e["shots"]), "cuadros", round(sum(s["dur"] for s in e["shots"]) / FPS, 2), "s")

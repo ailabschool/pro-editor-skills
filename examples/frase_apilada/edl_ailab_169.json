@@ -1,0 +1,280 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 30,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "fa_frase",
+   "dur": 66,
+   "bg": "#000000",
+   "color": "#ffffff",
+   "look": "none",
+   "clean": true,
+   "soft": 0.45,
+   "words": [
+    {
+     "w": "Procura",
+     "font": "m_med",
+     "xh": 0.03583,
+     "x": 0.07306,
+     "y": 0.4213,
+     "f": 5
+    },
+    {
+     "w": "siempre",
+     "font": "m_black",
+     "xh": 0.05657,
+     "color": "#ff7a1a",
+     "x": 0.1862,
+     "y": 0.49485,
+     "f": 22
+    },
+    {
+     "w": "ser",
+     "font": "m_med",
+     "xh": 0.04526,
+     "x": 0.56203,
+     "y": 0.55708,
+     "f": 37
+    },
+    {
+     "w": "el",
+     "font": "m_med",
+     "xh": 0.04526,
+     "x": 0.81491,
+     "y": 0.55708,
+     "f": 51
+    }
+   ]
+  },
+  {
+   "scene": "fa_frase",
+   "dur": 47,
+   "bg": "#000000",
+   "color": "#ffffff",
+   "look": "none",
+   "clean": true,
+   "soft": 0.45,
+   "words": [
+    {
+     "w": "\"quiero",
+     "font": "m_black",
+     "xh": 0.0437,
+     "x": 0.11531,
+     "y": 0.43442,
+     "f": 0
+    },
+    {
+     "w": "entender",
+     "font": "m_semi_it",
+     "xh": 0.0361,
+     "x": 0.17231,
+     "y": 0.48762,
+     "f": 12
+    },
+    {
+     "w": "la",
+     "font": "m_semi_it",
+     "xh": 0.0361,
+     "x": 0.77729,
+     "y": 0.48762,
+     "f": 24
+    },
+    {
+     "w": "IA\"",
+     "font": "m_black",
+     "xh": 0.0494,
+     "color": "#ff7a1a",
+     "x": 0.65136,
+     "y": 0.55412,
+     "f": 37
+    }
+   ]
+  },
+  {
+   "scene": "fa_frase",
+   "dur": 51,
+   "bg": "#000000",
+   "color": "#ffffff",
+   "look": "none",
+   "clean": true,
+   "soft": 0.45,
+   "words": [
+    {
+     "w": "en",
+     "font": "m_black",
+     "xh": 0.03348,
+     "x": 0.094,
+     "y": 0.43143,
+     "f": 0
+    },
+    {
+     "w": "una",
+     "font": "m_black",
+     "xh": 0.03348,
+     "x": 0.27085,
+     "y": 0.43143,
+     "f": 10
+    },
+    {
+     "w": "oficina",
+     "font": "m_med",
+     "xh": 0.04567,
+     "x": 0.0734,
+     "y": 0.49256,
+     "f": 20
+    },
+    {
+     "w": "llena",
+     "font": "m_med",
+     "xh": 0.04567,
+     "x": 0.59142,
+     "y": 0.49256,
+     "f": 30
+    },
+    {
+     "w": "de:",
+     "font": "m_black",
+     "xh": 0.03777,
+     "x": 0.74049,
+     "y": 0.54578,
+     "f": 40
+    }
+   ]
+  },
+  {
+   "scene": "fa_frase",
+   "dur": 89,
+   "bg": "#000000",
+   "color": "#ffffff",
+   "look": "none",
+   "clean": true,
+   "soft": 0.45,
+   "words": [
+    {
+     "w": "\"eso",
+     "font": "m_black",
+     "xh": 0.0513,
+     "x": 0.29418,
+     "y": 0.4158,
+     "f": 0
+    },
+    {
+     "w": "no",
+     "font": "m_black",
+     "xh": 0.0646,
+     "x": 0.30938,
+     "y": 0.4975,
+     "f": 8
+    },
+    {
+     "w": "sé",
+     "font": "m_black",
+     "xh": 0.0646,
+     "x": 0.35118,
+     "y": 0.5792,
+     "f": 17,
+     "cycle": [
+      "m_black",
+      "m_reg_up",
+      "m_semi_it",
+      "m_black_up",
+      "m_med",
+      "m_black_it",
+      "m_xbold",
+      "m_reg",
+      "m_black"
+     ],
+     "cycle_frames": 8,
+     "fit_w": 0.2361111111111111,
+     "cx": 0.4692355555555555,
+     "top": 0.5146000000000001,
+     "max_xh": 0.09,
+     "cycle_colors": [
+      "#ffffff",
+      "#ff7a1a",
+      "#ffffff",
+      "#ff7a1a",
+      "#ffffff",
+      "#ff7a1a",
+      "#ffffff",
+      "#ffffff",
+      "#ff7a1a"
+     ]
+    },
+    {
+     "w": "\"",
+     "font": "m_black",
+     "xh": 0.0646,
+     "x": 0.616,
+     "f": 17,
+     "top": 0.487468
+    }
+   ]
+  },
+  {
+   "scene": "fa_frase",
+   "dur": 75,
+   "bg": "#000000",
+   "color": "#ffffff",
+   "look": "none",
+   "clean": true,
+   "soft": 0.45,
+   "words": [
+    {
+     "w": "Comenta",
+     "font": "m_med",
+     "xh": 0.02756,
+     "x": 0.07161,
+     "y": 0.43682,
+     "f": 0
+    },
+    {
+     "w": "\"APRENDO\"",
+     "font": "m_black",
+     "xh": 0.04061,
+     "color": "#ff7a1a",
+     "x": 0.14413,
+     "y": 0.49049,
+     "f": 10
+    },
+    {
+     "w": "y",
+     "font": "m_semi_it",
+     "xh": 0.03046,
+     "x": 0.3818,
+     "y": 0.534,
+     "f": 24
+    },
+    {
+     "w": "síguenos",
+     "font": "m_semi_it",
+     "xh": 0.03046,
+     "x": 0.48024,
+     "y": 0.534,
+     "f": 30
+    },
+    {
+     "w": "AI LAB SCHOOL",
+     "font": "m_bold",
+     "f": 44,
+     "x": 0.350462962962963,
+     "y": 0.68,
+     "xh": 0.0085,
+     "tracking": 0.18,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}

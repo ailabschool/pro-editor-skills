@@ -4,6 +4,8 @@ Solo se reconstruye la TIPOGRAFÍA; el fondo es material de dominio público (ve
 
 Uso:  python3 build_edl.py            -> edl.json        (estilo del original: amarillo neón)
       python3 build_edl.py --ailab    -> edl_ailab.json  (Versión AI Lab School: Montserrat + naranja #ff7a1a)
+      python3 build_edl.py --formato 16:9 [--ailab] -> edl_169.json / edl_ailab_169.json (1920x1080: misma letra respecto
+                                                al lado corto, subtítulo pequeño abajo; lo resuelve el plugin)
       python3 ../../kit/proedit.py edl.json --still 80 still.png
       python3 ../../kit/proedit.py edl.json out.mp4
 """
@@ -93,17 +95,21 @@ AILAB = {"golpe":  {"fuente": "mont_black", "color": "#ff7a1a", "glow_color": "#
                     "alto": 0.0275, "esc_acento": 1.08, "track": -0.01},
          "sub":    {"fuente": "mont_semi", "acento": "serif_it", "color": "#ffffff", "alto": 0.0175, "track": -0.01}}
 
-def edl(ailab=False):
+FORMATOS = {"9:16": (1080, 1920, ""), "16:9": (1920, 1080, "_169")}      # nativo 9:16
+
+def edl(ailab=False, formato="9:16"):
     g = {"type": "ct_texto", "start": 0, "dur": 360, "piezas": PIEZAS, "over_finish": True}
     if ailab:
         g["estilos"] = AILAB
         g["piezas"] = PIEZAS[:-len(SUBS)] + [sub("Comenta AGENTE y síguenos" if i == len(SUBS) - 1 else s[0], s[1], s[2]) for i, s in enumerate(SUBS)]
-    return {"w": 1080, "h": 1920, "fps": 24,
+    w, h, _ = FORMATOS[formato]
+    return {"w": w, "h": h, "fps": 24,
             "finish": {"vignette": 0.25, "grain": 0.012, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0, "contrast": 1.05, "saturation": 1.1},
             "shots": SHOTS, "gfx": [g]}
 
 if __name__ == "__main__":
     ail = "--ailab" in sys.argv
-    out = "edl_ailab.json" if ail else "edl.json"
-    json.dump(edl(ail), open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    fto = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "9:16"
+    out = ("edl_ailab" if ail else "edl") + FORMATOS[fto][2] + ".json"
+    json.dump(edl(ail, fto), open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(out, "listo: 360 cuadros")

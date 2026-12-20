@@ -8,10 +8,18 @@
   E (libre, 1.5 s): palabra a mano gigante con aberración cromática y subrayado que se traza.
 Textos propios (aprender IA). Uso: python3 build_edl.py [--ailab] && python3 ../../kit/proedit.py edl.json out.mp4
   --ailab: versión AI Lab School (naranja #ff7a1a en vez de rojo, título solo en el gancho).
+  --formato 4:3|16:9|9:16: 4:3 es el nativo (edl.json); 16:9 -> edl_169.json; 9:16 -> edl_916.json (con --ailab: edl_ailab_169/916).
+     El plugin maqueta cada escena en un lienzo 4:3 dentro del cuadro (16:9: centrado a todo el alto; 9:16: a todo el ancho,
+     centrado en el área segura). En 9:16 además se agranda el lienzo o el dibujo por escena y se rehacen dos composiciones (V).
 """
 import json, os, sys
 
 AILAB = "--ailab" in sys.argv
+FMT = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "4:3"
+DIM = {"4:3": (1440, 1080, ""), "16:9": (1920, 1080, "_169"), "9:16": (1080, 1920, "_916")}[FMT]
+V = FMT == "9:16"
+def LZ(k):                                         # lienzo agrandado solo en vertical (el dibujo llena el ancho)
+    return {"lienzo": {"s": k}} if V else {}
 ROJO = "#ff7a1a" if AILAB else "#8f0d14"          # tinta de trazos y textos
 PLENO = "#ff7a1a" if AILAB else "#9e1513"         # fondo pleno
 NEGRO = "#0e1112"
@@ -53,9 +61,9 @@ shots.append(shot(108, [
     M("NO", .5, .47, 30, 37, ancho=.22, pasos_in=1), M("TIENE", .5, .47, 37, 42, ancho=.5, pasos_in=0),
     M("REGLAS", .19, .47, 42, 48, ancho=.56, anchor="l", pasos_out=0),
     M("REGLAS...", .19, .47, 48, 75, ancho=.70, anchor="l", pasos_in=0, pasos_out=3),
-    M("PERO", .135, .49, 84, ancho=.105, color=ROJO, pasos_in=2),
-    M("SÍ TIENE.", .80, .49, 93, ancho=.15, color=ROJO, pasos_in=2)],
-    luz={"arruga": .13, "fuerza": .22, "u0": .5}))
+    M("PERO", .20 if V else .135, .49, 84, ancho=.105, color=ROJO, pasos_in=2),
+    M("SÍ TIENE.", .775 if V else .80, .49, 93, ancho=.15, color=ROJO, pasos_in=2)],
+    luz={"arruga": .13, "fuerza": .22, "u0": .5}, **LZ(1.1)))
 # A2 108-130: macro fijo de un diagrama rojo (solo se mueve la luz)
 shots.append(shot(22, [TR("rueda", previos=99, s=2.5, x=.02, y=.18, grosor=.034, temblor=.008)], luz={"ang": 20, "u0": .34}))
 # A3 130-151: macro de una línea que se está trazando
@@ -63,9 +71,14 @@ shots.append(shot(21, [TR("reticula", previos=7, tiempos=[[-30, 60]], s=2.7, x=1
                   luz={"ang": 60, "u0": .3}))
 # A4 151-229: retícula; dos rayas cortas se trazan (0-24 y 38-50); la columna entra un renglón cada 5-10 cuadros
 col = [["LA IA", 29], ["TIENE", 39], ["TODA", 44], ["CLASE", 49], ["DE", 56], ["LEYES.", 59]]
+# En vertical la retícula se redibuja para el cuadro alto (líneas a sangre arriba y abajo) y la columna crece a su derecha.
+RET_V = [[[-.08, -1.1], [-.08, 1.35]], [[-.7, .56], [.7, .56]], [[-.7, -.3], [-.08, -.3]], [[-.4, -.3], [-.4, .56]],
+         [[-.7, .1], [-.4, .1]], [[.3, .56], [.3, 1.35]], [[-.4, .25], [-.08, .25]], [[-.24, .25], [-.24, .56]]]
 shots.append(shot(78, [
+    TR("poli", pts=RET_V, previos=6, tiempos=[[0, 24], [38, 50]], s=1.0, grosor=.036, temblor=.006) if V else
     TR("reticula", previos=6, tiempos=[[0, 24], [38, 50]], s=1.0, grosor=.036, temblor=.006),
-    {"tipo": "columna", "lines": [{"t": t, "f": f} for t, f in col], "x": .565, "y": .115, "pitch": .145, "size": .157,
+    {"tipo": "columna", "lines": [{"t": t, "f": f} for t, f in col], "x": .475 if V else .565, "y": -.02 if V else .115,
+     "pitch": .172 if V else .145, "size": .182 if V else .157,
      "color": ROJO, "op": .9}], luz={"ang": 38, "u0": .30, "fuerza": .42}))
 # A5 229-251: tres rótulos de marcador desfilan hacia arriba con barrido vertical y frenan en el tercero
 off = [[0, .92], [3, .50], [6, .18], [9, .04], [11, 0]]
@@ -73,16 +86,16 @@ vb = [[0, .06], [6, .035], [10, .01], [11, 0]]
 shots.append(shot(22, [M("PASO %d" % (n + 1), .5, [[f, .47 + (n - 2) * .46 + o] for f, o in off], 0, ancho=.8, pasos_in=0,
                          vblur=vb) for n in range(3)], luz={"fuerza": .12, "nivel": 1.08}))
 # A6 251-259: recorte sobre rojo pleno, 4 poses de 2 cuadros
-shots.append(shot(8, [{"tipo": "personaje", "x": .5, "y": .52, "s": .62, "paso": 2, "poses": [
+shots.append(shot(8, [{"tipo": "personaje", "x": .5, "y": .52, "s": .8 if V else .62, "paso": 2, "poses": [
     {"ojos": "sorpresa", "boca": 1, "rot": -4}, {"ojos": "enojo", "rot": 3, "s": .97},
     {"ojos": "feliz", "rot": -6, "dy": .01}, {"ojos": "feliz", "rot": -6, "dy": .01}]}], fondo="rojo"))
 # A7 259-283: macro del plumón sobre el dibujo (sustituto generado del plano filmado)
 shots.append(shot(24, [TR("red", previos=99, s=1.5, x=.42, y=.86, grosor=.013, desenfoque=.004, punta=False),
                        {"tipo": "plumon", "x": .5, "y": .76}], luz={"fuerza": .5, "u0": .1, "ang": -60}, color="#8d9c9a"))
 # A8 283-306, A9 306-330, A10 330-362: tres diagramas completos con su etiqueta chica
-shots.append(shot(23, [TR("aurea", previos=99, s=.6, grosor=.016), E("PROPORCIÓN ÁUREA", .615, .5, 3)], luz={"u0": .42}))
+shots.append(shot(23, [TR("aurea", previos=99, s=.6, grosor=.016), E("PROPORCIÓN ÁUREA", .615, .5, 3)], luz={"u0": .42}, **LZ(1.1)))
 shots.append(shot(24, [TR("rueda", previos=99, s=.88, grosor=.016), E("DATOS", .47, .478, 3), E("+ PRÁCTICA", .47, .522, 9)],
-                  luz={"u0": .40, "ang": 30}))
+                  luz={"u0": .40, "ang": 30}, **LZ(1.25)))
 shots.append(shot(32, [TR("robot", previos=99, s=.66, y=.5, grosor=.016), E("PRO-", .105, .5, 0), E("CESO", .865, .5, 0)],
                   luz={"u0": .44, "ang": 55}))
 # A11 362-438: tabla 3x3; se cierra la esquina (0-33) y cada celda recibe su palabra
@@ -91,9 +104,9 @@ celdas = [["O SEA", 9], ["SE", 12], ["LLAMA", 15], ["LITERAL", 16], ["INGENIERÍ
 tab = dict(s=.6, ar=1.72, grosor=.016)
 shots.append(shot(76, [TR("tabla", previos=6, tiempos=[[0, 14], [14, 33]], **tab)] +
                   [E(t, .5 + (n % 3 - 1) * .24, .5 + (n // 3 - 1) * .2, f, size=.038) for n, (t, f) in enumerate(celdas)],
-                  luz={"u0": .46, "ang": 48}))
+                  luz={"u0": .46, "ang": 48}, **LZ(1.06)))
 # A12 438-449: la misma tabla en tiza blanca sobre negro, sube de brillo en 5 pasos
-shots.append(shot(11, [TR("tabla", previos=99, tiza=True, **tab)], fondo="negro", grano=.25))
+shots.append(shot(11, [TR("tabla", previos=99, tiza=True, **tab)], fondo="negro", grano=.25, **LZ(1.06)))
 
 # ================================================================ B (755-851)
 # entra enorme desde arriba (3 pasos), un cuadro en negativo, se asienta, parpadea, guiña y entra el título por palabras
@@ -121,11 +134,16 @@ titulo = [] if AILAB else [
      "font": "ExtraBold", "tracking": -.05, "entra": 3}]
 # el recorte cambia cada 1-3 cuadros (media 1.8): paso de 2 cuadros; se añaden reposos y un segundo parpadeo
 poses = poses[:17] + [P(s=1.0, manos=manb)] * 5 + [P(s=1.0, ojos="linea", manos=manb)] * 2 + [P(s=1.0, manos=manb)] * 2 + poses[17:]
-shots.append(shot(96, [{"tipo": "personaje", "x": .5, "y": .56, "s": .46, "paso": 2, "poses": poses,
+shots.append(shot(96, [{"tipo": "personaje", "x": .5, "y": .64 if V else .56, "s": .66 if V else .46, "paso": 2, "poses": poses,
                         "acento": "#ffffff" if AILAB else "#f2a21b"}] + titulo, fondo="rojo", negativo=[2]))   # el título entra en 52 («EL») y 57 (completo)
 
 # ================================================================ C (1126-1171)
-shots.append(shot(45, [{"tipo": "patron", "cols": 8, "rows": 8},
+if V:                                             # vertical: la frase en dos renglones y el hueco del patrón más alto
+    shots.append(shot(45, [{"tipo": "patron", "cols": 8, "rows": 8, "hueco_alto": .15}] +
+                      [E(t, .5, y, 0, size=.05, ancho=.86, color="#141414", font="ExtraBold", tracking=-.03)
+                       for t, y in (("A VECES ES DEMASIADO", .44), ("PARA UNA SOLA PERSONA", .56))], fondo="blanco", grano=.3))
+else:
+  shots.append(shot(45, [{"tipo": "patron", "cols": 8, "rows": 8},
                        E("A VECES ES DEMASIADO PARA UNA SOLA PERSONA", .5, .5, 0, size=.05, ancho=.9, color="#141414",
                          font="ExtraBold", tracking=-.03)], fondo="blanco", grano=.3))
 
@@ -146,9 +164,9 @@ shots.append(shot(45, [
     TR("poli", 8, 22, pts=[[[-.72, .22], [-.2, .2], [.1, .23]]], s=1.0, grosor=.035, color=NEGRO, op=.97)],
     luz={"u0": .5, "fuerza": .3}))
 
-edl = {"w": 1440, "h": 1080, "fps": 30,
+edl = {"w": DIM[0], "h": DIM[1], "fps": 30,
        "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0, "scanlines": 0},
        "shots": shots, "captions": []}
-out = "edl_ailab.json" if AILAB else "edl.json"
+out = ("edl_ailab" if AILAB else "edl") + DIM[2] + ".json"
 json.dump(edl, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), out), "w"), ensure_ascii=False, indent=1)
 print(out, "cuadros:", sum(s["dur"] for s in shots))

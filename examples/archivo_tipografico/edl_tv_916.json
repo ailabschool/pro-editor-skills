@@ -1,0 +1,250 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "finish": {
+  "vignette": 0.42,
+  "grain": 0.045,
+  "bloom": 0.3,
+  "soft": 0.8,
+  "ca": 0.0028,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "da_tv",
+   "src": "src/conferencista.mp4",
+   "in": 4,
+   "dur": 62,
+   "look": "none",
+   "encendido": true,
+   "escala": [
+    1.0,
+    1.02
+   ],
+   "zoom": 1.5,
+   "virado": "tv_calido"
+  },
+  {
+   "scene": "da_tv",
+   "src": "src/oficina.mp4",
+   "in": 1,
+   "dur": 69,
+   "look": "none",
+   "escala": [
+    1.5,
+    1.56
+   ],
+   "cy": 0.45,
+   "zoom": 1.2,
+   "virado": "tv_calido"
+  },
+  {
+   "scene": "da_recorte",
+   "src": "src/conferencista.mp4",
+   "in": 12,
+   "dur": 49,
+   "look": "none",
+   "fondo": "blanco",
+   "virado": "bn",
+   "finish": {
+    "vignette": 0.42,
+    "grain": 0.045,
+    "bloom": 0,
+    "soft": 1.0,
+    "ca": 0.0028,
+    "cap": 1.0
+   },
+   "alto": [
+    2.0,
+    2.05
+   ],
+   "cx": 0.13,
+   "cy": 0.9,
+   "blanco": "#fffaf2",
+   "negro": "#1b1718",
+   "textos": [
+    {
+     "t": "Así empezó",
+     "e": "sans",
+     "size": 0.062,
+     "x": 0.5,
+     "y": 0.24,
+     "color": "#8c6c58",
+     "brillo": 0,
+     "ent": "fundido"
+    }
+   ]
+  },
+  {
+   "scene": "da_documento",
+   "dur": 84,
+   "look": "none",
+   "finish": {
+    "vignette": 0.42,
+    "grain": 0.045,
+    "bloom": 0,
+    "soft": 1.0,
+    "ca": 0.0028,
+    "cap": 1.0
+   },
+   "corte": 40,
+   "resalta": [
+    38,
+    73
+   ],
+   "entrada": 12,
+   "sobre": "CUADERNOS DE CÓMPUTO",
+   "titulo": "¿PUEDEN PENSAR LAS MÁQUINAS?"
+  },
+  {
+   "scene": "da_plano",
+   "src": "src/conferencista.mp4",
+   "dur": 40,
+   "look": "none",
+   "virado": "color",
+   "sat": 0.85,
+   "zoom": [
+    1.7,
+    1.76
+   ],
+   "x": -0.1,
+   "y": 0.2,
+   "desenfoque": 0.8,
+   "in": 6,
+   "gfx": [
+    {
+     "type": "da_esquinas",
+     "textos": [
+      "ARCHIVO PÚBLICO",
+      "ROLLO 03",
+      "1956",
+      "AI LAB"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "da_plano",
+   "src": "src/cohete.mp4",
+   "dur": 37,
+   "look": "none",
+   "virado": "color",
+   "sat": 0.8,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "desenfoque": 1.0,
+   "gfx": [
+    {
+     "type": "da_logo",
+     "text": "FUTURO",
+     "size": 0.13,
+     "y": 0.5,
+     "linea": true
+    }
+   ]
+  }
+ ],
+ "captions": [],
+ "gfx": [
+  {
+   "type": "da_palabras",
+   "start": 0,
+   "dur": 131,
+   "items": [
+    {
+     "f": 5,
+     "t": "nos",
+     "e": "sans",
+     "size": 0.062,
+     "x": 0.3,
+     "brillo": 1.0,
+     "y": 0.665
+    },
+    {
+     "f": 10,
+     "t": "prometieron",
+     "e": "sans",
+     "size": 0.062,
+     "x": 0.6,
+     "mas": true,
+     "brillo": 1.0,
+     "y": 0.665
+    },
+    {
+     "f": 14,
+     "t": "máquinas",
+     "e": "sans",
+     "size": 0.062,
+     "x": 0.27,
+     "mas": true,
+     "brillo": 1.0,
+     "y": 0.705
+    },
+    {
+     "f": 27,
+     "t": "que",
+     "e": "sans",
+     "size": 0.062,
+     "x": 0.52,
+     "mas": true,
+     "brillo": 1.0,
+     "y": 0.705
+    },
+    {
+     "f": 38,
+     "t": "piensan",
+     "e": "sans",
+     "size": 0.062,
+     "x": 0.72,
+     "mas": true,
+     "brillo": 1.0,
+     "y": 0.705
+    },
+    {
+     "f": 60,
+     "t": "y",
+     "e": "sans",
+     "size": 0.062,
+     "x": 0.22,
+     "brillo": 1.0,
+     "y": 0.7
+    },
+    {
+     "f": 65,
+     "t": "solo",
+     "e": "sans",
+     "size": 0.062,
+     "x": 0.4,
+     "mas": true,
+     "brillo": 1.0,
+     "y": 0.7
+    },
+    {
+     "f": 69,
+     "t": "tenemos",
+     "e": "sans",
+     "size": 0.062,
+     "x": 0.69,
+     "mas": true,
+     "brillo": 1.0,
+     "y": 0.7
+    },
+    {
+     "f": 100,
+     "t": "preguntas",
+     "e": "serif",
+     "size": 0.093,
+     "x": 0.5,
+     "y": 0.7
+    },
+    {
+     "f": 131,
+     "fin": true
+    }
+   ]
+  }
+ ]
+}

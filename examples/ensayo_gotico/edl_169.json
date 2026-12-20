@@ -1,0 +1,1941 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 30,
+ "finish": {
+  "vignette": 0.35,
+  "grain": 0.06,
+  "bloom": 0.25,
+  "soft": 0.5,
+  "ca": 0.0012,
+  "cap": 1.0,
+  "contrast": 1.22,
+  "pivot": 70,
+  "saturation": 0.6
+ },
+ "shots": [
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040706"
+     ],
+     [
+      0.3,
+      "#14261f"
+     ],
+     [
+      0.62,
+      "#4a6a5c"
+     ],
+     [
+      0.86,
+      "#c4b68a"
+     ],
+     [
+      1,
+      "#f6e4b0"
+     ]
+    ],
+    "mix": 0.8,
+    "gamma": 0.9
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.32
+    ],
+    "rz": [
+     90,
+     90
+    ]
+   },
+   "fx": {
+    "gain": 1.45
+   },
+   "dur": 62
+  },
+  {
+   "src": "src/niebla_bosque.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040706"
+     ],
+     [
+      0.3,
+      "#14261f"
+     ],
+     [
+      0.62,
+      "#4a6a5c"
+     ],
+     [
+      0.86,
+      "#c4b68a"
+     ],
+     [
+      1,
+      "#f6e4b0"
+     ]
+    ],
+    "mix": 0.8,
+    "gamma": 0.9
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ]
+   },
+   "fx": {
+    "gain": 1.3
+   },
+   "dur": 43
+  },
+  {
+   "src": "src/niebla_bosque.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020a03"
+     ],
+     [
+      0.4,
+      "#1c4a1c"
+     ],
+     [
+      0.75,
+      "#8fae3a"
+     ],
+     [
+      1,
+      "#e8f0a0"
+     ]
+    ],
+    "mix": 0.95,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.04,
+     1.045
+    ]
+   },
+   "dur": 8
+  },
+  {
+   "src": "src/feria_fuentes.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02070c"
+     ],
+     [
+      0.4,
+      "#0b3a50"
+     ],
+     [
+      0.75,
+      "#4fb0c8"
+     ],
+     [
+      1,
+      "#f0f6ee"
+     ]
+    ],
+    "mix": 0.95,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.1,
+     1.14
+    ]
+   },
+   "fx": {
+    "gain": 1.2
+   },
+   "dur": 22
+  },
+  {
+   "src": "src/feria_torre.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02070c"
+     ],
+     [
+      0.4,
+      "#0b3a50"
+     ],
+     [
+      0.75,
+      "#4fb0c8"
+     ],
+     [
+      1,
+      "#f0f6ee"
+     ]
+    ],
+    "mix": 0.95,
+    "gamma": 1.0
+   },
+   "fx": {
+    "gain": 2.2
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ]
+   },
+   "dur": 14
+  },
+  {
+   "scene": "eg_fuga",
+   "clean": true,
+   "cuadros": [
+    "negro",
+    "rojo",
+    "naranja",
+    "ambar",
+    "negro",
+    "negro",
+    "hielo",
+    "hielo",
+    "hielo",
+    "hielo",
+    "rosa",
+    "rosa",
+    "miel",
+    "miel",
+    "miel"
+   ],
+   "dur": 15
+  },
+  {
+   "src": "src/ojo.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#0a0403"
+     ],
+     [
+      0.45,
+      "#6a3a1c"
+     ],
+     [
+      0.8,
+      "#d8a060"
+     ],
+     [
+      1,
+      "#fff0d0"
+     ]
+    ],
+    "mix": 0.9,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.25
+    ],
+    "x": [
+     -0.03,
+     -0.03
+    ]
+   },
+   "flip": false,
+   "dur": 3
+  },
+  {
+   "src": "src/ojo.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#0a0604"
+     ],
+     [
+      0.5,
+      "#8a6a20"
+     ],
+     [
+      1,
+      "#f4e6c0"
+     ]
+    ],
+    "mix": 0.9
+   },
+   "cam": {
+    "s": [
+     1.45,
+     1.45
+    ],
+    "x": [
+     0.04,
+     0.04
+    ]
+   },
+   "flip": true,
+   "dur": 2
+  },
+  {
+   "src": "src/ojo.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04080c"
+     ],
+     [
+      0.5,
+      "#4a6a84"
+     ],
+     [
+      1,
+      "#e6eef2"
+     ]
+    ],
+    "mix": 0.9
+   },
+   "cam": {
+    "s": [
+     1.65,
+     1.65
+    ],
+    "x": [
+     0,
+     0
+    ]
+   },
+   "flip": false,
+   "dur": 3
+  },
+  {
+   "src": "src/ojo.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#6e6e6e"
+     ],
+     [
+      1,
+      "#eeeeee"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.25
+    ],
+    "x": [
+     -0.03,
+     -0.03
+    ]
+   },
+   "flip": true,
+   "dur": 2
+  },
+  {
+   "src": "src/ojo.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04080c"
+     ],
+     [
+      0.5,
+      "#2f6f7a"
+     ],
+     [
+      1,
+      "#e0f0ee"
+     ]
+    ],
+    "mix": 0.9
+   },
+   "cam": {
+    "s": [
+     1.45,
+     1.45
+    ],
+    "x": [
+     0.04,
+     0.04
+    ]
+   },
+   "flip": false,
+   "dur": 3
+  },
+  {
+   "src": "src/ojo.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#06060a"
+     ],
+     [
+      0.5,
+      "#6a7a8a"
+     ],
+     [
+      1,
+      "#f2f2f2"
+     ]
+    ],
+    "mix": 0.9
+   },
+   "cam": {
+    "s": [
+     1.65,
+     1.65
+    ],
+    "x": [
+     0,
+     0
+    ]
+   },
+   "flip": true,
+   "dur": 2
+  },
+  {
+   "src": "src/feria_globo.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010405"
+     ],
+     [
+      0.25,
+      "#071a1f"
+     ],
+     [
+      0.55,
+      "#1d4a48"
+     ],
+     [
+      0.8,
+      "#c98f3a"
+     ],
+     [
+      1,
+      "#ffe7a8"
+     ]
+    ],
+    "mix": 0.8,
+    "gamma": 1.25
+   },
+   "cam": {
+    "s": [
+     1.15,
+     1.3
+    ]
+   },
+   "fx": {
+    "gain": 1.5
+   },
+   "dur": 215
+  },
+  {
+   "src": "src/monje.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000000"
+     ],
+     [
+      0.6,
+      "#3a3a3a"
+     ],
+     [
+      1,
+      "#e8e8e8"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.5
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.3
+    ]
+   },
+   "dur": 2
+  },
+  {
+   "src": "src/abadia.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#0a0403"
+     ],
+     [
+      0.45,
+      "#6a3a1c"
+     ],
+     [
+      0.8,
+      "#d8a060"
+     ],
+     [
+      1,
+      "#fff0d0"
+     ]
+    ],
+    "mix": 0.9,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.3
+    ]
+   },
+   "dur": 2
+  },
+  {
+   "src": "src/ventana.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#6e6e6e"
+     ],
+     [
+      1,
+      "#eeeeee"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.3
+    ]
+   },
+   "dur": 2
+  },
+  {
+   "src": "src/cueva_domos.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000000"
+     ],
+     [
+      0.6,
+      "#3a3a3a"
+     ],
+     [
+      1,
+      "#e8e8e8"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.5
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.3
+    ]
+   },
+   "dur": 2
+  },
+  {
+   "src": "src/cielo_tormenta.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#6e6e6e"
+     ],
+     [
+      1,
+      "#eeeeee"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.3
+    ]
+   },
+   "dur": 2
+  },
+  {
+   "scene": "eg_fuga",
+   "clean": true,
+   "cuadros": [
+    "rayas",
+    "rayas",
+    "rayas",
+    "ambar",
+    "rayas",
+    "rayas",
+    "rayas"
+   ],
+   "dur": 7
+  },
+  {
+   "scene": "eg_vhs",
+   "clean": true,
+   "text": "BUSCANDO SEÑAL",
+   "dur": 9
+  },
+  {
+   "scene": "eg_fuga",
+   "clean": true,
+   "cuadros": [
+    "negro"
+   ],
+   "post": [
+    {
+     "type": "eg_estatica",
+     "mezcla": 0.8
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "src": "src/canon_cielo_bruma.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#080e0c"
+     ],
+     [
+      0.3,
+      "#274a48"
+     ],
+     [
+      0.6,
+      "#9aa890"
+     ],
+     [
+      0.85,
+      "#f4dca0"
+     ],
+     [
+      1,
+      "#fff4d4"
+     ]
+    ],
+    "mix": 0.9,
+    "gamma": 0.8
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.1
+    ]
+   },
+   "fx": {
+    "gain": 1.5
+   },
+   "post": [
+    {
+     "type": "eg_derrame",
+     "start": 8,
+     "crece": 34,
+     "y0": 0.5,
+     "pre": true
+    }
+   ],
+   "dur": 45
+  },
+  {
+   "src": "src/mar.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#0a0403"
+     ],
+     [
+      0.45,
+      "#6a3a1c"
+     ],
+     [
+      0.8,
+      "#d8a060"
+     ],
+     [
+      1,
+      "#fff0d0"
+     ]
+    ],
+    "mix": 0.9,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.2,
+     1.22
+    ]
+   },
+   "fx": {
+    "gain": 2.2
+   },
+   "dur": 5
+  },
+  {
+   "scene": "eg_fuga",
+   "clean": true,
+   "cuadros": [
+    "rojo",
+    "blanco",
+    "ambar",
+    "rojo"
+   ],
+   "dur": 4
+  },
+  {
+   "scene": "eg_nota",
+   "dur": 3
+  },
+  {
+   "scene": "eg_foto",
+   "caja": [
+    0.093,
+    0.283,
+    0.906,
+    0.705
+   ],
+   "img": "src/oceano.mp4",
+   "look_img": {
+    "stops": [
+     [
+      0,
+      "#021010"
+     ],
+     [
+      0.35,
+      "#0c3a38"
+     ],
+     [
+      0.7,
+      "#4f8a80"
+     ],
+     [
+      1,
+      "#d8e6d0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam_img": {
+    "s": [
+     1.0,
+     1.06
+    ]
+   },
+   "finish": {
+    "vignette": 0,
+    "grain": 0.02,
+    "bloom": 0.1,
+    "cap": 1
+   },
+   "dur": 82
+  },
+  {
+   "src": "src/cielo_tormenta.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000000"
+     ],
+     [
+      0.6,
+      "#3a3a3a"
+     ],
+     [
+      1,
+      "#e8e8e8"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.5
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.36
+    ]
+   },
+   "dur": 15
+  },
+  {
+   "src": "src/roca_domo.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000000"
+     ],
+     [
+      0.6,
+      "#3a3a3a"
+     ],
+     [
+      1,
+      "#e8e8e8"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.5
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.07
+    ]
+   },
+   "fx": {
+    "gain": 0.55
+   },
+   "dur": 14
+  },
+  {
+   "src": "src/exterior_bosque.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#6e6e6e"
+     ],
+     [
+      1,
+      "#eeeeee"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.6,
+     1.7
+    ],
+    "x": [
+     -0.05,
+     0.05
+    ]
+   },
+   "fx": {
+    "mblur": 0.03
+   },
+   "dur": 14
+  },
+  {
+   "src": "src/ruinas_torre.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#021010"
+     ],
+     [
+      0.35,
+      "#0c3a38"
+     ],
+     [
+      0.7,
+      "#4f8a80"
+     ],
+     [
+      1,
+      "#d8e6d0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.5,
+     1.5225
+    ],
+    "x": [
+     -0.04,
+     -0.04
+    ]
+   },
+   "dur": 5
+  },
+  {
+   "src": "src/feria_ciudad.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010a06"
+     ],
+     [
+      0.4,
+      "#0f3a24"
+     ],
+     [
+      0.75,
+      "#4a8a5a"
+     ],
+     [
+      1,
+      "#cfe0b0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.2,
+     1.2179999999999997
+    ],
+    "x": [
+     0.03,
+     0.03
+    ]
+   },
+   "dur": 8
+  },
+  {
+   "src": "src/canon_risco.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020c10"
+     ],
+     [
+      0.4,
+      "#123c44"
+     ],
+     [
+      0.7,
+      "#6a9a94"
+     ],
+     [
+      1,
+      "#e6e2c4"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 0.9
+   },
+   "cam": {
+    "s": [
+     1.7,
+     1.7254999999999998
+    ],
+    "x": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "eg_rojo",
+     "pre": true,
+     "color": "#f00800",
+     "forma": "franja",
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "ancho": 0.07,
+     "umbral": 0
+    }
+   ],
+   "dur": 7
+  },
+  {
+   "src": "src/feria_radial.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010a06"
+     ],
+     [
+      0.4,
+      "#0f3a24"
+     ],
+     [
+      0.75,
+      "#4a8a5a"
+     ],
+     [
+      1,
+      "#cfe0b0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.1,
+     1.1165
+    ],
+    "x": [
+     -0.04,
+     -0.04
+    ]
+   },
+   "dur": 8
+  },
+  {
+   "src": "src/nubes_ladera.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#021010"
+     ],
+     [
+      0.35,
+      "#0c3a38"
+     ],
+     [
+      0.7,
+      "#4f8a80"
+     ],
+     [
+      1,
+      "#d8e6d0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.4,
+     1.4209999999999998
+    ],
+    "x": [
+     0.03,
+     0.03
+    ]
+   },
+   "dur": 7
+  },
+  {
+   "src": "src/rio_vuelo_canon.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020c10"
+     ],
+     [
+      0.4,
+      "#123c44"
+     ],
+     [
+      0.7,
+      "#6a9a94"
+     ],
+     [
+      1,
+      "#e6e2c4"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 0.9
+   },
+   "cam": {
+    "s": [
+     1.1,
+     1.1165
+    ],
+    "x": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "eg_rojo",
+     "pre": true,
+     "color": "#f00800",
+     "forma": "zigzag",
+     "pos": [
+      0.45,
+      0.55
+     ],
+     "ancho": 0.2
+    }
+   ],
+   "dur": 7
+  },
+  {
+   "src": "src/cueva_domos.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010a06"
+     ],
+     [
+      0.4,
+      "#0f3a24"
+     ],
+     [
+      0.75,
+      "#4a8a5a"
+     ],
+     [
+      1,
+      "#cfe0b0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.6,
+     1.6239999999999999
+    ],
+    "x": [
+     -0.04,
+     -0.04
+    ]
+   },
+   "dur": 8
+  },
+  {
+   "src": "src/feria_rueda.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#021010"
+     ],
+     [
+      0.35,
+      "#0c3a38"
+     ],
+     [
+      0.7,
+      "#4f8a80"
+     ],
+     [
+      1,
+      "#d8e6d0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.15,
+     1.16725
+    ],
+    "x": [
+     0.03,
+     0.03
+    ]
+   },
+   "dur": 7
+  },
+  {
+   "src": "src/montana_rio.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#021010"
+     ],
+     [
+      0.35,
+      "#0c3a38"
+     ],
+     [
+      0.7,
+      "#4f8a80"
+     ],
+     [
+      1,
+      "#d8e6d0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.5,
+     1.5225
+    ],
+    "x": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "eg_rojo",
+     "pre": true,
+     "color": "#f00800",
+     "forma": "disco",
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "ancho": 0.26,
+     "cy": 0.1,
+     "umbral": 0
+    }
+   ],
+   "dur": 8
+  },
+  {
+   "src": "src/abadia.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010a06"
+     ],
+     [
+      0.4,
+      "#0f3a24"
+     ],
+     [
+      0.75,
+      "#4a8a5a"
+     ],
+     [
+      1,
+      "#cfe0b0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.3195
+    ],
+    "x": [
+     -0.04,
+     -0.04
+    ]
+   },
+   "dur": 7
+  },
+  {
+   "src": "src/nubes_lago.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020c10"
+     ],
+     [
+      0.4,
+      "#123c44"
+     ],
+     [
+      0.7,
+      "#6a9a94"
+     ],
+     [
+      1,
+      "#e6e2c4"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 0.9
+   },
+   "cam": {
+    "s": [
+     1.6,
+     1.6239999999999999
+    ],
+    "x": [
+     0.03,
+     0.03
+    ]
+   },
+   "dur": 7
+  },
+  {
+   "src": "src/roca_domo.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#021010"
+     ],
+     [
+      0.35,
+      "#0c3a38"
+     ],
+     [
+      0.7,
+      "#4f8a80"
+     ],
+     [
+      1,
+      "#d8e6d0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.2687499999999998
+    ],
+    "x": [
+     0,
+     0
+    ]
+   },
+   "post": [
+    {
+     "type": "eg_rojo",
+     "pre": true,
+     "color": "#f00800",
+     "forma": "banda",
+     "pos": [
+      0.3,
+      0.7
+     ],
+     "ang": 40,
+     "ancho": 0.34
+    }
+   ],
+   "dur": 8
+  },
+  {
+   "src": "src/feria_torre.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010a06"
+     ],
+     [
+      0.4,
+      "#0f3a24"
+     ],
+     [
+      0.75,
+      "#4a8a5a"
+     ],
+     [
+      1,
+      "#cfe0b0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.1
+   },
+   "cam": {
+    "s": [
+     1.1,
+     1.1165
+    ],
+    "x": [
+     -0.04,
+     -0.04
+    ]
+   },
+   "dur": 7
+  },
+  {
+   "src": "src/niebla_valle.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#021010"
+     ],
+     [
+      0.35,
+      "#0c3a38"
+     ],
+     [
+      0.7,
+      "#4f8a80"
+     ],
+     [
+      1,
+      "#d8e6d0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.5,
+     1.5225
+    ],
+    "x": [
+     0.03,
+     0.03
+    ]
+   },
+   "post": [
+    {
+     "type": "eg_rojo",
+     "pre": true,
+     "color": "#f00800",
+     "forma": "banda",
+     "pos": [
+      0.6,
+      0.4
+     ],
+     "ang": -40,
+     "ancho": 0.3
+    }
+   ],
+   "dur": 8
+  },
+  {
+   "src": "src/ruinas_torre.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020c10"
+     ],
+     [
+      0.4,
+      "#123c44"
+     ],
+     [
+      0.7,
+      "#6a9a94"
+     ],
+     [
+      1,
+      "#e6e2c4"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 0.9
+   },
+   "cam": {
+    "s": [
+     2.2,
+     2.233
+    ],
+    "x": [
+     0,
+     0
+    ]
+   },
+   "dur": 7
+  },
+  {
+   "src": "src/ruinas_torre.jpg",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#021010"
+     ],
+     [
+      0.35,
+      "#0c3a38"
+     ],
+     [
+      0.7,
+      "#4f8a80"
+     ],
+     [
+      1,
+      "#d8e6d0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.5,
+     1.5225
+    ],
+    "x": [
+     -0.04,
+     -0.04
+    ]
+   },
+   "dur": 7
+  }
+ ],
+ "gfx": [
+  {
+   "type": "eg_titular",
+   "start": 0,
+   "dur": 62,
+   "rows": [
+    {
+     "f": 0,
+     "h": 0.092,
+     "segs": [
+      {
+       "t": "“NO LE TEMES AL",
+       "font": "anton"
+      }
+     ]
+    },
+    {
+     "f": 17,
+     "segs": [
+      {
+       "t": "Cambio",
+       "font": "got"
+      }
+     ]
+    },
+    {
+     "f": 23,
+     "h": 0.092,
+     "segs": [
+      {
+       "t": "LE TEMES A",
+       "font": "anton"
+      }
+     ]
+    },
+    {
+     "f": 40,
+     "h": 0.092,
+     "segs": [
+      {
+       "t": "EMPEZAR DE",
+       "font": "sans"
+      }
+     ]
+    },
+    {
+     "f": 54,
+     "segs": [
+      {
+       "t": "cero",
+       "font": "got",
+       "s": 0.78
+      },
+      {
+       "t": ".”",
+       "s": 0.3,
+       "va": "base",
+       "font": "sans"
+      }
+     ],
+     "sp": 0.03
+    }
+   ],
+   "color": "#c4bcb1",
+   "rojo": "#a30d08",
+   "x0": 0.139,
+   "x1": 0.862,
+   "y": 0.13,
+   "gap": 0.0125
+  },
+  {
+   "type": "eg_sub",
+   "text": "Tranquilo.",
+   "start": 75,
+   "dur": 17,
+   "over_finish": true,
+   "font": "mono",
+   "color": "#e6dba3",
+   "size": 0.0266
+  },
+  {
+   "type": "eg_sub",
+   "text": "Nadie empezó sabiendo.",
+   "start": 98,
+   "dur": 37,
+   "over_finish": true,
+   "font": "mono",
+   "color": "#e6dba3",
+   "size": 0.0266
+  },
+  {
+   "type": "eg_sub",
+   "text": "Si da miedo, entonces",
+   "start": 135,
+   "dur": 26,
+   "over_finish": true,
+   "font": "mono",
+   "color": "#e6dba3",
+   "size": 0.0266
+  },
+  {
+   "type": "eg_palabra",
+   "text": "Mira",
+   "font": "got",
+   "w": 0.56,
+   "x": 0.5,
+   "y": 0.8,
+   "rz": -9,
+   "arco": 0.1,
+   "color": "#ecebe6",
+   "start": 164,
+   "dur": 15
+  },
+  {
+   "type": "eg_titular",
+   "start": 189,
+   "dur": 74,
+   "rows": [
+    {
+     "f": 0,
+     "segs": [
+      {
+       "t": "“SI",
+       "s": 0.34,
+       "va": "top",
+       "font": "sans"
+      },
+      {
+       "t": "Nadie",
+       "font": "got"
+      }
+     ],
+     "sp": 0.05
+    },
+    {
+     "f": 12,
+     "segs": [
+      {
+       "t": "NACE SABIENDO",
+       "font": "sans"
+      }
+     ]
+    },
+    {
+     "f": 38,
+     "segs": [
+      {
+       "t": "USAR",
+       "s": 0.42,
+       "font": "sans"
+      },
+      {
+       "t": "esto",
+       "font": "got",
+       "s": 0.95
+      }
+     ],
+     "sp": 0.06
+    },
+    {
+     "f": 54,
+     "segs": [
+      {
+       "t": "TAN BIEN,",
+       "font": "sans"
+      }
+     ]
+    }
+   ],
+   "color": "#c4bcb1",
+   "rojo": "#a30d08",
+   "x0": 0.059,
+   "x1": 0.939,
+   "y": 0.125,
+   "gap": 0.012
+  },
+  {
+   "type": "eg_titular",
+   "start": 263,
+   "dur": 50,
+   "rows": [
+    {
+     "f": 0,
+     "segs": [
+      {
+       "t": "ENTONCES",
+       "font": "sans"
+      }
+     ]
+    },
+    {
+     "f": 8,
+     "segs": [
+      {
+       "t": "NO ES",
+       "font": "sans"
+      }
+     ],
+     "h": 0.146
+    },
+    {
+     "f": 18,
+     "segs": [
+      {
+       "t": "talento",
+       "font": "got"
+      },
+      {
+       "t": ".",
+       "s": 0.5,
+       "font": "sans"
+      }
+     ],
+     "sp": 0.03
+    }
+   ],
+   "color": "#c4bcb1",
+   "rojo": "#a30d08",
+   "x0": 0.059,
+   "x1": 0.939,
+   "y": 0.219,
+   "gap": 0.016
+  },
+  {
+   "type": "eg_titular",
+   "start": 313,
+   "dur": 38,
+   "rows": [
+    {
+     "f": 0,
+     "segs": [
+      {
+       "t": "Y SI NO ES",
+       "font": "sans"
+      }
+     ]
+    },
+    {
+     "f": 18,
+     "segs": [
+      {
+       "t": "TALENTO,",
+       "font": "sans"
+      }
+     ]
+    }
+   ],
+   "color": "#c4bcb1",
+   "rojo": "#a30d08",
+   "x0": 0.059,
+   "x1": 0.939,
+   "y": 0.3,
+   "gap": 0.012
+  },
+  {
+   "type": "eg_titular",
+   "start": 351,
+   "dur": 43,
+   "rows": [
+    {
+     "f": 0,
+     "segs": [
+      {
+       "t": "ENTONCES",
+       "font": "sans"
+      }
+     ]
+    },
+    {
+     "f": 6,
+     "segs": [
+      {
+       "t": "SOLO SON",
+       "font": "sans"
+      }
+     ],
+     "h": 0.146
+    },
+    {
+     "f": 18,
+     "segs": [
+      {
+       "t": "horas",
+       "font": "got",
+       "s": 1.0
+      },
+      {
+       "t": ".”",
+       "s": 0.36,
+       "font": "sans"
+      }
+     ],
+     "sp": 0.03
+    }
+   ],
+   "color": "#c4bcb1",
+   "rojo": "#a30d08",
+   "x0": 0.059,
+   "x1": 0.939,
+   "y": 0.219,
+   "gap": 0.016
+  },
+  {
+   "type": "eg_sub",
+   "text": "La herramienta no quita",
+   "start": 423,
+   "dur": 27,
+   "over_finish": true,
+   "font": "mono",
+   "color": "#e6dba3",
+   "size": 0.0266
+  },
+  {
+   "type": "eg_sub",
+   "text": "lo que ya sabes hacer.",
+   "start": 450,
+   "dur": 18,
+   "over_finish": true,
+   "font": "mono",
+   "color": "#e6dba3",
+   "size": 0.0266
+  },
+  {
+   "type": "eg_sub",
+   "text": "solo cambia la forma.",
+   "start": 468,
+   "dur": 9,
+   "over_finish": true,
+   "font": "mono",
+   "color": "#e6dba3",
+   "size": 0.0266
+  },
+  {
+   "type": "eg_sub",
+   "text": "vas a verlo distinto",
+   "start": 480,
+   "dur": 28,
+   "over_finish": true,
+   "font": "mono",
+   "color": "#e6dba3",
+   "size": 0.0266
+  },
+  {
+   "type": "eg_sub",
+   "text": "cuando lo intentes.",
+   "start": 522,
+   "dur": 30,
+   "over_finish": true,
+   "font": "mono",
+   "color": "#e6dba3",
+   "size": 0.0266
+  },
+  {
+   "type": "eg_palabra",
+   "text": "MIEDO.",
+   "font": "serif",
+   "w": 0.47,
+   "x": 0.5,
+   "y": 0.374,
+   "color": "#ffffff",
+   "start": 577,
+   "dur": 14,
+   "over_finish": true
+  },
+  {
+   "type": "eg_sello",
+   "start": 605,
+   "dur": 116,
+   "x": 0.5,
+   "y": 0.4266,
+   "r": 0.355,
+   "vel": -0.25,
+   "text": "HECHO A MANO · APRENDIDO CON IA · ",
+   "centro": "IA",
+   "marca": "subrayado",
+   "color": "#f4f4f0",
+   "over_finish": true
+  },
+  {
+   "type": "eg_sub",
+   "text": "El mundo ya cambió",
+   "start": 622,
+   "dur": 18,
+   "over_finish": true,
+   "font": "mono",
+   "color": "#e6dba3",
+   "size": 0.0266
+  },
+  {
+   "type": "eg_sub",
+   "text": "muchas veces antes",
+   "start": 640,
+   "dur": 29,
+   "over_finish": true,
+   "font": "mono",
+   "color": "#e6dba3",
+   "size": 0.0266
+  },
+  {
+   "type": "eg_sub",
+   "text": "y cada vez",
+   "start": 669,
+   "dur": 35,
+   "over_finish": true,
+   "font": "mono",
+   "color": "#e6dba3",
+   "size": 0.0266
+  },
+  {
+   "type": "eg_sub",
+   "text": "alguien aprendió.",
+   "start": 704,
+   "dur": 17,
+   "over_finish": true,
+   "font": "mono",
+   "color": "#e6dba3",
+   "size": 0.0266
+  }
+ ]
+}

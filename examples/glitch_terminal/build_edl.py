@@ -1,10 +1,17 @@
 """Reconstrucción de 15 s del reel DfHtML4IP_9 (glitch onírico con terminal) -> edl.json y edl_ailab.json.
 Los eventos (cuándo hay imagen y con qué brillo) se midieron cuadro a cuadro en el original, que va a 60 fps;
 aquí se quedan en cuadros@60 y la escena gt_escena los convierte al fps del EDL (30 por defecto).
-Uso: python3 build_edl.py && python3 ../../kit/proedit.py edl.json salida.mp4      (still: --still 12 out.png)"""
-import json, os, zlib, random
+Uso: python3 build_edl.py && python3 ../../kit/proedit.py edl.json salida.mp4      (still: --still 12 out.png)
+     python3 build_edl.py --formato 16:9   -> edl_169.json y edl_ailab_169.json (la franja llena el cuadro 1920x1080)
+     (--formato 9:16 o sin argumento: el nativo 1080x1920, franja apaisada sobre negro)"""
+import json, os, sys, zlib, random
 D = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "9:16"
+if FORMATO not in ("16:9", "9:16"):
+    raise SystemExit("--formato 16:9 | 9:16")
+WH = {"16:9": (1920, 1080), "9:16": (1080, 1920)}[FORMATO]
+SUF = "_169" if FORMATO == "16:9" else ""          # el nativo conserva sus nombres
 
 # Tramos del original (cuadros@60) y, por tramo, los destellos: (inicio, fin, brillo medio 0-255, saturación media)
 TRAMOS_REF = [(0, 492), (1984, 2128), (1444, 1572), (2464, 2610)]
@@ -178,13 +185,13 @@ def plano(tramo, ini, extra=None, **mas):
     return s
 
 def edl(shots):
-    return {"w": 1080, "h": 1920, "fps": FPS, "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1},
+    return {"w": WH[0], "h": WH[1], "fps": FPS, "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1},
             "shots": shots, "captions": [], "gfx": []}
 
 if __name__ == "__main__":
     # 1) paridad con el original: 4 tramos (0–8.2 s, 24.07–26.2 s, 33.07–35.45 s, 41.07–43.5 s) = 15.2 s
     shots = [plano(0, -1), plano(2, 7, EXTRA_C), plano(1, 3, EXTRA_B), plano(3, 9, EXTRA_D)]   # en orden cronológico del original
-    json.dump(edl(shots), open(os.path.join(D, "edl.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump(edl(shots), open(os.path.join(D, "edl%s.json" % SUF), "w"), ensure_ascii=False, indent=1)
     # 2) Versión AI Lab School: acento naranja en el texto y la plataforma, cierre en Montserrat con CTA
     N = "#ff7a1a"
     ail = dict(texto={"fuente": "mono", "acento": N, "px": 0.0062}, plataforma={"tintes": [N, "#ffffff", N]})
@@ -196,5 +203,5 @@ if __name__ == "__main__":
                          ["Coméntalo aquí abajo", "SemiBold", 0.044, N],
                          ["y síguenos para más IA", "SemiBold", 0.044, "#ffffff"],
                          ["AI LAB SCHOOL", "Medium", 0.026, "#9a9a9a"]]}
-    json.dump(edl([a, d, cierre]), open(os.path.join(D, "edl_ailab.json"), "w"), ensure_ascii=False, indent=1)
-    print("edl.json:", sum(s["dur"] for s in shots), "cuadros a", FPS, "fps ·", "edl_ailab.json:", a["dur"] + d["dur"] + cierre["dur"])
+    json.dump(edl([a, d, cierre]), open(os.path.join(D, "edl_ailab%s.json" % SUF), "w"), ensure_ascii=False, indent=1)
+    print("edl%s.json:" % SUF, sum(s["dur"] for s in shots), "cuadros a", FPS, "fps ·", "edl_ailab%s.json:" % SUF, a["dur"] + d["dur"] + cierre["dur"])

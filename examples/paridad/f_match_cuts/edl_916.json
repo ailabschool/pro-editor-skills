@@ -1,0 +1,693 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.5,
+  "grain": 0.035,
+  "bloom": 0.25,
+  "soft": 0.5,
+  "ca": 0.0022,
+  "cap": 0.84
+ },
+ "caption_style": {
+  "size": 0.036,
+  "weight": "Medium",
+  "color": "#ffffff",
+  "tracking": -0.02,
+  "shadow": 0,
+  "x": 0.5,
+  "y": 0.505,
+  "max_w": 0.86
+ },
+ "shots": [
+  {
+   "src": "/home/claude/demo/src/clip_09_computers.mp4",
+   "dur": 1,
+   "in": 3.0,
+   "look": "teal",
+   "cam": {
+    "s": [
+     1.1,
+     1.1
+    ]
+   },
+   "fx": {
+    "invert": true
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_05_factory.mp4",
+   "dur": 10,
+   "in": 2.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000d1b"
+     ],
+     [
+      0.45,
+      "#08516e"
+     ],
+     [
+      0.8,
+      "#337388"
+     ],
+     [
+      1,
+      "#b8d0d4"
+     ]
+    ],
+    "mix": 0.95
+   },
+   "cam": {
+    "s": [
+     1.08,
+     1.09
+    ]
+   },
+   "fx": {
+    "inv_head": 1,
+    "dof": {
+     "strength": 0.8
+    },
+    "gain": [
+     1.45,
+     1.45
+    ]
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_04_city_night.mp4",
+   "dur": 17,
+   "in": 1.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#00060e"
+     ],
+     [
+      0.5,
+      "#020b16"
+     ],
+     [
+      0.85,
+      "#1a4b60"
+     ],
+     [
+      1,
+      "#9ac8d8"
+     ]
+    ],
+    "mix": 1
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.14
+    ],
+    "x": [
+     0.0316,
+     -0.0316
+    ]
+   },
+   "fx": {
+    "inv_tail": 1
+   }
+  },
+  {
+   "scene": "fm_chip_hand",
+   "dur": 21,
+   "hold": 2,
+   "post": [
+    {
+     "type": "fm_inv",
+     "end": 4
+    }
+   ],
+   "tout": {
+    "type": "tiles_in",
+    "frames": 5
+   }
+  },
+  {
+   "scene": "fm_split",
+   "dur": 19,
+   "tin": {
+    "type": "tiles",
+    "mode": "cream",
+    "frames": 5,
+    "color": "#bbb9b3",
+    "open0": 0.3
+   },
+   "a": {
+    "src": "/home/claude/demo/src/clip_06_office.mp4",
+    "in": 4.0,
+    "cam": {
+     "s": [
+      1.5,
+      1.5
+     ],
+     "x": [
+      0.05,
+      0.05
+     ]
+    },
+    "look": "night"
+   },
+   "b": {
+    "src": "/home/claude/demo/src/clip_09_computers.mp4",
+    "in": 6.0,
+    "cam": {
+     "s": [
+      1.4,
+      1.4
+     ]
+    },
+    "look": "teal"
+   }
+  },
+  {
+   "scene": "fm_spin_bill",
+   "dur": 21
+  },
+  {
+   "scene": "fm_bills_count",
+   "dur": 32,
+   "hold": 2
+  },
+  {
+   "scene": "fm_mannequin",
+   "dur": 18,
+   "punch": 11
+  },
+  {
+   "scene": "fm_robot",
+   "dur": 11,
+   "tone": "orange"
+  },
+  {
+   "scene": "fm_robot",
+   "dur": 9,
+   "tone": "cyan"
+  },
+  {
+   "src": "/home/claude/demo/src/clip_06_office.mp4",
+   "dur": 25,
+   "in": 8.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040509"
+     ],
+     [
+      0.4,
+      "#06131a"
+     ],
+     [
+      0.75,
+      "#845f44"
+     ],
+     [
+      1,
+      "#d8b090"
+     ]
+    ],
+    "mix": 0.85
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.05
+    ]
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_06_office.mp4",
+   "dur": 19,
+   "in": 9.04,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040509"
+     ],
+     [
+      0.4,
+      "#05131a"
+     ],
+     [
+      0.75,
+      "#9b725e"
+     ],
+     [
+      1,
+      "#e0b898"
+     ]
+    ],
+    "mix": 0.85
+   },
+   "cam": {
+    "s": [
+     1.9,
+     1.955
+    ],
+    "ease": "out"
+   },
+   "tout": {
+    "type": "tiles_in",
+    "frames": 6
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_10_ocean.mp4",
+   "dur": 16,
+   "in": 3.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010002"
+     ],
+     [
+      0.45,
+      "#001423"
+     ],
+     [
+      0.8,
+      "#0a3544"
+     ],
+     [
+      1,
+      "#6a9aa8"
+     ]
+    ],
+    "mix": 1
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   },
+   "window": {
+    "ar": 0.8,
+    "h": 0.6,
+    "feather": 0
+   },
+   "tin": {
+    "type": "tiles",
+    "mode": "cream",
+    "frames": 5,
+    "color": "#bbb9b3",
+    "open0": 0.3
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_11_crowd.mp4",
+   "dur": 8,
+   "in": 2.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.45,
+      "#2c211d"
+     ],
+     [
+      0.8,
+      "#9d7f5f"
+     ],
+     [
+      1,
+      "#f0d8b0"
+     ]
+    ],
+    "mix": 0.9
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   },
+   "window": {
+    "ar": 0.8,
+    "h": 0.6,
+    "feather": 0
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_07_printing.mp4",
+   "dur": 22,
+   "in": 2.0,
+   "speed": 0.5,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#0d1216"
+     ],
+     [
+      0.45,
+      "#3a3a34"
+     ],
+     [
+      0.75,
+      "#6f5c4a"
+     ],
+     [
+      1,
+      "#d8c8a8"
+     ]
+    ],
+    "mix": 0.9
+   },
+   "cam": {
+    "s": [
+     1.15,
+     1.15
+    ]
+   },
+   "fx": {
+    "dof": {
+     "strength": 1.0,
+     "focus": 0.55
+    }
+   }
+  },
+  {
+   "scene": "fm_ocular",
+   "dur": 22
+  },
+  {
+   "scene": "fm_moonsky",
+   "dur": 16,
+   "tin": {
+    "type": "fm_edge_sweep",
+    "frames": 1
+   }
+  },
+  {
+   "src": "black",
+   "color": "#fcfcfd",
+   "dur": 1,
+   "accent": [
+    "white"
+   ]
+  },
+  {
+   "scene": "fm_card",
+   "content": "plate",
+   "src": "/home/claude/demo/src/clip_04_city_night.mp4",
+   "in": 6.0,
+   "dur": 18,
+   "shrink_at": 10,
+   "smear": [
+    [
+     4,
+     8
+    ],
+    [
+     15,
+     18
+    ]
+   ],
+   "cam": {
+    "s": [
+     1.25,
+     1.25
+    ]
+   },
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010000"
+     ],
+     [
+      0.5,
+      "#3a2a20"
+     ],
+     [
+      0.8,
+      "#846c59"
+     ],
+     [
+      1,
+      "#e8b080"
+     ]
+    ],
+    "mix": 1
+   },
+   "accent": [
+    "invert"
+   ]
+  },
+  {
+   "scene": "fm_card",
+   "content": "chip",
+   "dur": 5
+  },
+  {
+   "scene": "fm_swirl",
+   "dur": 2
+  },
+  {
+   "scene": "fm_clouds_sun",
+   "src": "/home/claude/demo/src/clip_03_clouds.mp4",
+   "in": 2.0,
+   "dur": 9,
+   "cam": {
+    "s": [
+     1.1,
+     1.12
+    ],
+    "x": [
+     0,
+     -0.01
+    ]
+   }
+  },
+  {
+   "scene": "fm_bars3d",
+   "plane": "a",
+   "dur": 7
+  },
+  {
+   "scene": "fm_bars3d",
+   "plane": "b",
+   "dur": 17
+  }
+ ],
+ "captions": [
+  {
+   "f": 0,
+   "w": "la",
+   "new": true
+  },
+  {
+   "f": 0,
+   "w": "tecnología"
+  },
+  {
+   "f": 14,
+   "w": "deja"
+  },
+  {
+   "f": 24,
+   "w": "de",
+   "new": true
+  },
+  {
+   "f": 29,
+   "w": "ser"
+  },
+  {
+   "f": 32,
+   "w": "ventaja"
+  },
+  {
+   "f": 49,
+   "w": "Dos",
+   "new": true
+  },
+  {
+   "f": 55,
+   "w": "empresas"
+  },
+  {
+   "f": 68,
+   "w": "gastando"
+  },
+  {
+   "f": 80,
+   "w": "cientos",
+   "new": true
+  },
+  {
+   "f": 93,
+   "w": "de"
+  },
+  {
+   "f": 98,
+   "w": "miles"
+  },
+  {
+   "f": 109,
+   "w": "de",
+   "new": true
+  },
+  {
+   "f": 113,
+   "w": "millones"
+  },
+  {
+   "f": 123,
+   "w": "para",
+   "new": true
+  },
+  {
+   "f": 129,
+   "w": "construir"
+  },
+  {
+   "f": 139,
+   "clear": true
+  },
+  {
+   "f": 159,
+   "w": "Y",
+   "new": true
+  },
+  {
+   "f": 164,
+   "w": "una"
+  },
+  {
+   "f": 168,
+   "w": "de"
+  },
+  {
+   "f": 169,
+   "w": "ellas"
+  },
+  {
+   "f": 176,
+   "w": "ya",
+   "new": true
+  },
+  {
+   "f": 185,
+   "w": "sabe"
+  },
+  {
+   "f": 194,
+   "w": "que"
+  },
+  {
+   "f": 197,
+   "w": "lo",
+   "new": true
+  },
+  {
+   "f": 201,
+   "w": "más"
+  },
+  {
+   "f": 209,
+   "w": "valioso"
+  },
+  {
+   "f": 220,
+   "w": "que"
+  },
+  {
+   "f": 226,
+   "w": "van",
+   "new": true
+  },
+  {
+   "f": 232,
+   "w": "a"
+  },
+  {
+   "f": 239,
+   "w": "construir"
+  },
+  {
+   "f": 248,
+   "w": "no",
+   "new": true
+  },
+  {
+   "f": 251,
+   "w": "es"
+  },
+  {
+   "f": 254,
+   "w": "el"
+  },
+  {
+   "f": 257,
+   "w": "modelo"
+  },
+  {
+   "f": 267,
+   "w": "Es",
+   "new": true
+  },
+  {
+   "f": 270,
+   "w": "la"
+  },
+  {
+   "f": 275,
+   "w": "historia"
+  },
+  {
+   "f": 289,
+   "w": "Y",
+   "new": true
+  },
+  {
+   "f": 291,
+   "w": "casi"
+  },
+  {
+   "f": 297,
+   "w": "todas"
+  },
+  {
+   "f": 307,
+   "w": "en",
+   "new": true
+  },
+  {
+   "f": 312,
+   "w": "tecnología"
+  },
+  {
+   "f": 319,
+   "w": "y"
+  },
+  {
+   "f": 322,
+   "w": "finanzas"
+  }
+ ],
+ "gfx": [
+  {
+   "type": "fm_bigword",
+   "text": "inteligencia",
+   "start": 139,
+   "dur": 20
+  }
+ ]
+}

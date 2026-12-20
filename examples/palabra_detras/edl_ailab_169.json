@@ -1,0 +1,249 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 30,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "pd_plano",
+   "src": "src/banquero.mp4",
+   "in": 0.4,
+   "dur": 68,
+   "fondo": 0.45,
+   "sujeto": 1.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#3d3a38"
+     ],
+     [
+      1,
+      "#efeae4"
+     ]
+    ],
+    "gamma": 1.0
+   },
+   "mascara": {
+    "umbral": 0.5,
+    "rampa": 0.3
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.15
+    ],
+    "x": [
+     0,
+     -0.01
+    ],
+    "y": [
+     0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "scene": "pd_plano",
+   "src": "src/joven.mp4",
+   "in": 0.2,
+   "dur": 171,
+   "fondo": 0.45,
+   "sujeto": 1.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#3d3a38"
+     ],
+     [
+      1,
+      "#efeae4"
+     ]
+    ],
+    "gamma": 1.0
+   },
+   "mascara": {
+    "umbral": 0.5,
+    "rampa": 0.3
+   },
+   "cam": {
+    "s": [
+     1.1,
+     1.14
+    ],
+    "x": [
+     0.04,
+     0.03
+    ],
+    "y": [
+     0.03,
+     0.03
+    ]
+   }
+  },
+  {
+   "scene": "pd_plano",
+   "src": "src/mujer.mp4",
+   "in": 0.3,
+   "dur": 51,
+   "fondo": 0.45,
+   "sujeto": 1.25,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#3d3a38"
+     ],
+     [
+      1,
+      "#efeae4"
+     ]
+    ],
+    "gamma": 1.0
+   },
+   "mascara": {
+    "umbral": 0.5,
+    "rampa": 0.3
+   },
+   "cam": {
+    "s": [
+     1.15,
+     1.17
+    ],
+    "x": [
+     0.06,
+     0.06
+    ],
+    "y": [
+     -0.02,
+     -0.02
+    ]
+   }
+  },
+  {
+   "scene": "pd_plano",
+   "src": "src/mayor.mp4",
+   "in": 0.5,
+   "dur": 41,
+   "fondo": 0.45,
+   "sujeto": 1.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#3d3a38"
+     ],
+     [
+      1,
+      "#efeae4"
+     ]
+    ],
+    "gamma": 1.0
+   },
+   "mascara": {
+    "umbral": 0.5,
+    "rampa": 0.3
+   },
+   "cam": {
+    "s": [
+     1.2,
+     1.22
+    ],
+    "x": [
+     0.05,
+     0.05
+    ],
+    "y": [
+     0.04,
+     0.04
+    ]
+   }
+  },
+  {
+   "scene": "pd_plano",
+   "src": "src/joven.mp4",
+   "in": 6.4,
+   "dur": 129,
+   "fondo": 0.45,
+   "sujeto": 1.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#3d3a38"
+     ],
+     [
+      1,
+      "#efeae4"
+     ]
+    ],
+    "gamma": 1.0
+   },
+   "mascara": {
+    "umbral": 0.5,
+    "rampa": 0.3
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.16
+    ],
+    "x": [
+     0.04,
+     0.04
+    ],
+    "y": [
+     0.03,
+     0.03
+    ]
+   }
+  }
+ ],
+ "gfx": [
+  {
+   "type": "pd_palabra",
+   "start": 0,
+   "dur": 460,
+   "palabras_json": "palabras_ailab.json",
+   "estilo": "ailab",
+   "claves": [
+    "t\u00e9cnica",
+    "esfuerzo",
+    "l\u00edmites"
+   ],
+   "mascara": {
+    "umbral": 0.5,
+    "rampa": 0.25,
+    "suaviza": 0.003
+   }
+  }
+ ]
+}

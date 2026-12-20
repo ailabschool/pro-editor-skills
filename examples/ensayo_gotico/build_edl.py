@@ -3,11 +3,16 @@ público y texto propio. Ocho tramos con los tiempos exactos del original (cuadr
   A 0–135 · B 480–524 · C 524–768 · D 868–913 · E 1420–1432 · F 1818–1900 · G 2091–2134 · H 2134–2250
 Uso:  python3 build_edl.py            -> edl.json        (reconstrucción: crema + gótica roja, mono amarillo)
       python3 build_edl.py --ailab    -> edl_ailab.json  (Versión AI Lab School: Montserrat, naranja, CTA)
+      python3 build_edl.py --formato 16:9           -> edl_169.json        (1920×1080; el plugin recompone solo)
+      python3 build_edl.py --ailab --formato 16:9   -> edl_ailab_169.json
 Render: python3 ../../kit/proedit.py edl.json salida.mp4      Still: ... edl.json --still 40 f.png
 """
 import json, sys
 
 AILAB = "--ailab" in sys.argv
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "9:16"      # nativo: 9:16
+assert FORMATO in ("9:16", "16:9"), "--formato 9:16 | 16:9"
+HORIZ = FORMATO == "16:9"
 CREMA = "#ffffff" if AILAB else "#c4bcb1"
 ROJO = "#ff7a1a" if AILAB else "#a30d08"
 SANS = "black" if AILAB else "sans"               # Montserrat Black | Bebas Neue
@@ -210,12 +215,12 @@ if not AILAB:
 else:   # CTA: comentar y seguir
     sub("El mundo ya cambió antes.", 2151, 2190)
     gfx.append(dict(type="eg_sub", text="Comenta «IA» y síguenos", start=m(2190), dur=60, over_finish=True,
-                    font="bold", color="#ffffff", size=.030, y=.80))
+                    font="bold", color="#ffffff", size=.030, y=.88 if HORIZ else .80))
 
-edl = {"w": 1080, "h": 1920, "fps": 30,
+edl = {"w": 1920 if HORIZ else 1080, "h": 1080 if HORIZ else 1920, "fps": 30,
        "finish": {"vignette": .35, "grain": .06, "bloom": .25, "soft": .5, "ca": .0012, "cap": 1.0, "contrast": 1.22,
                   "pivot": 70, "saturation": .85 if AILAB else .6},
        "shots": shots, "gfx": gfx}
-out = "edl_ailab.json" if AILAB else "edl.json"
+out = ("edl_ailab" if AILAB else "edl") + ("_169" if HORIZ else "") + ".json"
 json.dump(edl, open(out, "w"), ensure_ascii=False, indent=1)
 print(out, T[0], "cuadros", round(T[0] / 30, 2), "s")

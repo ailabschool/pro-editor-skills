@@ -1,0 +1,622 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 12,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "vo_celular",
+   "dur": 28,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "acento": "#ff7a1a",
+   "textos": [
+    {
+     "text": "Hoy ya\nusaste\nla IA",
+     "size": 0.28,
+     "x": 0.1,
+     "y": 0.055,
+     "font": "montserrat:ExtraBold",
+     "ifont": "instrument-italic",
+     "tracking": -0.07,
+     "color": "#a9a9a9",
+     "leading": 0.93,
+     "capa": "detras",
+     "ev": [
+      8,
+      11,
+      13,
+      18,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "vo_luz",
+   "dur": 16,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "paleta": [
+    "#ff7a1a",
+    "#ffb060",
+    "#ffffff",
+    "#ff4d00"
+   ]
+  },
+  {
+   "scene": "vo_contador",
+   "dur": 14,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "font": "montserrat:SemiBold",
+   "pelota": {
+    "start": 9,
+    "color": "#ff7a1a",
+    "path": [
+     [
+      0,
+      -0.02,
+      0.8
+     ],
+     [
+      1,
+      0.03,
+      0.75
+     ],
+     [
+      2,
+      0.1,
+      0.69
+     ],
+     [
+      3,
+      0.2,
+      0.61
+     ],
+     [
+      4,
+      0.33,
+      0.58
+     ]
+    ]
+   },
+   "simbolos": [
+    "+",
+    "+",
+    "+",
+    "×",
+    "×",
+    "÷",
+    "÷",
+    "−",
+    "−",
+    "+",
+    "$",
+    "$",
+    "$",
+    "$"
+   ]
+  },
+  {
+   "scene": "vo_titular",
+   "dur": 20,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "bg": "#f0f0f0",
+   "obj": {
+    "tipo": "foco",
+    "h": 0.2,
+    "acento": "#ff7a1a",
+    "path": [
+     [
+      0,
+      0.57,
+      0.52,
+      -50
+     ],
+     [
+      1,
+      0.67,
+      0.55,
+      -30
+     ],
+     [
+      2,
+      0.77,
+      0.58,
+      -15
+     ],
+     [
+      3,
+      0.86,
+      0.61,
+      -6
+     ],
+     [
+      4,
+      0.88,
+      0.66,
+      0
+     ],
+     [
+      6,
+      0.82,
+      0.775,
+      0
+     ]
+    ]
+   },
+   "textos": [
+    {
+     "text": "casi nunca\nlo piensas\ndos veces.",
+     "size": 0.215,
+     "x": 0.085,
+     "y": 0.085,
+     "font": "montserrat:ExtraBold",
+     "ifont": "instrument-italic",
+     "tracking": -0.08,
+     "leading": 0.82,
+     "ev": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "vo_rollo",
+   "dur": 68,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "pausa": 44,
+   "acento": "#ff7a1a",
+   "etiqueta": "IA  12 EXP",
+   "maquina": {
+    "start": 12,
+    "text": "Imagina que\ncada prompt\ncostara\nalgo",
+    "size": 0.034,
+    "font": "montserrat:SemiBold"
+   },
+   "mas": {
+    "ev": [
+     23,
+     34
+    ],
+    "text": "+$0.25",
+    "color": "#ff7a1a"
+   }
+  },
+  {
+   "scene": "vo_mesa",
+   "dur": 27,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "corte": 11,
+   "pie": {
+    "text": "Cada respuesta\nvaldría más.",
+    "size": 0.062,
+    "x": 0,
+    "y": 0,
+    "font": "montserrat:SemiBold",
+    "ifont": "instrument-italic",
+    "tracking": -0.07,
+    "leading": 0.9,
+    "ev": [
+     0,
+     0,
+     4,
+     7
+    ],
+    "enter": "none"
+   }
+  },
+  {
+   "scene": "vo_camara",
+   "dur": 48,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "acento": "#ff7a1a",
+   "textos": [
+    {
+     "text": "La estética\nimporta, *obvio.*",
+     "size": 0.075,
+     "x": 0.5,
+     "y": 0.42,
+     "font": "montserrat:SemiBold",
+     "ifont": "instrument-italic",
+     "tracking": -0.07,
+     "anchor": "c",
+     "leading": 0.95,
+     "ev": [
+      28,
+      30,
+      32,
+      34
+     ],
+     "out": [
+      44,
+      45,
+      46,
+      99
+     ],
+     "ital_at": 37,
+     "glow": {
+      "r": 0.03,
+      "a": 0.9,
+      "decay": 8,
+      "start": 28,
+      "min": 0.4
+     },
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "scene": "vo_titular",
+   "dur": 23,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "bg": {
+    "grad": [
+     "#ededed",
+     "#e4e4e4",
+     "#ededed"
+    ]
+   },
+   "piso": 0.53,
+   "obj": {
+    "tipo": "camara",
+    "h": 0.6,
+    "plana_desde": 2,
+    "path": [
+     [
+      0,
+      0.69,
+      0.6,
+      0
+     ],
+     [
+      1,
+      0.71,
+      0.63,
+      0
+     ],
+     [
+      2,
+      0.73,
+      0.7,
+      0
+     ]
+    ],
+    "flash": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0.9
+     ],
+     [
+      9,
+      0.9
+     ],
+     [
+      10,
+      0
+     ]
+    ]
+   },
+   "textos": [
+    {
+     "text": "También pone\nun *límite* sano.",
+     "size": 0.16,
+     "x": 0.04,
+     "y": 0.04,
+     "font": "montserrat:SemiBold",
+     "ifont": "instrument-italic",
+     "tracking": -0.07,
+     "leading": 1.0,
+     "ev": [
+      2,
+      4,
+      5,
+      6,
+      7
+     ],
+     "ital_at": 10
+    }
+   ]
+  },
+  {
+   "scene": "vo_titular",
+   "dur": 21,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "bg": "#101010",
+   "tin": {
+    "type": "vo_cortina",
+    "frames": 2
+   },
+   "textos": [
+    {
+     "text": "Ahí nadie\ndispara por disparar",
+     "size": 0.058,
+     "x": 0.5,
+     "y": 0.435,
+     "font": "montserrat:SemiBold",
+     "ifont": "instrument-italic",
+     "tracking": -0.07,
+     "anchor": "c",
+     "leading": 0.9,
+     "ev": [
+      1,
+      2,
+      3,
+      5,
+      7
+     ],
+     "out": [
+      19,
+      21,
+      21,
+      21,
+      21
+     ],
+     "glow": {
+      "r": 0.085,
+      "a": 1.5,
+      "decay": 9,
+      "start": 1
+     },
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "scene": "vo_titular",
+   "dur": 23,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "bg": "#101010",
+   "textos": [
+    {
+     "text": "con la IA\nes instantáneo.",
+     "size": 0.066,
+     "x": 0.585,
+     "y": 0.2,
+     "font": "montserrat:SemiBold",
+     "ifont": "instrument-italic",
+     "tracking": -0.07,
+     "leading": 0.92,
+     "ev": [
+      5,
+      5,
+      6,
+      13,
+      17
+     ],
+     "enter": "fade",
+     "aster": true,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "scene": "vo_estela",
+   "dur": 40,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "textos": [
+    {
+     "text": "Algo\npasa y ya\nlo pediste",
+     "size": 0.052,
+     "x": 0.325,
+     "y": 0,
+     "sigue": true,
+     "dy": 0.085,
+     "anchor": "r",
+     "font": "vt323",
+     "tracking": 0,
+     "leading": 0.62,
+     "space": 0.42,
+     "color": "#e6e6e6",
+     "enter": "none",
+     "ev": [
+      2,
+      5,
+      5,
+      11,
+      14,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "vo_brazo",
+   "dur": 52,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "dim": [
+    49,
+    4,
+    0.35
+   ],
+   "textos": [
+    {
+     "text": "Dejaríamos de pedirle\ntodo a la máquina\ncada vez que algo\npasa",
+     "size": 0.05,
+     "x": 0.05,
+     "y": 0.06,
+     "font": "montserrat:SemiBold",
+     "ifont": "instrument-italic",
+     "tracking": -0.09000000000000001,
+     "leading": 0.9,
+     "ev": [
+      0,
+      0,
+      4,
+      10,
+      10,
+      14,
+      17,
+      22,
+      22,
+      25,
+      25,
+      29
+     ],
+     "enter": "none",
+     "color": "#ffffff"
+    },
+    {
+     "text": "Mejor piensa\ntú primero",
+     "size": 0.115,
+     "x": 0.946,
+     "y": 0.735,
+     "font": "montserrat:SemiBold",
+     "ifont": "instrument-italic",
+     "tracking": -0.07,
+     "anchor": "r",
+     "leading": 0.9,
+     "ev": [
+      19,
+      20,
+      21,
+      23,
+      24
+     ],
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "scene": "vo_titular",
+   "dur": 24,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "bg": "#101010",
+   "dim": [
+    17,
+    8,
+    0.3
+   ],
+   "textos": [
+    {
+     "text": "Comenta *INTENCIÓN* y te mando la guía.\nSíguenos: *AI* *Lab* *School.*",
+     "size": 0.062,
+     "x": 0.5,
+     "y": 0.44,
+     "font": "montserrat:SemiBold",
+     "ifont": "instrument-italic",
+     "tracking": -0.07,
+     "anchor": "c",
+     "leading": 0.97,
+     "ev": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "glow": {
+      "r": 0.05,
+      "a": 0.9,
+      "decay": 6,
+      "start": 0
+     },
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.5,
+  "grain": 0.035,
+  "bloom": 0.25,
+  "soft": 0.5,
+  "ca": 0.0022,
+  "cap": 0.84
+ },
+ "caption_style": {
+  "size": 0.036,
+  "weight": "Medium",
+  "color": "#ecf5fa",
+  "tracking": -0.03,
+  "x": 0.5,
+  "y": 0.505,
+  "max_w": 0.86
+ },
+ "shots": [
+  {
+   "scene": "bt_tarjetas",
+   "dur": 40,
+   "step": 4
+  },
+  {
+   "scene": "bt_codigo",
+   "dur": 17,
+   "step": 4
+  },
+  {
+   "scene": "bt_flap",
+   "dur": 20,
+   "accent": [
+    "invert"
+   ]
+  },
+  {
+   "scene": "bt_marca_puntos",
+   "dur": 17
+  },
+  {
+   "scene": "bt_simbolo",
+   "dur": 21,
+   "xfade_out": true
+  },
+  {
+   "scene": "bt_fluido",
+   "dur": 16,
+   "xfade_in": true,
+   "inv_tail": 1
+  }
+ ],
+ "captions": [
+  {
+   "f": 0,
+   "w": "Este",
+   "new": true
+  },
+  {
+   "f": 6,
+   "w": "año"
+  },
+  {
+   "f": 14,
+   "w": "AI LAB"
+  },
+  {
+   "f": 30,
+   "w": "lo",
+   "new": true
+  },
+  {
+   "f": 38,
+   "w": "resolvió"
+  },
+  {
+   "f": 42,
+   "w": "y",
+   "new": true
+  },
+  {
+   "f": 46,
+   "w": "en los"
+  },
+  {
+   "f": 50,
+   "w": "mismos"
+  },
+  {
+   "f": 58,
+   "w": "doce",
+   "new": true
+  },
+  {
+   "f": 66,
+   "w": "meses"
+  },
+  {
+   "f": 77,
+   "clear": true
+  },
+  {
+   "f": 94,
+   "w": "resolvió",
+   "new": true
+  },
+  {
+   "f": 102,
+   "w": "el flujo"
+  },
+  {
+   "f": 114,
+   "w": "turbulento"
+  },
+  {
+   "f": 124,
+   "w": "por",
+   "new": true
+  },
+  {
+   "f": 126,
+   "w": "el"
+  }
+ ]
+}

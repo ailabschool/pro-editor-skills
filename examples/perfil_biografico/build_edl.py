@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Genera edl.json (16:9, reconstrucción medida) y edl_ailab.json (9:16, versión AI Lab School) del ejemplo perfil_biografico.
 Uso:  python3 build_edl.py && python3 ../../kit/proedit.py edl.json salida.mp4
+      python3 build_edl.py --formato 9:16   -> edl_916.json (base en vertical)
+      python3 build_edl.py --formato 16:9   -> edl_ailab_169.json (AI Lab School en horizontal)
 Texto propio: biografía ficticia de una idea («que una máquina aprenda»). Las personas del archivo llevan nombres ficticios."""
-import json
+import json, sys
 
 RETRATOS = ["src/retrato_00_cma125246.jpg", "src/tarjeta_a04_cma285671.jpg", "src/retrato_02_cma149423.jpg",
             "src/retrato_07_cma157105.jpg", "src/retrato_05_cma144976.jpg", "src/tarjeta_a03_cma169038.jpg",
@@ -121,8 +123,9 @@ def construir(vertical=False):
     return edl
 
 def ailab(edl):
-    """Versión AI Lab School 9:16: Montserrat, naranja #ff7a1a / negro / blanco, título en pantalla solo en el gancho,
+    """Versión AI Lab School (9:16 nativa; también 16:9): Montserrat, naranja #ff7a1a / negro / blanco, título en pantalla solo en el gancho,
     sin zooms repetidos (cámara quieta), CTA de comentar y seguir sobre el logo."""
+    vertical = edl["h"] > edl["w"]
     g = edl["gfx"][0]
     g.update({"fuente": "ExtraBold", "tracking": -.035, "color_grande": "#ff7a1a", "gastado": 0})
     for s in edl["shots"]:
@@ -134,20 +137,34 @@ def ailab(edl):
         if s.get("scene") == "pb_carta":
             s.update({"color": "#ff7a1a"})
         if s.get("scene") == "pb_logo":
-            s.update({"texto": "AI LAB SCHOOL", "texto_size": .026, "texto_y": .64, "escala": .50, "fundido": 12})
+            s.update({"texto": "AI LAB SCHOOL", "texto_size": .026 if vertical else .046, "texto_y": .64 if vertical else .80,
+                      "escala": .50 if vertical else .62, "fundido": 12})
     # título solo en el gancho
     edl["shots"][0].setdefault("gfx", []).append(
-        {"type": "title", "text": "BIOGRAFÍA DE UNA IDEA", "size": .022, "weight": "ExtraBold", "color": "#ff7a1a",
-         "x": .5, "y": .435, "tracking": .08, "start": 2, "dur": 46, "shadow": .08})
+        {"type": "title", "text": "BIOGRAFÍA DE UNA IDEA", "size": .022 if vertical else .034, "weight": "ExtraBold", "color": "#ff7a1a",
+         "x": .5, "y": .435 if vertical else .36, "tracking": .08, "start": 2, "dur": 46, "shadow": .08})
     total = sum(s["dur"] for s in edl["shots"])
-    g["caps"] += [{"f": total - 62, "t": "Comenta IDEA", "y": .74, "color": "#ff7a1a"},
-                  {"f": total - 40, "t": "y síguenos", "y": .74}, {"f": total - 14, "t": ""}]
+    yc = .74 if vertical else .90                # llamada a la acción bajo el logo
+    g["caps"] += [{"f": total - 62, "t": "Comenta IDEA", "y": yc, "color": "#ff7a1a"},
+                  {"f": total - 40, "t": "y síguenos", "y": yc}, {"f": total - 14, "t": ""}]
     g["caps"].sort(key=lambda c: c["f"])
     return edl
 
 if __name__ == "__main__":
+    fmt = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else None
+    assert fmt in (None, "16:9", "9:16"), "--formato 16:9 | 9:16"
     e = construir(False)
-    json.dump(e, open("edl.json", "w"), ensure_ascii=False, indent=1)
     v = ailab(construir(True))
+    if fmt == "9:16":       # la base en vertical (el AI Lab School ya es 9:16)
+        e = construir(True)
+        json.dump(e, open("edl_916.json", "w"), ensure_ascii=False, indent=1)
+        print("edl_916.json", sum(s["dur"] for s in e["shots"]), "cuadros")
+        sys.exit()
+    if fmt == "16:9":       # AI Lab School en horizontal (la base ya es 16:9)
+        v = ailab(construir(False))
+        json.dump(v, open("edl_ailab_169.json", "w"), ensure_ascii=False, indent=1)
+        print("edl_ailab_169.json", sum(s["dur"] for s in v["shots"]), "cuadros")
+        sys.exit()
+    json.dump(e, open("edl.json", "w"), ensure_ascii=False, indent=1)
     json.dump(v, open("edl_ailab.json", "w"), ensure_ascii=False, indent=1)
     print("edl.json", sum(s["dur"] for s in e["shots"]), "cuadros ·", "edl_ailab.json", sum(s["dur"] for s in v["shots"]), "cuadros")

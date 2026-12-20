@@ -1,11 +1,14 @@
 """Diario cinematográfico con letra manuscrita (referencia DXFPWGTkXUW) -> edl.json
 Uso:  python3 build_edl.py            # reconstrucción (rojo #f3380b, 687 cuadros a 30 fps = 22.9 s)
       python3 build_edl.py --ailab    # versión AI Lab School (naranja #ff7a1a, título solo en el gancho, CTA)
+      python3 build_edl.py --formato 16:9 [--ailab]   # horizontal 1920×1080 -> edl_169.json / edl_ailab_169.json
       python3 ../../kit/proedit.py edl.json --still 80 prueba.png
 Tiempos: cada tramo copia los cuadros exactos del original (ver TRAMOS)."""
 import json, sys
 
 AILAB = "--ailab" in sys.argv
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "9:16"
+assert FORMATO in ("16:9", "9:16"), "--formato 16:9 | 9:16"
 ROJO_TXT = "#ff7a1a" if AILAB else "#f3380b"
 
 # Etalonajes monocromos (LUT sobre luminancia). Sombras negras, medios rojo-naranja, altas ámbar.
@@ -122,5 +125,17 @@ plano(scene="jw_negro", dur=49, post=[], gfx=[
 ])
 
 edl = {"w": 1080, "h": 1920, "fps": 30, "finish": FIN, "shots": S}
-json.dump(edl, open("edl.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("edl.json:", sum(s["dur"] for s in S), "cuadros,", len(S), "planos", "(AI Lab School)" if AILAB else "")
+out = "edl.json"
+if FORMATO == "16:9":
+    # El plugin mide letra y trazos contra 1.5 × lado corto (1620 px) y rehace cuaderno, hoja y viñeta; aquí solo se separa
+    # del cuaderno (que en horizontal ocupa y 0.28–0.72) la letra que iba encima y debajo de él.
+    edl["w"], edl["h"], out = 1920, 1080, "edl_ailab_169.json" if AILAB else "edl_169.json"
+    for g in cu["gfx"]:
+        if g["type"] == "jw_manuscrita":
+            g["y"] = .17
+        if g["type"] == "title":                       # título del motor: fracción del alto
+            g.update(size=.05, y=.075)
+        if g["type"] == "jw_palabra":
+            g["y"] = .86
+json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(out + ":", sum(s["dur"] for s in S), "cuadros,", len(S), "planos", "(AI Lab School)" if AILAB else "")

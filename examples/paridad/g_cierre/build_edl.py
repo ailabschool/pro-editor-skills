@@ -104,5 +104,10 @@ edl = {"w": 1920, "h": 1080, "fps": 24,
        "caption_style": {"size": .064, "weight": "SemiBold", "color": "#ecf5fa", "tracking": -0.03, "x": .5, "y": .505},
        "shots": shots, "captions": captions,
        "gfx": [{"type": "logo_cierre", "start": 300, "dur": 68, "fly": 11, "fade_start": 55, "fade": 13, "text_at": 11}]}
-json.dump(edl, open(os.path.join(HERE, "edl.json"), "w"), ensure_ascii=False, indent=1)
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from _formato import formato_arg, adaptar, nombre
+FMT = formato_arg()          # --formato 16:9 (nativo, edl.json) | 9:16 (edl_916.json)
+edl = adaptar(edl, FMT)
+json.dump(edl, open(os.path.join(HERE, nombre(FMT)), "w"), ensure_ascii=False, indent=1)
 print("planos:", len(shots), "cuadros:", sum(s["dur"] for s in shots))

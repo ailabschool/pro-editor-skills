@@ -14,5 +14,10 @@ edl = {
     ],
     "captions": [],
 }
-json.dump(edl, open(os.path.join(HERE, "edl.json"), "w"), indent=1, ensure_ascii=False)
-print("edl.json", sum(s["dur"] for s in edl["shots"]), "cuadros")
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from _formato import formato_arg, adaptar, nombre
+FMT = formato_arg()          # --formato 16:9 (nativo, edl.json) | 9:16 (edl_916.json)
+edl = adaptar(edl, FMT)
+json.dump(edl, open(os.path.join(HERE, nombre(FMT)), "w"), indent=1, ensure_ascii=False)
+print(nombre(FMT), sum(s["dur"] for s in edl["shots"]), "cuadros")

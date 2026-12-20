@@ -1,0 +1,924 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.5,
+  "grain": 0.04,
+  "bloom": 0.25,
+  "soft": 0.5,
+  "ca": 0.0022,
+  "cap": 0.84
+ },
+ "caption_style": {
+  "size": 0.036,
+  "weight": "SemiBold",
+  "color": "#ecf5fa",
+  "tracking": -0.03,
+  "x": 0.5,
+  "y": 0.505,
+  "max_w": 0.86
+ },
+ "shots": [
+  {
+   "scene": "inserto_abstracto",
+   "variant": "rosa",
+   "dur": 1
+  },
+  {
+   "scene": "inserto_abstracto",
+   "variant": "moteado",
+   "dur": 2
+  },
+  {
+   "scene": "anillo_archivo",
+   "dur": 12,
+   "cx": [
+    0.66,
+    0.05
+   ],
+   "cy": [
+    0.5,
+    0.46
+   ],
+   "R": [
+    0.78,
+    0.8
+   ],
+   "roll": [
+    4,
+    14
+   ],
+   "tilt": 0.42,
+   "ghost": 1.0,
+   "mblur": 14,
+   "ease": "in"
+  },
+  {
+   "scene": "anillo_archivo",
+   "dur": 16,
+   "cx": [
+    0.62,
+    0.6
+   ],
+   "cy": [
+    0.5,
+    0.5
+   ],
+   "R": [
+    0.62,
+    0.64
+   ],
+   "roll": [
+    6,
+    -6
+   ],
+   "tilt": 0.62,
+   "ghost": 1.0
+  },
+  {
+   "scene": "inserto_abstracto",
+   "variant": "rojo",
+   "dur": 2
+  },
+  {
+   "src": "/home/claude/demo/src/clip_01_rocket.mp4",
+   "in": 0.4,
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#090308"
+     ],
+     [
+      0.45,
+      "#574838"
+     ],
+     [
+      0.8,
+      "#b4ac97"
+     ],
+     [
+      1,
+      "#ffd890"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.9
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.15
+    ],
+    "y": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_01_rocket.mp4",
+   "in": 1.6,
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#0a0402"
+     ],
+     [
+      0.4,
+      "#4f3a30"
+     ],
+     [
+      0.7,
+      "#c07a3a"
+     ],
+     [
+      0.9,
+      "#e8d0a8"
+     ],
+     [
+      1,
+      "#fff1d8"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.5
+   },
+   "cam": {
+    "s": [
+     2.6,
+     2.7
+    ],
+    "x": [
+     0.158,
+     0.158
+    ],
+    "y": [
+     0.2,
+     0.22
+    ]
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_01_rocket.mp4",
+   "in": 4.2,
+   "dur": 9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#100602"
+     ],
+     [
+      0.4,
+      "#664929"
+     ],
+     [
+      0.75,
+      "#d88a30"
+     ],
+     [
+      1,
+      "#ffe0b0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.5
+   },
+   "cam": {
+    "s": [
+     1.9,
+     1.95
+    ],
+    "x": [
+     0.0632,
+     0.0632
+    ],
+    "y": [
+     0.1,
+     0.16
+    ]
+   }
+  },
+  {
+   "scene": "lanzamiento_nocturno",
+   "dur": 14
+  },
+  {
+   "src": "/home/claude/demo/src/clip_11_crowd.mp4",
+   "in": 1.0,
+   "dur": 6,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#081620"
+     ],
+     [
+      0.35,
+      "#21404f"
+     ],
+     [
+      0.6,
+      "#3f7d9a"
+     ],
+     [
+      0.8,
+      "#629c8f"
+     ],
+     [
+      1,
+      "#f0c060"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 0.85
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.37
+    ],
+    "rz": [
+     0,
+     0.6
+    ]
+   },
+   "tin": {
+    "type": "tiles",
+    "mode": "black",
+    "frames": 5,
+    "seams": 0.45
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_11_crowd.mp4",
+   "in": 1.25,
+   "dur": 17,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#0a0b0d"
+     ],
+     [
+      0.45,
+      "#303337"
+     ],
+     [
+      0.8,
+      "#8a8e92"
+     ],
+     [
+      1,
+      "#d8dadc"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.37,
+     1.41
+    ],
+    "rz": [
+     0.6,
+     2.3
+    ]
+   },
+   "tin": {
+    "type": "tiles",
+    "mode": "swap",
+    "frames": 3
+   },
+   "gfx": [
+    {
+     "type": "cajas_deteccion",
+     "n": 85,
+     "alpha": 0.45
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "color": "#010306",
+   "dur": 26
+  },
+  {
+   "src": "/home/claude/demo/src/clip_05_factory.mp4",
+   "in": 2.0,
+   "dur": 14,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040808"
+     ],
+     [
+      0.4,
+      "#1b2e2c"
+     ],
+     [
+      0.75,
+      "#6fb0a0"
+     ],
+     [
+      1,
+      "#d8e8e0"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 0.8
+   },
+   "accent": [
+    "white",
+    "invert"
+   ],
+   "cam": {
+    "s": [
+     1.5,
+     1.62
+    ],
+    "x": [
+     0.1896,
+     -0.1896
+    ],
+    "ease": "out"
+   },
+   "fx": {
+    "mblur": [
+     0.05,
+     0.02
+    ],
+    "dof": {
+     "strength": 1.2,
+     "axis": "y",
+     "focus": 0.55,
+     "width": 0.2
+    }
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/still_04_blueprint.jpg",
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#2a2018"
+     ],
+     [
+      0.35,
+      "#5b4c44"
+     ],
+     [
+      0.7,
+      "#898476"
+     ],
+     [
+      1,
+      "#c8b8a5"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 0.8
+   },
+   "cam": {
+    "s": [
+     2.2,
+     2.97
+    ],
+    "x": [
+     1.3274,
+     1.3906
+    ],
+    "y": [
+     0.1,
+     0.12
+    ],
+    "rz": [
+     0,
+     -1.5
+    ]
+   },
+   "fx": {
+    "dof": {
+     "strength": 2.6,
+     "axis": "x",
+     "focus": 0.45,
+     "width": 0.22
+    }
+   },
+   "tin": {
+    "type": "blurfade_fantasma",
+    "frames": 8,
+    "mix": 4
+   }
+  },
+  {
+   "scene": "iris_macro",
+   "dur": 12,
+   "push": [
+    1.0,
+    1.05
+   ],
+   "post": [
+    {
+     "type": "rampa_luz",
+     "a": 0.7,
+     "b": 1.25
+    }
+   ]
+  },
+  {
+   "src": "/home/claude/demo/src/clip_06_office.mp4",
+   "in": 3.0,
+   "dur": 12,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#03060a"
+     ],
+     [
+      0.5,
+      "#323b39"
+     ],
+     [
+      0.85,
+      "#8a9690"
+     ],
+     [
+      1,
+      "#d8e0dc"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.16
+    ]
+   },
+   "fx": {
+    "gain": [
+     0.15,
+     1.0
+    ],
+    "blowout": 2
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_07_printing.mp4",
+   "in": 2.0,
+   "dur": 23,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050302"
+     ],
+     [
+      0.4,
+      "#3a2618"
+     ],
+     [
+      0.75,
+      "#9b6d54"
+     ],
+     [
+      1,
+      "#f0b080"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.3
+    ],
+    "x": [
+     0.2528,
+     0.2212
+    ]
+   },
+   "fx": {
+    "matte": [
+     [
+      0.47,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.62
+     ],
+     [
+      0.6,
+      0.72
+     ],
+     [
+      0.47,
+      0.93
+     ],
+     [
+      0.39,
+      0.7
+     ],
+     [
+      0.44,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "scene": "hud_cctv",
+   "src": "/home/claude/demo/src/clip_04_city_night.mp4",
+   "in": 0.3,
+   "dur": 16,
+   "cuts": [
+    1,
+    4,
+    2,
+    4,
+    2,
+    3
+   ],
+   "tin": {
+    "type": "streak",
+    "frames": 1,
+    "px": 150
+   }
+  },
+  {
+   "scene": "tablero_datos",
+   "dur": 29,
+   "pip_a": "/home/claude/demo/src/clip_04_city_night.mp4",
+   "pip_b": "/home/claude/demo/src/clip_12_horses.mp4"
+  },
+  {
+   "src": "/home/claude/demo/src/clip_01_rocket.mp4",
+   "in": 2.6,
+   "dur": 13,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#2a2830"
+     ],
+     [
+      0.4,
+      "#6b686d"
+     ],
+     [
+      0.7,
+      "#8f8c98"
+     ],
+     [
+      1,
+      "#ece8ee"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     3.0,
+     3.08
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.1,
+     0.12
+    ]
+   }
+  },
+  {
+   "src": "/home/claude/demo/src/clip_01_rocket.mp4",
+   "in": 5.5,
+   "dur": 41,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#013c51"
+     ],
+     [
+      0.45,
+      "#1c6981"
+     ],
+     [
+      0.75,
+      "#879496"
+     ],
+     [
+      1,
+      "#e0e4e2"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.3,
+     1.36
+    ],
+    "y": [
+     0.02,
+     0.06
+    ]
+   },
+   "post": [
+    {
+     "type": "rampa_luz",
+     "a": 1.0,
+     "b": 0.84,
+     "from": 33,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "scene": "cumulo_motores",
+   "dur": 27,
+   "gain": [
+    1.0,
+    0.42
+   ]
+  },
+  {
+   "src": "/home/claude/demo/src/clip_01_rocket.mp4",
+   "in": 7.2,
+   "dur": 14,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030305"
+     ],
+     [
+      0.5,
+      "#121e23"
+     ],
+     [
+      1,
+      "#4a6a70"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.6,
+     1.6
+    ],
+    "y": [
+     0.05,
+     0.05
+    ]
+   },
+   "fx": {
+    "gain": [
+     0.7,
+     0.1
+    ]
+   }
+  },
+  {
+   "src": "black",
+   "color": "#030303",
+   "dur": 26,
+   "clean": true
+  }
+ ],
+ "captions": [
+  {
+   "f": 0,
+   "w": "no",
+   "new": true
+  },
+  {
+   "f": 0,
+   "w": "tienen"
+  },
+  {
+   "f": 4,
+   "w": "a nadie"
+  },
+  {
+   "f": 15,
+   "w": "construyendo",
+   "new": true
+  },
+  {
+   "f": 23,
+   "w": "lo suyo"
+  },
+  {
+   "f": 32,
+   "w": "Ellos",
+   "new": true
+  },
+  {
+   "f": 37,
+   "w": "lanzan"
+  },
+  {
+   "f": 41,
+   "w": "el"
+  },
+  {
+   "f": 43,
+   "w": "producto"
+  },
+  {
+   "f": 57,
+   "w": "y",
+   "new": true
+  },
+  {
+   "f": 59,
+   "w": "esperan"
+  },
+  {
+   "f": 64,
+   "w": "que el"
+  },
+  {
+   "f": 69,
+   "w": "mercado"
+  },
+  {
+   "f": 79,
+   "w": "lo",
+   "new": true
+  },
+  {
+   "f": 87,
+   "w": "resuelva"
+  },
+  {
+   "f": 89,
+   "w": "solo"
+  },
+  {
+   "f": 96,
+   "w": "y",
+   "new": true,
+   "grow": [
+    1.0,
+    1.62
+   ]
+  },
+  {
+   "f": 98,
+   "w": "nunca"
+  },
+  {
+   "f": 104,
+   "w": "lo"
+  },
+  {
+   "f": 111,
+   "w": "hace"
+  },
+  {
+   "f": 121,
+   "clear": true
+  },
+  {
+   "f": 122,
+   "w": "Nosotros",
+   "new": true
+  },
+  {
+   "f": 129,
+   "w": "creamos"
+  },
+  {
+   "f": 136,
+   "w": "toda"
+  },
+  {
+   "f": 139,
+   "w": "la"
+  },
+  {
+   "f": 147,
+   "w": "operación",
+   "new": true
+  },
+  {
+   "f": 159,
+   "w": "narrativa"
+  },
+  {
+   "f": 173,
+   "w": "para",
+   "new": true
+  },
+  {
+   "f": 176,
+   "w": "empresas"
+  },
+  {
+   "f": 187,
+   "w": "que ya"
+  },
+  {
+   "f": 193,
+   "w": "entendieron",
+   "new": true
+  },
+  {
+   "f": 203,
+   "w": "que"
+  },
+  {
+   "f": 207,
+   "w": "eso"
+  },
+  {
+   "f": 209,
+   "w": "el",
+   "new": true
+  },
+  {
+   "f": 213,
+   "w": "producto"
+  },
+  {
+   "f": 223,
+   "w": "solo"
+  },
+  {
+   "f": 237,
+   "w": "nunca",
+   "new": true
+  },
+  {
+   "f": 245,
+   "w": "iba"
+  },
+  {
+   "f": 253,
+   "w": "a"
+  },
+  {
+   "f": 259,
+   "w": "ser",
+   "new": true
+  },
+  {
+   "f": 261,
+   "w": "suficiente"
+  },
+  {
+   "f": 277,
+   "w": "Enlace",
+   "new": true
+  },
+  {
+   "f": 281,
+   "w": "en la"
+  },
+  {
+   "f": 283,
+   "w": "bio"
+  },
+  {
+   "f": 300,
+   "clear": true
+  }
+ ],
+ "gfx": [
+  {
+   "type": "logo_cierre",
+   "start": 300,
+   "dur": 68,
+   "fly": 11,
+   "fade_start": 55,
+   "fade": 13,
+   "text_at": 11
+  }
+ ]
+}

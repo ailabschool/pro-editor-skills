@@ -51,5 +51,10 @@ W = [(0, "por el", True), (2, "mismo", False), (10, "un", True), (20, "premio", 
      (142, "ser", True), (144, "del todo", False), (148, "suficiente", False)]
 caps = [{"f": f, "w": w, **({"new": True} if n else {})} for f, w, n in W]
 edl = {"w": 1920, "h": 1080, "fps": 24, "shots": shots, "captions": caps}
-json.dump(edl, open(os.path.join(HERE, "edl.json"), "w"), indent=1, ensure_ascii=False)
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from _formato import formato_arg, adaptar, nombre
+FMT = formato_arg()          # --formato 16:9 (nativo, edl.json) | 9:16 (edl_916.json)
+edl = adaptar(edl, FMT)
+json.dump(edl, open(os.path.join(HERE, nombre(FMT)), "w"), indent=1, ensure_ascii=False)
 print(sum(s["dur"] for s in shots), "cuadros")

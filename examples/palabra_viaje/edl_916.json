@@ -1,0 +1,455 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "shots": [
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 80,
+   "in": 0.0,
+   "speed": 1.0,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#191f03",
+     "mids": "#b18f3f",
+     "highs": "#eed088",
+     "sat": 0.92,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14,
+     "shake": 0
+    }
+   ],
+   "gfx": [
+    {
+     "type": "pv_nota",
+     "over_finish": true,
+     "color": "#ffffff",
+     "font": "sans_xb",
+     "tracking": -0.065,
+     "shadow": [
+      0.011,
+      0.25
+     ],
+     "cycle_frames": 2,
+     "words": [
+      {
+       "w": "nadie",
+       "f": 2,
+       "x": 0.094,
+       "y": 0.212,
+       "xh": 0.055
+      },
+      {
+       "w": "nace",
+       "f": 12,
+       "x": "+0.008",
+       "y": 0.279,
+       "xh": 0.083
+      },
+      {
+       "w": "sabiendo",
+       "f": 16,
+       "x": 0.37,
+       "y": 0.357,
+       "xh": 0.07
+      },
+      {
+       "w": "usar",
+       "f": 23,
+       "x": 0.74,
+       "y": 0.449,
+       "xh": 0.032
+      },
+      {
+       "w": "la",
+       "f": 26,
+       "x": 0.787,
+       "y": 0.519,
+       "xh": 0.042
+      },
+      {
+       "w": "IA",
+       "f": 30,
+       "x": 0.523,
+       "y": 0.602,
+       "xh": 0.072,
+       "cycle": true
+      },
+      {
+       "w": "todos",
+       "f": 43,
+       "x": 0.528,
+       "y": 0.653,
+       "xh": 0.032
+      },
+      {
+       "w": "empezamos",
+       "f": 49,
+       "x": 0.463,
+       "y": 0.722,
+       "xh": 0.046
+      },
+      {
+       "w": "así",
+       "f": 55,
+       "x": 0.407,
+       "y": 0.796,
+       "xh": 0.058
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/rio_vuelo_canon.mp4",
+   "dur": 57,
+   "in": 0.0,
+   "speed": 1.0,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.08,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#0f1303",
+     "mids": "#c0873d",
+     "highs": "#eedcb7",
+     "sat": 0.92,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14,
+     "shake": 14,
+     "mblur": 0.8
+    }
+   ]
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 85,
+   "in": 0.0,
+   "speed": 1.0,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#193208",
+     "mids": "#756942",
+     "highs": "#daddb9",
+     "sat": 0.88,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14,
+     "shake": 0
+    }
+   ]
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 84,
+   "in": 0.0,
+   "speed": 1.0,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#426027",
+     "mids": "#b3c382",
+     "highs": "#e8e6c2",
+     "sat": 0.85,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14,
+     "shake": 3,
+     "leak": {
+      "start": 20,
+      "dur": 40,
+      "color": "#ffb060",
+      "x": 0.95,
+      "y": 0.1,
+      "amt": 0.55
+     }
+    }
+   ]
+  },
+  {
+   "src": "src/risco_redwall_sol.mp4",
+   "dur": 18,
+   "in": 0.0,
+   "speed": 1.0,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#00362c",
+     "mids": "#979d65",
+     "highs": "#c3d3ad",
+     "sat": 0.85,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14,
+     "shake": 0
+    }
+   ]
+  }
+ ],
+ "captions": [],
+ "gfx": [
+  {
+   "type": "pv_palabra",
+   "over_finish": true,
+   "start": 80,
+   "dur": 244,
+   "words": [
+    [
+     0,
+     "alguien"
+    ],
+    [
+     5,
+     "está"
+    ],
+    [
+     9,
+     "aprendiendo"
+    ],
+    [
+     16,
+     "justo"
+    ],
+    [
+     19,
+     "ahora"
+    ],
+    [
+     26,
+     "lo"
+    ],
+    [
+     32,
+     "que"
+    ],
+    [
+     57,
+     "tú"
+    ],
+    [
+     65,
+     "sigues"
+    ],
+    [
+     70,
+     "dejando"
+    ],
+    [
+     76,
+     "para"
+    ],
+    [
+     79,
+     "el"
+    ],
+    [
+     84,
+     "lunes"
+    ],
+    [
+     88,
+     "y"
+    ],
+    [
+     91,
+     "no"
+    ],
+    [
+     99,
+     "es"
+    ],
+    [
+     102,
+     "más"
+    ],
+    [
+     105,
+     "listo"
+    ],
+    [
+     110,
+     "que"
+    ],
+    [
+     114,
+     "tú"
+    ],
+    [
+     118,
+     "solo"
+    ],
+    [
+     122,
+     "empezó"
+    ],
+    [
+     142,
+     "antes"
+    ],
+    [
+     152,
+     "con"
+    ],
+    [
+     157,
+     "una"
+    ],
+    [
+     160,
+     "pregunta"
+    ],
+    [
+     168,
+     "torpe"
+    ],
+    [
+     171,
+     "un"
+    ],
+    [
+     175,
+     "error"
+    ],
+    [
+     184,
+     "y"
+    ],
+    [
+     195,
+     "otra"
+    ],
+    [
+     201,
+     "pregunta"
+    ],
+    [
+     206,
+     "así"
+    ],
+    [
+     210,
+     "se"
+    ],
+    [
+     226,
+     "aprende"
+    ],
+    [
+     236,
+     "de"
+    ],
+    [
+     241,
+     "verdad"
+    ]
+   ],
+   "xh": 0.058,
+   "y": 0.502,
+   "font": "sans_xb",
+   "tracking": -0.065,
+   "color": "#ffffff",
+   "shadow": [
+    0.011,
+    0.25
+   ],
+   "max_w": 0.86
+  }
+ ]
+}

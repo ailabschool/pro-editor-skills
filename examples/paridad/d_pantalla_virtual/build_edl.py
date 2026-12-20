@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """EDL del grupo d_pantalla_virtual: tramo 16.125-30.000 s del original (cuadros 387-719, 333 f).
-Duraciones = las del original en cuadros (segmentos/seg2.md). Uso: python3 build_edl.py > edl.json"""
+Duraciones = las del original en cuadros (segmentos/seg2.md). Uso: python3 build_edl.py > edl.json   ·   python3 build_edl.py --formato 9:16 > edl_916.json"""
 import json, os
 S = "/home/claude/demo/src/"
 T0 = 387
@@ -91,4 +91,9 @@ edl = {"w": 1920, "h": 1080, "fps": 24,
        "caption_style": {"size": .061, "weight": "Medium", "color": "#ffffff", "tracking": -0.02, "shadow": 0, "y": .505},
        "shots": shots, "captions": caps}
 assert sum(s["dur"] for s in shots) == 333, sum(s["dur"] for s in shots)
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from _formato import formato_arg, adaptar, nombre
+FMT = formato_arg()          # --formato 16:9 (nativo, edl.json) | 9:16 (edl_916.json)
+edl = adaptar(edl, FMT)
 print(json.dumps(edl, ensure_ascii=False, indent=1))

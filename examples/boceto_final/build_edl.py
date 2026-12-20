@@ -4,11 +4,16 @@ DfMzGyNBdUH con pares propios sobre aprender IA. El boceto de cada par se genera
 
 Uso:  python3 build_edl.py            → edl.json        (réplica del formato, etiquetas en fuente pixel)
       python3 build_edl.py --ailab    → edl_ailab.json  (versión 9:16 AI Lab School: Montserrat, naranja/negro/blanco, CTA)
+      python3 build_edl.py [--ailab] --formato 16:9  → edl_169.json / edl_ailab_169.json (1920×1080, tarjetas apaisadas)
       python3 ../../kit/proedit.py edl.json out.mp4      (o --still 60 s.png)
 """
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 AILAB = "--ailab" in sys.argv
+# --formato 16:9 → edl_169.json / edl_ailab_169.json (1920×1080). Los pares no cambian: el plugin pone las dos tarjetas
+# apaisadas (boceto 768×432 a la izquierda, final 1027×578 a la derecha, bordes de abajo alineados), mide etiquetas y
+# título con el lado corto y sube el título encima del boceto. Solo se ajusta aquí el texto dentro de las tarjetas.
+H169 = "--formato" in sys.argv and sys.argv[sys.argv.index("--formato") + 1] == "16:9"
 NARANJA = "#ff7a1a"
 VUELO = ["src/pintura_segadores.jpg", "src/pintura_cielo.jpg", "src/mapa_monte.jpg", "src/grabado_imprenta.jpg",
          "src/manuscrito_2.jpg", "src/pintura_musicos.jpg"]
@@ -76,9 +81,16 @@ if AILAB:
         "fondo": {"color": "#0a0a0a", "panel": False, "reticula": {"paso": 0.0625, "color": "#161616"}},
         "titulo": {"t": ["De boceto a video", "con IA"], "colores": ["#ffffff", NARANJA], "hasta": 62, "y": 0.085, "size": 0.040},
     })
-edl = {"w": 1080, "h": 1920, "fps": 25,
+if H169:
+    for par in pares:                       # textos sobre el material: un poco mayores en la tarjeta apaisada
+        for pl in par["planos"]:
+            for tx in pl.get("textos", []):
+                tx["size"] = round(tx["size"] * 1.25, 4)
+    if AILAB:
+        escena["titulo"].update({"y": 0.10})
+edl = {"w": 1920 if H169 else 1080, "h": 1080 if H169 else 1920, "fps": 25,
        "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0},
        "shots": [escena]}
-out = os.path.join(HERE, "edl_ailab.json" if AILAB else "edl.json")
+out = os.path.join(HERE, ("edl_ailab" if AILAB else "edl") + ("_169" if H169 else "") + ".json")
 json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("escrito", out, "· cuadros:", sum(s["dur"] for s in edl["shots"]))

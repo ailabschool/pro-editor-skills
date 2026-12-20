@@ -12,12 +12,17 @@
 Textos propios (aprender IA). Uso:
   python3 build_edl.py [--ailab] [--traza] && python3 ../../kit/proedit.py edl.json out.mp4
   --ailab  versión AI Lab School: Montserrat en el gancho, palabra final naranja #ff7a1a, lápiz naranja, CTA al final.
+  --formato 9:16  escribe edl_916.json / edl_ailab_916.json / edl_traza_916.json (1080x1920). Sin esto (o 16:9): el nativo.
   --traza  variante: en cada foto del mapa la línea y la palabra nuevas se dibujan solas (el original corta en seco).
 """
 import json, os, sys, random
 
 AILAB = "--ailab" in sys.argv
 TRAZA = "--traza" in sys.argv
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "16:9"
+if FORMATO not in ("16:9", "9:16"):
+    raise SystemExit("--formato 16:9 | 9:16")
+V916 = FORMATO == "9:16"
 random.seed(5)
 
 CALIDO = {"stops": [[0, "#030104"], [.22, "#2a0f0a"], [.5, "#a9532a"], [.78, "#e59a68"], [1, "#f7dcc6"]], "mix": 1, "gamma": 1.05}
@@ -26,6 +31,8 @@ PIEL = {"stops": [[0, "#050203"], [.3, "#3a170e"], [.62, "#c8683c"], [1, "#f3b48
 texto = {"alto": .186, "tracking": .40, "y": .473, "x": .497, "ancho_max": .847, "fuente": "PlayfairDisplay-var.ttf"}
 if AILAB:
     texto.update(fuente="Montserrat-ExtraBold.ttf", tracking=.22, alto=.15)
+if V916:      # vertical: la palabra se ajusta a 0.86 del ancho; con menos espaciado las palabras largas no quedan chicas
+    texto.update(tracking=.14 if AILAB else .24, ancho_max=.86, x=.5, y=.44)
 
 shots = []
 # ---------------------------------------------------------------- gancho (0-68)
@@ -81,16 +88,20 @@ FIN = "#ff7a1a" if AILAB else "#fdcd0a"
 gfx = [{"type": "cm_palabra", "t": "CRITERIO", "start": 51, "dur": 21, "alto": .187, "tracking": .30, "x": .5, "y": .476,
         "ancho_max": .62, "color": FIN, "fuente": "Montserrat-ExtraBold.ttf" if AILAB else "PlayfairDisplay-var.ttf",
         "over_finish": True}]
+if V916:
+    gfx[0].update(ancho_max=.86, tracking=.14, alto=.13)
 if AILAB:
     gfx.append({"type": "cm_palabra", "t": "COMENTA «MAPA» Y SÍGUENOS", "start": 74, "dur": 28, "alto": .034, "tracking": .12,
                 "x": .5, "y": .9, "ancho_max": .8, "color": "#ffffff", "fuente": "Montserrat-Bold.ttf", "over_finish": True})
+    if V916:  # CTA dentro del área segura de Reels
+        gfx[1].update(y=.73, alto=.03, ancho_max=.84, tracking=.08)
 shots.append({"scene": "cm_arrugado", "dur": 102, "look": "none", "dibujo": "src/retrato_cma_1916_351.jpg",
               "hasta": 17, "tachadas": TACH[16], "garabatos": GARAB[16], "arruga": [0, 22], "sale": [24, 48],
               "mesa": "#d9966a", "papel": "#cf9d8d", "dib_fuerza": 1.0, "luz": {"ang": 170, "lo": .55, "hi": 1.12, "vig": .55}, "gfx": gfx})
 
-edl = {"w": 1920, "h": 1080, "fps": 30,
+edl = {"w": 1080 if V916 else 1920, "h": 1920 if V916 else 1080, "fps": 30,
        "finish": {"vignette": .35, "grain": .03, "bloom": .12, "soft": .35, "ca": 0, "cap": 1.0, "contrast": 1.06, "saturation": 1.08},
        "cm_mapa": mapa, "shots": shots}
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "edl_ailab.json" if AILAB else ("edl_traza.json" if TRAZA else "edl.json"))
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), ("edl_ailab" if AILAB else ("edl_traza" if TRAZA else "edl")) + ("_916" if V916 else "") + ".json")
 json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(out, sum(s["dur"] for s in shots), "cuadros")

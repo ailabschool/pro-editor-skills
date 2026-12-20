@@ -6,8 +6,14 @@
   C 57.46-59.96 s (1379-1439): panel de fieltro con vaso dibujado que se vacía y se vuelve a llenar.
   D 75.37-77.99 s (1807-1870): marco vertical con palabras sueltas alrededor y frase apilada ×3.
 Todos los textos son propios (IA / aprender). Uso: python3 build_edl.py && python3 ../../kit/proedit.py edl.json out.mp4
+     python3 build_edl.py --formato 16:9  -> edl_169.json (1920x1080)   |   --formato 9:16 -> edl_916.json (1080x1920)
+Las medidas son las mismas en los tres: el plugin compone las capas sobre un lienzo centrado (ver SKILL.md, «Formatos»).
 """
-import json, os
+import json, os, argparse
+_ap = argparse.ArgumentParser(); _ap.add_argument("--formato", choices=["1:1", "16:9", "9:16"], default="1:1")
+FMT = _ap.parse_args().formato
+WH = {"1:1": (1080, 1080), "16:9": (1920, 1080), "9:16": (1080, 1920)}[FMT]
+OUT = {"1:1": "edl.json", "16:9": "edl_169.json", "9:16": "edl_916.json"}[FMT]
 
 S = "src/"
 OFF, PRN, FAC, CRW, BNK, CMP, OCN = (S + "clip_06_office.mp4", S + "clip_07_printing.mp4", S + "clip_05_factory.mp4",
@@ -130,8 +136,8 @@ shots.append(shot(63, [
     {"tipo": "apilado", "t": "lo filtraran con ánimo", "x": .45, "y": .53, "size": .05, "color": "#111111",
      "n": 3, "cada": 3, "dx": .009, "dy": .045, "f0": 22}]))
 
-edl = {"w": 1080, "h": 1080, "fps": 24,
+edl = {"w": WH[0], "h": WH[1], "fps": 24,
        "finish": {"vignette": 0, "grain": 0.012, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0, "scanlines": 0},
        "shots": shots, "captions": []}
-json.dump(edl, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "edl.json"), "w"), ensure_ascii=False, indent=1)
-print("cuadros:", sum(s["dur"] for s in shots))
+json.dump(edl, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), OUT), "w"), ensure_ascii=False, indent=1)
+print(OUT, "cuadros:", sum(s["dur"] for s in shots))

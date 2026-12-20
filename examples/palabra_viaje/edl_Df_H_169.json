@@ -1,0 +1,404 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "shots": [
+  {
+   "src": "src/canon_cielo_bruma.mp4",
+   "dur": 101,
+   "in": 0.0,
+   "speed": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#020908",
+     "mids": "#568489",
+     "highs": "#bfd4c5",
+     "sat": 0.95,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14,
+     "shake": 0,
+     "gamma": 1.18
+    }
+   ],
+   "gfx": [
+    {
+     "type": "pv_nota",
+     "over_finish": true,
+     "color": "#0b0d0c",
+     "font": "sans_bk",
+     "tracking": -0.075,
+     "shadow": [
+      0,
+      0
+     ],
+     "words": [
+      {
+       "w": "llevas",
+       "f": 0,
+       "x": 0.097,
+       "y": 0.12,
+       "xh": 0.04
+      },
+      {
+       "w": "un",
+       "f": 5,
+       "x": "+0.02",
+       "y": 0.086,
+       "xh": 0.017
+      },
+      {
+       "w": "año",
+       "f": 6,
+       "x": "+0.018",
+       "y": 0.12,
+       "xh": 0.05
+      },
+      {
+       "w": "diciendo",
+       "f": 16,
+       "x": "+0.015",
+       "y": 0.12,
+       "xh": 0.037
+      },
+      {
+       "w": "mañana",
+       "f": 26,
+       "x": 0.083,
+       "y": 0.222,
+       "xh": 0.065
+      },
+      {
+       "w": "empiezo",
+       "f": 37,
+       "x": "+0.02",
+       "y": 0.222,
+       "xh": 0.037
+      },
+      {
+       "w": "con",
+       "f": 41,
+       "x": "+0.02",
+       "y": 0.18,
+       "xh": 0.023
+      },
+      {
+       "w": "la",
+       "f": 44,
+       "x": 0.06,
+       "y": 0.306,
+       "xh": 0.042
+      },
+      {
+       "w": "IA,",
+       "f": 51,
+       "x": "+0.015",
+       "y": 0.306,
+       "xh": 0.042
+      },
+      {
+       "w": "pero",
+       "f": 56,
+       "x": "+0.015",
+       "y": 0.306,
+       "xh": 0.042
+      },
+      {
+       "w": "nunca",
+       "f": 69,
+       "x": "+0.012",
+       "y": 0.287,
+       "xh": 0.018
+      },
+      {
+       "w": "es",
+       "f": 70,
+       "x": "+0.01",
+       "y": 0.287,
+       "xh": 0.018
+      },
+      {
+       "w": "hoy.",
+       "f": 72,
+       "x": 0.13,
+       "y": 0.42,
+       "xh": 0.062
+      }
+     ],
+     "ancla": [
+      0.12,
+      0.42
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/risco_redwall_cielo.mp4",
+   "dur": 108,
+   "in": 0.0,
+   "speed": 1.0,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.06,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#09271e",
+     "mids": "#7c7d46",
+     "highs": "#d9d0b7",
+     "sat": 0.86,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14,
+     "shake": 4,
+     "gamma": 1.18,
+     "mblur": 0.7
+    }
+   ]
+  },
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "dur": 125,
+   "in": 0.0,
+   "speed": 1.0,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.06,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#07100b",
+     "mids": "#4f5144",
+     "highs": "#8d8774",
+     "sat": 0.86,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14,
+     "shake": 3,
+     "gamma": 1.18,
+     "mblur": 0.7
+    }
+   ]
+  },
+  {
+   "src": "src/rio_rapido_detalle.mp4",
+   "dur": 12,
+   "in": 0.0,
+   "speed": 1.0,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "pv_pelicula",
+     "shadows": "#000c0a",
+     "mids": "#3f4a41",
+     "highs": "#949280",
+     "sat": 0.86,
+     "soft": 0.6,
+     "halation": 0.16,
+     "bloom": 0.1,
+     "grain": 0.012,
+     "vignette": 0.14,
+     "shake": 0,
+     "gamma": 1.18
+    }
+   ]
+  }
+ ],
+ "captions": [],
+ "gfx": [
+  {
+   "type": "pv_palabra",
+   "over_finish": true,
+   "start": 102,
+   "dur": 244,
+   "words": [
+    [
+     0,
+     "no"
+    ],
+    [
+     3,
+     "necesitas"
+    ],
+    [
+     16,
+     "ser"
+    ],
+    [
+     24,
+     "programador"
+    ],
+    [
+     28,
+     "para"
+    ],
+    [
+     54,
+     "usar"
+    ],
+    [
+     57,
+     "la"
+    ],
+    [
+     64,
+     "inteligencia"
+    ],
+    [
+     80,
+     "artificial"
+    ],
+    [
+     88,
+     "necesitas"
+    ],
+    [
+     103,
+     "quince"
+    ],
+    [
+     107,
+     "minutos"
+    ],
+    [
+     115,
+     "al"
+    ],
+    [
+     118,
+     "día"
+    ],
+    [
+     139,
+     "curiosidad"
+    ],
+    [
+     142,
+     "y"
+    ],
+    [
+     150,
+     "ganas"
+    ],
+    [
+     158,
+     "de"
+    ],
+    [
+     165,
+     "equivocarte"
+    ],
+    [
+     178,
+     "sin"
+    ],
+    [
+     185,
+     "miedo"
+    ],
+    [
+     188,
+     "porque"
+    ],
+    [
+     197,
+     "cada"
+    ],
+    [
+     204,
+     "intento"
+    ],
+    [
+     207,
+     "te"
+    ],
+    [
+     232,
+     "enseña"
+    ],
+    [
+     234,
+     "algo"
+    ]
+   ],
+   "xh": 0.051,
+   "y": 0.509,
+   "font": "sans_xb",
+   "tracking": -0.06,
+   "color": "#ffffff",
+   "shadow": [
+    0.011,
+    0.12
+   ],
+   "max_w": 0.86
+  }
+ ]
+}

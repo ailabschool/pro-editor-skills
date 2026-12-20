@@ -1,0 +1,454 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "shots": [
+  {
+   "scene": "humo",
+   "dur": 11,
+   "inv_head": 2,
+   "push": 1.005
+  },
+  {
+   "src": "assets/billete_letras.png",
+   "dur": 6,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#0b1716"
+     ],
+     [
+      0.5,
+      "#2e4a48"
+     ],
+     [
+      1,
+      "#8fa8a0"
+     ]
+    ],
+    "mix": 1
+   },
+   "cam": {
+    "s": [
+     1.45,
+     1.5
+    ],
+    "x": [
+     -0.2212,
+     0.1738
+    ],
+    "y": [
+     0.06,
+     -0.05
+    ],
+    "rz": [
+     0,
+     6
+    ]
+   },
+   "fx": {
+    "mblur": 0.012,
+    "mblur_ang": -40
+   }
+  },
+  {
+   "src": "assets/billete_ojo.png",
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#141311"
+     ],
+     [
+      0.5,
+      "#4b4a46"
+     ],
+     [
+      1,
+      "#a39a90"
+     ]
+    ],
+    "mix": 1
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.46
+    ],
+    "x": [
+     0.3793,
+     0.316
+    ],
+    "y": [
+     0.12,
+     0.12
+    ]
+   }
+  },
+  {
+   "src": "assets/fajo.png",
+   "dur": 7,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#000000"
+     ],
+     [
+      0.6,
+      "#3d4a48"
+     ],
+     [
+      1,
+      "#a1a69e"
+     ]
+    ],
+    "mix": 1
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.06
+    ],
+    "x": [
+     0.0632,
+     -0.0632
+    ]
+   }
+  },
+  {
+   "src": "assets/boveda.png",
+   "dur": 6,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.05,
+     1.07
+    ],
+    "x": [
+     0.0,
+     0.0316
+    ]
+   }
+  },
+  {
+   "scene": "tierra",
+   "dur": 32,
+   "quieto": 19,
+   "d0": 150,
+   "blend_last": "/home/claude/demo/src/clip_12_horses.mp4",
+   "tin": {
+    "type": "tiles",
+    "mode": "cream",
+    "frames": 7,
+    "open0": 0.19
+   }
+  },
+  {
+   "scene": "rafaga",
+   "dur": 16,
+   "iris": 0,
+   "invert": [
+    13,
+    14,
+    15
+   ],
+   "srcs": [
+    "/home/claude/demo/src/clip_04_city_night.mp4",
+    "/home/claude/demo/src/clip_05_factory.mp4",
+    "/home/claude/demo/src/still_06_map.jpg",
+    "/home/claude/demo/src/clip_10_ocean.mp4",
+    "/home/claude/demo/src/clip_02_earth.mp4",
+    "/home/claude/demo/src/clip_07_printing.mp4",
+    "/home/claude/demo/src/still_04_blueprint.jpg",
+    "/home/claude/demo/src/clip_12_horses.mp4",
+    "/home/claude/demo/src/clip_09_computers.mp4",
+    "/home/claude/demo/src/clip_01_rocket.mp4",
+    "/home/claude/demo/src/clip_11_crowd.mp4",
+    "/home/claude/demo/src/still_03_moon_earthrise.jpg",
+    "/home/claude/demo/src/clip_03_clouds.mp4",
+    "/home/claude/demo/src/clip_08_bank.mp4",
+    "/home/claude/demo/src/still_05_newspaper.jpg",
+    "/home/claude/demo/src/clip_06_office.mp4"
+   ],
+   "tags": [
+    "Ciudad-noche-trafico-1941",
+    "Linea-de-montaje-acero",
+    "Mapa-antiguo-costas",
+    "Oleaje-cubierta-buque",
+    "Vista-orbital-amanecer",
+    "Imprenta-tipos-moviles",
+    "Plano-cohete-etapas",
+    "Rodeo-polvo-caballos",
+    "Consola-radar-operadores",
+    "Despegue-columna-humo",
+    "Multitud-feria-industrial",
+    "Salida-de-tierra-lunar",
+    "Huracan-desde-estacion",
+    "Ventanilla-banco-cajero",
+    "Periodico-colonial-pagina",
+    "Oficina-archivo-maquinas"
+   ]
+  },
+  {
+   "scene": "tiza",
+   "dur": 11,
+   "tout": {
+    "type": "ink",
+    "frames": 5
+   }
+  },
+  {
+   "src": "black",
+   "color": "#000000",
+   "dur": 2,
+   "clean": true
+  },
+  {
+   "scene": "formulas",
+   "dur": 13,
+   "seq": [
+    [
+     "\\frac{\\pi}{4}",
+     2,
+     0.585,
+     0.44,
+     34
+    ],
+    [
+     "e^{i\\pi}",
+     3,
+     0.6,
+     0.45,
+     34
+    ],
+    [
+     "\\frac{x}{n}",
+     2,
+     0.57,
+     0.55,
+     36
+    ],
+    [
+     "\\zeta(s)=\\sum\\, n^{-s}",
+     2,
+     0.56,
+     0.56,
+     30
+    ],
+    [
+     "\\frac{1}{\\zeta(2)}\\left(1+\\sum_{n=1}^{\\infty}\\frac{\\mu(n)}{n^{2}}\\right)\\int_0^\\infty e^{-x^2}dx",
+     2,
+     0.5,
+     0.55,
+     30
+    ],
+    [
+     "\\Gamma(1/2)^2\\,/\\,2\\sqrt{\\pi}",
+     2,
+     0.53,
+     0.56,
+     34
+    ]
+   ]
+  },
+  {
+   "src": "assets/silueta.png",
+   "dur": 5,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "src": "assets/pizarron.png",
+   "dur": 12,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.036
+    ]
+   }
+  },
+  {
+   "src": "assets/aula.png",
+   "dur": 10,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010105"
+     ],
+     [
+      0.6,
+      "#8a948a"
+     ],
+     [
+      1,
+      "#afb4ac"
+     ]
+    ],
+    "mix": 1
+   },
+   "cam": {
+    "s": [
+     1.0,
+     0.994
+    ]
+   },
+   "post": [
+    {
+     "type": "flicker",
+     "amp": 0.08,
+     "seed": 3
+    }
+   ]
+  },
+  {
+   "src": "assets/manuscrito.png",
+   "dur": 18,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#2a2822"
+     ],
+     [
+      0.5,
+      "#5a584d"
+     ],
+     [
+      1,
+      "#8a8476"
+     ]
+    ],
+    "mix": 1
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ]
+   },
+   "post": [
+    {
+     "type": "flicker",
+     "amp": 0.09,
+     "seed": 5
+    }
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "f": 0,
+   "w": "por el",
+   "new": true
+  },
+  {
+   "f": 2,
+   "w": "mismo"
+  },
+  {
+   "f": 10,
+   "w": "un",
+   "new": true
+  },
+  {
+   "f": 20,
+   "w": "premio"
+  },
+  {
+   "f": 28,
+   "w": "millonario"
+  },
+  {
+   "f": 38,
+   "w": "Pero",
+   "new": true
+  },
+  {
+   "f": 40,
+   "w": "el"
+  },
+  {
+   "f": 44,
+   "w": "mundo"
+  },
+  {
+   "f": 58,
+   "w": "solo",
+   "new": true
+  },
+  {
+   "f": 64,
+   "w": "notó"
+  },
+  {
+   "f": 76,
+   "w": "uno",
+   "new": true
+  },
+  {
+   "f": 78,
+   "w": "de"
+  },
+  {
+   "f": 82,
+   "w": "ellos"
+  },
+  {
+   "f": 86,
+   "w": "Porque",
+   "new": true
+  },
+  {
+   "f": 94,
+   "w": "descifrar"
+  },
+  {
+   "f": 106,
+   "w": "las"
+  },
+  {
+   "f": 110,
+   "w": "matemáticas"
+  },
+  {
+   "f": 122,
+   "w": "nunca",
+   "new": true
+  },
+  {
+   "f": 130,
+   "w": "iba"
+  },
+  {
+   "f": 138,
+   "w": "a"
+  },
+  {
+   "f": 142,
+   "w": "ser",
+   "new": true
+  },
+  {
+   "f": 144,
+   "w": "del todo"
+  },
+  {
+   "f": 148,
+   "w": "suficiente"
+  }
+ ],
+ "caption_style": {
+  "size": 0.036,
+  "max_w": 0.86
+ }
+}

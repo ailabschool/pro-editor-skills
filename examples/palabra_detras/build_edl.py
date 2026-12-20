@@ -9,7 +9,10 @@ Los cortes de plano caen en los mismos cuadros que en el original (68, 239, 290,
 Uso:
     python3 build_edl.py            -> palabras.json + edl.json        (fiel, 1920x1080)
     python3 build_edl.py ailab      -> palabras_ailab.json + edl_ailab.json   (Versión AI Lab School, 1080x1920)
+    python3 build_edl.py --formato 9:16         -> edl_916.json        (fiel en vertical, 1080x1920)
+    python3 build_edl.py ailab --formato 16:9   -> edl_ailab_169.json  (AI Lab School en horizontal, 1920x1080)
     python3 ../../kit/proedit.py edl.json salida.mp4
+El plugin elige solo el tamaño y la altura de la palabra según el formato; aquí solo cambia el encuadre de los planos.
 """
 import json, sys
 
@@ -52,6 +55,20 @@ def planos():
          "cam": {"s": [1.12, 1.16], "x": [.04, .04], "y": [.03, .03]}},
     ]
 
+CAM_V = {"s": [1.0, 1.0], "x": [0, 0], "y": [0, 0]}      # vertical: el recorte ya acerca; sujeto al centro, sin zoom
+
+def otro_formato(e, formato):
+    """Pasa un EDL al otro formato: cambia el cuadro y el encuadre de los planos (la palabra la ajusta el plugin)."""
+    if formato == "9:16" and e["w"] > e["h"]:
+        e["w"], e["h"] = 1080, 1920
+        for s in e["shots"]:
+            s["cam"] = dict(CAM_V)
+    elif formato == "16:9" and e["h"] > e["w"]:
+        e["w"], e["h"] = 1920, 1080
+        for s, o in zip(e["shots"], planos()):
+            s["cam"] = o["cam"]
+    return e
+
 def fiel():
     json.dump(palabras(), open("palabras.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     sh = planos()
@@ -76,9 +93,16 @@ def ailab():
                      "mascara": {"umbral": .5, "rampa": .25, "suaviza": .003}}]}
 
 if __name__ == "__main__":
+    formato = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else None
+    if formato not in (None, "16:9", "9:16"):
+        raise SystemExit("--formato 16:9 | 9:16")
     if len(sys.argv) > 1 and sys.argv[1] == "ailab":
-        json.dump(ailab(), open("edl_ailab.json", "w"), indent=1)
-        print("edl_ailab.json")
+        e, out = ailab(), "edl_ailab.json"
+        if formato == "16:9":
+            e, out = otro_formato(e, formato), "edl_ailab_169.json"
     else:
-        json.dump(fiel(), open("edl.json", "w"), indent=1)
-        print("edl.json")
+        e, out = fiel(), "edl.json"
+        if formato == "9:16":
+            e, out = otro_formato(e, formato), "edl_916.json"
+    json.dump(e, open(out, "w"), indent=1)
+    print(out)

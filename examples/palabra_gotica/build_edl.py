@@ -3,11 +3,17 @@ dominio público y texto propio. Cinco tramos con los tiempos exactos del origin
   A 0–264 · B 438–570 · C 760–866 · D 1400–1517 · E 2065–2146
 Uso:  python3 build_edl.py            -> edl.json        (reconstrucción: gótica blanca, Inter Bold)
       python3 build_edl.py --ailab    -> edl_ailab.json  (Versión AI Lab School: palabra naranja, Montserrat, CTA)
+      python3 build_edl.py [--ailab] --formato 16:9  -> edl_169.json / edl_ailab_169.json (1920x1080)
+      (--formato 9:16 o sin argumento: el nativo 1080x1920)
 Render: python3 ../../kit/proedit.py edl.json salida.mp4      Still: ... edl.json --still 430 f.png
 """
 import json, sys, os
 
 AILAB = "--ailab" in sys.argv
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "9:16"
+if FORMATO not in ("16:9", "9:16"):
+    raise SystemExit("--formato 16:9 | 9:16")
+H169 = FORMATO == "16:9"                         # apaisado: el plugin ya escala subtítulo, libro, CRT y líder; aquí solo el cierre
 KEY = "#ff7a1a" if AILAB else "#ffffff"          # color de la palabra clave
 SUBW = "SemiBold" if AILAB else "Inter-Bold"     # Montserrat SemiBold | Inter Bold
 NEGRO = "#151311"                                # el negro de las tarjetas de texto no es 0: #151311 / #1a1714
@@ -111,14 +117,20 @@ sub("abre el cuaderno y escribe tu primera pregunta.", D, D + 72)
 E = T[0]
 add(81, src="black", color="#1a1714")
 if AILAB:
-    gotica(["Hoy aprendo", "Mañana practico", "Después enseño"], E, 81, .78, y=.44, leading=1.08, color="#ffffff")
-    sub("Comenta «IA» y síguenos para más", E + 12, E + 81, y=.66)       # CTA: comentar y seguir
+    if H169:                                     # tres renglones arriba (alto máximo 0.56) y el CTA debajo
+        gotica(["Hoy aprendo", "Mañana practico", "Después enseño"], E, 81, .78, y=.41, leading=1.08, color="#ffffff", maxh=.56)
+        sub("Comenta «IA» y síguenos para más", E + 12, E + 81, y=.83)
+    else:
+        gotica(["Hoy aprendo", "Mañana practico", "Después enseño"], E, 81, .78, y=.44, leading=1.08, color="#ffffff")
+        sub("Comenta «IA» y síguenos para más", E + 12, E + 81, y=.66)       # CTA: comentar y seguir
+elif H169:
+    gotica(["Hoy aprendo", "Mañana practico", "Después enseño", "sin miedo"], E, 81, .78, y=.5, leading=1.08, maxh=.84)
 else:
     gotica(["Hoy aprendo", "Mañana practico", "Después enseño", "sin miedo"], E, 81, .78, y=.498, leading=1.08)
 
-edl = {"w": 1080, "h": 1920, "fps": 30,
+edl = {"w": 1920 if H169 else 1080, "h": 1080 if H169 else 1920, "fps": 30,
        "finish": {"vignette": .22, "grain": .06, "bloom": .12, "soft": .35, "ca": 0, "cap": 1.0},
        "shots": shots, "gfx": gfx}
-out = "edl_ailab.json" if AILAB else "edl.json"
+out = ("edl_ailab" if AILAB else "edl") + ("_169" if H169 else "") + ".json"
 json.dump(edl, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), out), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(out, T[0], "cuadros", round(T[0] / 30, 2), "s")

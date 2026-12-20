@@ -5,9 +5,12 @@ Genera dos EDL con los tiempos EXACTOS del original (cortes y cambios de palabra
   edl_Df_H.json  gancho negro sobre cielo claro (0-4.21 s) + 10.2 s de palabra centrada
   edl.json       = edl_DdNV.json
 Uso:  python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 200 prueba.png
+      python3 build_edl.py --formato 16:9  -> edl_169.json y edl_Df_H_169.json (1920x1080)
+      python3 build_edl.py --formato 9:16  -> edl_916.json y edl_Df_H_916.json (1080x1920)
+      (mismas medidas: el plugin las lee sobre un cuadrado de lado corto; "ancla" lo coloca)
 Material: src/ (NPS, dominio público; ver CREDITS.md). Textos propios en español.
 """
-import json, os
+import json, os, argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 24
@@ -115,7 +118,20 @@ def edl_dfh():
                      "tracking": -0.06, "color": "#ffffff", "shadow": [0.011, 0.12], "max_w": 0.86}]}
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--formato", choices=["1:1", "16:9", "9:16"], default="1:1")
+    fmt = ap.parse_args().formato
     a, b = edl_ddnv(), edl_dfh()
-    for name, e in (("edl_DdNV.json", a), ("edl_Df_H.json", b), ("edl.json", a)):
+    if fmt == "1:1":
+        salidas = (("edl_DdNV.json", a), ("edl_Df_H.json", b), ("edl.json", a))
+    else:
+        suf = fmt.replace(":", "")
+        for e in (a, b):
+            e["w"], e["h"] = (1920, 1080) if fmt == "16:9" else (1080, 1920)
+        if fmt == "16:9":        # el gancho de Df_H va arriba a la izquierda (cielo), no centrado
+            b["shots"][0]["gfx"][0]["ancla"] = [.12, .42]
+        else:                    # en 9:16 sube para quedar sobre el cielo (sin salir del área segura)
+            b["shots"][0]["gfx"][0]["ancla"] = [.5, .2]
+        salidas = ((f"edl_{suf}.json", a), (f"edl_Df_H_{suf}.json", b))
+    for name, e in salidas:
         json.dump(e, open(os.path.join(HERE, name), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("edl_DdNV.json", sum(s["dur"] for s in a["shots"]), "cuadros | edl_Df_H.json", sum(s["dur"] for s in b["shots"]), "cuadros")
+    print(" | ".join(f"{n} {sum(s['dur'] for s in e['shots'])} cuadros" for n, e in salidas[:2]))
