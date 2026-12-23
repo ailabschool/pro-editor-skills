@@ -16,8 +16,8 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 _C = {}            # caché de texturas y estados (por proceso)
-MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
-SERIF_IT = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"
+MONO = PE.fsis("DejaVuSansMono.ttf")
+SERIF_IT = PE.fsis("DejaVuSerif-Italic.ttf")
 
 
 def _hx(h):

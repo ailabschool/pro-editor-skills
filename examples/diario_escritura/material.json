@@ -1,0 +1,29 @@
+{
+ "aviso": "«Computer Calculator for Math and Science» (Prelinger) no trae marca explícita de dominio público en su ficha: úsalo para probar; antes de publicar cámbialo por material tuyo o con licencia clara.",
+ "archivos": [
+  {
+   "a": "src/mano_escribe.mp4",
+   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
+   "ini": "00:58",
+   "dur": 4
+  },
+  {
+   "a": "src/alumna_clase.mp4",
+   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
+   "ini": "14:26",
+   "dur": 6
+  },
+  {
+   "a": "src/pizarron.mp4",
+   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
+   "ini": "15:58",
+   "dur": 4
+  },
+  {
+   "a": "src/teclas.mp4",
+   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
+   "ini": "05:26",
+   "dur": 3
+  }
+ ]
+}

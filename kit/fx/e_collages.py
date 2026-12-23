@@ -19,7 +19,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 SRC = "/home/claude/demo/src/"
-SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
+SERIF = PE.fsis("LiberationSerif-Regular.ttf")
 _cache = {}
 
 

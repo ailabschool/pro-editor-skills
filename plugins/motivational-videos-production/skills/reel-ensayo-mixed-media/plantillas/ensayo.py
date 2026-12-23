@@ -100,7 +100,7 @@ class Imagenes:
                 self.cache[ruta] = Image.open(ruta).convert("RGBA")
             else:   # marcador visible para maquetar antes de tener el material
                 print(f"  ! falta {os.path.relpath(ruta, self.base)}: uso un marcador", file=sys.stderr)
-                h = abs(hash(os.path.basename(ruta))) % 360
+                h = sum(os.path.basename(ruta).encode()) * 37 % 360
                 im = Image.new("RGBA", (900, 1100), (0, 0, 0, 255))
                 a = np.linspace(0, 1, 1100)[:, None, None]
                 c1 = np.array(ImageOps.colorize(Image.new("L", (1, 1), 90), (40, 40, 60), (200, 120, 90)).getpixel((0, 0)), np.float32)

@@ -1,6 +1,6 @@
 ---
 name: montaje-relleno-fractal
-description: Úsala para editar por código el efecto «relleno fractal en máscara»: un sujeto (iris de un ojo, silueta, persona, manos, alguien caminando) se rellena con texturas fractales psicodélicas que cambian cada cuadro en un ciclo de 9 estilos, con ritmo de prendido/apagado; incluye recorte automático con MediaPipe, biblioteca de texturas y las 6 escenas de referencia; funciona en 16:9 y 9:16 (y el 3:2 de la referencia).
+description: Úsala para editar por código el efecto «relleno fractal en máscara»: un sujeto (iris de un ojo, silueta, persona, manos, alguien caminando) se rellena con texturas fractales psicodélicas que cambian cada cuadro en un ciclo de 9 estilos, con ritmo de prendido/apagado; incluye recorte automático con MediaPipe, biblioteca de texturas y las 6 escenas de referencia; funciona en 16:9 y 9:16 (y el 3:2 de la referencia). Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador.
 ---
 
 # Montaje «relleno fractal en máscara»
@@ -8,6 +8,25 @@ description: Úsala para editar por código el efecto «relleno fractal en másc
 Estilo medido cuadro por cuadro en un reel de referencia (8 s, 1620×1080, 24 fps, 6 escenas) y reconstruido escena por escena. La reconstrucción mide igual que el original en HyperFrames: cortes en los mismos cuadros y movimiento r = 0.98 con desfase 0. Solo visual.
 
 **La idea**: lo único que cambia en todo el video es el interior de una silueta. El fondo y el sujeto son material real; el sujeto se recorta y por dentro se ve una textura fractal distinta **cada cuadro**. Es un golpe visual enorme con muy poco: sirve como gancho, transición o momento «mente abierta» (IA, creatividad, ideas, sueños).
+
+## Antes de usarla: para que te salga igual
+
+Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
+
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
+2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
+3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/relleno_fractal`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
+5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
+
+| Si pasa esto | Es por esto | Haz esto |
+|---|---|---|
+| «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
+| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
+| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
+| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
+| La persona no se recorta, o el texto no pasa por detrás | No está MediaPipe o no pudo bajar su modelo | `pip install mediapipe` y corre una vez con internet |
+| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
 
 ## Qué hay en la skill
 

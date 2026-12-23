@@ -30,14 +30,15 @@ import beats as BEATS  # noqa: E402
 FOTO_EXT = (".jpg", ".jpeg", ".png", ".webp", ".bmp")
 VIDEO_EXT = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi")
 
+_F = os.path.join(SKILL, "assets", "fonts")        # las fuentes van dentro de la skill: el texto sale igual en cualquier máquina
 FUENTES = {
-    "sans": ["/usr/share/fonts/opentype/inter/Inter-Medium.otf", "DejaVuSans.ttf"],
-    "sans_bold": ["/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", "DejaVuSans-Bold.ttf"],
-    "sans_light": ["/usr/share/fonts/opentype/inter/Inter-Light.otf", "DejaVuSans.ttf"],
-    "serif": ["/usr/share/fonts/truetype/google-fonts/ofl/crimsontext/CrimsonText-Regular.ttf", "DejaVuSerif.ttf"],
-    "serif_italica": ["/usr/share/fonts/truetype/google-fonts/ofl/crimsontext/CrimsonText-Italic.ttf", "DejaVuSerif-Italic.ttf"],
-    "mono": ["/usr/share/fonts/truetype/google-fonts/ofl/anonymouspro/AnonymousPro-Regular.ttf", "DejaVuSansMono.ttf"],
-    "mano": [os.path.join(SKILL, "assets", "fonts", "Caveat.ttf"), "DejaVuSans.ttf"],
+    "sans": [os.path.join(_F, "Inter-Medium.otf")],
+    "sans_bold": [os.path.join(_F, "Inter-SemiBold.otf")],
+    "sans_light": [os.path.join(_F, "Inter-Light.otf")],
+    "serif": [os.path.join(_F, "CrimsonText-Regular.ttf")],
+    "serif_italica": [os.path.join(_F, "CrimsonText-Italic.ttf")],
+    "mono": [os.path.join(_F, "AnonymousPro-Regular.ttf")],
+    "mano": [os.path.join(_F, "Caveat.ttf")],
 }
 
 FORMATOS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
@@ -366,7 +367,8 @@ def fuente(nombre, px):
             return ImageFont.truetype(c, max(8, int(px)))
         except OSError:
             continue
-    return ImageFont.load_default()
+    raise SystemExit(f"No encuentro la fuente «{nombre}». Copia la skill completa (carpeta assets/fonts) o usa la ruta de un .ttf que exista; "
+                     "no se sustituye por otra para que el texto no cambie de tamaño.")
 
 
 def cubrir(img, w, h, extra=1.0):

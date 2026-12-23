@@ -1,6 +1,6 @@
 ---
 name: kinetic-typography-video-ensayo
-description: Úsala para editar por código un video-ensayo de noticias con tipografía cinética sobre negro y sobre metraje (palabra por golpe, filas de palabras, cifras gigantes, texto detrás de la persona, video dentro de letras, texto circular, titulares, terminal, falla digital, gráfica, paneles con HUD), en 16:9 o 9:16.
+description: Úsala para editar por código un video-ensayo de noticias con tipografía cinética sobre negro y sobre metraje (palabra por golpe, filas de palabras, cifras gigantes, texto detrás de la persona, video dentro de letras, texto circular, titulares, terminal, falla digital, gráfica, paneles con HUD), en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador.
 ---
 
 # Tipografía cinética de video-ensayo
@@ -9,6 +9,25 @@ Estilo medido cuadro a cuadro en el reel de Instagram DgrNN8aPHGM (61.2 s, 1920�
 Todo se hace con el motor `proedit` (EDL JSON → MP4) y el plugin `scripts/kit/fx/kt_tipografia_cinetica.py`.
 
 Material: nunca uses metraje de juegos, películas, marcas ni logotipos ajenos. Usa archivo de dominio público (ver la skill `public-domain-footage-sourcing`) y gráficos por código. Cifras de ejemplo: márcalas como ejemplo.
+
+## Antes de usarla: para que te salga igual
+
+Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
+
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
+2. **Trae el material del ejemplo**: el paquete no incluye todos sus clips (la ficha de origen no trae una marca explícita de dominio público, así que no se redistribuyen). Corre `python3 scripts/kit/material.py scripts/examples/tipografia_cinetica`: los baja de archive.org y los corta igual que el original. Sirven para probar; para publicar usa tu propio material (ver `CREDITS.md`).
+3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/tipografia_cinetica`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
+5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
+
+| Si pasa esto | Es por esto | Haz esto |
+|---|---|---|
+| «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
+| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
+| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
+| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
+| La persona no se recorta, o el texto no pasa por detrás | No está MediaPipe o no pudo bajar su modelo | `pip install mediapipe` y corre una vez con internet |
+| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
 
 ## Reglas medidas (no las cambies sin motivo)
 

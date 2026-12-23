@@ -167,15 +167,40 @@ Todas enlazan a `guion-reels-motivacionales` para el texto. Los ejemplos están 
 ## Uso rápido
 
 ```bash
-pip install opencv-python numpy pillow # y ffmpeg en el PATH
+pip install opencv-python numpy pillow mediapipe   # y ffmpeg en el PATH (mediapipe: solo para recortar personas)
+python3 kit/verificar.py --rapido                  # instalación, fuentes y material de cada ejemplo
+python3 kit/material.py examples/cabeza_cortes     # baja y corta los clips que el repo no puede incluir
+python3 kit/verificar.py examples/cabeza_cortes    # renderiza unos cuadros y los compara con la referencia
 cd examples/demo-hipercorte
-python3 build_edl.py # escribe edl.json
-python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 4 # hoja de contacto (segundos)
-python3 ../../kit/proedit.py edl.json --still 262 cuadro.png # un cuadro a tamaño real
-python3 ../../kit/proedit.py edl.json demo.mp4 # render (~25 cuadros/s en 2 núcleos)
+python3 build_edl.py                                              # escribe edl.json
+python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 4  # hoja de contacto (segundos)
+python3 ../../kit/proedit.py edl.json --still 262 cuadro.png      # un cuadro a tamaño real
+python3 ../../kit/proedit.py edl.json demo.mp4                    # render (~25 cuadros/s en 2 núcleos)
 ```
 
-El material de la demo no va en el repo: `examples/demo-hipercorte/CREDITS.md` dice de dónde bajar cada clip.
+## De un guion a un video publicable
+
+Las skills de estilo hacen la imagen. Estas cuatro cubren lo que falta antes y después, cada una con su herramienta en `kit/` (probadas desde carpeta vacía):
+
+| Skill | Qué resuelve | Herramienta |
+|---|---|---|
+| [`voz-a-palabras-json`](skills/voz-a-palabras-json/SKILL.md) | De la voz grabada al `palabras.json` que piden las skills de subtítulo; corrige la ortografía con tu guion, repara archivos mal formados y tiene un modo aproximado sin modelo | `kit/palabras.py` |
+| [`preparar-material-propio`](skills/preparar-material-propio/SKILL.md) | Videos de celular y fotos al formato del video final: encuadre en la persona, ritmo constante, H.264 limpio y mate de la persona | `kit/preparar.py` |
+| [`diseno-sonoro-por-cortes`](skills/diseno-sonoro-por-cortes/SKILL.md) | Sonido que sigue los cortes del EDL (tics, barridos, golpes, subidas), mezcla de voz y música a −14 LUFS; efectos sintetizados por código | `kit/sonido.py` |
+| [`revision-y-exportacion-final`](skills/revision-y-exportacion-final/SKILL.md) | Revisión del MP4 final (negro, congelado, texto en la orilla, zonas de la app, volumen, coincidencia con el EDL) y exportación para redes | `kit/revisar.py` |
+
+El orden completo de los nueve pasos está en [`pro-editor-router`](skills/pro-editor-router/SKILL.md).
+
+## Para que te salga igual que la referencia
+
+Estas skills se midieron y probaron en una máquina concreta. Para que en la tuya salga lo mismo:
+
+- **Nada depende ya de la máquina de origen.** Las fuentes van dentro del kit (`kit/fonts` y `kit/fonts/sis`); si falta una, el motor se detiene y lo dice, nunca la sustituye. El azar usa semillas estables: dos corridas dan el mismo cuadro.
+- **`kit/verificar.py`** revisa librerías, ffmpeg, fuentes y material, y luego renderiza cuadros de cada ejemplo y los compara con la huella guardada en su `esperado.json`. Si termina en «Todo listo», tu máquina reproduce la referencia.
+- **`kit/material.py`** trae el material que no viene en el repo. Nueve ejemplos usan clips de películas de Prelinger cuya ficha no trae una marca explícita de dominio público: no se redistribuyen, pero el script los baja de archive.org y los corta igual (`material.json` de cada ejemplo dice de dónde y qué tramo). Son para probar; para publicar usa tu material.
+- **Si falta un clip**, el motor lo dice antes de renderizar y da el comando para traerlo.
+- **Qué tan cerca está cada skill de su reel**: [docs/PARIDAD-VISUAL.md](docs/PARIDAD-VISUAL.md) las clasifica con franqueza. El ejemplo de cada skill comprueba que funciona; no es la muestra del resultado final, porque usa archivo libre y no material moderno.
+- **Cada `SKILL.md` abre con «Antes de usarla»**: requisitos, material, verificación y una tabla de «si pasa esto, haz esto».
 
 ## Formatos: 16:9 y 9:16
 

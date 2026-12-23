@@ -11,6 +11,15 @@ Las 75.7 s del original (`DgseSddIpQy`) se rehicieron **escena por escena** con 
 
 **Lo que más sube el nivel es el material.** El movimiento, los tiempos y la composición de todas las escenas ya coinciden (HyperFrames `measure energy`: r = 0.82–0.96 con desfase 0 en todos los tramos). Donde quedó «CASI» casi siempre es porque se usó material de archivo de 480p o dibujado por código en lugar de fotos y video reales en HD. Con stock real la escena llega al nivel del original.
 
+## Antes de usarla: para que te salga igual
+
+Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se usa desde el repo o desde el paquete de `montaje-documental-hipercorte`. Si eres un agente, no te saltes estos pasos.
+
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH. Las fuentes vienen en `kit/fonts`; si falta una, el motor se detiene y lo dice.
+2. **Comprueba tu máquina**: `python3 kit/verificar.py examples/demo-hipercorte` debe terminar en «Todo listo» (su material viene en el repo).
+3. **Con tu contenido** cambia textos, clips y tiempos; no cambies tamaños, curvas ni colores de las reglas: son las medidas del video de referencia.
+4. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
+
 ## Escenas
 
 | Tiempo | Escena | Función (plugin) | Estado |

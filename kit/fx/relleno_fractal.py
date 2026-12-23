@@ -74,7 +74,7 @@ _TEXC = {}
 
 def _tex_tmp(nombre, size):
     """Textura provisional: caleidoscopio polar con la paleta del estilo (hasta que existan las definitivas)."""
-    k = CICLO.index(nombre) if nombre in CICLO else hash(nombre) % 9
+    k = CICLO.index(nombre) if nombre in CICLO else PE.hash_estable(nombre) % 9
     y, x = np.mgrid[-1:1:size * 1j, -1:1:size * 1j].astype(np.float32)
     r = np.sqrt(x * x + y * y) + 1e-6; a = np.arctan2(y, x)
     sym = 5 + k

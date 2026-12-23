@@ -1,6 +1,6 @@
 ---
 name: video-ensayo-perfil-biografico
-description: Úsala para editar por código un video-ensayo biográfico de cortes rápidos con subtítulo de 1–3 palabras con halo, tarjetas, título rojo gigante, virados por plano, foto sobre blanco con haz de luz, palabra sola sobre blanco, collage verde, billetes, carta y logo de rombos de luz; en 16:9 o 9:16.
+description: Úsala para editar por código un video-ensayo biográfico de cortes rápidos con subtítulo de 1–3 palabras con halo, tarjetas, título rojo gigante, virados por plano, foto sobre blanco con haz de luz, palabra sola sobre blanco, collage verde, billetes, carta y logo de rombos de luz; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
 ---
 
 # Video-ensayo «perfil biográfico»
@@ -11,6 +11,24 @@ Motor: `scripts/kit/proedit.py` (EDL JSON → MP4) + plugin `scripts/kit/fx/pb_p
 Ejemplo con todas las técnicas: `scripts/examples/perfil_biografico/` (24.1 s, 34 planos; genera también `edl_ailab.json` en 9:16; con `--formato` la base en 9:16 y el AI Lab en 16:9).
 
 Solo cubre lo visual. La voz y el audio van aparte; los cuadros de `caps` salen de los tiempos de la voz (palabras.json).
+
+## Antes de usarla: para que te salga igual
+
+Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
+
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
+2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
+3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/perfil_biografico`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
+5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
+
+| Si pasa esto | Es por esto | Haz esto |
+|---|---|---|
+| «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
+| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
+| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
+| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
+| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
 
 ## Reglas medidas (no improvisar)
 - **Ritmo:** plano mediano de 9 cuadros (0.38 s), media 0.65 s. Uno de cada seis planos dura 2 cuadros (destello, negativo o

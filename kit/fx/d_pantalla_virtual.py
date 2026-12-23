@@ -33,10 +33,10 @@ def _pe():
     return PE
 
 
-SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
-SERIF_B = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
-SERIF_I = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-BoldItalic.ttf"
-MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+SERIF = PE.fsis("DejaVuSerif.ttf")
+SERIF_B = PE.fsis("DejaVuSerif-Bold.ttf")
+SERIF_I = PE.fsis("DejaVuSerif-BoldItalic.ttf")
+MONO = PE.fsis("DejaVuSansMono.ttf")
 _fc = {}
 
 
@@ -473,7 +473,7 @@ def shot_pantalla_virtual(R, s, i, k):
         cv2.line(ov, (int(b_[0]), int(b_[1])), (int(apex[0]), int(apex[1])), (235, 235, 235), 2, cv2.LINE_AA)
         cam_icon(ov, apex[0] + 6, apex[1], 70 * ku * min(cum, 1.3))
         im = Image.fromarray(ov); d = ImageDraw.Draw(im)
-        d.text((apex[0] - 95 * ku, apex[1] - 26 * (H / 1078 if not vert else ku)), "16mm", font=F("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", int(17 * ku)), fill=(230, 230, 230))
+        d.text((apex[0] - 95 * ku, apex[1] - 26 * (H / 1078 if not vert else ku)), "16mm", font=F(PE.fsis("DejaVuSans.ttf"), int(17 * ku)), fill=(230, 230, 230))
         ov = np.asarray(im)
         f = cv2.addWeighted(ov, .72, f, .28, 0)
     f = apply_vig(f, .25, .55, .62)

@@ -1,6 +1,6 @@
 ---
 name: ojo-pez-texto-curvo
-description: Úsala para editar por código el efecto «ojo de pez con texto curvo», con un plano que se abomba de tarjeta a disco con viñeta y aro de luz, palabras en arco sobre el borde (blancas con una clave de color) que entran una por una, fichas 1·2·3 sobre bokeh, gancho cómic y subtítulo de una palabra; en 16:9, 9:16 o el 4:3 del original.
+description: Úsala para editar por código el efecto «ojo de pez con texto curvo», con un plano que se abomba de tarjeta a disco con viñeta y aro de luz, palabras en arco sobre el borde (blancas con una clave de color) que entran una por una, fichas 1·2·3 sobre bokeh, gancho cómic y subtítulo de una palabra; en 16:9, 9:16 o el 4:3 del original. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador.
 ---
 
 # Ojo de pez con texto curvo
@@ -12,6 +12,25 @@ Efecto medido cuadro a cuadro en un reel de referencia (51.7 s, 1440×1080, 30 f
 **La idea**: el plano no ocupa el cuadro; vive dentro de una **tarjeta** sobre fondo casi negro y, cuando la voz lo pide,
 se **abomba** hasta ser un **disco** (ojo de pez) con la persona al centro. El texto no va debajo: **se curva sobre el
 borde del disco**, palabra por palabra, blanco con resplandor y una sola palabra clave de color.
+
+## Antes de usarla: para que te salga igual
+
+Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
+
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
+2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
+3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/ojo_pez`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
+5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
+
+| Si pasa esto | Es por esto | Haz esto |
+|---|---|---|
+| «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
+| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
+| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
+| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
+| La persona no se recorta, o el texto no pasa por detrás | No está MediaPipe o no pudo bajar su modelo | `pip install mediapipe` y corre una vez con internet |
+| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
 
 ## Qué hay en la skill
 

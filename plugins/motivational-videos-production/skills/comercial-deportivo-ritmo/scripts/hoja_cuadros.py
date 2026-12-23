@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """hoja_cuadros.py video out.jpg t0 t1 step [cols] [width]  -> hoja de contactos con tiempo y n.º de cuadro."""
 import sys, cv2, numpy as np
@@ -9,7 +10,7 @@ cap = cv2.VideoCapture(v); fps = cap.get(cv2.CAP_PROP_FPS); n = int(cap.get(cv2.
 ts = np.arange(t0, min(t1, n / fps), step)
 want = sorted(set(min(n - 1, int(round(t * fps))) for t in ts))
 imgs = []; k = 0; idx = 0
-font = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 14)
+font = ImageFont.truetype(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "fuentes", "Inter-Bold.otf"), 14)
 wi = set(want)
 while idx <= want[-1]:
     ok, f = cap.read()

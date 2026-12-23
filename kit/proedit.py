@@ -12,21 +12,49 @@ Uso:
 
 Requisitos: python3, opencv-python, numpy, pillow, ffmpeg en el PATH.
 """
+import shutil
 import cv2, numpy as np, json, sys, os, math, random, subprocess, argparse
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "fonts")
+# Fuentes que antes se tomaban del sistema (DejaVu, Liberation, Inter Display): van en kit/fonts/sis para que el
+# texto salga igual en cualquier máquina. Nunca se sustituye una fuente en silencio.
+FONTS_SIS = os.path.join(FONTS, "sis")
+_SIS_DIRS = ("/usr/share/fonts", "/usr/local/share/fonts", "/Library/Fonts", "/System/Library/Fonts",
+             os.path.expanduser("~/Library/Fonts"), os.path.expanduser("~/.fonts"), "C:/Windows/Fonts")
+_sis = {}
+def fsis(nombre):
+    """Ruta de una fuente «de sistema» por nombre de archivo: primero la copia de kit/fonts/sis, luego el sistema."""
+    if nombre not in _sis:
+        p = os.path.join(FONTS_SIS, nombre)
+        if not os.path.exists(p):
+            p = next((os.path.join(r, nombre) for d in _SIS_DIRS if os.path.isdir(d)
+                      for r, _, fs in os.walk(d) if nombre in fs), None)
+        if p is None:
+            raise SystemExit(f"falta la fuente {nombre}: cópiala a {FONTS_SIS} (viene en el repo, carpeta kit/fonts/sis). "
+                             "No se sustituye por otra para que el texto no cambie de tamaño ni de forma.")
+        _sis[nombre] = p
+    return _sis[nombre]
 
 # ----------------------------------------------------------------------------- material
-# Los ejemplos se hicieron con el material en /home/claude/demo/src. En otra máquina define PROEDIT_MEDIA
-# con la carpeta donde pusiste ese material (ver CREDITS.md) y las rutas se reescriben solas.
+# Los ejemplos de hipercorte nombran su material con la ruta de la máquina donde se hicieron (MEDIA_ORIG). En
+# cualquier otra se busca, en este orden: la carpeta de PROEDIT_MEDIA y examples/demo-hipercorte/src (junto al kit).
 MEDIA_ORIG = "/home/claude/demo/src"
+MEDIA_REPO = os.path.join(os.path.dirname(HERE), "examples", "demo-hipercorte", "src")
 def media(path):
-    m = os.environ.get("PROEDIT_MEDIA")
-    if m and isinstance(path, str) and path.startswith(MEDIA_ORIG) and not os.path.exists(path):
+    if isinstance(path, str) and path.startswith(MEDIA_ORIG) and not os.path.exists(path):
+        for m in (os.environ.get("PROEDIT_MEDIA"), MEDIA_REPO):
+            if m and os.path.exists(m.rstrip("/\\") + path[len(MEDIA_ORIG):]):
+                return m.rstrip("/\\") + path[len(MEDIA_ORIG):]
+        m = os.environ.get("PROEDIT_MEDIA") or MEDIA_REPO
         return m.rstrip("/\\") + path[len(MEDIA_ORIG):]
     return path
+
+def hash_estable(x):
+    """Entero de 32 bits que no cambia entre corridas (hash() de Python sí cambia con cada proceso)."""
+    import zlib
+    return zlib.crc32(repr(x).encode("utf-8")) & 0xffffffff
 
 _imread = cv2.imread
 def _imread_media(p, *a, **k):
@@ -180,6 +208,37 @@ def grade(img, look):
     return toned if mix >= 1 else cv2.addWeighted(toned, mix, img, 1 - mix, 0)
 
 # ----------------------------------------------------------------------------- fuentes de imagen
+_EXT_MEDIA = (".mp4", ".mov", ".webm", ".mkv", ".avi", ".jpg", ".jpeg", ".png", ".webp", ".bmp", ".wav", ".mp3", ".m4a")
+def _falta(path):
+    """Mensaje para un archivo de material que no está: dice cómo conseguirlo en vez de solo fallar."""
+    d = os.path.dirname(os.path.abspath(path))
+    ej = next((x for x in (d, os.path.dirname(d), os.path.dirname(os.path.dirname(d))) if os.path.exists(os.path.join(x, "material.json"))), None)
+    msg = f"Falta el archivo de material: {path}\n"
+    if not os.path.exists(path) and ej:
+        msg += (f"  Este ejemplo no trae ese archivo dentro del paquete. Tráelo con:\n      python3 {os.path.join(HERE, 'material.py')} {ej}\n"
+                "  (necesita internet y ffmpeg), o pon ahí un clip tuyo con ese mismo nombre. Detalles en su CREDITS.md.")
+    elif not os.path.exists(path):
+        msg += "  Revisa la ruta en tu EDL: las rutas relativas se resuelven desde la carpeta donde está el .json."
+    else:
+        msg += "  El archivo existe pero no se pudo leer: puede estar dañado o en un formato que tu OpenCV no abre (prueba convertirlo a mp4 H.264)."
+    return msg
+
+def faltantes(edl, base):
+    """Lista de archivos de material que el EDL nombra y no existen (para avisar de todos antes de renderizar)."""
+    out = []
+    def rec(o):
+        if isinstance(o, dict):
+            for v in o.values(): rec(v)
+        elif isinstance(o, list):
+            for v in o: rec(v)
+        elif isinstance(o, str) and o.lower().endswith(_EXT_MEDIA) and len(o) < 300 and "\n" not in o:
+            p = media(o)
+            p = p if os.path.isabs(p) else os.path.join(base, p)
+            if not os.path.exists(p) and p not in out:
+                out.append(p)
+    rec(edl)
+    return out
+
 class Source:
     def __init__(self, path, fps):
         path = media(path)
@@ -189,7 +248,7 @@ class Source:
         if self.is_img:
             im = cv2.imread(path, cv2.IMREAD_COLOR)
             if im is None:
-                raise SystemExit(f"no pude abrir {path}")
+                raise SystemExit(_falta(path))
             m = max(im.shape[:2])
             if m > 3200:
                 k = 3200 / m
@@ -198,7 +257,7 @@ class Source:
         else:
             self.cap = cv2.VideoCapture(path)
             if not self.cap.isOpened():
-                raise SystemExit(f"no pude abrir {path}")
+                raise SystemExit(_falta(path))
             self.sfps = self.cap.get(cv2.CAP_PROP_FPS) or 24
             self.n = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT))
             self.cur, self.last = -1, None
@@ -328,12 +387,7 @@ def font(weight, px):
 _mono = {}
 def mono_font(px):
     if px not in _mono:
-        for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", "C:/Windows/Fonts/consola.ttf"):
-            if os.path.exists(p):
-                _mono[px] = ImageFont.truetype(p, px)
-                break
-        else:
-            _mono[px] = ImageFont.load_default()
+        _mono[px] = ImageFont.truetype(fsis("DejaVuSansMono.ttf"), px)
     return _mono[px]
 
 def text_rgba(text, px, weight="Medium", color="#ffffff", tracking=-0.02, shadow=0.0, glow=0.0, glow_color=None):
@@ -1402,7 +1456,15 @@ def main():
     ap.add_argument("--crf", default="16")
     a = ap.parse_args()
     edl = json.load(open(a.edl, encoding="utf-8"))
-    R = Render(edl, os.path.dirname(os.path.abspath(a.edl)))
+    base = os.path.dirname(os.path.abspath(a.edl))
+    f = faltantes(edl, base)
+    if f:                                   # todos de una vez, antes de gastar tiempo de render
+        raise SystemExit("No puedo renderizar: faltan %d archivo(s) de material.\n" % len(f) + _falta(f[0])
+                         + ("\n  También faltan: " + ", ".join(os.path.basename(x) for x in f[1:]) if len(f) > 1 else ""))
+    if not (a.still or a.sheet) and not shutil.which("ffmpeg"):
+        raise SystemExit("Falta ffmpeg en el PATH (lo uso para escribir el MP4). Instálalo desde https://ffmpeg.org/download.html "
+                         "o con tu gestor de paquetes y vuelve a correr esto. Con --still o --sheet no hace falta.")
+    R = Render(edl, base)
     if a.still:
         cv2.imwrite(a.still[1], R.frame(int(a.still[0])))
         return

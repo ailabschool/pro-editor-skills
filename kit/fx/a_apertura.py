@@ -22,9 +22,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 # PE (módulo proedit) lo inyecta el cargador de plugins antes de ejecutar este archivo
 
 # ----------------------------------------------------------------------------- fuentes
-_INTER = "/usr/share/fonts/opentype/inter/"
-_SERIF_IT = "/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-Italic.ttf"
-_SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
+_INTER = PE.FONTS_SIS + os.sep
+_SERIF_IT = PE.fsis("DejaVuSerifCondensed-Italic.ttf")
+_SERIF = PE.fsis("DejaVuSerif.ttf")
 _fc = {}
 
 
