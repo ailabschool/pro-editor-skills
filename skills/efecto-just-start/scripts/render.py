@@ -219,16 +219,18 @@ def mascara_cruda(i, frame_bgr):
 
 
 # ---------------- texto ----------------
+_FUENTES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "fuentes")
 def font(path, size):
-    try:
-        return ImageFont.truetype(path, size)
-    except Exception:
-        return ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", size)
+    """Fuente por ruta o por nombre de archivo de assets/fuentes. Nunca se sustituye por otra en silencio."""
+    for c in (path, os.path.join(_FUENTES, os.path.basename(path))):
+        if os.path.exists(c):
+            return ImageFont.truetype(c, size)
+    raise SystemExit(f"No encuentro la fuente {path}. Copia la skill completa (carpeta assets/fuentes) o pon en el JSON la ruta de un .ttf que exista.")
 
 
 tam = int(TX.get("tam_rel_ancho", 0.05) * min(W, H))          # fracción del lado corto (= ancho en vertical)
-fb = font(TX.get("fuente_bold", "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"), tam)
-fr = font(TX.get("fuente_regular", "/usr/share/fonts/opentype/inter/InterDisplay-Regular.otf"), tam)
+fb = font(TX.get("fuente_bold", "InterDisplay-Bold.otf"), tam)
+fr = font(TX.get("fuente_regular", "InterDisplay-Regular.otf"), tam)
 color_txt = tuple(int(v) for v in hex2bgr(TX.get("color", "#FFFFFF"))[::-1])
 y_base = int(TX.get("y_base", 0.51) * H)
 esp = fr.getlength(" ")

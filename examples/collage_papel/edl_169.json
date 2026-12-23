@@ -201,9 +201,9 @@
      "f0": 5,
      "f1": 19,
      "size": 0.17,
-     "color": "#8c0083",
+     "color": "#16121a",
      "font": "fino",
-     "grosor": 1
+     "grosor": 2
     },
     {
      "tipo": "texto",
@@ -499,7 +499,7 @@
      "tipo": "texto",
      "t": "frente a una cámara",
      "x": 0.5,
-     "y": 0.34,
+     "y": 0.15,
      "f0": 18,
      "f1": 27,
      "size": 0.062,
@@ -556,7 +556,7 @@
      "tipo": "texto",
      "t": "frente a una cámara",
      "x": 0.5,
-     "y": 0.34,
+     "y": 0.15,
      "f0": 27,
      "f1": 47,
      "size": 0.062,

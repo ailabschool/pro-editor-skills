@@ -1,6 +1,6 @@
 ---
 name: comic-edit
-description: Úsala para editar por código un video con montaje estilo cómic (periódicos, viñetas con trama de puntos y recortes con contorno, cajas de texto, letras con video dentro, visor, láseres, retratos con tinte, glitch, mosaico) o un loop cenital de héroe a pluma con texto curvo y cambio de paleta; todo en 16:9 o 9:16.
+description: Úsala para editar por código un video con montaje estilo cómic (periódicos, viñetas con trama de puntos y recortes con contorno, cajas de texto, letras con video dentro, visor, láseres, retratos con tinte, glitch, mosaico) o un loop cenital de héroe a pluma con texto curvo y cambio de paleta; todo en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
 ---
 
 # comic-edit
@@ -13,6 +13,24 @@ cuadro por cuadro de dos reels de referencia (cada una sirve en 16:9 y en 9:16: 
   texto curvo gigante y la paleta que cambia en cada vuelta.
 
 Solo lo visual. La voz y la música van aparte.
+
+## Antes de usarla: para que te salga igual
+
+Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
+
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
+2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
+3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/comic_edit`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
+5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
+
+| Si pasa esto | Es por esto | Haz esto |
+|---|---|---|
+| «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
+| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
+| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
+| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
+| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
 
 ## Regla de derechos (va primero)
 

@@ -49,7 +49,7 @@ shots.append(shot(31, [
     {"tipo": "marco", "ruido": True, "x": .5, "y": [.51, .47], "w": .813, "h": .593, "s": [.57, 1], "f0": 0, "f1": 31,
      "_desde": 13},
     T("pide", .5, .47, 1, 5, color="#111111"),
-    T("UN AGENTE", .5, .47, 5, 19, size=.17, color="#8c0083", font="fino", grosor=1),
+    T("UN AGENTE", .5, .47, 5, 19, size=.17, color="#16121a", font="fino", grosor=2),
     T("para", .5, .47, 19, 27, color="#111111"), T("tu", .5, .47, 27, 31, color="#111111")]))
 # el marco de estática solo se ve desde el cuadro 13 (lo dibujamos encima del de foto)
 shots[-1]["capas"][1]["f0"] = 13
@@ -81,12 +81,12 @@ shots.append(shot(30, [
     T("gente que ya lo probó", .5, .505, 0, 30, size=SMALL)]))
 # A7 186-233: personaje dibujado (original) con palabras alrededor; la frase pasa detrás de la cabeza y luego delante
 shots.append(shot(47, [
-    T("frente a una cámara", .5, .34, 18, 27, size=SMALL, color="#111111"),
+    T("frente a una cámara", .5, .15, 18, 27, size=SMALL, color="#111111"),
     {"tipo": "personaje", "cual": "claqueta", "x": .47, "y": [1.0, 1.08], "s": 1.08, "ease": "out", "f0": 0, "f1": 47},
     T("podría", .24, .21, 0, 18, size=SMALL, color="#111111"),
     T("sentarse", .70, .15, 8, 18, size=SMALL, color="#111111"),
     T("aquí", .66, .43, 8, 18, size=SMALL, color="#111111"),
-    T("frente a una cámara", .5, .34, 27, 47, size=SMALL, color="#111111")]))
+    T("frente a una cámara", .5, .15, 27, 47, size=SMALL, color="#111111")]))
 # A8 233-280: foto en B/N que se encoge 1.0 -> 0.76; mancha roja, halo de puntos, espiral y recorte rasgado
 extras = [{"d": "mancha", "x": .58, "y": .56, "r": .12, "color": "#ce625f", "f1": 9},
           {"d": "puntos", "x": .57, "y": .42, "r": .26, "color": "#89bdd4", "f0": 9, "f1": 30, "n": 10},

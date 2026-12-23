@@ -1,9 +1,20 @@
 ---
 name: reel-texto-es-la-imagen
-description: Úsala para producir reels verticales u horizontales donde la frase es la imagen: serif sobre pared de color, texto escalonado, palabra por palabra con voz, palabra clave que cambia de fuente, collage 3x3 o díptico.
+description: Úsala para producir reels verticales u horizontales donde la frase es la imagen: serif sobre pared de color, texto escalonado, palabra por palabra con voz, palabra clave que cambia de fuente, collage 3x3 o díptico. Necesita Python (OpenCV, NumPy, Pillow) y ffmpeg; trae sus fuentes y plantilla de ejemplo.
 ---
 
 # Reel «el texto es la imagen» (frase editorial)
+
+## Antes de usarla: para que te salga igual
+
+Si eres un agente, sigue estos pasos en orden y no entregues sin haber revisado los cuadros contra la imagen de referencia.
+
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo); para sincronizar palabra por palabra con una voz agrega `faster-whisper` (baja su modelo la primera vez).
+2. **Fuentes**: vienen dentro de la skill (`assets/fonts/`). No las cambies por las de tu sistema: si falta una, el script se detiene y lo dice, porque con otra fuente el texto cambia de tamaño y de lugar.
+3. **Copia la skill completa** (`scripts/`, `plantillas/`, `assets/`, `referencias/`): los scripts se buscan entre sí con rutas relativas.
+4. **Empieza por la plantilla de ejemplo sin tocarla** y saca una previa o unos cuadros sueltos (los comandos están más abajo). Compáralos con `formatos.jpg`: así sabes que tu instalación produce lo mismo antes de meter tu contenido.
+5. **Con tu contenido** cambia textos, clips y música en el JSON; no cambies tamaños, tiempos de la rejilla ni colores del look salvo que la skill lo indique: son las medidas del formato.
+6. **El material lo pones tú**: esta skill no trae videos ni fotos de terceros. Lo que no encuentre lo marca en la salida (no lo inventa); revisa esos avisos antes del render final.
 
 ## Ejemplos visuales
 

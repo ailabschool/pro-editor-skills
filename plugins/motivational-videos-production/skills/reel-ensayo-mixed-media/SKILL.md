@@ -1,9 +1,20 @@
 ---
 name: reel-ensayo-mixed-media
-description: Úsala para producir un reel-ensayo con voz en off, texto palabra por palabra que cambia de layout en cada frase, insertos de imagen, scanlines VHS e integración de marca o producto.
+description: Úsala para producir un reel-ensayo con voz en off, texto palabra por palabra que cambia de layout en cada frase, insertos de imagen, scanlines VHS e integración de marca o producto. Necesita Python (NumPy, Pillow) y ffmpeg; trae sus fuentes y plantilla de ejemplo.
 ---
 
 # Reel «ensayo mixed media» (voz + layouts que rotan + insertos)
+
+## Antes de usarla: para que te salga igual
+
+Si eres un agente, sigue estos pasos en orden y no entregues sin haber revisado los cuadros contra la imagen de referencia.
+
+1. **Instala lo que usa**: `pip install numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo); para sincronizar el texto con una voz agrega `faster-whisper` (baja su modelo la primera vez).
+2. **Fuentes**: vienen dentro de la skill (`assets/fonts/`). No las cambies por las de tu sistema: si falta una, el script se detiene y lo dice, porque con otra fuente el texto cambia de tamaño y de lugar.
+3. **Copia la skill completa** (`scripts/`, `plantillas/`, `assets/`, `referencias/`): los scripts se buscan entre sí con rutas relativas.
+4. **Empieza por la plantilla de ejemplo sin tocarla** y saca una previa o unos cuadros sueltos (los comandos están más abajo). Compáralos con `formatos.jpg`: así sabes que tu instalación produce lo mismo antes de meter tu contenido.
+5. **Con tu contenido** cambia textos, clips y música en el JSON; no cambies tamaños, tiempos de la rejilla ni colores del look salvo que la skill lo indique: son las medidas del formato.
+6. **El material lo pones tú**: esta skill no trae videos ni fotos de terceros. Lo que no encuentre lo marca en la salida (no lo inventa); revisa esos avisos antes del render final.
 
 ## Ejemplos visuales
 

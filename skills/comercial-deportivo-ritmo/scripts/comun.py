@@ -8,10 +8,11 @@ SKILL = os.path.dirname(AQUI)
 CACHE = os.environ.get("CDR_CACHE", "/tmp/cdr_cache")
 os.makedirs(CACHE, exist_ok=True)
 
+_F = os.path.join(SKILL, "assets", "fuentes")      # las fuentes van dentro de la skill: el texto sale igual en cualquier máquina
 FUENTES = {
-    "titulo": ["/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf", os.path.join(SKILL, "assets/fuentes/Anton-Regular.ttf")],
-    "texto": ["/usr/share/fonts/opentype/inter/Inter-Medium.otf", "/usr/share/fonts/opentype/inter/Inter-Regular.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"],
-    "texto_bold": ["/usr/share/fonts/opentype/inter/Inter-Bold.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+    "titulo": [os.path.join(_F, "Anton-Regular.ttf")],
+    "texto": [os.path.join(_F, "Inter-Medium.otf")],
+    "texto_bold": [os.path.join(_F, "Inter-Bold.otf")],
 }
 
 
@@ -35,7 +36,8 @@ def fuente(tipo, px):
     for p in FUENTES.get(tipo, []) + ([tipo] if os.path.exists(str(tipo)) else []):
         if os.path.exists(p):
             return ImageFont.truetype(p, int(px))
-    return ImageFont.load_default()
+    raise SystemExit(f"No encuentro la fuente «{tipo}». Copia la skill completa (carpeta assets/fuentes) o pasa la ruta de un .ttf que exista; "
+                     "no se sustituye por otra para que el texto no cambie de tamaño.")
 
 
 def hex2bgr(h):

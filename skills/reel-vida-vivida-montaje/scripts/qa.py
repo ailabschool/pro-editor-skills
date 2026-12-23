@@ -63,10 +63,11 @@ def cortes(p, W=72, H=128, umbral=0.035):
 def hoja(p, salida, cols=6, filas=4):
     dur = probe(p)["dur"]; n = cols * filas
     sel = "+".join(f"eq(n\\,{int(i * dur / n * 30)})" for i in range(n))
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", p, "-vf",
-                    f"select='{sel}',scale=180:-2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:"
+    _fd = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "fonts")   # fuente de la skill, ruta relativa
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", os.path.abspath(p), "-vf",
+                    f"select='{sel}',scale=180:-2,drawtext=fontfile=Inter-Medium.otf:"
                     f"text='%{{pts\\:hms}}':x=4:y=4:fontsize=13:fontcolor=yellow:box=1:boxcolor=black@0.6,tile={cols}x{filas}",
-                    "-frames:v", "1", "-vsync", "0", salida], check=False)
+                    "-frames:v", "1", "-vsync", "0", os.path.abspath(salida)], check=False, cwd=_fd)
 
 
 def main():

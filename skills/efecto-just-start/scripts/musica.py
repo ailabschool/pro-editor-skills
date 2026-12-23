@@ -14,6 +14,7 @@ Arquitectura del sonido (medida en la referencia F1 «just start»):
 Todo es numpy puro (CC0). Se puede reemplazar por una pista propia: ver SKILL.md.
 """
 import numpy as np
+np.random.seed(7)   # misma música en cada corrida
 
 SR = 48000
 

@@ -25,22 +25,22 @@ TEXTO = [("Nadie", 0.08, 0.42), ("nace", 0.50, 0.66), ("sabiendo", 0.66, 0.96), 
          ("Comenta", 9.45, 9.85), ("IA", 9.85, 10.15), ("y", 10.15, 10.22), ("síguenos.", 10.22, 10.85)]
 
 # plano, cuadros (los cortes caen en el cuadro donde empieza una frase), sombras/medios/altas del etalonaje
-PLANOS = [("src/acantilado_excursionistas.mp4", 50, "#191f03", "#b18f3f", "#eed088"),
-          ("src/canon_cielo_bruma.mp4", 50, "#16302a", "#7f7b4c", "#e6d69c"),
-          ("src/rio_rapido_pinos.mp4", 40, "#09271e", "#756942", "#daddb9"),
-          ("src/risco_redwall_sol.mp4", 40, "#193208", "#7c7d46", "#d9d0b7"),
-          ("src/nubes_atardecer.mp4", 47, "#16302a", "#8a7648", "#e8d3a0"),
-          ("src/acantilado_excursionistas.mp4", 43, "#191f03", "#b18f3f", "#eed088")]
+PLANOS = [("src/acantilado_excursionistas.mp4", 50, "#0c0f01", "#b18f3f", "#eed088"),
+          ("src/canon_cielo_bruma.mp4", 50, "#0b1815", "#7f7b4c", "#e6d69c"),
+          ("src/rio_rapido_pinos.mp4", 40, "#04130f", "#756942", "#daddb9"),
+          ("src/risco_redwall_sol.mp4", 40, "#0c1904", "#7c7d46", "#d9d0b7"),
+          ("src/nubes_atardecer.mp4", 47, "#0b1815", "#8a7648", "#e8d3a0"),
+          ("src/acantilado_excursionistas.mp4", 43, "#0c0f01", "#b18f3f", "#eed088")]
 
 def edl(w, h, ciclo=False, ailab=False):
     shots = [{"src": s, "dur": d, "in": 0.0, "speed": 0.6, "look": "none", "clean": True,
               "cam": {"s": [1.0, 1.0], "x": [0, 0], "y": [0, 0]},
-              "post": [{"type": "pv_pelicula", "shadows": a, "mids": b, "highs": c, "sat": 0.92, "soft": 0.6,
+              "post": [{"type": "pv_pelicula", "shadows": a, "mids": b, "highs": c, "sat": 1.12, "soft": 0.35,
                         "halation": 0.16, "bloom": 0.1, "grain": 0.012, "vignette": 0.14}]}
              for s, d, a, b, c in PLANOS]
     total = sum(s["dur"] for s in shots)
     sub = {"type": "sr_subtitulo", "over_finish": True, "start": 0, "dur": total, "palabras": "palabras.json",
-           "modo": "alternar", "xh": 0.056, "font": "sans_xb", "tracking": -0.065, "color": "auto",
+           "modo": "alternar", "xh": 0.068, "font": "sans_xb", "tracking": -0.065, "color": "auto", "serif": "serif",
            "shadow": [0.011, 0.25]}
     if ciclo or ailab:
         sub.update(cicla=["IA", "aprende"], cycle_frames=2)

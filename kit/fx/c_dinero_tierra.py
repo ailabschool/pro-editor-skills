@@ -47,8 +47,8 @@ def _font(path, px):
     from PIL import ImageFont
     return ImageFont.truetype(path, px)
 
-SERIF_B = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
-MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+SERIF_B = PE.fsis("DejaVuSerif-Bold.ttf")
+MONO = PE.fsis("DejaVuSansMono.ttf")
 
 def engrave(tone, period=12, ang=0.0, wob=5.0, seed=0):
     """Grabado de buril: líneas paralelas onduladas cuyo grosor crece con la oscuridad 'tone' (0 claro .. 1 oscuro).

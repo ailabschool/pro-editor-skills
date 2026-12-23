@@ -7,6 +7,15 @@ description: Úsala para elegir, programar o revisar transiciones y acentos de c
 
 Regla base: **todo es corte seco**. Lo que sigue son recursos que marcan un cambio de sección cada 1.5–3 s; nunca más de 3 cuadros de destello seguidos. Valores medidos en `DgseSddIpQy`.
 
+## Antes de usarla: para que te salga igual
+
+Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se usa desde el repo o desde el paquete de `montaje-documental-hipercorte`. Si eres un agente, no te saltes estos pasos.
+
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH. Las fuentes vienen en `kit/fonts`; si falta una, el motor se detiene y lo dice.
+2. **Comprueba tu máquina**: `python3 kit/verificar.py examples/demo-hipercorte` debe terminar en «Todo listo» (su material viene en el repo).
+3. **Con tu contenido** cambia textos, clips y tiempos; no cambies tamaños, curvas ni colores de las reglas: son las medidas del video de referencia.
+4. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
+
 ## Tabla de decisión
 
 | Quiero… | Recurso | EDL |

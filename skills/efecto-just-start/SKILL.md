@@ -1,9 +1,20 @@
 ---
 name: efecto-just-start
-description: Úsala para hacer un reel de plano fijo con una palabra que cambia en el pulso («empieza ___»), clic, respiro y remate centrado; opcional silueta negra sobre color con ventanas.
+description: Úsala para hacer un reel de plano fijo con una palabra que cambia en el pulso («empieza ___»), clic, respiro y remate centrado; opcional silueta negra sobre color con ventanas. Necesita Python (OpenCV, NumPy, Pillow, SciPy) y ffmpeg; trae sus fuentes y plantilla de ejemplo.
 ---
 
 # Efecto «just start»: palabra en ranura + pulso + remate
+
+## Antes de usarla: para que te salga igual
+
+Si eres un agente, sigue estos pasos en orden y no entregues sin haber revisado los cuadros contra la imagen de referencia.
+
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow scipy` y **ffmpeg** en el PATH (Python 3.9 o más nuevo); para la variante de silueta agrega `rembg` (baja su modelo la primera vez).
+2. **Fuentes**: vienen dentro de la skill (`assets/fuentes/`). No las cambies por las de tu sistema: si falta una, el script se detiene y lo dice, porque con otra fuente el texto cambia de tamaño y de lugar.
+3. **Copia la skill completa** (`scripts/`, `plantillas/`, `assets/`, `referencias/`): los scripts se buscan entre sí con rutas relativas.
+4. **Empieza por la plantilla de ejemplo sin tocarla** y saca una previa o unos cuadros sueltos (los comandos están más abajo). Compáralos con `formatos.jpg`: así sabes que tu instalación produce lo mismo antes de meter tu contenido.
+5. **Con tu contenido** cambia textos, clips y música en el JSON; no cambies tamaños, tiempos de la rejilla ni colores del look salvo que la skill lo indique: son las medidas del formato.
+6. **El material lo pones tú**: esta skill no trae videos ni fotos de terceros. Lo que no encuentre lo marca en la salida (no lo inventa); revisa esos avisos antes del render final.
 
 ## Ejemplos visuales
 

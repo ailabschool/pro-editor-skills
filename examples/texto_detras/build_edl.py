@@ -13,23 +13,24 @@ ROJO = "#ff0000"
 
 def fiel_v():
     """La reconstrucción en 9:16. La didona condensada no aguanta una caja angosta y alta (queda como código de barras):
-    cada frase va en DOS renglones que llenan el ancho seguro (.07–.93), el subtítulo debajo, todo entre y .13 y .62.
+    cada frase va en DOS renglones que llenan el ancho seguro (.07–.93) en el cuarto superior, y el plano baja y se cierra
+    para que la cabeza quede debajo y solo tape la orilla del texto: con la persona llenando el ancho, texto al centro = texto invisible.
     Alturas del subtítulo: las mismas en px respecto al lado corto (.1 × 1080 = .056 × 1920)."""
-    def dos(a, b, start, dur, estados, ya=.135, hb=.2):
+    def dos(a, b, start, dur, estados, ya=.035, hb=.07):
         k = {"fuente": "didona", "tracking": .05, "start": start, "dur": dur, "color": ROJO, "estados": estados}
-        return [dict(k, texto=a, caja=[.07, ya, .93, ya + hb]), dict(k, texto=b, caja=[.07, ya + hb + .025, .93, ya + 2 * hb + .025])]
+        return [dict(k, texto=a, caja=[.07, ya, .93, ya + hb]), dict(k, texto=b, caja=[.07, ya + hb + .014, .93, ya + 2 * hb + .014])]
     f1 = dos("NO ES", "MAGIA", 35, 43, "auto")
     f2 = dos("ES", "DISCIPLINA", 78, 156, "relevo")
     f2[0]["caja"][2] = .36                                   # «ES» no se estira a todo el ancho: mismo ojo que el renglón de abajo
-    f2[1]["sub"] = {"texto": "un prompt cada mañana", "estilo": "caligrafica", "x": .075, "y": .64, "alto": .056, "start": 53, "estados": "sub"}
-    f3 = [{"texto": "A DIARIO", "fuente": "sans", "start": 234, "dur": 83, "caja": [.07, .2, .93, .34], "ajuste": "ancho",
+    f2[1]["sub"] = {"texto": "un prompt cada mañana", "estilo": "caligrafica", "x": .075, "y": .70, "alto": .05, "detras": False, "start": 53, "estados": "sub"}
+    f3 = [{"texto": "A DIARIO", "fuente": "sans", "start": 234, "dur": 83, "caja": [.07, .05, .93, .165], "ajuste": "ancho",
            "color": ROJO, "estados": "golpe",
-           "sub": {"texto": "AUNQUE NADIE MIRE.", "estilo": "sans", "x": .075, "y": .345, "alto": .031,
+           "sub": {"texto": "AUNQUE NADIE MIRE.", "estilo": "sans", "x": .075, "y": .71, "alto": .026, "detras": False,
                    "start": 38, "estados": [[4, "in", .4, .004], [3, "in", 1, 0], [3, "off", 0, 0], [0, "in", 1, 0]]}}]
     f4 = dos("LA IA", "PREMIA", 380, 155, "tras_hueco")
-    f4[1]["sub"] = {"texto": "al que no se rinde", "estilo": "caligrafica", "x": .075, "y": .64, "alto": .056, "start": 37, "estados": "sub_suave"}
+    f4[1]["sub"] = {"texto": "al que no se rinde", "estilo": "caligrafica", "x": .075, "y": .70, "alto": .05, "detras": False, "start": 37, "estados": "sub_suave"}
     plano = {"scene": "tb_plano", "dur": 537, "src": SRC, "in": 0.0,
-             "plate_cam": {"s": 1.0, "x": -.05, "y": -.015},
+             "plate_cam": {"s": 1.14, "x": -.05, "y": .095},
              "etalonaje": {"exposicion": .86, "vineta": .4},
              "mascara": {"modelo": "multiclase", "suaviza": .0025, "contrae": .001},
              "frases": f1 + f2 + f3 + f4,

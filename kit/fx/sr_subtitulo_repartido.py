@@ -123,6 +123,14 @@ def _roles(fr, g, seed):
         cand = [(len(n), -i, i) for i, n in enumerate(ns) if n not in FUNC and len(n) >= 4]
         if cand:
             auto = max(cand)[2]
+    # una palabra en serif dentro del bloque sans (en la referencia DdNV: «music» en serif entre sans negrita).
+    # Solo en frases de 4 o más palabras y nunca la que cicla; se elige de forma estable por la frase.
+    serif = g.get("serif")
+    if serif and len(fr) >= 4:
+        cand = [i for i, n in enumerate(ns) if i > 0 and n not in FUNC and len(n) >= 4 and n not in cicla
+                and not fr[i].get("font") and i != auto]
+        if cand:
+            fr[cand[PE.hash_estable(" ".join(ns)) % len(cand)]]["font"] = serif
     for i, (w, n) in enumerate(zip(fr, ns)):
         rol = w.get("rol")
         if n in cicla:

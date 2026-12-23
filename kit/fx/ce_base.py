@@ -292,7 +292,7 @@ def caja_texto(lineas, px, fill="#f6a31c", tinta="#2a1416", fnt="Bangers", pad=.
     w, h = tw + 2 * p + 2 * b, th + int(1.3 * p) + 2 * b
     bgr = np.zeros((h + s + 8, w + s + 8, 3), np.uint8)
     a = np.zeros((h + s + 8, w + s + 8), np.uint8)
-    rnd = random.Random(hash(tuple(lineas)) & 0xffff)
+    rnd = random.Random(PE.hash_estable(tuple(lineas)) & 0xffff)
     j = lambda: rnd.uniform(-irregular, irregular)
     box = np.array([[4 + j(), 4 + j()], [4 + w + j(), 4 + j()], [4 + w + j(), 4 + h + j()], [4 + j(), 4 + h + j()]], np.int32)
     tc, fc = hexc(tinta), hexc(fill)

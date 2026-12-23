@@ -9,8 +9,28 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 2. **¿El pedido se parece a un estilo ya medido?** Carga la skill de estilo; ella dice qué técnicas usar.
 3. **¿Solo falta una técnica?** Carga la skill de técnica.
 
+## El camino completo, de un guion a un video publicable
+
+Las skills de estilo solo hacen la imagen. Para que alguien que llega con su guion y su material termine con un video que se puede publicar, el orden es este; no te saltes pasos ni entregues con una FALLA abierta.
+
+| Paso | Qué haces | Con qué |
+|---|---|---|
+| 1 | Elegir el estilo | la tabla de abajo |
+| 2 | Comprobar que tu máquina reproduce la referencia | `python3 scripts/kit/verificar.py scripts/examples/<ejemplo>` de la skill elegida |
+| 3 | Dejar tu material en el formato del video final (y el mate de la persona si la skill lo usa) | `preparar-material-propio` |
+| 4 | Sacar el `palabras.json` de la voz, corregido con el guion | `voz-a-palabras-json` |
+| 5 | Copiar el `build_edl.py` del ejemplo y cambiar solo contenido: textos, clips, tiempos | la skill de estilo |
+| 6 | Mirar una hoja de cuadros antes del render completo | `proedit.py tu_edl.json --sheet hoja.jpg --every 12` |
+| 7 | Renderizar | `proedit.py tu_edl.json video.mp4` |
+| 8 | Poner sonido que sigue los cortes; mezclar voz y música | `diseno-sonoro-por-cortes` |
+| 9 | Revisar el archivo final y exportar para redes | `revision-y-exportacion-final` |
+
 | Si piden… | Carga |
 |---|---|
+| convertir una voz grabada en el `palabras.json` que piden las skills de subtítulo, o repararlo | `voz-a-palabras-json` |
+| preparar videos de celular o fotos propias: formato, encuadre en la persona, ritmo constante, mate | `preparar-material-propio` |
+| poner efectos de sonido en los cortes, mezclar voz y música, dejar el volumen para redes | `diseno-sonoro-por-cortes` |
+| revisar el MP4 final (negro, congelado, texto cortado, zonas de la app, volumen) y exportarlo | `revision-y-exportacion-final` |
 | editar un video completo con este montaje (todo en uno, instalable) | `montaje-documental-hipercorte` |
 | siluetas, ojos, manos o caminantes rellenos de texturas fractales que cambian cada cuadro (estilo «relleno fractal», ref. DdRkI5hMu64) | `montaje-relleno-fractal` |
 | collage sobre papel crema: fotos y video en marcos que cambian por corte, letra a mano, garabatos, recortes rasgados, personajes de papel (ref. DfsWa0dpXb5) | `montaje-collage-papel` |
