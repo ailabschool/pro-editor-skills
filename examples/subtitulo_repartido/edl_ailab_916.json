@@ -35,11 +35,11 @@
    "post": [
     {
      "type": "pv_pelicula",
-     "shadows": "#191f03",
+     "shadows": "#0c0f01",
      "mids": "#b18f3f",
      "highs": "#eed088",
-     "sat": 0.92,
-     "soft": 0.6,
+     "sat": 1.12,
+     "soft": 0.35,
      "halation": 0.16,
      "bloom": 0.1,
      "grain": 0.012,
@@ -71,11 +71,11 @@
    "post": [
     {
      "type": "pv_pelicula",
-     "shadows": "#16302a",
+     "shadows": "#0b1815",
      "mids": "#7f7b4c",
      "highs": "#e6d69c",
-     "sat": 0.92,
-     "soft": 0.6,
+     "sat": 1.12,
+     "soft": 0.35,
      "halation": 0.16,
      "bloom": 0.1,
      "grain": 0.012,
@@ -107,11 +107,11 @@
    "post": [
     {
      "type": "pv_pelicula",
-     "shadows": "#09271e",
+     "shadows": "#04130f",
      "mids": "#756942",
      "highs": "#daddb9",
-     "sat": 0.92,
-     "soft": 0.6,
+     "sat": 1.12,
+     "soft": 0.35,
      "halation": 0.16,
      "bloom": 0.1,
      "grain": 0.012,
@@ -143,11 +143,11 @@
    "post": [
     {
      "type": "pv_pelicula",
-     "shadows": "#193208",
+     "shadows": "#0c1904",
      "mids": "#7c7d46",
      "highs": "#d9d0b7",
-     "sat": 0.92,
-     "soft": 0.6,
+     "sat": 1.12,
+     "soft": 0.35,
      "halation": 0.16,
      "bloom": 0.1,
      "grain": 0.012,
@@ -179,11 +179,11 @@
    "post": [
     {
      "type": "pv_pelicula",
-     "shadows": "#16302a",
+     "shadows": "#0b1815",
      "mids": "#8a7648",
      "highs": "#e8d3a0",
-     "sat": 0.92,
-     "soft": 0.6,
+     "sat": 1.12,
+     "soft": 0.35,
      "halation": 0.16,
      "bloom": 0.1,
      "grain": 0.012,
@@ -215,11 +215,11 @@
    "post": [
     {
      "type": "pv_pelicula",
-     "shadows": "#191f03",
+     "shadows": "#0c0f01",
      "mids": "#b18f3f",
      "highs": "#eed088",
-     "sat": 0.92,
-     "soft": 0.6,
+     "sat": 1.12,
+     "soft": 0.35,
      "halation": 0.16,
      "bloom": 0.1,
      "grain": 0.012,
@@ -236,10 +236,11 @@
    "dur": 270,
    "palabras": "palabras.json",
    "modo": "alternar",
-   "xh": 0.056,
+   "xh": 0.068,
    "font": "Montserrat-ExtraBold.ttf",
    "tracking": -0.04,
    "color": "#ffffff",
+   "serif": "serif",
    "shadow": [
     0.011,
     0.25
