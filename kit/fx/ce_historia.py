@@ -197,7 +197,7 @@ def _caja(txt, px, fill=BLA, texto="#111111", borde="#111111", sombra="#111111",
     p, b, sh = int(px * .46), max(int(px * .09), 3), int(px * .16)
     w, h = tw + 2 * p + 2 * b, lh * len(ms) + int(1.1 * p) + 2 * b
     bgr = np.zeros((h + sh + 8, w + sh + 8, 3), np.uint8); a = np.zeros((h + sh + 8, w + sh + 8), np.uint8)
-    rnd = random.Random(hash(tuple(lineas)) & 0xffff)
+    rnd = random.Random(PE.hash_estable(tuple(lineas)) & 0xffff)
     j = lambda: rnd.uniform(-3, 3)
     box = np.array([[4 + j(), 4 + j()], [4 + w + j(), 4 + j()], [4 + w + j(), 4 + h + j()], [4 + j(), 4 + h + j()]], np.int32)
     cv2.fillPoly(a, [box + sh], 255, cv2.LINE_AA); cv2.fillPoly(bgr, [box + sh], B.hexc(sombra), cv2.LINE_AA)
