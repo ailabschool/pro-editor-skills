@@ -26,7 +26,7 @@ BANDA = [0.3167, 0.6833]          # medido: y 608–1311 de 1920 (704 px, 1.534:
 
 # ───────────────────────── utilidades comunes ─────────────────────────
 def _rng(*k):
-    return np.random.default_rng(abs(hash(k)) % (2 ** 32))
+    return np.random.default_rng(PE.hash_estable(k))
 
 
 def _bn(h, w):

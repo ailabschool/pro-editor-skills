@@ -1,0 +1,36 @@
+{
+ "archivos": [
+  {
+   "a": "assets/billete_letras.png",
+   "script": "gen_assets.py"
+  },
+  {
+   "a": "assets/billete_ojo.png",
+   "script": "gen_assets.py"
+  },
+  {
+   "a": "assets/fajo.png",
+   "script": "gen_assets.py"
+  },
+  {
+   "a": "assets/boveda.png",
+   "script": "gen_assets.py"
+  },
+  {
+   "a": "assets/silueta.png",
+   "script": "gen_assets.py"
+  },
+  {
+   "a": "assets/pizarron.png",
+   "script": "gen_assets.py"
+  },
+  {
+   "a": "assets/aula.png",
+   "script": "gen_assets.py"
+  },
+  {
+   "a": "assets/manuscrito.png",
+   "script": "gen_assets.py"
+  }
+ ]
+}

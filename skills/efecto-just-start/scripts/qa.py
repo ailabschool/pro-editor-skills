@@ -33,7 +33,7 @@ tags = {k: v for k, v in pr.get("format", {}).get("tags", {}).items() if k not i
 print("metadatos de formato:", tags if tags else "ninguno (ok)")
 
 tiempos = [float(x) for x in a.tiempos.split(",")]
-font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+font = ImageFont.truetype(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "fuentes", "InterDisplay-Bold.otf"), 22)
 
 
 def cuadro(v, t, w):
