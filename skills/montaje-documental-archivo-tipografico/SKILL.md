@@ -128,3 +128,40 @@ El estilo se midió en 16:9 (1920×1080) y también sale en vertical 9:16 (1080�
 - Título en pantalla solo en el gancho (primeros 3 s, la palabra `sans_negra` de .135). Después, palabra pequeña.
 - Sin zooms repetidos: un solo golpe de acercamiento en todo el video; los demás planos con empuje de 3 % o fijos.
 - Cierre: dos palabras al centro, «comenta» en naranja y «síguenos» en blanco, sobre negro, 45 cuadros cada una. Sin logotipos de terceros.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien una foto de lugar, sin gente; después, la misma escena hoy, a color. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Línea de tiempo.** Fechas del archivo, para que las fotos cuenten en orden.
+   ```json
+   {"pieza": "linea", "dur": 132, "hitos": [{"cuando": "1951", "texto": "Se abre el *laboratorio*"}, {"cuando": "1958", "texto": "La máquina llena un cuarto"}, {"cuando": "1964", "texto": "Cabe en un *escritorio*"}], "piel": "montaje-documental-archivo-tipografico"}
+   ```
+2. **Tarjeta.** El documento que lo prueba, con su pie.
+   ```json
+   {"pieza": "tarjeta", "dur": 68, "imagen": "src/tu-foto.jpg", "titulo": "El *documento*", "pie": "Página 3, firmado en marzo.", "piel": "montaje-documental-archivo-tipografico"}
+   ```
+3. **Cita.** Una voz de la época.
+   ```json
+   {"pieza": "cita", "dur": 90, "texto": "Creíamos que era para *pocos*.", "autor": "Nombre", "cargo": "cargo, año", "piel": "montaje-documental-archivo-tipografico"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "montaje-documental-archivo-tipografico", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua montaje-documental-archivo-tipografico
+python3 scripts/kit/bloques.py --combina montaje-documental-archivo-tipografico
+```
+
+- **Pega directo con**: `cabeza-parlante-texto-lateral-tv`, `video-ensayo-perfil-biografico`, `montaje-documental-hipercorte`, `montaje-tipografia-gigante`, `siluetas-alto-contraste`.
+- **Con puente**: `montaje-biografia-texto-grande`, `comparativa-boceto-final`, `animacion-papel-rojo-negro`.
+- **Evita juntarla con**: `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

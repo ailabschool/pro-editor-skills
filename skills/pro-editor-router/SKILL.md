@@ -22,6 +22,7 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | 5 | Copiar el `build_edl.py` del ejemplo y cambiar solo contenido: textos, clips, tiempos | la skill de estilo |
 | 6 | Mirar una hoja de cuadros antes del render completo | `proedit.py tu_edl.json --sheet hoja.jpg --every 12` |
 | 7 | Renderizar | `proedit.py tu_edl.json video.mp4` |
+| 6b | Si el video lleva más de un estilo o necesita datos, citas o cierre: arma un `montaje.json` y resuelve sus avisos | `montaje-por-bloques` (criterio: `que-estilos-combinan`, `como-encajar-bloques`) |
 | 7c | Si el montaje se siente parejo: recetas de ritmo sobre el EDL; si una unión pide transición: `tin` general | `recetas-de-ritmo-por-edl` · `transiciones-generales-por-codigo` |
 | 7b | Opcional: look analógico sobre el MP4 ya renderizado (antes del sonido y de los subtítulos chicos) | `vhs-filtros-analogicos` |
 | 8 | Poner sonido que sigue los cortes; mezclar voz y música | `diseno-sonoro-por-cortes` |
@@ -32,6 +33,18 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | convertir una voz grabada en el `palabras.json` que piden las skills de subtítulo, o repararlo | `voz-a-palabras-json` |
 | preparar videos de celular o fotos propias: formato, encuadre en la persona, ritmo constante, mate | `preparar-material-propio` |
 | una transición entre dos planos (iris de color, fuga de luz, papel rasgado, mancha, garabatos, persiana, radial, tapa, temblor) en cualquier estilo | `transiciones-generales-por-codigo` |
+| texto que convive con la imagen: detrás de la persona o del horizonte, hueco, en órbita, relleno de video, lista que se acumula, tachado, de recorte, remate en cursiva | `texto-y-escena` |
+| datos encima de un plano: HUD de cámara, rastreo con coordenadas, geometría, neón a mano, cintillo de noticia, segundo video en recuadro, ráfaga de titulares | `hud-y-diagramas-sobre-la-toma` |
+| juntar en un video partes de varias skills, o meter piezas de apoyo entre planos | `montaje-por-bloques` |
+| saber qué estilos se pueden mezclar y cuáles no | `que-estilos-combinan` |
+| decidir qué va antes o después, cuánto dura cada parte o cómo se unen | `como-encajar-bloques` |
+| no saber en qué orden contar un tutorial, biografía, noticia, venta, documental… | `estructuras-por-tipo-de-video` |
+| una cifra, comparación, barras o línea de tiempo con el estilo del montaje | `piezas-de-datos` |
+| una cita, pregunta, lista, definición o capítulo con el estilo del montaje | `piezas-de-voz` |
+| un puente entre dos partes, tarjeta con foto, rótulo de nombre o cierre | `piezas-de-union` |
+| mostrar una app, un proceso o un antes y después sin grabar pantalla | `interfaz-simulada-recorrido` |
+| portada, cortinilla de episodio, cartel, presentación de producto o cierre con marca | `portadas-y-cierres` |
+| la voz dice algo abstracto y no hay imagen: insertos dibujados por código | `insertos-generados` |
 | darle ritmo a un montaje ya armado: ráfaga, parpadeo de dos planos, insertos relámpago, segunda vuelta, cierre que repite el gancho, un corte por frase | `recetas-de-ritmo-por-edl` |
 | pieza de pura tipografía que se teclea, con matriz de puntos, capturas de sitios, llamas, cohete | `tecleo-matriz-de-puntos` |
 | poner efectos de sonido en los cortes, mezclar voz y música, dejar el volumen para redes | `diseno-sonoro-por-cortes` |

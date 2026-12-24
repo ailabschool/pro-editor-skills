@@ -107,3 +107,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 ## Limitaciones conocidas
 - La cabeza del ejemplo es un conferencista de 1960 en B/N coloreado en cálido (640×480): con material propio a color usa `"color":"natural"`.
 - Libros, celular y manos son ilustración simple por código (CASI en paridad); mapa del ejemplo es mundial a color.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien el gancho dicho a cámara; después, una toma de apoyo de al menos dos segundos. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Cita.** Quien habla cita a alguien: dale su propia pantalla en vez de leerlo a cuadro.
+   ```json
+   {"pieza": "cita", "dur": 140, "texto": "Lo que se mide se puede *mejorar*, si alguien lo mira.", "autor": "Nombre del autor", "cargo": "de dónde sale la frase", "piel": "montaje-cabeza-parlante-cortes"}
+   ```
+2. **Capítulo.** Marca el cambio de tema para que el corte no parezca error.
+   ```json
+   {"pieza": "capitulo", "dur": 54, "numero": 2, "de": 3, "titulo": "Lo que *nadie* explicó", "etiqueta": "Parte", "piel": "montaje-cabeza-parlante-cortes"}
+   ```
+3. **Dato.** El dato que sostiene el argumento, separado de la cara.
+   ```json
+   {"pieza": "dato", "dur": 60, "valor": 2, "sufijo": "", "texto": "de cada *tres* lo abandonan", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "montaje-cabeza-parlante-cortes"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "montaje-cabeza-parlante-cortes", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua montaje-cabeza-parlante-cortes
+python3 scripts/kit/bloques.py --combina montaje-cabeza-parlante-cortes
+```
+
+- **Pega directo con**: `cinematic-journal-handwriting`, `cabeza-parlante-texto-lateral-tv`, `montaje-documental-hipercorte`, `montaje-tipografia-gigante`, `siluetas-alto-contraste`.
+- **Con puente**: `montaje-biografia-texto-grande`, `comparativa-boceto-final`, `documental-filosofia-grabado`.
+- **Evita juntarla con**: `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

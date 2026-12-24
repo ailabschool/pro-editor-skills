@@ -1,6 +1,6 @@
 ---
 name: portal-iris-zoom
-description: Úsala para editar por código el efecto “portal en el iris”: zoom a un ojo macro hasta que la pupila se vuelve una ventana circular a otra imagen, la ventana crece, corta a una ráfaga de planos de 2 cuadros en positivo/negativo y regresa a la pupila; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código el efecto “portal en el iris”: zoom a un ojo macro hasta que la pupila se vuelve una ventana circular a otra imagen, la ventana crece, corta a una ráfaga de planos de 2 cuadros en positivo/negativo y regresa a la pupila; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Portal en el iris (zoom a la pupila)
@@ -114,3 +114,40 @@ Medido en 16:9 (1920×1080); el mismo EDL sale en vertical 9:16 (1080×1920) sin
 - El ojo generado tiene la forma, el color y el encuadre del original pero es menos fotográfico; para más realismo
   usa una foto macro CC0 con `ojo.src`.
 - Los motivos del ejemplo sustituyen a los del reel (grabados CC0 del Cleveland Museum y gráficos por código).
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien un plano cerrado de la cara, para que el ojo ya esté ahí; después, la imagen que estaba dentro de la pupila, a cuadro completo. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Pregunta.** Antes de entrar a la pupila: la pregunta.
+   ```json
+   {"pieza": "pregunta", "dur": 54, "texto": "¿Qué *ves* cuando miras?", "piel": "portal-iris-zoom"}
+   ```
+2. **Dato.** Al salir, dale un segundo quieto con una sola cifra.
+   ```json
+   {"pieza": "dato", "dur": 60, "valor": 3, "sufijo": "", "texto": "segundos sin *parpadear*", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "portal-iris-zoom"}
+   ```
+3. **Puente sin palabra.** Encadena otro ojo: el círculo tapa y destapa.
+   ```json
+   {"puente": "", "dur": 14, "piel": "portal-iris-zoom"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "portal-iris-zoom", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua portal-iris-zoom
+python3 scripts/kit/bloques.py --combina portal-iris-zoom
+```
+
+- **Pega directo con**: `montaje-documental-hipercorte`, `subtitulo-repartido-en-pantalla`, `montaje-tipografia-gigante`, `montaje-tarjetas-apiladas`, `cinematographic-text`.
+- **Con puente**: `montaje-relleno-fractal`, `glitch-onirico-terminal`, `subtitulado-luminoso`.
+- **Evita juntarla con**: `comic-edit`, `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

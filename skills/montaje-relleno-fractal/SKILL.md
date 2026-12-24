@@ -1,6 +1,6 @@
 ---
 name: montaje-relleno-fractal
-description: Úsala para editar por código el efecto «relleno fractal en máscara»: un sujeto (iris de un ojo, silueta, persona, manos, alguien caminando) se rellena con texturas fractales psicodélicas que cambian cada cuadro en un ciclo de 9 estilos, con ritmo de prendido/apagado; incluye recorte automático con MediaPipe, biblioteca de texturas y las 6 escenas de referencia; funciona en 16:9 y 9:16 (y el 3:2 de la referencia). Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código el efecto «relleno fractal en máscara»: un sujeto (iris de un ojo, silueta, persona, manos, alguien caminando) se rellena con texturas fractales psicodélicas que cambian cada cuadro en un ciclo de 9 estilos, con ritmo de prendido/apagado; incluye recorte automático con MediaPipe, biblioteca de texturas y las 6 escenas de referencia; funciona en 16:9 y 9:16 (y el 3:2 de la referencia). Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Montaje «relleno fractal en máscara»
@@ -126,3 +126,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 ## Lo que no se copia
 
 Personas, material ni texturas exactas del original: las texturas son generadas por código y el material es propio o de dominio público.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien un plano normal del mismo sujeto, sin efecto; después, fondo liso y poco texto: la vista viene saturada. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Definición.** Explica qué se está viendo: el efecto llama la atención, la definición la usa.
+   ```json
+   {"pieza": "definicion", "dur": 141, "palabra": "patrón", "clase": "sustantivo", "texto": "Forma que se *repite* a distinta escala hasta que deja de parecer casualidad.", "piel": "montaje-relleno-fractal"}
+   ```
+2. **Pregunta.** Un golpe de una frase con la palabra rellena, para que el efecto diga algo.
+   ```json
+   {"pieza": "pregunta", "dur": 55, "texto": "¿Lo ves *tú* o lo ve la máquina?", "piel": "montaje-relleno-fractal"}
+   ```
+3. **Capítulo.** Separa las partes del video con el mismo relleno.
+   ```json
+   {"pieza": "capitulo", "dur": 54, "numero": 2, "de": 3, "titulo": "Donde todo se *repite*", "etiqueta": "Parte", "piel": "montaje-relleno-fractal"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "montaje-relleno-fractal", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua montaje-relleno-fractal
+python3 scripts/kit/bloques.py --combina montaje-relleno-fractal
+```
+
+- **Pega directo con**: `glitch-onirico-terminal`, `edit-motivacional-hud-palabras`, `frase-apilada-tipografias`, `ai-lab-school`, `montaje-biografia-texto-grande`.
+- **Con puente**: `cinematographic-text`, `cinematic-text-behind-character`, `portal-iris-zoom`.
+- **Evita juntarla con**: `comic-edit`, `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

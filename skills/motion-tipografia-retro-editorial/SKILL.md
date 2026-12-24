@@ -127,3 +127,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
   - piezas pegadas a un bloque (punto final, «¡EH!», paréntesis): la distancia vertical se multiplica por 0.78 (y 0.676 → 0.6156);
   - columna de iconos entre los dos bloques (x 0.50) con el bloque de arriba en `size` 0.058.
 - Verifica cada tarjeta con `--still` en el cuadro final de su texto: es donde se ven los choques.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien tarjeta de color plano; después, una imagen pop recortada. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Lista.** Índice de la pieza, como en una revista.
+   ```json
+   {"pieza": "lista", "dur": 110, "titulo": "En este *número*", "puntos": ["La idea", "El error", "La salida"], "piel": "motion-tipografia-retro-editorial"}
+   ```
+2. **Capítulo.** Separador con número grande y su barra de avance.
+   ```json
+   {"pieza": "capitulo", "dur": 54, "numero": 1, "de": 3, "titulo": "El *principio*", "etiqueta": "Parte", "piel": "motion-tipografia-retro-editorial"}
+   ```
+3. **Dato.** La cifra dorada sobre las mismas líneas.
+   ```json
+   {"pieza": "dato", "dur": 60, "valor": 48, "sufijo": "", "texto": "páginas en *una* tarde", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "motion-tipografia-retro-editorial"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "motion-tipografia-retro-editorial", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua motion-tipografia-retro-editorial
+python3 scripts/kit/bloques.py --combina motion-tipografia-retro-editorial
+```
+
+- **Pega directo con**: `montaje-palabra-centrada-viaje`, `ai-lab-school`, `subtitulado-luminoso`, `recomendacion-dia-n-cartel`, `subtitulo-repartido-en-pantalla`.
+- **Con puente**: `siluetas-tipografia-experimental`, `transicion-rectangulos-revelado`, `cabeza-parlante-texto-lateral-tv`.
+- **Evita juntarla con**: `montaje-collage-papel`, `tinta-particulas-tipografia`, `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

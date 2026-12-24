@@ -1,6 +1,6 @@
 ---
 name: montaje-biografia-texto-grande
-description: Úsala para editar por código una mini-biografía (16:9 o 9:16) con texto sans negrita enorme y apretado: palabras gigantes sobre plano azul, texto detrás del sujeto, fotos en marco sobre negro, flecha con nombre, bloques gris→blanco, barra de carga retro, sitio web antiguo, cursor y cierre negro. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código una mini-biografía (16:9 o 9:16) con texto sans negrita enorme y apretado: palabras gigantes sobre plano azul, texto detrás del sujeto, fotos en marco sobre negro, flecha con nombre, bloques gris→blanco, barra de carga retro, sitio web antiguo, cursor y cierre negro. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Montaje «biografía con texto grande»
@@ -124,3 +124,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
   - sitios en ventana: [0.12, 0.16, 0.76, 0.56] y [0.06, 0.20, 0.88, 0.44]; bloques sobre plano oscuro en x 0.08, y 0.36 / 0.60;
   - logotipo `alto` 0.72 en y 0.54 con la cifra ARRIBA (y 0.185), ya no encima del logotipo; botón apaisado [0.09, 0.385, 0.91, 0.512] con el cursor llegando a (0.50, 0.455).
 - Todo el texto queda entre y 0.13 y 0.76 (área segura de Reels); la palabra gigante va centrada en y 0.50.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien la persona de espaldas o en silueta; después, la persona hoy, en video, sin texto. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Línea de tiempo.** La vida en tres fechas; la cámara recorre la línea.
+   ```json
+   {"pieza": "linea", "dur": 132, "hitos": [{"cuando": "1984", "texto": "Nace *lejos* de todo"}, {"cuando": "2001", "texto": "La primera computadora de la casa"}, {"cuando": "2019", "texto": "Funda lo que hoy *usas*"}], "piel": "montaje-biografia-texto-grande"}
+   ```
+2. **Cita.** Una frase suya, con su retrato si lo tienes.
+   ```json
+   {"pieza": "cita", "dur": 130, "texto": "Yo no quería una empresa. Quería que *funcionara*.", "autor": "Nombre de la persona", "cargo": "entrevista, año", "piel": "montaje-biografia-texto-grande"}
+   ```
+3. **Dato.** El tamaño de lo que hizo, en una cifra.
+   ```json
+   {"pieza": "dato", "dur": 60, "valor": 300, "sufijo": "", "texto": "personas *aprendieron* aquí", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "prefijo": "+", "piel": "montaje-biografia-texto-grande"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "montaje-biografia-texto-grande", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua montaje-biografia-texto-grande
+python3 scripts/kit/bloques.py --combina montaje-biografia-texto-grande
+```
+
+- **Pega directo con**: `comparativa-boceto-final`, `frase-apilada-tipografias`, `subtitulo-palabra-detras`, `tecleo-matriz-de-puntos`, `montaje-relleno-fractal`.
+- **Con puente**: `subtitulo-repartido-en-pantalla`, `montaje-cabeza-parlante-cortes`, `montaje-tarjetas-apiladas`.
+- **Evita juntarla con**: `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`, `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

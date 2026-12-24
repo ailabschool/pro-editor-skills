@@ -123,6 +123,25 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 - Collage negro en 16:9 (`base: "cuadro"`): `[.40,.30,.20,.40]`, `[.62,.58,.17,.25]`, `[.16,.10,.17,.38]`, `[.22,.72,.40,.25]`, `[.30,.08,.37,.21]`, `[.72,.06,.145,.32]`; párrafo en `x 0.07, y0 0.555`.
 - `tc_subtitulo` 16:9: `x 0.2, y0 0.30, size 0.03, paso 0.03` (47 px; con 0.023 queda demasiado chico en un cuadro de 1920).
 
+## Pieza completa: cabeza parlante con capítulos (60–90 s)
+
+La referencia dura 88.5 s y la ráfaga es solo su arranque: a los 7.75 s baja de 12 imágenes por segundo a **una idea cada 3–12 s**. Estructura medida:
+
+| Tramo | % de la pieza | Qué se ve | Con qué se arma |
+|---|---|---|---|
+| Gancho | 0–9 % | Match cuts, ráfaga de tarjetas y collage | las técnicas de esta skill |
+| Contexto | 9–17 % | Presentador y 2 tarjetas que se suman | tarjetas con `f` propio, una cada 2–5 s |
+| Problema | 17–32 % | Lámina de color con imágenes alternadas, una tarjeta, un plano a cuadro completo | `pc_zigzag`, `pc_tarjeta` (`portadas-y-cierres`) |
+| Consecuencia | 32–50 % | Presentador con pila que crece de 1 a 3 y luego 3.6 s limpio | pila lenta |
+| Giro | 50–62 % | Fondo negro o de color, palabra gigante que se releva | `pc_tarjeta`, `te_escalera` (`texto-y-escena`) |
+| Solución | 62–88 % | Dos pilas sucesivas sobre el presentador | pila lenta |
+| Prueba | 88–95 % | Recorrido de pantalla con una palabra por golpe | `is_trama` (`interfaz-simulada-recorrido`) |
+| Cierre | 95–100 % | Presentador limpio, frase final | sin insertos |
+
+- **Pila lenta**: 1–3 tarjetas de 28–55 % del ancho en la mitad baja; entran en seco al ritmo de la idea, se quedan y se vacían **juntas**.
+- **Alterna** presentador y lámina a fondo pleno cada 4–15 s; el subtítulo cambia de color según el fondo.
+- **Limpia antes del giro**: 3.6–4.7 s sin insertos antes de la frase importante y al final.
+
 ## QA
 
 - Ojos de todas las caras en el mismo punto (hoja `--every 1` del tramo): si una salta, revisa `_cache_caras.json` (borra su
@@ -143,3 +162,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
   repetidos (las tarjetas entran en seco).
 - Subtítulo en Montserrat SemiBold negro o blanco según el fondo.
 - Cierre: CTA de **comentar** una palabra clave y **seguir** la cuenta.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien cabeza parlante o fondo negro; después, un plano fijo: la ráfaga necesita dónde aterrizar. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Dato.** Después de la ráfaga de tarjetas, di cuántas fueron.
+   ```json
+   {"pieza": "dato", "dur": 54, "valor": 41, "sufijo": "", "texto": "portadas en *un* año", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "montaje-tarjetas-apiladas"}
+   ```
+2. **Tarjeta.** Una de las tarjetas se queda y se explica.
+   ```json
+   {"pieza": "tarjeta", "dur": 84, "imagen": "src/tu-foto.jpg", "titulo": "La que *quedó*", "pie": "Se eligió por la mirada, no por la luz.", "piel": "montaje-tarjetas-apiladas"}
+   ```
+3. **Cita.** Vuelve a la voz con una frase en la misma serif.
+   ```json
+   {"pieza": "cita", "dur": 99, "texto": "Una cara dice *antes* lo que el texto explica después.", "autor": "Tu nombre", "cargo": "", "piel": "montaje-tarjetas-apiladas"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "montaje-tarjetas-apiladas", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua montaje-tarjetas-apiladas
+python3 scripts/kit/bloques.py --combina montaje-tarjetas-apiladas
+```
+
+- **Pega directo con**: `montaje-documental-hipercorte`, `subtitulo-repartido-en-pantalla`, `cinematographic-text`, `montaje-tipografia-gigante`, `montaje-documental-archivo-tipografico`.
+- **Con puente**: `montaje-biografia-texto-grande`, `comparativa-boceto-final`, `motion-tipografia-retro-editorial`.
+- **Evita juntarla con**: `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

@@ -131,3 +131,39 @@ El estilo se midió en 16:9 (1920×1080); el plugin rehace cada composición en 
 - `scripts/kit/proedit.py`, `scripts/kit/fonts/` (incluye `kt/` con Archivo e IBM Plex Mono y sus licencias OFL), `scripts/kit/fx/kt_tipografia_cinetica.py`, `scripts/kit/fx/_ejemplo.py`.
 - `scripts/examples/tipografia_cinetica/`: `build_edl.py`, `hacer_matte.py`, `CREDITS.md`, `src/` (dominio público).
 - `references/analisis.md`, `references/escenas.md`, `references/EDL.md`.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien el titular de la noticia; después, metraje real con el texto detrás de la persona. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Barras.** La gráfica del argumento, con las mismas cajas negras.
+   ```json
+   {"pieza": "barras", "dur": 96, "titulo": "Quién *paga* el cambio", "items": [{"texto": "Las chicas", "valor": 62, "sufijo": " %", "clave": true}, {"texto": "Las medianas", "valor": 27, "sufijo": " %"}, {"texto": "Las grandes", "valor": 11, "sufijo": " %"}], "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "kinetic-typography-video-ensayo"}
+   ```
+2. **Comparación.** Antes y ahora, a la mitad del cuadro.
+   ```json
+   {"pieza": "comparacion", "dur": 84, "a": {"valor": 7, "sufijo": " días", "texto": "para un reporte"}, "b": {"valor": 9, "sufijo": " min", "texto": "para el mismo"}, "piel": "kinetic-typography-video-ensayo"}
+   ```
+3. **Definición.** Define el término antes de discutirlo.
+   ```json
+   {"pieza": "definicion", "dur": 103, "palabra": "agente", "clase": "sustantivo", "texto": "Programa que recibe una *meta* y decide los pasos.", "piel": "kinetic-typography-video-ensayo"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "kinetic-typography-video-ensayo", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua kinetic-typography-video-ensayo
+python3 scripts/kit/bloques.py --combina kinetic-typography-video-ensayo
+```
+
+- **Pega directo con**: `ai-lab-school`, `transicion-rectangulos-revelado`, `recomendacion-dia-n-cartel`, `ensayo-visual-objetos-tipografia`, `tecleo-matriz-de-puntos`.
+- **Con puente**: `documental-filosofia-grabado`, `edit-motivacional-hud-palabras`, `montaje-biografia-texto-grande`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

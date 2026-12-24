@@ -1,6 +1,6 @@
 ---
 name: ingenieria-inversa-video-a-skill
-description: Úsala cuando den un video de referencia (enlace o archivo) y pidan «editar exactamente así» o «crear skills para este estilo»: baja el video, lo mide cuadro por cuadro con analistas en paralelo, reconstruye las técnicas en el motor proedit y las guarda como skills en PRO EDITOR SKILLS. Solo visual.
+description: "Úsala cuando den un video de referencia (enlace o archivo) y pidan «editar exactamente así» o «crear skills para este estilo»: baja el video, lo mide cuadro por cuadro con analistas en paralelo, reconstruye las técnicas en el motor proedit y las guarda como skills en PRO EDITOR SKILLS. Solo visual."
 ---
 
 # Ingeniería inversa de un video a skills

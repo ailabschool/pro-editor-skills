@@ -160,3 +160,40 @@ En un EDL a mano pon `"w"`/`"h"` (o `"formato"`) y coloca con estas medidas (tam
 - Las letras recortadas tipo revista del original no están aquí (usa la skill `comic-edit`).
 - El abombado es un modelo polinómico ajustado a ojo; reproduce tamaños y curvatura, no una lente concreta.
 - El ejemplo usa película de 1947 en blanco y negro: con material a color el parecido de look sube sin tocar nada.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien el plano normal, que luego se abomba; después, un plano plano (sin lente), para que el efecto cuente. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Lista.** Tres fichas, tres puntos.
+   ```json
+   {"pieza": "lista", "dur": 110, "titulo": "Ojo con *esto*", "puntos": ["La luz", "El encuadre", "El ritmo"], "piel": "ojo-pez-texto-curvo"}
+   ```
+2. **Pregunta.** Una pregunta antes de abombar el plano.
+   ```json
+   {"pieza": "pregunta", "dur": 48, "texto": "¿Listo para *entrar*?", "piel": "ojo-pez-texto-curvo"}
+   ```
+3. **Puente sin palabra.** El círculo cierra y abre el siguiente plano.
+   ```json
+   {"puente": "", "dur": 12, "piel": "ojo-pez-texto-curvo"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "ojo-pez-texto-curvo", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua ojo-pez-texto-curvo
+python3 scripts/kit/bloques.py --combina ojo-pez-texto-curvo
+```
+
+- **Pega directo con**: `subtitulo-repartido-en-pantalla`, `cinematographic-text`, `portal-iris-zoom`, `recomendacion-dia-n-cartel`, `montaje-tarjetas-apiladas`.
+- **Con puente**: `montaje-biografia-texto-grande`, `motion-tipografia-retro-editorial`, `siluetas-tipografia-experimental`.
+- **Evita juntarla con**: `montaje-collage-papel`, `cuaderno-mapa-mental-dibujado`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

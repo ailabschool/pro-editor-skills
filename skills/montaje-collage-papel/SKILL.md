@@ -1,6 +1,6 @@
 ---
 name: montaje-collage-papel
-description: Úsala para editar por código un video estilo «collage sobre papel»: fondo crema con motas, fotos y videos en marcos que cambian por corte, palabra por palabra en sans negrita, letra a mano, garabatos y manchas a 12 fps, recortes rasgados, personajes de papel y frases apiladas; en 1:1, 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código un video estilo «collage sobre papel»: fondo crema con motas, fotos y videos en marcos que cambian por corte, palabra por palabra en sans negrita, letra a mano, garabatos y manchas a 12 fps, recortes rasgados, personajes de papel y frases apiladas; en 1:1, 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Montaje «collage sobre papel» (referencia: reel DfsWa0dpXb5)
@@ -106,3 +106,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 - `scripts/kit/proedit.py` (motor), `scripts/kit/fx/cp_collage_papel.py` (escena), `scripts/kit/fonts/` (OFL).
 - `scripts/examples/collage_papel/` (build_edl.py, CREDITS.md, src/ 1.6 MB).
 - `references/analisis.md` (mediciones + tabla de paridad), `references/escenas.md`, `references/EDL.md`.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien una mesa de trabajo o manos haciendo algo; después, tinta, papel rojo y negro u objetos sobre gris: comparten la mesa. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Tarjeta.** Pega la prueba en la misma hoja: foto con cinta y su nota.
+   ```json
+   {"pieza": "tarjeta", "dur": 80, "imagen": "src/tu-foto.jpg", "titulo": "La primera *versión*", "pie": "Hecha con tijeras, un domingo.", "piel": "montaje-collage-papel"}
+   ```
+2. **Lista.** Los pasos del proceso, encerrando con plumón lo que importa.
+   ```json
+   {"pieza": "lista", "dur": 110, "titulo": "Lo que *necesitas*", "puntos": ["Papel de color", "Una foto impresa", "Veinte minutos"], "piel": "montaje-collage-papel"}
+   ```
+3. **Puente «ahora».** Pasa de una hoja a otra rasgando el papel.
+   ```json
+   {"puente": "ahora", "dur": 18, "piel": "montaje-collage-papel"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "montaje-collage-papel", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua montaje-collage-papel
+python3 scripts/kit/bloques.py --combina montaje-collage-papel
+```
+
+- **Pega directo con**: `tinta-particulas-tipografia`, `ensayo-visual-objetos-tipografia`, `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`, `comic-edit`.
+- **Con puente**: `kinetic-typography-video-ensayo`, `frase-apilada-tipografias`, `documental-filosofia-grabado`.
+- **Evita juntarla con**: `ai-lab-school`, `edit-motivacional-hud-palabras`, `recomendacion-dia-n-cartel`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

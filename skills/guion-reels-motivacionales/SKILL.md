@@ -1,6 +1,6 @@
 ---
 name: guion-reels-motivacionales
-description: Úsala antes de editar cualquier reel motivacional para escribir su guion o texto en pantalla: gancho 0–3 s, reenganche, algo identificable que se comparta y estructura de 5 pasos.
+description: "Úsala antes de editar cualquier reel motivacional para escribir su guion o texto en pantalla: gancho 0–3 s, reenganche, algo identificable que se comparta y estructura de 5 pasos."
 ---
 
 # Guion de reels motivacionales (anexo común a todas las familias)

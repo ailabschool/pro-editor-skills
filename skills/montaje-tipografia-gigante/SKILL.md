@@ -115,3 +115,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 - Sin zooms repetidos: un solo empuje por video; el resto, cortes secos.
 - Etalonaje: tungsteno más neutro (look `ailab` del motor) y pantallas de herramientas de IA dibujadas (sin marcas).
 - Cierre con CTA: “Comenta APRENDER y sígueme para más” en Montserrat, 2–3 s, sobre negro.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien una toma quieta y oscura de dos segundos; después, silencio: negro, cita o plano fijo. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Dato.** Un dato con la misma letra que llenaba el cuadro.
+   ```json
+   {"pieza": "dato", "dur": 51, "valor": 3, "sufijo": "", "texto": "segundos para que se *queden*", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "montaje-tipografia-gigante"}
+   ```
+2. **Comparación.** Dos golpes enfrentados: lo que era contra lo que es.
+   ```json
+   {"pieza": "comparacion", "dur": 72, "a": {"valor": 90, "sufijo": "", "texto": "tomas"}, "b": {"valor": 4, "sufijo": "", "texto": "sirven"}, "piel": "montaje-tipografia-gigante"}
+   ```
+3. **Cierre.** Remate en negro después del último destello.
+   ```json
+   {"pieza": "cierre", "dur": 54, "texto": "Ahora *tú*", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "montaje-tipografia-gigante"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "montaje-tipografia-gigante", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua montaje-tipografia-gigante
+python3 scripts/kit/bloques.py --combina montaje-tipografia-gigante
+```
+
+- **Pega directo con**: `montaje-documental-hipercorte`, `siluetas-alto-contraste`, `video-ensayo-perfil-biografico`, `montaje-cabeza-parlante-cortes`, `montaje-documental-archivo-tipografico`.
+- **Con puente**: `tinta-particulas-tipografia`, `frase-apilada-tipografias`, `montaje-palabra-centrada-viaje`.
+- **Evita juntarla con**: `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`, `tecleo-matriz-de-puntos`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

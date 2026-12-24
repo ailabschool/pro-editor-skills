@@ -1,6 +1,6 @@
 ---
 name: montaje-palabra-centrada-viaje
-description: Úsala para editar por código un reel «B-roll de viaje con una palabra al centro»: gancho de 3–4 s con bloque de palabras apretadas de tamaños y tipografías mezcladas, luego una sola palabra blanca centrada al ritmo de la voz sobre paisajes con etalonaje de película; en 1:1, 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código un reel «B-roll de viaje con una palabra al centro»: gancho de 3–4 s con bloque de palabras apretadas de tamaños y tipografías mezcladas, luego una sola palabra blanca centrada al ritmo de la voz sobre paisajes con etalonaje de película; en 1:1, 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Montaje «palabra centrada sobre B-roll de viaje»
@@ -132,3 +132,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 - Material aéreo de dron se mueve todo el tiempo y sube la energía al doble: usa `speed` 0.3 o elige planos de tripié.
 - Grano > 0.02 y viñeta > 0.2 se ven «de filtro»: el original casi no tiene grano visible.
 - La nota con x absolutas en todas las palabras deja huecos o encimadas al cambiar el texto: usa `"+0.01"` para las pegadas.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien el bloque de palabras apretadas del gancho; después, otra toma larga: no le pongas dos piezas de texto seguidas. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Línea de tiempo.** Dónde y cuándo: una línea de tiempo corta del recorrido.
+   ```json
+   {"pieza": "linea", "dur": 140, "hitos": [{"cuando": "Día 1", "texto": "Llegar *tarde* y sin mapa"}, {"cuando": "Día 4", "texto": "Caminar hasta que se acabó el camino"}, {"cuando": "Día 9", "texto": "No querer *volver*"}], "piel": "montaje-palabra-centrada-viaje"}
+   ```
+2. **Cita.** La frase que se queda del viaje, al centro.
+   ```json
+   {"pieza": "cita", "dur": 92, "texto": "No fui a *encontrarme*. Fui a perder el teléfono.", "autor": "Tu nombre", "cargo": "", "piel": "montaje-palabra-centrada-viaje"}
+   ```
+3. **Tarjeta.** Una foto fija con su pie, entre tanta toma en movimiento.
+   ```json
+   {"pieza": "tarjeta", "dur": 70, "imagen": "src/tu-foto.jpg", "titulo": "El último *día*", "pie": "Seis de la tarde, sin señal.", "piel": "montaje-palabra-centrada-viaje"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "montaje-palabra-centrada-viaje", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua montaje-palabra-centrada-viaje
+python3 scripts/kit/bloques.py --combina montaje-palabra-centrada-viaje
+```
+
+- **Pega directo con**: `subtitulo-repartido-en-pantalla`, `motion-tipografia-retro-editorial`, `cabeza-parlante-texto-lateral-tv`, `ojo-pez-texto-curvo`, `portal-iris-zoom`.
+- **Con puente**: `ai-lab-school`, `cinematographic-text`, `subtitulado-luminoso`.
+- **Evita juntarla con**: `glitch-onirico-terminal`, `tinta-particulas-tipografia`, `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.
