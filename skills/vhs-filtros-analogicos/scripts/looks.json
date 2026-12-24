@@ -1,0 +1,52 @@
+{
+ "als-gancho": {
+  "uso": "Gancho y frases-tesis: tele a color fina vista de lejos, cinta ligera, glitch en los cortes y fuga naranja. Se leen caras y títulos.",
+  "look": "#A13+E01+D04+C08+C10?A13.tape=0.45&A13.track=0.1&E01.closer=0&E01.depth=0.6&C08.grain=0.5&C08.dust=0.3&C08.sheet=0.15&C08.vignette=0.3&C08.flicker=0.15&C10.amount=0.6",
+  "luz": 1.25
+ },
+ "als-cuerpo": {
+  "uso": "Tramos largos con subtítulos: franjas finas de monitor y grano bajo, sin banda de cinta ni rayones.",
+  "look": "#A13+E02+D04+C08?A13.tape=0.2&A13.track=0&A13.step=3&E02.closer=0&E02.depth=0.3&D04.amount=0.5&C08.grain=0.35&C08.dust=0.15&C08.sheet=0&C08.vignette=0.2&C08.flicker=0.1",
+  "luz": 1.25
+ },
+ "als-cine": {
+  "uso": "Sin tele ni cinta: grano fino, viñeta suave y fuga naranja sobre la imagen nítida. Para material real, entrevistas y tomas de producto.",
+  "look": "#C08+C10?C08.grain=0.5&C08.dust=0.2&C08.sheet=0.1&C08.vignette=0.25&C08.flicker=0.1&C10.amount=0.5",
+  "luz": 1
+ },
+ "als-terminal": {
+  "uso": "Monitor ámbar de computadora vieja con corte de estática: código, datos, historia de la IA. El ámbar cae en el naranja de la marca.",
+  "look": "#E05+D09+C08?E05.colour=amber&E05.closer=0&E05.depth=0.8&C08.grain=0.3&C08.dust=0.1&C08.sheet=0&C08.vignette=0.3&C08.flicker=0.1",
+  "luz": 1.2
+ },
+ "als-trama": {
+  "uso": "Trama de puntos naranja de computadora antigua: golpe de 0.5 a 2 s en la cifra o el dato duro.",
+  "look": "#A15+D04?A15.tint=orange&A15.size=4&A15.levels=3",
+  "luz": 1.2
+ },
+ "als-error": {
+  "uso": "La señal se rompe en bloques: golpe de 0.5 a 1.5 s para el problema, el error o el giro.",
+  "look": "#A16+A13+E01+D04+C08?A16.glitch=0.7&A16.step=1&A13.tape=0.8&A13.track=0.5&A13.step=1&E01.closer=0&D04.amount=1.5&C08.grain=0.6&C08.sheet=0.2&C08.vignette=0.3",
+  "luz": 1.2
+ },
+ "als-pixel": {
+  "uso": "Acercamiento a los puntos de la pantalla con la imagen todavía reconocible: una cara, una interfaz, una palabra. De 1 a 2 s, siempre con mira.",
+  "look": "#A13+E01+D04+C08?A13.tape=0.3&A13.track=0&E01.closer=0.18&E01.depth=1&C08.grain=0.4&C08.dust=0.2&C08.sheet=0&C08.vignette=0.3",
+  "luz": 1.9
+ },
+ "als-archivo": {
+  "uso": "Sin color, con grano, polvo y corte de cinta: el antes, material histórico, citas. Texto en blanco.",
+  "look": "#B11+D10+C08?B11.sat=0&C08.grain=0.7&C08.dust=0.5&C08.sheet=0.3&C08.vignette=0.35&C08.flicker=0.3",
+  "luz": 1.2
+ },
+ "als-capitulo": {
+  "uso": "La pantalla se apaga y enciende en la toma siguiente: cambio de bloque o de tema.",
+  "look": "#A13+E01+D07+C08?A13.tape=0.25&A13.track=0&E01.closer=0&E01.depth=0.4&C08.grain=0.35&C08.sheet=0&C08.vignette=0.25&C08.flicker=0.1",
+  "luz": 1.2
+ },
+ "als-movimiento": {
+  "uso": "Lo que se mueve sale en naranja y azul: b-roll con movimiento, manos, pantallas. Va solo, sin otros filtros.",
+  "look": "#F04?split=0.05",
+  "luz": 1
+ }
+}
