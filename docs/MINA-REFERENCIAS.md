@@ -69,7 +69,7 @@ Skill: `recetas-de-ritmo-por-edl` — **HECHA**
 | montaje-un-plano-por-frase | desde palabras.json, detecta inicio de frase y pone ahí el corte; plantilla de estructura «gancho → casos paralelos → giro a segunda persona → prueba  | DdNV-5dRAqI (subtitulo-repartido-en-pantalla) | 3.33–46.4 s |
 
 ### Interfaces y pantallas simuladas
-Skill: `interfaz-simulada-recorrido` — **PENDIENTE**
+Skill: `interfaz-simulada-recorrido` — **HECHA**
 
 | Técnica | Qué es | Reel (skill de origen) | Tiempo |
 |---|---|---|---|
@@ -88,7 +88,7 @@ Skill: `interfaz-simulada-recorrido` — **PENDIENTE**
 | pantalla-de-puntos-manuscrita | macro de pantalla LED (trama cuadrada sobre manchas que fluyen) con palabras que se cambian y colapso final a una franja | DXFPWGTkXUW (cinematic-journal-handwriting) | 29.2–30 s |
 
 ### Datos sobre la imagen (HUD, rastreo, diagramas)
-Skill: `hud-y-diagramas-sobre-la-toma` — **PENDIENTE**
+Skill: `hud-y-diagramas-sobre-la-toma` — **HECHA**
 
 | Técnica | Qué es | Reel (skill de origen) | Tiempo |
 |---|---|---|---|
@@ -101,7 +101,7 @@ Skill: `hud-y-diagramas-sobre-la-toma` — **PENDIENTE**
 | recuadro-testigo | ventana redondeada pequeña con un segundo video en movimiento sobre un plano quieto, con fugas parciales que laten | DgXVKKvx6mW (ensayo-cinematico-titular-gotico) |  |
 
 ### Texto que convive con la escena
-Skill: `texto-y-escena` — **PENDIENTE**
+Skill: `texto-y-escena` — **HECHA**
 
 | Técnica | Qué es | Reel (skill de origen) | Tiempo |
 |---|---|---|---|
@@ -124,7 +124,7 @@ Skill: `texto-y-escena` — **PENDIENTE**
 | barrido-por-objeto | un recorte se desliza y descubre o empuja una frase sobre blanco o negro | DfnpMzdP3nC (montaje-biografia-texto-grande) | 8.9–9.65 y 22.4–23 s |
 
 ### Portadas, carteles y cierres
-Skill: `portadas-y-cierres` — **PENDIENTE**
+Skill: `portadas-y-cierres` — **HECHA**
 
 | Técnica | Qué es | Reel (skill de origen) | Tiempo |
 |---|---|---|---|
@@ -144,7 +144,7 @@ Skill: `portadas-y-cierres` — **PENDIENTE**
 | match-cut-objeto-en-su-sitio | dos escenas cenitales con el mismo marco; salir la mano, respiro, corte seco a otro objeto igual colocado, y continuidad de la letra de la pantalla al | DXFPWGTkXUW (cinematic-journal-handwriting) | 21–25 s |
 
 ### Insertos generados (sin material)
-Skill: `insertos-generados` — **PENDIENTE**
+Skill: `insertos-generados` — **HECHA**
 
 | Técnica | Qué es | Reel (skill de origen) | Tiempo |
 |---|---|---|---|
@@ -164,7 +164,7 @@ Skill: `insertos-generados` — **PENDIENTE**
 | transicion-recorte-adelantado | el sujeto del plano B entra sobre el plano A y después llega el fondo B con destello | DduRKPCy5Bd (comic-edit) | 51.6–51.9 s |
 
 ### Formatos completos (estructura de pieza larga)
-Skill: `se añaden a la skill de origen` — **PENDIENTE**
+Skills: `cinematographic-text` y `montaje-tarjetas-apiladas` (sección «Pieza completa») — **HECHA**
 
 | Técnica | Qué es | Reel (skill de origen) | Tiempo |
 |---|---|---|---|
@@ -173,7 +173,9 @@ Skill: `se añaden a la skill de origen` — **PENDIENTE**
 
 ## Resumen
 
-84 técnicas nuevas en 24 reels. Hechas en esta ronda: 17 (transiciones y recetas de ritmo, en 2 skills generales). Pendientes: 67, repartidas en 6 skills generales por construir.
+84 técnicas nuevas en 24 reels, ya repartidas en 7 skills generales (82 técnicas) y en la sección «Pieza completa» de 2 skills de estilo (2 formatos largos).
+
+Son versiones generales por código, revisadas a ojo contra los reels con hojas de cuadros. No son reconstrucciones medidas cuadro por cuadro.
 
 Reel sin técnica visual nueva después del gancho: DPr3iaLjNdA (solo una plantilla de guion por actos).
 No se revisaron completos los 19 reels cuyo ejemplo ya cubría más del 55 %.

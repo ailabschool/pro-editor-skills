@@ -1,0 +1,170 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "is_recorrido",
+   "dur": 174,
+   "titulo": "Estudio de anuncios",
+   "encabezado": "Nuevo anuncio",
+   "archivo": "cabaña_río.jpg",
+   "imagen": "src/rio_rapido_pinos.mp4",
+   "campo": "un anuncio para mi cabaña junto al río, con reserva por mensaje",
+   "resultado": "Listo: 3 versiones para elegir",
+   "versiones": [
+    "Duerme junto al río",
+    "Quedan 2 fines de semana",
+    "Aquí no hay señal"
+   ],
+   "clean": true
+  },
+  {
+   "scene": "is_control",
+   "dur": 108,
+   "src": "src/canon_aereo_desert_view.mp4",
+   "in": 0.4,
+   "tin": {
+    "type": "is_scroll",
+    "frames": 9
+   },
+   "clean": true
+  },
+  {
+   "scene": "is_editor",
+   "dur": 144,
+   "src": "src/rio_rapido_pinos.mp4",
+   "textos": [
+    "AGUA",
+    "FRÍA",
+    "TODO",
+    "EL",
+    "AÑO"
+   ],
+   "tin": {
+    "type": "is_latigo",
+    "frames": 9
+   },
+   "pasos": [
+    {
+     "pista": "Video",
+     "aviso": "Pon tu clip"
+    },
+    {
+     "pista": "Voz",
+     "aviso": "Graba la voz"
+    },
+    {
+     "pista": "Texto",
+     "aviso": "Una palabra por golpe"
+    },
+    {
+     "pista": "Música",
+     "aviso": "Baja la música"
+    }
+   ],
+   "clean": true
+  },
+  {
+   "scene": "is_curva",
+   "dur": 84,
+   "src": "src/acantilado_excursionistas.mp4",
+   "tin": {
+    "type": "is_zoom",
+    "frames": 9
+   },
+   "clean": true
+  },
+  {
+   "scene": "is_mascara",
+   "dur": 96,
+   "src": "src/nubes_atardecer.mp4",
+   "in": 1.6,
+   "clean": true
+  },
+  {
+   "scene": "is_ventanas",
+   "dur": 90,
+   "clic": 12,
+   "tin": {
+    "type": "is_clic",
+    "frames": 7
+   },
+   "clean": true
+  },
+  {
+   "scene": "is_diagrama",
+   "dur": 96,
+   "titulo": "cómo responde",
+   "cajas": [
+    "Pregunta",
+    "Busca",
+    "Compara",
+    "Responde"
+   ],
+   "clean": true
+  },
+  {
+   "scene": "is_trama",
+   "dur": 75,
+   "capturas": [
+    "src/sitios/00.jpg",
+    "src/sitios/02.jpg",
+    "src/sitios/04.jpg",
+    "src/sitios/06.jpg",
+    "src/sitios/09.jpg"
+   ],
+   "cada": 15,
+   "palabras": [
+    "MIRA",
+    "ESTO",
+    "SE",
+    "HIZO",
+    "SOLO"
+   ],
+   "clean": true
+  },
+  {
+   "scene": "is_entrar",
+   "dur": 72,
+   "src": "src/canon_aereo_desert_view.mp4",
+   "in": 1.0,
+   "clean": true
+  },
+  {
+   "scene": "is_tutorial",
+   "dur": 144,
+   "src": "src/nubes_atardecer.mp4",
+   "proceso": "src/rio_rapido_pinos.mp4",
+   "pregunta": "¿Cómo se graba esto?",
+   "pregunta_cuadros": 48,
+   "pasos": [
+    "Cámara fija",
+    "Hora dorada",
+    "Una sola toma"
+   ],
+   "clean": true
+  },
+  {
+   "scene": "is_led",
+   "dur": 66,
+   "palabras": [
+    "ESTO",
+    "ES",
+    "TODO"
+   ],
+   "cada": 18,
+   "clean": true
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}

@@ -1,0 +1,90 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "grain": 0,
+  "vignette": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "bl_anidado",
+   "edl": "../papel_rojo/edl_169.json",
+   "de": 0,
+   "a": 130,
+   "dur": 104,
+   "clean": true
+  },
+  {
+   "scene": "bl_lista",
+   "piel": "animacion-papel-rojo-negro",
+   "clean": true,
+   "acabado": true,
+   "dur": 110,
+   "titulo": "Cómo se *hace*",
+   "puntos": [
+    "Dibuja el problema",
+    "Tacha lo que sobra",
+    "Prueba lo que queda"
+   ]
+  },
+  {
+   "scene": "bl_puente",
+   "dur": 18,
+   "clean": true,
+   "piel": "animacion-papel-rojo-negro",
+   "texto": "entonces"
+  },
+  {
+   "scene": "bl_anidado",
+   "edl": "../collage_papel/edl_169.json",
+   "de": 0,
+   "a": 110,
+   "dur": 110,
+   "clean": true
+  },
+  {
+   "scene": "bl_comparacion",
+   "piel": "montaje-collage-papel",
+   "clean": true,
+   "acabado": true,
+   "dur": 78,
+   "a": {
+    "valor": 90,
+    "texto": "recortes"
+   },
+   "b": {
+    "valor": 12,
+    "texto": "se quedaron"
+   }
+  },
+  {
+   "scene": "bl_puente",
+   "dur": 14,
+   "clean": true,
+   "piel": "cuaderno-mapa-mental-dibujado"
+  },
+  {
+   "scene": "bl_anidado",
+   "edl": "../cuaderno_mapa/edl.json",
+   "de": 0,
+   "a": 130,
+   "dur": 104,
+   "clean": true
+  },
+  {
+   "scene": "bl_cierre",
+   "piel": "cuaderno-mapa-mental-dibujado",
+   "clean": true,
+   "acabado": true,
+   "dur": 60,
+   "texto": "Hazlo con *papel*",
+   "marca": "AI Lab School",
+   "cuenta": "@ailabschool"
+  }
+ ]
+}

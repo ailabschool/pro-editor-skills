@@ -1,0 +1,11 @@
+{"_para": "tres estilos de papel que pegan directo, unidos con piezas de apoyo de la misma piel", "piel": "animacion-papel-rojo-negro", "fps": 24,
+ "bloques": [
+  {"edl": "../papel_rojo/edl_169.json", "skill": "animacion-papel-rojo-negro", "de": 0, "a": 130},
+  {"pieza": "lista", "dur": 110, "titulo": "Cómo se *hace*", "puntos": ["Dibuja el problema", "Tacha lo que sobra", "Prueba lo que queda"]},
+  {"puente": "entonces", "dur": 18},
+  {"edl": "../collage_papel/edl_169.json", "skill": "montaje-collage-papel", "de": 0, "a": 110},
+  {"pieza": "comparacion", "piel": "montaje-collage-papel", "dur": 78, "a": {"valor": 90, "texto": "recortes"}, "b": {"valor": 12, "texto": "se quedaron"}},
+  {"puente": "", "piel": "cuaderno-mapa-mental-dibujado", "dur": 14},
+  {"edl": "../cuaderno_mapa/edl.json", "skill": "cuaderno-mapa-mental-dibujado", "de": 0, "a": 130},
+  {"pieza": "cierre", "piel": "cuaderno-mapa-mental-dibujado", "dur": 60, "texto": "Hazlo con *papel*", "marca": "AI Lab School", "cuenta": "@ailabschool"}
+ ]}

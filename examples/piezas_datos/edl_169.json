@@ -1,0 +1,144 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "grain": 0,
+  "vignette": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "bl_dato",
+   "piel": "ai-lab-school",
+   "dur": 60,
+   "clean": true,
+   "acabado": true,
+   "valor": 73,
+   "sufijo": "%",
+   "texto": "de los equipos ya *usa IA* cada semana",
+   "grafica": "barra",
+   "etiqueta": "Adopción",
+   "fuente": "Dato de ejemplo"
+  },
+  {
+   "scene": "bl_dato",
+   "piel": "subtitulado-luminoso",
+   "dur": 60,
+   "clean": true,
+   "acabado": true,
+   "valor": 38,
+   "sufijo": "%",
+   "texto": "ya cambió *cómo trabaja*",
+   "grafica": "anillo",
+   "fuente": "Dato de ejemplo"
+  },
+  {
+   "scene": "bl_dato",
+   "piel": "kinetic-typography-video-ensayo",
+   "dur": 72,
+   "clean": true,
+   "acabado": true,
+   "valor": 62,
+   "sufijo": "%",
+   "texto": "lo prueba *una vez* y lo deja",
+   "grafica": "puntos",
+   "fuente": "Dato de ejemplo"
+  },
+  {
+   "scene": "bl_dato",
+   "piel": "animacion-papel-rojo-negro",
+   "dur": 54,
+   "clean": true,
+   "acabado": true,
+   "valor": 1200,
+   "prefijo": "$",
+   "texto": "al mes *en nada*",
+   "fuente": "Dato de ejemplo"
+  },
+  {
+   "scene": "bl_comparacion",
+   "piel": "cinematographic-text",
+   "dur": 84,
+   "clean": true,
+   "acabado": true,
+   "a": {
+    "valor": 6,
+    "sufijo": " h",
+    "texto": "cada reporte, a mano"
+   },
+   "b": {
+    "valor": 40,
+    "sufijo": " min",
+    "texto": "con un agente"
+   }
+  },
+  {
+   "scene": "bl_barras",
+   "piel": "montaje-collage-papel",
+   "dur": 84,
+   "clean": true,
+   "acabado": true,
+   "titulo": "Dónde se va *la semana*",
+   "fuente": "Dato de ejemplo",
+   "items": [
+    {
+     "texto": "Correo",
+     "valor": 11,
+     "sufijo": " h",
+     "clave": true
+    },
+    {
+     "texto": "Juntas",
+     "valor": 8,
+     "sufijo": " h"
+    },
+    {
+     "texto": "Trabajo real",
+     "valor": 5,
+     "sufijo": " h"
+    }
+   ]
+  },
+  {
+   "scene": "bl_linea",
+   "piel": "montaje-biografia-texto-grande",
+   "dur": 132,
+   "clean": true,
+   "acabado": true,
+   "titulo": "Historia corta",
+   "hitos": [
+    {
+     "cuando": "1956",
+     "texto": "Se le pone nombre a la *inteligencia artificial*"
+    },
+    {
+     "cuando": "1997",
+     "texto": "Una máquina gana al campeón de ajedrez"
+    },
+    {
+     "cuando": "2022",
+     "texto": "Cualquiera puede *platicar* con una"
+    }
+   ]
+  },
+  {
+   "scene": "bl_comparacion",
+   "piel": "comic-edit",
+   "dur": 60,
+   "clean": true,
+   "acabado": true,
+   "a": {
+    "valor": 3,
+    "texto": "intentos"
+   },
+   "b": {
+    "valor": 1,
+    "texto": "victoria"
+   }
+  }
+ ]
+}

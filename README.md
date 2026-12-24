@@ -6,6 +6,31 @@ cámara, colores, retículas, tipografía), se reconstruye en el motor `kit/proe
 
 Las skills de hipercorte son solo de imagen: la voz, la música y los efectos viven en otras skills. Las de videos motivacionales traen también su receta de sonido.
 
+## Bloques: arma un video con varias skills
+
+Cada skill es un **bloque** y embona con las demás. Un montaje se escribe como una lista de bloques; el ensamblador los une aunque tengan otros cuadros por segundo, elige cada transición midiendo los dos cuadros que se tocan y avisa si algo no cuadra.
+
+![Tres skills de papel unidas con piezas de apoyo, en 16:9 y 9:16](skills/montaje-por-bloques/formatos.jpg)
+
+| Skill | Para qué |
+|---|---|
+| [`montaje-por-bloques`](skills/montaje-por-bloques) | **El ensamblador.** Une tramos de varias skills, tus tomas y las piezas de apoyo en un solo video; revisa lectura, destellos y estilos que chocan. |
+| [`piezas-de-datos`](skills/piezas-de-datos) | Cifra, comparación, barras y línea de tiempo, vestidas con el estilo que elijas. |
+| [`piezas-de-voz`](skills/piezas-de-voz) | Cita, pregunta, lista, definición y capítulo. |
+| [`piezas-de-union`](skills/piezas-de-union) | Puentes, tarjeta con foto, rótulo de nombre, ficha y cierre. |
+| [`que-estilos-combinan`](skills/que-estilos-combinan) | Qué estilos pegan directo, cuáles piden puente y cuáles no conviene juntar, con nota y porqué. |
+| [`como-encajar-bloques`](skills/como-encajar-bloques) | Qué va antes y después de cada bloque, cuánto dura y con qué se une. |
+| [`estructuras-por-tipo-de-video`](skills/estructuras-por-tipo-de-video) | Diez estructuras listas: tutorial, biografía, noticia, motivacional, venta, lista, documental, ensayo, dato y papel. |
+
+Las 41 skills de estilo traen su sección **«Piezas que embonan»**: 2 o 3 continuaciones con su misma letra, color y fondo, listas para pegar.
+
+```bash
+python3 kit/bloques.py --plantilla biografia > montaje.json     # estructura para llenar
+python3 kit/bloques.py --combina montaje-collage-papel          # con qué estilos pega
+python3 kit/bloques.py --continua montaje-collage-papel         # las piezas que le siguen
+python3 kit/bloques.py montaje.json --formato 9:16 --render     # arma, revisa y renderiza
+```
+
 ## Encuentra tu skill
 
 ¿No sabes cuál cargar? El agente empieza en [`pro-editor-router`](skills/pro-editor-router). Para buscarla tú, hay dos entradas: por el reel que quieres imitar o por lo que quieres lograr. **Todas las skills editan en horizontal (16:9) y en vertical (9:16)**; cada `SKILL.md` tiene su sección «Formatos».
@@ -61,6 +86,8 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 
 | Quiero… | Skills |
 |---|---|
+| **Juntar varias skills en un video**, elegir qué estilos mezclar o en qué orden van | [`montaje-por-bloques`](skills/montaje-por-bloques) · [`que-estilos-combinan`](skills/que-estilos-combinan) · [`como-encajar-bloques`](skills/como-encajar-bloques) · [`estructuras-por-tipo-de-video`](skills/estructuras-por-tipo-de-video) |
+| Datos, citas, listas, puentes y cierres con el mismo estilo del montaje | [`piezas-de-datos`](skills/piezas-de-datos) · [`piezas-de-voz`](skills/piezas-de-voz) · [`piezas-de-union`](skills/piezas-de-union) |
 | Subtítulos y texto que sigue a la voz | [`subtitulo-repartido-en-pantalla`](skills/subtitulo-repartido-en-pantalla) · [`subtitulo-palabra-cambia-tipografia`](skills/subtitulo-palabra-cambia-tipografia) · [`subtitulo-palabra-detras`](skills/subtitulo-palabra-detras) · [`subtitulado-luminoso`](skills/subtitulado-luminoso) · [`subtitulo-acumulativo-centrado`](skills/subtitulo-acumulativo-centrado) · [`cinematographic-text`](skills/cinematographic-text) · [`cinematic-text-behind-character`](skills/cinematic-text-behind-character) · [`frase-apilada-tipografias`](skills/frase-apilada-tipografias) |
 | Cabeza parlante, podcast y entrevista | [`montaje-cabeza-parlante-cortes`](skills/montaje-cabeza-parlante-cortes) · [`cabeza-parlante-texto-lateral-tv`](skills/cabeza-parlante-texto-lateral-tv) · [`montaje-tarjetas-apiladas`](skills/montaje-tarjetas-apiladas) · [`subtitulado-luminoso`](skills/subtitulado-luminoso) |
 | Collage, papel y dibujo | [`montaje-collage-papel`](skills/montaje-collage-papel) · [`animacion-papel-rojo-negro`](skills/animacion-papel-rojo-negro) · [`cuaderno-mapa-mental-dibujado`](skills/cuaderno-mapa-mental-dibujado) · [`comic-edit`](skills/comic-edit) · [`tinta-particulas-tipografia`](skills/tinta-particulas-tipografia) · [`ensayo-visual-objetos-tipografia`](skills/ensayo-visual-objetos-tipografia) · [`comparativa-boceto-final`](skills/comparativa-boceto-final) |
@@ -69,7 +96,7 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 | B-roll y viaje | [`montaje-palabra-centrada-viaje`](skills/montaje-palabra-centrada-viaje) · [`reel-vida-vivida-montaje`](skills/reel-vida-vivida-montaje) |
 | Efectos y transiciones | [`montaje-relleno-fractal`](skills/montaje-relleno-fractal) · [`portal-iris-zoom`](skills/portal-iris-zoom) · [`ojo-pez-texto-curvo`](skills/ojo-pez-texto-curvo) · [`zoom-infinito-mosaico`](skills/zoom-infinito-mosaico) · [`transicion-rectangulos-revelado`](skills/transicion-rectangulos-revelado) · [`glitch-onirico-terminal`](skills/glitch-onirico-terminal) · [`transiciones-de-impacto`](skills/transiciones-de-impacto) · [`look-duotono-por-plano`](skills/look-duotono-por-plano) · [`camara-virtual-y-tarjetas`](skills/camara-virtual-y-tarjetas) · [`graficos-contador-marca-datos`](skills/graficos-contador-marca-datos) |
 | Formatos de reel listos | [`recomendacion-dia-n-cartel`](skills/recomendacion-dia-n-cartel) · [`reel-texto-es-la-imagen`](skills/reel-texto-es-la-imagen) · [`reel-imagen-quieta-frase`](skills/reel-imagen-quieta-frase) · [`efecto-just-start`](skills/efecto-just-start) · [`reel-ensayo-mixed-media`](skills/reel-ensayo-mixed-media) · [`reel-simbolo-match-cut`](skills/reel-simbolo-match-cut) · [`reel-ritual-comunidad`](skills/reel-ritual-comunidad) · [`reel-flat-lay-producto`](skills/reel-flat-lay-producto) · [`reel-animacion-ilustrada`](skills/reel-animacion-ilustrada) · [`comercial-deportivo-ritmo`](skills/comercial-deportivo-ritmo) |
-| Skills generales por tipo de edición (sirven con cualquier estilo) | [`transiciones-generales-por-codigo`](skills/transiciones-generales-por-codigo) (10 transiciones) · [`recetas-de-ritmo-por-edl`](skills/recetas-de-ritmo-por-edl) (ráfaga, parpadeo, contraplano, eco, cierre, un plano por frase) |
+| Skills generales por tipo de edición (sirven con cualquier estilo) | [`transiciones-generales-por-codigo`](skills/transiciones-generales-por-codigo) (10 transiciones) · [`recetas-de-ritmo-por-edl`](skills/recetas-de-ritmo-por-edl) (ráfaga, parpadeo, contraplano, eco, cierre, un plano por frase) · [`texto-y-escena`](skills/texto-y-escena) · [`hud-y-diagramas-sobre-la-toma`](skills/hud-y-diagramas-sobre-la-toma) · [`interfaz-simulada-recorrido`](skills/interfaz-simulada-recorrido) · [`portadas-y-cierres`](skills/portadas-y-cierres) · [`insertos-generados`](skills/insertos-generados) |
 | Pura tipografía tecleada, matriz de puntos, capturas de sitios | [`tecleo-matriz-de-puntos`](skills/tecleo-matriz-de-puntos) |
 | Look analógico sobre un video ya montado (tele de tubo, VHS, monitor ámbar, glitch en los cortes, grano, fugas de luz) | [`vhs-filtros-analogicos`](skills/vhs-filtros-analogicos) |
 | Convertir otro video de referencia en una skill nueva | [`ingenieria-inversa-video-a-skill`](skills/ingenieria-inversa-video-a-skill) |
@@ -81,12 +108,15 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 | `kit/proedit.py` | Motor: lee un EDL en JSON y escribe el MP4. Python + OpenCV + Pillow + ffmpeg. 16:9 y 9:16. |
 | `kit/ritmo.py` | Recetas de ritmo que transforman un EDL (ráfaga, parpadeo, contraplano, eco, cierre, frases). |
 | `kit/fx/tg_transiciones.py` | 10 transiciones generales (`tin.type`: `tg_iris`, `tg_fuga`, `tg_quemado`, `tg_rasgado`, `tg_mancha`, `tg_garabatos`, `tg_persiana`, `tg_radial`, `tg_tapa`, `tg_temblor`). |
-| `docs/MINA-REFERENCIAS.md` | Las 84 técnicas que había en los reels de referencia después del gancho, por tipo de edición, y cuáles ya son skill. |
+| `kit/bloques.py` | Ensamblador de bloques, plantillas por tipo de video y consulta de combinaciones. |
+| `kit/pieles.json` · `kit/continuaciones.json` | La piel de cada estilo (color, letra, movimiento, energía) y las piezas que le siguen. Edítalos para sumar tu estilo. |
+| `kit/fx/bl_bloques.py` | Las piezas de apoyo (`bl_dato`, `bl_cita`, `bl_lista`, `bl_puente`…). |
+| `docs/MINA-REFERENCIAS.md` | Las 84 técnicas que había en los reels de referencia después del gancho, por tipo de edición, y en qué skill quedó cada una. |
 | `kit/EDL.md` | Referencia completa del EDL: planos, cámara, looks, transiciones, gráficos, subtítulo. |
 | `kit/fonts/` | Montserrat (licencia OFL incluida). |
 | `dist/*.skill` | **Skills listas para instalar**: `montaje-documental-hipercorte.skill` (editar con este montaje; trae motor, plugins, fuentes, ejemplos y referencias) , `ingenieria-inversa-video-a-skill.skill` (convertir otro video de referencia en skills) y las 11 de videos motivacionales (sin sus ejemplos). |
 | `skills/montaje-documental-hipercorte` | La skill de montaje empaquetada (su `scripts/` es este `kit/` + `examples/`). |
-| `dist/montaje-relleno-fractal.skill.part*` | **Skill lista para instalar** del relleno fractal, partida en 3 para subirla por la web: `cat dist/montaje-relleno-fractal.skill.part* > montaje-relleno-fractal.skill`. |
+| `dist/montaje-relleno-fractal.skill.part*` | **Skill lista para instalar** del relleno fractal, partida en partes para subirla por la web: `cat dist/montaje-relleno-fractal.skill.part* > montaje-relleno-fractal.skill`. |
 | `skills/montaje-relleno-fractal` | Estilo «relleno fractal en máscara» (referencia DdRkI5hMu64): ojo, perfil, persona, manos, halo y caminante rellenos de texturas que cambian cada cuadro; reglas medidas, plantilla de 8 s y paleta de marca (`"paleta": true`). Plugins `kit/fx/relleno_fractal.py` y `kit/fx/texturas_fractales.py`; ejemplo en `examples/relleno_fractal/`; análisis en `references/DdRkI5hMu64/`. |
 | `skills/montaje-collage-papel` | Estilo «collage sobre papel» (referencia DfsWa0dpXb5): papel crema con motas, fotos y video en marcos que cambian por corte y escalan, subtítulo palabra por palabra, letra a mano y garabatos a 12 fps, recortes rasgados, personajes de papel, frases apiladas. Plugin `kit/fx/cp_collage_papel.py`; ejemplo `examples/collage_papel/`; análisis `references/DfsWa0dpXb5/`; instalable `dist/montaje-collage-papel.skill`. |
 | `skills/subtitulo-repartido-en-pantalla` · `skills/subtitulo-palabra-cambia-tipografia` | Subtítulo con el texto repartido en distintas partes de la pantalla y su variante con una palabra que cambia de tipografía (referencias DdNV-5dRAqI y Df_HqhsOl46). Plugin `kit/fx/sr_subtitulo_repartido.py`; ejemplo `examples/subtitulo_repartido/` en 16:9, 9:16 y 1:1; instalables en `dist/`. |
@@ -241,9 +271,18 @@ Los ejemplos de muchas skills cubrían solo los primeros segundos de su reel. Se
 |---|---|---|
 | [`transiciones-generales-por-codigo`](skills/transiciones-generales-por-codigo) | 10 transiciones de entrada (`tin`) | hecha |
 | [`recetas-de-ritmo-por-edl`](skills/recetas-de-ritmo-por-edl) | 6 recetas que transforman el EDL | hecha |
-| interfaces y pantallas simuladas · datos sobre la imagen · texto que convive con la escena · portadas y cierres · insertos generados | 65 técnicas ya descritas y ubicadas | por construir |
+| [`texto-y-escena`](skills/texto-y-escena) | 15 formas de que el texto conviva con la imagen: detrás de la persona, hueco, en órbita, relleno de video, tachado, de recorte… | hecha |
+| [`hud-y-diagramas-sobre-la-toma`](skills/hud-y-diagramas-sobre-la-toma) | HUD, rastreo, geometría, neón a mano, cintillo, recuadro testigo, titulares | hecha |
+| [`interfaz-simulada-recorrido`](skills/interfaz-simulada-recorrido) | 11 pantallas dibujadas y 4 transiciones | hecha |
+| [`portadas-y-cierres`](skills/portadas-y-cierres) | 14 escenas para abrir, presentar y cerrar | hecha |
+| [`insertos-generados`](skills/insertos-generados) | 11 insertos sin material, 4 transiciones y un estrobo | hecha |
 
 <img src="skills/transiciones-generales-por-codigo/formatos.jpg" width="820" alt="transiciones generales en 16:9 y 9:16">
+<img src="skills/texto-y-escena/formatos.jpg" width="820" alt="texto-y-escena en 16:9 y 9:16">
+<img src="skills/hud-y-diagramas-sobre-la-toma/formatos.jpg" width="820" alt="hud-y-diagramas-sobre-la-toma en 16:9 y 9:16">
+<img src="skills/interfaz-simulada-recorrido/formatos.jpg" width="820" alt="interfaz-simulada-recorrido en 16:9 y 9:16">
+<img src="skills/portadas-y-cierres/formatos.jpg" width="820" alt="portadas-y-cierres en 16:9 y 9:16">
+<img src="skills/insertos-generados/formatos.jpg" width="820" alt="insertos-generados en 16:9 y 9:16">
 
 ## Paridad con el original
 

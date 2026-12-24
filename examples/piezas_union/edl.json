@@ -1,0 +1,181 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "grain": 0,
+  "vignette": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 72,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.03,
+     1.1
+    ]
+   },
+   "finish": {
+    "grain": 0.03,
+    "vignette": 0.3,
+    "bloom": 0.15,
+    "soft": 0.3,
+    "ca": 0.001,
+    "cap": 0.96
+   },
+   "gfx": [
+    {
+     "type": "bl_rotulo",
+     "piel": "ai-lab-school",
+     "nombre": "Río Tronador",
+     "cargo": "Lugar de ejemplo",
+     "start": 6,
+     "dur": 60,
+     "over_finish": true
+    }
+   ]
+  },
+  {
+   "scene": "bl_puente",
+   "piel": "montaje-collage-papel",
+   "dur": 20,
+   "forma": "rasgado",
+   "clean": true,
+   "texto": "mientras"
+  },
+  {
+   "scene": "bl_tarjeta",
+   "piel": "montaje-collage-papel",
+   "dur": 66,
+   "clean": true,
+   "acabado": true,
+   "imagen": {
+    "src": "src/canon_aereo_desert_view.mp4"
+   },
+   "titulo": "La primera *vista*",
+   "pie": "Desde el mirador, sin prisa."
+  },
+  {
+   "scene": "bl_puente",
+   "piel": "animacion-papel-rojo-negro",
+   "dur": 18,
+   "forma": "tinta",
+   "clean": true,
+   "texto": "entonces"
+  },
+  {
+   "scene": "bl_tarjeta",
+   "piel": "ensayo-visual-objetos-tipografia",
+   "dur": 60,
+   "clean": true,
+   "acabado": true,
+   "imagen": {
+    "src": "src/rio_rapido_pinos.mp4",
+    "look": "bw"
+   },
+   "titulo": "Salió *movida*",
+   "pie": "Y por eso se quedó.",
+   "lado": "izq"
+  },
+  {
+   "scene": "bl_puente",
+   "piel": "montaje-biografia-texto-grande",
+   "dur": 16,
+   "forma": "barras",
+   "clean": true
+  },
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "dur": 72,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.03,
+     1.1
+    ]
+   },
+   "finish": {
+    "grain": 0.03,
+    "vignette": 0.3,
+    "bloom": 0.15,
+    "soft": 0.3,
+    "ca": 0.001,
+    "cap": 0.96
+   },
+   "gfx": [
+    {
+     "type": "bl_ficha",
+     "piel": "montaje-biografia-texto-grande",
+     "valor": 2700,
+     "sufijo": " m",
+     "texto": "de altura, dato de ejemplo",
+     "esquina": "ad",
+     "start": 6,
+     "dur": 60,
+     "over_finish": true
+    }
+   ]
+  },
+  {
+   "scene": "bl_puente",
+   "piel": "portal-iris-zoom",
+   "dur": 14,
+   "forma": "circulo",
+   "clean": true
+  },
+  {
+   "scene": "bl_cierre",
+   "piel": "portal-iris-zoom",
+   "dur": 54,
+   "clean": true,
+   "acabado": true,
+   "texto": "Mira *otra vez*",
+   "marca": "Tu marca",
+   "cuenta": "@tucuenta"
+  },
+  {
+   "scene": "bl_puente",
+   "piel": "transicion-rectangulos-revelado",
+   "dur": 16,
+   "forma": "ventanas",
+   "clean": true
+  },
+  {
+   "scene": "bl_cierre",
+   "piel": "transicion-rectangulos-revelado",
+   "dur": 54,
+   "clean": true,
+   "acabado": true,
+   "texto": "Sigue la *serie*",
+   "marca": "Tu marca",
+   "cuenta": "@tucuenta"
+  },
+  {
+   "scene": "bl_puente",
+   "piel": "cinematic-text-behind-character",
+   "dur": 20,
+   "forma": "disolver",
+   "clean": true,
+   "texto": "hoy"
+  },
+  {
+   "scene": "bl_cierre",
+   "piel": "cinematic-text-behind-character",
+   "dur": 60,
+   "clean": true,
+   "acabado": true,
+   "toma": {
+    "src": "src/nubes_atardecer.mp4"
+   },
+   "texto": "Comenta *YA*",
+   "marca": "Tu marca",
+   "cuenta": "@tucuenta"
+  }
+ ]
+}

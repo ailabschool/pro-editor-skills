@@ -1,0 +1,346 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "finish": {
+  "vignette": 0.12,
+  "grain": 0.03,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 60,
+   "in": 0.3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "hd_vigilancia",
+     "start": 0,
+     "dur": 60,
+     "puntos": [
+      [
+       0.547,
+       0.38
+      ],
+      [
+       0.71,
+       0.35
+      ],
+      [
+       0.885,
+       0.338
+      ],
+      [
+       0.66,
+       0.485
+      ],
+      [
+       0.7,
+       0.617
+      ],
+      [
+       0.895,
+       0.622
+      ]
+     ],
+     "caja": 0.155,
+     "sigue": true,
+     "rotulo": "SENDERO NORTE",
+     "alerta": "6 PERSONAS"
+    }
+   ]
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 60,
+   "in": 1.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "hd_rastreo",
+     "start": 0,
+     "dur": 60,
+     "auto": 6,
+     "separa": 0.3,
+     "negativos": [
+      28,
+      50
+     ],
+     "acento": "#ff4631"
+    }
+   ]
+  },
+  {
+   "src": "src/mujer.mp4",
+   "dur": 60,
+   "in": 0.2,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.14,
+     0.14
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "hd_diagrama",
+     "start": 0,
+     "dur": 60,
+     "x": 0.47,
+     "y": 0.34,
+     "radio": 0.32,
+     "fondo": "quemado",
+     "acento": "#e0321f",
+     "figuras": [
+      "circulo",
+      "ejes",
+      "triangulo",
+      "angulo",
+      "espiral",
+      "formula"
+     ],
+     "cada": 7
+    }
+   ]
+  },
+  {
+   "src": "src/banquero.mp4",
+   "dur": 60,
+   "in": 1.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "hd_umbral",
+     "pre": true
+    }
+   ],
+   "gfx": [
+    {
+     "type": "hd_neon",
+     "start": 0,
+     "dur": 60,
+     "forma": "marco",
+     "ancho": 0.66,
+     "alto": 0.62,
+     "x": 0.5,
+     "y": 0.32,
+     "color": "#4dffa0",
+     "quema": 52
+    },
+    {
+     "type": "hd_neon",
+     "start": 13,
+     "dur": 47,
+     "forma": "texto",
+     "texto": "ojo aquí",
+     "y": 0.66,
+     "ancho": 0.8,
+     "alto": 0.28,
+     "color": "#ffc83d",
+     "quema": 39
+    }
+   ]
+  },
+  {
+   "src": "src/joven.mp4",
+   "dur": 60,
+   "in": 1.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "hd_umbral",
+     "pre": true
+    }
+   ],
+   "gfx": [
+    {
+     "type": "hd_neon",
+     "start": 0,
+     "dur": 60,
+     "forma": "circulo",
+     "ancho": 0.62,
+     "alto": 0.72,
+     "x": 0.47,
+     "y": 0.3,
+     "color": "#ff3d8f"
+    },
+    {
+     "type": "hd_neon",
+     "start": 14,
+     "dur": 46,
+     "forma": "flecha",
+     "ancho": 0.34,
+     "alto": 0.24,
+     "x": 0.25,
+     "y": 0.6,
+     "color": "#ff3d8f"
+    }
+   ]
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 60,
+   "in": 0.3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "hd_cintillo",
+     "start": 0,
+     "dur": 60,
+     "texto": "El río creció dos metros en una noche y nadie durmió",
+     "fecha": "24 DIC",
+     "seccion": "ÚLTIMA HORA"
+    }
+   ]
+  },
+  {
+   "scene": "hd_titulares",
+   "dur": 36,
+   "sub": "todos dijeron lo mismo",
+   "resalta": [
+    "noche",
+    "agua"
+   ],
+   "fotos": [
+    "src/rio_rapido_pinos.mp4",
+    "src/acantilado_excursionistas.mp4"
+   ],
+   "titulares": [
+    "El río amanece fuera de su cauce",
+    "Vecinos pasan la noche en vela",
+    "Cierran el puente por precaución",
+    "La crecida más alta en veinte años",
+    "Piden no acercarse a la orilla",
+    "Suspenden clases en tres escuelas",
+    "El agua baja, el susto no",
+    "Así se vivió la noche más larga",
+    "Qué sigue después de la crecida",
+    "Nadie esperaba tanta agua",
+    "Las cifras de una noche difícil",
+    "El pueblo que no durmió"
+   ]
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 60,
+   "in": 2.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "hd_testigo",
+     "start": 0,
+     "dur": 60,
+     "src": "src/rio_rapido_pinos.mp4",
+     "rotulo": "MIENTRAS TANTO",
+     "esquina": "abajo",
+     "ancho": 0.8
+    }
+   ]
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}

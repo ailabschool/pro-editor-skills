@@ -1,0 +1,182 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 30,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "ig_simbolico",
+   "dur": 50,
+   "modo": "trazos",
+   "color": "#ff6a35",
+   "sub": "algo empezó a crecer",
+   "clean": true
+  },
+  {
+   "scene": "ig_simbolico",
+   "dur": 44,
+   "modo": "ojos",
+   "color": "#ffc93d",
+   "sub": "y todos voltearon",
+   "clean": true
+  },
+  {
+   "scene": "ig_simbolico",
+   "dur": 56,
+   "modo": "dibujo",
+   "figura": "casa",
+   "color": "#ff7a3d",
+   "sub": "primero fue una casa",
+   "clean": true
+  },
+  {
+   "scene": "ig_pelicula",
+   "dur": 33,
+   "sub": "pasaron los años",
+   "tin": {
+    "type": "ig_motas",
+    "frames": 9
+   },
+   "clean": true
+  },
+  {
+   "scene": "ig_rostro",
+   "dur": 56,
+   "src": "src/joven.mp4",
+   "in": 1.0,
+   "sub": "y él seguía ahí",
+   "clean": true
+  },
+  {
+   "scene": "ig_materia",
+   "dur": 36,
+   "sub": "hasta que todo cambió de color",
+   "clean": true
+  },
+  {
+   "scene": "ig_grano",
+   "dur": 50,
+   "texto": "RESPIRA",
+   "tin": {
+    "type": "ig_astillas",
+    "frames": 9
+   },
+   "clean": true
+  },
+  {
+   "scene": "ig_doble",
+   "dur": 60,
+   "src": "src/banquero.mp4",
+   "in": 1.0,
+   "fondo": "src/nubes_atardecer.mp4",
+   "relleno": "src/rio_rapido_pinos.mp4",
+   "sub": "llevaba el río por dentro",
+   "clean": true
+  },
+  {
+   "scene": "ig_aro",
+   "dur": 50,
+   "srcs": [
+    "src/canon_aereo_desert_view.mp4",
+    "src/risco_redwall_cielo.mp4",
+    "src/nubes_atardecer.mp4",
+    "src/rio_rapido_pinos.mp4"
+   ],
+   "cada": 10,
+   "sub": "siempre la misma luz",
+   "clean": true
+  },
+  {
+   "scene": "ig_metamorfosis",
+   "dur": 54,
+   "cada": 9,
+   "sub": "que fue tomando forma",
+   "tin": {
+    "type": "ig_remolino",
+    "frames": 12
+   },
+   "clean": true
+  },
+  {
+   "scene": "ig_pintura",
+   "dur": 72,
+   "src": "src/canon_aereo_desert_view.mp4",
+   "in": 1.0,
+   "forma": "estrella",
+   "clean": true
+  },
+  {
+   "scene": "ig_fichas",
+   "dur": 93,
+   "cada": 18,
+   "cada_mult": 13,
+   "fichas": [
+    {
+     "a": "REVISAR",
+     "icono": "bandeja",
+     "b": "MENSAJES"
+    },
+    {
+     "a": "MANDAR",
+     "icono": "avion",
+     "b": "PROPUESTAS"
+    },
+    {
+     "a": "ARMAR",
+     "icono": "caja",
+     "b": "PEDIDOS"
+    }
+   ],
+   "remate": "DEMASIADO PARA UNA SOLA PERSONA",
+   "clean": true
+  },
+  {
+   "scene": "ig_punta",
+   "dur": 78,
+   "texto": "así pesa menos",
+   "clean": true
+  },
+  {
+   "src": "src/banquero.mp4",
+   "dur": 54,
+   "in": 4.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "ig_adelantado",
+    "frames": 12
+   },
+   "post": [
+    {
+     "type": "ig_estrobo",
+     "start": 34,
+     "dur": 20
+    }
+   ],
+   "clean": true
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}
