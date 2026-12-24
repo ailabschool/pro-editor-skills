@@ -1,6 +1,6 @@
 ---
 name: transiciones-generales-por-codigo
-description: Úsala cuando un video editado por código con Pro Editor necesita una transición entre dos planos que no sea el corte seco: iris de color, fuga de luz, quemado con negativo, papel rasgado, mancha orgánica, garabatos, persiana de líneas, explosión radial, tapa de lente o temblor de pantalla; sirve con cualquier skill del kit, en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala cuando un video editado por código con Pro Editor necesita una transición entre dos planos que no sea el corte seco: iris de color, fuga de luz, quemado con negativo, papel rasgado, mancha orgánica, garabatos, persiana de líneas, explosión radial, tapa de lente o temblor de pantalla; sirve con cualquier skill del kit, en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Transiciones generales por código
@@ -30,16 +30,16 @@ material, y se usan igual en cualquier EDL: se agrega un `tin` al plano que lleg
 ## Las 10 transiciones
 | `type` | Qué se ve | Cuadros (medido) | Úsala para | Claves |
 |---|---|---|---|---|
-| `tg_iris` | Color plano tapa el plano y un círculo crece dejando ver el siguiente | 3–6 | Cambio de tema en piezas de color plano | `color`, `centro`, `tapa` |
-| `tg_fuga` | Fuga de luz de color que cruza y quema; el corte queda en el pico | 10–12 | Paso entre secciones de un ensayo | `color`, `color2`, `fuerza` |
-| `tg_quemado` | El plano se satura a crema, el nuevo cae del quemado, golpe negativo final | 6–8 | Archivo, película vieja | `color`, `negativo` 2 |
-| `tg_rasgado` | Grietas dentadas que se abren como papel y descubren el plano de abajo | 12–24 | Collage, papel, revelar una respuesta | `abre`, `papel`, `semilla` |
-| `tg_mancha` | Mancha de borde irregular (espuma, pintura) que invade el cuadro | 14–30 | Agua, tinta, cambio suave con textura | `desde`, `espuma`, `color` |
+| `tg_iris` | Color plano con grano y un círculo que ya nace abierto y crece dejando ver el siguiente | 3–6 | Cambio de tema en piezas de color plano | `color`, `centro`, `abre`, `tapa` (0 de fábrica) |
+| `tg_fuga` | Fuga de luz de color que cruza y quema; el corte queda en el pico | 10–12 | Paso entre secciones de un ensayo | `color`, `color2`, `fuerza`, `polvo` |
+| `tg_quemado` | Revientan primero las luces del plano, el nuevo cae del quemado, golpe negativo final | 6–8 | Archivo, película vieja | `color`, `negativo` 2 |
+| `tg_rasgado` | Grietas dentadas que se abren como papel y descubren el plano de abajo | 12–24 | Collage, papel, revelar una respuesta | `abre`, `papel`, `semilla`, `grietas` (1 o 2), `paso` |
+| `tg_mancha` | Espuma con burbujas (o pintura, con `"espuma": false`) que invade el cuadro | 14–30 | Agua, tinta, cambio suave con textura | `desde`, `espuma`, `color` |
 | `tg_garabatos` | Rayones blancos a mano que invaden y se llevan el corte | 8–10 | Diario, pizarrón, enojo o caos | `trazos`, `color` |
 | `tg_persiana` | Alterna umbral, rayado vertical y blanco cada 2–3 cuadros | 8–16 | Edits oscuros de alto contraste | `paso`, `umbral` |
-| `tg_radial` | Trazos radiales con centro quemado | 6–10 | Golpe de energía entre secciones | `centro`, `trazos`, `color` |
-| `tg_tapa` | Una forma oscura crece hacia cámara hasta cubrir | 8–14 | Cambiar de lugar o de tiempo | `centro`, `color`, `cubre` |
-| `tg_temblor` | Reencuadre, espejo y escala cada 2 cuadros | 8–30 | Remate de tensión, falla | `paso`, `escala`, `espejo`, `negativo` |
+| `tg_radial` | Hebras radiales con centro quemado y rebote | 6–10 | Golpe de energía entre secciones | `centro`, `trazos`, `color`, `doble`, `mancha` |
+| `tg_tapa` | Una tapa de lente gira hacia la cámara hasta cubrir | 8–14 | Cambiar de lugar o de tiempo | `centro`, `color`, `cubre`, `forma`: `"tapa"` o `"liso"` |
+| `tg_temblor` | Giro, reencuadre y barrido cada 2 cuadros que pierden fuerza hasta asentarse | 8–30 | Remate de tensión, falla | `paso`, `escala`, `espejo`, `giro`, `negativo` (0 de fábrica) |
 
 ## Reglas
 - **Una transición es una excepción**: en las referencias hay 1 por cada 8–20 cortes secos. Si todas las uniones llevan
@@ -53,9 +53,19 @@ material, y se usan igual en cualquier EDL: se agrega un `tin` al plano que lleg
 `python3 build_edl.py --formato 16:9` o `--formato 9:16`. Las transiciones se calculan sobre el cuadro ya compuesto, así que no hay nada que ajustar por formato. `formatos.jpg` muestra los dos.
 
 ## Cómo usarla
-1. Arma tu EDL con la skill de estilo que toque.
+1. Arma tu EDL con la skill de estilo que toque. **Para combinarla con otra skill del kit**, copia `scripts/kit/fx/tg_transiciones.py` a la carpeta `scripts/kit/fx/` de esa skill: el motor carga solo los plugins que encuentra ahí. En el repo completo ya están juntos.
 2. Marca las 2–4 uniones que cambian de sección y agrega ahí el `tin` (el plano anterior necesita material para
    `frames` cuadros más allá de su `dur`; si es una imagen fija, siempre lo tiene).
 3. Revisa cada unión con `--range` o con una hoja de cuadros `--every 2`.
 
 Origen de cada transición y lo que todavía no está hecho: `references/mina-referencias.md`.
+
+## Con qué embona
+| Si los estilos son de… | Usa |
+|---|---|
+| Papel, collage, cuaderno | `tg_rasgado`, `tg_mancha`, `tg_garabatos` |
+| Película, archivo, viaje | `tg_fuga`, `tg_quemado`, `tg_tapa` |
+| Color plano, gráfico | `tg_iris`, `tg_radial` |
+| Alto contraste, falla | `tg_persiana`, `tg_temblor` |
+
+Para que el cambio **diga** algo («hoy», «mientras»), usa el puente de `piezas-de-union`. Para que se elija sola midiendo los cuadros que se tocan, `montaje-por-bloques`.

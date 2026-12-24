@@ -1,6 +1,6 @@
 ---
 name: siluetas-alto-contraste
-description: Úsala para editar por código un «edit» de siluetas en alto contraste: blanco y negro 1‑bit con punteado y resplandor, cortes de 6–16 cuadros, sacudidas y contador; o la silueta negra sobre rojo que alterna con el plano a color, con ventanas rectangulares que cambian por corte; en 9:16 o 16:9. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código un «edit» de siluetas en alto contraste: blanco y negro 1‑bit con punteado y resplandor, cortes de 6–16 cuadros, sacudidas y contador; o la silueta negra sobre rojo que alterna con el plano a color, con ventanas rectangulares que cambian por corte; en 9:16 o 16:9. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Siluetas de alto contraste
@@ -175,3 +175,40 @@ A y B se midieron en vertical (1080×1920) y C en horizontal (1920×1080); las t
 - Listo para usar: `python3 build_edl_roja.py ailab && python3 ../../kit/proedit.py edl_ailab.json salida.mp4`.
 - Reel C de marca: `python3 build_edl_reel.py ailab vertical && python3 ../../kit/proedit.py edl_reel_ailab_vertical.json salida.mp4`
   (naranja #ff7a1a con tope #ffd9a8, «APRENDE» solo en los primeros 58 cuadros, CTA en los últimos 36, cámara fija).
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien la misma acción a color, sin efecto; después, el plano a color: el contraste es el remate. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Dato.** La cuenta que el edit estaba marcando.
+   ```json
+   {"pieza": "dato", "dur": 48, "valor": 27, "sufijo": "", "texto": "caídas. *Ninguna* de más", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "siluetas-alto-contraste"}
+   ```
+2. **Pregunta.** Una frase con falla, y se corta.
+   ```json
+   {"pieza": "pregunta", "dur": 36, "texto": "¿Otra *vez*?", "piel": "siluetas-alto-contraste"}
+   ```
+3. **Puente sin palabra.** Pasa del blanco y negro al rojo con una mancha.
+   ```json
+   {"puente": "", "dur": 12, "piel": "siluetas-alto-contraste"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "siluetas-alto-contraste", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua siluetas-alto-contraste
+python3 scripts/kit/bloques.py --combina siluetas-alto-contraste
+```
+
+- **Pega directo con**: `montaje-documental-hipercorte`, `montaje-tipografia-gigante`, `video-ensayo-perfil-biografico`, `montaje-cabeza-parlante-cortes`, `montaje-documental-archivo-tipografico`.
+- **Con puente**: `tinta-particulas-tipografia`, `frase-apilada-tipografias`, `montaje-palabra-centrada-viaje`.
+- **Evita juntarla con**: `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`, `tecleo-matriz-de-puntos`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

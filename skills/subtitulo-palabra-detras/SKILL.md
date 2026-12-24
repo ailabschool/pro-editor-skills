@@ -1,6 +1,6 @@
 ---
 name: subtitulo-palabra-detras
-description: Úsala para poner por código un subtítulo de UNA palabra en mayúsculas al centro que cambia con cada palabra de la voz (palabras.json de faster-whisper) y parece ir detrás del sujeto: fusión diferencia medida o máscara real de la persona con MediaPipe, en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para poner por código un subtítulo de UNA palabra en mayúsculas al centro que cambia con cada palabra de la voz (palabras.json de faster-whisper) y parece ir detrás del sujeto: fusión diferencia medida o máscara real de la persona con MediaPipe, en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Subtítulo «palabra detrás»
@@ -188,3 +188,40 @@ python3 build_edl.py ailab --formato 16:9   # AI Lab 16:9        -> edl_ailab_16
 - La textura es procedural: mismo carácter (lisa, pocas marcas), no el mismo patrón. Parte de las vetas y rayas que se
   ven en el original son el fondo asomando por la fusión diferencia, y eso sale solo con tu material.
 - La máscara MediaPipe es de persona: objetos (barras, mancuernas) no van delante. Para eso basta la fusión diferencia.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien persona sentada, con aire a los lados; después, otra escala de la misma persona. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Cita.** La frase completa, ya sin la persona.
+   ```json
+   {"pieza": "cita", "dur": 72, "texto": "Se gana en *silencio*.", "autor": "Tu nombre", "cargo": "", "piel": "subtitulo-palabra-detras"}
+   ```
+2. **Dato.** El dato detrás del que venía hablando.
+   ```json
+   {"pieza": "dato", "dur": 48, "valor": 5, "sufijo": "", "texto": "de la *mañana*", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "subtitulo-palabra-detras"}
+   ```
+3. **Puente «después».** Disolvencia al siguiente plano con una palabra.
+   ```json
+   {"puente": "después", "dur": 16, "piel": "subtitulo-palabra-detras"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "subtitulo-palabra-detras", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua subtitulo-palabra-detras
+python3 scripts/kit/bloques.py --combina subtitulo-palabra-detras
+```
+
+- **Pega directo con**: `montaje-biografia-texto-grande`, `comparativa-boceto-final`, `edit-motivacional-palabra-gotica`, `frase-apilada-tipografias`, `subtitulo-repartido-en-pantalla`.
+- **Con puente**: `ai-lab-school`, `subtitulado-luminoso`, `documental-filosofia-grabado`.
+- **Evita juntarla con**: `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`, `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

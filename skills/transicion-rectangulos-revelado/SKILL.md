@@ -1,6 +1,6 @@
 ---
 name: transicion-rectangulos-revelado
-description: Úsala para editar por código la transición «revelado por rectángulos» de los edits de anime: el plano siguiente se asoma por ventanas de borde duro que saltan, se suman o se multiplican hasta cubrir, queda encogido con el anterior de marco y parpadea 1 cuadro; en video 9:16 o 16:9, a cuadro completo o en franja. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código la transición «revelado por rectángulos» de los edits de anime: el plano siguiente se asoma por ventanas de borde duro que saltan, se suman o se multiplican hasta cubrir, queda encogido con el anterior de marco y parpadea 1 cuadro; en video 9:16 o 16:9, a cuadro completo o en franja. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Transición «revelado por rectángulos»
@@ -149,3 +149,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 - **Ventanas en vertical**: usa bloques más altos que anchos o tiras a lo ancho; inset 0.04–0.96.
 - **Cierre**: tarjeta negra que entra con `tin: rr_rectangulos` y el CTA «COMENTA «IA»» + «y sigue a AI Lab School».
 - Texto de ejemplo propio sobre IA; cámbialo por el del guion.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien plano fijo del personaje; después, la acción a cuadro completo. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Dato.** Presenta al personaje con dato.
+   ```json
+   {"pieza": "dato", "dur": 48, "valor": 17, "sufijo": "", "texto": "peleas, *cero* huidas", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "transicion-rectangulos-revelado"}
+   ```
+2. **Comparación.** Contra quién va.
+   ```json
+   {"pieza": "comparacion", "dur": 66, "a": {"valor": 1, "sufijo": "", "texto": "contra"}, "b": {"valor": 20, "sufijo": "", "texto": "rivales"}, "piel": "transicion-rectangulos-revelado"}
+   ```
+3. **Puente sin palabra.** Encadena otra ventana, sin palabra.
+   ```json
+   {"puente": "", "dur": 12, "piel": "transicion-rectangulos-revelado"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "transicion-rectangulos-revelado", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua transicion-rectangulos-revelado
+python3 scripts/kit/bloques.py --combina transicion-rectangulos-revelado
+```
+
+- **Pega directo con**: `recomendacion-dia-n-cartel`, `siluetas-tipografia-experimental`, `kinetic-typography-video-ensayo`, `ai-lab-school`, `subtitulado-luminoso`.
+- **Con puente**: `motion-tipografia-retro-editorial`, `comparativa-boceto-final`, `montaje-relleno-fractal`.
+- **Evita juntarla con**: `ensayo-cinematico-titular-gotico`, `montaje-collage-papel`, `cuaderno-mapa-mental-dibujado`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

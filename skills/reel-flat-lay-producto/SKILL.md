@@ -1,6 +1,6 @@
 ---
 name: reel-flat-lay-producto
-description: Úsala para producir por código un reel cenital de producto sobre color sólido: objetos recortados que entran uno a uno, texto secuencial, logotipo ancla y mosaico. Necesita Python (OpenCV, NumPy, Pillow) y ffmpeg; trae sus fuentes y plantilla de ejemplo.
+description: "Úsala para producir por código un reel cenital de producto sobre color sólido: objetos recortados que entran uno a uno, texto secuencial, logotipo ancla y mosaico. Necesita Python (OpenCV, NumPy, Pillow) y ffmpeg; trae sus fuentes y plantilla de ejemplo."
 ---
 
 # Reel flat lay · producto como objeto cotidiano

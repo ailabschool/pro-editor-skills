@@ -1,6 +1,6 @@
 ---
 name: siluetas-tipografia-experimental
-description: Úsala para editar por código un video musical/ensayo experimental de siluetas y tipografía gigante: una palabra por golpe con video dentro de las letras, siluetas de color plano delante o detrás del texto, figuras luminosas, bocetos técnicos, HUD fijo en las esquinas y negativos de 1–2 cuadros; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código un video musical/ensayo experimental de siluetas y tipografía gigante: una palabra por golpe con video dentro de las letras, siluetas de color plano delante o detrás del texto, figuras luminosas, bocetos técnicos, HUD fijo en las esquinas y negativos de 1–2 cuadros; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Siluetas + tipografía experimental
@@ -131,3 +131,40 @@ El estilo se midió en 16:9 (1920×1080) y sale igual de diseñado en vertical 9
 - CTA: frase «comenta IA y te mandamos el temario» en naranja sobre el plano largo, «síguenos: @ailabschool» en blanco en el cierre y la línea
   monoespaciada final «[comenta · sigue · AI Lab School]».
 - Mantén 2 negativos por segundo como máximo y quita `sx_rgb` si el video lleva voz explicativa.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien el arranque de la música; después, una silueta sola, sin letra, cuatro golpes. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Dato.** Un solo dato sobre el color plano.
+   ```json
+   {"pieza": "dato", "dur": 42, "valor": 1, "sufijo": "", "texto": "palabra por *golpe*", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "siluetas-tipografia-experimental"}
+   ```
+2. **Pregunta.** Preguntar en voz alta, con la letra que llena el cuadro.
+   ```json
+   {"pieza": "pregunta", "dur": 42, "texto": "¿Bailas o *cuentas*?", "piel": "siluetas-tipografia-experimental"}
+   ```
+3. **Puente sin palabra.** Barras de color que cambian de plano al golpe.
+   ```json
+   {"puente": "", "dur": 10, "piel": "siluetas-tipografia-experimental"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "siluetas-tipografia-experimental", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua siluetas-tipografia-experimental
+python3 scripts/kit/bloques.py --combina siluetas-tipografia-experimental
+```
+
+- **Pega directo con**: `transicion-rectangulos-revelado`, `recomendacion-dia-n-cartel`, `edit-motivacional-hud-palabras`, `cinematographic-text`, `portal-iris-zoom`.
+- **Con puente**: `subtitulo-repartido-en-pantalla`, `motion-tipografia-retro-editorial`, `ojo-pez-texto-curvo`.
+- **Evita juntarla con**: `cuaderno-mapa-mental-dibujado`, `comic-edit`, `montaje-collage-papel`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

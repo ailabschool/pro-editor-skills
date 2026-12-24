@@ -136,3 +136,40 @@ la composición buena sale de `build_edl.py --formato`.
 - Geometría vertical: `filas: 2` en las tarjetas, mosaico 2×3, marco `rect` [0.09, 0.36, 0.91, 0.64] con las cuñas arriba y abajo,
   collage con `alto` 0.56, billete con `zoom` [3.2, 5.0], palabra sobre blanco `size` 0.085.
 - **Cierre:** logo de rombos con «AI LAB SCHOOL» y CTA en el subtítulo: «Comenta IDEA» (naranja) → «y síguenos», a y 0.74.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien la foto sobre blanco; después, metraje de archivo a cuadro completo. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Línea de tiempo.** Su línea, en tres fechas.
+   ```json
+   {"pieza": "linea", "dur": 132, "hitos": [{"cuando": "1972", "texto": "Hijo de *nadie* famoso"}, {"cuando": "1995", "texto": "Lo despiden"}, {"cuando": "2008", "texto": "Lo *contratan* de vuelta"}], "piel": "video-ensayo-perfil-biografico"}
+   ```
+2. **Comparación.** Lo que valía contra lo que vale.
+   ```json
+   {"pieza": "comparacion", "dur": 84, "a": {"valor": 50, "sufijo": " USD", "texto": "la primera venta"}, "b": {"valor": 2, "sufijo": " M", "texto": "la última"}, "piel": "video-ensayo-perfil-biografico"}
+   ```
+3. **Cita.** Lo que dijo, con su retrato.
+   ```json
+   {"pieza": "cita", "dur": 90, "texto": "Me fui *antes* de que me corrieran.", "autor": "Nombre", "cargo": "entrevista", "piel": "video-ensayo-perfil-biografico"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "video-ensayo-perfil-biografico", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua video-ensayo-perfil-biografico
+python3 scripts/kit/bloques.py --combina video-ensayo-perfil-biografico
+```
+
+- **Pega directo con**: `montaje-documental-hipercorte`, `montaje-tipografia-gigante`, `montaje-documental-archivo-tipografico`, `siluetas-alto-contraste`, `cabeza-parlante-texto-lateral-tv`.
+- **Con puente**: `montaje-palabra-centrada-viaje`, `montaje-biografia-texto-grande`, `comparativa-boceto-final`.
+- **Evita juntarla con**: `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

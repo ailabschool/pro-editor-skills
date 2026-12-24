@@ -183,3 +183,40 @@ mosaico y las fotos anidadas toman la proporción del cuadro), así que solo cam
 - La interfaz dibujada es más limpia y menos saturada que una grabación real (look de ese tramo: saturación ×0.6).
 - La persona del ejemplo viene de un video 720p recortado: en 9:16 se ve suave. Con material propio en 1080p o más
   no pasa.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien el plano que será la foto chica; después, deja correr el último plano dos segundos. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Dato.** Cuántas fotos había en el mosaico.
+   ```json
+   {"pieza": "dato", "dur": 54, "valor": 35, "sufijo": "", "texto": "lugares, *un* zoom", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "zoom-infinito-mosaico"}
+   ```
+2. **Tarjeta.** Quédate en una sola.
+   ```json
+   {"pieza": "tarjeta", "dur": 63, "imagen": "src/tu-foto.jpg", "titulo": "*Este*", "pie": "De todos, el único al que volví.", "piel": "zoom-infinito-mosaico"}
+   ```
+3. **Puente «más lejos».** La palabra entre planos, tapando con el círculo.
+   ```json
+   {"puente": "más lejos", "dur": 18, "piel": "zoom-infinito-mosaico"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "zoom-infinito-mosaico", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua zoom-infinito-mosaico
+python3 scripts/kit/bloques.py --combina zoom-infinito-mosaico
+```
+
+- **Pega directo con**: `subtitulo-repartido-en-pantalla`, `montaje-tarjetas-apiladas`, `cinematographic-text`, `portal-iris-zoom`, `ojo-pez-texto-curvo`.
+- **Con puente**: `ai-lab-school`, `montaje-palabra-centrada-viaje`, `montaje-biografia-texto-grande`.
+- **Evita juntarla con**: `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

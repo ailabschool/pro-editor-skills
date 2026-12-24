@@ -1,6 +1,6 @@
 ---
 name: subtitulado-luminoso
-description: Úsala para poner por código la capa luminosa de un clip de podcast o entrevista desde el palabras.json de la voz: subtítulo palabra por palabra con halo, palabra clave neón gigante, pastel con porcentajes, guías, tarjetas, rótulo de nombre y logo, en 9:16 o 16:9. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para poner por código la capa luminosa de un clip de podcast o entrevista desde el palabras.json de la voz: subtítulo palabra por palabra con halo, palabra clave neón gigante, pastel con porcentajes, guías, tarjetas, rótulo de nombre y logo, en 9:16 o 16:9. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Subtitulado luminoso (capa gráfica de podcast)
@@ -164,3 +164,40 @@ Preset `"preset": "ailab"` en la capa (ejemplo: `build_edl_ailab.py`, 7 s vertic
 - La serif cursiva libre (Fraunces) es ~10 % más ancha que la del original a igual alto.
 - El destello del original llega a amarillo-blanco en todo el cuadro; aquí queda un poco más naranja en los bordes.
 - Con material en B/N la saturación queda en 0.08 (el original 0.12 por la ropa de color).
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien la persona hablando, sin gráficos, dos segundos; después, regresa a la cara antes del siguiente gráfico. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Dato.** El dato que se dijo en la plática, a pantalla.
+   ```json
+   {"pieza": "dato", "dur": 60, "valor": 38, "sufijo": "%", "texto": "ya cambió *cómo trabaja*", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "grafica": "anillo", "piel": "subtitulado-luminoso"}
+   ```
+2. **Lista.** Las ideas del episodio, una por una.
+   ```json
+   {"pieza": "lista", "dur": 110, "titulo": "Lo que *dijo*", "puntos": ["Empieza chico", "Mide todo", "Enseña a otro"], "piel": "subtitulado-luminoso"}
+   ```
+3. **Cierre.** Cierre del clip con el mismo resplandor.
+   ```json
+   {"pieza": "cierre", "dur": 60, "texto": "Episodio *completo* en el perfil", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "subtitulado-luminoso"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "subtitulado-luminoso", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua subtitulado-luminoso
+python3 scripts/kit/bloques.py --combina subtitulado-luminoso
+```
+
+- **Pega directo con**: `ai-lab-school`, `frase-apilada-tipografias`, `recomendacion-dia-n-cartel`, `montaje-cabeza-parlante-cortes`, `montaje-documental-archivo-tipografico`.
+- **Con puente**: `montaje-palabra-centrada-viaje`, `subtitulo-palabra-detras`, `cinematographic-text`.
+- **Evita juntarla con**: `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

@@ -1,6 +1,6 @@
 ---
 name: subtitulo-repartido-en-pantalla
-description: Úsala para subtitular por código un video con el texto repartido en distintas partes de la pantalla: cada frase de la voz se arma palabra por palabra como bloque apretado de palabras de tamaños mezclados, en cascada o en renglones, y cada frase cae en otra zona; desde palabras.json, en 16:9, 9:16 o 1:1. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para subtitular por código un video con el texto repartido en distintas partes de la pantalla: cada frase de la voz se arma palabra por palabra como bloque apretado de palabras de tamaños mezclados, en cascada o en renglones, y cada frase cae en otra zona; desde palabras.json, en 16:9, 9:16 o 1:1. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Subtítulo repartido en pantalla
@@ -118,3 +118,40 @@ Tipografías: `sans`, `sans_xb`, `sans_bk`, `serif`, `slab`, `mono`, `pixel`, `d
 - Dos palabras fuertes en la misma frase se pelean: deja una.
 - `color: "auto"` decide con el primer cuadro de la frase; si el plano cambia de claro a oscuro a media frase, fija el color.
 - Sombra más fuerte que 0.35 o contorno: deja de parecer el estilo y se ve de plantilla.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien una toma con aire libre donde quepa el texto; después, una pieza quieta: el texto repartido cansa después de 8 s. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Dato.** Cuando la voz dice un número, sácalo del subtítulo y dale su propia pantalla.
+   ```json
+   {"pieza": "dato", "dur": 54, "valor": 12, "sufijo": "", "texto": "intentos antes del *bueno*", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "subtitulo-repartido-en-pantalla"}
+   ```
+2. **Cita.** Remata la idea que el subtítulo fue armando palabra por palabra.
+   ```json
+   {"pieza": "cita", "dur": 92, "texto": "Nadie empieza sabiendo. Se empieza *preguntando*.", "autor": "Tu nombre", "cargo": "", "piel": "subtitulo-repartido-en-pantalla"}
+   ```
+3. **Cierre.** Cierre con el mismo bloque apretado del subtítulo.
+   ```json
+   {"pieza": "cierre", "dur": 60, "texto": "Guárdalo para *mañana*", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "subtitulo-repartido-en-pantalla"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "subtitulo-repartido-en-pantalla", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua subtitulo-repartido-en-pantalla
+python3 scripts/kit/bloques.py --combina subtitulo-repartido-en-pantalla
+```
+
+- **Pega directo con**: `montaje-tarjetas-apiladas`, `montaje-cabeza-parlante-cortes`, `cinematographic-text`, `montaje-documental-archivo-tipografico`, `portal-iris-zoom`.
+- **Con puente**: `montaje-biografia-texto-grande`, `siluetas-tipografia-experimental`, `comparativa-boceto-final`.
+- **Evita juntarla con**: `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

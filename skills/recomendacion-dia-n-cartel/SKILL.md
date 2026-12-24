@@ -146,3 +146,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 - La fuga de luz es sintética (mancha y velo con la envolvente medida); la del original es una textura de película con
   rayones. Si tienes un clip de fuga real con licencia, ponlo en modo pantalla y quita `fuga` de la tarjeta.
 - La fuente ultracondensada del original no es libre; se usa Anton estirada ×1.45.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien la ráfaga del gancho; después, el cartel completo, quieto, un segundo. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Lista.** Por qué verla, en tres golpes.
+   ```json
+   {"pieza": "lista", "dur": 110, "titulo": "Tres *razones*", "puntos": ["Dura 90 minutos", "No explica de más", "El final"], "piel": "recomendacion-dia-n-cartel"}
+   ```
+2. **Dato.** La calificación, en grande.
+   ```json
+   {"pieza": "dato", "dur": 48, "valor": 9.1, "sufijo": "", "texto": "de *diez*", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "decimales": 1, "piel": "recomendacion-dia-n-cartel"}
+   ```
+3. **Cierre.** Qué sigue mañana.
+   ```json
+   {"pieza": "cierre", "dur": 54, "texto": "Mañana, día *dos*", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "recomendacion-dia-n-cartel"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "recomendacion-dia-n-cartel", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua recomendacion-dia-n-cartel
+python3 scripts/kit/bloques.py --combina recomendacion-dia-n-cartel
+```
+
+- **Pega directo con**: `transicion-rectangulos-revelado`, `ai-lab-school`, `subtitulado-luminoso`, `ojo-pez-texto-curvo`, `kinetic-typography-video-ensayo`.
+- **Con puente**: `ensayo-visual-objetos-tipografia`, `cinematic-journal-handwriting`, `tecleo-matriz-de-puntos`.
+- **Evita juntarla con**: `tinta-particulas-tipografia`, `montaje-collage-papel`, `cuaderno-mapa-mental-dibujado`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

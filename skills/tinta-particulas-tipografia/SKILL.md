@@ -1,6 +1,6 @@
 ---
 name: tinta-particulas-tipografia
-description: Úsala para editar por código una pieza en blanco y negro a 18 fps con un solo color: fotos que se deshacen en partículas, brochazos de tinta que crecen, garabatos de tiza, texto a máquina, bloque collage editorial con fotos incrustadas, papel arrugado y frase serif que se dobla en anillo; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código una pieza en blanco y negro a 18 fps con un solo color: fotos que se deshacen en partículas, brochazos de tinta que crecen, garabatos de tiza, texto a máquina, bloque collage editorial con fotos incrustadas, papel arrugado y frase serif que se dobla en anillo; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Tinta, partículas y tipografía
@@ -138,3 +138,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 - **Textos a máquina y texto de la disolución**: en vista de foto NO van en el lienzo: `x`, `y` son fracción del cuadro real y `size` fracción del lado corto (0.105 = 113 px en ambos formatos); si el renglón no cabe hasta x 0.93 se reduce solo. En el ejemplo vertical bajan a y 0.66–0.70 con x 0.07 / 0.46, fuera de los brochazos.
 - Los GFX `tp_maquina` y `tp_garabato` sobre otros planos usan el cuadro real (tamaño de texto sobre el lado corto).
 - Costo: una escena de foto en 9:16 se dibuja a 3412×1920 antes de recortar (≈ 3 veces más lenta que en 16:9).
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien una foto que valga la pena deshacer; después, blanco vacío un segundo antes de volver al color. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Definición.** Define la palabra que se acaba de deshacer.
+   ```json
+   {"pieza": "definicion", "dur": 96, "palabra": "huella", "clase": "sustantivo", "texto": "Lo que *queda* cuando algo ya se fue.", "piel": "tinta-particulas-tipografia"}
+   ```
+2. **Pregunta.** Una pregunta que se entinta sola.
+   ```json
+   {"pieza": "pregunta", "dur": 54, "texto": "¿Qué *dejas* tú?", "piel": "tinta-particulas-tipografia"}
+   ```
+3. **Puente sin palabra.** La mancha negra se come el cuadro y abre el siguiente.
+   ```json
+   {"puente": "", "dur": 14, "piel": "tinta-particulas-tipografia"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "tinta-particulas-tipografia", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua tinta-particulas-tipografia
+python3 scripts/kit/bloques.py --combina tinta-particulas-tipografia
+```
+
+- **Pega directo con**: `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`, `montaje-collage-papel`, `ensayo-visual-objetos-tipografia`, `kinetic-typography-video-ensayo`.
+- **Con puente**: `montaje-tipografia-gigante`, `siluetas-alto-contraste`, `documental-filosofia-grabado`.
+- **Evita juntarla con**: `motion-tipografia-retro-editorial`, `comparativa-boceto-final`, `recomendacion-dia-n-cartel`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

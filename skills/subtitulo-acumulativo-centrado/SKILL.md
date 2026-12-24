@@ -1,6 +1,6 @@
 ---
 name: subtitulo-acumulativo-centrado
-description: Úsala para poner o revisar el subtítulo mínimo de una sola línea centrada que se arma palabra por palabra (estilo documental de hipercorte): tamaño, posición, cortes de frase, sincronía con cortes y la línea de énfasis que crece, en 16:9 y 9:16.
+description: "Úsala para poner o revisar el subtítulo mínimo de una sola línea centrada que se arma palabra por palabra (estilo documental de hipercorte): tamaño, posición, cortes de frase, sincronía con cortes y la línea de énfasis que crece, en 16:9 y 9:16."
 ---
 
 # Subtítulo acumulativo centrado

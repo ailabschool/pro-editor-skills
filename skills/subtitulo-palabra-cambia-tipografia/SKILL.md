@@ -1,6 +1,6 @@
 ---
 name: subtitulo-palabra-cambia-tipografia
-description: Úsala para subtitular por código con el texto repartido en pantalla y, además, una palabra clave que de pronto cambia de tipografía muchas veces (cada 2 cuadros: sans, rótulo, píxel, símbolos, losa, itálica) mientras el resto queda quieto; desde palabras.json, en 16:9, 9:16 o 1:1. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para subtitular por código con el texto repartido en pantalla y, además, una palabra clave que de pronto cambia de tipografía muchas veces (cada 2 cuadros: sans, rótulo, píxel, símbolos, losa, itálica) mientras el resto queda quieto; desde palabras.json, en 16:9, 9:16 o 1:1. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Subtítulo con palabra que cambia de tipografía
@@ -97,3 +97,40 @@ Ejemplos: `edl_ailab_169.json` y `edl_ailab_916.json`.
 - Ciclar dos palabras de la misma frase: se pierde la jerarquía.
 - Ciclo con tipografías parecidas (tres sans): no se percibe el cambio, solo un temblor.
 - Palabra que cicla pegada a otra en el mismo renglón sin reservar ancho: se enciman en el estado más ancho.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien subtítulo repartido normal, para que el cambio sorprenda; después, un plano limpio sin texto, mínimo un segundo. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Pregunta.** La palabra que cambia de letra es la respuesta: primero haz la pregunta.
+   ```json
+   {"pieza": "pregunta", "dur": 54, "texto": "¿Qué quieres *aprender*?", "piel": "subtitulo-palabra-cambia-tipografia"}
+   ```
+2. **Lista.** Enumera las versiones de esa palabra: cada punto es una cara distinta.
+   ```json
+   {"pieza": "lista", "dur": 110, "titulo": "Aprender es *probar*", "puntos": ["Hazlo mal", "Pregunta por qué", "Hazlo otra vez"], "piel": "subtitulo-palabra-cambia-tipografia"}
+   ```
+3. **Cierre.** Cierre donde la palabra clave vuelve a cambiar.
+   ```json
+   {"pieza": "cierre", "dur": 60, "texto": "Comenta *IA*", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "subtitulo-palabra-cambia-tipografia"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "subtitulo-palabra-cambia-tipografia", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua subtitulo-palabra-cambia-tipografia
+python3 scripts/kit/bloques.py --combina subtitulo-palabra-cambia-tipografia
+```
+
+- **Pega directo con**: `montaje-tarjetas-apiladas`, `montaje-cabeza-parlante-cortes`, `cinematographic-text`, `montaje-documental-archivo-tipografico`, `portal-iris-zoom`.
+- **Con puente**: `montaje-biografia-texto-grande`, `siluetas-tipografia-experimental`, `comparativa-boceto-final`.
+- **Evita juntarla con**: `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.
