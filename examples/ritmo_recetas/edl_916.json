@@ -1,0 +1,659 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "finish": {
+  "vignette": 0.1,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "dur": 48,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/rio_vuelo_canon.mp4",
+   "dur": 5,
+   "in": 0.2,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.08
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/risco_redwall_sol.mp4",
+   "dur": 5,
+   "in": 0.2,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.08,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/canon_cielo_bruma.mp4",
+   "dur": 5,
+   "in": 0.2,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.08
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/rio_rapido_detalle.mp4",
+   "dur": 5,
+   "in": 0.2,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.08,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/risco_redwall_cielo.mp4",
+   "dur": 5,
+   "in": 0.2,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.08
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "dur": 5,
+   "in": 0.2,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.08,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 24,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 30
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 44,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 0
+  },
+  {
+   "src": "src/risco_redwall_cielo.mp4",
+   "dur": 2,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 0
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 2,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 46
+  },
+  {
+   "src": "src/risco_redwall_cielo.mp4",
+   "dur": 2,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 4
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 2,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 50
+  },
+  {
+   "src": "src/risco_redwall_cielo.mp4",
+   "dur": 2,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 8
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 2,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 54
+  },
+  {
+   "src": "src/risco_redwall_cielo.mp4",
+   "dur": 2,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 12
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 2,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 58
+  },
+  {
+   "src": "src/risco_redwall_cielo.mp4",
+   "dur": 54,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 0
+  },
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 22,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 0
+  },
+  {
+   "src": "src/rio_rapido_detalle.mp4",
+   "dur": 5,
+   "in": 0.0,
+   "look": "none",
+   "clean": true
+  },
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 22,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 27
+  },
+  {
+   "src": "src/rio_rapido_detalle.mp4",
+   "dur": 5,
+   "in": 0.7,
+   "look": "none",
+   "clean": true
+  },
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 36,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 54
+  },
+  {
+   "src": "src/canon_cielo_bruma.mp4",
+   "dur": 60,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "dur": 8,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 0
+  },
+  {
+   "src": "src/rio_vuelo_canon.mp4",
+   "dur": 5,
+   "in": 0.2,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.08
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 0
+  },
+  {
+   "src": "src/risco_redwall_sol.mp4",
+   "dur": 5,
+   "in": 0.2,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.08,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "skip": 0
+  },
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "dur": 93,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.22,
+     1.2932000000000001
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear",
+    "rz": [
+     11,
+     11
+    ]
+   },
+   "accent": [
+    "invert",
+    "invert"
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "f": 4,
+   "w": "Un",
+   "new": true
+  },
+  {
+   "f": 10,
+   "w": "montaje"
+  },
+  {
+   "f": 18,
+   "w": "base"
+  },
+  {
+   "f": 106,
+   "w": "seis",
+   "new": true
+  },
+  {
+   "f": 114,
+   "w": "planos"
+  },
+  {
+   "f": 122,
+   "w": "largos"
+  },
+  {
+   "f": 150,
+   "clear": true
+  }
+ ],
+ "gfx": []
+}

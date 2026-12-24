@@ -22,6 +22,8 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | 5 | Copiar el `build_edl.py` del ejemplo y cambiar solo contenido: textos, clips, tiempos | la skill de estilo |
 | 6 | Mirar una hoja de cuadros antes del render completo | `proedit.py tu_edl.json --sheet hoja.jpg --every 12` |
 | 7 | Renderizar | `proedit.py tu_edl.json video.mp4` |
+| 7c | Si el montaje se siente parejo: recetas de ritmo sobre el EDL; si una unión pide transición: `tin` general | `recetas-de-ritmo-por-edl` · `transiciones-generales-por-codigo` |
+| 7b | Opcional: look analógico sobre el MP4 ya renderizado (antes del sonido y de los subtítulos chicos) | `vhs-filtros-analogicos` |
 | 8 | Poner sonido que sigue los cortes; mezclar voz y música | `diseno-sonoro-por-cortes` |
 | 9 | Revisar el archivo final y exportar para redes | `revision-y-exportacion-final` |
 
@@ -29,8 +31,12 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 |---|---|
 | convertir una voz grabada en el `palabras.json` que piden las skills de subtítulo, o repararlo | `voz-a-palabras-json` |
 | preparar videos de celular o fotos propias: formato, encuadre en la persona, ritmo constante, mate | `preparar-material-propio` |
+| una transición entre dos planos (iris de color, fuga de luz, papel rasgado, mancha, garabatos, persiana, radial, tapa, temblor) en cualquier estilo | `transiciones-generales-por-codigo` |
+| darle ritmo a un montaje ya armado: ráfaga, parpadeo de dos planos, insertos relámpago, segunda vuelta, cierre que repite el gancho, un corte por frase | `recetas-de-ritmo-por-edl` |
+| pieza de pura tipografía que se teclea, con matriz de puntos, capturas de sitios, llamas, cohete | `tecleo-matriz-de-puntos` |
 | poner efectos de sonido en los cortes, mezclar voz y música, dejar el volumen para redes | `diseno-sonoro-por-cortes` |
 | revisar el MP4 final (negro, congelado, texto cortado, zonas de la app, volumen) y exportarlo | `revision-y-exportacion-final` |
+| darle a un video ya montado look de tele de tubo, VHS, monitor ámbar, glitch en los cortes, grano o fugas de luz (looks `als-…` de Ai Lab School; filtros de VHS Productions, MIT) | `vhs-filtros-analogicos` |
 | editar un video completo con este montaje (todo en uno, instalable) | `montaje-documental-hipercorte` |
 | siluetas, ojos, manos o caminantes rellenos de texturas fractales que cambian cada cuadro (estilo «relleno fractal», ref. DdRkI5hMu64) | `montaje-relleno-fractal` |
 | collage sobre papel crema: fotos y video en marcos que cambian por corte, letra a mano, garabatos, recortes rasgados, personajes de papel (ref. DfsWa0dpXb5) | `montaje-collage-papel` |
@@ -123,6 +129,7 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | `DduRKPCy5Bd, Dg229NFp1PX` | Comic edit y loop cenital | `comic-edit` | `references/DduRKPCy5Bd/` |
 | `DgqYwEnh0Mt` | Palabra única detrás del sujeto | `subtitulo-palabra-detras` | `references/DgqYwEnh0Mt/` |
 | `DgiUvTtNNJ-` | Subtitulado luminoso de podcast | `subtitulado-luminoso` | `references/DgiUvTtNNJ-/` |
+| `x2135465401618223314` | Tipografía tecleada con matriz de puntos | `tecleo-matriz-de-puntos` | `references/x2135465401618223314/` |
 | `DS5JwJEjAAD` | Frase apilada con tipografías mezcladas | `frase-apilada-tipografias` | `references/DS5JwJEjAAD/` |
 | `DfMzGyNBdUH` | Boceto vs video final | `comparativa-boceto-final` | `references/DfMzGyNBdUH/` |
 | `De6cEBiI2rx` | Revelado por rectángulos | `transicion-rectangulos-revelado` | `references/De6cEBiI2rx/` |

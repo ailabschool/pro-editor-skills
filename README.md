@@ -69,6 +69,9 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 | B-roll y viaje | [`montaje-palabra-centrada-viaje`](skills/montaje-palabra-centrada-viaje) · [`reel-vida-vivida-montaje`](skills/reel-vida-vivida-montaje) |
 | Efectos y transiciones | [`montaje-relleno-fractal`](skills/montaje-relleno-fractal) · [`portal-iris-zoom`](skills/portal-iris-zoom) · [`ojo-pez-texto-curvo`](skills/ojo-pez-texto-curvo) · [`zoom-infinito-mosaico`](skills/zoom-infinito-mosaico) · [`transicion-rectangulos-revelado`](skills/transicion-rectangulos-revelado) · [`glitch-onirico-terminal`](skills/glitch-onirico-terminal) · [`transiciones-de-impacto`](skills/transiciones-de-impacto) · [`look-duotono-por-plano`](skills/look-duotono-por-plano) · [`camara-virtual-y-tarjetas`](skills/camara-virtual-y-tarjetas) · [`graficos-contador-marca-datos`](skills/graficos-contador-marca-datos) |
 | Formatos de reel listos | [`recomendacion-dia-n-cartel`](skills/recomendacion-dia-n-cartel) · [`reel-texto-es-la-imagen`](skills/reel-texto-es-la-imagen) · [`reel-imagen-quieta-frase`](skills/reel-imagen-quieta-frase) · [`efecto-just-start`](skills/efecto-just-start) · [`reel-ensayo-mixed-media`](skills/reel-ensayo-mixed-media) · [`reel-simbolo-match-cut`](skills/reel-simbolo-match-cut) · [`reel-ritual-comunidad`](skills/reel-ritual-comunidad) · [`reel-flat-lay-producto`](skills/reel-flat-lay-producto) · [`reel-animacion-ilustrada`](skills/reel-animacion-ilustrada) · [`comercial-deportivo-ritmo`](skills/comercial-deportivo-ritmo) |
+| Skills generales por tipo de edición (sirven con cualquier estilo) | [`transiciones-generales-por-codigo`](skills/transiciones-generales-por-codigo) (10 transiciones) · [`recetas-de-ritmo-por-edl`](skills/recetas-de-ritmo-por-edl) (ráfaga, parpadeo, contraplano, eco, cierre, un plano por frase) |
+| Pura tipografía tecleada, matriz de puntos, capturas de sitios | [`tecleo-matriz-de-puntos`](skills/tecleo-matriz-de-puntos) |
+| Look analógico sobre un video ya montado (tele de tubo, VHS, monitor ámbar, glitch en los cortes, grano, fugas de luz) | [`vhs-filtros-analogicos`](skills/vhs-filtros-analogicos) |
 | Convertir otro video de referencia en una skill nueva | [`ingenieria-inversa-video-a-skill`](skills/ingenieria-inversa-video-a-skill) |
 
 ## Qué hay
@@ -76,6 +79,9 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 | Carpeta | Para qué |
 |---|---|
 | `kit/proedit.py` | Motor: lee un EDL en JSON y escribe el MP4. Python + OpenCV + Pillow + ffmpeg. 16:9 y 9:16. |
+| `kit/ritmo.py` | Recetas de ritmo que transforman un EDL (ráfaga, parpadeo, contraplano, eco, cierre, frases). |
+| `kit/fx/tg_transiciones.py` | 10 transiciones generales (`tin.type`: `tg_iris`, `tg_fuga`, `tg_quemado`, `tg_rasgado`, `tg_mancha`, `tg_garabatos`, `tg_persiana`, `tg_radial`, `tg_tapa`, `tg_temblor`). |
+| `docs/MINA-REFERENCIAS.md` | Las 84 técnicas que había en los reels de referencia después del gancho, por tipo de edición, y cuáles ya son skill. |
 | `kit/EDL.md` | Referencia completa del EDL: planos, cámara, looks, transiciones, gráficos, subtítulo. |
 | `kit/fonts/` | Montserrat (licencia OFL incluida). |
 | `dist/*.skill` | **Skills listas para instalar**: `montaje-documental-hipercorte.skill` (editar con este montaje; trae motor, plugins, fuentes, ejemplos y referencias) , `ingenieria-inversa-video-a-skill.skill` (convertir otro video de referencia en skills) y las 11 de videos motivacionales (sin sus ejemplos). |
@@ -84,6 +90,7 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 | `skills/montaje-relleno-fractal` | Estilo «relleno fractal en máscara» (referencia DdRkI5hMu64): ojo, perfil, persona, manos, halo y caminante rellenos de texturas que cambian cada cuadro; reglas medidas, plantilla de 8 s y paleta de marca (`"paleta": true`). Plugins `kit/fx/relleno_fractal.py` y `kit/fx/texturas_fractales.py`; ejemplo en `examples/relleno_fractal/`; análisis en `references/DdRkI5hMu64/`. |
 | `skills/montaje-collage-papel` | Estilo «collage sobre papel» (referencia DfsWa0dpXb5): papel crema con motas, fotos y video en marcos que cambian por corte y escalan, subtítulo palabra por palabra, letra a mano y garabatos a 12 fps, recortes rasgados, personajes de papel, frases apiladas. Plugin `kit/fx/cp_collage_papel.py`; ejemplo `examples/collage_papel/`; análisis `references/DfsWa0dpXb5/`; instalable `dist/montaje-collage-papel.skill`. |
 | `skills/subtitulo-repartido-en-pantalla` · `skills/subtitulo-palabra-cambia-tipografia` | Subtítulo con el texto repartido en distintas partes de la pantalla y su variante con una palabra que cambia de tipografía (referencias DdNV-5dRAqI y Df_HqhsOl46). Plugin `kit/fx/sr_subtitulo_repartido.py`; ejemplo `examples/subtitulo_repartido/` en 16:9, 9:16 y 1:1; instalables en `dist/`. |
+| `skills/vhs-filtros-analogicos` | Looks analógicos sobre el video ya montado con los 69 filtros de VHS Productions (Dmitry Kurash, MIT): 10 looks de Ai Lab School, catálogo en español y script que corre el motor sin ventana (Node 22 + Chrome). |
 | `skills/pro-editor-router` | Empieza aquí: qué skill cargar según lo que se pida. |
 | `skills/ingenieria-inversa-video-a-skill` | El método para convertir un video de referencia en skills nuevas. |
 | `skills/edit-documental-hipercorte` | Estilo completo «documental de hipercorte» (referencia `DgseSddIpQy`). |
@@ -189,6 +196,14 @@ Las skills de estilo hacen la imagen. Estas cuatro cubren lo que falta antes y d
 | [`diseno-sonoro-por-cortes`](skills/diseno-sonoro-por-cortes/SKILL.md) | Sonido que sigue los cortes del EDL (tics, barridos, golpes, subidas), mezcla de voz y música a −14 LUFS; efectos sintetizados por código | `kit/sonido.py` |
 | [`revision-y-exportacion-final`](skills/revision-y-exportacion-final/SKILL.md) | Revisión del MP4 final (negro, congelado, texto en la orilla, zonas de la app, volumen, coincidencia con el EDL) y exportación para redes | `kit/revisar.py` |
 
+### Acabado analógico (opcional, entre el render y el sonido)
+
+[`vhs-filtros-analogicos`](skills/vhs-filtros-analogicos/SKILL.md) pone looks de tele de tubo, cinta VHS, monitor ámbar, trama de puntos, grano y fugas de luz sobre el MP4 ya montado, con un look por tramo y el glitch en los cortes reales. Trae 10 looks de Ai Lab School (`als-…`) y el catálogo de los 69 filtros en español. No usa `kit/proedit.py`: corre con Node 22, ffmpeg y Chrome.
+
+![Los looks de Ai Lab School](docs/galeria/vhs-filtros-analogicos-looks.jpg)
+
+Los filtros y el motor son de [VHS Productions](https://github.com/dmitrykurash/vhs-productions), de Dmitry Kurash, bajo licencia MIT; la skill lo descarga de su repositorio y no lo copia. Créditos, aviso de licencia y la nota sobre Remotion para uso de empresa: [`skills/vhs-filtros-analogicos/CREDITS.md`](skills/vhs-filtros-analogicos/CREDITS.md).
+
 El orden completo de los nueve pasos está en [`pro-editor-router`](skills/pro-editor-router/SKILL.md).
 
 ## Para que te salga igual que la referencia
@@ -217,6 +232,18 @@ python3 ../../kit/proedit.py edl_916.json --sheet hoja.jpg --every 12
 - En un EDL propio: `"w"`/`"h"` o `"formato": "16:9" | "9:16" | "1:1" | "4:5"` en la raíz. Si el EDL trae tamaños y posiciones escritos para un formato, genera el otro con `--formato` en vez de solo cambiar `w`/`h`.
 - Las skills de videos motivacionales usan sus propios scripts con el mismo `--formato`.
 - Plugins nuevos: `PE.fmt(W, H)`, `PE.corto(W, H)`, `PE.area_segura(W, H)` y `PE.fit_w(...)` (ver `kit/EDL.md`).
+
+## Skills generales: lo que los reels hacen después del gancho
+
+Los ejemplos de muchas skills cubrían solo los primeros segundos de su reel. Se revisaron completos los 24 reels de menor cobertura y salieron 84 técnicas más ([`docs/MINA-REFERENCIAS.md`](docs/MINA-REFERENCIAS.md)). En vez de una skill por técnica, se agrupan por tipo de edición en skills generales que funcionan con cualquier estilo y en los dos formatos:
+
+| Skill general | Qué trae | Estado |
+|---|---|---|
+| [`transiciones-generales-por-codigo`](skills/transiciones-generales-por-codigo) | 10 transiciones de entrada (`tin`) | hecha |
+| [`recetas-de-ritmo-por-edl`](skills/recetas-de-ritmo-por-edl) | 6 recetas que transforman el EDL | hecha |
+| interfaces y pantallas simuladas · datos sobre la imagen · texto que convive con la escena · portadas y cierres · insertos generados | 65 técnicas ya descritas y ubicadas | por construir |
+
+<img src="skills/transiciones-generales-por-codigo/formatos.jpg" width="820" alt="transiciones generales en 16:9 y 9:16">
 
 ## Paridad con el original
 

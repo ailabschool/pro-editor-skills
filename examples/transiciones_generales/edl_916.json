@@ -1,0 +1,354 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "finish": {
+  "vignette": 0.1,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "dur": 39,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 39,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_iris",
+    "frames": 5,
+    "color": "#f2c230"
+   }
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 39,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_fuga",
+    "frames": 12,
+    "color": "#ff5fa2"
+   }
+  },
+  {
+   "src": "src/risco_redwall_cielo.mp4",
+   "dur": 39,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_quemado",
+    "frames": 8,
+    "negativo": 2
+   }
+  },
+  {
+   "src": "src/canon_cielo_bruma.mp4",
+   "dur": 39,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_rasgado",
+    "frames": 18
+   }
+  },
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 39,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_mancha",
+    "frames": 20,
+    "desde": "abajo"
+   }
+  },
+  {
+   "src": "src/rio_vuelo_canon.mp4",
+   "dur": 39,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_garabatos",
+    "frames": 10
+   }
+  },
+  {
+   "src": "src/risco_redwall_sol.mp4",
+   "dur": 39,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_persiana",
+    "frames": 12
+   }
+  },
+  {
+   "src": "src/rio_rapido_detalle.mp4",
+   "dur": 39,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_radial",
+    "frames": 8
+   }
+  },
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "dur": 39,
+   "in": 2.2,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_tapa",
+    "frames": 12
+   }
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 39,
+   "in": 2.2,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_temblor",
+    "frames": 14
+   }
+  }
+ ],
+ "captions": [
+  {
+   "f": 39,
+   "w": "iris de color",
+   "new": true
+  },
+  {
+   "f": 78,
+   "w": "fuga de luz",
+   "new": true
+  },
+  {
+   "f": 117,
+   "w": "quemado + negativo",
+   "new": true
+  },
+  {
+   "f": 156,
+   "w": "papel rasgado",
+   "new": true
+  },
+  {
+   "f": 195,
+   "w": "mancha orgánica",
+   "new": true
+  },
+  {
+   "f": 234,
+   "w": "garabatos",
+   "new": true
+  },
+  {
+   "f": 273,
+   "w": "persiana de líneas",
+   "new": true
+  },
+  {
+   "f": 312,
+   "w": "explosión radial",
+   "new": true
+  },
+  {
+   "f": 351,
+   "w": "tapa de lente",
+   "new": true
+  },
+  {
+   "f": 390,
+   "w": "temblor de pantalla",
+   "new": true
+  }
+ ],
+ "gfx": []
+}

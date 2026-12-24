@@ -1,0 +1,180 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 30,
+ "finish": {
+  "vignette": 0.1,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "dur": 48,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 54,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 60,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/risco_redwall_cielo.mp4",
+   "dur": 54,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 90,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/canon_cielo_bruma.mp4",
+   "dur": 60,
+   "in": 0.3,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  }
+ ],
+ "captions": [
+  {
+   "f": 4,
+   "w": "Un",
+   "new": true
+  },
+  {
+   "f": 10,
+   "w": "montaje"
+  },
+  {
+   "f": 18,
+   "w": "base"
+  },
+  {
+   "f": 106,
+   "w": "seis",
+   "new": true
+  },
+  {
+   "f": 114,
+   "w": "planos"
+  },
+  {
+   "f": 122,
+   "w": "largos"
+  },
+  {
+   "f": 150,
+   "clear": true
+  }
+ ],
+ "gfx": []
+}
