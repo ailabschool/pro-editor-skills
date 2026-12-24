@@ -172,3 +172,40 @@ Los rótulos del HUD nunca pasan de 0.031 del ancho del marco, para que sigan al
 - El material del ejemplo es archivo en blanco y negro virado; con material moderno en color quita los `look` y deja solo `gain`.
 - La llama del calendario es dibujada por código (estilizada). El fuego real del ejemplo se usa a cuadro completo y dentro de la silueta.
 - La caja de los ojos va por coordenadas fijas; si el rostro se mueve mucho, saca la posición con MediaPipe face_landmarker y pásala por plano.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien la persona dentro del marco, sin palabras; después, la silueta sola un segundo. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Dato.** Cuenta regresiva o marca personal.
+   ```json
+   {"pieza": "dato", "dur": 48, "valor": 100, "sufijo": "", "texto": "días *seguidos*", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "edit-motivacional-hud-palabras"}
+   ```
+2. **Pregunta.** La orden, en rojo.
+   ```json
+   {"pieza": "pregunta", "dur": 42, "texto": "¿Vas a *parar*?", "piel": "edit-motivacional-hud-palabras"}
+   ```
+3. **Cierre.** Remate con el marco puesto.
+   ```json
+   {"pieza": "cierre", "dur": 54, "texto": "Sigue *corriendo*", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "edit-motivacional-hud-palabras"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "edit-motivacional-hud-palabras", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua edit-motivacional-hud-palabras
+python3 scripts/kit/bloques.py --combina edit-motivacional-hud-palabras
+```
+
+- **Pega directo con**: `montaje-relleno-fractal`, `glitch-onirico-terminal`, `ai-lab-school`, `montaje-documental-hipercorte`, `montaje-tipografia-gigante`.
+- **Con puente**: `kinetic-typography-video-ensayo`, `subtitulo-repartido-en-pantalla`, `motion-tipografia-retro-editorial`.
+- **Evita juntarla con**: `montaje-collage-papel`, `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

@@ -1,6 +1,6 @@
 ---
 name: glitch-onirico-terminal
-description: Úsala para editar por código una pieza experimental «glitch onírico con terminal»: franja apaisada sobre negro en 9:16 o a cuadro completo en 16:9, estrobo de 4 Hz de paisajes en blanco y negro quemados u oscuros con fallas digitales, columna de texto diminuto que se escribe sola, plataforma luminosa y contorno arcoíris. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código una pieza experimental «glitch onírico con terminal»: franja apaisada sobre negro en 9:16 o a cuadro completo en 16:9, estrobo de 4 Hz de paisajes en blanco y negro quemados u oscuros con fallas digitales, columna de texto diminuto que se escribe sola, plataforma luminosa y contorno arcoíris. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Glitch onírico con terminal
@@ -152,3 +152,40 @@ El estilo nació en vertical (1080×1920), pero `gt_escena` y `gt_cierre` sirven
 - No hay título en pantalla más que el del cierre; el gancho es el primer destello. Sin zooms.
 - Duración recomendada: 8–12 s de estrobo + cierre. El texto del terminal cuenta la idea (un registro de lo que la IA
   aprendió hoy); el copy del post la explica.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien pantalla negra con el cursor; después, el paisaje quieto, sin falla, dos segundos. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Definición.** Una definición escrita en la terminal.
+   ```json
+   {"pieza": "definicion", "dur": 96, "palabra": "ruido", "clase": "sustantivo", "texto": "Señal que todavía no *entiendes*.", "piel": "glitch-onirico-terminal"}
+   ```
+2. **Pregunta.** Pregunta que se teclea sola.
+   ```json
+   {"pieza": "pregunta", "dur": 48, "texto": "¿Sigues *ahí*?", "piel": "glitch-onirico-terminal"}
+   ```
+3. **Puente sin palabra.** La señal se corta y regresa en otra parte.
+   ```json
+   {"puente": "", "dur": 12, "piel": "glitch-onirico-terminal"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "glitch-onirico-terminal", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua glitch-onirico-terminal
+python3 scripts/kit/bloques.py --combina glitch-onirico-terminal
+```
+
+- **Pega directo con**: `montaje-relleno-fractal`, `edit-motivacional-hud-palabras`, `ai-lab-school`, `montaje-biografia-texto-grande`, `subtitulado-luminoso`.
+- **Con puente**: `portal-iris-zoom`, `tecleo-matriz-de-puntos`, `transicion-rectangulos-revelado`.
+- **Evita juntarla con**: `comic-edit`, `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

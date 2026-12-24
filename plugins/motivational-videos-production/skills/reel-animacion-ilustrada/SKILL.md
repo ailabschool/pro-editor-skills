@@ -1,6 +1,6 @@
 ---
 name: reel-animacion-ilustrada
-description: Úsala para producir por código un reel vertical u horizontal de animación ilustrada 2D: trazo que se dibuja, doodle con línea hirviente, personaje luminoso, boceto a óleo y texto manuscrito. Necesita Python (OpenCV, NumPy, Pillow, SciPy) y ffmpeg; trae sus fuentes y plantilla de ejemplo.
+description: "Úsala para producir por código un reel vertical u horizontal de animación ilustrada 2D: trazo que se dibuja, doodle con línea hirviente, personaje luminoso, boceto a óleo y texto manuscrito. Necesita Python (OpenCV, NumPy, Pillow, SciPy) y ffmpeg; trae sus fuentes y plantilla de ejemplo."
 ---
 
 # Reel de animación ilustrada (2D por código)

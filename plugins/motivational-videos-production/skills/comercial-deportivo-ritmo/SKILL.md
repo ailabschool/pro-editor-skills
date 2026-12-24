@@ -1,6 +1,6 @@
 ---
 name: comercial-deportivo-ritmo
-description: Úsala para editar un comercial deportivo o de gym de ritmo (10–60 s) con cualquier material y marca: cortes a una rejilla de beats o golpes, flashes, split, match cuts, diseño sonoro y tagline. Necesita Python (OpenCV, NumPy, Pillow, librosa, MediaPipe) y ffmpeg; trae sus fuentes y plantilla de ejemplo.
+description: "Úsala para editar un comercial deportivo o de gym de ritmo (10–60 s) con cualquier material y marca: cortes a una rejilla de beats o golpes, flashes, split, match cuts, diseño sonoro y tagline. Necesita Python (OpenCV, NumPy, Pillow, librosa, MediaPipe) y ffmpeg; trae sus fuentes y plantilla de ejemplo."
 ---
 
 # Comercial deportivo de ritmo

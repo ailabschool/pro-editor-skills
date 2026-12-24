@@ -148,3 +148,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
   clave en naranja, y «AI LAB SCHOOL» chico (Montserrat Bold, tracking 0.18) en y 0.90. En el copy agrega los cursos en el
   perfil y la consultoría por DM.
 - Textos propios en español de México; nunca copies la frase del reel de referencia.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien silencio o una toma muy quieta; después, otra frase, solo si cambia el lugar del bloque. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Pregunta.** La pregunta que la frase contesta.
+   ```json
+   {"pieza": "pregunta", "dur": 48, "texto": "¿Qué se *queda*?", "piel": "frase-apilada-tipografias"}
+   ```
+2. **Definición.** La palabra, definida.
+   ```json
+   {"pieza": "definicion", "dur": 89, "palabra": "oficio", "clase": "sustantivo", "texto": "Hacerlo *bien* cuando nadie está viendo.", "piel": "frase-apilada-tipografias"}
+   ```
+3. **Cierre.** Firma sobre negro.
+   ```json
+   {"pieza": "cierre", "dur": 54, "texto": "Sigue *leyendo*", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "frase-apilada-tipografias"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "frase-apilada-tipografias", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua frase-apilada-tipografias
+python3 scripts/kit/bloques.py --combina frase-apilada-tipografias
+```
+
+- **Pega directo con**: `ai-lab-school`, `montaje-biografia-texto-grande`, `subtitulado-luminoso`, `comparativa-boceto-final`, `montaje-relleno-fractal`.
+- **Con puente**: `montaje-tipografia-gigante`, `siluetas-alto-contraste`, `montaje-collage-papel`.
+- **Evita juntarla con**: `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

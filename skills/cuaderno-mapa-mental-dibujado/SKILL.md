@@ -123,3 +123,40 @@ extra y sin zooms repetidos (cada foto es fija). Cierre: «COMENTA «MAPA» Y S�
 - Las manos reales del original (gancho con lápiz girando, manos que arrugan la hoja) no se generan: usa tomas propias o de
   dominio público como `placa`, o acepta el lápiz y la bola por código.
 - El párpado por código es plano; con un clip real de un ojo abriéndose usa un plano normal del motor.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien el escritorio desde arriba; después, la mano que sigue dibujando, sin letra encima. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Definición.** Del mapa sale una definición.
+   ```json
+   {"pieza": "definicion", "dur": 96, "palabra": "criterio", "clase": "sustantivo", "texto": "Saber qué *no* hacer aunque se pueda.", "piel": "cuaderno-mapa-mental-dibujado"}
+   ```
+2. **Lista.** Las ramas del mapa, en limpio.
+   ```json
+   {"pieza": "lista", "dur": 110, "titulo": "Tres *ramas*", "puntos": ["Lo que sé", "Lo que creo", "Lo que falta"], "piel": "cuaderno-mapa-mental-dibujado"}
+   ```
+3. **Tarjeta.** La hoja pegada en el cuaderno.
+   ```json
+   {"pieza": "tarjeta", "dur": 76, "imagen": "src/tu-foto.jpg", "titulo": "Primera *hoja*", "pie": "Llena de tachones, como debe ser.", "piel": "cuaderno-mapa-mental-dibujado"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "cuaderno-mapa-mental-dibujado", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua cuaderno-mapa-mental-dibujado
+python3 scripts/kit/bloques.py --combina cuaderno-mapa-mental-dibujado
+```
+
+- **Pega directo con**: `animacion-papel-rojo-negro`, `tinta-particulas-tipografia`, `montaje-collage-papel`, `documental-filosofia-grabado`, `ensayo-visual-objetos-tipografia`.
+- **Con puente**: `comic-edit`, `montaje-documental-archivo-tipografico`, `video-ensayo-perfil-biografico`.
+- **Evita juntarla con**: `montaje-relleno-fractal`, `recomendacion-dia-n-cartel`, `glitch-onirico-terminal`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

@@ -6,38 +6,45 @@ capturas de sitios incrustadas; no hay video grabado. Se midió sobre los 1200 c
 ## Línea de tiempo (cuadros a 60 fps)
 | Cuadros | Qué pasa | Escena del plugin |
 |---|---|---|
-| 0–47 | Texto que se teclea (1 letra cada 4 cuadros) con cursor `_` sobre papel claro; del 28 al 44 los dígitos ruedan | `tm_tecleo` + `rueda` |
-| 48–95 | Palabra blanca en negrita sobre negro; cada letra en su caja inclinada sobre un arco, contornos rojos finos, curva punteada y coordenadas; desde el 88 se deshace en matriz | `tm_golpe` |
-| 96–239 | Caja de texto redondeada e inclinada en 3D; la frase se teclea mientras el fondo (captura ampliada, inclinada y fuera de foco) cambia cada 12 cuadros: 12 fondos | `tm_caja` |
-| 240–315 | Segunda frase tecleada sobre papel; destellos de matriz de 5 y 4 cuadros (246–250 y 312–315) | `tm_tecleo` + `destellos` |
-| 316–415 | ~30 tarjetas de sitios entran inclinadas con sombra, cajas guía y etiquetas, hasta tapar la frase | `tm_pila` |
-| 416–431 | Mosaico de celdas de color con arrastre lateral | `tm_pila` (`rompe`) |
-| 432–539 | Destello blanco y palabra enorme en matriz de celdas que se aleja; se dispersa hacia el 516 | `tm_palabra` |
-| 540–647 | Ráfaga radial de pixeles azul-magenta con frase blanca tecleada; se apaga a puntos sueltos | `tm_rafaga` |
-| 648–719 | La frase se atenúa; la palabra clave cae girando y desenfocada; destello 678–680; la palabra queda enorme con una caja por letra | `tm_rafaga` (`cae`) + `tm_palabra` (`cajas`) |
-| 720–815 | Texto y una sola llama en matriz | `tm_llama` |
-| 816–865 | Destello blanco, texto al centro y muchas llamas | `tm_llama` |
-| 866–961 | Anillo de puntos de luz que se dibuja (azul-violeta) y cambia a naranja-rojo | `tm_anillo` |
-| 962–1103 | Cohete pequeño de pixeles y palabra; estrellas; el humo llena el cuadro y aclara | `tm_cohete` |
-| 1104–1199 | Palabra final en negro sobre el papel con líneas de barrido | `tm_tecleo` |
+| 0–47 | Texto enorme que se teclea (1 letra cada 3–4 cuadros) con cursor `_` sobre papel claro; del 28 al 44 los dígitos ruedan de derecha a izquierda | `tm_tecleo` + `rueda` |
+| 48–95 | La misma frase en blanco sobre negro; cada letra en su caja inclinada sobre un arco que cuelga, contornos rojos finos, curva de guiones y coordenadas; desde el 88 se rompe en trama cuya celda crece de 12 a 34 px | `tm_golpe` |
+| 96–239 | Caja de texto en perspectiva, casi fija; la frase se teclea mientras el fondo (captura ampliada, inclinada y fuera de foco hacia la derecha) cambia cada 12 cuadros: 12 fondos | `tm_caja` |
+| 240–315 | Segunda frase tecleada sobre papel; destellos de trama de 5 y 4 cuadros (246–250 y 312–315) | `tm_tecleo` + `destellos` |
+| 316–415 | ~30 tarjetas de sitios caen desde la cámara (llegan grandes, translúcidas y sin foco y se asientan en 8–10 cuadros), con sombra, rectángulo guía y etiqueta, hasta llenar el cuadro | `tm_pila` |
+| 416–431 | Trama de color con franjas corridas; la celda crece de 12 a 34 px | `tm_pila` (`rompe`) |
+| 432–527 | Golpe blanco y palabra enorme: llega en trama gruesa (44 px) que se afina en 8 cuadros, queda en cuadros de 15 px y desde el 510 cada celda se encoge a su tiempo | `tm_palabra` |
+| 528–647 | Ráfaga radial en barras verticales azul-magenta con frase blanca tecleada; prende por celdas (528–541), pausa del tecleo hacia el 595, se apaga a polvo (598–606) | `tm_rafaga` |
+| 648–677 | La frase se atenúa; la última palabra se vuelve matriz, sus letras se sueltan una por una, caen girando y suben ya enormes | `tm_rafaga` (`cae`) |
+| 678–719 | Golpe blanco de 5 cuadros y la palabra con una caja por letra; se deshace desde el 708 | `tm_palabra` (`cajas`) |
+| 720–815 | El cerillo se arma de pedazos, prende en 12 cuadros y queda una sola llama; texto tecleado | `tm_llama` |
+| 816–865 | Golpe blanco (2), texto al centro y ~30 llamas en hileras con perspectiva que prenden del centro hacia afuera; golpe blanco final (2) | `tm_llama` (`campo`) |
+| 866–959 | Tubo de luz con cuentas blancas que se dibuja en 30 cuadros (azul → magenta); en el 912, golpe negativo y el tubo queda más grande, naranja y magenta | `tm_anillo` |
+| 960–1103 | Golpe negativo (2), cohete de pixeles; encendido en el 1008 con estrellas; fuego a ras de piso; nubes que suben desde el 1058 y llenan el cuadro hacia el 1092 | `tm_cohete` |
+| 1104–1199 | Palabra final en negro que llega grande y corrida, sobre las nubes que se disuelven en papel (26 cuadros) | `tm_tecleo` (`golpe`, `nubes`) |
 
 ## Medidas
-- Papel: centro BGR (216, 218, 216), esquinas ≈ 158 (viñeta 27 %). Líneas de barrido horizontales cada ≈ 9 px (0.82 % del alto). Franja roja/azul en los bordes del texto que crece hacia los lados.
-- Segunda frase: tinta de x 484 a 1465 (51 % del ancho), alto de letra ≈ 97 px (9 % del alto).
-- Palabra en matriz: caja 105–1814 × 375–704 (89 % del ancho); celdas cuadradas de 12–13 px con tres dibujos según el brillo (punto, caja, caja con cruz).
-- Llama única: x 1237–1534, todo el alto.
-- Cortes: 48, 96, luego cada 12 hasta 240; 246, 251, 312, 316, 416, 432, 540, 648, 678, 720, 816, 866, 962, 1104.
+- **Papel**: centro BGR (229, 232, 230) en el tramo 240–315 y (214, 217, 215) al inicio y al final; orilla −25 %, esquina −29 %. Líneas de barrido cada 8.95 px (0.83 % del alto), ±2.5 %.
+- **Franja de color**: el azul se escala hacia afuera y el rojo hacia adentro, con las mezclas de en medio (no son dos copias corridas). Separación en la orilla: ≈ 4 px sobre papel, ≈ 15 px en el golpe y en la caja, hasta ≈ 40 px al final de la pila.
+- **Primera frase**: alto de mayúscula 226 px (21 % del alto), 58 % del ancho. **Segunda frase**: tinta de x 484 a 1465 (51 % del ancho). **Palabra final**: 50 % del ancho.
+- **Caja de texto**: orilla izquierda en x = 0.25 W, se sale por la derecha; alto 0.32 → 0.42 H por la perspectiva; texto de ≈ 96 px.
+- **Matriz**: tres dibujos distintos. *Trama* (destellos y rompimientos): punto → equis → círculo → caja con barra → caja con equis → llena con equis oscura. *Cuadros* (palabra, llama, cohete): cuadrito que crece y al llenarse lleva equis; celda de 10–15 px. *Barras* (ráfaga y anillo): celda de 10 × 17–18 px con una barra vertical que crece.
+- **Llama única**: base en y = 0.77 H, alto 0.66 H, medio ancho ≈ 105 px; orilla naranja de 2–3 celdas, corazón crema, pie lila, mecha de 3 celdas.
+- **Tubo de luz**: elipse ondulada de 0.385 W × 0.40 H con 15 cuentas; en la segunda parte 0.435 W × 0.47 H.
+- **Cortes**: 48, 96, luego cada 12 hasta 240; 316, 416, 432, 528, 678, 720, 816, 866, 912, 960, 1104.
 
-## Paridad (qué quedó igual y qué no)
+## Paridad (comparación lado a lado, original | nuestro, en ~150 cuadros)
 | Tramo | Estado | Nota |
 |---|---|---|
-| Cortes y duraciones | IGUAL | Los 13 planos suman 1200 cuadros con los mismos cortes |
-| Tecleo, cursor, rueda de dígitos | CASI | La rueda usa fundido entre dígitos; el original deja una estela más larga |
-| Golpe de letras en cajas | CASI | Misma composición; el original mueve cada caja con más inercia |
-| Caja sobre capturas | CASI | Las capturas son sitios inventados dibujados por código; el desenfoque es gaussiano, no de lente |
-| Pila de tarjetas | CASI | Orden y densidad parecidos; las sombras del original son más suaves |
-| Palabra en matriz | CASI | Tres dibujos de celda igual que el original; la dispersión es por azar, no por física |
-| Ráfaga, caída de palabra | CASI | La caída sigue una curva fija |
-| Llamas, anillo, cohete y humo | FALTA detalle | Formas procedimentales más simples que las del original (la llama no tiene chispas, el humo es ruido) |
+| Cortes y duraciones | IGUAL | 13 planos, 1200 cuadros, los mismos cortes |
+| Papel, barrido y franja de color | IGUAL | Periodo, viñeta y sentido del espectro medidos; las vetas son ruido propio |
+| Tecleo, cursor, rueda de dígitos | IGUAL | Tamaño, recorrido y desfase; la fuente es Arimo (la del original es una grotesca comercial) |
+| Golpe de letras en cajas | IGUAL | La caja sigue a su letra con 5 cuadros de atraso; frase propia, de otro largo |
+| Caja sobre capturas | IGUAL | Misma geometría, foco de lente y sombra; los sitios son inventados |
+| Pila de tarjetas | CASI | Misma llegada, sombra, guías y rompimiento; el original repite menos sitios (≈ 30 distintos contra 16) y a ratos estira franjas dentro de una tarjeta |
+| Palabra en matriz | IGUAL | Mismos dibujos de celda y mismo cierre |
+| Ráfaga y caída de la palabra | CASI | La caída es una curva por letra, no una simulación; el original gira más las últimas letras |
+| Llamas | CASI | Forma, orilla, corazón, pie, mecha y halo iguales; la nuestra agrega unas pocas chispas (el original no tiene) |
+| Anillo de luces | IGUAL | El reparto exacto de cuentas y ondulaciones es propio |
+| Cohete, fuego y nubes | CASI | Mismo despegue, frente de nubes y salida al papel; el fuego del original tiene más huecos oscuros y sus nubes más grano fino |
 
-No se midió con HyperFrames ni lado a lado cuadro por cuadro: la tabla es revisión visual de hojas de cuadros (estimación).
+La tabla es revisión visual con recortes a tamaño real, no una métrica por pixel. No se copian texto, marcas ni capturas.

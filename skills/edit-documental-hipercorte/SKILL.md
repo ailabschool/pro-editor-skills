@@ -100,3 +100,40 @@ El estilo se midió en 16:9, pero el kit lo compone igual en vertical para Reels
 ## Lo que no se copia
 
 Personas, marcas, logotipos, textos y el material del video de referencia. Se reutiliza la gramática: ritmo, recursos, tamaños, curvas y paleta.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien una portada o un gancho de una frase; después, algo lento: cita, cabeza parlante o una toma larga. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Dato.** Deja respirar una ráfaga: una sola cifra quieta después de 15 cortes pega más que otro corte.
+   ```json
+   {"pieza": "dato", "dur": 54, "valor": 200, "sufijo": "", "texto": "planos en *cincuenta* segundos", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "montaje-documental-hipercorte"}
+   ```
+2. **Línea de tiempo.** Ubica al que mira en el tiempo antes de volver a acelerar.
+   ```json
+   {"pieza": "linea", "dur": 192, "hitos": [{"cuando": "1956", "texto": "Le ponen nombre a la *inteligencia artificial*"}, {"cuando": "1997", "texto": "Una máquina gana al campeón de ajedrez"}, {"cuando": "2022", "texto": "Cualquiera puede *platicar* con una"}], "piel": "montaje-documental-hipercorte"}
+   ```
+3. **Pregunta.** Cierra una secuencia y abre la siguiente con la pregunta que el montaje dejó en el aire.
+   ```json
+   {"pieza": "pregunta", "dur": 48, "texto": "¿Y quién *decide* ahora?", "piel": "montaje-documental-hipercorte"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "montaje-documental-hipercorte", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua edit-documental-hipercorte
+python3 scripts/kit/bloques.py --combina edit-documental-hipercorte
+```
+
+- **Pega directo con**: `montaje-tipografia-gigante`, `montaje-tarjetas-apiladas`, `siluetas-alto-contraste`, `video-ensayo-perfil-biografico`, `montaje-cabeza-parlante-cortes`.
+- **Con puente**: `montaje-biografia-texto-grande`, `siluetas-tipografia-experimental`, `motion-tipografia-retro-editorial`.
+- **Evita juntarla con**: `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

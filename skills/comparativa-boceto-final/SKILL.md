@@ -1,6 +1,6 @@
 ---
 name: comparativa-boceto-final
-description: Úsala para editar por código un reel «Boceto vs Video final»: dos tarjetas fijas sobre fondo oscuro (boceto a lápiz generado desde el plano y su versión final animada) que cambian juntas por corte seco, con etiquetas pixel, zoom-out de entrada y versión AI Lab School; en 9:16 (tarjetas verticales) o 16:9 (apaisadas). Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código un reel «Boceto vs Video final»: dos tarjetas fijas sobre fondo oscuro (boceto a lápiz generado desde el plano y su versión final animada) que cambian juntas por corte seco, con etiquetas pixel, zoom-out de entrada y versión AI Lab School; en 9:16 (tarjetas verticales) o 16:9 (apaisadas). Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Comparativa «Boceto vs Video final» (storyboard ↔ plano terminado)
@@ -159,3 +159,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
   amerita, dibuja o genera los bocetos aparte y pásalos con `boceto.src`.
 - `vuelo` es 2.5D (escala, giro y desenfoque), sin perspectiva 3D real.
 - Los encuadres que «se asientan» son cámara 2D sobre el material; el original usa una escena 3D.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien el resultado final, dos segundos, como gancho; después, el video final a cuadro completo. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Comparación.** Cuánto tomó llegar del boceto al final.
+   ```json
+   {"pieza": "comparacion", "dur": 84, "a": {"valor": 3, "sufijo": " h", "texto": "a mano"}, "b": {"valor": 20, "sufijo": " min", "texto": "por código"}, "piel": "comparativa-boceto-final"}
+   ```
+2. **Lista.** El proceso en tres pasos.
+   ```json
+   {"pieza": "lista", "dur": 110, "titulo": "Del boceto al *final*", "puntos": ["Dibuja feo", "Decide el ritmo", "Deja que renderice"], "piel": "comparativa-boceto-final"}
+   ```
+3. **Cierre.** Llamado con la caja azul.
+   ```json
+   {"pieza": "cierre", "dur": 60, "texto": "Pide la *plantilla*", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "comparativa-boceto-final"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "comparativa-boceto-final", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua comparativa-boceto-final
+python3 scripts/kit/bloques.py --combina comparativa-boceto-final
+```
+
+- **Pega directo con**: `montaje-biografia-texto-grande`, `frase-apilada-tipografias`, `subtitulo-palabra-detras`, `tecleo-matriz-de-puntos`, `ai-lab-school`.
+- **Con puente**: `subtitulo-repartido-en-pantalla`, `montaje-cabeza-parlante-cortes`, `montaje-documental-archivo-tipografico`.
+- **Evita juntarla con**: `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`, `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

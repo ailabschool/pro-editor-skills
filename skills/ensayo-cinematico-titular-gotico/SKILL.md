@@ -165,3 +165,40 @@ sobre una columna 9:16 virtual de alto 1.6·H (ancho 0.9·H) y recompone:
 - Sin zooms repetidos: los planos llevan a lo mucho un empuje lento (1.00 → 1.05); el ritmo lo dan los cortes.
 - Cierre con CTA de comentar y seguir sobre el sello: «Comenta «IA» y síguenos» (Montserrat Bold, 2 s).
 - Texto propio sobre aprender IA y miedo al cambio, sin contenido religioso ni político; material de dominio público.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien la pantalla de cinta o el plano general; después, la palabra serif sola, y negro. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Capítulo.** Capítulo con el mismo titular apilado.
+   ```json
+   {"pieza": "capitulo", "dur": 60, "numero": 1, "de": 3, "titulo": "El *miedo*", "etiqueta": "Parte", "piel": "ensayo-cinematico-titular-gotico"}
+   ```
+2. **Cita.** La cita en crema y sangre.
+   ```json
+   {"pieza": "cita", "dur": 96, "texto": "Todo lo que *evitas* te está esperando.", "autor": "Nombre", "cargo": "", "piel": "ensayo-cinematico-titular-gotico"}
+   ```
+3. **Dato.** Un dato frío entre dos escenas calientes.
+   ```json
+   {"pieza": "dato", "dur": 60, "valor": 1, "sufijo": "", "texto": "de cada diez *regresa*", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "ensayo-cinematico-titular-gotico"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "ensayo-cinematico-titular-gotico", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua ensayo-cinematico-titular-gotico
+python3 scripts/kit/bloques.py --combina ensayo-cinematico-titular-gotico
+```
+
+- **Pega directo con**: `edit-motivacional-palabra-gotica`, `montaje-documental-archivo-tipografico`, `cabeza-parlante-texto-lateral-tv`, `video-ensayo-perfil-biografico`, `montaje-documental-hipercorte`.
+- **Con puente**: `documental-filosofia-grabado`, `ojo-pez-texto-curvo`, `montaje-relleno-fractal`.
+- **Evita juntarla con**: `transicion-rectangulos-revelado`, `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

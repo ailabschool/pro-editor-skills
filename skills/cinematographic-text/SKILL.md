@@ -63,6 +63,23 @@ Opciones de `ct_texto`: `estilos` (sobrescribe por estilo: `fuente`, `acento`, `
 4. `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 80 still.png`; revisa 1 still por pieza y luego `python3 ../../kit/proedit.py edl.json out.mp4` una sola vez (≈7 cuadros/s).
 5. El fondo debe ser oscuro o saturado bajo el texto; sobre fondos claros el amarillo sigue leyendo por la sombra, el blanco no.
 
+## Pieza completa: episodio de serie (2 min y más)
+
+La referencia no es solo su gancho: dura 133.5 s y cada tramo tiene un trabajo. Esta es la estructura medida; el gancho y el subtítulo salen de esta skill y el resto de las skills generales.
+
+| Tramo | % de la pieza | Qué hace | Con qué se arma | Ritmo (planos por segundo, medido) |
+|---|---|---|---|---|
+| Gancho | 0–8 % | Texto neón grande sobre material muy cortado | las técnicas de arriba | un plano cada 0.6 s |
+| Cortinilla de serie | 8–10 % | Objeto 3D con el nombre de la serie | `pc_objeto3d` (`portadas-y-cierres`) | 1 plano de 2.4 s |
+| Promesa | 10–15 % | Un ejemplo por frase | receta `frases` (`recetas-de-ritmo-por-edl`) | un plano cada 0.9 s |
+| Cortinilla del tema | 15–18 % | El mismo objeto con el título del episodio | `pc_objeto3d` | 1 plano de 3.3 s |
+| Sinopsis | 18–46 % | Planos que ilustran cada frase; solo subtítulo chico | subtítulo de esta skill | un plano cada 0.9 s |
+| Anécdota e impacto | 46–76 % | Baja la velocidad; vuelven planos del gancho | receta `rafaga` una vez | un plano cada 1.2–1.3 s |
+| Lo que abrió | 76–86 % | Enumeración | `te_enumera` (`texto-y-escena`) | un plano cada 1 s |
+| Vínculo y remate | 86–100 % | Regresa el plano inicial y termina en un plano general sin texto | receta `cierre` | termina con 4.6 s sin corte |
+
+Entre tramos, una sola transición: `tg_fuga` de 10–12 cuadros (`transiciones-generales-por-codigo`). El subtítulo chico no cambia de estilo en toda la pieza.
+
 ## QA
 
 - Cada palabra en el cuadro previsto y ninguna se recorre al entrar la siguiente.
@@ -92,3 +109,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 - Composición: golpes, bloque y frase siguen centrados (y ≈ 0.50). El subtítulo pequeño va a y = 0.681 en 9:16 (libra el pie de Reels), a 0.855 en 16:9 y a 0.79 en 1:1. Se cambia con `"centros": {"sub": 0.8}` en el gráfico o `"y"` en la pieza.
 - Si la línea más ancha de una pieza no cabe (94 % del ancho en 9:16, área segura en los demás), la pieza entera se reduce sola; aun así parte las frases en renglones de 2–4 palabras en vertical.
 - El fondo `ct_fondo` y los planos de material se adaptan solos (recorte `cover`). Verifica con `--still` un golpe, el bloque completo, la frase más larga y un subtítulo en cada formato.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien una toma etalonada en un solo color; después, un corte a negro o a la misma toma sin texto. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Pregunta.** Una pregunta con la misma palabra encendida.
+   ```json
+   {"pieza": "pregunta", "dur": 60, "texto": "¿Qué harías con *dos horas* más?", "piel": "cinematographic-text"}
+   ```
+2. **Comparación.** Dos caminos, uno en la penumbra y otro prendido.
+   ```json
+   {"pieza": "comparacion", "dur": 84, "a": {"valor": 6, "sufijo": " h", "texto": "a mano"}, "b": {"valor": 40, "sufijo": " min", "texto": "con un agente"}, "piel": "cinematographic-text"}
+   ```
+3. **Cierre.** Cierre con el neón en la palabra que hay que comentar.
+   ```json
+   {"pieza": "cierre", "dur": 60, "texto": "Comenta *AGENTE*", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "cinematographic-text"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "cinematographic-text", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua cinematographic-text
+python3 scripts/kit/bloques.py --combina cinematographic-text
+```
+
+- **Pega directo con**: `montaje-tarjetas-apiladas`, `montaje-documental-hipercorte`, `subtitulo-repartido-en-pantalla`, `montaje-tipografia-gigante`, `montaje-documental-archivo-tipografico`.
+- **Con puente**: `montaje-relleno-fractal`, `montaje-palabra-centrada-viaje`, `subtitulado-luminoso`.
+- **Evita juntarla con**: `montaje-collage-papel`, `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

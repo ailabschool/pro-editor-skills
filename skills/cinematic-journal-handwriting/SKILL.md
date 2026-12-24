@@ -1,6 +1,6 @@
 ---
 name: cinematic-journal-handwriting
-description: Úsala para editar por código un reel tipo «diario cinematográfico» (9:16 o 16:9): etalonaje monocromo rojo-ámbar, una palabra roja en mayúsculas por golpe, frase en columna, letra manuscrita que se escribe sola, firma sobre negro, macros de hojas, látigos y fallas de color. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código un reel tipo «diario cinematográfico» (9:16 o 16:9): etalonaje monocromo rojo-ámbar, una palabra roja en mayúsculas por golpe, frase en columna, letra manuscrita que se escribe sola, firma sobre negro, macros de hojas, látigos y fallas de color. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Diario cinematográfico con letra manuscrita
@@ -118,3 +118,40 @@ El estilo se midió en vertical 9:16 (1080×1920); el plugin lo rehace en horizo
 ## Versión AI Lab School
 
 `python3 build_edl.py --ailab` cambia: palabra y etalonaje al naranja **#ff7a1a** (negro y blanco para lo demás), Montserrat en toda la sans, **título en pantalla solo en el gancho** («TU DIARIO DE IA», 80 cuadros sobre el cuaderno), y cierre manuscrito con CTA de **comentar y seguir** («comenta diario / y síguenos...»). Reglas de marca: no repitas el empuje de cámara en planos seguidos (aquí solo el cuaderno lo lleva), una idea por palabra roja, texto en español de México.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien macro de papel, pluma o ventana; después, negro con la firma. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Cita.** La entrada del diario: una frase y la palabra a mano.
+   ```json
+   {"pieza": "cita", "dur": 84, "texto": "Hoy no salió. Igual *escribí*.", "autor": "martes", "cargo": "", "piel": "cinematic-journal-handwriting"}
+   ```
+2. **Tarjeta.** Una foto entre las páginas.
+   ```json
+   {"pieza": "tarjeta", "dur": 65, "imagen": "src/tu-foto.jpg", "titulo": "El *escritorio*", "pie": "Antes de que amaneciera.", "piel": "cinematic-journal-handwriting"}
+   ```
+3. **Línea de tiempo.** Días contados, con la misma tinta roja.
+   ```json
+   {"pieza": "linea", "dur": 132, "hitos": [{"cuando": "Lunes", "texto": "Nada"}, {"cuando": "Jueves", "texto": "Una *página*"}, {"cuando": "Domingo", "texto": "Ya no paré"}], "piel": "cinematic-journal-handwriting"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "cinematic-journal-handwriting", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua cinematic-journal-handwriting
+python3 scripts/kit/bloques.py --combina cinematic-journal-handwriting
+```
+
+- **Pega directo con**: `montaje-cabeza-parlante-cortes`, `cabeza-parlante-texto-lateral-tv`, `montaje-documental-hipercorte`, `subtitulo-repartido-en-pantalla`, `montaje-documental-archivo-tipografico`.
+- **Con puente**: `montaje-biografia-texto-grande`, `comparativa-boceto-final`, `documental-filosofia-grabado`.
+- **Evita juntarla con**: `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

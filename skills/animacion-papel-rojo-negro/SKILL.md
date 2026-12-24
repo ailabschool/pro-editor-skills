@@ -1,6 +1,6 @@
 ---
 name: animacion-papel-rojo-negro
-description: Úsala para animar por código un explicativo dibujado sobre papel arrugado en solo rojo y negro: líneas de pincel que se trazan solas, letra a mano en stop-motion, columna de texto apilado, recortes negros animados por pasos, rojo pleno, tiza sobre negro y luz que se mueve sobre el papel; en 4:3, 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para animar por código un explicativo dibujado sobre papel arrugado en solo rojo y negro: líneas de pincel que se trazan solas, letra a mano en stop-motion, columna de texto apilado, recortes negros animados por pasos, rojo pleno, tiza sobre negro y luz que se mueve sobre el papel; en 4:3, 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Animación «papel rojo y negro»
@@ -111,3 +111,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 - **16:9**: no se cambia nada del EDL 4:3; quedan 240 px de papel libre a cada lado y los títulos con `ancho` 0.96 ocupan 72 % del ancho.
 - **9:16, lo que sí se rehace** (ramas `V` de `build_edl.py`): la retícula se redibuja como `poli` con líneas de −1.1 a +1.35 (llegan arriba y abajo del cuadro) y la columna crece (`size` 0.182, `pitch` 0.172, x 0.475) a la derecha de la línea vertical; el recorte negro sube a `s` 0.8 / 0.66; la frase larga sobre el patrón va en dos renglones (`ancho` 0.86, y 0.44 y 0.56) con `hueco_alto` 0.15; las palabras rojas chicas se meten a x 0.20 y 0.775.
 - En 9:16 una etiqueta de `size` 0.03 mide 24 px de alto: no bajes de 0.03 (0.038 en tablas).
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien una pregunta dicha en voz alta; después, tinta, collage o cuaderno: siguen siendo papel. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Lista.** Los pasos escritos con el mismo plumón.
+   ```json
+   {"pieza": "lista", "dur": 110, "titulo": "Cómo se *hace*", "puntos": ["Dibuja el problema", "Tacha lo que sobra", "Prueba lo que queda"], "piel": "animacion-papel-rojo-negro"}
+   ```
+2. **Barras.** Barras pintadas a mano, para que el dato no rompa el dibujo.
+   ```json
+   {"pieza": "barras", "dur": 84, "titulo": "Dónde se va *el día*", "items": [{"texto": "Correo", "valor": 4, "sufijo": " h", "clave": true}, {"texto": "Juntas", "valor": 3, "sufijo": " h"}, {"texto": "Trabajo real", "valor": 1, "sufijo": " h"}], "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "animacion-papel-rojo-negro"}
+   ```
+3. **Puente «entonces».** La mancha de tinta cambia de hoja.
+   ```json
+   {"puente": "entonces", "dur": 18, "piel": "animacion-papel-rojo-negro"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "animacion-papel-rojo-negro", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua animacion-papel-rojo-negro
+python3 scripts/kit/bloques.py --combina animacion-papel-rojo-negro
+```
+
+- **Pega directo con**: `cuaderno-mapa-mental-dibujado`, `tinta-particulas-tipografia`, `comic-edit`, `montaje-collage-papel`, `documental-filosofia-grabado`.
+- **Con puente**: `montaje-documental-archivo-tipografico`, `video-ensayo-perfil-biografico`, `frase-apilada-tipografias`.
+- **Evita juntarla con**: `comparativa-boceto-final`, `montaje-relleno-fractal`, `glitch-onirico-terminal`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

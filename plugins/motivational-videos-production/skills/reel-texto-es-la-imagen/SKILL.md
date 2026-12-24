@@ -1,6 +1,6 @@
 ---
 name: reel-texto-es-la-imagen
-description: Úsala para producir reels verticales u horizontales donde la frase es la imagen: serif sobre pared de color, texto escalonado, palabra por palabra con voz, palabra clave que cambia de fuente, collage 3x3 o díptico. Necesita Python (OpenCV, NumPy, Pillow) y ffmpeg; trae sus fuentes y plantilla de ejemplo.
+description: "Úsala para producir reels verticales u horizontales donde la frase es la imagen: serif sobre pared de color, texto escalonado, palabra por palabra con voz, palabra clave que cambia de fuente, collage 3x3 o díptico. Necesita Python (OpenCV, NumPy, Pillow) y ffmpeg; trae sus fuentes y plantilla de ejemplo."
 ---
 
 # Reel «el texto es la imagen» (frase editorial)

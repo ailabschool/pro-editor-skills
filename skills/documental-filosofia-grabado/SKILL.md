@@ -140,3 +140,40 @@ El título nunca pasa del ancho del cuadro y el subtítulo y los rótulos del lo
 - Subtítulo en y 0.72, dentro de la zona segura.
 - Cierre con la marca «AI LAB SCHOOL» y la llamada «Comenta IDEA y síguenos»; cambia la palabra clave por la del video.
 - Tema del texto: IA y aprendizaje, en español de México.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien un grabado completo, quieto; después, escultura o ruina en video. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Definición.** El concepto, como entrada de diccionario.
+   ```json
+   {"pieza": "definicion", "dur": 96, "palabra": "areté", "clase": "sustantivo, griego", "texto": "Ser *excelente* en lo que te toca ser.", "piel": "documental-filosofia-grabado"}
+   ```
+2. **Línea de tiempo.** La línea de los que lo pensaron.
+   ```json
+   {"pieza": "linea", "dur": 155, "hitos": [{"cuando": "399 a.C.", "texto": "Sócrates elige *quedarse*"}, {"cuando": "62", "texto": "Séneca se retira a *escribir*"}, {"cuando": "180", "texto": "Muere Marco Aurelio; queda su *cuaderno*"}], "piel": "documental-filosofia-grabado"}
+   ```
+3. **Cita.** La frase, dentro del marco dorado.
+   ```json
+   {"pieza": "cita", "dur": 96, "texto": "Primero *piensa*. Luego habla menos.", "autor": "Nombre del filósofo", "cargo": "obra", "piel": "documental-filosofia-grabado"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "documental-filosofia-grabado", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua documental-filosofia-grabado
+python3 scripts/kit/bloques.py --combina documental-filosofia-grabado
+```
+
+- **Pega directo con**: `subtitulo-repartido-en-pantalla`, `montaje-tarjetas-apiladas`, `cinematographic-text`, `frase-apilada-tipografias`, `montaje-documental-archivo-tipografico`.
+- **Con puente**: `montaje-cabeza-parlante-cortes`, `montaje-biografia-texto-grande`, `kinetic-typography-video-ensayo`.
+- **Evita juntarla con**: `tecleo-matriz-de-puntos`, `glitch-onirico-terminal`, `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

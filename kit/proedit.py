@@ -228,7 +228,16 @@ def faltantes(edl, base):
     out = []
     def rec(o):
         if isinstance(o, dict):
-            for v in o.values(): rec(v)
+            if o.get("scene") == "bl_anidado" and isinstance(o.get("edl"), str):     # bloque de otra skill: también se revisa su material
+                p = os.path.normpath(o["edl"] if os.path.isabs(o["edl"]) else os.path.join(base, o["edl"]))
+                if not os.path.exists(p):
+                    out.append(p)
+                else:
+                    with open(p, encoding="utf-8") as fh:
+                        out.extend(x for x in faltantes(json.load(fh), os.path.dirname(p)) if x not in out)
+            for k, v in o.items():
+                if not (k == "archivo" and str(o.get("scene", "")).startswith("is_")):     # ahí es un nombre que se lee en pantalla
+                    rec(v)
         elif isinstance(o, list):
             for v in o: rec(v)
         elif isinstance(o, str) and o.lower().endswith(_EXT_MEDIA) and len(o) < 300 and "\n" not in o:

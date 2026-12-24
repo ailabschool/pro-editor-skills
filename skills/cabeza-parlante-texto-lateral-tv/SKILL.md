@@ -161,3 +161,40 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 - El cuarto de la TV es ilustración plana por código (el original parece foto o render 3D): CASI en paridad.
 - El contenido de la TV son clips posterizados a 4 colores, no animación dibujada.
 - El recorte depende de MediaPipe: con fondos del mismo tono que la ropa puede comerse un hombro.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien la idea dicha a cámara; después, la persona en otra posición del cuadro. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Cita.** La frase del autor que estás explicando.
+   ```json
+   {"pieza": "cita", "dur": 96, "texto": "El hábito no se *decide*. Se repite.", "autor": "Autor citado", "cargo": "libro, año", "piel": "cabeza-parlante-texto-lateral-tv"}
+   ```
+2. **Capítulo.** Las partes del ensayo.
+   ```json
+   {"pieza": "capitulo", "dur": 54, "numero": 2, "de": 4, "titulo": "La *práctica*", "etiqueta": "Parte", "piel": "cabeza-parlante-texto-lateral-tv"}
+   ```
+3. **Barras.** La evidencia: barras sobre el mismo estudio oscuro.
+   ```json
+   {"pieza": "barras", "dur": 84, "titulo": "Qué lo hace *durar*", "items": [{"texto": "Repetir", "valor": 58, "sufijo": " %", "clave": true}, {"texto": "Ganas", "valor": 24, "sufijo": " %"}, {"texto": "Talento", "valor": 18, "sufijo": " %"}], "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "cabeza-parlante-texto-lateral-tv"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "cabeza-parlante-texto-lateral-tv", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua cabeza-parlante-texto-lateral-tv
+python3 scripts/kit/bloques.py --combina cabeza-parlante-texto-lateral-tv
+```
+
+- **Pega directo con**: `montaje-cabeza-parlante-cortes`, `montaje-documental-archivo-tipografico`, `cinematic-journal-handwriting`, `video-ensayo-perfil-biografico`, `montaje-documental-hipercorte`.
+- **Con puente**: `montaje-biografia-texto-grande`, `motion-tipografia-retro-editorial`, `comparativa-boceto-final`.
+- **Evita juntarla con**: `comic-edit`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

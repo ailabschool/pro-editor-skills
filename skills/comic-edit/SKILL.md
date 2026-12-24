@@ -242,3 +242,40 @@ Reglas que funcionaron en ALS-CE02:
    siempre entre el 15 % y el 86 % del alto. Montserrat Black / BlackItalic / ExtraBold; Bangers solo en la onomatopeya.
 5. **Un solo impacto.** El único golpe con sacudida y destello es el KAPOW; la música debe girar justo ahí (en `mezcla.py`
    se busca el giro de la cama y se alinea con el cuadro `impacto`).
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien el plano real antes de volverse cómic; después, una viñeta quieta: tres golpes seguidos cansan. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Comparación.** El marcador del pleito.
+   ```json
+   {"pieza": "comparacion", "dur": 72, "a": {"valor": 3, "sufijo": "", "texto": "intentos"}, "b": {"valor": 1, "sufijo": "", "texto": "victoria"}, "piel": "comic-edit"}
+   ```
+2. **Capítulo.** Separador de viñeta.
+   ```json
+   {"pieza": "capitulo", "dur": 48, "numero": 2, "de": 3, "titulo": "El *contraataque*", "etiqueta": "Capítulo", "piel": "comic-edit"}
+   ```
+3. **Cierre.** Globo final con el llamado.
+   ```json
+   {"pieza": "cierre", "dur": 54, "texto": "¡Comenta *YA*!", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "comic-edit"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "comic-edit", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua comic-edit
+python3 scripts/kit/bloques.py --combina comic-edit
+```
+
+- **Pega directo con**: `animacion-papel-rojo-negro`, `ensayo-visual-objetos-tipografia`, `montaje-collage-papel`.
+- **Con puente**: `cuaderno-mapa-mental-dibujado`, `tinta-particulas-tipografia`, `kinetic-typography-video-ensayo`.
+- **Evita juntarla con**: `comparativa-boceto-final`, `subtitulo-palabra-detras`, `glitch-onirico-terminal`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

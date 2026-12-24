@@ -1,6 +1,6 @@
 ---
 name: cinematic-text-behind-character
-description: Úsala para editar por código un «character edit» cinematográfico: frase enorme en serif condensada o sans negrita colocada DETRÁS de la persona (recorte con MediaPipe), que entra parpadeando de blanco a rojo, con subtítulo caligráfico, plano oscuro y cierre en negro con marca; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código un «character edit» cinematográfico: frase enorme en serif condensada o sans negrita colocada DETRÁS de la persona (recorte con MediaPipe), que entra parpadeando de blanco a rojo, con subtítulo caligráfico, plano oscuro y cierre en negro con marca; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Texto cinematográfico detrás del personaje
@@ -135,3 +135,40 @@ Los dos ejemplos existen en ambos formatos (el EDL lleva `"w"`/`"h"`; `caja`, `x
 - **AI Lab School 16:9**: palabra Montserrat Black naranja en caja [.19, .09, .81, .40] con `ajuste: "ancho"`, subtítulo `alto` .089, cierre `alto` .053 / .025.
 - Para pasar medidas de un formato al otro: alturas × 1080/1920 (0.5625) al ir a vertical, × 1.78 al ir a horizontal. Si un subtítulo, la marca o el cierre no caben a lo ancho, el plugin los reduce hasta que quepan; sin `caja`, la frase usa una por formato (`caja_defecto`).
 - `plate_cam` cambia con el formato: en vertical el recorte del material es mucho más cerrado; mueve `x` hasta que la cabeza tape parte de la frase sin esconder un renglón entero.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien un plano cerrado oscuro, sin texto; después, el mismo personaje en otra escala, sin palabra detrás. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Cita.** Quién es: nombre, frase y nada más.
+   ```json
+   {"pieza": "cita", "dur": 93, "texto": "Nadie me vio *entrenar*. Todos me vieron ganar.", "autor": "El personaje", "cargo": "", "piel": "cinematic-text-behind-character"}
+   ```
+2. **Dato.** El número que lo define, con la misma letra roja.
+   ```json
+   {"pieza": "dato", "dur": 60, "valor": 10000, "sufijo": "", "texto": " horas *en silencio*", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "cinematic-text-behind-character"}
+   ```
+3. **Puente «hasta que».** Pasa a la siguiente escena por negro, con una palabra.
+   ```json
+   {"puente": "hasta que", "dur": 18, "piel": "cinematic-text-behind-character"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "cinematic-text-behind-character", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua cinematic-text-behind-character
+python3 scripts/kit/bloques.py --combina cinematic-text-behind-character
+```
+
+- **Pega directo con**: `montaje-documental-hipercorte`, `montaje-tipografia-gigante`, `montaje-cabeza-parlante-cortes`, `montaje-documental-archivo-tipografico`, `siluetas-alto-contraste`.
+- **Con puente**: `ai-lab-school`, `montaje-relleno-fractal`, `subtitulado-luminoso`.
+- **Evita juntarla con**: `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`, `tecleo-matriz-de-puntos`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

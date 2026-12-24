@@ -1,6 +1,6 @@
 ---
 name: escenas-hipercorte-catalogo
-description: Úsala cuando haya que armar o rehacer una escena concreta del estilo documental de hipercorte (campo 3D de fórmulas, tarjeta CRT, zambullida con contador, tarjetas sobre túnel, split-flap, marca con puntos, símbolo que gira, pantalla virtual 3D, muro de tarjetas, muro duotono con recortes, match cut de círculos, tarjeta con esquinas, HUD, tablero, cierre de marca): dice qué función del kit la reproduce, cómo se llama en el EDL y qué tan igual quedó al original; todas componen en 16:9 y 9:16.
+description: "Úsala cuando haya que armar o rehacer una escena concreta del estilo documental de hipercorte (campo 3D de fórmulas, tarjeta CRT, zambullida con contador, tarjetas sobre túnel, split-flap, marca con puntos, símbolo que gira, pantalla virtual 3D, muro de tarjetas, muro duotono con recortes, match cut de círculos, tarjeta con esquinas, HUD, tablero, cierre de marca): dice qué función del kit la reproduce, cómo se llama en el EDL y qué tan igual quedó al original; todas componen en 16:9 y 9:16."
 ---
 
 # Catálogo de escenas del documental de hipercorte

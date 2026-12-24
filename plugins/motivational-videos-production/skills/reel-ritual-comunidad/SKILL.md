@@ -1,6 +1,6 @@
 ---
 name: reel-ritual-comunidad
-description: Úsala para diseñar y producir la pieza recurrente que una comunidad espera cada semana: figura de palabras en nebulosa, tarjetita del día, ritual guiado o POV de clase especial. Necesita Python (OpenCV, NumPy, Pillow, SciPy) y ffmpeg; trae sus fuentes y plantilla de ejemplo.
+description: "Úsala para diseñar y producir la pieza recurrente que una comunidad espera cada semana: figura de palabras en nebulosa, tarjetita del día, ritual guiado o POV de clase especial. Necesita Python (OpenCV, NumPy, Pillow, SciPy) y ffmpeg; trae sus fuentes y plantilla de ejemplo."
 ---
 
 # Reel de ritual de comunidad (pieza recurrente, cósmica y poética)

@@ -150,3 +150,40 @@ El estilo se midió en vertical (1080×1920) y ese camino no cambia. Para horizo
 - Sin zooms repetidos: los planos llevan a lo mucho un empuje lento de 1.00 → 1.05; el ritmo lo dan los cortes.
 - Cierre: 3 renglones góticos + CTA en Montserrat a y 0.66: «Comenta «IA» y síguenos para más» (comentar y seguir).
 - Texto motivacional sobre aprender IA, sin contenido religioso ni político; material de dominio público.
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien planos oscuros de medio segundo; después, un plano largo a contraluz, sin texto. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Pregunta.** La pregunta que incomoda, con la palabra gótica.
+   ```json
+   {"pieza": "pregunta", "dur": 54, "texto": "¿A qué le tienes *miedo*?", "piel": "edit-motivacional-palabra-gotica"}
+   ```
+2. **Lista.** Las reglas, una por golpe.
+   ```json
+   {"pieza": "lista", "dur": 110, "titulo": "Sin *excusas*", "puntos": ["Levántate", "Hazlo mal", "Vuelve mañana"], "piel": "edit-motivacional-palabra-gotica"}
+   ```
+3. **Cierre.** Frase final y fuga de luz.
+   ```json
+   {"pieza": "cierre", "dur": 54, "texto": "Empieza *hoy*", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "edit-motivacional-palabra-gotica"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "edit-motivacional-palabra-gotica", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua edit-motivacional-palabra-gotica
+python3 scripts/kit/bloques.py --combina edit-motivacional-palabra-gotica
+```
+
+- **Pega directo con**: `ensayo-cinematico-titular-gotico`, `montaje-documental-hipercorte`, `montaje-tipografia-gigante`, `montaje-tarjetas-apiladas`, `cinematographic-text`.
+- **Con puente**: `siluetas-tipografia-experimental`, `ai-lab-school`, `montaje-palabra-centrada-viaje`.
+- **Evita juntarla con**: `comic-edit`, `animacion-papel-rojo-negro`, `cuaderno-mapa-mental-dibujado`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.

@@ -133,3 +133,40 @@ El original es 1348×1080 (5:4). Las mismas escenas sirven a 1920×1080 y 1080×
 
 `proedit.py` deja un tinte verde de 2–4 niveles en el negro `#101010` al codificar. Para la entrega usa
 `python3 scripts/render_exacto.py scripts/examples/objetos_tipo/edl.json salida.mp4` (misma imagen, conversión de color exacta, bt709).
+
+## Piezas que embonan
+
+![Piezas de apoyo con esta misma piel, en 16:9 y 9:16](embona.jpg)
+
+Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va bien el objeto solo sobre gris; después, el objeto en uso, en la mano de alguien. Estas 3 piezas salen ya con su fondo, letra, color y movimiento:
+
+1. **Lista.** El objeto explicado en tres puntos.
+   ```json
+   {"pieza": "lista", "dur": 110, "titulo": "Lo que trae *dentro*", "puntos": ["Un rollo", "Una promesa", "Tu paciencia"], "piel": "ensayo-visual-objetos-tipografia"}
+   ```
+2. **Tarjeta.** La foto que tomó, en marco instantáneo.
+   ```json
+   {"pieza": "tarjeta", "dur": 60, "imagen": "src/tu-foto.jpg", "titulo": "Salió *movida*", "pie": "Y por eso se quedó.", "piel": "ensayo-visual-objetos-tipografia"}
+   ```
+3. **Dato.** Una pausa con puro número.
+   ```json
+   {"pieza": "dato", "dur": 48, "valor": 24, "sufijo": "", "texto": "fotos, *ni una más*", "fuente": "Dato de ejemplo: pon el tuyo y su fuente", "piel": "ensayo-visual-objetos-tipografia"}
+   ```
+
+Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
+
+```json
+{"piel": "ensayo-visual-objetos-tipografia", "fps": 24, "bloques": [{"edl": "scripts/examples/…/edl_169.json", "de": 0, "a": 96}, {"pieza": "…", "dur": 60}, {"src": "tu-toma.mp4", "dur": 72}]}
+```
+
+```bash
+python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render
+python3 scripts/kit/bloques.py --continua ensayo-visual-objetos-tipografia
+python3 scripts/kit/bloques.py --combina ensayo-visual-objetos-tipografia
+```
+
+- **Pega directo con**: `kinetic-typography-video-ensayo`, `ai-lab-school`, `subtitulado-luminoso`, `montaje-collage-papel`, `tecleo-matriz-de-puntos`.
+- **Con puente**: `recomendacion-dia-n-cartel`, `montaje-cabeza-parlante-cortes`, `montaje-documental-archivo-tipografico`.
+- **Evita juntarla con**: `edit-motivacional-palabra-gotica`.
+
+Más sobre esto en `montaje-por-bloques`, `que-estilos-combinan` y `como-encajar-bloques`.
