@@ -102,3 +102,20 @@ Catálogo de escenas existentes: `skills/escenas-hipercorte-catalogo`.
 | `tin.slide` + `window` | plano | Ahora se desliza la ventana completa, no la imagen dentro de ella |
 | `"skip": N` | plano | Salta los primeros N cuadros del plano (al empalmar tramos que comparten un cuadro) |
 | `PROEDIT_MEDIA` | variable de entorno | Carpeta del material en tu máquina; reescribe las rutas `/home/claude/demo/src/...` de los ejemplos |
+
+## Bloques (`kit/bloques.py` y `kit/fx/bl_bloques.py`)
+Un `montaje.json` (lista de bloques) se convierte en EDL con `python3 kit/bloques.py montaje.json --formato 16:9|9:16|1:1|4:5`. También puedes escribir las piezas a mano en un EDL:
+
+| Escena | Claves |
+|---|---|
+| `bl_dato` | `valor`, `desde`, `decimales`, `prefijo`, `sufijo`, `texto`, `etiqueta`, `fuente`, `grafica` (`barra`, `anillo`, `puntos`), `de` |
+| `bl_comparacion` | `a`, `b` {`valor`, `prefijo`, `sufijo`, `texto`}, `cuando`, `modo` (`mitades`, `barras`), `titulo` |
+| `bl_barras` · `bl_linea` | `titulo`, `items` [{`texto`, `valor`, `sufijo`, `clave`}] · `hitos` [{`cuando`, `texto`}] |
+| `bl_cita` · `bl_pregunta` | `texto`, `autor`, `cargo`, `retrato` · `texto`, `respuesta`, `cuando` |
+| `bl_lista` · `bl_definicion` · `bl_capitulo` | `titulo`, `puntos` · `palabra`, `clase`, `texto`, `nota` · `numero`, `de`, `titulo`, `etiqueta` |
+| `bl_tarjeta` · `bl_cierre` | `imagen`, `titulo`, `pie`, `lado` · `texto`, `marca`, `cuenta`, `logo` |
+| `bl_puente` | `texto`, `forma` (`barras`, `circulo`, `rasgado`, `tinta`, `ventanas`, `disolver`), `color`; con `"clean": true` |
+| `bl_anidado` | `edl`, `de`, `a`, `velocidad`: el EDL de otra skill como un solo plano; con `"clean": true` |
+| `gfx` `bl_rotulo` · `bl_ficha` | `nombre`, `cargo`, `lado` · `valor`, `sufijo`, `texto`, `esquina` |
+
+Todas piden `"piel"` (nombre en `kit/pieles.json`, o `{"como": "...", "acento": "#..."}`); o pon `"piel_edl"` una vez arriba en el EDL. Aceptan `"toma"` (tu video de fondo), `"golpes"` (cuadros de entrada) y `"acabado": true` con `"clean": true` para usar el acabado de la piel. En los textos, `*palabra*` es énfasis y `|` salto de renglón.

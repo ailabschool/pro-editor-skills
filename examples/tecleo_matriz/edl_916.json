@@ -14,56 +14,58 @@
   {
    "scene": "tm_tecleo",
    "dur": 48,
-   "texto": "Son las 2:59",
-   "cada": 2,
+   "texto": "Idea 199",
+   "cada": 3,
    "cursor": "_",
-   "tam": 0.1,
+   "tam": 0.235,
+   "deriva": 0.045,
+   "renglones": 1,
    "rueda": {
-    "en": 26,
-    "a": "Son las 3:00",
-    "paso": 4,
-    "dur": 10
+    "en": 27,
+    "a": "Idea 200",
+    "paso": 3,
+    "dur": 13
    }
   },
   {
    "scene": "tm_golpe",
    "dur": 48,
-   "texto": "IDEA",
-   "alto": 0.4,
-   "curva": 0.1,
-   "giro": 15,
+   "texto": "IDEA 200",
+   "alto": 0.44,
+   "curva": 0.13,
+   "giro": 18,
    "sale": 8
   },
   {
    "scene": "tm_caja",
    "dur": 144,
-   "texto": "hazme la página de mi taller",
+   "texto": "Hazme una página web.",
    "cada": 4,
-   "inicio": 4,
+   "inicio": 0,
+   "tam": 0.112,
    "fondos": [
-    "src/sitios/00.jpg",
-    "src/sitios/01.jpg",
-    "src/sitios/02.jpg",
-    "src/sitios/03.jpg",
-    "src/sitios/04.jpg",
-    "src/sitios/05.jpg",
-    "src/sitios/06.jpg",
-    "src/sitios/07.jpg",
-    "src/sitios/08.jpg",
-    "src/sitios/09.jpg",
-    "src/sitios/10.jpg",
-    "src/sitios/11.jpg"
+    "src/sitios/00_v.jpg",
+    "src/sitios/01_v.jpg",
+    "src/sitios/02_v.jpg",
+    "src/sitios/03_v.jpg",
+    "src/sitios/04_v.jpg",
+    "src/sitios/06_v.jpg",
+    "src/sitios/11_v.jpg",
+    "src/sitios/09_v.jpg",
+    "src/sitios/08_v.jpg",
+    "src/sitios/13_v.jpg",
+    "src/sitios/10_v.jpg",
+    "src/sitios/15_v.jpg"
    ],
    "cada_fondo": 12
   },
   {
    "scene": "tm_tecleo",
    "dur": 76,
-   "texto": "Y la IA te entrega una.",
-   "cada": 2,
-   "inicio": 8,
+   "texto": "Y te entrega treinta.",
+   "cada": 2.6,
    "cursor": "|",
-   "tam": 0.092,
+   "tam": 0.125,
    "destellos": [
     [
      6,
@@ -78,197 +80,148 @@
   {
    "scene": "tm_pila",
    "dur": 116,
-   "texto": "Y la IA te entrega una.",
-   "tam": 0.092,
+   "texto": "Y te entrega treinta.",
+   "tam": 0.125,
    "tarjetas": [
-    "src/sitios/00.jpg",
-    "src/sitios/01.jpg",
-    "src/sitios/02.jpg",
-    "src/sitios/03.jpg",
-    "src/sitios/04.jpg",
-    "src/sitios/05.jpg",
-    "src/sitios/06.jpg",
     "src/sitios/07.jpg",
-    "src/sitios/08.jpg",
+    "src/sitios/11_v.jpg",
+    "src/sitios/00.jpg",
+    "src/sitios/14.jpg",
+    "src/sitios/08_v.jpg",
+    "src/sitios/15.jpg",
     "src/sitios/09.jpg",
+    "src/sitios/06_v.jpg",
     "src/sitios/10.jpg",
-    "src/sitios/11.jpg",
     "src/sitios/12.jpg",
-    "src/sitios/13.jpg"
+    "src/sitios/03_v.jpg",
+    "src/sitios/01.jpg",
+    "src/sitios/05.jpg",
+    "src/sitios/02_v.jpg",
+    "src/sitios/13.jpg",
+    "src/sitios/04.jpg"
    ],
-   "cuantas": 30,
+   "cuantas": 32,
    "rompe": 16
   },
   {
    "scene": "tm_palabra",
-   "dur": 108,
+   "dur": 96,
    "texto": "RUIDO",
-   "alto": 0.36,
-   "desde": 5.0,
-   "entra": 14,
+   "alto": 0.52,
+   "desde": 4.6,
+   "entra": 12,
    "destello": 3,
-   "sale": 24
+   "sale": 18
   },
   {
    "scene": "tm_rafaga",
-   "dur": 138,
-   "texto": "Lo que falta es criterio",
-   "cada": 2,
-   "inicio": 6,
-   "tam": 0.07,
-   "colores": [
-    "#2a39ff",
-    "#b01cd6",
-    "#ff2bb0",
-    "#3d6bff"
+   "dur": 150,
+   "texto": "Lo que falta es criterio.",
+   "cada": 3.2,
+   "pausas": [
+    [
+     16,
+     14
+    ]
    ],
-   "sube": 10,
+   "tam": 0.112,
+   "colores": [
+    "#1f3fe0",
+    "#5a2be0",
+    "#c427c8",
+    "#ff2f86"
+   ],
+   "sube": 13,
    "baja": [
-    70,
-    100
+    68,
+    78
    ],
    "cae": {
-    "desde": 108,
-    "dur": 30,
-    "palabra": "criterio",
-    "alto": 0.3,
-    "separa": 0.12
+    "desde": 120,
+    "dur": 24,
+    "palabra": "criterio.",
+    "alto": 0.34,
+    "separa": 0.1
    }
   },
   {
    "scene": "tm_palabra",
    "dur": 42,
-   "texto": "criterio",
-   "alto": 0.3,
-   "separa": 0.12,
+   "texto": "criterio.",
+   "alto": 0.34,
+   "separa": 0.1,
    "desde": 1.0,
    "entra": 1,
-   "destello": 3,
+   "destello": 5,
    "cajas": true,
-   "sale": 10
+   "sale": 12,
+   "celda": 0.0102,
+   "deriva": 0.01
   },
   {
    "scene": "tm_llama",
    "dur": 96,
-   "texto": "Una sola idea",
-   "listo": true,
-   "tam": 0.1,
+   "texto": "Una idea",
+   "cada": 2.4,
+   "inicio": 4,
+   "tam": 0.15,
    "pos": [
     0.5,
-    0.3
+    0.2
    ],
    "llamas": [
     {
      "x": 0.5,
-     "y": 0.86,
-     "alto": 0.46,
-     "ancho": 0.085,
-     "en": 4
+     "y": 0.8,
+     "alto": 0.8,
+     "ancho": 0.15,
+     "en": 3
     }
    ]
   },
   {
    "scene": "tm_llama",
    "dur": 50,
-   "texto": "bien cuidada prende",
+   "texto": "bien cuidada",
    "listo": true,
-   "tam": 0.085,
-   "destello": 3,
-   "llamas": [
-    {
-     "x": 0.08,
-     "y": 1.0,
-     "alto": 0.7,
-     "ancho": 0.07,
-     "en": 0,
-     "crece": 10,
-     "mecha": false
-    },
-    {
-     "x": 0.22,
-     "y": 1.0,
-     "alto": 0.9,
-     "ancho": 0.07,
-     "en": 3,
-     "crece": 10,
-     "mecha": false
-    },
-    {
-     "x": 0.37,
-     "y": 1.0,
-     "alto": 0.62,
-     "ancho": 0.07,
-     "en": 1,
-     "crece": 10,
-     "mecha": false
-    },
-    {
-     "x": 0.52,
-     "y": 1.0,
-     "alto": 0.95,
-     "ancho": 0.07,
-     "en": 5,
-     "crece": 10,
-     "mecha": false
-    },
-    {
-     "x": 0.66,
-     "y": 1.0,
-     "alto": 0.7,
-     "ancho": 0.07,
-     "en": 2,
-     "crece": 10,
-     "mecha": false
-    },
-    {
-     "x": 0.8,
-     "y": 1.0,
-     "alto": 0.88,
-     "ancho": 0.07,
-     "en": 4,
-     "crece": 10,
-     "mecha": false
-    },
-    {
-     "x": 0.93,
-     "y": 1.0,
-     "alto": 0.66,
-     "ancho": 0.07,
-     "en": 1,
-     "crece": 10,
-     "mecha": false
-    }
-   ]
+   "tam": 0.15,
+   "destello": 2,
+   "destello_fin": 2,
+   "campo": {
+    "cuantas": 38
+   }
   },
   {
    "scene": "tm_anillo",
-   "dur": 96,
+   "dur": 94,
    "texto": "dale vueltas",
-   "tam": 0.085,
-   "puntos": 18,
-   "traza": 36,
-   "cambia": 48
+   "tam": 0.15,
+   "puntos": 15,
+   "traza": 30,
+   "cambia": 46
   },
   {
    "scene": "tm_cohete",
-   "dur": 142,
-   "texto": "y luego",
-   "texto2": "lánzala",
-   "tam": 0.1,
-   "despega": 45,
-   "lleno": 124
+   "dur": 144,
+   "texto": "Luego",
+   "texto2": "Luego, lánzala.",
+   "tam": 0.14,
+   "despega": 48,
+   "lleno": 132,
+   "destello": 2
   },
   {
    "scene": "tm_tecleo",
    "dur": 96,
-   "texto": "Hoy.",
+   "texto": "Hoy mismo.",
    "listo": true,
    "negrita": true,
-   "tam": 0.13,
+   "golpe": true,
+   "tam": 0.235,
    "con_cursor": false,
+   "deriva": 0.012,
    "nubes": {
-    "dur": 40,
-    "fuerza": 0.7
+    "dur": 26
    }
   }
  ],

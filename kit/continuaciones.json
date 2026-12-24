@@ -1,0 +1,2307 @@
+{
+ "_nota": "Piezas que siguen a cada skill de estilo («skills») y estructuras por tipo de video («plantillas»). Las lee kit/bloques.py --continua y --plantilla. Los números y nombres son de ejemplo: cámbialos por los tuyos y pon su fuente.",
+ "skills": {
+  "montaje-documental-hipercorte": {
+   "antes": "una portada o un gancho de una frase",
+   "despues": "algo lento: cita, cabeza parlante o una toma larga",
+   "piezas": [
+    {
+     "porque": "Deja respirar una ráfaga: una sola cifra quieta después de 15 cortes pega más que otro corte.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 54,
+      "valor": 200,
+      "sufijo": "",
+      "texto": "planos en *cincuenta* segundos",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Ubica al que mira en el tiempo antes de volver a acelerar.",
+     "bloque": {
+      "pieza": "linea",
+      "dur": 192,
+      "hitos": [
+       {
+        "cuando": "1956",
+        "texto": "Le ponen nombre a la *inteligencia artificial*"
+       },
+       {
+        "cuando": "1997",
+        "texto": "Una máquina gana al campeón de ajedrez"
+       },
+       {
+        "cuando": "2022",
+        "texto": "Cualquiera puede *platicar* con una"
+       }
+      ]
+     }
+    },
+    {
+     "porque": "Cierra una secuencia y abre la siguiente con la pregunta que el montaje dejó en el aire.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 48,
+      "texto": "¿Y quién *decide* ahora?"
+     }
+    }
+   ]
+  },
+  "edit-documental-hipercorte": {
+   "antes": "una portada o un gancho de una frase",
+   "despues": "algo lento: cita, cabeza parlante o una toma larga",
+   "piezas": [
+    {
+     "porque": "Deja respirar una ráfaga: una sola cifra quieta después de 15 cortes pega más que otro corte.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 54,
+      "valor": 200,
+      "sufijo": "",
+      "texto": "planos en *cincuenta* segundos",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Ubica al que mira en el tiempo antes de volver a acelerar.",
+     "bloque": {
+      "pieza": "linea",
+      "dur": 192,
+      "hitos": [
+       {
+        "cuando": "1956",
+        "texto": "Le ponen nombre a la *inteligencia artificial*"
+       },
+       {
+        "cuando": "1997",
+        "texto": "Una máquina gana al campeón de ajedrez"
+       },
+       {
+        "cuando": "2022",
+        "texto": "Cualquiera puede *platicar* con una"
+       }
+      ]
+     }
+    },
+    {
+     "porque": "Cierra una secuencia y abre la siguiente con la pregunta que el montaje dejó en el aire.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 48,
+      "texto": "¿Y quién *decide* ahora?"
+     }
+    }
+   ]
+  },
+  "subtitulo-repartido-en-pantalla": {
+   "antes": "una toma con aire libre donde quepa el texto",
+   "despues": "una pieza quieta: el texto repartido cansa después de 8 s",
+   "piezas": [
+    {
+     "porque": "Cuando la voz dice un número, sácalo del subtítulo y dale su propia pantalla.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 54,
+      "valor": 12,
+      "sufijo": "",
+      "texto": "intentos antes del *bueno*",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Remata la idea que el subtítulo fue armando palabra por palabra.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 92,
+      "texto": "Nadie empieza sabiendo. Se empieza *preguntando*.",
+      "autor": "Tu nombre",
+      "cargo": ""
+     }
+    },
+    {
+     "porque": "Cierre con el mismo bloque apretado del subtítulo.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 60,
+      "texto": "Guárdalo para *mañana*",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  },
+  "subtitulo-palabra-cambia-tipografia": {
+   "antes": "subtítulo repartido normal, para que el cambio sorprenda",
+   "despues": "un plano limpio sin texto, mínimo un segundo",
+   "piezas": [
+    {
+     "porque": "La palabra que cambia de letra es la respuesta: primero haz la pregunta.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 54,
+      "texto": "¿Qué quieres *aprender*?"
+     }
+    },
+    {
+     "porque": "Enumera las versiones de esa palabra: cada punto es una cara distinta.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 110,
+      "titulo": "Aprender es *probar*",
+      "puntos": [
+       "Hazlo mal",
+       "Pregunta por qué",
+       "Hazlo otra vez"
+      ]
+     }
+    },
+    {
+     "porque": "Cierre donde la palabra clave vuelve a cambiar.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 60,
+      "texto": "Comenta *IA*",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  },
+  "montaje-relleno-fractal": {
+   "antes": "un plano normal del mismo sujeto, sin efecto",
+   "despues": "fondo liso y poco texto: la vista viene saturada",
+   "piezas": [
+    {
+     "porque": "Explica qué se está viendo: el efecto llama la atención, la definición la usa.",
+     "bloque": {
+      "pieza": "definicion",
+      "dur": 141,
+      "palabra": "patrón",
+      "clase": "sustantivo",
+      "texto": "Forma que se *repite* a distinta escala hasta que deja de parecer casualidad."
+     }
+    },
+    {
+     "porque": "Un golpe de una frase con la palabra rellena, para que el efecto diga algo.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 55,
+      "texto": "¿Lo ves *tú* o lo ve la máquina?"
+     }
+    },
+    {
+     "porque": "Separa las partes del video con el mismo relleno.",
+     "bloque": {
+      "pieza": "capitulo",
+      "dur": 54,
+      "numero": 2,
+      "de": 3,
+      "titulo": "Donde todo se *repite*",
+      "etiqueta": "Parte"
+     }
+    }
+   ]
+  },
+  "montaje-collage-papel": {
+   "antes": "una mesa de trabajo o manos haciendo algo",
+   "despues": "tinta, papel rojo y negro u objetos sobre gris: comparten la mesa",
+   "piezas": [
+    {
+     "porque": "Pega la prueba en la misma hoja: foto con cinta y su nota.",
+     "bloque": {
+      "pieza": "tarjeta",
+      "dur": 80,
+      "imagen": "src/tu-foto.jpg",
+      "titulo": "La primera *versión*",
+      "pie": "Hecha con tijeras, un domingo."
+     }
+    },
+    {
+     "porque": "Los pasos del proceso, encerrando con plumón lo que importa.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 110,
+      "titulo": "Lo que *necesitas*",
+      "puntos": [
+       "Papel de color",
+       "Una foto impresa",
+       "Veinte minutos"
+      ]
+     }
+    },
+    {
+     "porque": "Pasa de una hoja a otra rasgando el papel.",
+     "bloque": {
+      "puente": "ahora",
+      "dur": 18
+     }
+    }
+   ]
+  },
+  "montaje-tipografia-gigante": {
+   "antes": "una toma quieta y oscura de dos segundos",
+   "despues": "silencio: negro, cita o plano fijo",
+   "piezas": [
+    {
+     "porque": "Un dato con la misma letra que llenaba el cuadro.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 51,
+      "valor": 3,
+      "sufijo": "",
+      "texto": "segundos para que se *queden*",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Dos golpes enfrentados: lo que era contra lo que es.",
+     "bloque": {
+      "pieza": "comparacion",
+      "dur": 72,
+      "a": {
+       "valor": 90,
+       "sufijo": "",
+       "texto": "tomas"
+      },
+      "b": {
+       "valor": 4,
+       "sufijo": "",
+       "texto": "sirven"
+      }
+     }
+    },
+    {
+     "porque": "Remate en negro después del último destello.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 54,
+      "texto": "Ahora *tú*",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  },
+  "montaje-cabeza-parlante-cortes": {
+   "antes": "el gancho dicho a cámara",
+   "despues": "una toma de apoyo de al menos dos segundos",
+   "piezas": [
+    {
+     "porque": "Quien habla cita a alguien: dale su propia pantalla en vez de leerlo a cuadro.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 140,
+      "texto": "Lo que se mide se puede *mejorar*, si alguien lo mira.",
+      "autor": "Nombre del autor",
+      "cargo": "de dónde sale la frase"
+     }
+    },
+    {
+     "porque": "Marca el cambio de tema para que el corte no parezca error.",
+     "bloque": {
+      "pieza": "capitulo",
+      "dur": 54,
+      "numero": 2,
+      "de": 3,
+      "titulo": "Lo que *nadie* explicó",
+      "etiqueta": "Parte"
+     }
+    },
+    {
+     "porque": "El dato que sostiene el argumento, separado de la cara.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 60,
+      "valor": 2,
+      "sufijo": "",
+      "texto": "de cada *tres* lo abandonan",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    }
+   ]
+  },
+  "montaje-palabra-centrada-viaje": {
+   "antes": "el bloque de palabras apretadas del gancho",
+   "despues": "otra toma larga: no le pongas dos piezas de texto seguidas",
+   "piezas": [
+    {
+     "porque": "Dónde y cuándo: una línea de tiempo corta del recorrido.",
+     "bloque": {
+      "pieza": "linea",
+      "dur": 140,
+      "hitos": [
+       {
+        "cuando": "Día 1",
+        "texto": "Llegar *tarde* y sin mapa"
+       },
+       {
+        "cuando": "Día 4",
+        "texto": "Caminar hasta que se acabó el camino"
+       },
+       {
+        "cuando": "Día 9",
+        "texto": "No querer *volver*"
+       }
+      ]
+     }
+    },
+    {
+     "porque": "La frase que se queda del viaje, al centro.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 92,
+      "texto": "No fui a *encontrarme*. Fui a perder el teléfono.",
+      "autor": "Tu nombre",
+      "cargo": ""
+     }
+    },
+    {
+     "porque": "Una foto fija con su pie, entre tanta toma en movimiento.",
+     "bloque": {
+      "pieza": "tarjeta",
+      "dur": 70,
+      "imagen": "src/tu-foto.jpg",
+      "titulo": "El último *día*",
+      "pie": "Seis de la tarde, sin señal."
+     }
+    }
+   ]
+  },
+  "montaje-tarjetas-apiladas": {
+   "antes": "cabeza parlante o fondo negro",
+   "despues": "un plano fijo: la ráfaga necesita dónde aterrizar",
+   "piezas": [
+    {
+     "porque": "Después de la ráfaga de tarjetas, di cuántas fueron.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 54,
+      "valor": 41,
+      "sufijo": "",
+      "texto": "portadas en *un* año",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Una de las tarjetas se queda y se explica.",
+     "bloque": {
+      "pieza": "tarjeta",
+      "dur": 84,
+      "imagen": "src/tu-foto.jpg",
+      "titulo": "La que *quedó*",
+      "pie": "Se eligió por la mirada, no por la luz."
+     }
+    },
+    {
+     "porque": "Vuelve a la voz con una frase en la misma serif.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 99,
+      "texto": "Una cara dice *antes* lo que el texto explica después.",
+      "autor": "Tu nombre",
+      "cargo": ""
+     }
+    }
+   ]
+  },
+  "cinematographic-text": {
+   "antes": "una toma etalonada en un solo color",
+   "despues": "un corte a negro o a la misma toma sin texto",
+   "piezas": [
+    {
+     "porque": "Una pregunta con la misma palabra encendida.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 60,
+      "texto": "¿Qué harías con *dos horas* más?"
+     }
+    },
+    {
+     "porque": "Dos caminos, uno en la penumbra y otro prendido.",
+     "bloque": {
+      "pieza": "comparacion",
+      "dur": 84,
+      "a": {
+       "valor": 6,
+       "sufijo": " h",
+       "texto": "a mano"
+      },
+      "b": {
+       "valor": 40,
+       "sufijo": " min",
+       "texto": "con un agente"
+      }
+     }
+    },
+    {
+     "porque": "Cierre con el neón en la palabra que hay que comentar.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 60,
+      "texto": "Comenta *AGENTE*",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  },
+  "cinematic-text-behind-character": {
+   "antes": "un plano cerrado oscuro, sin texto",
+   "despues": "el mismo personaje en otra escala, sin palabra detrás",
+   "piezas": [
+    {
+     "porque": "Quién es: nombre, frase y nada más.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 93,
+      "texto": "Nadie me vio *entrenar*. Todos me vieron ganar.",
+      "autor": "El personaje",
+      "cargo": ""
+     }
+    },
+    {
+     "porque": "El número que lo define, con la misma letra roja.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 60,
+      "valor": 10000,
+      "sufijo": "",
+      "texto": " horas *en silencio*",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Pasa a la siguiente escena por negro, con una palabra.",
+     "bloque": {
+      "puente": "hasta que",
+      "dur": 18
+     }
+    }
+   ]
+  },
+  "animacion-papel-rojo-negro": {
+   "antes": "una pregunta dicha en voz alta",
+   "despues": "tinta, collage o cuaderno: siguen siendo papel",
+   "piezas": [
+    {
+     "porque": "Los pasos escritos con el mismo plumón.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 110,
+      "titulo": "Cómo se *hace*",
+      "puntos": [
+       "Dibuja el problema",
+       "Tacha lo que sobra",
+       "Prueba lo que queda"
+      ]
+     }
+    },
+    {
+     "porque": "Barras pintadas a mano, para que el dato no rompa el dibujo.",
+     "bloque": {
+      "pieza": "barras",
+      "dur": 84,
+      "titulo": "Dónde se va *el día*",
+      "items": [
+       {
+        "texto": "Correo",
+        "valor": 4,
+        "sufijo": " h",
+        "clave": true
+       },
+       {
+        "texto": "Juntas",
+        "valor": 3,
+        "sufijo": " h"
+       },
+       {
+        "texto": "Trabajo real",
+        "valor": 1,
+        "sufijo": " h"
+       }
+      ],
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "La mancha de tinta cambia de hoja.",
+     "bloque": {
+      "puente": "entonces",
+      "dur": 18
+     }
+    }
+   ]
+  },
+  "montaje-biografia-texto-grande": {
+   "antes": "la persona de espaldas o en silueta",
+   "despues": "la persona hoy, en video, sin texto",
+   "piezas": [
+    {
+     "porque": "La vida en tres fechas; la cámara recorre la línea.",
+     "bloque": {
+      "pieza": "linea",
+      "dur": 132,
+      "hitos": [
+       {
+        "cuando": "1984",
+        "texto": "Nace *lejos* de todo"
+       },
+       {
+        "cuando": "2001",
+        "texto": "La primera computadora de la casa"
+       },
+       {
+        "cuando": "2019",
+        "texto": "Funda lo que hoy *usas*"
+       }
+      ]
+     }
+    },
+    {
+     "porque": "Una frase suya, con su retrato si lo tienes.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 130,
+      "texto": "Yo no quería una empresa. Quería que *funcionara*.",
+      "autor": "Nombre de la persona",
+      "cargo": "entrevista, año"
+     }
+    },
+    {
+     "porque": "El tamaño de lo que hizo, en una cifra.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 60,
+      "valor": 300,
+      "sufijo": "",
+      "texto": "personas *aprendieron* aquí",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente",
+      "prefijo": "+"
+     }
+    }
+   ]
+  },
+  "tinta-particulas-tipografia": {
+   "antes": "una foto que valga la pena deshacer",
+   "despues": "blanco vacío un segundo antes de volver al color",
+   "piezas": [
+    {
+     "porque": "Define la palabra que se acaba de deshacer.",
+     "bloque": {
+      "pieza": "definicion",
+      "dur": 96,
+      "palabra": "huella",
+      "clase": "sustantivo",
+      "texto": "Lo que *queda* cuando algo ya se fue."
+     }
+    },
+    {
+     "porque": "Una pregunta que se entinta sola.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 54,
+      "texto": "¿Qué *dejas* tú?"
+     }
+    },
+    {
+     "porque": "La mancha negra se come el cuadro y abre el siguiente.",
+     "bloque": {
+      "puente": "",
+      "dur": 14
+     }
+    }
+   ]
+  },
+  "motion-tipografia-retro-editorial": {
+   "antes": "tarjeta de color plano",
+   "despues": "una imagen pop recortada",
+   "piezas": [
+    {
+     "porque": "Índice de la pieza, como en una revista.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 110,
+      "titulo": "En este *número*",
+      "puntos": [
+       "La idea",
+       "El error",
+       "La salida"
+      ]
+     }
+    },
+    {
+     "porque": "Separador con número grande y su barra de avance.",
+     "bloque": {
+      "pieza": "capitulo",
+      "dur": 54,
+      "numero": 1,
+      "de": 3,
+      "titulo": "El *principio*",
+      "etiqueta": "Parte"
+     }
+    },
+    {
+     "porque": "La cifra dorada sobre las mismas líneas.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 60,
+      "valor": 48,
+      "sufijo": "",
+      "texto": "páginas en *una* tarde",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    }
+   ]
+  },
+  "montaje-documental-archivo-tipografico": {
+   "antes": "una foto de lugar, sin gente",
+   "despues": "la misma escena hoy, a color",
+   "piezas": [
+    {
+     "porque": "Fechas del archivo, para que las fotos cuenten en orden.",
+     "bloque": {
+      "pieza": "linea",
+      "dur": 132,
+      "hitos": [
+       {
+        "cuando": "1951",
+        "texto": "Se abre el *laboratorio*"
+       },
+       {
+        "cuando": "1958",
+        "texto": "La máquina llena un cuarto"
+       },
+       {
+        "cuando": "1964",
+        "texto": "Cabe en un *escritorio*"
+       }
+      ]
+     }
+    },
+    {
+     "porque": "El documento que lo prueba, con su pie.",
+     "bloque": {
+      "pieza": "tarjeta",
+      "dur": 68,
+      "imagen": "src/tu-foto.jpg",
+      "titulo": "El *documento*",
+      "pie": "Página 3, firmado en marzo."
+     }
+    },
+    {
+     "porque": "Una voz de la época.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 90,
+      "texto": "Creíamos que era para *pocos*.",
+      "autor": "Nombre",
+      "cargo": "cargo, año"
+     }
+    }
+   ]
+  },
+  "portal-iris-zoom": {
+   "antes": "un plano cerrado de la cara, para que el ojo ya esté ahí",
+   "despues": "la imagen que estaba dentro de la pupila, a cuadro completo",
+   "piezas": [
+    {
+     "porque": "Antes de entrar a la pupila: la pregunta.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 54,
+      "texto": "¿Qué *ves* cuando miras?"
+     }
+    },
+    {
+     "porque": "Al salir, dale un segundo quieto con una sola cifra.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 60,
+      "valor": 3,
+      "sufijo": "",
+      "texto": "segundos sin *parpadear*",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Encadena otro ojo: el círculo tapa y destapa.",
+     "bloque": {
+      "puente": "",
+      "dur": 14
+     }
+    }
+   ]
+  },
+  "kinetic-typography-video-ensayo": {
+   "antes": "el titular de la noticia",
+   "despues": "metraje real con el texto detrás de la persona",
+   "piezas": [
+    {
+     "porque": "La gráfica del argumento, con las mismas cajas negras.",
+     "bloque": {
+      "pieza": "barras",
+      "dur": 96,
+      "titulo": "Quién *paga* el cambio",
+      "items": [
+       {
+        "texto": "Las chicas",
+        "valor": 62,
+        "sufijo": " %",
+        "clave": true
+       },
+       {
+        "texto": "Las medianas",
+        "valor": 27,
+        "sufijo": " %"
+       },
+       {
+        "texto": "Las grandes",
+        "valor": 11,
+        "sufijo": " %"
+       }
+      ],
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Antes y ahora, a la mitad del cuadro.",
+     "bloque": {
+      "pieza": "comparacion",
+      "dur": 84,
+      "a": {
+       "valor": 7,
+       "sufijo": " días",
+       "texto": "para un reporte"
+      },
+      "b": {
+       "valor": 9,
+       "sufijo": " min",
+       "texto": "para el mismo"
+      }
+     }
+    },
+    {
+     "porque": "Define el término antes de discutirlo.",
+     "bloque": {
+      "pieza": "definicion",
+      "dur": 103,
+      "palabra": "agente",
+      "clase": "sustantivo",
+      "texto": "Programa que recibe una *meta* y decide los pasos."
+     }
+    }
+   ]
+  },
+  "siluetas-tipografia-experimental": {
+   "antes": "el arranque de la música",
+   "despues": "una silueta sola, sin letra, cuatro golpes",
+   "piezas": [
+    {
+     "porque": "Un solo dato sobre el color plano.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 42,
+      "valor": 1,
+      "sufijo": "",
+      "texto": "palabra por *golpe*",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Preguntar en voz alta, con la letra que llena el cuadro.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 42,
+      "texto": "¿Bailas o *cuentas*?"
+     }
+    },
+    {
+     "porque": "Barras de color que cambian de plano al golpe.",
+     "bloque": {
+      "puente": "",
+      "dur": 10
+     }
+    }
+   ]
+  },
+  "siluetas-alto-contraste": {
+   "antes": "la misma acción a color, sin efecto",
+   "despues": "el plano a color: el contraste es el remate",
+   "piezas": [
+    {
+     "porque": "La cuenta que el edit estaba marcando.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 48,
+      "valor": 27,
+      "sufijo": "",
+      "texto": "caídas. *Ninguna* de más",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Una frase con falla, y se corta.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 36,
+      "texto": "¿Otra *vez*?"
+     }
+    },
+    {
+     "porque": "Pasa del blanco y negro al rojo con una mancha.",
+     "bloque": {
+      "puente": "",
+      "dur": 12
+     }
+    }
+   ]
+  },
+  "cinematic-journal-handwriting": {
+   "antes": "macro de papel, pluma o ventana",
+   "despues": "negro con la firma",
+   "piezas": [
+    {
+     "porque": "La entrada del diario: una frase y la palabra a mano.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 84,
+      "texto": "Hoy no salió. Igual *escribí*.",
+      "autor": "martes",
+      "cargo": ""
+     }
+    },
+    {
+     "porque": "Una foto entre las páginas.",
+     "bloque": {
+      "pieza": "tarjeta",
+      "dur": 65,
+      "imagen": "src/tu-foto.jpg",
+      "titulo": "El *escritorio*",
+      "pie": "Antes de que amaneciera."
+     }
+    },
+    {
+     "porque": "Días contados, con la misma tinta roja.",
+     "bloque": {
+      "pieza": "linea",
+      "dur": 132,
+      "hitos": [
+       {
+        "cuando": "Lunes",
+        "texto": "Nada"
+       },
+       {
+        "cuando": "Jueves",
+        "texto": "Una *página*"
+       },
+       {
+        "cuando": "Domingo",
+        "texto": "Ya no paré"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "glitch-onirico-terminal": {
+   "antes": "pantalla negra con el cursor",
+   "despues": "el paisaje quieto, sin falla, dos segundos",
+   "piezas": [
+    {
+     "porque": "Una definición escrita en la terminal.",
+     "bloque": {
+      "pieza": "definicion",
+      "dur": 96,
+      "palabra": "ruido",
+      "clase": "sustantivo",
+      "texto": "Señal que todavía no *entiendes*."
+     }
+    },
+    {
+     "porque": "Pregunta que se teclea sola.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 48,
+      "texto": "¿Sigues *ahí*?"
+     }
+    },
+    {
+     "porque": "La señal se corta y regresa en otra parte.",
+     "bloque": {
+      "puente": "",
+      "dur": 12
+     }
+    }
+   ]
+  },
+  "ensayo-visual-objetos-tipografia": {
+   "antes": "el objeto solo sobre gris",
+   "despues": "el objeto en uso, en la mano de alguien",
+   "piezas": [
+    {
+     "porque": "El objeto explicado en tres puntos.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 110,
+      "titulo": "Lo que trae *dentro*",
+      "puntos": [
+       "Un rollo",
+       "Una promesa",
+       "Tu paciencia"
+      ]
+     }
+    },
+    {
+     "porque": "La foto que tomó, en marco instantáneo.",
+     "bloque": {
+      "pieza": "tarjeta",
+      "dur": 60,
+      "imagen": "src/tu-foto.jpg",
+      "titulo": "Salió *movida*",
+      "pie": "Y por eso se quedó."
+     }
+    },
+    {
+     "porque": "Una pausa con puro número.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 48,
+      "valor": 24,
+      "sufijo": "",
+      "texto": "fotos, *ni una más*",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    }
+   ]
+  },
+  "edit-motivacional-palabra-gotica": {
+   "antes": "planos oscuros de medio segundo",
+   "despues": "un plano largo a contraluz, sin texto",
+   "piezas": [
+    {
+     "porque": "La pregunta que incomoda, con la palabra gótica.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 54,
+      "texto": "¿A qué le tienes *miedo*?"
+     }
+    },
+    {
+     "porque": "Las reglas, una por golpe.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 110,
+      "titulo": "Sin *excusas*",
+      "puntos": [
+       "Levántate",
+       "Hazlo mal",
+       "Vuelve mañana"
+      ]
+     }
+    },
+    {
+     "porque": "Frase final y fuga de luz.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 54,
+      "texto": "Empieza *hoy*",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  },
+  "cuaderno-mapa-mental-dibujado": {
+   "antes": "el escritorio desde arriba",
+   "despues": "la mano que sigue dibujando, sin letra encima",
+   "piezas": [
+    {
+     "porque": "Del mapa sale una definición.",
+     "bloque": {
+      "pieza": "definicion",
+      "dur": 96,
+      "palabra": "criterio",
+      "clase": "sustantivo",
+      "texto": "Saber qué *no* hacer aunque se pueda."
+     }
+    },
+    {
+     "porque": "Las ramas del mapa, en limpio.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 110,
+      "titulo": "Tres *ramas*",
+      "puntos": [
+       "Lo que sé",
+       "Lo que creo",
+       "Lo que falta"
+      ]
+     }
+    },
+    {
+     "porque": "La hoja pegada en el cuaderno.",
+     "bloque": {
+      "pieza": "tarjeta",
+      "dur": 76,
+      "imagen": "src/tu-foto.jpg",
+      "titulo": "Primera *hoja*",
+      "pie": "Llena de tachones, como debe ser."
+     }
+    }
+   ]
+  },
+  "comic-edit": {
+   "antes": "el plano real antes de volverse cómic",
+   "despues": "una viñeta quieta: tres golpes seguidos cansan",
+   "piezas": [
+    {
+     "porque": "El marcador del pleito.",
+     "bloque": {
+      "pieza": "comparacion",
+      "dur": 72,
+      "a": {
+       "valor": 3,
+       "sufijo": "",
+       "texto": "intentos"
+      },
+      "b": {
+       "valor": 1,
+       "sufijo": "",
+       "texto": "victoria"
+      }
+     }
+    },
+    {
+     "porque": "Separador de viñeta.",
+     "bloque": {
+      "pieza": "capitulo",
+      "dur": 48,
+      "numero": 2,
+      "de": 3,
+      "titulo": "El *contraataque*",
+      "etiqueta": "Capítulo"
+     }
+    },
+    {
+     "porque": "Globo final con el llamado.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 54,
+      "texto": "¡Comenta *YA*!",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  },
+  "subtitulo-palabra-detras": {
+   "antes": "persona sentada, con aire a los lados",
+   "despues": "otra escala de la misma persona",
+   "piezas": [
+    {
+     "porque": "La frase completa, ya sin la persona.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 72,
+      "texto": "Se gana en *silencio*.",
+      "autor": "Tu nombre",
+      "cargo": ""
+     }
+    },
+    {
+     "porque": "El dato detrás del que venía hablando.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 48,
+      "valor": 5,
+      "sufijo": "",
+      "texto": "de la *mañana*",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Disolvencia al siguiente plano con una palabra.",
+     "bloque": {
+      "puente": "después",
+      "dur": 16
+     }
+    }
+   ]
+  },
+  "subtitulado-luminoso": {
+   "antes": "la persona hablando, sin gráficos, dos segundos",
+   "despues": "regresa a la cara antes del siguiente gráfico",
+   "piezas": [
+    {
+     "porque": "El dato que se dijo en la plática, a pantalla.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 60,
+      "valor": 38,
+      "sufijo": "%",
+      "texto": "ya cambió *cómo trabaja*",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente",
+      "grafica": "anillo"
+     }
+    },
+    {
+     "porque": "Las ideas del episodio, una por una.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 110,
+      "titulo": "Lo que *dijo*",
+      "puntos": [
+       "Empieza chico",
+       "Mide todo",
+       "Enseña a otro"
+      ]
+     }
+    },
+    {
+     "porque": "Cierre del clip con el mismo resplandor.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 60,
+      "texto": "Episodio *completo* en el perfil",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  },
+  "frase-apilada-tipografias": {
+   "antes": "silencio o una toma muy quieta",
+   "despues": "otra frase, solo si cambia el lugar del bloque",
+   "piezas": [
+    {
+     "porque": "La pregunta que la frase contesta.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 48,
+      "texto": "¿Qué se *queda*?"
+     }
+    },
+    {
+     "porque": "La palabra, definida.",
+     "bloque": {
+      "pieza": "definicion",
+      "dur": 89,
+      "palabra": "oficio",
+      "clase": "sustantivo",
+      "texto": "Hacerlo *bien* cuando nadie está viendo."
+     }
+    },
+    {
+     "porque": "Firma sobre negro.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 54,
+      "texto": "Sigue *leyendo*",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  },
+  "comparativa-boceto-final": {
+   "antes": "el resultado final, dos segundos, como gancho",
+   "despues": "el video final a cuadro completo",
+   "piezas": [
+    {
+     "porque": "Cuánto tomó llegar del boceto al final.",
+     "bloque": {
+      "pieza": "comparacion",
+      "dur": 84,
+      "a": {
+       "valor": 3,
+       "sufijo": " h",
+       "texto": "a mano"
+      },
+      "b": {
+       "valor": 20,
+       "sufijo": " min",
+       "texto": "por código"
+      }
+     }
+    },
+    {
+     "porque": "El proceso en tres pasos.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 110,
+      "titulo": "Del boceto al *final*",
+      "puntos": [
+       "Dibuja feo",
+       "Decide el ritmo",
+       "Deja que renderice"
+      ]
+     }
+    },
+    {
+     "porque": "Llamado con la caja azul.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 60,
+      "texto": "Pide la *plantilla*",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  },
+  "transicion-rectangulos-revelado": {
+   "antes": "plano fijo del personaje",
+   "despues": "la acción a cuadro completo",
+   "piezas": [
+    {
+     "porque": "Presenta al personaje con dato.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 48,
+      "valor": 17,
+      "sufijo": "",
+      "texto": "peleas, *cero* huidas",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Contra quién va.",
+     "bloque": {
+      "pieza": "comparacion",
+      "dur": 66,
+      "a": {
+       "valor": 1,
+       "sufijo": "",
+       "texto": "contra"
+      },
+      "b": {
+       "valor": 20,
+       "sufijo": "",
+       "texto": "rivales"
+      }
+     }
+    },
+    {
+     "porque": "Encadena otra ventana, sin palabra.",
+     "bloque": {
+      "puente": "",
+      "dur": 12
+     }
+    }
+   ]
+  },
+  "recomendacion-dia-n-cartel": {
+   "antes": "la ráfaga del gancho",
+   "despues": "el cartel completo, quieto, un segundo",
+   "piezas": [
+    {
+     "porque": "Por qué verla, en tres golpes.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 110,
+      "titulo": "Tres *razones*",
+      "puntos": [
+       "Dura 90 minutos",
+       "No explica de más",
+       "El final"
+      ]
+     }
+    },
+    {
+     "porque": "La calificación, en grande.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 48,
+      "valor": 9.1,
+      "sufijo": "",
+      "texto": "de *diez*",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente",
+      "decimales": 1
+     }
+    },
+    {
+     "porque": "Qué sigue mañana.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 54,
+      "texto": "Mañana, día *dos*",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  },
+  "cabeza-parlante-texto-lateral-tv": {
+   "antes": "la idea dicha a cámara",
+   "despues": "la persona en otra posición del cuadro",
+   "piezas": [
+    {
+     "porque": "La frase del autor que estás explicando.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 96,
+      "texto": "El hábito no se *decide*. Se repite.",
+      "autor": "Autor citado",
+      "cargo": "libro, año"
+     }
+    },
+    {
+     "porque": "Las partes del ensayo.",
+     "bloque": {
+      "pieza": "capitulo",
+      "dur": 54,
+      "numero": 2,
+      "de": 4,
+      "titulo": "La *práctica*",
+      "etiqueta": "Parte"
+     }
+    },
+    {
+     "porque": "La evidencia: barras sobre el mismo estudio oscuro.",
+     "bloque": {
+      "pieza": "barras",
+      "dur": 84,
+      "titulo": "Qué lo hace *durar*",
+      "items": [
+       {
+        "texto": "Repetir",
+        "valor": 58,
+        "sufijo": " %",
+        "clave": true
+       },
+       {
+        "texto": "Ganas",
+        "valor": 24,
+        "sufijo": " %"
+       },
+       {
+        "texto": "Talento",
+        "valor": 18,
+        "sufijo": " %"
+       }
+      ],
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    }
+   ]
+  },
+  "documental-filosofia-grabado": {
+   "antes": "un grabado completo, quieto",
+   "despues": "escultura o ruina en video",
+   "piezas": [
+    {
+     "porque": "El concepto, como entrada de diccionario.",
+     "bloque": {
+      "pieza": "definicion",
+      "dur": 96,
+      "palabra": "areté",
+      "clase": "sustantivo, griego",
+      "texto": "Ser *excelente* en lo que te toca ser."
+     }
+    },
+    {
+     "porque": "La línea de los que lo pensaron.",
+     "bloque": {
+      "pieza": "linea",
+      "dur": 155,
+      "hitos": [
+       {
+        "cuando": "399 a.C.",
+        "texto": "Sócrates elige *quedarse*"
+       },
+       {
+        "cuando": "62",
+        "texto": "Séneca se retira a *escribir*"
+       },
+       {
+        "cuando": "180",
+        "texto": "Muere Marco Aurelio; queda su *cuaderno*"
+       }
+      ]
+     }
+    },
+    {
+     "porque": "La frase, dentro del marco dorado.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 96,
+      "texto": "Primero *piensa*. Luego habla menos.",
+      "autor": "Nombre del filósofo",
+      "cargo": "obra"
+     }
+    }
+   ]
+  },
+  "ojo-pez-texto-curvo": {
+   "antes": "el plano normal, que luego se abomba",
+   "despues": "un plano plano (sin lente), para que el efecto cuente",
+   "piezas": [
+    {
+     "porque": "Tres fichas, tres puntos.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 110,
+      "titulo": "Ojo con *esto*",
+      "puntos": [
+       "La luz",
+       "El encuadre",
+       "El ritmo"
+      ]
+     }
+    },
+    {
+     "porque": "Una pregunta antes de abombar el plano.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 48,
+      "texto": "¿Listo para *entrar*?"
+     }
+    },
+    {
+     "porque": "El círculo cierra y abre el siguiente plano.",
+     "bloque": {
+      "puente": "",
+      "dur": 12
+     }
+    }
+   ]
+  },
+  "video-ensayo-perfil-biografico": {
+   "antes": "la foto sobre blanco",
+   "despues": "metraje de archivo a cuadro completo",
+   "piezas": [
+    {
+     "porque": "Su línea, en tres fechas.",
+     "bloque": {
+      "pieza": "linea",
+      "dur": 132,
+      "hitos": [
+       {
+        "cuando": "1972",
+        "texto": "Hijo de *nadie* famoso"
+       },
+       {
+        "cuando": "1995",
+        "texto": "Lo despiden"
+       },
+       {
+        "cuando": "2008",
+        "texto": "Lo *contratan* de vuelta"
+       }
+      ]
+     }
+    },
+    {
+     "porque": "Lo que valía contra lo que vale.",
+     "bloque": {
+      "pieza": "comparacion",
+      "dur": 84,
+      "a": {
+       "valor": 50,
+       "sufijo": " USD",
+       "texto": "la primera venta"
+      },
+      "b": {
+       "valor": 2,
+       "sufijo": " M",
+       "texto": "la última"
+      }
+     }
+    },
+    {
+     "porque": "Lo que dijo, con su retrato.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 90,
+      "texto": "Me fui *antes* de que me corrieran.",
+      "autor": "Nombre",
+      "cargo": "entrevista"
+     }
+    }
+   ]
+  },
+  "zoom-infinito-mosaico": {
+   "antes": "el plano que será la foto chica",
+   "despues": "deja correr el último plano dos segundos",
+   "piezas": [
+    {
+     "porque": "Cuántas fotos había en el mosaico.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 54,
+      "valor": 35,
+      "sufijo": "",
+      "texto": "lugares, *un* zoom",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "Quédate en una sola.",
+     "bloque": {
+      "pieza": "tarjeta",
+      "dur": 63,
+      "imagen": "src/tu-foto.jpg",
+      "titulo": "*Este*",
+      "pie": "De todos, el único al que volví."
+     }
+    },
+    {
+     "porque": "La palabra entre planos, tapando con el círculo.",
+     "bloque": {
+      "puente": "más lejos",
+      "dur": 18
+     }
+    }
+   ]
+  },
+  "ensayo-cinematico-titular-gotico": {
+   "antes": "la pantalla de cinta o el plano general",
+   "despues": "la palabra serif sola, y negro",
+   "piezas": [
+    {
+     "porque": "Capítulo con el mismo titular apilado.",
+     "bloque": {
+      "pieza": "capitulo",
+      "dur": 60,
+      "numero": 1,
+      "de": 3,
+      "titulo": "El *miedo*",
+      "etiqueta": "Parte"
+     }
+    },
+    {
+     "porque": "La cita en crema y sangre.",
+     "bloque": {
+      "pieza": "cita",
+      "dur": 96,
+      "texto": "Todo lo que *evitas* te está esperando.",
+      "autor": "Nombre",
+      "cargo": ""
+     }
+    },
+    {
+     "porque": "Un dato frío entre dos escenas calientes.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 60,
+      "valor": 1,
+      "sufijo": "",
+      "texto": "de cada diez *regresa*",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    }
+   ]
+  },
+  "edit-motivacional-hud-palabras": {
+   "antes": "la persona dentro del marco, sin palabras",
+   "despues": "la silueta sola un segundo",
+   "piezas": [
+    {
+     "porque": "Cuenta regresiva o marca personal.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 48,
+      "valor": 100,
+      "sufijo": "",
+      "texto": "días *seguidos*",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+     }
+    },
+    {
+     "porque": "La orden, en rojo.",
+     "bloque": {
+      "pieza": "pregunta",
+      "dur": 42,
+      "texto": "¿Vas a *parar*?"
+     }
+    },
+    {
+     "porque": "Remate con el marco puesto.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 54,
+      "texto": "Sigue *corriendo*",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  },
+  "tecleo-matriz-de-puntos": {
+   "antes": "una frase sobre papel gris",
+   "despues": "el resultado real en pantalla",
+   "piezas": [
+    {
+     "porque": "Qué entregó la caja después de teclear.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 110,
+      "titulo": "En *diez* minutos",
+      "puntos": [
+       "Una página",
+       "Tres versiones",
+       "Cero reuniones"
+      ]
+     }
+    },
+    {
+     "porque": "Cuánto tardaba antes.",
+     "bloque": {
+      "pieza": "comparacion",
+      "dur": 84,
+      "a": {
+       "valor": 3,
+       "sufijo": " semanas",
+       "texto": "con agencia"
+      },
+      "b": {
+       "valor": 1,
+       "sufijo": " tarde",
+       "texto": "con esto"
+      }
+     }
+    },
+    {
+     "porque": "Llamado que también se teclea.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 60,
+      "texto": "Pruébalo *hoy*",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  },
+  "ai-lab-school": {
+   "antes": "",
+   "despues": "",
+   "piezas": [
+    {
+     "porque": "El dato del día.",
+     "bloque": {
+      "pieza": "dato",
+      "dur": 60,
+      "valor": 40,
+      "sufijo": "%",
+      "texto": "menos *tiempo* en reportes",
+      "fuente": "Dato de ejemplo: pon el tuyo y su fuente",
+      "grafica": "barra"
+     }
+    },
+    {
+     "porque": "Los pasos del curso.",
+     "bloque": {
+      "pieza": "lista",
+      "dur": 117,
+      "titulo": "Tu primera *semana*",
+      "puntos": [
+       "Una tarea repetida",
+       "Un agente que la haga",
+       "Una hora de vuelta"
+      ]
+     }
+    },
+    {
+     "porque": "Cierre con palabra clave.",
+     "bloque": {
+      "pieza": "cierre",
+      "dur": 60,
+      "texto": "Comenta *IA*",
+      "marca": "Tu marca",
+      "cuenta": "@tucuenta"
+     }
+    }
+   ]
+  }
+ },
+ "plantillas": {
+  "tutorial": {
+   "para": "enseñar a hacer algo en 3 a 5 pasos",
+   "nota": "Resultado primero, luego los pasos. Una toma entre cada dos piezas de texto.",
+   "piel": "comparativa-boceto-final",
+   "bloques": [
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 54,
+     "nombre": "el resultado final"
+    },
+    {
+     "pieza": "pregunta",
+     "dur": 45,
+     "texto": "¿Cómo se *hace*?"
+    },
+    {
+     "pieza": "lista",
+     "dur": 110,
+     "titulo": "Tres *pasos*",
+     "puntos": [
+      "Primero",
+      "Segundo",
+      "Tercero"
+     ]
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 72,
+     "nombre": "paso 1 en pantalla"
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 72,
+     "nombre": "paso 2"
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 72,
+     "nombre": "paso 3"
+    },
+    {
+     "pieza": "comparacion",
+     "dur": 78,
+     "a": {
+      "valor": 3,
+      "sufijo": " h",
+      "texto": "antes"
+     },
+     "b": {
+      "valor": 20,
+      "sufijo": " min",
+      "texto": "ahora"
+     }
+    },
+    {
+     "pieza": "cierre",
+     "dur": 60,
+     "texto": "Comenta *PASOS*",
+     "marca": "Tu marca",
+     "cuenta": "@tucuenta"
+    }
+   ]
+  },
+  "biografia": {
+   "para": "contar quién es alguien",
+   "nota": "Empieza por el logro, no por el nacimiento. La línea de tiempo va después del gancho.",
+   "piel": "montaje-biografia-texto-grande",
+   "bloques": [
+    {
+     "edl": "../biografia_texto/edl.json",
+     "skill": "montaje-biografia-texto-grande",
+     "de": 0,
+     "a": 96
+    },
+    {
+     "pieza": "dato",
+     "dur": 54,
+     "valor": 300,
+     "sufijo": "",
+     "texto": "personas lo *siguen*",
+     "fuente": "Dato de ejemplo: pon el tuyo y su fuente",
+     "prefijo": "+"
+    },
+    {
+     "pieza": "linea",
+     "dur": 132,
+     "hitos": [
+      {
+       "cuando": "1984",
+       "texto": "Nace"
+      },
+      {
+       "cuando": "2001",
+       "texto": "El *giro*"
+      },
+      {
+       "cuando": "2019",
+       "texto": "Lo que hizo"
+      }
+     ]
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 72,
+     "nombre": "archivo",
+     "look": "bw"
+    },
+    {
+     "pieza": "cita",
+     "dur": 96,
+     "texto": "Una frase *suya*.",
+     "autor": "Nombre",
+     "cargo": "de dónde sale"
+    },
+    {
+     "edl": "../biografia_texto/edl.json",
+     "skill": "montaje-biografia-texto-grande",
+     "de": 300,
+     "a": 420
+    },
+    {
+     "pieza": "cierre",
+     "dur": 60,
+     "texto": "Mañana, *otra* historia",
+     "marca": "Tu marca",
+     "cuenta": "@tucuenta"
+    }
+   ]
+  },
+  "noticia": {
+   "para": "explicar una noticia y por qué importa",
+   "nota": "Qué pasó, el dato, qué cambia para ti. Si no hay fuente, no hay dato.",
+   "piel": "kinetic-typography-video-ensayo",
+   "bloques": [
+    {
+     "edl": "../tipografia_cinetica/edl.json",
+     "skill": "kinetic-typography-video-ensayo",
+     "de": 0,
+     "a": 110
+    },
+    {
+     "pieza": "dato",
+     "dur": 60,
+     "valor": 53,
+     "sufijo": " M",
+     "texto": "de personas en *una* semana",
+     "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 72,
+     "nombre": "metraje de la noticia"
+    },
+    {
+     "pieza": "definicion",
+     "dur": 84,
+     "palabra": "término",
+     "clase": "sustantivo",
+     "texto": "Lo que significa, *sin* tecnicismos."
+    },
+    {
+     "pieza": "comparacion",
+     "dur": 78,
+     "a": {
+      "valor": 7,
+      "sufijo": " días",
+      "texto": "antes"
+     },
+     "b": {
+      "valor": 9,
+      "sufijo": " min",
+      "texto": "ahora"
+     }
+    },
+    {
+     "pieza": "pregunta",
+     "dur": 54,
+     "texto": "¿Y a *ti* qué te cambia?",
+     "toma": {
+      "src": "src/tu-toma.mp4"
+     }
+    },
+    {
+     "pieza": "cierre",
+     "dur": 60,
+     "texto": "Te *aviso* cuando cambie",
+     "marca": "Tu marca",
+     "cuenta": "@tucuenta"
+    }
+   ]
+  },
+  "motivacional": {
+   "para": "mover a la acción",
+   "nota": "Sube la energía, corta a silencio, remata. Un solo texto largo en todo el video.",
+   "piel": "edit-motivacional-palabra-gotica",
+   "bloques": [
+    {
+     "edl": "../palabra_gotica/edl.json",
+     "skill": "edit-motivacional-palabra-gotica",
+     "de": 0,
+     "a": 120
+    },
+    {
+     "pieza": "pregunta",
+     "dur": 48,
+     "texto": "¿A qué le tienes *miedo*?"
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 48,
+     "nombre": "plano oscuro",
+     "look": "bw"
+    },
+    {
+     "pieza": "lista",
+     "dur": 96,
+     "titulo": "Sin *excusas*",
+     "puntos": [
+      "Levántate",
+      "Hazlo mal",
+      "Vuelve mañana"
+     ]
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 60,
+     "nombre": "plano largo a contraluz",
+     "look": "bw"
+    },
+    {
+     "pieza": "cierre",
+     "dur": 48,
+     "texto": "Empieza *hoy*",
+     "marca": "Tu marca",
+     "cuenta": "@tucuenta"
+    }
+   ]
+  },
+  "venta": {
+   "para": "ofrecer un servicio sin sonar a anuncio",
+   "nota": "Problema con número, prueba, y un solo llamado.",
+   "piel": "ai-lab-school",
+   "bloques": [
+    {
+     "pieza": "pregunta",
+     "dur": 51,
+     "texto": "¿Cuánto te cuesta *una hora*?"
+    },
+    {
+     "pieza": "comparacion",
+     "dur": 84,
+     "a": {
+      "valor": 6,
+      "sufijo": " h",
+      "texto": "cada reporte, a mano"
+     },
+     "b": {
+      "valor": 40,
+      "sufijo": " min",
+      "texto": "con un agente"
+     }
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 72,
+     "nombre": "el producto funcionando"
+    },
+    {
+     "pieza": "lista",
+     "dur": 110,
+     "titulo": "Qué *incluye*",
+     "puntos": [
+      "Diagnóstico",
+      "Un agente a tu medida",
+      "Un mes de ajuste"
+     ]
+    },
+    {
+     "pieza": "cita",
+     "dur": 156,
+     "texto": "Aquí va lo que dijo *tu cliente*, palabra por palabra.",
+     "autor": "Nombre del cliente",
+     "cargo": "solo si es real y te dio permiso",
+     "toma": {
+      "src": "src/tu-toma.mp4"
+     }
+    },
+    {
+     "pieza": "cierre",
+     "dur": 60,
+     "texto": "Comenta *AGENTE*",
+     "marca": "Tu marca",
+     "cuenta": "@tucuenta"
+    }
+   ]
+  },
+  "lista": {
+   "para": "top 3 o recomendaciones",
+   "nota": "Del 3 al 1. Cada punto lleva su imagen; el número manda.",
+   "piel": "recomendacion-dia-n-cartel",
+   "bloques": [
+    {
+     "pieza": "pregunta",
+     "dur": 48,
+     "texto": "Tres que *sí* valen la pena"
+    },
+    {
+     "pieza": "capitulo",
+     "dur": 36,
+     "numero": 3,
+     "de": 3,
+     "titulo": "La *rara*",
+     "etiqueta": "Número"
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 60
+    },
+    {
+     "pieza": "capitulo",
+     "dur": 36,
+     "numero": 2,
+     "de": 3,
+     "titulo": "La *segura*",
+     "etiqueta": "Número"
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 60
+    },
+    {
+     "pieza": "capitulo",
+     "dur": 36,
+     "numero": 1,
+     "de": 3,
+     "titulo": "La *mejor*",
+     "etiqueta": "Número"
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 72
+    },
+    {
+     "pieza": "cierre",
+     "dur": 60,
+     "texto": "¿Cuál *falta*?",
+     "marca": "Tu marca",
+     "cuenta": "@tucuenta"
+    }
+   ]
+  },
+  "documental": {
+   "para": "historia con archivo",
+   "nota": "Fecha, lugar, conflicto. Máximo dos estilos: el de archivo y uno invitado.",
+   "piel": "montaje-documental-archivo-tipografico",
+   "bloques": [
+    {
+     "edl": "../archivo_tipografico/edl.json",
+     "skill": "montaje-documental-archivo-tipografico",
+     "de": 0,
+     "a": 150
+    },
+    {
+     "pieza": "linea",
+     "dur": 132,
+     "hitos": [
+      {
+       "cuando": "1951",
+       "texto": "Se abre"
+      },
+      {
+       "cuando": "1958",
+       "texto": "Se *llena*"
+      },
+      {
+       "cuando": "1964",
+       "texto": "Se cierra"
+      }
+     ]
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 72,
+     "nombre": "archivo"
+    },
+    {
+     "pieza": "tarjeta",
+     "dur": 65,
+     "imagen": "src/tu-foto.jpg",
+     "titulo": "El *documento*",
+     "pie": "Con su fecha y su fuente."
+    },
+    {
+     "pieza": "cita",
+     "dur": 96,
+     "texto": "Una voz de la *época*.",
+     "autor": "Nombre",
+     "cargo": "cargo, año"
+    },
+    {
+     "puente": "hoy",
+     "dur": 20
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 72,
+     "nombre": "el lugar hoy",
+     "look": "none"
+    },
+    {
+     "pieza": "cierre",
+     "dur": 60,
+     "texto": "Fuentes en la *descripción*",
+     "marca": "Tu marca",
+     "cuenta": "@tucuenta"
+    }
+   ]
+  },
+  "ensayo": {
+   "para": "defender una idea a cámara",
+   "nota": "Una idea por capítulo. Vuelve a la cara después de cada pieza.",
+   "piel": "cabeza-parlante-texto-lateral-tv",
+   "bloques": [
+    {
+     "edl": "../texto_lateral_tv/edl.json",
+     "skill": "cabeza-parlante-texto-lateral-tv",
+     "de": 0,
+     "a": 120
+    },
+    {
+     "pieza": "capitulo",
+     "dur": 54,
+     "numero": 1,
+     "de": 3,
+     "titulo": "La *idea*",
+     "etiqueta": "Parte"
+    },
+    {
+     "edl": "../texto_lateral_tv/edl.json",
+     "skill": "cabeza-parlante-texto-lateral-tv",
+     "de": 120,
+     "a": 240
+    },
+    {
+     "pieza": "cita",
+     "dur": 96,
+     "texto": "Quien lo dijo *antes*.",
+     "autor": "Autor",
+     "cargo": "obra, año"
+    },
+    {
+     "edl": "../texto_lateral_tv/edl.json",
+     "skill": "cabeza-parlante-texto-lateral-tv",
+     "de": 240,
+     "a": 360
+    },
+    {
+     "pieza": "barras",
+     "dur": 84,
+     "titulo": "La *evidencia*",
+     "items": [
+      {
+       "texto": "Uno",
+       "valor": 58,
+       "sufijo": " %",
+       "clave": true
+      },
+      {
+       "texto": "Dos",
+       "valor": 24,
+       "sufijo": " %"
+      },
+      {
+       "texto": "Tres",
+       "valor": 18,
+       "sufijo": " %"
+      }
+     ],
+     "fuente": "Dato de ejemplo: pon el tuyo y su fuente"
+    },
+    {
+     "edl": "../texto_lateral_tv/edl.json",
+     "skill": "cabeza-parlante-texto-lateral-tv",
+     "de": 360,
+     "a": 480
+    },
+    {
+     "pieza": "cierre",
+     "dur": 60,
+     "texto": "¿Tú qué *opinas*?",
+     "marca": "Tu marca",
+     "cuenta": "@tucuenta"
+    }
+   ]
+  },
+  "dato": {
+   "para": "un solo dato bien contado",
+   "nota": "Pregunta, cifra, qué significa. Nada más.",
+   "piel": "subtitulado-luminoso",
+   "bloques": [
+    {
+     "pieza": "pregunta",
+     "dur": 42,
+     "texto": "¿Cuántos ya lo *usan*?"
+    },
+    {
+     "pieza": "dato",
+     "dur": 72,
+     "valor": 38,
+     "sufijo": "%",
+     "texto": "ya cambió *cómo trabaja*",
+     "fuente": "Dato de ejemplo: pon el tuyo y su fuente",
+     "grafica": "puntos"
+    },
+    {
+     "src": "src/tu-toma.mp4",
+     "dur": 48
+    },
+    {
+     "pieza": "cierre",
+     "dur": 42,
+     "texto": "Guárdalo",
+     "marca": "Tu marca",
+     "cuenta": "@tucuenta"
+    }
+   ]
+  },
+  "papel": {
+   "para": "explicar con las manos: papel, tinta, cuaderno",
+   "nota": "Los tres estilos de papel conviven; el puente siempre es rasgado o mancha.",
+   "piel": "animacion-papel-rojo-negro",
+   "bloques": [
+    {
+     "edl": "../papel_rojo/edl.json",
+     "skill": "animacion-papel-rojo-negro",
+     "de": 0,
+     "a": 150
+    },
+    {
+     "pieza": "lista",
+     "dur": 110,
+     "titulo": "Cómo se *hace*",
+     "puntos": [
+      "Dibuja",
+      "Tacha",
+      "Prueba"
+     ]
+    },
+    {
+     "puente": "entonces",
+     "dur": 18
+    },
+    {
+     "edl": "../collage_papel/edl.json",
+     "skill": "montaje-collage-papel",
+     "de": 0,
+     "a": 120
+    },
+    {
+     "pieza": "tarjeta",
+     "dur": 60,
+     "imagen": "src/tu-foto.jpg",
+     "titulo": "La primera *versión*",
+     "pie": "Hecha a mano.",
+     "piel": "montaje-collage-papel"
+    },
+    {
+     "puente": "",
+     "dur": 14,
+     "piel": "cuaderno-mapa-mental-dibujado"
+    },
+    {
+     "edl": "../cuaderno_mapa/edl.json",
+     "skill": "cuaderno-mapa-mental-dibujado",
+     "de": 0,
+     "a": 140
+    },
+    {
+     "pieza": "cierre",
+     "dur": 60,
+     "texto": "Hazlo con *papel*",
+     "marca": "Tu marca",
+     "cuenta": "@tucuenta",
+     "piel": "cuaderno-mapa-mental-dibujado"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "grain": 0,
+  "vignette": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "bl_pregunta",
+   "piel": "edit-motivacional-palabra-gotica",
+   "dur": 72,
+   "clean": true,
+   "acabado": true,
+   "texto": "¿A qué le tienes *miedo*?",
+   "respuesta": "a nada",
+   "cuando": 50
+  },
+  {
+   "scene": "bl_cita",
+   "piel": "montaje-documental-archivo-tipografico",
+   "dur": 96,
+   "clean": true,
+   "acabado": true,
+   "texto": "La herramienta no te reemplaza. Te *reemplaza* quien sí la usa.",
+   "autor": "Voz de ejemplo",
+   "cargo": "cambia el nombre por el real"
+  },
+  {
+   "scene": "bl_lista",
+   "piel": "comparativa-boceto-final",
+   "dur": 110,
+   "clean": true,
+   "acabado": true,
+   "titulo": "Tres reglas para *empezar*",
+   "puntos": [
+    "Una sola tarea",
+    "Un ejemplo bueno",
+    "Revisa antes de enviar"
+   ]
+  },
+  {
+   "scene": "bl_definicion",
+   "piel": "documental-filosofia-grabado",
+   "dur": 96,
+   "clean": true,
+   "acabado": true,
+   "palabra": "criterio",
+   "clase": "sustantivo",
+   "texto": "Saber qué *no* hacer aunque se pueda.",
+   "nota": "definición propia"
+  },
+  {
+   "scene": "bl_capitulo",
+   "piel": "montaje-tarjetas-apiladas",
+   "dur": 60,
+   "clean": true,
+   "acabado": true,
+   "numero": 2,
+   "de": 4,
+   "titulo": "El *primer* error",
+   "etiqueta": "Parte"
+  },
+  {
+   "scene": "bl_lista",
+   "piel": "cuaderno-mapa-mental-dibujado",
+   "dur": 110,
+   "clean": true,
+   "acabado": true,
+   "titulo": "Lo que *falta*",
+   "puntos": [
+    "Preguntar mejor",
+    "Borrar la mitad",
+    "Firmarlo"
+   ]
+  },
+  {
+   "scene": "bl_pregunta",
+   "piel": "montaje-relleno-fractal",
+   "dur": 60,
+   "clean": true,
+   "acabado": true,
+   "texto": "¿Lo ves *tú* o lo ve la máquina?"
+  },
+  {
+   "scene": "bl_cita",
+   "piel": "ensayo-visual-objetos-tipografia",
+   "dur": 84,
+   "clean": true,
+   "acabado": true,
+   "texto": "Casi nunca lo piensas *dos veces*.",
+   "autor": "Voz de ejemplo"
+  }
+ ]
+}

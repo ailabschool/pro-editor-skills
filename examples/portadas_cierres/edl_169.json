@@ -1,0 +1,237 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 30,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "pc_apertura",
+   "dur": 57,
+   "lineas": [
+    "TODO",
+    "EMPIEZA",
+    "AQUÍ"
+   ],
+   "emblema": "estrella",
+   "fondo": "#d8412a",
+   "acento": "#ffd98a",
+   "color": "#fff6e6",
+   "clean": true
+  },
+  {
+   "scene": "pc_objeto3d",
+   "dur": 75,
+   "etiqueta": "EPISODIO 04",
+   "sub": "bajar es opcional",
+   "serie": "CUADERNO DE RUTA",
+   "titulo": "El cañón de noche",
+   "clean": true
+  },
+  {
+   "scene": "pc_cartel",
+   "dur": 84,
+   "marca": "CASA NORTE",
+   "titulo": "rutas de invierno",
+   "pie": "solo este mes",
+   "imagenes": [
+    "src/canon_aereo_desert_view.mp4",
+    "src/rio_rapido_pinos.mp4",
+    "src/risco_redwall_cielo.mp4",
+    "src/canon_cielo_bruma.mp4"
+   ],
+   "clean": true
+  },
+  {
+   "scene": "pc_diagonal",
+   "dur": 81,
+   "cada": 27,
+   "variantes": [
+    {
+     "src": "src/rio_rapido_pinos.mp4",
+     "color": "#2f7d5b",
+     "nombre": "RÍO",
+     "lineas": [
+      "Río",
+      "agua fría, paso lento"
+     ]
+    },
+    {
+     "src": "src/canon_aereo_desert_view.mp4",
+     "color": "#c8642b",
+     "nombre": "CAÑÓN",
+     "lineas": [
+      "Cañón",
+      "todo el día de subida"
+     ]
+    },
+    {
+     "src": "src/nubes_atardecer.mp4",
+     "color": "#33477f",
+     "nombre": "CIELO",
+     "lineas": [
+      "Cielo",
+      "la mejor hora: las seis"
+     ]
+    }
+   ],
+   "clean": true
+  },
+  {
+   "scene": "pc_tarjeta",
+   "dur": 64,
+   "linea": "lo único que te llevas",
+   "palabras": [
+    "TIEMPO",
+    "CALMA",
+    "VISTA",
+    "GANAS"
+   ],
+   "cada": 16,
+   "pie": "CUADERNO DE RUTA",
+   "clean": true
+  },
+  {
+   "scene": "pc_zigzag",
+   "dur": 96,
+   "items": [
+    {
+     "src": "src/rio_rapido_pinos.mp4",
+     "titulo": "1. El río",
+     "texto": "empieza fácil y engaña"
+    },
+    {
+     "src": "src/acantilado_excursionistas.mp4",
+     "titulo": "2. La pared",
+     "texto": "aquí se queda la mitad"
+    },
+    {
+     "src": "src/nubes_atardecer.mp4",
+     "titulo": "3. La cima",
+     "texto": "llega antes de las seis"
+    }
+   ],
+   "clean": true
+  },
+  {
+   "scene": "pc_partida",
+   "dur": 66,
+   "srcs": [
+    "src/risco_redwall_cielo.mp4",
+    "src/rio_rapido_pinos.mp4",
+    "src/canon_aereo_desert_view.mp4",
+    "src/rio_vuelo_canon.mp4",
+    "src/canon_cielo_bruma.mp4"
+   ],
+   "palabras": [
+    "NO",
+    "ESTÁ",
+    "LEJOS,",
+    "ESTÁ",
+    "ARRIBA"
+   ],
+   "cada": 9,
+   "clean": true
+  },
+  {
+   "scene": "pc_revelado",
+   "dur": 78,
+   "titulo": "GUÍA",
+   "sub": "volumen uno",
+   "palabras": [
+    "mapas",
+    "rutas",
+    "horarios",
+    "consejos"
+   ],
+   "clean": true
+  },
+  {
+   "scene": "pc_emblemas",
+   "dur": 99,
+   "formas": [
+    "hexagono",
+    "rayo",
+    "estrella"
+   ],
+   "rotulos": [
+    "PLANEA",
+    "SUBE",
+    "LLEGA"
+   ],
+   "cada": 33,
+   "colores": [
+    "#ff6a3d",
+    "#ffc24a",
+    "#ff4d6d"
+   ],
+   "clean": true
+  },
+  {
+   "scene": "pc_muro",
+   "dur": 72,
+   "srcs": [
+    "src/nubes_atardecer.mp4",
+    "src/canon_aereo_desert_view.mp4",
+    "src/rio_rapido_pinos.mp4",
+    "src/risco_redwall_cielo.mp4",
+    "src/canon_cielo_bruma.mp4",
+    "src/acantilado_excursionistas.mp4",
+    "src/rio_vuelo_canon.mp4",
+    "src/risco_redwall_sol.mp4",
+    "src/rio_rapido_detalle.mp4"
+   ],
+   "palabra": "RUTAS",
+   "clean": true
+  },
+  {
+   "scene": "pc_triptico",
+   "dur": 63,
+   "src": "src/canon_aereo_desert_view.mp4",
+   "lados": [
+    "src/rio_rapido_pinos.mp4",
+    "src/nubes_atardecer.mp4"
+   ],
+   "rotulos": [
+    "RÍO",
+    "CAÑÓN",
+    "CIELO"
+   ],
+   "clean": true
+  },
+  {
+   "scene": "pc_hoja",
+   "dur": 90,
+   "src": "src/acantilado_excursionistas.mp4",
+   "src2": "src/rio_rapido_pinos.mp4",
+   "cabecera": "EL INFORME",
+   "titulo": "Lo que nadie vio venir",
+   "clean": true
+  },
+  {
+   "scene": "pc_matchcut",
+   "dur": 66,
+   "src": "src/rio_vuelo_canon.mp4",
+   "src2": "src/rio_rapido_pinos.mp4",
+   "rotulo": "el río de lejos",
+   "rotulo2": "el río de cerca",
+   "clean": true
+  },
+  {
+   "scene": "pc_cierre",
+   "dur": 105,
+   "marca": "CUADERNO DE RUTA",
+   "lema": "nuevas rutas cada semana",
+   "aliado": "CASA NORTE",
+   "clean": true
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}
