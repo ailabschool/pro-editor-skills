@@ -69,10 +69,12 @@
 | napoleon_0.jpg | File:David - Napoleon crossing the Alps - Malmaison1 detail1.jpg · https://commons.wikimedia.org/wiki/File:David_-_Napoleon_crossing_the_Alps_-_Malmaison1_detail1.jpg | Public domain |
 | pl43-43.jpg | Willis, *An attempt to analyse the automaton chess player* (1821) · https://archive.org/details/robertwillis2016-1821-attempt-analyse-automaton-chess-player | Public Domain Mark 1.0 |
 
-La voz es provisional (texto a voz). El grabado y las fotos se usan como evidencia o ambientación; las personas de archivo no representan a las personas de la historia.
+Los archivos `*_matte.mp4` son el recorte de la persona del clip del mismo nombre.
+
+La voz es sintética: ElevenLabs, voz «Alejandro» (modelo eleven_v4), generada en una sola toma por pieza. El grabado y las fotos se usan como evidencia o ambientación; las personas de archivo no representan a las personas de la historia.
 
 ## Datos comprobados
 
 - El autómata: 1770, 84 años de exhibiciones, incendio de 1854 (JSTOR Daily, Nature 421:214, History.com).
-- ELIZA: 1966, MIT; la secretaria pidió quedarse a solas (IEEE Spectrum, Smithsonian).
+- ELIZA: 1966, MIT (Massachusetts); la secretaria pidió quedarse a solas (IEEE Spectrum, Smithsonian).
 - Primera imagen digital: 1957, 176 × 176 puntos (NIST).
