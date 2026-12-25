@@ -31,6 +31,26 @@ python3 kit/bloques.py --continua montaje-collage-papel         # las piezas que
 python3 kit/bloques.py montaje.json --formato 9:16 --render     # arma, revisa y renderiza
 ```
 
+## Partituras: la edición completa de 30 videos
+
+Una **partitura** guarda la edición de un video entero, sin su contenido: cuadros por plano, transición, cámara, color, sonido y tipo de escena. El motor la vuelve a tocar con tu tema y tu material, en 16:9, 9:16 o 4:3. Hay 30, completas (39 minutos, 3,539 planos).
+
+![La misma edición en horizontal y en vertical](skills/hipercorte-editorial-partituras/formatos.jpg)
+
+| Skill | Para qué |
+|---|---|
+| [`hipercorte-editorial-partituras`](skills/hipercorte-editorial-partituras) | Tocar una partitura completa o componer con sus escenas y reglas. |
+| [`diseno-sonoro-partitura`](skills/diseno-sonoro-partitura) | Efectos, silencios y música original según la relación medida entre transición y sonido. |
+| [`historia-con-evidencia`](skills/historia-con-evidencia) | El estilo de casa: piezas propias que muestran la prueba. Tres ejemplos completos. |
+
+```bash
+python3 kit/partitura.py references/hipercorte-editorial/partituras/<id>.json --lib mi_material --formato 9:16 -o edl.json --p 1080
+python3 kit/proedit.py edl.json mudo.mp4
+python3 kit/sonido_partitura.py edl.json mudo.mp4 -o final.mp4 --voz voz.wav --efectos references/hipercorte-editorial/sonido/<id>.json
+```
+
+[Síntesis y tabla de las 30](references/hipercorte-editorial/SINTESIS.md) · [Escenas](references/hipercorte-editorial/CATALOGO.md) · [Sonido medido](references/hipercorte-editorial/SONIDO.md) · [Paridad](references/hipercorte-editorial/PARIDAD.md)
+
 ## Encuentra tu skill
 
 ¿No sabes cuál cargar? El agente empieza en [`pro-editor-router`](skills/pro-editor-router). Para buscarla tú, hay dos entradas: por el reel que quieres imitar o por lo que quieres lograr. **Todas las skills editan en horizontal (16:9) y en vertical (9:16)**; cada `SKILL.md` tiene su sección «Formatos».
@@ -100,6 +120,9 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 | Pura tipografía tecleada, matriz de puntos, capturas de sitios | [`tecleo-matriz-de-puntos`](skills/tecleo-matriz-de-puntos) |
 | Look analógico sobre un video ya montado (tele de tubo, VHS, monitor ámbar, glitch en los cortes, grano, fugas de luz) | [`vhs-filtros-analogicos`](skills/vhs-filtros-analogicos) |
 | Convertir otro video de referencia en una skill nueva | [`ingenieria-inversa-video-a-skill`](skills/ingenieria-inversa-video-a-skill) |
+| **Un ensayo documental de hipercorte completo**, tomando la edición medida de un video entero | [`hipercorte-editorial-partituras`](skills/hipercorte-editorial-partituras) (30 partituras) |
+| Contar una historia real con evidencia en pantalla, con estilo propio | [`historia-con-evidencia`](skills/historia-con-evidencia) |
+| Diseño sonoro y música original que siguen las transiciones | [`diseno-sonoro-partitura`](skills/diseno-sonoro-partitura) |
 
 ## Qué hay
 

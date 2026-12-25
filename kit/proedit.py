@@ -390,6 +390,7 @@ def font(weight, px):
             _font_cache[key] = f
             return f
         p = w if w.lower().endswith((".ttf", ".otf")) else os.path.join(FONTS, f"Montserrat-{w}.ttf")
+        if p.startswith("fonts/"): p = os.path.join(FONTS, p[6:])
         _font_cache[key] = ImageFont.truetype(p, px)
     return _font_cache[key]
 
@@ -1005,6 +1006,11 @@ class Render:
         if path not in self.src:
             p = path if os.path.isabs(path) else os.path.join(self.base, path)
             self.src[path] = Source(p, self.fps)
+            vid = [k for k, v in self.src.items() if not v.is_img and k != path]
+            for k in vid[:-23]:                  # cada video abierto cuesta memoria: se quedan los 24 usados más recientemente
+                self.src.pop(k).cap.release()
+        else:
+            self.src[path] = self.src.pop(path)
         return self.src[path]
 
     def plate(self, spec, i, dur, extra_s=1.0, W=None, H=None, box=None):
@@ -1275,18 +1281,26 @@ class Render:
             t = clamp((g - f0) / max(f1 - f0 + 5, 1))
             sc = lerp(ph["grow"][0], ph["grow"][1], t ** 2.6 if t < .8 else .8 ** 2.6 + (1 - .8 ** 2.6) * EASE["out"]((t - .8) / .2))
         cx, cy = (ph["x"] or cs["x"]) * W, (ph["y"] or cs["y"]) * H
-        x0 = cx - rg_full.shape[1] * sc / 2
+        x0 = cx if cs.get("anchor") == "l" else cx - rg_full.shape[1] * sc / 2
+        if cs.get("auto") and self._fondo_claro(f, cx, cy, rg_full.shape[1] / 2, px / 2):      # sobre blanco, el subtítulo pasa a negro
+            rg = text_rgba(part, px, cs["weight"], "#17171a", cs["tracking"], 0)
         a_ = 1.0
         if ph.get("fade_from") is not None and g >= ph["fade_from"]:
             a_ = 1 - (g - ph["fade_from"] + 1) / max(ph["end"] - ph["fade_from"], 1)
         blit(f, rg, x0, cy, a_, sc, anchor="l")
+
+    @staticmethod
+    def _fondo_claro(f, cx, cy, mw, mh):
+        z = f[int(max(cy - mh, 0)):int(cy + mh) + 1, int(max(cx - mw, 0)):int(cx + mw) + 1]
+        return z.size > 0 and z[::4, ::4].mean() > 168
 
     def _caption_wrap(self, f, g, ph, px, maxw):
         """Frase más ancha que el cuadro (pasa al llevar un EDL horizontal a vertical): renglones centrados,
         cada palabra en su lugar final. Una sola palabra que no cabe se reduce."""
         cs = self.cap_style
         W, H = self.W, self.H
-        tx = lambda t, p=px: text_rgba(t, p, cs["weight"], cs["color"], cs["tracking"], cs["shadow"])
+        neg = cs.get("auto") and self._fondo_claro(f, (ph["x"] or cs["x"]) * W, (ph["y"] or cs["y"]) * H, maxw / 2, px)
+        tx = lambda t, p=px: text_rgba(t, p, cs["weight"], "#17171a" if neg else cs["color"], cs["tracking"], 0 if neg else cs["shadow"])
         ws = [w for _, w in ph["words"]]
         k = min(1.0, maxw / max(tx(w).shape[1] for w in ws))
         px = max(8, int(px * k))

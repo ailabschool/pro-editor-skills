@@ -51,6 +51,9 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | revisar el MP4 final (negro, congelado, texto cortado, zonas de la app, volumen) y exportarlo | `revision-y-exportacion-final` |
 | darle a un video ya montado look de tele de tubo, VHS, monitor ámbar, glitch en los cortes, grano o fugas de luz (looks `als-…` de Ai Lab School; filtros de VHS Productions, MIT) | `vhs-filtros-analogicos` |
 | editar un video completo con este montaje (todo en uno, instalable) | `montaje-documental-hipercorte` |
+| un ensayo documental de hipercorte **completo**, con la edición medida de un video entero (30 partituras: cortes, transiciones, color, sonido), con otro tema y en 16:9 o 9:16 | `hipercorte-editorial-partituras` |
+| una historia real de ciencia, tecnología o IA contada con documentos y archivo, estilo propio | `historia-con-evidencia` |
+| efectos y música original que siguen cada transición del EDL, con voz a −14 LUFS | `diseno-sonoro-partitura` |
 | siluetas, ojos, manos o caminantes rellenos de texturas fractales que cambian cada cuadro (estilo «relleno fractal», ref. DdRkI5hMu64) | `montaje-relleno-fractal` |
 | collage sobre papel crema: fotos y video en marcos que cambian por corte, letra a mano, garabatos, recortes rasgados, personajes de papel (ref. DfsWa0dpXb5) | `montaje-collage-papel` |
 | «como el reel de la carrera de la IA», documental de corte rápido con archivo, texto mínimo al centro, 16:9 o 9:16 | `edit-documental-hipercorte` |
