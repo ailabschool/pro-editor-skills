@@ -1,0 +1,346 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.18,
+  "grain": 0.04,
+  "bloom": 0.16,
+  "soft": 0.22,
+  "ca": 0.0008,
+  "cap": 0.985,
+  "contrast": 1.08,
+  "pivot": 18
+ },
+ "shots": [
+  {
+   "scene": "ig_simbolico",
+   "modo": "ojos",
+   "dur": 54,
+   "src": "src/ojos.mp4",
+   "in": 1.9,
+   "ojos": [
+    0.255,
+    0.245,
+    0.575,
+    0.385
+   ],
+   "sub": "Todos voltean a verte.",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050303"
+     ],
+     [
+      0.26,
+      "#2a120d"
+     ],
+     [
+      0.6,
+      "#a65a33"
+     ],
+     [
+      1,
+      "#ffe6bd"
+     ]
+    ],
+    "mix": 0.55,
+    "gamma": 1.0
+   },
+   "fuente": "serif",
+   "sub_alto": 0.044
+  },
+  {
+   "scene": "ig_rostro",
+   "dur": 52,
+   "src": "src/mesa.mp4",
+   "in": 0.2,
+   "sub": "Hay olores que no perdonan.",
+   "sub_estilo": "maquina",
+   "look": "none"
+  },
+  {
+   "scene": "ig_pelicula",
+   "dur": 27,
+   "sub": "Pasaron los años.",
+   "look": "none",
+   "paleta": [
+    "#1c1512",
+    "#241b16",
+    "#15100e"
+   ]
+  },
+  {
+   "src": "src/mesa.mp4",
+   "dur": 34,
+   "in": 0.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050303"
+     ],
+     [
+      0.26,
+      "#2a120d"
+     ],
+     [
+      0.6,
+      "#a65a33"
+     ],
+     [
+      1,
+      "#ffe6bd"
+     ]
+    ],
+    "mix": 0.46,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.04,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "ig_motas",
+    "frames": 12
+   }
+  },
+  {
+   "scene": "ig_materia",
+   "dur": 40,
+   "cada": 5,
+   "sub": "Papel, pintura, tinta, fuego.",
+   "sub_estilo": "maquina",
+   "look": "none"
+  },
+  {
+   "src": "src/album.mp4",
+   "dur": 34,
+   "in": 0.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050303"
+     ],
+     [
+      0.26,
+      "#2a120d"
+     ],
+     [
+      0.6,
+      "#a65a33"
+     ],
+     [
+      1,
+      "#ffe6bd"
+     ]
+    ],
+    "mix": 0.46,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.04,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "ig_astillas",
+    "frames": 12
+   }
+  },
+  {
+   "scene": "ig_simbolico",
+   "modo": "dibujo",
+   "figura": "foco",
+   "dur": 48,
+   "look": "none"
+  },
+  {
+   "scene": "ig_grano",
+   "dur": 48,
+   "texto": "Respira hondo",
+   "look": "none"
+  },
+  {
+   "src": "src/copa.mp4",
+   "dur": 34,
+   "in": 0.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050303"
+     ],
+     [
+      0.26,
+      "#2a120d"
+     ],
+     [
+      0.6,
+      "#a65a33"
+     ],
+     [
+      1,
+      "#ffe6bd"
+     ]
+    ],
+    "mix": 0.46,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.04,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "ig_remolino",
+    "frames": 14
+   }
+  },
+  {
+   "scene": "ig_metamorfosis",
+   "dur": 60,
+   "cada": 10,
+   "srcs": [
+    [
+     "src/vaso.mp4",
+     0.1
+    ],
+    [
+     "src/copa.mp4",
+     0.2
+    ],
+    [
+     "src/pastel.mp4",
+     0.2
+    ],
+    [
+     "src/respira.mp4",
+     0.3
+    ]
+   ],
+   "in": 0.1,
+   "color": "#ffc27a",
+   "sub": "Una llama nunca es la misma.",
+   "look": "none",
+   "fuente": "serif",
+   "sub_alto": 0.044
+  },
+  {
+   "scene": "ig_pintura",
+   "dur": 66,
+   "src": "src/camina.mp4",
+   "in": 0.2,
+   "forma": "gota",
+   "look": "none"
+  },
+  {
+   "scene": "ig_fichas",
+   "dur": 81,
+   "cada": 18,
+   "cada_mult": 15,
+   "fichas": [
+    {
+     "a": "primero",
+     "icono": "vela",
+     "b": "una"
+    },
+    {
+     "a": "luego",
+     "icono": "vela",
+     "b": "otra"
+    }
+   ],
+   "remate": "y un día ya no caben en el pastel",
+   "look": "none"
+  },
+  {
+   "src": "src/perfil.mp4",
+   "dur": 48,
+   "in": 0.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050303"
+     ],
+     [
+      0.26,
+      "#2a120d"
+     ],
+     [
+      0.6,
+      "#a65a33"
+     ],
+     [
+      1,
+      "#ffe6bd"
+     ]
+    ],
+    "mix": 0.46,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.04,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "ig_adelantado",
+    "frames": 14
+   },
+   "post": [
+    {
+     "type": "ig_estrobo",
+     "start": 30,
+     "dur": 18
+    }
+   ]
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}

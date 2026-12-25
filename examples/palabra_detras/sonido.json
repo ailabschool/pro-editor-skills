@@ -1,0 +1,36 @@
+{
+ "idea": "Tambores mientras carga. Al soltar la barra la música se va con ella y queda el cuerpo que respira; las lámparas se apagan una por una, cada una con su interruptor.",
+ "dur": 20.0,
+ "musica": {
+  "titulo": "Epical Drums 04", "autor": "Grigoriy Nuzhny", "url": "https://assets.mixkit.co/music/679/679.mp3",
+  "tramos": [
+   {"de": 0, "a": 9.875, "ini": 47.67, "vel": 1.008, "vol": 0, "que": "carga"},
+   {"de": 9.875, "a": 12.5, "vol": 1, "que": "el gimnasio solo hace la pregunta"},
+   {"de": 12.5, "a": 14.583, "vol": -6, "agudos": 700, "que": "la respuesta llega después"},
+   {"de": 14.583, "a": 15.6, "vol": -2, "sale": 0.5, "que": "suelta"},
+   {"de": 17.0, "a": 19.2, "vol": -9, "agudos": 350, "entra": 0.6, "sale": 0.1, "que": "un eco lejos, hasta que se apaga"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -2, "pico": 0.17, "antes": 0.04, "cola": 1.0, "que": "aquí no"},
+  {"s": 0.45, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -12, "pan": -0.4, "pico": 0.72, "antes": 0.25, "cola": 0.3, "que": "la cuerda"},
+  {"s": 1.3, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -12, "pan": 0.3, "pico": 0.16, "antes": 0.12, "cola": 0.3, "que": "sube"},
+  {"s": 2.02, "url": "https://assets.mixkit.co/active_storage/sfx/2116/2116.wav", "vol": -3, "pico": 1.11, "antes": 0.06, "cola": 0.7, "que": "aquí te rompes"},
+  {"s": 2.4, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -2, "vel": 1.05, "pico": 0.17, "antes": 0.05, "cola": 0.9, "baja": 2, "que": "te rompes"},
+  {"s": 3.69, "url": "https://assets.mixkit.co/active_storage/sfx/2102/2102.wav", "vol": -9, "pan": 0.25, "pico": 0.545, "antes": 0.05, "cola": 0.5, "que": "la barra"},
+  {"s": 4.6, "url": "https://assets.mixkit.co/active_storage/sfx/2054/2054.wav", "vol": -12, "pan": -0.2, "pico": 0.085, "antes": 0.06, "cola": 0.4, "que": "exhala"},
+  {"s": 6.69, "url": "https://assets.mixkit.co/active_storage/sfx/2115/2115.wav", "vol": -7, "pan": 0.2, "pico": 1.55, "antes": 0.2, "cola": 0.4, "que": "empuja"},
+  {"s": 8.69, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -7, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "no crece nada"},
+  {"s": 9.9, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "el gimnasio"},
+  {"s": 11.56, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -12, "pan": 0.3, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "la pregunta"},
+  {"s": 12.75, "url": "https://assets.mixkit.co/active_storage/sfx/1909/1909.wav", "vol": -7, "pan": 0.1, "pico": 0.405, "antes": 0.25, "cola": 1.5, "sale": 0.3, "que": "respira"},
+  {"s": 15.62, "url": "https://assets.mixkit.co/active_storage/sfx/2116/2116.wav", "vol": 2, "pan": -0.1, "vel": 0.95, "pico": 1.11, "antes": 0.05, "cola": 0.75, "que": "la barra toca el piso"},
+  {"s": 15.63, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -4, "vel": 0.92, "pico": 0.17, "antes": 0.03, "cola": 1.0, "que": "la barra toca el piso"},
+  {"s": 16.75, "url": "https://assets.mixkit.co/active_storage/sfx/1909/1909.wav", "vol": -5, "pan": 0.05, "pico": 2.27, "antes": 0.3, "cola": 1.4, "sale": 0.3, "que": "respira"},
+  {"s": 18.68, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -6, "pan": -0.6, "pico": 0.275, "antes": 0.05, "cola": 0.12, "que": "se apaga una lámpara"},
+  {"s": 18.85, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -5, "pan": 0, "vel": 0.97, "pico": 0.275, "antes": 0.05, "cola": 0.12, "que": "otra"},
+  {"s": 19.01, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -4, "pan": 0.6, "vel": 1.03, "pico": 0.275, "antes": 0.05, "cola": 0.15, "que": "otra"},
+  {"s": 19.22, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": 1, "vel": 0.9, "pico": 0.275, "antes": 0.05, "cola": 0.5, "que": "la última"}
+ ],
+ "sale": 0.05
+}

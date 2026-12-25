@@ -1,10 +1,10 @@
 {
  "w": 1080,
  "h": 1920,
- "fps": 30,
+ "fps": 24,
  "finish": {
-  "vignette": 0,
-  "grain": 0,
+  "vignette": 0.28,
+  "grain": 0.022,
   "bloom": 0,
   "soft": 0,
   "ca": 0,
@@ -12,246 +12,88 @@
  },
  "shots": [
   {
-   "scene": "pd_plano",
-   "src": "src/banquero.mp4",
-   "in": 0.4,
-   "dur": 68,
-   "fondo": 0.3,
-   "sujeto": 1.2,
-   "look": {
-    "stops": [
-     [
-      0,
-      "#030409"
-     ],
-     [
-      0.25,
-      "#0c0f17"
-     ],
-     [
-      0.5,
-      "#363d4d"
-     ],
-     [
-      0.75,
-      "#7f889e"
-     ],
-     [
-      1,
-      "#d5d9e6"
-     ]
-    ],
-    "gamma": 1.0
-   },
-   "mascara": {
-    "umbral": 0.5,
-    "rampa": 0.3
-   },
-   "cam": {
+   "scene": "pd_toma",
+   "src": "src/v_cuerda.mp4",
+   "in": 0.18,
+   "dur": 31,
+   "encuadre": {
     "s": [
-     1.0,
-     1.0
+     1.52,
+     1.56
     ],
     "x": [
-     0,
-     0
+     0.255,
+     0.27
     ],
-    "y": [
-     0,
-     0
-    ]
+    "y": 0.06
    }
   },
   {
-   "scene": "pd_plano",
-   "src": "src/joven.mp4",
-   "in": 0.2,
-   "dur": 171,
-   "fondo": 0.3,
-   "sujeto": 1.2,
-   "look": {
-    "stops": [
-     [
-      0,
-      "#030409"
-     ],
-     [
-      0.25,
-      "#0c0f17"
-     ],
-     [
-      0.5,
-      "#363d4d"
-     ],
-     [
-      0.75,
-      "#7f889e"
-     ],
-     [
-      1,
-      "#d5d9e6"
-     ]
-    ],
-    "gamma": 1.0
-   },
-   "mascara": {
-    "umbral": 0.5,
-    "rampa": 0.3
-   },
-   "cam": {
+   "scene": "pd_toma",
+   "src": "src/v_alza.mp4",
+   "in": 0.35,
+   "dur": 17,
+   "encuadre": {
     "s": [
-     1.0,
-     1.0
+     1.18,
+     1.21
     ],
     "x": [
-     0,
-     0
+     -0.08,
+     -0.08
     ],
-    "y": [
-     0,
-     0
-    ]
+    "y": 0
+   },
+   "luz": {
+    "fondo": 0.55
    }
   },
   {
-   "scene": "pd_plano",
-   "src": "src/mujer.mp4",
-   "in": 0.3,
-   "dur": 51,
-   "fondo": 0.3,
-   "sujeto": 1.25,
-   "look": {
-    "stops": [
-     [
-      0,
-      "#030409"
-     ],
-     [
-      0.25,
-      "#0c0f17"
-     ],
-     [
-      0.5,
-      "#363d4d"
-     ],
-     [
-      0.75,
-      "#7f889e"
-     ],
-     [
-      1,
-      "#d5d9e6"
-     ]
-    ],
-    "gamma": 1.0
-   },
-   "mascara": {
-    "umbral": 0.5,
-    "rampa": 0.3
-   },
-   "cam": {
-    "s": [
-     1.0,
-     1.0
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ]
-   }
-  },
-  {
-   "scene": "pd_plano",
-   "src": "src/mayor.mp4",
+   "scene": "pd_toma",
+   "src": "src/cae.mp4",
    "in": 0.5,
-   "dur": 41,
-   "fondo": 0.3,
-   "sujeto": 1.2,
-   "look": {
-    "stops": [
-     [
-      0,
-      "#030409"
-     ],
-     [
-      0.25,
-      "#0c0f17"
-     ],
-     [
-      0.5,
-      "#363d4d"
-     ],
-     [
-      0.75,
-      "#7f889e"
-     ],
-     [
-      1,
-      "#d5d9e6"
-     ]
-    ],
-    "gamma": 1.0
-   },
-   "mascara": {
-    "umbral": 0.5,
-    "rampa": 0.3
-   },
-   "cam": {
+   "dur": 12,
+   "encuadre": {
     "s": [
-     1.0,
-     1.0
+     1.26,
+     1.26
     ],
     "x": [
-     0,
-     0
+     -0.22,
+     -0.22
     ],
-    "y": [
-     0,
-     0
-    ]
+    "y": 0.12
+   },
+   "luz": {
+    "fondo": 0.5
    }
   },
   {
-   "scene": "pd_plano",
-   "src": "src/joven.mp4",
-   "in": 6.4,
-   "dur": 129,
-   "fondo": 0.3,
-   "sujeto": 1.2,
-   "look": {
-    "stops": [
-     [
-      0,
-      "#030409"
-     ],
-     [
-      0.25,
-      "#0c0f17"
-     ],
-     [
-      0.5,
-      "#363d4d"
-     ],
-     [
-      0.75,
-      "#7f889e"
-     ],
-     [
-      1,
-      "#d5d9e6"
-     ]
+   "scene": "pd_toma",
+   "src": "src/cae.mp4",
+   "in": 1.0,
+   "dur": 2,
+   "encuadre": {
+    "s": [
+     1.26,
+     1.26
     ],
-    "gamma": 1.0
+    "x": [
+     -0.22,
+     -0.22
+    ],
+    "y": 0.12
    },
-   "mascara": {
-    "umbral": 0.5,
-    "rampa": 0.3
-   },
-   "cam": {
+   "luz": {
+    "fondo": 0.5
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/cuerda_cerca.mp4",
+   "in": 0.26,
+   "dur": 1,
+   "encuadre": {
     "s": [
      1.0,
      1.0
@@ -260,20 +102,404 @@
      0,
      0
     ],
-    "y": [
+    "y": 0
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/cae.mp4",
+   "in": 1.125,
+   "dur": 2,
+   "encuadre": {
+    "s": [
+     1.26,
+     1.26
+    ],
+    "x": [
+     -0.22,
+     -0.22
+    ],
+    "y": 0.12
+   },
+   "luz": {
+    "fondo": 0.5
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/cuerda_cerca.mp4",
+   "in": 0.32,
+   "dur": 2,
+   "encuadre": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
      0,
      0
-    ]
+    ],
+    "y": 0
    }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/cae.mp4",
+   "in": 1.2917,
+   "dur": 1,
+   "encuadre": {
+    "s": [
+     1.26,
+     1.26
+    ],
+    "x": [
+     -0.22,
+     -0.22
+    ],
+    "y": 0.12
+   },
+   "luz": {
+    "fondo": 0.5
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/cuerda_cerca.mp4",
+   "in": 0.44,
+   "dur": 2,
+   "encuadre": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": 0
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/cae.mp4",
+   "in": 1.4167,
+   "dur": 18,
+   "encuadre": {
+    "s": [
+     1.26,
+     1.29
+    ],
+    "x": [
+     -0.22,
+     -0.42
+    ],
+    "y": 0.12
+   },
+   "luz": {
+    "fondo": 0.5
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/v_barra.mp4",
+   "in": 0.3,
+   "dur": 22,
+   "encuadre": {
+    "s": [
+     1.06,
+     1.09
+    ],
+    "x": [
+     -0.028,
+     -0.028
+    ],
+    "y": 0
+   },
+   "luz": {
+    "fondo": 0.55
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/sudor.mp4",
+   "in": 0.3,
+   "dur": 19,
+   "encuadre": {
+    "s": [
+     1.0,
+     1.02
+    ],
+    "x": [
+     0.28,
+     0.28
+    ],
+    "y": 0
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/v_sube.mp4",
+   "in": 0.38,
+   "dur": 31,
+   "encuadre": {
+    "s": [
+     1.24,
+     1.24
+    ],
+    "x": [
+     0.12,
+     0.12
+    ],
+    "y": 0
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/empuja.mp4",
+   "in": 0.3,
+   "dur": 24,
+   "encuadre": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     -0.05,
+     -0.05
+    ],
+    "y": 0
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/lejos.mp4",
+   "in": 0.32,
+   "dur": 24,
+   "encuadre": {
+    "s": [
+     1.25,
+     1.28
+    ],
+    "x": [
+     0.1,
+     0.1
+    ],
+    "y": 0
+   },
+   "luz": {
+    "fondo": 0.6
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/bici.mp4",
+   "in": 0.2,
+   "dur": 8,
+   "encuadre": {
+    "s": [
+     1.05,
+     1.05
+    ],
+    "x": [
+     -0.06,
+     -0.06
+    ],
+    "y": 0
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/sudor2.mp4",
+   "in": 0.3,
+   "dur": 5,
+   "encuadre": {
+    "s": [
+     1.1,
+     1.1
+    ],
+    "x": [
+     0.5,
+     0.5
+    ],
+    "y": 0
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/bici.mp4",
+   "in": 0.78,
+   "dur": 16,
+   "encuadre": {
+    "s": [
+     1.05,
+     1.05
+    ],
+    "x": [
+     -0.06,
+     -0.06
+    ],
+    "y": 0
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/ancho.mp4",
+   "in": 0.3,
+   "dur": 40,
+   "encuadre": {
+    "s": [
+     1.05,
+     1.09
+    ],
+    "x": [
+     -0.02,
+     -0.02
+    ],
+    "y": 0
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/v_mira.mp4",
+   "in": 0.6,
+   "dur": 23,
+   "encuadre": {
+    "s": [
+     1.18,
+     1.22
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": 0.085
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/v_estira.mp4",
+   "in": 0.3,
+   "dur": 50,
+   "encuadre": {
+    "s": [
+     1.16,
+     1.2
+    ],
+    "x": [
+     -0.205,
+     -0.205
+    ],
+    "y": 0
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/v_suelta.mp4",
+   "in": 0.55,
+   "dur": 28,
+   "encuadre": {
+    "s": [
+     1.38,
+     1.42
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": 0.18
+   },
+   "luz": {
+    "fondo": 0.55
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/hinca.mp4",
+   "in": 0,
+   "dur": 30,
+   "encuadre": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0.33,
+     0.33
+    ],
+    "y": 0
+   }
+  },
+  {
+   "scene": "pd_toma",
+   "src": "src/final.mp4",
+   "in": 0.22,
+   "dur": 64,
+   "encuadre": {
+    "s": [
+     1.26,
+     1.32
+    ],
+    "x": [
+     -0.2,
+     -0.14
+    ],
+    "y": 0.13
+   },
+   "apaga": [
+    {
+     "desde": 40,
+     "zona": [
+      0,
+      0,
+      0.3,
+      1
+     ]
+    },
+    {
+     "desde": 44,
+     "zona": [
+      0.3,
+      0,
+      0.6,
+      1
+     ]
+    },
+    {
+     "desde": 48,
+     "zona": [
+      0.6,
+      0,
+      1,
+      1
+     ]
+    },
+    {
+     "desde": 53
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "dur": 8,
+   "color": "#000000"
   }
  ],
  "gfx": [
   {
    "type": "pd_palabra",
    "start": 0,
-   "dur": 460,
+   "dur": 480,
    "palabras_json": "palabras.json",
-   "estilo": "original"
+   "estilo": "original",
+   "detras": "persona",
+   "fantasma": 0.24,
+   "sombra": 0.5,
+   "tinte": 0.3,
+   "textura": 0.2,
+   "texturas": {
+    "grietas": 1.5,
+    "microscópicas": 1.5
+   }
   }
  ]
 }

@@ -1,0 +1,35 @@
+{
+ "idea": "La música vive en el recuerdo: al principio suena lejos, se apaga con las velas y solo entra clara cuando aparece la casa de la abuela. Al volver a encenderse queda lejos otra vez, para que el video empate con su inicio.",
+ "dur": 22.5,
+ "musica": {
+  "titulo": "Miss You", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/592/592.mp3",
+  "tramos": [
+   {"de": 0, "a": 1.85, "ini": 47.79, "vel": 1.004, "vol": -7, "agudos": 600, "entra": 0.3, "sale": 0.12, "que": "lejos, en la otra habitación"},
+   {"de": 4.917, "a": 16.333, "ini": 52.73, "vel": 1.004, "vol": 0, "que": "entra el recuerdo"},
+   {"de": 16.333, "a": 18.75, "vol": -4, "agudos": 2500, "que": "cede ante el diccionario"},
+   {"de": 18.75, "a": 20.55, "vol": -2, "sale": 0.35, "que": "se quema con la página"},
+   {"de": 21.15, "a": 22.5, "ini": 66.38, "vel": 1.004, "vol": -7, "agudos": 600, "entra": 0.3, "sale": 0.25, "que": "lejos otra vez"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.9, "url": "https://assets.mixkit.co/active_storage/sfx/531/531.wav", "vol": -13, "pan": 0.3, "pico": 2.36, "antes": 0.9, "cola": 0.85, "agudos": 1200, "que": "la fiesta, lejos"},
+  {"s": 1.72, "url": "https://assets.mixkit.co/active_storage/sfx/2660/2660.wav", "vol": -2, "pico": 0.215, "antes": 0.2, "cola": 0.2, "que": "sopla las velas"},
+  {"s": 2.03, "url": "https://assets.mixkit.co/active_storage/sfx/1346/1346.wav", "vol": -9, "pan": 0.1, "pico": 1.06, "antes": 0.2, "cola": 1.6, "graves": 150, "que": "sube el humo"},
+  {"s": 4.0, "url": "https://assets.mixkit.co/active_storage/sfx/2237/2237.wav", "vol": -7, "pan": -0.3, "pico": 0.41, "antes": 0.32, "cola": 0.9, "que": "respira"},
+  {"s": 5.35, "url": "https://assets.mixkit.co/active_storage/sfx/2376/2376.wav", "vol": -5, "pan": 0.2, "pico": 0.43, "antes": 0.4, "cola": 0.45, "que": "crayón: la casa"},
+  {"s": 6.25, "url": "https://assets.mixkit.co/active_storage/sfx/2370/2370.wav", "vol": -9, "pan": -0.2, "pico": 0.03, "antes": 0.02, "cola": 0.8, "que": "crayón: el color"},
+  {"s": 7.19, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -5, "pico": 0.12, "antes": 0.05, "cola": 0.3, "que": "arranca la película"},
+  {"s": 7.25, "url": "https://assets.mixkit.co/active_storage/sfx/1441/1441.wav", "vol": -12, "pan": 0.2, "pico": 2.0, "antes": 0.05, "cola": 1.58, "sale": 0.06, "que": "proyector"},
+  {"s": 8.13, "url": "https://assets.mixkit.co/active_storage/sfx/2597/2597.wav", "vol": -12, "pico": 0.1, "antes": 0.03, "cola": 0.12, "que": "empalme"},
+  {"s": 8.85, "url": "https://assets.mixkit.co/active_storage/sfx/1455/1455.wav", "vol": -14, "pan": -0.5, "pico": 0.1, "antes": 0.05, "cola": 1.2, "graves": 900, "que": "los sentidos hacen fila"},
+  {"s": 11.19, "url": "https://assets.mixkit.co/active_storage/sfx/2350/2350.wav", "vol": -5, "pan": 0.15, "pico": 0.45, "antes": 0.4, "cola": 1.5, "que": "el olfato entra directo"},
+  {"s": 11.19, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.1, "cola": 0.9, "baja": 2, "que": "el olfato entra directo"},
+  {"s": 13.93, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -12, "pan": 0.3, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "doble exposición"},
+  {"s": 15.27, "url": "https://assets.mixkit.co/active_storage/sfx/3108/3108.wav", "vol": -9, "vel": 0.944, "pan": -0.1, "pico": 0.225, "antes": 0.1, "cola": 1.2, "que": "regresas"},
+  {"s": 17.2, "url": "https://assets.mixkit.co/active_storage/sfx/3194/3194.wav", "vol": -5, "pan": -0.15, "pico": 1.1, "antes": 0.7, "cola": 0.3, "que": "el lápiz subraya"},
+  {"s": 19.0, "url": "https://assets.mixkit.co/active_storage/sfx/1329/1329.wav", "vol": -7, "pan": 0.1, "pico": 1.285, "antes": 0.25, "cola": 1.45, "graves": 300, "que": "se quema la página"},
+  {"s": 21.15, "url": "https://assets.mixkit.co/active_storage/sfx/2590/2590.wav", "vol": -5, "pico": 0.145, "antes": 0.04, "cola": 0.7, "que": "se vuelven a encender"}
+ ],
+ "calla": [[20.583, 21.08]],
+ "sale": 0.25
+}

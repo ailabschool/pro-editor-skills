@@ -1,0 +1,257 @@
+{
+ "aviso": "Clips de Mixkit (Mixkit Stock Video Free License): se pueden usar dentro de un video, pero no redistribuir sueltos; por eso no vienen en el repo y este comando los baja y corta.",
+ "archivos": [
+  {
+   "a": "src/navaja.mp4",
+   "url": "https://assets.mixkit.co/videos/43279/43279-1080.mp4",
+   "ini": 0.0,
+   "dur": 3.2,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/filo.mp4",
+   "url": "https://assets.mixkit.co/videos/43224/43224-1080.mp4",
+   "ini": 0.0,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/mirada.mp4",
+   "url": "https://assets.mixkit.co/videos/43222/43222-1080.mp4",
+   "ini": 12.5,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/tijera.mp4",
+   "url": "https://assets.mixkit.co/videos/43232/43232-1080.mp4",
+   "ini": 0.5,
+   "dur": 1.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/maquina.mp4",
+   "url": "https://assets.mixkit.co/videos/40122/40122-1080.mp4",
+   "ini": 0.5,
+   "dur": 1.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/espuma.mp4",
+   "url": "https://assets.mixkit.co/videos/361/361-1080.mp4",
+   "ini": 4.6,
+   "dur": 3.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/capa.mp4",
+   "url": "https://assets.mixkit.co/videos/43220/43220-1080.mp4",
+   "ini": 1.3,
+   "dur": 1.3,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/silla.mp4",
+   "url": "https://assets.mixkit.co/videos/43236/43236-1080.mp4",
+   "ini": 0.3,
+   "dur": 4.0,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/cliente.mp4",
+   "url": "https://assets.mixkit.co/videos/43228/43228-1080.mp4",
+   "ini": 5.4,
+   "dur": 4.0,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/joven.mp4",
+   "url": "https://assets.mixkit.co/videos/40117/40117-1080.mp4",
+   "ini": 0.0,
+   "dur": 3.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/dormido.mp4",
+   "url": "https://assets.mixkit.co/videos/40611/40611-1080.mp4",
+   "ini": 2.6,
+   "dur": 3.6,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/toalla.mp4",
+   "url": "https://assets.mixkit.co/videos/43234/43234-1080.mp4",
+   "ini": 12.65,
+   "dur": 1.1,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/rasura.mp4",
+   "url": "https://assets.mixkit.co/videos/43225/43225-1080.mp4",
+   "ini": 0.2,
+   "dur": 3.6,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/cuello_v.mp4",
+   "url": "https://assets.mixkit.co/videos/40128/40128-1080.mp4",
+   "ini": 0.3,
+   "dur": 2.0,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/barbero_v.mp4",
+   "url": "https://assets.mixkit.co/videos/40126/40126-1080.mp4",
+   "ini": 0.3,
+   "dur": 2.2,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m01.mp4",
+   "url": "https://assets.mixkit.co/videos/43227/43227-360.mp4",
+   "ini": 0.4,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m02.mp4",
+   "url": "https://assets.mixkit.co/videos/43229/43229-360.mp4",
+   "ini": 14.8,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m03.mp4",
+   "url": "https://assets.mixkit.co/videos/43231/43231-360.mp4",
+   "ini": 0.6,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m04.mp4",
+   "url": "https://assets.mixkit.co/videos/43237/43237-360.mp4",
+   "ini": 5.0,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m05.mp4",
+   "url": "https://assets.mixkit.co/videos/43238/43238-360.mp4",
+   "ini": 7.6,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m06.mp4",
+   "url": "https://assets.mixkit.co/videos/43239/43239-360.mp4",
+   "ini": 8.6,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m07.mp4",
+   "url": "https://assets.mixkit.co/videos/43235/43235-360.mp4",
+   "ini": 3.4,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m08.mp4",
+   "url": "https://assets.mixkit.co/videos/40114/40114-360.mp4",
+   "ini": 0.2,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m09.mp4",
+   "url": "https://assets.mixkit.co/videos/40115/40115-360.mp4",
+   "ini": 1.6,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m10.mp4",
+   "url": "https://assets.mixkit.co/videos/40116/40116-360.mp4",
+   "ini": 3.0,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m11.mp4",
+   "url": "https://assets.mixkit.co/videos/40118/40118-360.mp4",
+   "ini": 12.0,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m12.mp4",
+   "url": "https://assets.mixkit.co/videos/40119/40119-360.mp4",
+   "ini": 5.2,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m13.mp4",
+   "url": "https://assets.mixkit.co/videos/40120/40120-360.mp4",
+   "ini": 1.6,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m14.mp4",
+   "url": "https://assets.mixkit.co/videos/40121/40121-360.mp4",
+   "ini": 3.0,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m15.mp4",
+   "url": "https://assets.mixkit.co/videos/40123/40123-360.mp4",
+   "ini": 3.4,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m16.mp4",
+   "url": "https://assets.mixkit.co/videos/40605/40605-360.mp4",
+   "ini": 2.0,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m17.mp4",
+   "url": "https://assets.mixkit.co/videos/40608/40608-360.mp4",
+   "ini": 6.8,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m18.mp4",
+   "url": "https://assets.mixkit.co/videos/40609/40609-360.mp4",
+   "ini": 7.6,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m19.mp4",
+   "url": "https://assets.mixkit.co/videos/355/355-360.mp4",
+   "ini": 2.0,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m20.mp4",
+   "url": "https://assets.mixkit.co/videos/357/357-360.mp4",
+   "ini": 5.0,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  },
+  {
+   "a": "src/m21.mp4",
+   "url": "https://assets.mixkit.co/videos/361/361-360.mp4",
+   "ini": 10.8,
+   "dur": 2.4,
+   "fps": "24000/1001"
+  }
+ ]
+}

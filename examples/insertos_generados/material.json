@@ -1,0 +1,75 @@
+{
+ "aviso": "Clips de Mixkit (Mixkit Stock Video Free License): se pueden usar dentro de un video, pero no redistribuir sueltos; por eso no vienen en el repo y este comando los baja y corta.",
+ "archivos": [
+  {
+   "a": "src/pastel.mp4",
+   "url": "https://assets.mixkit.co/videos/5109/5109-1080.mp4",
+   "ini": 4.6,
+   "dur": 5.2,
+   "fps": 24
+  },
+  {
+   "a": "src/camina.mp4",
+   "url": "https://assets.mixkit.co/videos/5110/5110-1080.mp4",
+   "ini": 10.6,
+   "dur": 3.0,
+   "fps": 24
+  },
+  {
+   "a": "src/respira.mp4",
+   "url": "https://assets.mixkit.co/videos/41721/41721-1080.mp4",
+   "ini": 2.4,
+   "dur": 2.2,
+   "fps": 24
+  },
+  {
+   "a": "src/ojos.mp4",
+   "url": "https://assets.mixkit.co/videos/41729/41729-1080.mp4",
+   "ini": 14.9,
+   "dur": 3.6,
+   "fps": 24
+  },
+  {
+   "a": "src/perfil.mp4",
+   "url": "https://assets.mixkit.co/videos/41738/41738-1080.mp4",
+   "ini": 2.4,
+   "dur": 3.4,
+   "fps": 24
+  },
+  {
+   "a": "src/vaso.mp4",
+   "url": "https://assets.mixkit.co/videos/41725/41725-1080.mp4",
+   "ini": 11.0,
+   "dur": 2.0,
+   "fps": 24
+  },
+  {
+   "a": "src/copa.mp4",
+   "url": "https://assets.mixkit.co/videos/41719/41719-1080.mp4",
+   "ini": 2.7,
+   "dur": 2.0,
+   "fps": 24
+  },
+  {
+   "a": "src/vaso_v.mp4",
+   "url": "https://assets.mixkit.co/videos/41739/41739-1080.mp4",
+   "ini": 5.0,
+   "dur": 2.0,
+   "fps": 24
+  },
+  {
+   "a": "src/mesa.mp4",
+   "url": "https://assets.mixkit.co/videos/41722/41722-1080.mp4",
+   "ini": 8.7,
+   "dur": 3.0,
+   "fps": 24
+  },
+  {
+   "a": "src/album.mp4",
+   "url": "https://assets.mixkit.co/videos/4644/4644-1080.mp4",
+   "ini": 2.2,
+   "dur": 3.0,
+   "fps": 24
+  }
+ ]
+}

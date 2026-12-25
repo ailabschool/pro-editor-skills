@@ -1,0 +1,430 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.16,
+  "grain": 0.036,
+  "bloom": 0.14,
+  "soft": 0.22,
+  "ca": 0.0008,
+  "cap": 0.985,
+  "contrast": 1.15,
+  "pivot": 16
+ },
+ "shots": [
+  {
+   "scene": "pc_apertura",
+   "dur": 48,
+   "src": "src/cuello_v.mp4",
+   "in": 0.1,
+   "velocidad": 0.8,
+   "aclara": 12,
+   "zoom": [
+    1.05,
+    1.0
+   ],
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.42,
+    "gamma": 1.0
+   },
+   "hueco": [
+    0.5,
+    0.86,
+    0.95,
+    0.22,
+    0.8
+   ],
+   "lineas": [
+    "LA PRIMERA",
+    "VEZ"
+   ],
+   "alto": 0.06,
+   "x": 0.5,
+   "y": 0.835,
+   "inicio": 4,
+   "cada": 3
+  },
+  {
+   "scene": "pc_objeto3d",
+   "dur": 66,
+   "cara": "src/cliente.mp4",
+   "in": 0.6,
+   "aspecto": 0.66,
+   "ancho": 0.66,
+   "grosor": 0.1,
+   "satelites": 0,
+   "fuente": "bodoni",
+   "serie": "CAPÍTULO DOS",
+   "titulo": "El corte|de la boda",
+   "color": "#5a3b29",
+   "fondo": "#0a0807",
+   "giro": [
+    -46,
+    14
+   ],
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.5,
+    "gamma": 1.0
+   }
+  },
+  {
+   "scene": "pc_revelado",
+   "dur": 84,
+   "arriba": "HECHAS A MANO",
+   "titulo": "SEIS|NAVAJAS",
+   "sub": "una para cada corte",
+   "pie": "LATA DE COLECCIÓN",
+   "palabras": [
+    "acero al carbono",
+    "cacha de olivo",
+    "filo de barbero",
+    "estuche de lata"
+   ],
+   "look": "none"
+  },
+  {
+   "scene": "pc_cartel",
+   "dur": 72,
+   "marca": "SEIS CORTES",
+   "pie": "LÁMINA 3",
+   "imagenes": [
+    [
+     "src/tijera.mp4",
+     0.2
+    ],
+    [
+     "src/maquina.mp4",
+     0.3
+    ],
+    [
+     "src/espuma.mp4",
+     0.6
+    ],
+    [
+     "src/rasura.mp4",
+     0.4
+    ]
+   ],
+   "focos": [
+    [
+     0.55,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.62,
+     0.45
+    ]
+   ],
+   "titulo": "Cuatro manos,|*una* silla",
+   "look": "none"
+  },
+  {
+   "scene": "pc_diagonal",
+   "dur": 96,
+   "cada": 32,
+   "variantes": [
+    {
+     "src": "src/tijera.mp4",
+     "in": 0.1,
+     "titulo": "Tijera",
+     "detalle": "la que no perdona",
+     "foco": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "src": "src/maquina.mp4",
+     "in": 0.1,
+     "titulo": "Máquina",
+     "detalle": "del uno al cuatro",
+     "foco": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "src": "src/filo.mp4",
+     "in": 0.2,
+     "titulo": "Navaja",
+     "detalle": "la que pide confianza",
+     "foco": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.45,
+    "gamma": 1.0
+   }
+  },
+  {
+   "scene": "pc_tarjeta",
+   "dur": 60,
+   "cada": 20,
+   "src": "src/silla.mp4",
+   "in": 0.5,
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "linea": "Su próxima cita:",
+   "palabras": [
+    "MAÑANA",
+    "EL JUEVES",
+    "HOY"
+   ],
+   "pie": "SEIS CORTES",
+   "look": "none"
+  },
+  {
+   "scene": "pc_zigzag",
+   "dur": 84,
+   "cada": 16,
+   "items": [
+    {
+     "src": "src/toalla.mp4",
+     "titulo": "1. Vapor",
+     "texto": "La toalla abre el poro y cierra la boca.",
+     "foco": [
+      0.45,
+      0.45
+     ],
+     "zoom": 1.25
+    },
+    {
+     "src": "src/espuma.mp4",
+     "in": 0.6,
+     "titulo": "2. Espuma",
+     "texto": "Se bate a mano, en el sentido del reloj.",
+     "foco": [
+      0.45,
+      0.45
+     ]
+    },
+    {
+     "src": "src/rasura.mp4",
+     "in": 0.3,
+     "titulo": "3. Filo",
+     "texto": "Una pasada a favor. La otra, con permiso.",
+     "foco": [
+      0.62,
+      0.45
+     ]
+    }
+   ],
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.55,
+    "gamma": 1.0
+   }
+  },
+  {
+   "scene": "pc_partida",
+   "dur": 72,
+   "rota": 12,
+   "srcs": [
+    [
+     "src/navaja.mp4",
+     0.4
+    ],
+    [
+     "src/maquina.mp4",
+     0.3
+    ],
+    [
+     "src/mirada.mp4",
+     1.2
+    ],
+    [
+     "src/tijera.mp4",
+     0.3
+    ],
+    [
+     "src/espuma.mp4",
+     1.0
+    ],
+    [
+     "src/joven.mp4",
+     0.6
+    ]
+   ],
+   "focos": [
+    [
+     0.55,
+     0.5
+    ],
+    [
+     0.55,
+     0.5
+    ],
+    [
+     0.55,
+     0.5
+    ],
+    [
+     0.55,
+     0.5
+    ],
+    [
+     0.55,
+     0.5
+    ],
+    [
+     0.55,
+     0.5
+    ]
+   ],
+   "texto": "No venimos por el corte.|Venimos por los *veinte* *minutos*|de plática.",
+   "cada": 5,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.48,
+    "gamma": 1.0
+   }
+  },
+  {
+   "scene": "pc_emblemas",
+   "dur": 90,
+   "cada": 30,
+   "src": "src/silla.mp4",
+   "in": 0.4,
+   "foco": [
+    0.62,
+    0.5
+   ],
+   "formas": [
+    "navaja",
+    "tijera",
+    "peine"
+   ],
+   "rotulos": [
+    "cortar",
+    "igualar",
+    "*acomodar*"
+   ],
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.4,
+    "gamma": 1.0
+   }
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}

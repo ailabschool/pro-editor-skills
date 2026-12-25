@@ -1,235 +1,723 @@
 {
  "w": 1080,
  "h": 1920,
- "fps": 30,
+ "fps": 24,
  "finish": {
-  "vignette": 0,
-  "grain": 0,
-  "bloom": 0,
-  "soft": 0,
-  "ca": 0,
-  "cap": 1.0
+  "vignette": 0.16,
+  "grain": 0.036,
+  "bloom": 0.14,
+  "soft": 0.22,
+  "ca": 0.0008,
+  "cap": 0.985,
+  "contrast": 1.15,
+  "pivot": 16
  },
  "shots": [
   {
    "scene": "pc_apertura",
-   "dur": 57,
-   "lineas": [
-    "TODO",
-    "EMPIEZA",
-    "AQUÍ"
+   "dur": 36,
+   "src": "src/navaja.mp4",
+   "in": 0.1,
+   "aclara": 11,
+   "foco": [
+    0.605,
+    0.5
    ],
-   "emblema": "estrella",
-   "fondo": "#d8412a",
-   "acento": "#ffd98a",
-   "color": "#fff6e6",
-   "clean": true
-  },
-  {
-   "scene": "pc_objeto3d",
-   "dur": 75,
-   "etiqueta": "EPISODIO 04",
-   "sub": "bajar es opcional",
-   "serie": "CUADERNO DE RUTA",
-   "titulo": "El cañón de noche",
-   "clean": true
-  },
-  {
-   "scene": "pc_cartel",
-   "dur": 84,
-   "marca": "CASA NORTE",
-   "titulo": "rutas de invierno",
-   "pie": "solo este mes",
-   "imagenes": [
-    "src/canon_aereo_desert_view.mp4",
-    "src/rio_rapido_pinos.mp4",
-    "src/risco_redwall_cielo.mp4",
-    "src/canon_cielo_bruma.mp4"
+   "zoom": [
+    1.06,
+    1.0
    ],
-   "clean": true
-  },
-  {
-   "scene": "pc_diagonal",
-   "dur": 81,
-   "cada": 27,
-   "variantes": [
-    {
-     "src": "src/rio_rapido_pinos.mp4",
-     "color": "#2f7d5b",
-     "nombre": "RÍO",
-     "lineas": [
-      "Río",
-      "agua fría, paso lento"
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
      ]
-    },
+    ],
+    "mix": 0.4,
+    "gamma": 1.0
+   },
+   "hueco": [
+    0.5,
+    0.7,
+    0.74,
+    0.13,
+    0.86
+   ],
+   "gfx": [
     {
-     "src": "src/canon_aereo_desert_view.mp4",
-     "color": "#c8642b",
-     "nombre": "CAÑÓN",
-     "lineas": [
-      "Cañón",
-      "todo el día de subida"
-     ]
-    },
-    {
-     "src": "src/nubes_atardecer.mp4",
-     "color": "#33477f",
-     "nombre": "CIELO",
-     "lineas": [
-      "Cielo",
-      "la mejor hora: las seis"
-     ]
+     "type": "pc_frase",
+     "texto": "Cada quince días",
+     "start": 0,
+     "tiempos": [
+      -3,
+      -3,
+      -3
+     ],
+     "x": 0.5,
+     "y": 0.7,
+     "an": "c"
     }
-   ],
-   "clean": true
+   ]
   },
   {
-   "scene": "pc_tarjeta",
-   "dur": 64,
-   "linea": "lo único que te llevas",
-   "palabras": [
-    "TIEMPO",
-    "CALMA",
-    "VISTA",
-    "GANAS"
-   ],
-   "cada": 16,
-   "pie": "CUADERNO DE RUTA",
-   "clean": true
-  },
-  {
-   "scene": "pc_zigzag",
-   "dur": 96,
-   "items": [
+   "src": "src/cuello_v.mp4",
+   "dur": 28,
+   "in": 0.1,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.42,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.0
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
     {
-     "src": "src/rio_rapido_pinos.mp4",
-     "titulo": "1. El río",
-     "texto": "empieza fácil y engaña"
-    },
-    {
-     "src": "src/acantilado_excursionistas.mp4",
-     "titulo": "2. La pared",
-     "texto": "aquí se queda la mitad"
-    },
-    {
-     "src": "src/nubes_atardecer.mp4",
-     "titulo": "3. La cima",
-     "texto": "llega antes de las seis"
+     "type": "pc_frase",
+     "texto": "le entregas el cuello",
+     "start": 0,
+     "tiempos": [
+      0,
+      0,
+      7,
+      7
+     ],
+     "y": 0.7
     }
-   ],
-   "clean": true
+   ]
   },
   {
-   "scene": "pc_partida",
-   "dur": 66,
-   "srcs": [
-    "src/risco_redwall_cielo.mp4",
-    "src/rio_rapido_pinos.mp4",
-    "src/canon_aereo_desert_view.mp4",
-    "src/rio_vuelo_canon.mp4",
-    "src/canon_cielo_bruma.mp4"
-   ],
-   "palabras": [
-    "NO",
-    "ESTÁ",
-    "LEJOS,",
-    "ESTÁ",
-    "ARRIBA"
-   ],
-   "cada": 9,
-   "clean": true
+   "src": "src/barbero_v.mp4",
+   "dur": 28,
+   "in": 0.1,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.42,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "pc_frase",
+     "texto": "a un *desconocido.*",
+     "start": 0,
+     "tiempos": [
+      0,
+      0,
+      6
+     ],
+     "y": 0.7
+    }
+   ]
   },
   {
-   "scene": "pc_revelado",
-   "dur": 78,
-   "titulo": "GUÍA",
-   "sub": "volumen uno",
-   "palabras": [
-    "mapas",
-    "rutas",
-    "horarios",
-    "consejos"
-   ],
-   "clean": true
+   "src": "src/tijera.mp4",
+   "dur": 7,
+   "in": 0.4,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.42,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     0.3,
+     0.3
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
   },
   {
-   "scene": "pc_emblemas",
-   "dur": 99,
-   "formas": [
-    "hexagono",
-    "rayo",
-    "estrella"
-   ],
-   "rotulos": [
-    "PLANEA",
-    "SUBE",
-    "LLEGA"
-   ],
-   "cada": 33,
-   "colores": [
-    "#ff6a3d",
-    "#ffc24a",
-    "#ff4d6d"
-   ],
-   "clean": true
+   "src": "src/maquina.mp4",
+   "dur": 7,
+   "in": 0.5,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.42,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     0.1,
+     0.1
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/espuma.mp4",
+   "dur": 7,
+   "in": 1.4,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.55,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     0.35,
+     0.35
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "fx": {
+    "gain": 0.8
+   }
+  },
+  {
+   "src": "src/capa.mp4",
+   "dur": 26,
+   "in": 0.06,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.42,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     -0.42,
+     -0.42
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "fx": {
+    "gain": 1.38
+   }
+  },
+  {
+   "src": "src/silla.mp4",
+   "dur": 58,
+   "in": 0.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.42,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.1,
+     1.02
+    ],
+    "x": [
+     0.62,
+     0.62
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "dip",
+    "frames": 1
+   },
+   "fx": {
+    "gain": [
+     0.7,
+     1.12
+    ]
+   },
+   "gfx": [
+    {
+     "type": "pc_titulo",
+     "texto": "SEIS CORTES",
+     "corta": "CORTES",
+     "sub": "una serie documental",
+     "start": 2,
+     "dur": 56,
+     "corta_en": 22,
+     "y": 0.45
+    }
+   ]
   },
   {
    "scene": "pc_muro",
-   "dur": 72,
+   "dur": 42,
    "srcs": [
-    "src/nubes_atardecer.mp4",
-    "src/canon_aereo_desert_view.mp4",
-    "src/rio_rapido_pinos.mp4",
-    "src/risco_redwall_cielo.mp4",
-    "src/canon_cielo_bruma.mp4",
-    "src/acantilado_excursionistas.mp4",
-    "src/rio_vuelo_canon.mp4",
-    "src/risco_redwall_sol.mp4",
-    "src/rio_rapido_detalle.mp4"
+    "src/m01.mp4",
+    "src/m02.mp4",
+    "src/m03.mp4",
+    "src/m04.mp4",
+    "src/m05.mp4",
+    "src/m06.mp4",
+    "src/m07.mp4",
+    "src/m08.mp4",
+    "src/m09.mp4",
+    "src/m10.mp4",
+    "src/m11.mp4",
+    "src/m12.mp4",
+    "src/m13.mp4",
+    "src/m14.mp4",
+    "src/m15.mp4",
+    "src/m16.mp4",
+    "src/m17.mp4",
+    "src/m18.mp4",
+    "src/m19.mp4",
+    "src/m20.mp4",
+    "src/m21.mp4"
    ],
-   "palabra": "RUTAS",
-   "clean": true
+   "palabra": "Por esta silla|pasa todo el barrio.",
+   "palabra_en": 7,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 1.0
+   }
   },
   {
    "scene": "pc_triptico",
-   "dur": 63,
-   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 74,
+   "src": "src/cliente.mp4",
+   "in": 0.2,
    "lados": [
-    "src/rio_rapido_pinos.mp4",
-    "src/nubes_atardecer.mp4"
+    [
+     "src/joven.mp4",
+     0.1
+    ],
+    [
+     "src/dormido.mp4",
+     0.3
+    ]
+   ],
+   "inicio": 27,
+   "aleja": 17,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.58,
+    "gamma": 1.0
+   },
+   "focos": [
+    [
+     0.5,
+     0.42
+    ],
+    [
+     0.55,
+     0.5
+    ],
+    [
+     0.72,
+     0.42
+    ]
    ],
    "rotulos": [
-    "RÍO",
-    "CAÑÓN",
-    "CIELO"
+    "el primero",
+    "el de la boda",
+    "el del adiós"
    ],
-   "clean": true
-  },
-  {
-   "scene": "pc_hoja",
-   "dur": 90,
-   "src": "src/acantilado_excursionistas.mp4",
-   "src2": "src/rio_rapido_pinos.mp4",
-   "cabecera": "EL INFORME",
-   "titulo": "Lo que nadie vio venir",
-   "clean": true
+   "rotulos_en": [
+    44,
+    52,
+    60
+   ],
+   "looks": [
+    null,
+    null,
+    {
+     "stops": [
+      [
+       0,
+       "#050506"
+      ],
+      [
+       0.3,
+       "#231f1f"
+      ],
+      [
+       0.62,
+       "#8f775f"
+      ],
+      [
+       1,
+       "#f3e5cc"
+      ]
+     ],
+     "mix": 0.88,
+     "gamma": 0.7
+    }
+   ],
+   "gfx": [
+    {
+     "type": "pc_frase",
+     "texto": "Hay cortes que no se olvidan:",
+     "start": 0,
+     "dur": 27,
+     "cada": 2,
+     "x": 0.5,
+     "y": 0.7,
+     "an": "c"
+    }
+   ]
   },
   {
    "scene": "pc_matchcut",
-   "dur": 66,
-   "src": "src/rio_vuelo_canon.mp4",
-   "src2": "src/rio_rapido_pinos.mp4",
-   "rotulo": "el río de lejos",
-   "rotulo2": "el río de cerca",
-   "clean": true
+   "dur": 60,
+   "corte": 27,
+   "respiro": 5,
+   "src": "src/toalla.mp4",
+   "in": 0.1,
+   "src2": "src/espuma.mp4",
+   "in2": 0.2,
+   "zoom": 1.25,
+   "foco": [
+    0.436,
+    0.4815
+   ],
+   "giro": 0,
+   "zoom2": 1.0,
+   "foco2": [
+    0.46,
+    0.5
+   ],
+   "rotulo": "Entras siendo *uno.*",
+   "rotulo2": "Sales siendo *otro.*",
+   "rotulo_en": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.58,
+    "gamma": 1.0
+   }
+  },
+  {
+   "scene": "pc_hoja",
+   "dur": 58,
+   "src": "src/espuma.mp4",
+   "in": 1.7,
+   "look_base": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.58,
+    "gamma": 1.0
+   },
+   "src2": "src/rasura.mp4",
+   "in2": 0.2,
+   "cabecera": "El Diario del Barrio",
+   "fecha": "EDICIÓN DE LA TARDE",
+   "seccion": "OFICIOS",
+   "titulo": "Lo que se dice|en la silla no sale|en el periódico",
+   "texto": "Nadie del barrio lo niega: en esa silla se ha pedido perdón, se ha pedido trabajo y se ha pedido fiado. Lo raro es que nunca se sabe de quién. El barbero contesta siempre lo mismo, sin dejar de cortar. Dice que las manos oyen mejor que los oídos y que lo que oyen se barre al final del día con todo lo demás. Los clientes entran con prisa y salen despacio. Unos hablan del jefe, otros del hijo que ya no llama, y hay quien no dice nada y también se va más ligero. Preguntamos qué fue lo más difícil que ha escuchado. Apagó la máquina, sacudió la capa y miró la puerta. El siguiente ya se estaba sentando. Así que esta nota termina donde empezó: con una silla vacía, un espejo enfrente y alguien que está a punto de contar algo que usted no va a leer aquí. Si quiere saberlo, dice, hay que venir a sentarse. Son veinte minutos. La plática no se cobra.",
+   "pie_foto": "La silla, un jueves a media tarde.",
+   "look": "none",
+   "clean": false
+  },
+  {
+   "scene": "pc_cartel",
+   "dur": 58,
+   "tiras": 6,
+   "src": "src/rasura.mp4",
+   "in": 0.3,
+   "foco": [
+    0.56,
+    0.42
+   ],
+   "zoom": 1.0,
+   "titulo": "SEIS CORTES",
+   "corta": "CORTES",
+   "arriba": "SEIS HISTORIAS, UNA SILLA",
+   "pie": "UNA SERIE DOCUMENTAL",
+   "pared": [
+    "src/silla.mp4",
+    1.0
+   ],
+   "cada": 2,
+   "cae": 8,
+   "look": "none"
   },
   {
    "scene": "pc_cierre",
-   "dur": 105,
-   "marca": "CUADERNO DE RUTA",
-   "lema": "nuevas rutas cada semana",
-   "aliado": "CASA NORTE",
-   "clean": true
+   "dur": 48,
+   "src": "src/silla.mp4",
+   "in": 1.9,
+   "zoom": 1.0,
+   "foco": [
+    0.56,
+    0.5
+   ],
+   "toma_luz": 0.58,
+   "toma_luz_fin": 0.36,
+   "marca": "SEIS CORTES",
+   "corta": "CORTES",
+   "lema": "Siéntate. Te toca.",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050506"
+     ],
+     [
+      0.3,
+      "#231f1f"
+     ],
+     [
+      0.62,
+      "#8f775f"
+     ],
+     [
+      1,
+      "#f3e5cc"
+     ]
+    ],
+    "mix": 0.45,
+    "gamma": 1.0
+   }
   }
  ],
  "captions": [],

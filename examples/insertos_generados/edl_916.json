@@ -1,182 +1,580 @@
 {
  "w": 1080,
  "h": 1920,
- "fps": 30,
+ "fps": 24,
  "finish": {
-  "vignette": 0,
-  "grain": 0,
-  "bloom": 0,
-  "soft": 0,
-  "ca": 0,
-  "cap": 1.0
+  "vignette": 0.18,
+  "grain": 0.04,
+  "bloom": 0.16,
+  "soft": 0.22,
+  "ca": 0.0008,
+  "cap": 0.985,
+  "contrast": 1.08,
+  "pivot": 18
  },
  "shots": [
   {
-   "scene": "ig_simbolico",
-   "dur": 50,
-   "modo": "trazos",
-   "color": "#ff6a35",
-   "sub": "algo empezó a crecer",
-   "clean": true
+   "src": "src/pastel.mp4",
+   "dur": 48,
+   "in": 1.02,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050303"
+     ],
+     [
+      0.26,
+      "#2a120d"
+     ],
+     [
+      0.6,
+      "#a65a33"
+     ],
+     [
+      1,
+      "#ffe6bd"
+     ]
+    ],
+    "mix": 0.46,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     -0.01,
+     -0.01
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "ig_frase",
+     "texto": "Apagas las velas",
+     "start": 0,
+     "fuente": "serif",
+     "alto": 0.055,
+     "color": "#f6e7cb",
+     "tr": -0.005,
+     "escala_clave": 1.12,
+     "tiempos": [
+      -3,
+      -3,
+      -3
+     ],
+     "x": 0.5,
+     "y": 0.7,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
+  },
+  {
+   "scene": "ig_humo",
+   "dur": 42,
+   "src": "src/pastel.mp4",
+   "in": 3.02,
+   "focos": [
+    [
+     0.384,
+     0.372
+    ],
+    [
+     0.497,
+     0.372
+    ],
+    [
+     0.632,
+     0.366
+    ]
+   ],
+   "look": "none",
+   "sube": 0.34,
+   "foco": [
+    0.505,
+    0.5
+   ],
+   "zoom": 1.0,
+   "gfx": [
+    {
+     "type": "ig_frase",
+     "texto": "y el humo te alcanza.",
+     "start": 0,
+     "fuente": "serif",
+     "alto": 0.055,
+     "color": "#f6e7cb",
+     "tr": -0.005,
+     "escala_clave": 1.12,
+     "cada": 3,
+     "x": 0.5,
+     "y": 0.7,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
+  },
+  {
+   "src": "src/respira.mp4",
+   "dur": 28,
+   "in": 0.1,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050303"
+     ],
+     [
+      0.26,
+      "#2a120d"
+     ],
+     [
+      0.6,
+      "#a65a33"
+     ],
+     [
+      1,
+      "#ffe6bd"
+     ]
+    ],
+    "mix": 0.46,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.03,
+     1.08
+    ],
+    "x": [
+     0.205,
+     0.205
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "ig_frase",
+     "texto": "Cierras los ojos.",
+     "start": 0,
+     "fuente": "serif",
+     "alto": 0.055,
+     "color": "#f6e7cb",
+     "tr": -0.005,
+     "escala_clave": 1.12,
+     "cada": 4,
+     "x": 0.5,
+     "y": 0.7,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
   },
   {
    "scene": "ig_simbolico",
-   "dur": 44,
-   "modo": "ojos",
-   "color": "#ffc93d",
-   "sub": "y todos voltearon",
-   "clean": true
-  },
-  {
-   "scene": "ig_simbolico",
-   "dur": 56,
    "modo": "dibujo",
-   "figura": "casa",
-   "color": "#ff7a3d",
-   "sub": "primero fue una casa",
-   "clean": true
+   "dur": 54,
+   "look": "none",
+   "gfx": [
+    {
+     "type": "ig_frase",
+     "texto": "La casa de tu *abuela.*",
+     "start": 6,
+     "fuente": "serif",
+     "alto": 0.055,
+     "color": "#f6e7cb",
+     "tr": -0.005,
+     "escala_clave": 1.12,
+     "dur": 48,
+     "cada": 3,
+     "sombra": 0.95,
+     "x": 0.5,
+     "y": 0.775,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
   },
   {
    "scene": "ig_pelicula",
-   "dur": 33,
-   "sub": "pasaron los años",
-   "tin": {
-    "type": "ig_motas",
-    "frames": 9
-   },
-   "clean": true
+   "dur": 40,
+   "src": "src/camina.mp4",
+   "in": 0.2,
+   "zoom": 1.0,
+   "foco": [
+    0.49,
+    0.5
+   ],
+   "empalmes": [
+    0,
+    23
+   ],
+   "look": "none",
+   "gfx": [
+    {
+     "type": "ig_frase",
+     "texto": "Tienes siete años.",
+     "start": 0,
+     "fuente": "serif",
+     "alto": 0.055,
+     "color": "#f6e7cb",
+     "tr": -0.005,
+     "escala_clave": 1.12,
+     "cada": 4,
+     "sombra": 1.0,
+     "x": 0.5,
+     "y": 0.785,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
   },
   {
-   "scene": "ig_rostro",
-   "dur": 56,
-   "src": "src/joven.mp4",
-   "in": 1.0,
-   "sub": "y él seguía ahí",
-   "clean": true
-  },
-  {
-   "scene": "ig_materia",
-   "dur": 36,
-   "sub": "hasta que todo cambió de color",
-   "clean": true
-  },
-  {
-   "scene": "ig_grano",
-   "dur": 50,
-   "texto": "RESPIRA",
-   "tin": {
-    "type": "ig_astillas",
-    "frames": 9
-   },
-   "clean": true
-  },
-  {
-   "scene": "ig_doble",
-   "dur": 60,
-   "src": "src/banquero.mp4",
-   "in": 1.0,
-   "fondo": "src/nubes_atardecer.mp4",
-   "relleno": "src/rio_rapido_pinos.mp4",
-   "sub": "llevaba el río por dentro",
-   "clean": true
+   "scene": "ig_simbolico",
+   "modo": "ramas",
+   "dur": 74,
+   "enciende_en": 47,
+   "rotulos": [
+    "vista",
+    "oído",
+    "tacto",
+    "gusto"
+   ],
+   "rotulo_directo": "olfato",
+   "look": "none",
+   "gfx": [
+    {
+     "type": "ig_frase",
+     "texto": "Los otros sentidos hacen fila.",
+     "start": 0,
+     "fuente": "serif",
+     "alto": 0.055,
+     "color": "#f6e7cb",
+     "tr": -0.005,
+     "escala_clave": 1.12,
+     "dur": 40,
+     "sale": 3,
+     "ancho": 0.82,
+     "sombra": 1.0,
+     "x": 0.5,
+     "y": 0.655,
+     "an": "c"
+    },
+    {
+     "type": "ig_frase",
+     "texto": "El olfato entra *directo*",
+     "start": 42,
+     "fuente": "serif",
+     "alto": 0.055,
+     "color": "#f6e7cb",
+     "tr": -0.005,
+     "escala_clave": 1.12,
+     "dur": 32,
+     "cada": 3,
+     "sombra": 1.0,
+     "x": 0.5,
+     "y": 0.655,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
   },
   {
    "scene": "ig_aro",
-   "dur": 50,
+   "dur": 48,
+   "cada": 12,
    "srcs": [
-    "src/canon_aereo_desert_view.mp4",
-    "src/risco_redwall_cielo.mp4",
-    "src/nubes_atardecer.mp4",
-    "src/rio_rapido_pinos.mp4"
-   ],
-   "cada": 10,
-   "sub": "siempre la misma luz",
-   "clean": true
-  },
-  {
-   "scene": "ig_metamorfosis",
-   "dur": 54,
-   "cada": 9,
-   "sub": "que fue tomando forma",
-   "tin": {
-    "type": "ig_remolino",
-    "frames": 12
-   },
-   "clean": true
-  },
-  {
-   "scene": "ig_pintura",
-   "dur": 72,
-   "src": "src/canon_aereo_desert_view.mp4",
-   "in": 1.0,
-   "forma": "estrella",
-   "clean": true
-  },
-  {
-   "scene": "ig_fichas",
-   "dur": 93,
-   "cada": 18,
-   "cada_mult": 13,
-   "fichas": [
     {
-     "a": "REVISAR",
-     "icono": "bandeja",
-     "b": "MENSAJES"
+     "src": "src/vaso_v.mp4",
+     "in": 0.2,
+     "foco": [
+      0.485,
+      0.27
+     ]
     },
     {
-     "a": "MANDAR",
-     "icono": "avion",
-     "b": "PROPUESTAS"
+     "src": "src/pastel.mp4",
+     "in": 0.2,
+     "foco": [
+      0.497,
+      0.335
+     ]
     },
     {
-     "a": "ARMAR",
-     "icono": "caja",
-     "b": "PEDIDOS"
+     "src": "src/copa.mp4",
+     "in": 0.25,
+     "foco": [
+      0.47,
+      0.405
+     ]
+    },
+    {
+     "src": "src/ojos.mp4",
+     "in": 2.3,
+     "foco": [
+      0.524,
+      0.302
+     ]
     }
    ],
-   "remate": "DEMASIADO PARA UNA SOLA PERSONA",
-   "clean": true
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050303"
+     ],
+     [
+      0.26,
+      "#2a120d"
+     ],
+     [
+      0.6,
+      "#a65a33"
+     ],
+     [
+      1,
+      "#ffe6bd"
+     ]
+    ],
+    "mix": 0.4,
+    "gamma": 1.0
+   },
+   "gfx": [
+    {
+     "type": "ig_frase",
+     "texto": "a donde guardas lo que *sentiste.*",
+     "start": 0,
+     "fuente": "serif",
+     "alto": 0.055,
+     "color": "#f6e7cb",
+     "tr": -0.005,
+     "escala_clave": 1.12,
+     "cada": 4,
+     "x": 0.5,
+     "y": 0.72,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
+  },
+  {
+   "scene": "ig_doble",
+   "dur": 58,
+   "src": "src/perfil.mp4",
+   "in": 0.3,
+   "foco": [
+    0.462,
+    0.5
+   ],
+   "origen": [
+    0.815,
+    0.415
+   ],
+   "hilo": [
+    0.98,
+    0.92
+   ],
+   "relleno": "src/pastel.mp4",
+   "in_relleno": 0.1,
+   "relleno_en": [
+    0.325,
+    0.4
+   ],
+   "zoom_relleno": 0.6,
+   "relleno_hasta": 0.525,
+   "relleno_luz": 0.92,
+   "entra": 25,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050303"
+     ],
+     [
+      0.26,
+      "#2a120d"
+     ],
+     [
+      0.6,
+      "#a65a33"
+     ],
+     [
+      1,
+      "#ffe6bd"
+     ]
+    ],
+    "mix": 0.36,
+    "gamma": 1.0
+   },
+   "gfx": [
+    {
+     "type": "ig_frase",
+     "texto": "Por eso no lo recuerdas:|*regresas.*",
+     "start": 0,
+     "fuente": "serif",
+     "alto": 0.055,
+     "color": "#f6e7cb",
+     "tr": -0.005,
+     "escala_clave": 1.12,
+     "tiempos": [
+      8,
+      11,
+      14,
+      17,
+      20,
+      32
+     ],
+     "x": 0.5,
+     "y": 0.74,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
   },
   {
    "scene": "ig_punta",
-   "dur": 78,
-   "texto": "así pesa menos",
-   "clean": true
+   "dur": 58,
+   "texto": "efecto Proust",
+   "look": "none"
   },
   {
-   "src": "src/banquero.mp4",
-   "dur": 54,
-   "in": 4.0,
-   "look": "none",
+   "src": "src/ojos.mp4",
+   "dur": 44,
+   "in": 0.3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050303"
+     ],
+     [
+      0.26,
+      "#2a120d"
+     ],
+     [
+      0.6,
+      "#a65a33"
+     ],
+     [
+      1,
+      "#ffe6bd"
+     ]
+    ],
+    "mix": 0.46,
+    "gamma": 1.0
+   },
    "cam": {
     "s": [
      1.0,
      1.05
     ],
     "x": [
-     0,
-     0
+     0.16,
+     0.16
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
    "tin": {
-    "type": "ig_adelantado",
-    "frames": 12
+    "type": "ig_quema",
+    "frames": 27,
+    "origen": [
+     0.62,
+     0.56
+    ]
+   }
+  },
+  {
+   "src": "src/pastel.mp4",
+   "dur": 46,
+   "in": 3.22,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050303"
+     ],
+     [
+      0.26,
+      "#2a120d"
+     ],
+     [
+      0.6,
+      "#a65a33"
+     ],
+     [
+      1,
+      "#ffe6bd"
+     ]
+    ],
+    "mix": 0.46,
+    "gamma": 1.0
    },
-   "post": [
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     -0.01,
+     -0.01
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "speed": -1.0,
+   "gfx": [
     {
-     "type": "ig_estrobo",
-     "start": 34,
-     "dur": 20
+     "type": "ig_frase",
+     "texto": "*Otra vez.*",
+     "start": 16,
+     "fuente": "serif",
+     "alto": 0.055,
+     "color": "#f6e7cb",
+     "tr": -0.005,
+     "escala_clave": 1.12,
+     "dur": 30,
+     "cada": 3,
+     "x": 0.5,
+     "y": 0.7,
+     "an": "c",
+     "ancho": 0.82
     }
-   ],
-   "clean": true
+   ]
   }
  ],
  "captions": [],
- "gfx": []
+ "gfx": [
+  {
+   "type": "ig_frase",
+   "texto": "Dura lo|que dura|el humo.",
+   "start": 467,
+   "fuente": "serif",
+   "alto": 0.055,
+   "color": "#f6e7cb",
+   "tr": -0.005,
+   "escala_clave": 1.12,
+   "dur": 27,
+   "cada": 2,
+   "x": 0.93,
+   "y": 0.6,
+   "an": "r",
+   "ancho": 0.82
+  }
+ ]
 }

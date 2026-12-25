@@ -1,0 +1,45 @@
+{
+ "idea": "«Mañana» es una campana que crece en cada vuelta, entre lluvia y con la música apenas como un rumor. Al marcar solo queda el tono, tres veces, y un segundo entero de silencio. La música entra de golpe con «hoy.».",
+ "dur": 24.6,
+ "musica": {
+  "titulo": "We Will Get It", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/598/598.mp3",
+  "tramos": [
+   {"de": 0, "a": 9.867, "ini": 167.32, "vel": 1.0, "vol": -9, "agudos": 230, "que": "un rumor, debajo de la lluvia"},
+   {"de": 9.867, "a": 15.267, "vol": -7, "sale": 0.4, "que": "su cola se apaga sola mientras marca"},
+   {"de": 16.533, "a": 20.8, "ini": 183.85, "vol": 0, "entra": 0.004, "que": "entra con «hoy.»"},
+   {"de": 20.8, "a": 22.133, "vol": -5, "agudos": 650, "que": "baja todo"},
+   {"de": 22.133, "a": 24.6, "vol": -4, "sale": 1.8, "que": "se va"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.03, "url": "https://assets.mixkit.co/active_storage/sfx/1253/1253.wav", "vol": -10, "pan": 0.1, "pico": 2.0, "antes": 0.03, "cola": 9.8, "sale": 0.15, "que": "lluvia en la cabina"},
+  {"s": 0.52, "url": "https://assets.mixkit.co/active_storage/sfx/2605/2605.wav", "vol": -13, "pan": -0.45, "pico": 0.225, "antes": 0.15, "cola": 0.4, "que": "pasa un coche"},
+  {"s": 1.72, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -13, "pan": 0.45, "pico": 0.16, "antes": 0.1, "cola": 0.35, "que": "pasa otro"},
+  {"s": 2.42, "url": "https://assets.mixkit.co/active_storage/sfx/619/619.wav", "vol": -7, "vel": 1.0595, "pico": 0.19, "antes": 0.05, "cola": 2.2, "que": "mañana. (1)"},
+  {"s": 3.4, "url": "https://assets.mixkit.co/active_storage/sfx/1538/1538.wav", "vol": -9, "pan": -0.35, "pico": 1.22, "antes": 0.13, "cola": 0.4, "sale": 0.1, "que": "los coches"},
+  {"s": 4.12, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -13, "pan": 0.35, "pico": 0.11, "antes": 0.06, "cola": 0.2, "que": "luces"},
+  {"s": 4.52, "url": "https://assets.mixkit.co/active_storage/sfx/619/619.wav", "vol": -4, "vel": 1.0595, "pico": 0.19, "antes": 0.05, "cola": 2.2, "que": "mañana. (2)"},
+  {"s": 5.32, "url": "https://assets.mixkit.co/active_storage/sfx/2836/2836.wav", "vol": -13, "pan": 0.3, "pico": 0.1, "antes": 0.04, "cola": 0.3, "que": "la cena"},
+  {"s": 5.79, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -14, "pan": -0.35, "vel": 0.95, "pico": 0.11, "antes": 0.06, "cola": 0.2, "que": "corte"},
+  {"s": 6.65, "url": "https://assets.mixkit.co/active_storage/sfx/619/619.wav", "vol": -1.5, "vel": 1.0595, "pico": 0.19, "antes": 0.05, "cola": 2.2, "que": "mañana. (3)"},
+  {"s": 7.95, "url": "https://assets.mixkit.co/active_storage/sfx/1898/1898.wav", "vol": -11, "pan": 0.25, "pico": 1.425, "antes": 0.12, "cola": 0.25, "que": "se tapa la cara"},
+  {"s": 8.95, "url": "https://assets.mixkit.co/active_storage/sfx/619/619.wav", "vol": 2, "vel": 1.0595, "pico": 0.19, "antes": 0.05, "cola": 1.6, "que": "mañana. (4)"},
+  {"s": 8.96, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 0, "pico": 0.17, "antes": 0.12, "cola": 0.9, "baja": 2, "que": "mañana. (4)"},
+  {"s": 9.93, "url": "https://assets.mixkit.co/active_storage/sfx/2637/2637.wav", "vol": -4, "pico": 0.485, "antes": 0.2, "cola": 0.15, "que": "fuga de luz"},
+  {"s": 10.24, "url": "https://assets.mixkit.co/active_storage/sfx/2843/2843.wav", "vol": -7, "pan": 0.15, "pico": 0.03, "antes": 0.02, "cola": 1.2, "sale": 0.05, "agudos": 3000, "que": "por fin marca"},
+  {"s": 11.51, "url": "https://assets.mixkit.co/active_storage/sfx/2862/2862.wav", "vol": -6, "pico": 0.5, "antes": 0.01, "cola": 0.46, "sale": 0.012, "que": "Suena."},
+  {"s": 12.21, "url": "https://assets.mixkit.co/active_storage/sfx/2862/2862.wav", "vol": -6, "pico": 0.5, "antes": 0.01, "cola": 0.46, "sale": 0.012, "que": "Suena."},
+  {"s": 12.91, "url": "https://assets.mixkit.co/active_storage/sfx/2862/2862.wav", "vol": -6, "pico": 0.5, "antes": 0.01, "cola": 0.46, "sale": 0.012, "que": "Suena."},
+  {"s": 13.62, "url": "https://assets.mixkit.co/active_storage/sfx/1253/1253.wav", "vol": -9, "pan": -0.1, "pico": 14.0, "antes": 0.02, "cola": 1.62, "sale": 0.05, "que": "gotas en el vidrio"},
+  {"s": 13.8, "url": "https://assets.mixkit.co/active_storage/sfx/2862/2862.wav", "vol": -15, "pan": 0.35, "pico": 0.5, "antes": 0.01, "cola": 0.46, "sale": 0.012, "agudos": 900, "que": "el tono sigue, lejos"},
+  {"s": 14.62, "url": "https://assets.mixkit.co/active_storage/sfx/2862/2862.wav", "vol": -17, "pan": 0.4, "pico": 0.5, "antes": 0.01, "cola": 0.46, "sale": 0.012, "agudos": 800, "que": "más lejos"},
+  {"s": 16.28, "url": "https://assets.mixkit.co/active_storage/sfx/2561/2561.wav", "vol": -7, "pan": -0.2, "pico": 0.29, "antes": 0.02, "cola": 0.19, "sale": 0.01, "que": "falla"},
+  {"s": 16.54, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 3, "pico": 0.17, "antes": 0.12, "cola": 1.4, "que": "hoy."},
+  {"s": 16.55, "url": "https://assets.mixkit.co/active_storage/sfx/2908/2908.wav", "vol": -3, "pico": 1.0, "antes": 0.06, "cola": 1.8, "que": "hoy."},
+  {"s": 19.05, "url": "https://assets.mixkit.co/active_storage/sfx/1898/1898.wav", "vol": -11, "pan": 0.15, "vel": 0.94, "pico": 1.425, "antes": 0.12, "cola": 0.35, "que": "el abrazo"},
+  {"s": 22.15, "url": "https://assets.mixkit.co/active_storage/sfx/619/619.wav", "vol": -3, "vel": 1.0595, "pico": 0.19, "antes": 0.05, "cola": 2.4, "que": "antes de que sea mañana"},
+  {"s": 22.16, "url": "https://assets.mixkit.co/active_storage/sfx/1253/1253.wav", "vol": -11, "pan": 0.1, "pico": 20.0, "antes": 0.03, "cola": 2.4, "sale": 1.2, "que": "vuelve la lluvia"}
+ ],
+ "calla": [[15.267, 16.24]],
+ "sale": 0.5
+}
