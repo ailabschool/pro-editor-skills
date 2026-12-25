@@ -11,6 +11,8 @@ Referencias medidas: Instagram `Dfph8HIJt_d` (25.5 s) y `DXB-_QLCAEs` (13.9 s), 
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://github.com/ailabschool/pro-editor-skills/blob/main/docs/videos/siluetas-tipografia-experimental.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`, o con tu propia pista.
+
 ## Antes de usarla: para que te salga igual
 
 Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.

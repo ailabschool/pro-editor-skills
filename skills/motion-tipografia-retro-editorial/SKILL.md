@@ -1,15 +1,17 @@
 ---
 name: motion-tipografia-retro-editorial
-description: "Úsala para editar por código un video de motion typography retro editorial: tarjetas de color pintado o negro rayado, letra grande con tinta irregular que entra palabra por palabra, objetos recortados que suben y cambian, fotos impresas con sombra desfasada, media pantalla con rayos, panel diagonal, tachón, óvalo y corchetes; en 16:9 o 9:16 (también 4:3). Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala para editar por código un video de motion typography retro editorial: tarjetas negras con renglones finos y mucho aire, letra ancha con tinta irregular que entra palabra por palabra en esquinas opuestas, clave dorada, láminas despintadas de orilla en picos con un objeto recortado, fotos impresas, media pantalla con rayos, panel diagonal, tachón, óvalo y corchetes; en 16:9 o 9:16 (también 4:3). Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Motion tipografía retro editorial
 
-Una revista de los setenta que se mueve: una idea por tarjeta, letra impresa que entra en seco y un objeto recortado que manda en el cuadro. Sirve para explicar un proceso, contar un producto o desmentir una creencia.
+Una revista de los setenta que se mueve: una idea por tarjeta, letra contenida que entra en seco y medio cuadro vacío para que respire. Sirve para explicar un proceso, contar un producto o desmentir una creencia.
 
 Referencia medida: reel de Instagram `Dgkd_jJS0pW` (46.5 s, 4:3, 30 fps). Solo lo visual. Mediciones en `references/analisis.md`, una ficha por técnica en `references/escenas.md`, motor en `references/EDL.md`.
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+**Muestra con música y efectos**: [ver el video](https://github.com/ailabschool/pro-editor-skills/blob/main/docs/videos/motion-tipografia-retro-editorial.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`, o con tu propia pista.
 
 ## Antes de usarla: para que te salga igual
 
@@ -23,7 +25,8 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 | Si pasa esto | Es por esto | Haz esto |
 |---|---|---|
-| Se ve vacío o flojo | Letra chica y tarjetas sin objeto | La palabra clave mide de .15 a .36 del alto (16:9); dos de cada tres tarjetas llevan foto, recorte o panel |
+| Se ve tosco, como plantilla | Letra demasiado grande o fondos de color puro | El apoyo mide .062 y la clave .118 del alto en 16:9 (.0355 y .068 en 9:16); el color va en láminas con textura (`oxido`, `aerosol`), no en fondos lisos |
+| Se ve vacío | Tres tarjetas seguidas sin imagen | El negro con pura letra va solo, entre dos tarjetas con foto, recorte o panel |
 | «Falta el archivo de material…» | El EDL nombra una foto que no está | Pon tu archivo con ese nombre o corrige la ruta (relativa al EDL) |
 | «falta la fuente…» | Copiaste el kit sin `fonts/re/` | Vuelve a copiar la carpeta `scripts/kit` completa |
 | El recorte trae pedazos del fondo | Mate con errores | `mate_foto.py foto.jpg mate.png --objeto x0,y0,x1,y1 --mas "x,y x,y" --menos "x,y x,y" --ver revision.jpg` |
@@ -34,27 +37,28 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 | Cuadros | Tarjeta | Piezas |
 |---|---|---|
-| 0–47 | Gancho azul pintado | `cutout` con estrella que gira + frase en tres golpes; el cuadro 0 ya funciona de portada |
-| 48–89 | Negro, esquinas opuestas | palabra gigante y `tacha` |
-| 90–141 | Blanco, dos pares | `block` + `link` + rojo en cursiva |
-| 142–191 | Rojo | `pop_image` que sube y cambia de foto cada 9 cuadros |
-| 192–239 | Media pantalla | `toma` con orilla diagonal + `panel` con rayos; las palabras se apilan |
+| 0–47 | Gancho | `panel` despintado (`oxido`) con orilla en picos, `cutout` y estrella; la frase, en el negro. El cuadro 0 ya funciona de portada |
+| 48–89 | Negro, esquinas opuestas | apoyo arriba a la izquierda, clave abajo a la derecha y `tacha` |
+| 90–141 | Blanco, dos pares chicos al centro | `block` + `link` + rojo en cursiva |
+| 142–191 | Rojo rociado (`aerosol`) | `pop_image` que sube y cambia de foto cada 9 cuadros |
+| 192–239 | Media pantalla | `toma` + `panel` ámbar con rayos apenas visibles; las palabras se apilan al centro |
 | 240–305 | Negro, proceso | `circle` que gira y se tuesta; la palabra cambia con el tono (`hasta`) |
 | 306–351 | Crema | entra con `re_iris`; taza recortada desde arriba, línea y óvalo |
-| 352–407 | Panel diagonal | `cutout` con cuatro variantes y su nombre detrás |
+| 352–407 | Panel diagonal verde | `cutout` con cuatro variantes, su `fantasma` impreso en grande y el nombre en chico |
 | 408–453 | Marco de puntos | `dots_image`: seis fotos, una cada 7 cuadros |
 | 454–505 | Negro, remate | línea con `brackets` |
-| 506–559 | Cierre | palabra enorme detrás del objeto y tu marca |
+| 506–559 | Cierre | el gancho en espejo, con otro objeto y tu marca en chico |
 
 ## Reglas
 
 1. **Corte seco siempre.** Cada palabra aparece entera en un cuadro y en su lugar final; nada de fundidos ni rebotes en el texto.
 2. **Una tarjeta, una idea**: de 1.4 a 2.2 s. Una palabra cada 3–9 cuadros, al ritmo de la voz.
-3. **Dos tamaños por tarjeta**: arranque blanco de .08 a .13 y clave dorada de .15 a .36 (fracción del alto en 16:9; en vertical, la mitad).
-4. **Todo se mueve un poco**: la tarjeta crece 7 % de principio a fin, los recortes crecen un poco más que el fondo y se balancean cada 4–6 cuadros.
-5. **Color**: negro rayado una de cada dos tarjetas; las demás, azul, rojo, crema, blanco, verde o ámbar. Nunca dos seguidas del mismo color.
-6. **Dorado `#f2cc52` para la clave; rojo `#cf1f20` en cursiva** solo sobre blanco, crema o negro.
-7. **Una sola marca por tarjeta**: óvalo, corchetes, tachón o línea. Destellos, dos como máximo.
+3. **Dos medidas de letra en todo el video**: apoyo blanco de .062 y clave dorada de .118 (alto de mayúscula entre alto del cuadro, en 16:9; en 9:16, .0355 y .068). Son las del reel. Agrandarla es lo que más rápido lo echa a perder.
+   **Aire**: la letra ocupa menos de la mitad del cuadro, no toca fotos ni paneles y siempre arranca en el mismo margen (5.5 % en 16:9, 8.5 % en 9:16).
+4. **Todo se mueve un poco**: la tarjeta crece cerca de 3 % de principio a fin, los recortes crecen un poco más que el fondo y se balancean cada 4–6 cuadros.
+5. **Color**: negro rayado una de cada dos tarjetas; las demás, rojo, crema, blanco, verde u ocre, siempre apagados y con textura. Nunca dos de color seguidas de más de tres.
+6. **Dorado `#f0c04a` para la clave; rojo `#b8221f`** solo sobre blanco o crema. Sobre rojo, la clave va en blanco y cursiva.
+7. **Una sola marca por tarjeta**: óvalo, corchetes, tachón o línea. Sin destellos ni calcomanías de relleno.
 8. La foto ilustra la palabra que se lee en ese momento; si no la ilustra, no va.
 
 ## Piezas de `re_card`
@@ -62,21 +66,22 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 | Pieza (`type`) | Qué hace | Claves |
 |---|---|---|
 | `block` | texto palabra por palabra | `x`, `y`, `align` l/r/c, `size`, `gap`, `color`, `lines` → `[[texto, cuadro, {color, italic}]]`; por línea: `size`, `italic`, `oval`, `brackets` |
-| `cutout` | objeto recortado con orilla de papel | `src` + `mate`, o `srcs` [[foto, mate]] con `cambia` y `cambia_desde`; `size`, `sube`, `wob`, `giro`, `crece`, `edge`, `sombra`, `star` |
+| `cutout` | objeto recortado con orilla de papel | `src` + `mate`, o `srcs` [[foto, mate]] con `cambia` y `cambia_desde`; `size`, `sube`, `wob`, `giro`, `crece`, `edge`, `sombra`, `star`, `fantasma` (el mismo objeto, enorme y tenue, en el fondo) |
 | `toma` | media pantalla de foto o video | `src` o `srcs` + `every`, `x0..y1`, `diag` o `diag_y` con `lado` (d, i, a, r), `zoom`, `pan`, `foco`, `filo` |
-| `panel` | color en parte del cuadro | `x0..y1`, `diag`, `lado`, `color`, `modo` (`rayos`, `rayado`, `liso`), `filo` |
+| `panel` | color en parte del cuadro | `x0..y1`, `diag`, `lado`, `color`, `modo` (`rayos`, `rayado`, `liso`, `aerosol`, `oxido` con `color2`), `filo`, `zig` + `picos` (orilla en picos), `doblez` (segunda hoja) |
 | `pop_image` | foto impresa con sombra de color desfasada | `srcs`, `every`, `swap_from`, `w`, `h`, `rz`, `rise`, `shadow`, `impresa`, `look` |
 | `circle` | recorte circular | `srcs`, `every`, `r`, `spin`, `gira`, `ring` |
 | `dots_image` | foto con marco de puntos | `srcs`, `every`, `x0..y1`, `color`, `dot`, `b` |
 | `tacha` · `link` · `oval` · `brackets` | marcas a mano | `x0`, `y0`, `x1`, `y1`, `dur`, `w`, `color` |
 | `sparkle` · `sticker` · `icons` · `pop_tile` · `parens` · `disc` · `brand` | adornos y cierre | ver `references/escenas.md` |
 
-Toda pieza lleva `at` (cuadro en que entra) y acepta `hasta` (cuadro en que se quita). En el plano: `bg`, `tex` (`vhs`, `paint`, `paper`, `none`), `guides`, `push`, `tinta` (0–1), `face` (`Sora`, `Fredoka`, `Montserrat-ExtraBold`). Transición: `"tin": {"type": "re_iris", "frames": 6, "color": "#c9191a", "x": .77, "y": .52, "r": .26}`.
+Toda pieza lleva `at` (cuadro en que entra) y acepta `hasta` (cuadro en que se quita). En el plano: `bg`, `tex` (`vhs`, `aerosol`, `paint`, `paper`, `none`), `guides`, `push`, `tinta` (0–1), `ancho` (1.13 = letra 13 % más ancha), `plata` (brillo del blanco), `face` (`Sora`, `Fredoka`, `Montserrat-ExtraBold`). Transición: `"tin": {"type": "re_iris", "frames": 6, "color": "#c9191a", "x": .77, "y": .52, "r": .26}`.
 
 ```json
-{"scene": "re_card", "dur": 48, "bg": "#0a35c4", "tex": "paint", "ajusta": false, "clean": true, "look": "none", "items": [
-  {"type": "cutout", "at": 0, "src": "src/racimo.jpg", "mate": "src/racimo_mate.png", "x": 0.745, "y": 0.5, "size": 0.74, "every": 5, "crece": 0.05, "star": {"r": 0.5, "color": "#f2cc52", "gira": 0.05}},
-  {"type": "block", "x": 0.05, "y": 0.54, "align": "l", "size": 0.175, "color": "#f2cc52", "lines": [[["FRUTA", 18]]]}]}
+{"scene": "re_card", "dur": 48, "bg": "#000000", "tex": "vhs", "ancho": 1.13, "plata": 0.5, "ajusta": false, "clean": true, "look": "none", "items": [
+  {"type": "panel", "at": 0, "x0": 0.47, "x1": 1, "y0": 0, "y1": 1, "lado": "i", "color": "#bd7418", "color2": "#776a2e", "modo": "oxido", "zig": 0.115, "picos": 4, "doblez": 0.03},
+  {"type": "cutout", "at": 0, "src": "src/racimo.jpg", "mate": "src/racimo_mate.png", "x": 0.765, "y": 0.52, "size": 0.6, "every": 6, "crece": 0.05, "edge": 0, "star": {"r": 0.41, "color": "#a81f1c", "gira": 0.04}},
+  {"type": "block", "x": 0.055, "y": 0.555, "align": "l", "size": 0.118, "color": "#f0c04a", "lines": [[["FRUTA", 18]]]}]}
 ```
 
 ## Receta con tu tema
@@ -93,17 +98,17 @@ Toda pieza lleva `at` (cuadro en que entra) y acepta `hasta` (cuadro en que se q
 `python3 build_edl.py --formato 16:9` o `--formato 9:16` (sin la opción, los dos): `edl_169.json` y `edl_916.json`, más `edl_ailab_169.json` y `edl_ailab_916.json`.
 
 - Lo que en horizontal va lado a lado, en vertical se apila: foto arriba y panel abajo, objeto al centro y texto encima.
-- La letra vertical mide cerca de la mitad en fracción del alto (el lado que limita es el ancho) y todo queda entre 13 % y 78 % del alto.
+- La letra vertical mide .57 veces la horizontal en fracción del alto (el lado que limita es el ancho) y el texto queda entre 13 % y 80 % del alto.
 - Con `"ajusta": false` las medidas se toman tal cual y ningún renglón pasa del 95.5 % del ancho. Sin esa clave, una tarjeta pensada en 4:3 se adapta sola a 16:9, 1:1 o 9:16.
 
 ## Versión con tu marca
-`edl_ailab_*.json` cambia el dorado y el rojo por naranja, los fondos por negro, blanco y naranja, y la letra por Montserrat. Para la tuya, cambia las diez líneas de color al inicio de `montar()` en `build_edl.py`.
+`edl_ailab_*.json` cambia el dorado y el rojo por naranja, los fondos por negro, blanco y naranja, y la letra por Montserrat. Para la tuya, cambia las líneas de color al inicio de `montar()` en `build_edl.py`.
 
 ## Qué cambió en esta versión
-- Ejemplo nuevo con fotos a color y objetos recortados, en lugar de pinturas y grabados; la letra clave creció de .07–.12 a .15–.36 del alto.
-- Letra Sora con tinta irregular (orilla ondulada y motas), más cercana a la de la referencia que Fredoka lisa.
-- Piezas nuevas que antes faltaban del reel: media pantalla con rayos, panel diagonal con variantes, iris de color y tachón. `cutout` acepta cualquier foto con su mate.
-- Fondos pintados con acuarela, manchas y rayones; fotos con textura de impresión.
+- Composición corregida contra el reel: la letra bajó casi a la mitad, volvió el aire y se fueron el azul puro, las orillas blancas y los destellos.
+- Letra más ancha, con tinta irregular y arranque plateado, más cercana a la de la referencia.
+- Texturas nuevas: lámina despintada (`oxido`), rociado de granito (`aerosol`), orilla en picos con segunda hoja y objeto fantasma en el panel.
+- Ejemplo con fotos a color y objetos recortados, media pantalla con rayos, panel diagonal con variantes, iris de color y tachón.
 
 **Nivel de paridad**: comparada a ojo, tarjeta contra tarjeta, con el reel. Lo que sigue por debajo: la referencia mezcla video real en sus medias pantallas y aquí el ejemplo usa fotos con movimiento (la pieza `toma` sí acepta video); sus ilustraciones a mano y su cartel de producto armado por piezas no están.
 

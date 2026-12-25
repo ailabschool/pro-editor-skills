@@ -14,34 +14,51 @@
   {
    "scene": "re_card",
    "dur": 48,
-   "bg": "#101010",
-   "tex": "paint",
+   "bg": "#000000",
+   "tex": "vhs",
    "ajusta": false,
    "items": [
+    {
+     "type": "panel",
+     "at": 0,
+     "x0": 0.47,
+     "x1": 1,
+     "y0": 0,
+     "y1": 1,
+     "lado": "i",
+     "color": "#ff7a1a",
+     "color2": "#c9500a",
+     "modo": "oxido",
+     "zig": 0.115,
+     "picos": 4,
+     "doblez": 0.03
+    },
     {
      "type": "cutout",
      "at": 0,
      "src": "src/racimo.jpg",
      "mate": "src/racimo_mate.png",
-     "x": 0.745,
-     "y": 0.5,
-     "size": 0.74,
-     "every": 5,
-     "wob": 5,
+     "x": 0.765,
+     "y": 0.52,
+     "size": 0.6,
+     "every": 6,
+     "wob": 4,
      "crece": 0.05,
+     "edge": 0,
+     "sombra": 0.55,
      "star": {
-      "r": 0.5,
-      "color": "#ff7a1a",
-      "gira": 0.05
+      "r": 0.41,
+      "color": "#101010",
+      "gira": 0.04
      }
     },
     {
      "type": "block",
-     "x": 0.05,
-     "y": 0.15,
+     "x": 0.055,
+     "y": 0.215,
      "align": "l",
-     "size": 0.1,
-     "gap": 0.4,
+     "size": 0.062,
+     "gap": 0.36,
      "color": "#ffffff",
      "lines": [
       {
@@ -72,11 +89,11 @@
     },
     {
      "type": "block",
-     "x": 0.05,
-     "y": 0.54,
+     "x": 0.055,
+     "y": 0.555,
      "align": "l",
-     "size": 0.175,
-     "gap": 0.3,
+     "size": 0.118,
+     "gap": 0.36,
      "color": "#ff7a1a",
      "lines": [
       {
@@ -88,35 +105,19 @@
        ]
       }
      ]
-    },
-    {
-     "type": "sparkle",
-     "at": 18,
-     "x": 0.44,
-     "y": 0.5,
-     "size": 0.07,
-     "dur": 10
-    },
-    {
-     "type": "sparkle",
-     "at": 26,
-     "x": 0.06,
-     "y": 0.8,
-     "size": 0.05,
-     "dur": 10
     }
    ],
    "clean": true,
    "look": "none",
    "face": "Montserrat-ExtraBold",
-   "push": 0.0438,
+   "push": 0.016,
+   "guide_color": "#ffffff",
    "guides": {
     "h": [
-     0.45
+     0.418
     ],
     "v": []
-   },
-   "guide_color": "#ff7a1a"
+   }
   },
   {
    "scene": "re_card",
@@ -127,11 +128,11 @@
    "items": [
     {
      "type": "block",
-     "x": 0.05,
-     "y": 0.13,
+     "x": 0.055,
+     "y": 0.215,
      "align": "l",
-     "size": 0.13,
-     "gap": 0.3,
+     "size": 0.062,
+     "gap": 0.36,
      "color": "#ffffff",
      "lines": [
       {
@@ -158,11 +159,11 @@
     },
     {
      "type": "block",
-     "x": 0.95,
-     "y": 0.6,
+     "x": 0.945,
+     "y": 0.63,
      "align": "r",
-     "size": 0.235,
-     "gap": 0.3,
+     "size": 0.118,
+     "gap": 0.36,
      "color": "#ff7a1a",
      "lines": [
       {
@@ -179,35 +180,25 @@
      "type": "tacha",
      "at": 23,
      "dur": 5,
-     "x0": 0.41,
-     "y0": 0.75,
+     "x0": 0.512,
+     "y0": 0.712,
      "x1": 0.965,
-     "y1": 0.69,
-     "w": 0.026,
+     "y1": 0.676,
+     "w": 0.013,
      "color": "#ffffff"
-    },
-    {
-     "type": "sparkle",
-     "at": 13,
-     "x": 0.4,
-     "y": 0.57,
-     "size": 0.06,
-     "dur": 10
     }
    ],
    "clean": true,
    "look": "none",
    "face": "Montserrat-ExtraBold",
-   "push": 0.045,
+   "push": 0.016,
+   "guide_color": "#ffffff",
    "guides": {
     "h": [
-     0.419,
-     0.835
+     0.418,
+     0.846
     ],
-    "v": [
-     0.004,
-     0.995
-    ]
+    "v": []
    }
   },
   {
@@ -219,11 +210,11 @@
    "items": [
     {
      "type": "block",
-     "x": 0.07,
-     "y": 0.27,
+     "x": 0.2,
+     "y": 0.415,
      "align": "l",
-     "size": 0.088,
-     "gap": 0.3,
+     "size": 0.05,
+     "gap": 0.36,
      "color": "#111111",
      "lines": [
       {
@@ -244,20 +235,21 @@
     {
      "type": "link",
      "at": 8,
-     "dur": 8,
-     "x0": 0.5,
-     "y0": 0.315,
-     "x1": 0.61,
+     "dur": 7,
+     "x0": 0.475,
+     "y0": 0.44,
+     "x1": 0.565,
+     "y1": 0.44,
      "color": "#ff7a1a",
-     "w": 0.005
+     "w": 0.0032
     },
     {
      "type": "block",
-     "x": 0.635,
-     "y": 0.27,
+     "x": 0.585,
+     "y": 0.415,
      "align": "l",
-     "size": 0.088,
-     "gap": 0.3,
+     "size": 0.05,
+     "gap": 0.36,
      "color": "#ff7a1a",
      "lines": [
       {
@@ -274,11 +266,11 @@
     },
     {
      "type": "block",
-     "x": 0.07,
-     "y": 0.58,
+     "x": 0.2,
+     "y": 0.52,
      "align": "l",
-     "size": 0.088,
-     "gap": 0.3,
+     "size": 0.05,
+     "gap": 0.36,
      "color": "#111111",
      "lines": [
       {
@@ -299,20 +291,21 @@
     {
      "type": "link",
      "at": 32,
-     "dur": 8,
-     "x0": 0.545,
-     "y0": 0.625,
-     "x1": 0.61,
+     "dur": 7,
+     "x0": 0.525,
+     "y0": 0.545,
+     "x1": 0.565,
+     "y1": 0.545,
      "color": "#ff7a1a",
-     "w": 0.005
+     "w": 0.0032
     },
     {
      "type": "block",
-     "x": 0.635,
-     "y": 0.58,
+     "x": 0.585,
+     "y": 0.52,
      "align": "l",
-     "size": 0.088,
-     "gap": 0.3,
+     "size": 0.05,
+     "gap": 0.36,
      "color": "#ff7a1a",
      "lines": [
       {
@@ -331,15 +324,16 @@
    "clean": true,
    "look": "none",
    "face": "Montserrat-ExtraBold",
-   "push": 0.0404,
+   "push": 0.03,
+   "guide_color": "#ffffff",
    "grain": false,
    "tinta": 0.9
   },
   {
    "scene": "re_card",
    "dur": 50,
-   "bg": "#ff7a1a",
-   "tex": "paper",
+   "bg": "#101010",
+   "tex": "aerosol",
    "ajusta": false,
    "items": [
     {
@@ -353,40 +347,38 @@
      ],
      "every": 9,
      "swap_from": 11,
-     "x": 0.71,
-     "y": 0.43,
-     "w": 0.45,
-     "h": 0.63,
-     "rz": -4,
+     "x": 0.755,
+     "y": 0.505,
+     "w": 0.3,
+     "h": 0.67,
+     "rz": -1.5,
      "rise": 9,
      "rise_from": 0.6,
-     "impresa": 0.8,
+     "impresa": 0.85,
+     "border": 3,
+     "border_color": "#e9e2cf",
      "shadow": {
-      "color": "#111111",
-      "dx": 0.03,
-      "dy": -0.02,
-      "rz": 4
+      "color": "#ff7a1a",
+      "dx": 0.012,
+      "dy": 0.008,
+      "rz": 5
      }
     },
     {
      "type": "block",
-     "x": 0.05,
-     "y": 0.12,
+     "x": 0.055,
+     "y": 0.215,
      "align": "l",
-     "size": 0.115,
-     "gap": 0.32,
-     "color": "#fbf3e2",
+     "size": 0.062,
+     "gap": 0.36,
+     "color": "#ffffff",
      "lines": [
       {
        "words": [
         [
          "SE",
          0
-        ]
-       ]
-      },
-      {
-       "words": [
+        ],
         [
          "CORTA",
          3
@@ -405,45 +397,37 @@
     },
     {
      "type": "block",
-     "x": 0.045,
-     "y": 0.74,
+     "x": 0.055,
+     "y": 0.565,
      "align": "l",
-     "size": 0.17,
-     "gap": 0.3,
-     "color": "#111111",
+     "size": 0.1,
+     "gap": 0.36,
+     "color": "#ffffff",
      "lines": [
       {
        "words": [
         [
-         "MADURA",
+         "MADURA.",
          17
         ]
        ]
       }
      ],
      "italic": true
-    },
-    {
-     "type": "sparkle",
-     "at": 17,
-     "x": 0.64,
-     "y": 0.76,
-     "size": 0.06,
-     "dur": 10
     }
    ],
    "clean": true,
    "look": "none",
    "face": "Montserrat-ExtraBold",
-   "push": 0.042,
+   "push": 0.016,
+   "guide_color": "#dd8a3a",
    "guides": {
     "h": [
-     0.075,
-     0.93
+     0.418,
+     0.905
     ],
     "v": []
-   },
-   "guide_color": "#ffffff"
+   }
   },
   {
    "scene": "re_card",
@@ -454,30 +438,29 @@
    "items": [
     {
      "type": "panel",
-     "at": 2,
-     "x0": 0.4,
+     "at": 0,
+     "x0": 0.5,
      "x1": 1,
      "y0": 0,
      "y1": 1,
      "color": "#ff7a1a",
      "modo": "rayos",
+     "contraste": 0.28,
      "cy": 0.5,
-     "cx": 0.76
+     "cx": 0.785
     },
     {
      "type": "toma",
      "at": 0,
      "src": "src/patio.jpg",
      "x0": 0,
-     "x1": 0.5,
+     "x1": 0.575,
      "y0": 0,
      "y1": 1,
-     "diag": -0.07,
-     "diag_y": 0,
      "lado": "d",
      "zoom": [
       1.0,
-      1.16
+      1.14
      ],
      "pan": [
       0.25,
@@ -492,12 +475,12 @@
     },
     {
      "type": "block",
-     "x": 0.745,
-     "y": 0.2,
+     "x": 0.7875,
+     "y": 0.29,
      "align": "c",
-     "size": 0.12,
-     "gap": 0.36,
-     "color": "#1b0f05",
+     "size": 0.07,
+     "gap": 0.42,
+     "color": "#ffffff",
      "lines": [
       {
        "words": [
@@ -518,43 +501,25 @@
          13
         ]
        ]
-      }
-     ],
-     "grain": 0.1
-    },
-    {
-     "type": "block",
-     "x": 0.74,
-     "y": 0.54,
-     "align": "c",
-     "size": 0.25,
-     "gap": 0.3,
-     "color": "#ffffff",
-     "lines": [
+      },
       {
        "words": [
         [
-         "SOL",
+         "SOL.",
          17
         ]
-       ]
+       ],
+       "size": 0.135
       }
      ],
-     "grain": 0.15
-    },
-    {
-     "type": "sparkle",
-     "at": 17,
-     "x": 0.93,
-     "y": 0.52,
-     "size": 0.06,
-     "dur": 10
+     "grain": 0.12
     }
    ],
    "clean": true,
    "look": "none",
    "face": "Montserrat-ExtraBold",
-   "push": 0.0438
+   "push": 0.016,
+   "guide_color": "#ffffff"
   },
   {
    "scene": "re_card",
@@ -566,9 +531,9 @@
     {
      "type": "circle",
      "at": 0,
-     "x": 0.25,
+     "x": 0.3,
      "y": 0.5,
-     "r": 0.43,
+     "r": 0.355,
      "srcs": [
       "src/grano_1.jpg",
       "src/grano_2.jpg",
@@ -583,11 +548,11 @@
     },
     {
      "type": "block",
-     "x": 0.955,
-     "y": 0.14,
-     "align": "r",
-     "size": 0.1,
-     "gap": 0.34,
+     "x": 0.575,
+     "y": 0.275,
+     "align": "l",
+     "size": 0.062,
+     "gap": 0.36,
      "color": "#ffffff",
      "lines": [
       {
@@ -618,11 +583,11 @@
     },
     {
      "type": "block",
-     "x": 0.955,
-     "y": 0.62,
-     "align": "r",
-     "size": 0.14,
-     "gap": 0.3,
+     "x": 0.575,
+     "y": 0.565,
+     "align": "l",
+     "size": 0.1,
+     "gap": 0.36,
      "color": "#ffffff",
      "lines": [
       {
@@ -639,11 +604,11 @@
     },
     {
      "type": "block",
-     "x": 0.955,
-     "y": 0.62,
-     "align": "r",
-     "size": 0.14,
-     "gap": 0.3,
+     "x": 0.575,
+     "y": 0.565,
+     "align": "l",
+     "size": 0.1,
+     "gap": 0.36,
      "color": "#ffd0a8",
      "lines": [
       {
@@ -660,11 +625,11 @@
     },
     {
      "type": "block",
-     "x": 0.955,
-     "y": 0.62,
-     "align": "r",
-     "size": 0.14,
-     "gap": 0.3,
+     "x": 0.575,
+     "y": 0.565,
+     "align": "l",
+     "size": 0.1,
+     "gap": 0.36,
      "color": "#ff9a50",
      "lines": [
       {
@@ -681,11 +646,11 @@
     },
     {
      "type": "block",
-     "x": 0.955,
-     "y": 0.62,
-     "align": "r",
-     "size": 0.14,
-     "gap": 0.3,
+     "x": 0.575,
+     "y": 0.565,
+     "align": "l",
+     "size": 0.1,
+     "gap": 0.36,
      "color": "#ff7a1a",
      "lines": [
       {
@@ -699,44 +664,20 @@
      ],
      "italic": true,
      "hasta": 99
-    },
-    {
-     "type": "sparkle",
-     "at": 24,
-     "x": 0.93,
-     "y": 0.6,
-     "size": 0.045,
-     "dur": 10
-    },
-    {
-     "type": "sparkle",
-     "at": 38,
-     "x": 0.56,
-     "y": 0.82,
-     "size": 0.045,
-     "dur": 10
-    },
-    {
-     "type": "sparkle",
-     "at": 52,
-     "x": 0.94,
-     "y": 0.6,
-     "size": 0.06,
-     "dur": 10
     }
    ],
    "clean": true,
    "look": "none",
    "face": "Montserrat-ExtraBold",
-   "push": 0.0318,
+   "push": 0.016,
+   "guide_color": "#ffffff",
    "guides": {
     "h": [
-     0.419,
-     0.835
+     0.049,
+     0.951
     ],
     "v": [
-     0.004,
-     0.995
+     0.53
     ]
    }
   },
@@ -744,7 +685,7 @@
    "scene": "re_card",
    "dur": 46,
    "bg": "#ffffff",
-   "tex": "paper",
+   "tex": "aerosol",
    "ajusta": false,
    "items": [
     {
@@ -752,24 +693,24 @@
      "at": 0,
      "src": "src/taza_arriba.jpg",
      "mate": "src/taza_arriba_mate.png",
-     "x": 0.77,
-     "y": 0.52,
-     "size": 0.86,
+     "x": 0.745,
+     "y": 0.5,
+     "size": 0.72,
      "every": 4,
-     "wob": 14,
+     "wob": 10,
      "edge": 0.0,
-     "sombra": 0.45,
+     "sombra": 0.4,
      "sube": 7,
-     "crece": 0.08
+     "crece": 0.06
     },
     {
      "type": "block",
      "x": 0.055,
-     "y": 0.17,
+     "y": 0.215,
      "align": "l",
-     "size": 0.105,
+     "size": 0.062,
      "gap": 0.36,
-     "color": "#141414",
+     "color": "#ff7a1a",
      "lines": [
       {
        "words": [
@@ -795,18 +736,19 @@
      "at": 11,
      "dur": 5,
      "x0": 0.055,
-     "y0": 0.485,
-     "x1": 0.47,
+     "y0": 0.418,
+     "x1": 0.4,
+     "y1": 0.418,
      "color": "#ff7a1a",
-     "w": 0.006
+     "w": 0.0032
     },
     {
      "type": "block",
-     "x": 0.09,
-     "y": 0.61,
+     "x": 0.08,
+     "y": 0.575,
      "align": "l",
-     "size": 0.15,
-     "gap": 0.3,
+     "size": 0.1,
+     "gap": 0.36,
      "color": "#ff7a1a",
      "lines": [
       {
@@ -823,7 +765,7 @@
        "oval": {
         "dur": 7,
         "at": 21,
-        "w": 0.0055
+        "w": 0.0038
        }
       }
      ],
@@ -833,25 +775,15 @@
    "clean": true,
    "look": "none",
    "face": "Montserrat-ExtraBold",
-   "push": 0.045,
-   "guides": {
-    "h": [
-     0.012,
-     0.988
-    ],
-    "v": [
-     0.008,
-     0.992
-    ]
-   },
-   "guide_color": "#ff7a1a",
+   "push": 0.016,
+   "guide_color": "#ffffff",
    "tin": {
     "type": "re_iris",
     "frames": 6,
-    "color": "#ff7a1a",
-    "x": 0.77,
-    "y": 0.52,
-    "r": 0.26
+    "color": "#101010",
+    "x": 0.745,
+    "y": 0.5,
+    "r": 0.24
    }
   },
   {
@@ -864,100 +796,16 @@
     {
      "type": "panel",
      "at": 0,
-     "x0": 0.4,
+     "color": "#1c1c1c",
+     "modo": "aerosol",
+     "filo": "#e9e2cf",
+     "x0": 0.5,
      "x1": 1,
      "y0": 0,
      "y1": 1,
-     "diag": 0.12,
+     "diag": 0.09,
      "diag_y": 0,
-     "lado": "i",
-     "color": "#ff7a1a",
-     "modo": "liso",
-     "filo": "#ff7a1a"
-    },
-    {
-     "type": "block",
-     "x": 0.965,
-     "y": 0.07,
-     "align": "r",
-     "size": 0.17,
-     "gap": 0.3,
-     "color": "#ffd2ad",
-     "lines": [
-      {
-       "words": [
-        [
-         "BARRO",
-         0
-        ]
-       ]
-      }
-     ],
-     "grain": 0.1,
-     "hasta": 19
-    },
-    {
-     "type": "block",
-     "x": 0.965,
-     "y": 0.07,
-     "align": "r",
-     "size": 0.17,
-     "gap": 0.3,
-     "color": "#ffd2ad",
-     "lines": [
-      {
-       "words": [
-        [
-         "AZUL",
-         19
-        ]
-       ]
-      }
-     ],
-     "grain": 0.1,
-     "hasta": 31
-    },
-    {
-     "type": "block",
-     "x": 0.965,
-     "y": 0.07,
-     "align": "r",
-     "size": 0.17,
-     "gap": 0.3,
-     "color": "#ffd2ad",
-     "lines": [
-      {
-       "words": [
-        [
-         "VERDE",
-         31
-        ]
-       ]
-      }
-     ],
-     "grain": 0.1,
-     "hasta": 43
-    },
-    {
-     "type": "block",
-     "x": 0.965,
-     "y": 0.07,
-     "align": "r",
-     "size": 0.135,
-     "gap": 0.3,
-     "color": "#ffd2ad",
-     "lines": [
-      {
-       "words": [
-        [
-         "BLANCA",
-         43
-        ]
-       ]
-      }
-     ],
-     "grain": 0.1,
-     "hasta": 99
+     "lado": "i"
     },
     {
      "type": "cutout",
@@ -983,22 +831,39 @@
      "cambia": 12,
      "cambia_desde": 7,
      "ciclo": false,
-     "x": 0.735,
-     "y": 0.62,
-     "size": 0.74,
-     "every": 4,
-     "wob": 4,
+     "x": 0.765,
+     "y": 0.53,
+     "size": 0.5,
+     "every": 5,
+     "wob": 3,
      "sube": 8,
-     "giro": -7,
-     "crece": 0.05
+     "giro": -5,
+     "crece": 0.05,
+     "edge": 0,
+     "sombra": 0.5,
+     "fantasma": {
+      "x": 0.86,
+      "y": 0.5,
+      "escala": 2.15,
+      "alfa": 0.42,
+      "region": {
+       "x0": 0.5,
+       "x1": 1,
+       "y0": 0,
+       "y1": 1,
+       "diag": 0.09,
+       "diag_y": 0,
+       "lado": "i"
+      }
+     }
     },
     {
      "type": "block",
-     "x": 0.045,
-     "y": 0.17,
+     "x": 0.055,
+     "y": 0.215,
      "align": "l",
-     "size": 0.09,
-     "gap": 0.36,
+     "size": 0.062,
+     "gap": 0.5,
      "color": "#ffffff",
      "lines": [
       {
@@ -1025,11 +890,11 @@
     },
     {
      "type": "block",
-     "x": 0.045,
-     "y": 0.56,
+     "x": 0.055,
+     "y": 0.52,
      "align": "l",
-     "size": 0.145,
-     "gap": 0.3,
+     "size": 0.118,
+     "gap": 0.36,
      "color": "#ff7a1a",
      "lines": [
       {
@@ -1041,12 +906,103 @@
        ]
       }
      ]
+    },
+    {
+     "type": "block",
+     "x": 0.055,
+     "y": 0.815,
+     "align": "l",
+     "size": 0.036,
+     "gap": 0.36,
+     "color": "#ffffff",
+     "lines": [
+      {
+       "words": [
+        [
+         "BARRO",
+         0
+        ]
+       ]
+      }
+     ],
+     "grain": 0,
+     "hasta": 19
+    },
+    {
+     "type": "block",
+     "x": 0.055,
+     "y": 0.815,
+     "align": "l",
+     "size": 0.036,
+     "gap": 0.36,
+     "color": "#ffffff",
+     "lines": [
+      {
+       "words": [
+        [
+         "AZUL",
+         19
+        ]
+       ]
+      }
+     ],
+     "grain": 0,
+     "hasta": 31
+    },
+    {
+     "type": "block",
+     "x": 0.055,
+     "y": 0.815,
+     "align": "l",
+     "size": 0.036,
+     "gap": 0.36,
+     "color": "#ffffff",
+     "lines": [
+      {
+       "words": [
+        [
+         "VERDE",
+         31
+        ]
+       ]
+      }
+     ],
+     "grain": 0,
+     "hasta": 43
+    },
+    {
+     "type": "block",
+     "x": 0.055,
+     "y": 0.815,
+     "align": "l",
+     "size": 0.036,
+     "gap": 0.36,
+     "color": "#ffffff",
+     "lines": [
+      {
+       "words": [
+        [
+         "BLANCA",
+         43
+        ]
+       ]
+      }
+     ],
+     "grain": 0,
+     "hasta": 99
     }
    ],
    "clean": true,
    "look": "none",
    "face": "Montserrat-ExtraBold",
-   "push": 0.0375
+   "push": 0.016,
+   "guide_color": "#ffffff",
+   "guides": {
+    "h": [
+     0.418
+    ],
+    "v": []
+   }
   },
   {
    "scene": "re_card",
@@ -1058,16 +1014,16 @@
     {
      "type": "dots_image",
      "at": 0,
-     "x0": 0.43,
-     "x1": 0.97,
-     "y0": 0.05,
-     "y1": 0.95,
+     "x0": 0.52,
+     "x1": 0.945,
+     "y0": 0.12,
+     "y1": 0.88,
      "every": 7,
      "swap_from": 4,
      "stop": true,
      "color": "#ff7a1a",
      "dot": "#111111",
-     "b": 0.02,
+     "b": 0.016,
      "srcs": [
       "src/seco.jpg",
       "src/tostador.jpg",
@@ -1079,11 +1035,11 @@
     },
     {
      "type": "block",
-     "x": 0.045,
-     "y": 0.17,
+     "x": 0.055,
+     "y": 0.245,
      "align": "l",
-     "size": 0.082,
-     "gap": 0.3,
+     "size": 0.062,
+     "gap": 0.36,
      "color": "#ffffff",
      "lines": [
       {
@@ -1098,11 +1054,11 @@
     },
     {
      "type": "block",
-     "x": 0.045,
-     "y": 0.4,
+     "x": 0.055,
+     "y": 0.385,
      "align": "l",
-     "size": 0.15,
-     "gap": 0.3,
+     "size": 0.118,
+     "gap": 0.36,
      "color": "#ff7a1a",
      "lines": [
       {
@@ -1117,11 +1073,11 @@
     },
     {
      "type": "block",
-     "x": 0.045,
-     "y": 0.66,
+     "x": 0.055,
+     "y": 0.58,
      "align": "l",
-     "size": 0.066,
-     "gap": 0.3,
+     "size": 0.062,
+     "gap": 0.36,
      "color": "#ffffff",
      "lines": [
       {
@@ -1129,7 +1085,11 @@
         [
          "HUBO",
          14
-        ],
+        ]
+       ]
+      },
+      {
+       "words": [
         [
          "ANTES?",
          18
@@ -1139,24 +1099,22 @@
      ]
     },
     {
-     "type": "sticker",
+     "type": "link",
      "at": 22,
-     "x": 0.43,
-     "y": 0.86,
-     "r": 0.085,
-     "color": "#111111"
+     "dur": 7,
+     "x0": 0.315,
+     "y0": 0.69,
+     "x1": 0.52,
+     "y1": 0.69,
+     "color": "#ffffff",
+     "w": 0.0032
     }
    ],
    "clean": true,
    "look": "none",
    "face": "Montserrat-ExtraBold",
-   "push": 0.045,
-   "guides": {
-    "h": [
-     0.34
-    ],
-    "v": []
-   }
+   "push": 0.016,
+   "guide_color": "#ffffff"
   },
   {
    "scene": "re_card",
@@ -1167,10 +1125,10 @@
    "items": [
     {
      "type": "block",
-     "x": 0.05,
-     "y": 0.14,
+     "x": 0.055,
+     "y": 0.215,
      "align": "l",
-     "size": 0.095,
+     "size": 0.062,
      "gap": 0.36,
      "color": "#ffffff",
      "lines": [
@@ -1198,11 +1156,11 @@
     },
     {
      "type": "block",
-     "x": 0.94,
-     "y": 0.47,
+     "x": 0.945,
+     "y": 0.53,
      "align": "r",
-     "size": 0.085,
-     "gap": 0.3,
+     "size": 0.062,
+     "gap": 0.36,
      "color": "#ffffff",
      "lines": [
       {
@@ -1217,10 +1175,10 @@
     },
     {
      "type": "block",
-     "x": 0.925,
-     "y": 0.65,
+     "x": 0.93,
+     "y": 0.67,
      "align": "r",
-     "size": 0.155,
+     "size": 0.112,
      "gap": 0.34,
      "color": "#ff7a1a",
      "lines": [
@@ -1236,57 +1194,74 @@
         ]
        ],
        "brackets": {
-        "pad": 0.3
+        "pad": 0.32
        }
       }
      ]
-    },
-    {
-     "type": "sparkle",
-     "at": 24,
-     "x": 0.33,
-     "y": 0.58,
-     "size": 0.06,
-     "dur": 10
-    },
-    {
-     "type": "sparkle",
-     "at": 33,
-     "x": 0.95,
-     "y": 0.9,
-     "size": 0.05,
-     "dur": 10
     }
    ],
    "clean": true,
    "look": "none",
    "face": "Montserrat-ExtraBold",
-   "push": 0.0404,
+   "push": 0.016,
+   "guide_color": "#ffffff",
    "guides": {
     "h": [
-     0.419,
-     0.835
+     0.418,
+     0.846
     ],
-    "v": [
-     0.004,
-     0.995
-    ]
+    "v": []
    }
   },
   {
    "scene": "re_card",
    "dur": 54,
-   "bg": "#101010",
-   "tex": "paint",
+   "bg": "#000000",
+   "tex": "vhs",
    "ajusta": false,
    "items": [
     {
+     "type": "panel",
+     "at": 0,
+     "x0": 0,
+     "x1": 0.53,
+     "y0": 0,
+     "y1": 1,
+     "lado": "d",
+     "color": "#ff7a1a",
+     "color2": "#c9500a",
+     "modo": "oxido",
+     "zig": 0.115,
+     "picos": 4,
+     "doblez": 0.03
+    },
+    {
+     "type": "cutout",
+     "at": 0,
+     "src": "src/jarro.jpg",
+     "mate": "src/jarro_mate.png",
+     "x": 0.235,
+     "y": 0.53,
+     "size": 0.52,
+     "every": 6,
+     "wob": 4,
+     "sube": 9,
+     "crece": 0.05,
+     "edge": 0,
+     "sombra": 0.5,
+     "star": {
+      "r": 0.4,
+      "color": "#101010",
+      "gira": 0.04
+     }
+    },
+    {
      "type": "block",
-     "x": 0.5,
-     "y": 0.09,
-     "align": "c",
-     "size": 0.36,
-     "gap": 0.3,
+     "x": 0.945,
+     "y": 0.3,
+     "align": "r",
+     "size": 0.118,
+     "gap": 0.36,
      "color": "#ff7a1a",
      "lines": [
       {
@@ -1300,25 +1275,12 @@
      ]
     },
     {
-     "type": "cutout",
-     "at": 0,
-     "src": "src/jarro.jpg",
-     "mate": "src/jarro_mate.png",
-     "x": 0.5,
-     "y": 0.7,
-     "size": 0.62,
-     "every": 6,
-     "wob": 4,
-     "sube": 9,
-     "crece": 0.05
-    },
-    {
      "type": "block",
-     "x": 0.05,
-     "y": 0.86,
-     "align": "l",
-     "size": 0.055,
-     "gap": 0.3,
+     "x": 0.945,
+     "y": 0.485,
+     "align": "r",
+     "size": 0.062,
+     "gap": 0.36,
      "color": "#ffffff",
      "lines": [
       {
@@ -1328,7 +1290,7 @@
          12
         ],
         [
-         "CAFÉ",
+         "CAFÉ.",
          15
         ]
        ]
@@ -1337,11 +1299,12 @@
     },
     {
      "type": "block",
-     "x": 0.95,
-     "y": 0.87,
+     "x": 0.945,
+     "y": 0.8,
      "align": "r",
-     "size": 0.034,
+     "size": 0.026,
      "color": "#ffffff",
+     "grain": 0,
      "lines": [
       [
        [
@@ -1350,35 +1313,19 @@
        ]
       ]
      ]
-    },
-    {
-     "type": "sparkle",
-     "at": 4,
-     "x": 0.12,
-     "y": 0.18,
-     "size": 0.07,
-     "dur": 10
-    },
-    {
-     "type": "sparkle",
-     "at": 14,
-     "x": 0.9,
-     "y": 0.62,
-     "size": 0.06,
-     "dur": 10
     }
    ],
    "clean": true,
    "look": "none",
    "face": "Montserrat-ExtraBold",
-   "push": 0.0389,
+   "push": 0.016,
+   "guide_color": "#ffffff",
    "guides": {
     "h": [
-     0.8
+     0.735
     ],
     "v": []
-   },
-   "guide_color": "#ff7a1a"
+   }
   }
  ]
 }

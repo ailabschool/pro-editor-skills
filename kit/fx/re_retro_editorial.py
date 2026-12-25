@@ -26,6 +26,7 @@ def _bgr(h):
 def _fonts_dir():
     return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")
 
+_ANCHO = {"v": 1.0, "plata": 0.0}                            # letra ensanchada y brillo plateado (los fija re_card)
 _TINTA = {"v": 0.8}                                          # lo fija re_card en cada plano
 
 def _font(px, face="Sora", wght=540, wdth=102):
@@ -78,7 +79,8 @@ def re_text(text, cap_px, color="#ffffff", italic=False, face="Sora", tracking=0
     mayúscula queda en (off_x, off_y) dentro de img. `italic` inclina 12° (la fuente no trae cursiva).
     `grain` moja la tinta con motas (0 = liso)."""
     tinta = _TINTA["v"]
-    key = ("txt", text, round(cap_px, 1), color, italic, face, tracking, grain, seed, tinta)
+    anc, plata = _ANCHO["v"], _ANCHO["plata"]
+    key = ("txt", text, round(cap_px, 1), color, italic, face, tracking, grain, seed, tinta, anc, plata)
     if key in _cache:
         return _cache[key]
     px = max(6, int(round(cap_px / _cap_ratio(face))))
@@ -95,6 +97,11 @@ def re_text(text, cap_px, color="#ffffff", italic=False, face="Sora", tracking=0
     for ch, cx in zip(text, xs):
         d.text((pad + cx, pad), ch, font=f, fill=255)
     a = np.asarray(im, np.uint8)
+    if anc != 1.0:                                       # el margen izquierdo también se ensancha: se recorta para que siga midiendo `pad`
+        a = cv2.resize(a, (int(round(w * anc)), h), interpolation=cv2.INTER_CUBIC)
+        c = int(round(pad * (anc - 1)))
+        a = a[:, c:a.shape[1] - c] if c > 0 else cv2.copyMakeBorder(a, 0, 0, -c, -c, cv2.BORDER_CONSTANT, value=0)
+        w = a.shape[1]
     hb = f.getbbox("H")
     top = pad + hb[1]
     if italic:
@@ -111,6 +118,10 @@ def re_text(text, cap_px, color="#ffffff", italic=False, face="Sora", tracking=0
         n = cv2.resize(cv2.GaussianBlur(n, (0, 0), 0.8), (w, h), interpolation=cv2.INTER_LINEAR)
         k = cv2.addWeighted(n, grain, np.full_like(n, 255), 1 - grain * 0.5, 0)
         out[..., :3] = (out[..., :3].astype(np.uint16) * k[..., None] // 255).astype(np.uint8)
+    if plata > 0 and min(_bgr(color)) > 235:             # el blanco arranca en gris azulado, como letra metálica
+        t = np.clip((np.arange(w, dtype=np.float32) - pad) / max(w - 2 * pad, 1) * 1.5, 0, 1)[None, :, None]
+        g = np.array([206, 190, 180], np.float32) * (1 - t) + 255 * t
+        out[..., :3] = (out[..., :3] * (1 - plata + plata * g / 255)).astype(np.uint8)
     out[..., 3] = a
     res = (out, pad, top)
     _cache[key] = res
@@ -134,7 +145,7 @@ def _paste(dst, rgba, x0, y0, alpha=1.0):
 # ----------------------------------------------------------------------------- fondos y textura
 def re_background(W, H, color="#000000", tex="vhs", guides=None, seed=0, line_color=None, guide_color="#96875a", u=None):
     """Fondo plano + textura. tex: 'vhs' (48 líneas finas por alto, periodo H/48, 2.4 px a 1080), 'paper' (motas
-    suaves, sin líneas), 'paint' (manchas de pintura), 'none'. guides: {'h':[y...], 'v':[x...]} líneas guía doradas."""
+    suaves, sin líneas), 'paint' (manchas de pintura), 'aerosol' (granito oscuro rociado desde dos esquinas), 'none'. guides: {'h':[y...], 'v':[x...]} líneas guía doradas."""
     key = ("bg", W, H, color, tex, str(guides), seed, line_color, guide_color, u)
     u = u or H                                               # unidad de las líneas (alto 4:3 de referencia)
     if key in _cache:
@@ -163,6 +174,14 @@ def re_background(W, H, color="#000000", tex="vhs", guides=None, seed=0, line_co
             osc = base * .48
             t = np.clip(n * .62, -1, 1)[..., None]
             f = np.clip(np.where(t > 0, base + (claro - base) * t, base + (osc - base) * -t), 0, 255).astype(np.uint8)
+    if tex == "aerosol":                                     # rociado: granito oscuro que se junta en las orillas
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        d = np.maximum(np.clip(1 - np.hypot(xx / W, (yy / H - .15) * .9) / .62, 0, 1), np.clip(1 - np.hypot(1 - xx / W, (1 - yy / H) * .9) / .7, 0, 1))
+        d = np.clip(d + .22 * _campo(H, W, u / 4.0, seed + 51), 0, 1) ** 1.35
+        z = max(1, int(round(u / 720.0)))
+        n = cv2.resize(rng.random((H // z + 1, W // z + 1)).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
+        q = np.clip((d * .95 - n) * 3.2, 0, 1)[..., None]
+        f = (f.astype(np.float32) * (1 - q * (.62 if lum < 170 else .26))).astype(np.uint8)
     if tex != "none" and lum > 8:                            # pintura envejecida: manchas grandes, orilla más oscura y rayones
         man = _campo(H, W, u / 5.0, seed + 31)
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -545,6 +564,18 @@ def _region(it, W, FH):
     d, dy = it.get("diag", 0) * W, it.get("diag_y", 0) * FH
     q = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
     la = it.get("lado", "d")
+    if it.get("zig"):                                        # orilla en picos: `picos` dientes de `zig` (fracción del lado corto)
+        n, am = it.get("picos", 5) * 2, it["zig"] * min(W, FH)
+        t = np.linspace(0, 1, n + 1); e = np.array([(am if k % 2 else 0) * (1 + .28 * math.sin(k * 2.3)) for k in range(n + 1)])
+        if la == "i":
+            pts = [[x1, y1 + 2], [x1, y0 - 2]] + [[x0 + e[k], y0 - 2 + (y1 - y0 + 4) * t[k]] for k in range(n + 1)]
+        elif la == "d":
+            pts = [[x0, y1 + 2], [x0, y0 - 2]] + [[x1 - e[k], y0 - 2 + (y1 - y0 + 4) * t[k]] for k in range(n + 1)]
+        elif la == "r":
+            pts = [[x1 + 2, y1], [x0 - 2, y1]] + [[x0 - 2 + (x1 - x0 + 4) * t[k], y0 + e[k]] for k in range(n + 1)]
+        else:
+            pts = [[x1 + 2, y0], [x0 - 2, y0]] + [[x0 - 2 + (x1 - x0 + 4) * t[k], y1 - e[k]] for k in range(n + 1)]
+        return np.array(pts, np.float32)
     if d and la == "d":
         q[2][0] += d
     elif d and la == "i":
@@ -560,6 +591,9 @@ def _filo(f, it, q, W, FH):
     if not c:
         return
     la = it.get("lado", "d")
+    if it.get("zig"):
+        cv2.polylines(f, [np.round(q[2:] * 8).astype(np.int32)], False, _bgr(c), max(2, int(min(W, FH) * .004)), cv2.LINE_AA, shift=3)
+        return
     a, b = {"d": (1, 2), "i": (0, 3), "a": (3, 2), "r": (0, 1)}[la]
     cv2.line(f, tuple(int(v) for v in q[a]), tuple(int(v) for v in q[b]), _bgr(c), max(2, int(min(W, FH) * .004)), cv2.LINE_AA)
 
@@ -598,19 +632,45 @@ def re_toma(f, it, i, W, H, face, R=None):
     _pinta_region(f, cv2.warpAffine(im, M, (W, FH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), q)
     _filo(f, it, q, W, FH)
 
+def _oxido(W, H, it):
+    """Lámina despintada: dos colores que se comen por manchas alargadas, con granito encima."""
+    q = 3
+    h, w = H // q + 1, W // q + 1
+    u = max(min(h, w), 60)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    dx, dy = _campo(h, w, u / 7.0, 71) * u * .10, _campo(h, w, u / 7.0, 72) * u * .10
+    n = cv2.remap(_campo(h, w, u / 9.0, 73) * .6 + _campo(h, w, u / 26.0, 74) * .4 + _campo(h, w, 3, 75) * .22, xx + dx, yy + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    n = cv2.resize(n, (W, H), interpolation=cv2.INTER_CUBIC)
+    t = np.clip((n - .12) * 3.2, 0, 1)[..., None]
+    a, b = np.array(_bgr(it.get("color", "#c07a1c")), np.float32), np.array(_bgr(it.get("color2", "#7d6a2c")), np.float32)
+    f = a * (1 - t) + b * t
+    g = cv2.resize(np.random.default_rng(76).random((H // 2 + 1, W // 2 + 1)).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
+    f *= (1 + .10 * n - .30 * np.clip(g - .72, 0, 1) * 2)[..., None]
+    return np.clip(f, 0, 255).astype(np.uint8)
+
 def re_panel(f, it, i, W, H, face):
     """Panel de color en parte del cuadro: x0,x1,y0,y1, diag/lado, color, modo 'rayos' (salen de `cx`,`cy` y giran
-    despacio), 'rayado' (líneas como la tarjeta negra) o 'liso'; filo (color de la orilla)."""
+    despacio), 'rayado' (líneas como la tarjeta negra), 'aerosol', 'oxido' (color + color2 despintados) o 'liso'; filo (color de
+    la orilla); zig + picos = orilla en picos; doblez = segunda hoja oscura que se asoma."""
     lf = i - it["at"]
     if lf < 0:
         return
     FH = f.shape[0]
     modo = it.get("modo", "liso")
-    key = ("panel", W, FH, it.get("color"), modo)
+    key = ("panel", W, FH, it.get("color"), str(it.get("color2")), modo)
     if key not in _cache:
-        _cache[key] = re_background(W, FH, it.get("color", "#d98a1e"), "vhs" if modo == "rayado" else "paper", None, 11)
+        _cache[key] = _oxido(W, FH, it) if modo == "oxido" else \
+            re_background(W, FH, it.get("color", "#d98a1e"), {"rayado": "vhs", "aerosol": "aerosol"}.get(modo, "paper"), None, 11)
     capa = _cache[key]
     q = _region(it, W, FH)
+    if it.get("doblez"):                                     # segunda hoja más oscura que se asoma por la orilla
+        d = it["doblez"] * min(W, FH) * (-1 if it.get("lado", "d") in ("i", "r") else 1)
+        q2 = q + (np.float32([[d, 0]]) if it.get("lado", "d") in ("i", "d") else np.float32([[0, d]]))
+        if it.get("lado", "d") in ("i", "d"):
+            q2[:2, 0] -= d
+        else:
+            q2[:2, 1] -= d
+        _pinta_region(f, cv2.convertScaleAbs(capa, alpha=.5), q2)
     if modo == "rayos":
         capa = capa.copy()
         cx = it.get("cx", (it.get("x0", 0) + it.get("x1", 1)) / 2) * W
@@ -700,6 +760,19 @@ def re_cutout(f, it, i, W, H, face, R=None):
             sh = cv2.resize(cv2.GaussianBlur(cv2.resize(sh, (W // 4, FH // 4), interpolation=cv2.INTER_AREA), (0, 0), H * .004), (W, FH), interpolation=cv2.INTER_LINEAR)
             f[:] = cv2.multiply(f, cv2.merge([255 - cv2.convertScaleAbs(sh, alpha=so)] * 3), scale=1 / 255)
         col = cv2.warpAffine(im[..., :3], M, (W, FH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        fan = it.get("fantasma")                             # el mismo objeto, enorme y tenue, impreso en el fondo
+        if fan:
+            kf = fan.get("escala", 1.9)
+            Mf = np.float32([[kf, 0, fan.get("x", .5) * W - kf * cx], [0, kf, fan.get("y", .5) * H - kf * cy]])
+            af = cv2.convertScaleAbs(cv2.warpAffine(al, Mf, (W, FH)), alpha=fan.get("alfa", .22))
+            if fan.get("region"):
+                mk = np.zeros((FH, W), np.uint8)
+                cv2.fillPoly(mk, [np.round(_region(fan["region"], W, FH)).astype(np.int32)], 255)
+                af = cv2.bitwise_and(af, mk)
+            gf = cv2.cvtColor(cv2.cvtColor(cv2.warpAffine(im[..., :3], np.vstack([Mf, [0, 0, 1]])[:2] @ np.vstack([M, [0, 0, 1]]), (W, FH), borderMode=cv2.BORDER_REPLICATE), cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+            a4 = cv2.merge([af] * 3)
+            base = cv2.add(cv2.multiply(cv2.multiply(f, gf, scale=1.5 / 255), a4, scale=1 / 255), cv2.multiply(f, cv2.bitwise_not(a4), scale=1 / 255))
+            f[:] = base
         a3 = cv2.merge([al, al, al])
         f[:] = cv2.add(cv2.multiply(col, a3, scale=1 / 255), cv2.multiply(f, cv2.bitwise_not(a3), scale=1 / 255))
         return
@@ -907,17 +980,18 @@ def _adapta(it, F, W, H):
 
 def re_card(R, s, i, k):
     """Tarjeta completa. Claves del plano: bg (hex), tex ('vhs'|'paper'|'paint'|'none'), guides {'h':[],'v':[]},
-    push (zoom por segundo, 0.03 medido), grain (true), face ('Sora' | 'Fredoka' | 'Montserrat-ExtraBold'), tinta (0–1), items [...],
+    push (zoom por segundo, 0.03 medido), grain (true), face ('Sora' | 'Fredoka' | 'Montserrat-ExtraBold'), tinta (0–1), ancho (1.12 = letra 12 % más ancha), plata (0–1), items [...],
     ajusta (false = x, y y tamaños se toman tal cual, sin adaptar un diseño 4:3)."""
     W, H = R.W, R.H
     _TINTA["v"] = float(s.get("tinta", 0.8))
+    _ANCHO["v"], _ANCHO["plata"] = float(s.get("ancho", 1.0)), float(s.get("plata", 0.0))
     face = s.get("face", "Sora")
     F = _formato(W, H, s)
     g = s.get("guides")
     if F and g:
         g = {"h": [F["fy"](v) for v in g.get("h", [])], "v": [F["fx"](v) for v in g.get("v", [])]}
     f = re_background(W, H, s.get("bg", "#000000"), s.get("tex", "vhs"), g, s.get("seed", k),
-                      s.get("line_color"), s.get("guide_color", "#96875a"), F["ug"] if F else None).copy()
+                      s.get("line_color"), s.get("guide_color", "#96875a"), F["ug"] if F else min(W, H)).copy()
     for it in s.get("items", []):
         fn = ITEMS[it["type"]]
         Hi = H
