@@ -1,0 +1,84 @@
+---
+name: hipercorte-editorial-partituras
+description: Úsala para editar por código un ensayo documental de hipercorte completo, de principio a fin, tomando la partitura medida de 30 videos (cortes, transiciones, cámara, color, sonido) y poniéndole tu tema, texto y material, en 16:9, 9:16 o 4:3. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg.
+---
+
+# Hipercorte editorial por partituras
+
+Una **partitura** es la edición completa de un video separada de su contenido: cuántos cuadros dura cada plano, con qué transición entra, cómo se mueve la cámara, qué color tiene, qué suena y qué clase de escena es. El motor la vuelve a tocar con otro tema, otro texto y otro material. Hay 30, medidas cuadro por cuadro y completas (39 minutos, 3,539 planos): `references/hipercorte-editorial/partituras/`.
+
+Sirve para dos cosas distintas:
+- **Tocar una partitura**: quieres ese ritmo exacto con tu tema. Sigue «Tocar una partitura».
+- **Componer lo tuyo**: ya entiendes el estilo y quieres una pieza propia. Usa las escenas y las reglas de aquí, y la skill `historia-con-evidencia`.
+
+## Antes de usarla
+
+1. `pip install opencv-python numpy pillow` y ffmpeg en el PATH. SciPy es opcional (sonido).
+2. Las letras vienen en `kit/fonts`; no las cambies.
+3. Reúne material: una carpeta con clips de 4–6 s sin cortes ni rótulos y su `indice.json`:
+   `[{"f":"manos_01.mp4","tags":["manos"],"foco":[0.5,0.4],"dur":5,"mate":"opcional_matte.mp4"}]`.
+   `foco` es el centro del sujeto: de ahí se encuadra en vertical. `mate` es el recorte de la persona (skill `preparar-material-propio`). Con 80–150 clips variados no se repiten.
+   Para ver un ejemplo que ya funciona: `examples/hipercorte_editorial/` (`python3 build_edl.py`). El origen de los clips usados en las réplicas está en `references/hipercorte-editorial/material.json`.
+4. `python3 kit/verificar.py examples/hipercorte_editorial` debe terminar en «Todo listo».
+
+## Tocar una partitura
+
+```bash
+python3 kit/partitura.py references/hipercorte-editorial/partituras/<id>.json --lib mi_material --formato 9:16 -o edl.json --p 1080
+python3 kit/proedit.py edl.json --sheet hoja.jpg --every 12        # mírala antes de renderizar
+python3 kit/proedit.py edl.json mudo.mp4
+python3 kit/sonido_partitura.py edl.json mudo.mp4 -o final.mp4 --voz voz.wav --efectos references/hipercorte-editorial/sonido/<id>.json
+```
+
+Elige la partitura por lo que tu historia necesita, no por la primera de la lista: tabla con formato, duración y ritmo en `references/hipercorte-editorial/SINTESIS.md`.
+
+Para cambiar el contenido edita en la partitura:
+- `escenas[].textos`: los textos grandes, con el mismo número de renglones.
+- `escenas[].tags`: qué material pide cada escena.
+- `voz_guion`: `[{"s","e","txt"}]`. Si ya grabaste, agrega `"t"` con el segundo de cada palabra y el subtítulo cae exacto.
+- `escenas[].tin` / `tins`: una transición a mano (`{}` = corte seco). `reusa`: repite la misma toma más adelante.
+
+Los datos históricos de los guiones de muestra son ejemplos y **no están verificados**: comprueba cada fecha y cifra antes de publicar.
+
+## Reglas del estilo (medidas)
+
+1. **Ritmo bimodal.** Plano mediano de 0.42 s, pero no parejo: ráfaga de planos de 1–8 cuadros y enseguida uno que se sostiene 2–6 s. La ráfaga anuncia el giro; el sostenido lo deja entender.
+2. **56 % de los cortes son secos.** Barrido o zoom 17 %, destello 10 %, negativo 6 %, desenfoque 4 %, negro 3 %, disolvencia 3 %. La transición marca que cambió la idea.
+3. **Una idea por escena, un recurso por idea.** El año es un odómetro; la prueba, un documento subrayado; la duda, una tarjeta casi vacía. Nunca dos escenas gráficas iguales seguidas.
+4. **La toma manda.** Metraje y retrato ocupan cerca de 40 % del tiempo. Lo gráfico es la excepción que sorprende.
+5. **Subtítulo mínimo:** 1–3 palabras al centro, 3–4 % del alto; blanco sobre toma y negro sobre papel. Se calla cuando la escena ya trae texto.
+6. **Una palabra crece** cuando importa: salta de 3 % a 13–20 % del alto y vuelve.
+7. **El blanco respira.** Papel con viñeta gris, nunca blanco plano, después de un tramo oscuro.
+8. **Todo se mueve un poco:** zoom de 3–8 % a lo largo del plano. Nada de golpes de zoom repetidos.
+9. **Eco:** una imagen del principio regresa al final con otro significado.
+10. **El sonido no va en cada corte.** Ver `diseno-sonoro-partitura`.
+
+## Escenas
+
+Cada una compone sola en horizontal y en vertical. Lista completa con lo que hace cada una: `references/hipercorte-editorial/CATALOGO.md`.
+
+| Para decir… | Escena |
+|---|---|
+| un año o una cifra | `mm_odometro`, `mm_grafica` |
+| una prueba | `mm_documento`, `mm_periodicos`, `mm_tablero`, `mm_dossier` |
+| quién es | `mm_titulo_detras`, `mm_editorial`, `mm_lateral`, `mm_retrato` |
+| cuántos o en todas partes | `mm_muro`, `mm_fotos_flotantes`, `mm_panel`, `mm_rafaga` |
+| una duda o un remate | `mm_tarjeta_negra`, `mm_tarjeta_blanca`, `mm_palabra` |
+| lo que alguien escribió | `mm_chat`, `mm_terminal` |
+| cierre | `mm_objeto` (cuaderno que se abre), `mm_logo` |
+
+En un EDL propio: `{"scene":"mm_odometro","dur":36,"gi":0,"gn":36,"j":0,"jn":1,"tomas":[null],"textos":["1769"],"p":{}}`. `gi`/`gn` hacen que una escena siga viva al cruzar cortes. Color y letra de todo el video: `"mm":{"acento":"#ff7a1a","fuente":"Montserrat","marca":"AI LAB SCHOOL"}` en la raíz.
+
+## Formatos: 16:9, 9:16 y 4:3
+
+![Los mismos momentos en horizontal y vertical](formatos.jpg)
+
+Las dos versiones salen de la misma partitura con `--formato`; la vertical se **recompone** (los paneles se apilan, el texto lateral baja, el encuadre busca el `foco`), no se recorta. En vertical revisa la hoja: texto entre 7–93 % del ancho y 13–76 % del alto.
+
+## Revisión antes de entregar
+
+- Hoja de cuadros completa, no solo el principio: compara el tercio final con el mismo cuidado.
+- Ningún texto cortado, encimado o a medio escribir en su último cuadro.
+- Lo que se ve dice lo que dice la voz en ese segundo.
+- Personas y marcas: material propio o libre. No presentes la foto de una persona real identificada como si fuera otra.
+- `revision-y-exportacion-final` sobre el MP4.
