@@ -62,7 +62,7 @@ def probe(path):
     return {"fps": fps, "n": n, "dur": n / fps if fps else 0, "w": w, "h": h}
 
 
-def leer_tramo(path, t_in, dur_src, max_w=1280):
+def leer_tramo(path, t_in, dur_src, max_w=1920):
     """Lee los cuadros de [t_in, t_in+dur_src] (con margen) en memoria. Devuelve (frames, fps)."""
     cap = cv2.VideoCapture(path)
     fps = cap.get(cv2.CAP_PROP_FPS) or 24.0

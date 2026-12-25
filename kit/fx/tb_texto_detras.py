@@ -544,6 +544,11 @@ def tb_plano(R, s, i, k):
             u = np.clip((np.arange(H) / H - y0) / max(y1 - y0, 1e-3), 0, 1)
             u = ((u * u * (3 - 2 * u)) * 255).astype(np.uint8)
             f = cv2.multiply(f, np.repeat(np.repeat(u[:, None, None], W, 1), 3, 2), scale=1 / 255)
+        if s.get("sombra_x"):                                  # [x0, x1]: la toma se apaga de x0 a x1 (hacia el lado que sea): deja correr a la persona y da pared negra a la frase
+            x0, x1 = s["sombra_x"]
+            u = np.clip((np.arange(W) / W - x1) / (x0 - x1 if x0 != x1 else 1e-3), 0, 1)
+            u = ((u * u * (3 - 2 * u)) * 255).astype(np.uint8)
+            f = cv2.multiply(f, np.repeat(np.repeat(u[None, :, None], H, 0), 3, 2), scale=1 / 255)
         mask = None
         vivas = [fr for fr in s.get("frases", []) if 0 <= i - fr.get("start", 0) < fr.get("dur", 10 ** 9)]
         if any(fr.get("detras", True) for fr in vivas):

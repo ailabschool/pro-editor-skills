@@ -24,8 +24,13 @@ Capas (clave "capas" del plano, cada una con "f0"/"f1" opcionales en cuadros loc
   {"tipo":"arbustos", "y":1.0}
   {"tipo":"vaso", "x","y","h", "nivel":[[f,v],...]}
   {"tipo":"recorte", "x","y","r","color","mov":[dx,dy]}  (papel kraft rasgado suelto)
+  {"tipo":"taza", "x","y","h","color","esmalte", "dibuja":14, "cafe":[f0,f1], "grieta":f, "rompe":f, "s":[a,b]}  (se traza sola, se llena, se agrieta
+   y se abre en pedazos)
+  {"tipo":"rasga", "f0","f1","abre":.9,"x":.5}  (hoja que se abre a lo largo y deja ver lo que haya debajo: ponla después del marco o usa "fondo": video)
+Marco: "arranca":{"f0":N,"x":[x0,x1],"sale":[dx,dy],"rot":grados} arranca una franja de la foto (una persona) y deja el papel a la vista.
 Dibujos ("extras" del marco o capa suelta con "tipo":"dibujo"):
   {"d":"mancha","x","y","r","color"} {"d":"puntos","x","y","r","color","n":9} {"d":"espiral","x","y","r","color"}
+  {"d":"aro","x","y","r","ax","color","grosor"} (vuelta y media de plumón)  {"d":"flecha","de":[x,y],"a":[x,y],"color","grosor"}
   {"d":"tapar","caras":[[x,y,r],...],"crece":[f0,f1],"cuerpos":[[x0,y0,x1,y1],...],"f_cuerpos":N,"bandas_desde":N}
 """
 import os, math, random
@@ -220,6 +225,29 @@ def dibujo(img, d, i, ox=0, oy=0, w=None, h=None):
             ax = int(d["r"] * w * (1 - abs(k - 1.5) * .12)); ay = int(d["r"] * h * .16)
             pts = cv2.ellipse2Poly((X(d["x"]) + r.randint(-4, 5), cyk), (ax, ay), int(r.uniform(-12, 12)), 10, 330, 12)
             cv2.polylines(img, [_wob(pts, b * 10 + k, 1.5)], False, col, max(2, int(w * .004)), cv2.LINE_AA)
+    elif t in ("aro", "flecha"):                    # plumón: se traza en `dibuja` cuadros y luego solo hierve
+        q = min(1.0, (i + 1) / float(d.get("dibuja", 8)))
+        gr = max(2, int(d.get("grosor", .009) * _G[4]))
+        if t == "aro":
+            a = np.linspace(-2.2, -2.2 + 2 * math.pi * 1.45, 70)
+            k = 1 + .09 * np.sin(a * .5 + 1) + .03 * np.sin(a * 2.3)
+            pts = np.stack([X(d["x"]) + np.cos(a) * d["r"] * _G[4] * d.get("ax", 1.0) * k, Y(d["y"]) + np.sin(a) * d["r"] * _G[4] * k], 1)
+        else:
+            u = np.linspace(0, 1, 30)[:, None]
+            A, B = np.array([X(d["de"][0]), Y(d["de"][1])], float), np.array([X(d["a"][0]), Y(d["a"][1])], float)
+            nrm = np.array([-(B - A)[1], (B - A)[0]]) * d.get("curva", .25)
+            pts = A + (B - A) * u + nrm * np.sin(u * math.pi)
+        r = np.random.RandomState(b % 5)
+        o = np.stack([np.interp(np.arange(len(pts)), np.linspace(0, len(pts), 12), r.randn(12)) for _ in range(2)], 1) * gr * .35
+        pts = pts + o
+        n = max(2, int(len(pts) * q))
+        cv2.polylines(img, [np.round(pts[:n] * 8).astype(np.int32)], False, col, gr, cv2.LINE_AA, 3)
+        if t == "flecha" and q >= 1:
+            di = pts[-1] - pts[-6]; di = di / (np.hypot(*di) + 1e-6); L_ = gr * 5.5
+            for sg in (.55, -.55):
+                c_, s_ = math.cos(math.pi - sg), math.sin(math.pi - sg)
+                e = pts[-1] + np.array([di[0] * c_ - di[1] * s_, di[0] * s_ + di[1] * c_]) * L_
+                cv2.line(img, tuple(int(v) for v in pts[-1]), tuple(int(v) for v in e), col, gr, cv2.LINE_AA)
     elif t == "tapar":                              # manchas blancas que crecen sobre caras y cuerpos
         f0, f1 = d.get("crece", [0, 12])
         p = min(1, max(0, (b * 2 - f0) / max(1, f1 - f0)))
@@ -350,6 +378,43 @@ def marco(R, f, L, i, W, H):
                 yy, xx = int(ty * h) + oy, int(tx * w) + ox
                 pa = np.full(strip.shape[:2], 255, np.uint8)
                 _paste(f, strip, pa, x0 + xx, y0 + yy)
+    ar = L.get("arranca")
+    if ar and li >= ar["f0"]:
+        k = (li - ar["f0"]) // 2 * 2                 # se arranca a 12 fps, como papel animado a mano
+        r = np.random.RandomState(ar.get("seed", 8))
+        yy = np.arange(h)
+        def orilla(v, sg):
+            n = np.interp(yy, np.linspace(0, h, 9), r.randn(9)) * .018 * w + np.interp(yy, np.linspace(0, h, 60), r.randn(60)) * .0045 * w
+            return v * w + n + sg * .03 * w * np.sin(yy / h * 2.4 + 1)
+        a_, b_ = orilla(ar["x"][0], -1), orilla(ar["x"][1], 1)
+        xx = np.arange(w)[None, :]
+        baja = min(1.0, (k + 2) / float(ar.get("dur", 10)))                       # la rotura corre de arriba abajo
+        vis = (yy < h * baja * 1.02)[:, None]
+        dentro = (xx > a_[:, None]) & (xx < b_[:, None])
+        fib = np.interp(yy, np.linspace(0, h, 90), r.uniform(.003, .014, 90)) * w
+        borde = ((xx > (a_ - fib)[:, None]) & (xx < (b_ + fib)[:, None])) & ~dentro
+        pieza = img.copy()
+        img = img.copy()
+        img[borde & vis] = (246, 249, 250)
+        if baja >= 1:
+            alpha = np.where(dentro, 0, alpha).astype(np.uint8)
+        else:
+            img[(np.minimum(abs(xx - a_[:, None]), abs(xx - b_[:, None])) < .004 * w) & vis] = (246, 249, 250)
+        _paste(f, img, alpha, x0, y0)
+        if baja >= 1:                                # la franja sale volando con su orilla blanca
+            u = max(0, k + 2 - ar.get("dur", 10)) / float(ar.get("en", 22))
+            am = ((xx > (a_ - fib * .8)[:, None]) & (xx < (b_ + fib * .8)[:, None])).astype(np.uint8) * 255
+            pieza[borde] = (246, 249, 250)
+            sx, sy = ar.get("sale", [.12, .9])
+            mx = (ar["x"][0] + ar["x"][1]) / 2 * w
+            M = cv2.getRotationMatrix2D((mx, h * .5), ar.get("rot", -9) * min(1, u * 1.6), 1.0)
+            M[0, 2] += x0 + sx * _G[2] * u; M[1, 2] += y0 + sy * _G[3] * u * u + .012 * h
+            cv2.setRNGSeed(1)
+            P_ = cv2.warpAffine(pieza, M, (W, H), flags=cv2.INTER_LINEAR); A_ = cv2.warpAffine(am, M, (W, H), flags=cv2.INTER_LINEAR)
+            som = cv2.GaussianBlur(np.roll(A_, (int(.010 * _G[4]), int(.006 * _G[4])), (0, 1)), (0, 0), .010 * _G[4])
+            f[:] = cv2.multiply(f, cv2.merge([255 - (som * .35).astype(np.uint8)] * 3), scale=1 / 255)
+            _paste(f, P_, A_, 0, 0)
+        return (x0, y0, w, h)
     _paste(f, img, alpha, x0, y0)
     return (x0, y0, w, h)
 
@@ -493,6 +558,149 @@ def vaso(f, L, i, W, H):
     cv2.polylines(f, [_wob(dense, b, 2.2)], False, (18, 18, 20), max(3, int(h * .018)), cv2.LINE_AA)
     cv2.polylines(f, [_wob(top, b + 7, 2.2)], False, (18, 18, 20), max(3, int(h * .016)), cv2.LINE_AA)
 
+def _taza_dibujo(n, b, L, cafe):
+    """Taza chueca de barro en un lienzo n×n: (color, alfa). Silueta de papel recortado con contorno que hierve."""
+    key = ("taza", n, b, L.get("color", "#b88c6f"), L.get("esmalte", "#f3efe6"), round(cafe, 2), L.get("liso", False))
+    if key in _cache:
+        return _cache[key]
+    c = np.zeros((n, n, 3), np.uint8); al = np.zeros((n, n), np.uint8)
+    S = n / 1.5
+    P = lambda x, y: (n * .46 + x * S, n * .53 + y * S)
+    g = max(3, int(S * .017)); neg = (22, 20, 20)
+    curva = lambda A, B, C, m=14: [((1 - t) ** 2 * A[0] + 2 * t * (1 - t) * B[0] + t * t * C[0], (1 - t) ** 2 * A[1] + 2 * t * (1 - t) * B[1] + t * t * C[1]) for t in np.linspace(0, 1, m)]
+    r = np.random.RandomState(40 + b)
+    def tiembla(p, a=1.0):
+        p = np.float32(p); m = max(4, len(p) // 4)
+        o = np.stack([np.interp(np.arange(len(p)), np.linspace(0, len(p), m), r.randn(m)) for _ in range(2)], 1)
+        return np.round((p + o * S * .0042 * a) * 8).astype(np.int32)
+    asa = [P(*q) for q in curva((.40, -.20), (.80, -.30), (.72, .06)) + curva((.72, .06), (.64, .32), (.34, .26))]
+    cuerpo = [P(*q) for q in [(-.43, -.40)] + curva((-.43, -.40), (-.44, .16), (-.34, .40)) + curva((-.34, .40), (-.02, .50), (.33, .41)) + curva((.33, .41), (.44, .12), (.41, -.36))]
+    boca = [P(math.cos(a) * .42 - .01, -.385 + math.sin(a) * .098 + math.cos(a) * .018) for a in np.linspace(0, 2 * math.pi, 44, endpoint=False)]
+    m = np.zeros((n, n), np.uint8); cv2.polylines(m, [tiembla(asa)], False, 255, int(S * .125), cv2.LINE_AA, 3)
+    mc = np.zeros((n, n), np.uint8); cv2.fillPoly(mc, [tiembla(cuerpo)], 255, cv2.LINE_AA, 3); cv2.fillPoly(mc, [tiembla(boca)], 255, cv2.LINE_AA, 3)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * g + 1, 2 * g + 1))
+    al = cv2.max(cv2.dilate(m, k), cv2.dilate(mc, k)); c[:] = neg
+    base = _hex(L.get("color", "#b88c6f"))
+    _fill_papel(c, (m > 127).astype(np.uint8), tuple(v * .93 for v in base), 12, amp=4)
+    c[(cv2.dilate(mc, k) > 127)] = neg
+    _fill_papel(c, (mc > 127).astype(np.uint8), base, 11, amp=4)
+    if not L.get("liso"):                            # esmalte escurrido, tapa el tercio de arriba
+        xs = np.linspace(-.47, .47, 40)
+        gota = -.10 + .07 * np.sin(xs * 11 + 1) + .10 * np.exp(-((xs + .17) / .05) ** 2) + .15 * np.exp(-((xs - .22) / .045) ** 2)
+        es = [P(-.5, -.5)] + [P(x, y) for x, y in zip(xs, gota)] + [P(.5, -.5)]
+        me = np.zeros((n, n), np.uint8); cv2.fillPoly(me, [np.round(np.float32(es) * 8).astype(np.int32)], 255, cv2.LINE_AA, 3)
+        _fill_papel(c, ((me > 127) & (mc > 127)).astype(np.uint8), _hex(L.get("esmalte", "#f3efe6")), 15, amp=2.5)
+        cv2.polylines(c, [tiembla([P(x, y) for x, y in zip(xs[2:-2], gota[2:-2])], .6)], False, neg, max(2, g // 2), cv2.LINE_AA, 3)
+    rr = np.random.RandomState(3)
+    for _ in range(26):                              # pecas del barro
+        x, y = rr.uniform(-.34, .34), rr.uniform(.02, .40)
+        cv2.circle(c, tuple(int(v) for v in P(x, y)), max(1, int(S * rr.uniform(.003, .008))), tuple(int(v * .55) for v in base), -1, cv2.LINE_AA)
+    mb = np.zeros((n, n), np.uint8); cv2.fillPoly(mb, [tiembla(boca)], 255, cv2.LINE_AA, 3)
+    _fill_papel(c, (mb > 127).astype(np.uint8), tuple(v * .62 for v in base), 13, amp=3)
+    if cafe > 0:
+        ov = [P(math.cos(a) * .42 * (.62 + .30 * cafe) - .01, -.385 + .055 * (1 - cafe) + math.sin(a) * .098 * (.62 + .28 * cafe)) for a in np.linspace(0, 2 * math.pi, 40, endpoint=False)]
+        mv = np.zeros((n, n), np.uint8); cv2.fillPoly(mv, [tiembla(ov, .7)], 255, cv2.LINE_AA, 3)
+        _fill_papel(c, ((mv > 127) & (mb > 127)).astype(np.uint8), (38, 52, 84), 14, amp=5)
+    cv2.polylines(c, [tiembla(boca)], True, neg, g, cv2.LINE_AA, 3)
+    _cache[key] = (c, al, [np.float32(cuerpo), np.float32(boca), np.float32(asa)], g)
+    return _cache[key]
+
+_IMPACTO = (.06, .02)
+def _grietas():
+    r = np.random.RandomState(6); L = []
+    for a in (-2.75, -1.95, -1.05, -.25, .75, 1.75, 2.65):
+        p = [np.array(_IMPACTO)]
+        for q in np.linspace(.10, 1.1, 9):
+            p.append(np.array(_IMPACTO) + np.array([math.cos(a), math.sin(a)]) * q + r.uniform(-.035, .035, 2))
+        L.append(np.float32(p))
+    return L
+
+def taza(f, L, i, W, H):
+    li = i - L.get("f0", 0)
+    b = (li // 2) % 5
+    n = int(L["h"] * _G[4] * 1.5 * _kf(L.get("s", 1.0), min(1, li / float(max(1, L.get("dur", 60))))))
+    cx, cy = _X(L["x"]), _Y(L["y"])
+    ca = L.get("cafe"); cafe = min(1, max(0, (li - ca[0]) / float(max(1, ca[1] - ca[0])))) if ca else 0
+    c, al, lin, g = _taza_dibujo(n, b, L, round(cafe * 8) / 8.0)
+    x0, y0 = int(cx - n * .49), int(cy - n * .53)
+    dib = L.get("dibuja", 0)
+    if li < dib:                                     # primero el puro contorno
+        q = (li + 1) / float(dib)
+        for p in (lin[0], lin[1], lin[2]):
+            m = max(2, int(len(p) * min(1, q * 1.15)))
+            cv2.polylines(f, [np.round((p[:m] + (x0, y0)) * 8).astype(np.int32)], False, (22, 20, 20), g, cv2.LINE_AA, 3)
+        return
+    S = n / 1.5
+    P = lambda p: np.float32([n * .46, n * .53]) + np.float32(p) * S
+    ro, gr = L.get("rompe"), L.get("grieta")
+    if ro is None or li < ro:
+        c2 = c
+        if gr is not None and li >= gr:              # la grieta corre antes de abrirse
+            c2 = c.copy(); q = min(1, (li - gr + 2) / 6.0)
+            for p in _grietas():
+                m = max(2, int(len(p) * q))
+                cv2.polylines(c2, [np.round(P(p[:m]) * 8).astype(np.int32)], False, (22, 20, 20), max(2, int(g * .7)), cv2.LINE_AA, 3)
+        jx = [0, 0]
+        if gr is not None and gr - 1 <= li < gr + 4:
+            jx = np.random.RandomState(li).randint(-g * 2, g * 2 + 1, 2)
+        _paste(f, c2, al, x0 + int(jx[0]), y0 + int(jx[1]))
+        if cafe > .5:                                # vapor: dos hilos
+            for k in range(2):
+                yy = np.linspace(0, 1, 24)
+                px_ = cx - n * .05 + (k - .5) * S * .20 + np.sin(yy * 7 + k * 2 + li * .35) * S * .035 * (.4 + yy)
+                py_ = cy - S * .56 - yy * S * .26
+                cv2.polylines(f, [np.round(np.stack([px_, py_], 1) * 8).astype(np.int32)], False, _hex(L.get("vapor", "#f3efe6")), max(3, int(g * .9)), cv2.LINE_AA, 3)
+        return
+    G_ = _grietas(); u = min(1.0, ((li - ro) // 2 * 2 + 2) / float(L.get("abre_en", 12))); u = 1 - (1 - u) ** 2.6
+    rr = np.random.RandomState(12)
+    for k in range(len(G_)):                         # cada pedazo: lo que queda entre dos grietas
+        A_, B_ = G_[k], G_[(k + 1) % len(G_)]
+        lejos = [A_[-1] * 2.4, (A_[-1] + B_[-1]) * 1.8, B_[-1] * 2.4]
+        po = np.concatenate([P(A_), P(np.float32(lejos)), P(B_[::-1])])
+        m = np.zeros((n, n), np.uint8); cv2.fillPoly(m, [np.round(po * 8).astype(np.int32)], 255, cv2.LINE_AA, 3)
+        c2 = c.copy()
+        for q in (A_, B_):
+            cv2.polylines(c2, [np.round(P(q) * 8).astype(np.int32)], False, (22, 20, 20), int(g * 1.6), cv2.LINE_AA, 3)
+        di = (A_[4] + B_[4]) / 2 - np.float32(_IMPACTO); di /= np.hypot(*di) + 1e-6
+        d_ = di * S * rr.uniform(.13, .24) * u + np.float32([0, S * .05 * u])
+        ce = P((A_[4] + B_[4]) / 2)
+        M = cv2.getRotationMatrix2D((float(ce[0]), float(ce[1])), float(rr.uniform(-24, 24) * u), 1.0)
+        pad = n // 2
+        M[0, 2] += d_[0] + pad; M[1, 2] += d_[1] + pad
+        T_ = (2 * n, 2 * n)
+        _paste(f, cv2.warpAffine(c2, M, T_, flags=cv2.INTER_LINEAR), cv2.warpAffine(cv2.min(m, al), M, T_, flags=cv2.INTER_LINEAR), x0 - pad, y0 - pad)
+
+def rasga(f, L, i, W, H, g):
+    """Hoja encima de todo que se abre a lo largo, con orilla blanca de fibra."""
+    li = i - L.get("f0", 0)
+    n = float(L.get("f1", 24) - L.get("f0", 0))
+    u = min(1.0, max(0, (li // 2 * 2 + 1 - L.get("espera", 0)) / max(1.0, n - L.get("espera", 0) - 2)))
+    if u >= 1:
+        return
+    u = u ** 1.7
+    vert = H > W
+    N, A = (W, H) if vert else (H, W)                # en vertical se abre a lo ancho; en horizontal, a lo alto
+    r = np.random.RandomState(L.get("seed", 4)); e = np.arange(N)
+    ru = lambda m, a: np.interp(e, np.linspace(0, N, m), r.randn(m)) * a * _G[4]
+    cen = A * L.get("x", .5) + ru(7, .05) + ru(40, .010) + ru(160, .0035)
+    per = .55 + .45 * np.sin(np.clip(e / N * math.pi, 0, math.pi))
+    largo = np.clip((u * 7 - e / N) * 3, 0, 1) if u < .6 else 1.0     # la grieta corre primero de un lado al otro
+    mitad = (u * A * .78) * per * largo + (.004 * A * largo)
+    a_, b_ = cen - mitad + ru(120, .004), cen + mitad + ru(120, .004)
+    fa, fb = r.uniform(.004, .022, 2), None
+    f1 = np.interp(e, np.linspace(0, N, 70), r.uniform(.003, .020, 70)) * _G[4]; f2 = np.interp(e, np.linspace(0, N, 70), r.uniform(.003, .020, 70)) * _G[4]
+    xx = np.arange(A)[None, :]; hay = np.broadcast_to(np.asarray(largo), (N,)) > 0
+    hoja = papel(W, H, g)
+    if vert: hoja = cv2.transpose(hoja)
+    hue = (xx > a_[:, None]) & (xx < b_[:, None]) & hay[:, None]
+    bor = (xx > (a_ - f1)[:, None]) & (xx < (b_ + f2)[:, None]) & hay[:, None] & ~hue
+    hoja[bor] = (252, 253, 253)
+    al = np.where(hue, 0, 255).astype(np.uint8)
+    if vert: hoja, al = cv2.transpose(hoja), cv2.transpose(al)
+    som = cv2.GaussianBlur(np.roll(al, int(.008 * _G[4]), 0), (0, 0), .012 * _G[4])
+    f[:] = cv2.multiply(f, cv2.merge([255 - (som * .5).astype(np.uint8)] * 3), scale=1 / 255)
+    _paste(f, hoja, al, 0, 0)
+
 def recorte(f, L, i, W, H):
     li = i - L.get("f0", 0)
     dx, dy = L.get("mov", [0, 0])
@@ -541,6 +749,10 @@ def cp_collage(R, s, i, k):
             arbustos(f, L, i, W, H)
         elif ty == "vaso":
             vaso(f, dict(L, dur=s["dur"]), i, W, H)
+        elif ty == "taza":
+            taza(f, dict(L, dur=s["dur"]), i, W, H)
+        elif ty == "rasga":
+            rasga(f, L, i, W, H, g)
         elif ty == "recorte":
             recorte(f, L, i, W, H)
         elif ty == "dibujo":

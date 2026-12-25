@@ -4,99 +4,93 @@
  "note": "tiempos simulados (words_simulados.py), reemplazar por la transcripción de la voz real",
  "words": [
   {
-   "w": "¿a",
-   "start": 0.3,
-   "end": 0.497,
+   "w": "¿cuándo",
+   "start": 0.2,
+   "end": 0.621,
    "p": 1.0
   },
   {
-   "w": "qué",
-   "start": 0.497,
-   "end": 0.695,
+   "w": "fue",
+   "start": 0.621,
+   "end": 0.832,
    "p": 1.0
   },
   {
-   "w": "le",
-   "start": 0.695,
-   "end": 0.892,
+   "w": "la",
+   "start": 0.832,
+   "end": 1.042,
    "p": 1.0
   },
   {
-   "w": "tienes",
-   "start": 0.892,
-   "end": 1.287,
+   "w": "última",
+   "start": 1.042,
+   "end": 1.674,
    "p": 1.0
   },
   {
-   "w": "miedo?",
-   "start": 1.287,
-   "end": 1.682,
+   "w": "vez",
+   "start": 1.674,
+   "end": 1.884,
    "p": 1.0
   },
   {
-   "w": "al",
-   "start": 2.232,
-   "end": 2.429,
+   "w": "que",
+   "start": 1.884,
+   "end": 2.095,
    "p": 1.0
   },
   {
-   "w": "qué",
-   "start": 2.429,
-   "end": 2.626,
+   "w": "compusiste",
+   "start": 2.095,
+   "end": 2.937,
    "p": 1.0
   },
   {
-   "w": "dirán,",
-   "start": 2.626,
-   "end": 3.021,
+   "w": "algo",
+   "start": 2.937,
+   "end": 3.358,
    "p": 1.0
   },
   {
-   "w": "a",
-   "start": 3.241,
-   "end": 3.438,
+   "w": "tuyo?",
+   "start": 3.358,
+   "end": 3.568,
    "p": 1.0
   },
   {
-   "w": "empezar",
-   "start": 3.438,
-   "end": 4.031,
+   "w": "empieza",
+   "start": 4.118,
+   "end": 4.75,
    "p": 1.0
   },
   {
-   "w": "tarde",
-   "start": 4.031,
-   "end": 4.425,
+   "w": "por",
+   "start": 4.75,
+   "end": 4.961,
    "p": 1.0
   },
   {
-   "w": "miedo",
-   "start": 4.425,
-   "end": 4.82,
+   "w": "lo",
+   "start": 4.961,
+   "end": 5.171,
    "p": 1.0
   },
   {
-   "w": "y",
-   "start": 4.82,
-   "end": 5.017,
+   "w": "más",
+   "start": 5.171,
+   "end": 5.382,
    "p": 1.0
   },
   {
-   "w": "aun",
-   "start": 5.017,
-   "end": 5.215,
+   "w": "chico",
+   "start": 5.382,
+   "end": 5.803,
    "p": 1.0
   },
   {
-   "w": "así",
-   "start": 5.215,
-   "end": 5.609,
-   "p": 1.0
-  },
-  {
-   "w": "levántate",
-   "start": 5.609,
-   "end": 6.399,
+   "w": "hoy.",
+   "start": 5.803,
+   "end": 6.013,
    "p": 1.0
   }
  ]

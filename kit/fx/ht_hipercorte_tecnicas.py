@@ -636,8 +636,8 @@ def _paleta(txt, w, h, U, brillo=.55):
         rg = PE.text_rgba(txt, int(h * .98), "Inter-Black", "#ffffff", -.045)[..., 3]
         ys, xs = np.where(rg > 40)
         rg = rg[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-        lw = int(w * .84)
-        rg = cv2.resize(rg, (lw, int(h * .66)), interpolation=cv2.INTER_AREA)
+        lw = int(w * .74)
+        rg = cv2.resize(rg, (lw, int(h * .58)), interpolation=cv2.INTER_AREA)
         m = np.zeros((h, w), np.float32)
         y0, x0 = (h - rg.shape[0]) // 2, (w - lw) // 2
         m[y0:y0 + rg.shape[0], x0:x0 + lw] = rg / 255.0

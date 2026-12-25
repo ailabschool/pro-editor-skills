@@ -605,7 +605,7 @@ def _pinta_region(f, capa, q):
 
 def re_toma(f, it, i, W, H, face, R=None):
     """Media pantalla de foto o video: src o srcs + every, x0,x1,y0,y1, zoom [a,b], pan [dx,dy], in, diag/lado, filo (color),
-    impresa (0–1). Entra en seco."""
+    impresa (0–1, solo fotos), luz (solo video). Entra en seco."""
     lf = i - it["at"]
     if lf < 0:
         return
@@ -621,6 +621,8 @@ def re_toma(f, it, i, W, H, face, R=None):
             k = max((x1 - x0) / im.shape[1], (y1 - y0) / im.shape[0]) * 1.12
             _cache[key] = _impresa(cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC), it.get("impresa", .6))
         im = _cache[key]
+    elif it.get("luz", 1) != 1:                              # video oscuro: sube la exposición (1.2–1.5)
+        im = cv2.convertScaleAbs(im, alpha=it["luz"])
     ev = it.get("every", 0)
     p = (lf % ev) / float(ev) if it.get("srcs") and ev else min(lf / float(it.get("dura", 45)), 1.2)
     z = it.get("zoom", [1.0, 1.1]); z = z[0] + (z[1] - z[0]) * p

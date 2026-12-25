@@ -271,15 +271,23 @@ def _expo(img, e):
     lut = _c(("expo", e[0], e[1]), lambda: np.clip(255 * (np.arange(256) / 255.0) ** e[1] * e[0], 0, 255).astype(np.uint8))
     return cv2.LUT(img, lut)
 
+def _tono(img, spec):
+    """Iguala una toma con las demás: "tono": [saturación, ganancia] en el nivel, la celda o el plano (1 = como viene)."""
+    t = spec.get("tono") if isinstance(spec, dict) else None
+    if not t:
+        return img
+    g = cv2.cvtColor(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+    return cv2.addWeighted(img, t[0] * t[1], g, (1 - t[0]) * t[1], 0)
+
 def _fuente_cuadro(R, spec, f):
     """Cuadro de una fuente (video o imagen) en el cuadro f de la escena."""
     if spec.get("src") in (None, "black"):
         return np.full((R.H, R.W, 3), PE.hex2bgr(spec.get("color", "#101010")), np.uint8)
-    return R.source(spec["src"]).frame(spec.get("in", 0) + f / R.fps * spec.get("speed", 1.0))
+    return _tono(R.source(spec["src"]).frame(spec.get("in", 0) + f / R.fps * spec.get("speed", 1.0)), spec)
 
-def _clip_mem(R, src, w, h, cx=0.5, cy=0.5):
+def _clip_mem(R, src, w, h, cx=0.5, cy=0.5, tono=None):
     """Clip corto completo en memoria, ya recortado a w×h (para las celdas del mosaico: se reproduce en vaivén)."""
-    key = ("mem", src, w, h)
+    key = ("mem", src, w, h, str(tono))
     if key not in _cache:
         S = R.source(src)
         if S.is_img:
@@ -287,7 +295,7 @@ def _clip_mem(R, src, w, h, cx=0.5, cy=0.5):
         else:
             fr, n = [], min(S.n if S.n > 0 else 96, 120)
             for j in range(n):
-                fr.append(_cubre(S.frame(j / S.sfps), w, h, 1.0, cx, cy).copy())
+                fr.append(_tono(_cubre(S.frame(j / S.sfps), w, h, 1.0, cx, cy), {"tono": tono}).copy())
         _cache[key] = (fr, getattr(S, "sfps", 24))
     return _cache[key]
 
@@ -339,6 +347,11 @@ def render_zoom(R, s, i, W=None, H=None):
         if sc * W < 5:
             break
         nv = niveles[n]
+        va = 1.0                                 # "queda": false en un nivel: la foto chica se disuelve en cuanto se acomoda, y el plano queda limpio
+        if n != est[0][0] and niveles[est[0][0]].get("queda", True) is False:
+            va = 1 - min(max(((fs - niveles[est[0][0]]["f"]) * pfps / fps - 6) / 4.0, 0), 1)
+            if va <= 0: break
+            bajo = canvas.copy()
         img = _fuente_cuadro(R, nv, fs)
         z = 1.0
         if nv.get("zoom"):                       # deriva del encuadre: [z0, z1] entre los cuadros `zoom_f` [a, b]
@@ -354,6 +367,8 @@ def render_zoom(R, s, i, W=None, H=None):
                           PE.hex2bgr(marco.get("color", "#ffffff")), -1)
         _pega_rect(canvas, base, x0, y0, w_, h_)
         dibuja_bloques(canvas, nv.get("textos"), i if n == 0 and i < f1 else fs, (sc, cx, cy), fps)
+        if va < 1:
+            canvas = cv2.addWeighted(canvas, va, bajo, 1 - va, 0)
     return canvas
 
 def zi_zoom_infinito(R, s, i, k):
@@ -421,7 +436,7 @@ def zi_mosaico(R, s, i, k):
                 spec = celdas[(dc * s.get("salto_c", 1) + dr * s.get("salto_r", 3) + 700) % len(celdas)]
                 if isinstance(spec, str):
                     spec = {"src": spec}
-                fr, sfps = _clip_mem(R, spec["src"], cw, ch, spec.get("cx", 0.5), spec.get("cy", 0.5))
+                fr, sfps = _clip_mem(R, spec["src"], cw, ch, spec.get("cx", 0.5), spec.get("cy", 0.5), spec.get("tono"))
                 cel = _expo(_vaiven(fr, sfps, t + (r * 7 + c * 3) * 0.37), s.get("expo"))
             x0 = c * pw + (pw - cw) // 2; y0 = r * ph + (ph - ch) // 2
             sheet[y0:y0 + ch, x0:x0 + cw] = cv2.multiply(cel, m3, scale=1 / 255.0)

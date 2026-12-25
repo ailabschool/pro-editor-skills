@@ -813,7 +813,7 @@ def kt_detras(R, s, i, k):
     vis = PE.clamp((i - s.get("sujeto_f", 0) + 1) / 3) if i >= s.get("sujeto_f", 0) else 0
     if vis > 0:
         if s.get("borde"):               # contorno pixelado (bloques de 1/160 del ancho)
-            q = max(W // 160, 2)
+            q = max(int(W / 160 * s.get("borde_k", 1)), 2)          # borde_k .5 = contorno a la mitad
             sm = (cv2.resize(m, (W // q, H // q), interpolation=cv2.INTER_AREA) > 110).astype(np.uint8) * 255
             dil = cv2.dilate(sm, np.ones((3, 3), np.uint8), iterations=s.get("borde_px", 1))
             ring = cv2.resize(dil, (W, H), interpolation=cv2.INTER_NEAREST) > 0

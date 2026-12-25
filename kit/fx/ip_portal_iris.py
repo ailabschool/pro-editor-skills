@@ -13,6 +13,15 @@ Medido en el reel DfSJ2P5hE-3 (references/DfSJ2P5hE-3/analisis.md). Todo es una 
    "borde": {"color": "#ff7a1a", "px": 0.006, "brillo": 0.5},   # opcional (el original no lleva borde)
    "dentado": 0.03}                    # irregularidad del contorno (máscara de rotoscopia ampliada)
 
+Con tomas filmadas (lo que usa el ejemplo):
+   "ojo": {"src": "src/ojo.mp4", "reloj": [[cuadro, segundo], ...], "pupila": [[segundo, x, y], ...], "r_clip": .1,
+           "r_pantalla": .106, "cx": .49, "cy": .49, "tono": {...}, "look": {...}}
+       reloj = qué segundo del clip se ve en cada cuadro (así se elige cuándo parpadea); pupila = su centro medido en el clip
+       (fracción de la toma); r_clip = su radio en altos de la toma; r_pantalla = radio en reposo.
+   contenido: {"gen": "toma", "src": ..., "in": 1.2, "desde": 40, "speed": 1, "cam": {...}, "var": "pos|neg", "tono", "look"}
+       el clip corre vivo dentro de la pupila; "desde" es el cuadro de la escena en que está en su segundo "in".
+   "ventana" y "lleno" aceptan una lista de tramos: [[25, 164], [192, 262]].
+
 Generadores de contenido (GEN): blanco, negro, marmol, nube, venas, multitud, ojo_ascii, ojo_puntos, malla,
 manos_lineas, figura_ondas, tunel, termico, rayosx, imagen (src + espejo/duotono/acentos).
 """
@@ -618,6 +627,62 @@ def _vista_ojo_v(W, H, o, S, dy, U):
     M = np.float32([[k, 0, cx - S * cxv], [0, k, cy - S * cyv - k * y0 + dy * U]])
     return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR if k >= .8 else cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT_101)
 
+# ============================================================================ tomas filmadas
+_TLUT, _TLUZ = {}, {}
+def tono(img, t):
+    """Etalonaje por toma: niveles y gamma, saturación, y luz con centro que cae a un color en las orillas.
+    t: {"negro", "blanco", "gamma", "sat", "luz": {"x", "y", "r", "hasta", "caida", "orilla"}} (radios en lados cortos)."""
+    h, w = img.shape[:2]
+    k = (t.get("negro", 0.0), t.get("blanco", 1.0), t.get("gamma", 1.0))
+    if k not in _TLUT:
+        _TLUT[k] = np.round(np.clip((np.arange(256) / 255.0 - k[0]) / max(k[1] - k[0], 1e-3), 0, 1) ** k[2] * 255).astype(np.uint8)
+    img = cv2.LUT(img, _TLUT[k])
+    s = t.get("sat", 1.0)
+    if s != 1.0:
+        img = cv2.transform(img, np.float32([[.114, .587, .299]] * 3) * (1 - s) + np.eye(3, dtype=np.float32) * s)
+    lz = t.get("luz")
+    if lz:
+        key = (w, h, str(sorted(lz.items())))
+        if key not in _TLUZ:
+            yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+            d = np.hypot(xx - lz.get("x", .5) * w, yy - lz.get("y", .5) * h) / min(w, h)
+            m = np.clip((d - lz.get("r", .35)) / max(lz.get("hasta", 1.0) - lz.get("r", .35), 1e-3), 0, 1)
+            m = m * m * (3 - 2 * m) * lz.get("caida", .8)
+            _TLUZ[key] = np.dstack([np.round(255 * (1 - m * (1 - v / 255.0))).astype(np.uint8) for v in _bgr(lz.get("orilla", "#000000"))])
+        img = cv2.multiply(img, _TLUZ[key], scale=1 / 255)
+    return img
+
+def _viste(img, it):
+    if it.get("tono"):
+        img = tono(img, it["tono"])
+    if it.get("var") == "neg":                                       # el negativo va antes del look: conserva la tinta de la pieza
+        img = 255 - img
+    return PE.grade(img, it["look"]) if it.get("look") else img
+
+def toma_viva(R, it, i, W, H):
+    t = it.get("in", 0) + (i - it.get("desde", 0)) / R.fps * it.get("speed", 1.0)
+    return _viste(R.plate({"src": it["src"], "in": max(t, 0), "speed": 0, "flip": it.get("flip"), "cam": it.get("cam", {"s": 1.0})}, 0, 2, W=W, H=H), it)
+
+def _es_video(o):
+    return str(o.get("src", "")).lower().endswith((".mp4", ".mov", ".webm", ".mkv"))
+
+def ojo_filmado(R, o, i, r, W, H, U, dy):
+    """El ojo del clip, con la pupila clavada en (cx, cy) y escalado para que mida r."""
+    seg = _kf(o.get("reloj", [[0, 0], [10 ** 5, 10 ** 5 / R.fps]]), i)
+    im = R.source(o["src"]).frame(seg)
+    ph, pw = im.shape[:2]
+    P = o.get("pupila", [[0, .5, .5]])
+    px, py = (float(np.interp(seg, [q[0] for q in P], [q[j] for q in P])) for j in (1, 2))
+    k = r * U / (o.get("r_clip", .1) * ph)
+    cx, cy = o.get("cx", .5) * W, o.get("cy", .5) * H + dy * U
+    M = np.float32([[k, 0, cx - k * px * pw], [0, k, cy - k * py * ph]])
+    return _viste(cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_CUBIC if k > 1.2 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101), o)
+
+def _dentro(tramos, i):
+    if not tramos:
+        return False
+    return any(a <= i < b for a, b in (tramos if isinstance(tramos[0], (list, tuple)) else [tramos]))
+
 # ============================================================================ ventana
 _POLI = {}
 def mascara_ventana(W, H, cx, cy, r, dentado=.03, seed=3):
@@ -641,10 +706,12 @@ def ip_portal(R, s, i, k):
     W, H = R.W, R.H
     U, _ = _unidad(W, H)                                              # = H en 16:9
     o = dict(s.get("ojo", {}))
-    if o.get("src") and not os.path.isabs(o["src"]):
+    filmado = _es_video(o)
+    if o.get("src") and not filmado and not os.path.isabs(o["src"]):
         o["src"] = os.path.join(R.base, o["src"])
     oo = dict(OJO); oo.update({kk: v for kk, v in o.items() if kk in OJO})
-    rp = oo["r_pupila"]
+    rp = o.get("r_pantalla", .106) if filmado else oo["r_pupila"]
+    ver = lambda c: toma_viva(R, c, i, W, H) if c.get("gen") == "toma" else contenido(R, c, W, H)
     cx, cy = oo["cx"] * W, oo["cy"] * H
     r = _kf(s.get("radio", [[0, rp]]), i)                            # radio de la pupila/ventana en altos de cuadro
     S = r / rp
@@ -657,9 +724,9 @@ def ip_portal(R, s, i, k):
         else:
             break
     lleno = s.get("lleno")
-    if lleno and lleno[0] <= i < lleno[1] and it is not None:        # ráfaga a cuadro completo
-        return contenido(R, it, W, H).copy()
-    f = vista_ojo(W, H, o, S, dy)
+    if _dentro(lleno, i) and it is not None:                         # ráfaga a cuadro completo
+        return ver(it).copy()
+    f = ojo_filmado(R, o, i, r, W, H, U, dy) if filmado else vista_ojo(W, H, o, S, dy)
     # desenfoques de movimiento: látigo vertical y empuje de zoom
     d_dy = abs(dy - _kf(s.get("pan", []), i - 1)) if i > 0 else 0
     if d_dy > .01 and PE:
@@ -669,10 +736,12 @@ def ip_portal(R, s, i, k):
     if dz > .03 and PE:
         f = PE.zoom_blur(f, min(.12, dz * .5), n=5, cx=oo["cx"], cy=oo["cy"])
     ven = s.get("ventana")
-    if ven and ven[0] <= i < ven[1] and it is not None:
-        C = contenido(R, it, W, H)
+    if _dentro(ven, i) and it is not None:
+        C = ver(it)
         t = float(np.clip((r - rp) / (s.get("r_lleno", .78) - rp), 0, 1))
         kc = s.get("escala_contenido", .6) + (1 - s.get("escala_contenido", .6)) * t   # el contenido crece con la ventana
+        if filmado:                                                  # la toma siempre alcanza a llenar la ventana
+            kc = max(kc, min(2.04 * r, 1.0))
         ccx, ccy = cx + (W / 2 - cx) * t, cy + (H / 2 - cy) * t                         # y se centra al llenar
         M = np.float32([[kc, 0, ccx - kc * W / 2], [0, kc, ccy - kc * H / 2]])
         C = cv2.warpAffine(C, M, (W, H), flags=cv2.INTER_AREA if kc < .8 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)

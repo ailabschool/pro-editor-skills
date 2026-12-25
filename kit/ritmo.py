@@ -73,7 +73,8 @@ def parpadeo(e, a, b, cuadros=16, paso=2):
     return e
 
 
-def contraplano(e, plano, src, cada=24, dura=5, desde=0, entrada=0.0):
+def contraplano(e, plano, src, cada=24, dura=5, desde=0, entrada=0.0, cam=None):
+    """cam: encuadre del inserto (por defecto el del motor); en vertical ponle su "x"."""
     S = e["shots"]
     P = S[plano]
     out, f, n = [], 0, 0
@@ -85,6 +86,8 @@ def contraplano(e, plano, src, cada=24, dura=5, desde=0, entrada=0.0):
         f += tramo
         if f < P["dur"]:
             ins = {"src": src, "dur": dura, "in": entrada + n * 0.7, "look": P.get("look", "none"), "clean": P.get("clean", False)}
+            if cam:
+                ins["cam"] = copy.deepcopy(cam)
             for k in ("post", "finish", "fx"):
                 if k in P:
                     ins[k] = copy.deepcopy(P[k])
@@ -99,13 +102,16 @@ def contraplano(e, plano, src, cada=24, dura=5, desde=0, entrada=0.0):
 
 
 def rafaga(e, plano, srcs, dura=5):
+    """srcs: rutas, o [ruta, segundo] / [ruta, segundo, {"cam": {…}}] para elegir el instante y el encuadre de cada golpe."""
     S = e["shots"]
     P = S[plano]
     total = min(len(srcs) * dura, P["dur"] - 6)
     out = []
     for q, src in enumerate(srcs[: total // dura]):
-        t = {"src": src, "dur": dura, "in": 0.2, "look": P.get("look", "none"), "clean": P.get("clean", False),
+        src, ini, mas = (list(src) + [0.2, {}][len(src) - 1:] if isinstance(src, (list, tuple)) else [src, 0.2, {}])
+        t = {"src": src, "dur": dura, "in": ini, "look": P.get("look", "none"), "clean": P.get("clean", False),
              "cam": {"s": [1.08, 1.0] if q % 2 else [1.0, 1.08], "x": [0, 0], "y": [0, 0], "ease": "linear"}}
+        t.update(copy.deepcopy(mas))
         for k in ("post", "finish"):
             if k in P:
                 t[k] = copy.deepcopy(P[k])

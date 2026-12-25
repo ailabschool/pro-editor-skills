@@ -111,8 +111,9 @@ class Selector:
 
 def planificar(P):
     sal = P.get("salida", {}); fps = sal.get("fps", 30)
-    R = Rejilla(P["ritmo"]); clips = lista_clips(P["clips"]); S = Selector(clips, P.get("semilla", 7))
+    R = Rejilla(P["ritmo"]); clips = lista_clips(P["clips"]) if any(s.get("tipo", "planos") == "planos" and not s.get("tomas") for s in P["estructura"]) else []; S = Selector(clips, P.get("semilla", 7))
     planos, eventos, secciones = [], [], []
+    VERT = sal.get("alto", 1920) > sal.get("ancho", 1080)
     b = 0.0; ncorte = 0
     for sec in P["estructura"]:
         L = sec["beats"]; t0, t1 = R.t(b), R.t(b + L)
@@ -131,12 +132,34 @@ def planificar(P):
         c = sec.get("corte", 1.0); n = max(1, int(round(L / c)))
         fxs = sec.get("fx_cortes", []); cada = sec.get("cada", 1)
         prev_dir = None
+        tomas = sec.get("tomas")                 # montaje elegido a mano: una toma por corte, en orden
+        if tomas:
+            n = len(tomas)
+            if abs(n * c - L) > 0.01:
+                raise SystemExit(f"sección «{sec['seccion']}»: {n} tomas de {c} golpes no llenan {L} golpes")
         for j in range(n):
             ta, tb = R.t(b + j * c), R.t(b + (j + 1) * c)
             d = tb - ta
             ramp = sec.get("ramp")
             vel = sec.get("vel", 1.0)
             dsrc = d * (vel if not ramp else float(np.mean(ramp)) * vel) + 0.2
+            if tomas:                            # [clip, segundo, x, y, zoom] y, si hace falta, un sexto con {"v": {...}, "fx": [...], "vel": 1.2}
+                q = tomas[j]; ex = dict(q[5]) if len(q) > 5 else {}
+                ex = {**{k: v for k, v in ex.items() if k not in ("h", "v")}, **ex.get("v" if VERT else "h", {})}
+                src = next((x["src"] for x in P["clips"] if os.path.splitext(os.path.basename(x.get("src", "")))[0] == q[0]), None)
+                if not src:
+                    raise SystemExit(f"la toma «{q[0]}» no está en la lista de clips")
+                pl = {"t0": round(ta, 3), "t1": round(tb, 3), "tipo": "clip", "seccion": sec["seccion"], "src": src, "in": ex.get("in", q[1]), "vel": ex.get("vel", vel),
+                      "ramp": ramp, "sujeto_x": ex.get("x", q[2]), "sujeto_y": ex.get("y", q[3]), "zoom": ex.get("zoom", q[4]), "fx_entrada": ex.get("fx", []),
+                      "empuje": ex.get("empuje", sec.get("empuje", 0.0)), "blur": sec.get("blur", False), "fondo_estrobo": sec.get("fondo_estrobo", False), "match": False}
+                if sec.get("mitades") and j > 0:
+                    pl["split"] = {"modo": "mitades", "lado": j % 2, "alto": 1.0, "costura": sec.get("costura", 0), "apiladas": VERT and sec.get("mitades_apiladas", True)}
+                    planos[-1]["extender"] = round(planos[-1].get("extender", 0) + (tb - ta), 3)
+                planos.append(pl)
+                if j > 0 or ncorte > 0:
+                    eventos.append({"t": round(ta, 3), "tipo": "corte", "fx": pl["fx_entrada"], "seccion": sec["seccion"]})
+                ncorte += 1
+                continue
             i, tin = S.elegir(dsrc, sec.get("etiqueta"), prev_dir if sec.get("match") else None, quieto=sec.get("quieto", False))
             mv = clips[i]["mov"]
             fil = [r for r in mv["filas"] if tin <= r["t"] <= tin + dsrc] or [fila_en(mv, tin)]
@@ -167,6 +190,7 @@ def planificar(P):
     dur = R.t(b)
     textos = []
     for tx in P.get("textos", []):
+        tx = {**{k: v for k, v in tx.items() if k not in ("h", "v")}, **tx.get("v" if VERT else "h", {})}
         s = next((x for x in secciones if x["nombre"] == tx.get("seccion")), None)
         a = s["t0"] if s else float(tx.get("desde", 0)); z = s["t1"] if s else (dur if tx.get("hasta", "fin") == "fin" else float(tx["hasta"]))
         if tx.get("desde_seccion"):
@@ -195,6 +219,9 @@ if __name__ == "__main__":
         for k in ("src", "carpeta"):
             if k in c and not os.path.isabs(c[k]):
                 c[k] = os.path.join(base, c[k])
+    falta = [c["src"] for c in P["clips"] if "src" in c and not os.path.exists(c["src"])]
+    if falta:
+        raise SystemExit("Falta material:\n  " + "\n  ".join(os.path.relpath(x) for x in falta) + f"\nTráelo con: python3 {os.path.relpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'material.py'))} {os.path.relpath(base)}\no pon ahí clips tuyos con esos nombres.")
     T = planificar(P)
     json.dump(T, open(sys.argv[2], "w"), ensure_ascii=False, indent=1)
     np_ = [p for p in T["planos"] if p["tipo"] == "clip"]

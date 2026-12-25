@@ -1062,6 +1062,7 @@ def is_editor(R, s, i, k):
     loc = (i - act * tramo) / tramo
     tipos = [_tipo_pista(p) for p in pasos]
     base_c = {"video": T["acento"], "voz": (178, 190, 64), "musica": (206, 118, 150), "texto": (74, 200, 246), "efecto": (150, 170, 120)}
+    base_c.update({q: PE.hex2bgr(c) for q, c in s.get("colores_pistas", {}).items()})   # {"texto": "#…", "voz": "#…"} para que las pistas sigan la paleta
     cols = [base_c[t] if tipos.index(t) == q else _mz(base_c[t], (255, 255, 255), .22) for q, t in enumerate(tipos)]
     f = _halo_fondo(W, H, T["fondo"], T["acento"], .5, .18, .10)
     m = .035 * u if not v else .045 * W
@@ -1194,7 +1195,7 @@ def is_editor(R, s, i, k):
     prev = (xc + .06 * u, yt0 + (act - 1) * sep + alto * .55) if act else pa_
     x, y = (PE.lerp(prev[0], hx0, e1), PE.lerp(prev[1], hy0, e1)) if e2 <= 0 else (PE.lerp(hx0, hx1, e2), PE.lerp(hy0, hy1, e2))
     f_ = loc * tramo
-    _cursor(f, x, y, u, 1 - (f_ - 6) / 8.0 if 6 <= f_ < 14 else 0, mano=True, s=.085 if v else .056)
+    _cursor(f, x, y, u, 1 - (f_ - 6) / 8.0 if 6 <= f_ < 14 else 0, mano=s.get("mano", True), s=(.085 if v else .056) if s.get("mano", True) else (.05 if v else .042), tono=T["acento"])
     return f
 
 
@@ -1849,7 +1850,7 @@ def is_entrar(R, s, i, k):
     bz = (.045, .05, .085) if lap else (.045, .045, .045)      # lados, arriba, abajo
     hy = (bz[2] + sh / 2) if lap else 0.0
     if lap:
-        D0, az0, el0, tg0 = foc * 1.75 / ((.50 if not v else .92) * W), PE.lerp(-26, -15, ab), 17.0, (0, .34, .16)
+        D0, az0, el0, tg0 = foc * 1.75 / (s.get("ancho", .50 if not v else .92) * W), PE.lerp(-26, -15, ab), 17.0, (0, .34, .16)
     else:
         D0, az0, el0, tg0 = foc * (sw + .1) / ((.64 if v else .5) * W), PE.lerp(-44, -24, ab), 9.0, (0, -.02, 0)
     D = math.exp(PE.lerp(math.log(D0), math.log(Dl), e))

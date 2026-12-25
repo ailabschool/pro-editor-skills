@@ -129,7 +129,7 @@ def gt_bloques(img, n, maxpx, rng, celda=16):
     out = img.copy()
     for _ in range(n):
         bh = celda * int(rng.integers(1, 5))
-        bw = celda * int(rng.integers(4, 28))
+        bw = min(celda * int(rng.integers(4, 28)), w)     # en vistas chicas el bloque no puede ser más ancho que la franja
         y = celda * int(rng.integers(0, max(1, (h - bh) // celda)))
         x = celda * int(rng.integers(0, max(1, (w - bw) // celda)))
         dx = int(rng.integers(-maxpx, maxpx + 1))
@@ -215,7 +215,7 @@ def gt_contorno(bw, bh, p, q, rng):
     arco[:, s:, 2] = borde[:, :-s]
     arco[:, :, 1] = borde
     arco[:, :-s, 0] = borde[:, s:]
-    arco[: -s // 2, :, 1] = cv2.max(arco[: -s // 2, :, 1], borde[s // 2:, :] // 2)
+    arco[: -(s // 2), :, 1] = cv2.max(arco[: -(s // 2), :, 1], borde[s // 2:, :] // 2)
     sat = p.get("sat", 0.0)
     if sat > 0:                                   # estado final: manchas de color saturado
         hsv = np.zeros((bh, bw, 3), np.uint8)
@@ -246,6 +246,12 @@ def gt_destello(bw, bh, p, q):
     return f
 
 # ----------------------------------------------------------------------------- texto, etiquetas, plataforma
+def _por_pagina(cfg, tref):
+    """"paginas": [{...}, ...] en texto o plataforma: cambia de lugar cada vez que el texto se reinicia (2.875 s)."""
+    if cfg and cfg.get("paginas"):
+        return dict(cfg, **cfg["paginas"][int(tref // PAGINA) % len(cfg["paginas"])])
+    return cfg
+
 def _capa_texto(lineas, n, parcial, bw, cfg):
     """Capa L (alfa) y máscara de acento con los primeros n renglones (el último, parcial 0..1)."""
     px = max(6, int(round(cfg.get("px", TXT_PX) * bw)))
@@ -474,13 +480,13 @@ def gt_escena(R, s, i, k):
         nl = s.get("lineas_negro", 5)
         if nl:
             gt_lineas(band, int(_rng("ln", semilla, ciclo).integers(0, nl + 1)), _rng("ln2", semilla, ciclo), brillo=70)
-    pc = s.get("plataforma", {})
+    pc = _por_pagina(s.get("plataforma", {}), tref)
     if pc is not None and not pc.get("oculta"):
         _plataforma(band, ciclo, bw, bh, pc, semilla, encendida, u)
     ec = s.get("etiquetas", {})
     if ec is not None:
         _etiquetas(band, ciclo, bw, bh, ec, semilla, u)
-    tc = s.get("texto", {})
+    tc = _por_pagina(s.get("texto", {}), tref)
     if tc is not None and s.get("lineas"):
         _texto(band, tref, bw, bh, tc, s["lineas"], u)
     gr = s.get("grano", 5)

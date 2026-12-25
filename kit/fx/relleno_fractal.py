@@ -207,6 +207,8 @@ def calcula_mascara(img, spec):
     """img BGR -> máscara uint8 0..255 del mismo tamaño."""
     modo = spec.get("modo", "persona")
     h, w = img.shape[:2]
+    if spec.get("aclara"):                             # exponente < 1: MediaPipe encuentra a la persona en una toma casi negra
+        img = cv2.LUT(img, (255 * (np.arange(256) / 255.0) ** spec["aclara"]).astype(np.uint8))
     if modo in ("persona", "multiclase", "piel"):
         model = "selfie_segmenter.tflite" if modo == "persona" else "selfie_multiclass_256x256.tflite"
         if modo != "persona" and not _modelo_ok(model):          # sin multiclase: cae a silueta de persona
@@ -250,8 +252,18 @@ def calcula_mascara(img, spec):
             cv2.circle(m, (int(cx), int(cy)), int(r * spec["pupila"]), 0, -1, cv2.LINE_AA)
         if spec.get("parpado_y") is not None:            # recorta lo que tapa el párpado (fracción del alto)
             m[:int(spec["parpado_y"] * h)] = 0
+    elif modo == "ojo":                                # ojo filmado: anillo del iris recortado por el contorno de los párpados
+        m = np.zeros((h, w), np.uint8); cx, cy, r = spec["cx"] * w, spec["cy"] * h, spec["r"] * h
+        cv2.ellipse(m, (int(cx), int(cy)), (int(r * spec.get("ancho", 1.0)), int(r)), 0, 0, 360, 255, -1, cv2.LINE_AA)
+        if spec.get("pupila"):
+            cv2.circle(m, (int(cx), int(cy)), int(r * spec["pupila"]), 0, -1, cv2.LINE_AA)
+        if spec.get("parpados"):                       # polígono (fracciones de la toma) con lo que se ve del ojo
+            q = np.zeros((h, w), np.uint8); cv2.fillPoly(q, [np.int32([(x * w, y * h) for x, y in spec["parpados"]])], 255, cv2.LINE_AA)
+            m = np.minimum(m, q)
     else:
         raise ValueError("modo de máscara desconocido: " + str(modo))
+    if spec.get("zona"):                               # [x0,y0,x1,y1]: solo cuenta lo que cae ahí (quita micrófonos, muebles…)
+        x0, y0, x1, y1 = spec["zona"]; z = np.zeros_like(m); z[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)] = 255; m = np.minimum(m, z)
     if spec.get("cierra"):                         # cierre morfológico: tapa agujeros (manos en B/N)
         c = int(spec["cierra"]); k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * c + 1, 2 * c + 1))
         m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, k)
@@ -799,3 +811,65 @@ def rf_escena(R, s, i, k):
     return _rf_escena_v1(R, s, i, k)
 
 SHOTS["rf_escena"] = rf_escena
+
+
+# ---------------------------------------------------------------- toma filmada con el sujeto recortado (rf_toma)
+def _afina(m, img, r=8, eps=1e-3):
+    """Pega el borde de la máscara al borde real de la imagen (filtro guiado a 1/2 de tamaño): pelo y dedos sin escalones."""
+    h, w = m.shape[:2]; hw = (max(w // 2, 2), max(h // 2, 2))
+    I = cv2.resize(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), hw, interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    P = cv2.resize(m, hw, interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    b = lambda a: cv2.boxFilter(a, -1, (2 * r + 1, 2 * r + 1))
+    mi, mp = b(I), b(P); a = (b(I * P) - mi * mp) / (b(I * I) - mi * mi + eps); q = b(a) * I + b(mp - a * mi)
+    q = np.clip((cv2.resize(q, (w, h), interpolation=cv2.INTER_LINEAR) - .3) / .4, 0, 1)
+    return (q * 255).astype(np.uint8)
+
+def rf_toma(R, s, i, k):
+    """Toma filmada cuyo sujeto se rellena. La máscara se calcula en la toma original y viaja con el encuadre.
+      src, in, speed · mascara {…, "afina": true} · relleno {…}
+      encuadre {"foco":[x,y] punto de la toma, "en":[x,y] dónde cae en el cuadro, "zoom":[a,b] 1 = llena el cuadro}
+      color (look propio de la toma; no tiñe el relleno) · gana [a,b] · fondo "#hex" o {"tipo": "estrellas"…} (solo queda el sujeto)
+      sujeto "#hex" (silueta de ese color) · sombra {"x","y","r","k"} (viñeta con centro libre) · invierte · destello"""
+    W, H, dur = R.W, R.H, s["dur"]; p = PE.EASE[s.get("curva", "linear")](i / max(dur - 1, 1))
+    src = R.source(s["src"]); t = s.get("in", 0) + i / R.fps * s.get("speed", 1.0); raw = src.frame(t)
+    h, w = raw.shape[:2]; e = s.get("encuadre", {})
+    if s.get("espejo"):
+        raw = cv2.flip(raw, 1)
+    ms = dict(s.get("mascara", {"modo": "persona"})); af = ms.pop("afina", False)
+    m0 = mascara_cacheada(R, ms, f"toma|{s['src']}|{t:.4f}|{w}x{h}|{bool(s.get('espejo'))}", lambda: raw, i)
+    if af:
+        m0 = _afina(m0, raw)
+    z = _kf(e.get("zoom", [1, 1]), p) * max(W / w, H / h); fx, fy = e.get("foco", [.5, .5]); ex, ey = e.get("en", [.5, .5])
+    if e.get("foco_fin"):
+        fx += (e["foco_fin"][0] - fx) * p; fy += (e["foco_fin"][1] - fy) * p
+    tx, ty = ex * W - fx * w * z, ey * H - fy * h * z
+    if not s.get("fondo"):                             # con la toma completa el encuadre nunca enseña su orilla
+        tx, ty = min(0, max(W - w * z, tx)), min(0, max(H - h * z, ty))
+    elif not e.get("suelta"):                          # recortado sobre otro fondo: brazos y busto siempre salen por abajo del cuadro
+        ty = max(ty, H - h * z)
+    M = np.float32([[z, 0, tx], [0, z, ty]]); fl = cv2.INTER_AREA if z < .6 else cv2.INTER_CUBIC
+    f = cv2.warpAffine(raw, M, (W, H), flags=fl, borderMode=cv2.BORDER_REPLICATE)
+    mask = cv2.warpAffine(m0, M, (W, H), flags=cv2.INTER_LINEAR)
+    if s.get("gana"):
+        f = cv2.convertScaleAbs(f, alpha=s["gana"][0], beta=s["gana"][1])
+    if s.get("color"):
+        f = PE.grade(f, s["color"])
+    if s.get("sombra"):
+        q = s["sombra"]; y, x = np.mgrid[0:H, 0:W].astype(np.float32); u = _ref(W, H)
+        d = np.sqrt(((x - q["x"] * W) / u) ** 2 + ((y - q["y"] * H) / u) ** 2) / q.get("r", .6)
+        f = (f * (1 - q.get("k", .9) * np.clip(d - .35, 0, 1)[..., None] ** 1.2)).astype(np.uint8)
+    if s.get("fondo") or s.get("sujeto"):
+        a = cv2.GaussianBlur(mask, (0, 0), 1.0)[..., None].astype(np.float32) / 255
+        S = np.float32(PE.hex2bgr(s["sujeto"])) if s.get("sujeto") else f.astype(np.float32)
+        B = f.astype(np.float32)
+        if s.get("fondo"):
+            B = FONDOS[s["fondo"]["tipo"]](W, H, s["fondo"], i).astype(np.float32) if isinstance(s["fondo"], dict) else np.float32(PE.hex2bgr(s["fondo"]))
+        f = np.clip(B * (1 - a) + S * a, 0, 255).astype(np.uint8)
+    on, nombre = estado(s.get("relleno", {"secuencia": ["-"]}), i)
+    if on:
+        f = pinta(f, mask, nombre, s["relleno"], i)
+    if s.get("invierte"):
+        f = 255 - f
+    return destello(f, s["destello"]) if s.get("destello") else f
+
+SHOTS["rf_toma"] = rf_toma

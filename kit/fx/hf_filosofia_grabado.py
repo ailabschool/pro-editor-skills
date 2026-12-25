@@ -172,6 +172,14 @@ LOOKS = {
 def _look(img, look):
     if not look or look == "none":
         return img
+    if look == "museo":                       # escultura filmada: sombra café, luz crema, color contenido y contraste (como sala de museo)
+        key = ("lut", "museo")
+        if key not in _C:
+            x = np.arange(256, dtype=np.float32) / 255
+            y = np.clip((x ** .92 - .5) * 1.12 + .5, 0, 1)
+            _C[key] = np.stack([np.clip(255 * (y ** 1.10 * .84 + .045), 0, 255), np.clip(255 * (y * .92 + .035), 0, 255), np.clip(255 * (y ** .94 * .985 + .04), 0, 255)], 1).astype(np.uint8).reshape(256, 1, 3)
+        g = cv2.cvtColor(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+        return cv2.LUT(cv2.addWeighted(img, .74, g, .26, 0), _C[key])
     if look == "calido":                      # bustos y esculturas (102-193): cálido, negros levantados, poca saturación
         key = ("lut", "calido")
         if key not in _C:

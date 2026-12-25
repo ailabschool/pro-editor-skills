@@ -4,6 +4,8 @@ GFX  ct_texto   Capa de texto completa de un video: lista de "piezas" (golpe, bl
                 exacto de cada palabra. Las palabras entran por CORTE, en su lugar final (la frase se maqueta
                 completa desde el inicio) y la pieza se queda quieta mientras el fondo corta.
 SHOTS ct_fondo  Fondo generado (luces de ciudad desenfocadas) para cuando no hay material.
+SHOTS ct_casete Cortinilla de serie: tu objeto recortado (casete, libro, cámara…) flota casi a oscuras con luz de color y
+                otros iguales pasan desenfocados. Sin título: solo el subtítulo, como en el reel.
 
 Todo se compone en uint8: cada estado de una pieza (n palabras visibles) se cachea como capa premultiplicada
 (color + alfa inversa) del tamaño de su caja; por cuadro solo hay un multiply + add sobre esa caja.
@@ -19,7 +21,7 @@ FUENTES = {
     "sans_bloque": ("ct/BarlowSemiCondensed-ExtraBold.ttf", None),      # palabras blancas del bloque (algo más anchas)
     "serif":       ("ct/Fraunces-var.ttf", {"opsz": 88, "wght": 400, "SOFT": 0, "WONK": 0}),
     "serif_it":    ("ct/Fraunces-Italic-var.ttf", {"opsz": 100, "wght": 850, "SOFT": 0, "WONK": 0}),   # acento *negrita cursiva*
-    "serif_sub":   ("ct/Fraunces-var.ttf", {"opsz": 144, "wght": 560, "SOFT": 0, "WONK": 0}),
+    "serif_sub":   ("ct/RobotoSerif-Condensed75-460.ttf", None),
     "mont_black":  ("Montserrat-Black.ttf", None),
     "mont_bold":   ("Montserrat-Bold.ttf", None),
     "mont_semi":   ("Montserrat-SemiBold.ttf", None),
@@ -39,7 +41,7 @@ ESTILOS = {
     "serif":  {"fuente": "serif", "acento": "serif_it", "ref": "asc", "alto": 0.0292, "color": AMARILLO_SUB, "glow_color": "#fff500",
                "glow": [0.42, 0.0073], "sombra": [0.18, 0.0073], "track": 0.0, "esc_acento": 1.0},
     "sub":    {"fuente": "serif_sub", "acento": "serif_it", "ref": "cap", "alto": 0.0180, "color": "#eff43e", "glow_color": None,
-               "glow": None, "sombra": [0.80, 0.0030], "track": -0.03},
+               "glow": None, "sombra": [0.80, 0.0030], "track": 0.004},
 }
 # Interlineado: distancia en fracción del alto entre la línea base de una línea y el tope de la siguiente.
 HUECO = {("serif", "serif"): 0.0078, ("serif", "grande"): 0.0130, ("grande", "grande"): 0.0120, ("grande", "serif"): 0.0090,
@@ -270,7 +272,113 @@ def ct_fondo(R, s, i, k):
         f[y0:y1, x0:x1] = cv2.add(f[y0:y1, x0:x1], cv2.convertScaleAbs(src, alpha=a))
     return cv2.resize(f, (W, H), interpolation=cv2.INTER_CUBIC)
 
-SHOTS = {"ct_fondo": ct_fondo}
+# ----------------------------------------------------------------------------- cortinilla de serie: el objeto, casi a oscuras
+_obj = {}
+def _objeto(R, s, U):
+    """Tu recorte (PNG o WebP con transparencia) ya iluminado: sombras hundidas en el color de fondo, medios en el color de la
+    luz y solo el filo y los brillos claros. Devuelve (BGR premultiplicado, alfa, brillos), los tres en float32 0–1."""
+    key = (s["src"], s.get("luz", "#6f5cff"), s.get("filo", "#b9c4ff"), s.get("brillo", 1.0), U)
+    if key in _obj:
+        return _obj[key]
+    ruta = s["src"] if os.path.isabs(s["src"]) else os.path.join(R.base, s["src"])
+    im = cv2.imread(ruta, cv2.IMREAD_UNCHANGED)
+    if im is None or im.ndim != 3 or im.shape[2] != 4:
+        raise SystemExit(f"ct_casete necesita un recorte con transparencia (PNG o WebP): {ruta}")
+    k = min(1.0, 1.15 * U / im.shape[1])
+    if k < 1:
+        im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    im = cv2.copyMakeBorder(im, 12, 12, 12, 12, cv2.BORDER_CONSTANT)
+    a = im[..., 3].astype(np.float32) / 255
+    c = im[..., :3].astype(np.float32) / 255
+    g = cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+    luz, filo = (np.array(PE.hex2bgr(s.get(n, d)), np.float32) / 255 for n, d in (("luz", "#6f5cff"), ("filo", "#b9c4ff")))
+    h, w = a.shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    cae = np.clip(1.15 - .95 * (xx / w * .55 + yy / h * .45), .16, 1.1)           # la luz entra por arriba a la izquierda y se apaga
+    m = np.clip((g - .06) / .94, 0, 1) ** 1.35
+    q = (m * 1.05 * cae)[..., None] * luz + (c * .34 * cae[..., None])
+    borde = np.clip(a - cv2.GaussianBlur(cv2.erode(a, np.ones((5, 5), np.uint8)), (0, 0), 2.2), 0, 1)
+    arriba = np.clip(1.25 - 1.5 * yy / h, 0, 1)
+    q += (borde * arriba * .85)[..., None] * filo                                  # filo de contraluz: separa el objeto del fondo
+    q = np.clip(q * s.get("brillo", 1.0), 0, 1)
+    _obj[key] = (q * a[..., None], a, np.clip((g - .30) / .5, 0, 1) * a)
+    return _obj[key]
+
+def ct_casete(R, s, i, k):
+    """src: recorte con transparencia. ancho (.74 en vertical, .40 en horizontal), x, y; luz, filo y fondo (colores), brillo;
+    otros: cuántos pasan desenfocados (7); giro [de, a] en grados; ladeo [de, a] (gira sobre su eje vertical); destello: cuadros
+    que tarda la luz en recorrerlo. Medidas del reel: fondo casi negro (6 % de luz), objeto a −8°, el resto fuera de foco."""
+    W, H = R.W, R.H
+    U = PE.corto(W, H)
+    vert = PE.fmt(W, H) != "h"
+    dur = max(s["dur"] - 1, 1)
+    p = i / dur
+    kf = ("fondo", W, H, s.get("fondo", "#0d0730"))
+    if kf not in _obj:
+        yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32)
+        d = np.sqrt(((xx * 4 - W * .46) / (U * .95)) ** 2 + ((yy * 4 - H * (.40 if vert else .42)) / (U * .95)) ** 2)
+        n = cv2.GaussianBlur(np.random.default_rng(6).random((H // 4, W // 4)).astype(np.float32), (0, 0), U / 4 * .09)
+        n = (n - n.mean()) / max(n.std(), 1e-6)
+        v = (np.exp(-(d / .78) ** 2) * (1 + .12 * n))[..., None] * np.array(PE.hex2bgr(s.get("fondo", "#0d0730")), np.float32) * 1.9
+        _obj[kf] = cv2.resize(np.clip(v + 2, 0, 255), (W, H), interpolation=cv2.INTER_CUBIC)
+    f = _obj[kf] * (1 + .05 * np.sin(i * .21))
+    C, A, B = _objeto(R, s, U)
+    h, w = A.shape
+    # los que pasan fuera de foco: atrás chicos y suaves, adelante grandes y muy borrosos, todos muy oscuros
+    rng = np.random.default_rng(int(s.get("semilla", 5)))
+    lejos = [(-.44, -.40, .30, 24), (.46, -.36, .26, -31), (.42, .42, .34, 18), (-.40, .44, .28, -14), (.06, -.60, .22, 40), (-.58, .02, .24, 62), (.60, .10, .20, -52)]
+    for j, (dx, dy, t, g0) in enumerate(lejos[:int(s.get("otros", 7))]):
+        kb = ("lejos", s["src"], s.get("luz"), j, W, H)
+        if kb not in _obj:
+            z = t * U / w
+            c_, a_ = cv2.resize(C, None, fx=z, fy=z, interpolation=cv2.INTER_AREA), cv2.resize(A, None, fx=z, fy=z, interpolation=cv2.INTER_AREA)
+            if j % 2:
+                c_, a_ = c_[:, ::-1], a_[:, ::-1]
+            b_ = int(U * .03)
+            c_, a_ = (cv2.copyMakeBorder(np.ascontiguousarray(v), b_, b_, b_, b_, cv2.BORDER_CONSTANT) for v in (c_, a_))
+            sg = U * (.0035 + .0055 * abs(.27 - t) / .07)
+            _obj[kb] = (cv2.GaussianBlur(c_, (0, 0), sg), cv2.GaussianBlur(a_, (0, 0), sg), rng.uniform(-1, 1, 3))
+        c_, a_, r_ = _obj[kb]
+        hh, ww = a_.shape
+        X = W / 2 + dx * U * (1 if vert else 1.45) + r_[0] * U * .05 * (p - .5)
+        Y = H * (.46 if vert else .5) + dy * U * (1.25 if vert else .92) - U * .07 * (p - .5) * (1 + r_[1] * .5)
+        M = cv2.getRotationMatrix2D((ww / 2, hh / 2), g0 + r_[2] * 9 * (p - .5), 1 + .05 * p)
+        M[:, 2] += (X - ww / 2, Y - hh / 2)
+        c2 = cv2.warpAffine(c_, M.astype(np.float32), (W, H)); a2 = cv2.warpAffine(a_, M.astype(np.float32), (W, H))
+        f = f * (1 - a2[..., None] * .96) + c2 * 255 * .40
+    # el protagonista: gira y se ladea despacio, la luz lo recorre una vez
+    e = PE.EASE["inout"](p) * .35 + p * .65
+    ancho = s.get("ancho", .74 if vert else .40 * W / U)
+    z = ancho * U / w * PE.lerp(1.0, 1.06, p)
+    rz = np.radians(PE.kf(s.get("giro", [-1.5, 3.0]), e)); ry = np.radians(PE.kf(s.get("ladeo", [-11, 9]), e))
+    q = np.float32([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]]) * z
+    X3 = q[:, 0] * np.cos(ry); Z3 = q[:, 0] * np.sin(ry)
+    kz = 1 / (1 + Z3 / (U * 2.2))
+    q = np.stack([X3 * kz, q[:, 1] * kz], 1) @ np.float32([[np.cos(rz), np.sin(rz)], [-np.sin(rz), np.cos(rz)]])
+    q += (s.get("x", .5) * W, s.get("y", .44 if vert else .45) * H + U * .012 * np.sin(i * .09))
+    M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), q.astype(np.float32))
+    fl = cv2.INTER_AREA if z < .7 else cv2.INTER_LINEAR
+    a2 = cv2.warpPerspective(A, M, (W, H), flags=fl)
+    xs = np.linspace(0, 1, w, dtype=np.float32)[None, :] + np.linspace(0, .35, h, dtype=np.float32)[:, None]
+    ld = s.get("destello", 44)
+    barra = np.exp(-((xs - (-.25 + 1.95 * i / max(ld, 1))) / .13) ** 2)                # reflejo que cruza en diagonal
+    filo = np.array(PE.hex2bgr(s.get("filo", "#b9c4ff")), np.float32) / 255
+    viva = np.clip(C + (barra * (B * .55 + A * .05))[..., None] * filo, 0, 1)
+    c2 = cv2.warpPerspective(viva, M, (W, H), flags=fl)
+    som = cv2.resize(cv2.GaussianBlur(cv2.resize(a2, (W // 8, H // 8), interpolation=cv2.INTER_AREA), (0, 0), U / 8 * .045), (W, H))
+    f = f * (1 - .55 * som[..., None])
+    f = f * (1 - a2[..., None]) + c2 * 255
+    # polvo en el haz
+    lay = np.zeros((H // 2, W // 2), np.uint8)
+    for x, y, d in np.random.default_rng(11).random((70, 3)):
+        cv2.circle(lay, (int(((x + .012 * np.sin(i * .04 + d * 9)) % 1) * W / 2), int(((y - i * .0011 * (.3 + d)) % 1) * H / 2)), 1 if d < .85 else 2, int(40 + 90 * d), -1, cv2.LINE_AA)
+    lay = cv2.resize(cv2.GaussianBlur(lay, (0, 0), .9), (W, H)).astype(np.float32)
+    f += lay[..., None] * .5 * np.array(PE.hex2bgr(s.get("luz", "#6f5cff")), np.float32) / 255
+    if len(_obj) > 60:
+        _obj.clear()
+    return np.clip(f, 0, 255).astype(np.uint8)
+
+SHOTS = {"ct_fondo": ct_fondo, "ct_casete": ct_casete}
 GFX = {"ct_texto": ct_texto}
 TRANS = {}
 POST = {}

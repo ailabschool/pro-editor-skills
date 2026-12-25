@@ -80,7 +80,7 @@ def hacer(base, e):
     u = url_de(e)
     if out.lower().endswith((".jpg", ".jpeg", ".png")):
         vf = [f"scale={e['ancho']}:-2"] if e.get("ancho") else []
-        cmd = ["ffmpeg", "-y", "-v", "error", "-i", u] + (["-vf", ",".join(vf)] if vf else []) + ["-frames:v", "1", "-q:v", "2", tmp]
+        cmd = ["ffmpeg", "-y", "-v", "error"] + (["-ss", str(seg(e["ini"]))] if e.get("ini") else []) + ["-i", u] + (["-vf", ",".join(vf)] if vf else []) + ["-frames:v", "1", "-q:v", "2", tmp]
     else:
         vel = float(e.get("vel", 1))
         vf = ([f"setpts={1 / vel}*PTS"] if vel != 1 else []) + ([f"scale={e['tam'][0]}:{e['tam'][1]}:flags=lanczos"] if e.get("tam") else [])

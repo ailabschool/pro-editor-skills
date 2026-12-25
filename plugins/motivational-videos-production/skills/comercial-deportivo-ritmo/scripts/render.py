@@ -25,6 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("timeline"); ap.add_argument("salida")
 ap.add_argument("--escala", type=float, default=1.0)
 ap.add_argument("--desde", type=float, default=0.0); ap.add_argument("--hasta", type=float, default=1e9)
+ap.add_argument("--hoja", action="store_true", help="en vez de video, una imagen con uno o dos cuadros por plano (salida .jpg)")
 ap.add_argument("--crf", default="20")
 ap.add_argument("--formato", default=None, help="9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO; por defecto el del timeline")
 A = ap.parse_args()
@@ -53,6 +54,10 @@ def grade(img):
         v = np.clip((v - E["negro"]) / (1 - E["negro"]), 0, 1) ** E["gamma"]
         c = E["contraste"]; return np.clip(0.5 + (v - 0.5) * c, 0, 1)
     modo = E["acento_modo"]
+    if modo == "bn":        # material filmado en blanco y negro: solo curva, sin color; el acento queda para la letra
+        if "lut" not in E:
+            E["lut"] = (curva(np.arange(256, dtype=np.float32) / 255) * 255).astype(np.float32)
+        return cv2.merge([E["lut"][np.clip(lum * 255, 0, 255).astype(np.uint8)]] * 3)
     acc = AC / 255.0
     if modo == "conservar":
         # conserva el tono del acento a saturación completa y apaga el resto
@@ -84,6 +89,7 @@ def grade(img):
 
 
 _vig = {}
+_gr = []
 def acabado(img, t):
     if E["vineta"] > 0:
         key = img.shape[:2]
@@ -93,22 +99,25 @@ def acabado(img, t):
             _vig[key] = (1 - E["vineta"] * np.clip(r, 0, 1) ** 2)[..., None]
         img = img * _vig[key]
     if E["grano"] > 0:
-        n = rng.normal(0, 255 * E["grano"], (img.shape[0] // 2, img.shape[1] // 2, 1)).astype(np.float32)
-        img = img + cv2.resize(n, (img.shape[1], img.shape[0]))[..., None]
+        if not _gr:                          # ocho texturas en ciclo
+            for _ in range(8):
+                n = rng.normal(0, 255 * E["grano"], (img.shape[0] // 2, img.shape[1] // 2)).astype(np.float32)
+                _gr.append(cv2.resize(n, (img.shape[1], img.shape[0]))[..., None])
+        img = img + _gr[int(round(t * FPS)) * 5 % 8]
     if E.get("letterbox", 0) > 0:
         b = int(H * E["letterbox"]); img[:b] = 0; img[H - b:] = 0
     return np.clip(img, 0, 255)
 
 
 # ------------------------------------------------------------------ encuadre
-def cubrir(f, sx, zoom=1.0, w=None, h=None):
+def cubrir(f, sx, zoom=1.0, w=None, h=None, sy=0.5):
     w = w or W; h = h or H
     fh, fw = f.shape[:2]
     s = max(w / fw, h / fh) * zoom
     cw, ch = w / s, h / s
-    x0 = np.clip(sx * fw - cw / 2, 0, fw - cw); y0 = (fh - ch) / 2
-    crop = f[int(y0):int(y0 + ch), int(x0):int(x0 + cw)]
-    return cv2.resize(crop, (w, h), interpolation=cv2.INTER_LINEAR)
+    x0 = np.clip(sx * fw - cw / 2, 0, fw - cw); y0 = np.clip(sy * fh - ch / 2, 0, fh - ch)
+    M_ = np.float32([[s, 0, -x0 * s], [0, s, -y0 * s]])       # recorte fino: el empuje lento no brinca de píxel en píxel
+    return cv2.warpAffine(f, M_, (w, h), flags=cv2.INTER_LINEAR if s >= 0.8 else cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
 
 
 class Fuente:
@@ -117,7 +126,21 @@ class Fuente:
         self.p = p; d = p["t1"] - p["t0"]
         self.ramp = p.get("ramp"); self.vel = p.get("vel", 1.0)
         self.dsrc = self.src_t(d) + 0.3 + p.get("extender", 0) * (self.vel or 1)
-        self.frames, self.fps = leer_tramo(p["src"], p["in"], self.dsrc)
+        self.cap = cv2.VideoCapture(p["src"]); self.fps = self.cap.get(cv2.CAP_PROP_FPS) or 24.0
+        self.cap.set(cv2.CAP_PROP_POS_MSEC, max(0.0, p["in"]) * 1000); self.buf = {}; self.leidos = 0
+        self.tope = int(np.ceil(self.dsrc * self.fps)) + 2
+
+    def _f(self, k):
+        """Cuadro k del tramo. Lee en orden y guarda solo los últimos 26: un plano de 1080p ya no ocupa cientos de megas."""
+        k = max(0, min(k, self.tope))
+        while self.leidos <= k:
+            ok, f = self.cap.read()
+            if not ok:
+                if not self.buf:
+                    raise RuntimeError(f"no pude leer {self.p['src']} en {self.p['in']} s")
+                self.tope = self.leidos - 1; k = min(k, self.tope); break
+            self.buf[self.leidos] = f; self.leidos += 1; self.buf.pop(self.leidos - 27, None)
+        return self.buf[k] if k in self.buf else self.buf[min(self.buf)]
 
     def velocidad(self, u):
         d = self.p["t1"] - self.p["t0"]
@@ -135,9 +158,10 @@ class Fuente:
         if blur:
             v = self.velocidad(u); n = 4
             ks = [k + v * self.fps / FPS * i / n for i in range(n)]
-            fr = [self.frames[min(len(self.frames) - 1, int(x))].astype(np.float32) for x in ks]
-            return (sum(fr) / n).astype(np.uint8)
-        return self.frames[min(len(self.frames) - 1, int(round(k)))]
+            fr = [self._f(int(x)) for x in ks]          # mezcla de 4 cuadros en enteros
+            a = cv2.addWeighted(fr[0], .5, fr[1], .5, 0); b = cv2.addWeighted(fr[2], .5, fr[3], .5, 0)
+            return cv2.addWeighted(a, .5, b, .5, 0)
+        return self._f(int(round(k)))
 
 
 def blur_dir(img, largo, ang=0.0):
@@ -157,8 +181,15 @@ def imagen_plano(p, F, u, Fpar=None, upar=0.0):
             out = np.zeros((H, W, 3), np.float32); hb = int(H * sp.get("alto", 1.0)) // 2 * 2; y0 = (H - hb) // 2
             hw = W // 2; c = sp.get("costura", 4)
             lado = sp.get("lado", 1)
-            nuevo = grade(cubrir(F.cuadro(u, blur), p["sujeto_x"], p.get("zoom", 1.0), hw, hb))
-            viejo = grade(cubrir(Fpar.cuadro(upar, blur), Fpar.p["sujeto_x"], Fpar.p.get("zoom", 1.0), hw, hb)) if Fpar else nuevo
+            if sp.get("apiladas"):            # en vertical las mitades van una arriba de otra: las caras caben completas
+                hh = H // 2
+                nuevo = grade(cubrir(F.cuadro(u, blur), p["sujeto_x"], p.get("zoom", 1.0), W, hh, p.get("sujeto_y", 0.5)))
+                viejo = grade(cubrir(Fpar.cuadro(upar, blur), Fpar.p["sujeto_x"], Fpar.p.get("zoom", 1.0), W, hh, Fpar.p.get("sujeto_y", 0.5))) if Fpar else nuevo
+                a, b = (viejo, nuevo) if lado == 1 else (nuevo, viejo)
+                out[:hh] = a; out[hh:hh * 2] = b
+                return out, None
+            nuevo = grade(cubrir(F.cuadro(u, blur), p["sujeto_x"], p.get("zoom", 1.0), hw, hb, p.get("sujeto_y", 0.5)))
+            viejo = grade(cubrir(Fpar.cuadro(upar, blur), Fpar.p["sujeto_x"], Fpar.p.get("zoom", 1.0), hw, hb, Fpar.p.get("sujeto_y", 0.5))) if Fpar else nuevo
             izq, der = (viejo, nuevo) if lado == 1 else (nuevo, viejo)
             out[y0:y0 + hb, :hw] = izq; out[y0:y0 + hb, hw:hw * 2] = der
             if c:
@@ -190,7 +221,7 @@ def imagen_plano(p, F, u, Fpar=None, upar=0.0):
                 out[i * bh + bh - g:i * bh + bh] = AC[None, None, :] if sp.get("linea_acento", True) else 0
         return out, None
     f = F.cuadro(u, blur)
-    raw = cubrir(f, p["sujeto_x"], p.get("zoom", 1.0))
+    raw = cubrir(f, p["sujeto_x"], p.get("zoom", 1.0) * (1 + p.get("empuje", 0) * u), sy=p.get("sujeto_y", 0.5))
     return grade(raw), raw
 
 
@@ -214,19 +245,28 @@ def textos_en(t, img, raw, mascara_fn, capa="imagen"):
             continue
         est = tx.get("estilo", "recurrente"); u = t - tx["t0"]
         col = tx.get("color", "#FFFFFF" if est in ("recurrente", "subtitulo") else ACENTO)
+        izq = tx.get("x")                    # x en fracción: el texto arranca ahí (alineado a la izquierda); sin x va al centro
+        if col == "auto":                    # se decide una vez por texto: blanco sobre toma oscura, negro sobre clara
+            if "_col" not in tx:
+                yy_ = int(H * tx.get("y", 0.5)); x0_ = int(W * (izq if izq is not None else 0.36)); z = img[max(0, yy_ - H // 30):yy_ + H // 30, x0_:x0_ + int(W * 0.24)]
+                tx["_col"] = "#0B0B0B" if np.median(z) > 120 else "#FFFFFF"
+            col = tx["_col"]
         if est == "recurrente":
-            a = tx_img(("r", tx["texto"], H), tx["texto"], "texto", U * tx.get("tam", 0.022), col, ancho_max=W * 0.9)
-            pegar_rgba(img, a, W / 2, H * tx.get("y", 0.5))
+            a = tx_img(("r", tx["texto"], H, col), tx["texto"], "texto", U * tx.get("tam", 0.022), col, ancho_max=W * 0.9)
+            pegar_rgba(img, a, W / 2 if izq is None else W * izq + a.shape[1] / 2, H * tx.get("y", 0.5))
         elif est == "subtitulo":
-            a = tx_img(("s", tx["texto"], H), tx["texto"], "texto_bold", U * tx.get("tam", 0.02), col, ancho_max=W * 0.9)
+            a = tx_img(("s", tx["texto"], H, col), tx["texto"], "texto_bold", U * tx.get("tam", 0.02), col, ancho_max=W * 0.9)
             pegar_rgba(img, a, W / 2, H * tx.get("y", 0.86 if HORIZ else 0.78))
         elif est == "titulo_detras" and raw is not None:
             a = tx_img(("t", tx["texto"], W), tx["texto"], "titulo", U * tx.get("tam", 0.2) if not HORIZ else min(U * tx.get("tam", 0.2), H * 0.27), col, ancho_max=W * tx.get("ancho", 0.94))
-            m = mascara_fn()
+            if E.get("mascara") == "luz":        # sujeto claro sobre negro: lo que brilla es la persona (no hace falta MediaPipe)
+                l_ = cv2.GaussianBlur(cv2.cvtColor(raw, cv2.COLOR_BGR2GRAY), (0, 0), 1.2).astype(np.float32); m = np.clip((l_ - 34) / 26, 0, 1)
+            else:
+                m = mascara_fn()
             yy = tx.get("y", "auto")
             if yy == "auto":  # busca la altura donde el sujeto tapa ~15 % del título: se lee y queda "detrás"
                 if id(tx) not in _yauto:
-                    hh, ww = a.shape[:2]; x0 = int(W / 2 - ww / 2); best = None
+                    hh, ww = a.shape[:2]; x0 = int(W * tx.get("cx", 0.5) - ww / 2); best = None
                     ymin = 0.12 if not HORIZ else max(0.12, hh / 2 / H + 0.05)   # en horizontal la palabra no se sale por arriba
                     for yc in np.linspace(ymin, 0.62, 26):
                         y0 = int(H * yc - hh / 2); band = m[max(0, y0):y0 + hh, max(0, x0):x0 + ww]
@@ -235,7 +275,7 @@ def textos_en(t, img, raw, mascara_fn, capa="imagen"):
                         best = min(best or (9, yc), (sc, yc))
                     _yauto[id(tx)] = best[1]
                 yy = _yauto[id(tx)]
-            capa = img.copy(); pegar_rgba(capa, a, W / 2, H * yy)
+            capa = img.copy(); pegar_rgba(capa, a, W * tx.get("cx", 0.5), H * yy)
             if u < 3 / FPS:  # entra con destello
                 capa = capa + 80 * (1 - u * FPS / 3)
             m = m[..., None]
@@ -272,10 +312,18 @@ def main():
     t_ini, t_fin = max(0, A.desde), min(DUR, A.hasta)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", A.crf, "-pix_fmt", "yuv420p", "-an", A.salida]
-    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    if A.hoja:
+        pr = None; hoja = []; quiero = set()
+        for p in planos:
+            d = p["t1"] - p["t0"]; n = len(p.get("tarjetas") or [1]) if p["tipo"] == "tagline" else (2 if d > 1.2 else 1)
+            quiero |= {int((p["t0"] + d * (i + 0.6) / n - t_ini) * FPS) for i in range(n)}
+    else:
+        pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     nf = int(round((t_fin - t_ini) * FPS))
     fuentes = {}
     for fi in range(nf):
+        if A.hoja and fi not in quiero:
+            continue
         t = t_ini + (fi + 0.5) / FPS
         k = next((i for i, p in enumerate(planos) if p["t0"] <= t < p["t1"]), len(planos) - 1)
         p = planos[k]; u = t - p["t0"]; resto = p["t1"] - t
@@ -328,9 +376,15 @@ def main():
             a = 1.0 if fe < 1 else 0.5; img = img * (1 - a) + 255 * a
         img = textos_en(t, img, raw, mascara, capa="fijos")  # encima de destellos/barridos: queda nítido y fijo
         img = acabado(img, t)
+        if A.hoja:
+            w = 300 if HORIZ else 170; c = cv2.resize(img.astype(np.uint8), (w, round(H * w / W)), interpolation=cv2.INTER_AREA)
+            cv2.putText(c, f"{t:.1f}", (4, 13), 0, 0.4, (0, 210, 255), 1, cv2.LINE_AA); hoja.append(c); continue
         pr.stdin.write(img.astype(np.uint8).tobytes())
         if fi % 60 == 0:
             print(f"  {t:6.2f}/{t_fin:.2f} s", flush=True)
+    if A.hoja:
+        c = 7 if HORIZ else 12; hoja += [np.zeros_like(hoja[0])] * (-len(hoja) % c)
+        cv2.imwrite(A.salida, np.concatenate([np.concatenate(hoja[i:i + c], 1) for i in range(0, len(hoja), c)], 0), [1, 86]); print("hoja:", A.salida); return
     pr.stdin.close(); pr.wait()
     print("video:", A.salida)
 

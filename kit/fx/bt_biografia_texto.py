@@ -7,6 +7,7 @@ Registros:
          bt_foto             foto o video flotando en marco sobre negro (corte seco o deslizando), o a pantalla con lados desenfocados
          bt_carga            barra de carga pixelada retro sobre un cielo (por código o con src)
          bt_sitio            sitio web antiguo (página por código o captura) a pantalla con desplazamiento, o en ventana sobre negro
+         bt_croma            mano filmada sobre verde: el verde pasa a blanco y en la pantalla azul del celular va tu foto o video
          bt_logo             logotipo genérico sobre blanco con empuje lento (el texto va con bt_bloque en negro)
          bt_boton            botón enorme con cursor que llega y hace clic
          bt_cierre           cierre negro con texto pequeño centrado que cambia por corte
@@ -84,8 +85,19 @@ def _cover(im, w, h, cx=0.5, cy=0.5, zoom=1.0):
     return cv2.resize(crop, (max(int(w), 1), max(int(h), 1)), interpolation=cv2.INTER_AREA if crop.shape[1] > w else cv2.INTER_CUBIC)
 
 def _look(im, lk):
+    """look del motor; como dict acepta además "contraste" (con "pivote") y "sat", para igualar tomas de distinto origen."""
     if not lk or lk == "none":
         return im
+    if isinstance(lk, dict) and ("contraste" in lk or "sat" in lk):
+        if lk.get("contraste"):
+            pv = lk.get("pivote", 60)
+            im = cv2.convertScaleAbs(cv2.subtract(im, (pv * (1 - 1 / lk["contraste"]),) * 3 + (0,)), alpha=lk["contraste"])
+        if lk.get("sat") is not None:
+            g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+            im = cv2.addWeighted(im, lk["sat"], cv2.merge([g, g, g]), 1 - lk["sat"], 0)
+        if "stops" not in lk:
+            return im
+        lk = {q: v for q, v in lk.items() if q not in ("contraste", "pivote", "sat")}
     return PE.grade(im, lk)
 
 def _mix(a, b, m):
@@ -348,6 +360,7 @@ def bt_recorte(R, s, i, k):
     · foto_caja [x, y, ancho] (fracciones de la ventana: esquina superior izquierda y ancho de la foto; el alto sale solo)
     · lineas [{"f", "texto", "x", "y" (línea base, frac. del alto de la ventana), "size"}] · size (em, frac. del lado corto)
     · caja [x0, y0, x1, y1] ventana sobre negro (por defecto a pantalla) · fondo "plano" | "#rrggbb" · deriva (del plano, frac. ancho)
+    · franja [x, ancho]: el plano azul solo en esa franja, lo demás negro (el azul a cuadro lleno cansa después de medio segundo)
     · entra {"dy": 0.10, "cuadros": 5} · empuje [1.0, 1.04] · sombra 0–1 · look_foto."""
     W, H = R.W, R.H
     c = s.get("caja", [0, 0, 1, 1])
@@ -365,6 +378,9 @@ def bt_recorte(R, s, i, k):
         im = b[int(h * .05):int(h * .05) + h, d:d + w].copy()
         v = s.get("vela", 0.45)                  # baja el contraste de las líneas para que mande la palabra
         im = cv2.addWeighted(im, 1 - v, np.full_like(im, PE.hex2bgr(AZUL)), v, 0)
+        if s.get("franja"):                      # [x, ancho]: el azul solo en una franja; lo demás, negro (como en el reel)
+            xa, xb = int(s["franja"][0] * w), int((s["franja"][0] + s["franja"][1]) * w)
+            im[:, :max(xa, 0)] = PE.hex2bgr(NEGRO); im[:, xb:] = PE.hex2bgr(NEGRO)
     else:
         im = np.full((h, w, 3), PE.hex2bgr(fo), np.uint8)
     for l in s.get("lineas", []):
@@ -839,6 +855,62 @@ def bt_logo(R, s, i, k):
     PE.blit(f, lg, s.get("x", 0.5) * W, s.get("y", 0.5) * H)
     return f
 
+# ----------------------------------------------------------------------------- SHOT: mano filmada con tu imagen en la pantalla
+def _cuadro_azul(m):
+    """Las cuatro esquinas de la pantalla azul (sup. izq., sup. der., inf. der., inf. izq.) según cómo está girado el celular."""
+    cs = cv2.findContours(cv2.threshold(m, 128, 255, cv2.THRESH_BINARY)[1], cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[-2]
+    if not cs:
+        return None
+    b = cv2.boxPoints(cv2.minAreaRect(cv2.convexHull(max(cs, key=cv2.contourArea))))
+    b = b[np.argsort(b[:, 1])]                       # el celular va parado: dos puntos arriba y dos abajo
+    a, c = b[:2][np.argsort(b[:2, 0])], b[2:][np.argsort(b[2:, 0])]
+    return np.float32([a[0], a[1], c[1], c[0]])
+
+def bt_croma(R, s, i, k):
+    """Persona u objeto filmado sobre verde, con pantalla azul: el verde se vuelve `fondo` y en la pantalla va tu foto o video.
+    src · in · speed · flip · fondo ("#fbfbfd") · alto (del cuadro filmado, frac. del lado corto) · x, y (dónde cae `ancla`)
+    · ancla [x, y] (punto de la toma, frac.) · empuje [1.0, 1.05]
+    · pantalla {"src", "in", "speed", "recorte": [cx, cy, zoom], "look_foto", "brillo": 1.0}."""
+    W, H = R.W, R.H
+    t = s.get("in", 0) + i / R.fps * s.get("speed", 1.0)
+    v = _fuente_cuadro(R, s["src"], t)
+    if s.get("flip"):
+        v = cv2.flip(v, 1)
+    b, g, r = cv2.split(v)
+    verde = cv2.subtract(g, cv2.max(b, r)); azul = cv2.subtract(b, cv2.max(g, r))
+    mv = cv2.GaussianBlur(cv2.convertScaleAbs(cv2.subtract(verde, s.get("corte_verde", 16)), alpha=s.get("gana_verde", 6)), (0, 0), 1.1)
+    ma = cv2.GaussianBlur(cv2.convertScaleAbs(cv2.subtract(azul, s.get("corte_azul", 50)), alpha=5), (0, 0), .9)
+    g2 = cv2.min(g, cv2.max(b, r))                   # quita el reflejo verde de la piel y del canto
+    b2 = cv2.min(b, cv2.addWeighted(cv2.max(g2, r), 1, r, .06, 6))
+    im = cv2.merge([b2, g2, r])
+    pa = s.get("pantalla")
+    q = _cuadro_azul(ma) if pa else None
+    if q is not None:
+        lado = lambda u, w_: float(np.hypot(*(q[u] - q[w_])))
+        an, al = max(int((lado(0, 1) + lado(3, 2)) / 2), 8), max(int((lado(0, 3) + lado(1, 2)) / 2), 8)
+        dentro = _look(_cover(_fuente_cuadro(R, pa["src"], pa.get("in", 0) + i / R.fps * pa.get("speed", 1.0)), an, al,
+                              *(pa.get("recorte", [.5, .5, 1.0]))), pa.get("look_foto"))
+        if pa.get("brillo", 1) != 1:
+            dentro = cv2.convertScaleAbs(dentro, alpha=pa["brillo"])
+        M = cv2.getPerspectiveTransform(np.float32([[0, 0], [an, 0], [an, al], [0, al]]), q)
+        im = _mix(cv2.warpPerspective(dentro, M, (v.shape[1], v.shape[0]), borderMode=cv2.BORDER_REPLICATE), im, ma)
+    p = i / max(s["dur"] - 1, 1)
+    em = s.get("empuje", [1.0, 1.05])
+    esc = s.get("alto", 1.0) * _U(W, H) / v.shape[0] * (em[0] + (em[1] - em[0]) * p)
+    ax, ay = s.get("ancla", [.5, .5])
+    M = np.float32([[esc, 0, s.get("x", .5) * W - ax * v.shape[1] * esc], [0, esc, s.get("y", .5) * H - ay * v.shape[0] * esc]])
+    fig = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_AREA if esc < .8 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    # fuera de la toma manda el fondo; el brazo sigue hasta la orilla por la que entra
+    mk = cv2.warpAffine(cv2.bitwise_not(mv), M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE if s.get("sigue") else cv2.BORDER_CONSTANT)
+    f = np.full((H, W, 3), PE.hex2bgr(s.get("fondo", "#fbfbfd")), np.uint8)
+    so = s.get("sombra", .16)
+    if so:                                           # sombra blanda en el fondo: la mano deja de verse pegada
+        u = _U(W, H) / 1080
+        sh = cv2.GaussianBlur(cv2.resize(mk, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 12 * u)
+        sh = cv2.warpAffine(sh, np.float32([[1, 0, 5 * u], [0, 1, 9 * u]]), (W // 4, H // 4))
+        f = _mix(np.zeros_like(f), f, cv2.convertScaleAbs(cv2.resize(sh, (W, H)), alpha=so))
+    return _mix(fig, f, mk)
+
 # ----------------------------------------------------------------------------- cursor
 def _cursor_img(tipo, alto):
     S = 200
@@ -1059,7 +1131,7 @@ def bt_flecha(frame, g, lf, W, H, seed, R):
     frame[:] = _mix(np.full_like(frame, col), frame, capa)
 
 SHOTS = {"bt_palabra_gigante": bt_palabra_gigante, "bt_recorte": bt_recorte, "bt_detras": bt_detras, "bt_foto": bt_foto, "bt_carga": bt_carga,
-         "bt_sitio": bt_sitio, "bt_logo": bt_logo, "bt_boton": bt_boton, "bt_cierre": bt_cierre}
+         "bt_sitio": bt_sitio, "bt_logo": bt_logo, "bt_croma": bt_croma, "bt_boton": bt_boton, "bt_cierre": bt_cierre}
 GFX = {"bt_bloque": bt_bloque, "bt_flecha": bt_flecha, "bt_cursor": bt_cursor}
 TRANS = {}
 POST = {}

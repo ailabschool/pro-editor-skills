@@ -2,6 +2,8 @@
 
 El texto lleva el ritmo y la imagen entra en insertos chicos: tarjetas inclinadas, recortes circulares, stickers, tarjetas-estampilla y bloques de color. Por eso sirven imágenes con una figura clara y fondo simple, que se lean aunque ocupen un tercio del cuadro. Los ejemplos pop de la referencia (pósters y fotogramas de películas) se sustituyen por retratos de estudio, cine mudo y carteles antiguos de dominio público. La marca o el producto son tuyos: se fotografían o se generan; aquí solo se busca el material de apoyo.
 
+> El ejemplo de la skill usa tomas filmadas (Mixkit) y dibujos de patentes. Este documento es para cuando hagas el tuyo con archivo libre. En Mixkit usa solo clips que existan en 1080: los que se quedan en 720 son de uso personal.
+
 ## Qué material pide cada escena
 
 | Escena del formato | Qué buscar | Cómo debe verse | Mejores fuentes |

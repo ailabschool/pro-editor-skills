@@ -82,4 +82,13 @@ def teletipo(R, s, i, k):
     z = 1+.05*q; f = cv2.warpAffine(f, np.float32([[z, 0, W/2*(1-z)], [0, z, H/2*(1-z)]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
     if esc: f[::3] = cv2.convertScaleAbs(f[::3], alpha=.86)
     return f
+_som = {}
+def sombra(f, g, lf, W, H, seed=0, R=None):
+    """Sombra de base (gfx "mmo_sombra"): la parte baja de la imagen cae a oscuro con curva suave para que el subtítulo se lea sin sombra ni caja.
+    a = cuánto oscurece (0–1), y0 = dónde empieza, y1 = dónde llega al máximo (fracción del alto)."""
+    k = (W, H, g.get("a", .72), g.get("y0", .5), g.get("y1", .82))
+    if k not in _som:
+        t = np.clip((np.arange(H, dtype=np.float32)/H-k[3])/max(1e-3, k[4]-k[3]), 0, 1); m = 1-k[2]*t*t*(3-2*t); _som[k] = cv2.merge([np.repeat((m*255).astype(np.uint8)[:, None], W, 1)]*3)
+    f[:] = cv2.multiply(f, _som[k], scale=1/255)
+GFX = {"mmo_sombra": sombra}
 SHOTS = {"mmo_lamina": lamina, "mmo_trama": trama, "mmo_teletipo": teletipo}

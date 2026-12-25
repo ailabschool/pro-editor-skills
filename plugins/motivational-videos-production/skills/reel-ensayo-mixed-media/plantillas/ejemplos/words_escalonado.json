@@ -4,75 +4,87 @@
  "note": "tiempos simulados (words_simulados.py), reemplazar por la transcripción de la voz real",
  "words": [
   {
-   "w": "recuerda",
-   "start": 0.286,
-   "end": 1.075,
+   "w": "antes",
+   "start": 0.2,
+   "end": 0.686,
    "p": 1.0
   },
   {
-   "w": "SIEMPRE",
-   "start": 1.143,
-   "end": 1.669,
+   "w": "DE",
+   "start": 0.686,
+   "end": 0.929,
    "p": 1.0
   },
   {
-   "w": "que",
-   "start": 1.714,
-   "end": 1.977,
+   "w": "TIRARLO",
+   "start": 0.929,
+   "end": 1.657,
    "p": 1.0
   },
   {
-   "w": "no",
-   "start": 2.0,
-   "end": 2.263,
+   "w": "dale",
+   "start": 1.657,
+   "end": 2.143,
    "p": 1.0
   },
   {
-   "w": "ERES",
-   "start": 2.286,
-   "end": 2.812,
+   "w": "otra",
+   "start": 2.143,
+   "end": 2.629,
    "p": 1.0
   },
   {
-   "w": "UNA",
-   "start": 2.857,
-   "end": 3.383,
+   "w": "VUELTA",
+   "start": 2.629,
+   "end": 3.115,
    "p": 1.0
   },
   {
-   "w": "eres",
-   "start": 3.429,
-   "end": 3.955,
+   "w": "quizá",
+   "start": 3.115,
+   "end": 3.601,
    "p": 1.0
   },
   {
-   "w": "VARIAS",
-   "start": 4.0,
-   "end": 4.526,
+   "w": "SOLO",
+   "start": 3.601,
+   "end": 4.087,
    "p": 1.0
   },
   {
-   "w": "a",
-   "start": 4.571,
-   "end": 4.835,
+   "w": "LE",
+   "start": 4.087,
+   "end": 4.33,
    "p": 1.0
   },
   {
-   "w": "la",
-   "start": 4.857,
-   "end": 5.12,
+   "w": "FALTA",
+   "start": 4.33,
+   "end": 4.815,
    "p": 1.0
   },
   {
-   "w": "vez",
-   "start": 5.143,
-   "end": 5.406,
+   "w": "un",
+   "start": 4.815,
+   "end": 5.058,
    "p": 1.0
   },
   {
-   "w": "TODAS.",
-   "start": 5.429,
-   "end": 5.955,
+   "w": "poco",
+   "start": 5.058,
+   "end": 5.544,
+   "p": 1.0
+  },
+  {
+   "w": "DE",
+   "start": 5.544,
+   "end": 5.787,
+   "p": 1.0
+  },
+  {
+   "w": "TIEMPO.",
+   "start": 5.787,
+   "end": 6.273,
    "p": 1.0
   }
  ]

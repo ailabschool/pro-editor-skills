@@ -44,8 +44,53 @@ def _bn(h, w):
     return np.tile(t, (h // 192 + 1, w // 192 + 1))[:h, :w]
 
 
+_NIV, _MOS = 48, 192              # grises que distingue la trama por difusión y lado del mosaico
+
+
+def _difusion():
+    """Trama de difusión de error (Floyd–Steinberg) ya resuelta por nivel de gris, en mosaico: da los «gusanos»
+    y rayitas diagonales del original sin recorrer cada cuadro píxel por píxel, y no hierve entre cuadros."""
+    if "dif" not in _C:
+        W_, H_, L = _MOS, _MOS, _NIV
+        v = np.linspace(0, 1, L, dtype=np.float32)
+        r = np.random.default_rng(3)
+        ac = np.tile(r.uniform(-.25, .25, (W_ + 2, 1)).astype(np.float32), (1, L))
+        o = np.zeros((H_, W_, L), np.uint8)
+        for y in range(-24, H_):                          # 24 renglones de arranque que no se guardan
+            sg = np.zeros((W_ + 2, L), np.float32)
+            rg = range(W_) if y % 2 == 0 else range(W_ - 1, -1, -1)      # ida y vuelta: las rayas no se cargan a un lado
+            d = 1 if y % 2 == 0 else -1
+            for x in rg:
+                q = v + ac[x + 1]
+                n = q >= .5
+                if y >= 0:
+                    o[y, x] = n
+                e = q - n
+                ac[x + 1 + d] += e * .4375
+                sg[x + 1 - d] += e * .1875; sg[x + 1] += e * .3125; sg[x + 1 + d] += e * .0625
+            sg[1] += sg[W_ + 1]; sg[W_] += sg[0]          # el mosaico pega por los lados
+            ac = sg
+        o[:, :, 0] = 0; o[:, :, -1] = 1
+        _C["dif"] = np.ascontiguousarray(np.moveaxis(o, 2, 0) * 255).ravel()
+    return _C["dif"]
+
+
+def _trama(g):
+    """Gris uint8 -> 0/255 con la trama de difusión."""
+    D = _difusion()
+    h, w = g.shape
+    k = ("difxy", h, w)
+    if k not in _C:
+        yy, xx = np.mgrid[0:h, 0:w]
+        _C[k] = ((yy % _MOS) * _MOS + xx % _MOS).astype(np.int32)
+    if "difn" not in _C:
+        _C["difn"] = np.round(np.arange(256) / 255.0 * (_NIV - 1)).astype(np.int32) * _MOS * _MOS
+    return D[_C["difn"][g] + _C[k]]
+
+
 def _bit(g, u=None):
-    """Gris uint8 -> 1 bit con punteado. u: contraste, pivote, gamma, bloom, radio, corte, grano, suave."""
+    """Gris uint8 -> 1 bit con punteado. u: contraste, pivote, gamma, bloom, radio, corte, grano, suave,
+    trama ("azul" de fábrica: ruido parejo · "difusion": la rayita diagonal del original)."""
     u = u or {}
     c, pv, gm = u.get("contraste", 1.9), u.get("pivote", 118), u.get("gamma", 1.0)
     k = ("lut", c, pv, gm)
@@ -63,11 +108,19 @@ def _bit(g, u=None):
         g = cv2.add(g, cv2.convertScaleAbs(cv2.resize(sm, (g.shape[1], g.shape[0])), alpha=b))
     gr = max(int(u.get("grano", 1)), 1)
     h, w = g.shape
-    if gr > 1:
-        t = cv2.resize(_bn(h // gr + 1, w // gr + 1), None, fx=gr, fy=gr, interpolation=cv2.INTER_NEAREST)[:h, :w]
+    if u.get("trama") == "difusion":
+        if gr > 1:                                        # el punto mide "grano" px; el contorno se queda a resolución completa
+            sm = cv2.resize(g, (-(-w // gr), -(-h // gr)), interpolation=cv2.INTER_AREA)
+            o = cv2.resize(_trama(sm), None, fx=gr, fy=gr, interpolation=cv2.INTER_NEAREST)[:h, :w]
+            o = np.where(g < 14, 0, np.where(g > 241, 255, o)).astype(np.uint8)
+        else:
+            o = _trama(g)
     else:
-        t = _bn(h, w)
-    o = cv2.compare(g, t, cv2.CMP_GT)
+        if gr > 1:
+            t = cv2.resize(_bn(h // gr + 1, w // gr + 1), None, fx=gr, fy=gr, interpolation=cv2.INTER_NEAREST)[:h, :w]
+        else:
+            t = _bn(h, w)
+        o = cv2.compare(g, t, cv2.CMP_GT)
     s = u.get("suave", 0.55)
     return cv2.GaussianBlur(o, (0, 0), s) if s > 0 else o
 
@@ -244,51 +297,113 @@ def _digito(g, ch, x, y, w, h, val=255):
         cv2.line(g, (int(a), int(b)), (int(c), int(d)), val, t, cv2.LINE_AA)
 
 
-def sa_contador(R, s, i, k):
-    """Contador digital de 7 segmentos inclinado; las centésimas cambian en cada cuadro. Textos propios y genéricos.
-    Claves: base ("0:15"), rz (-17), rotulo, caja ([titulo, sub]), botones."""
-    W, bh, _ = _tam(R, s)
-    Wc = W if PE.fmt(R.W, R.H) == "v" else min(W, int(bh * 1.534))     # fuera de vertical el tablero conserva su proporción medida
-    cw, ch = int(Wc * 1.5), int(bh * 1.6)
-    g = np.zeros((ch, cw), np.uint8)
-    grad = np.tile(np.linspace(190, 95, cw // 3).astype(np.uint8), (int(ch * .24), 1))            # placa gris: se puntea
-    g[:int(ch * .24), :cw // 3] = grad
-    r = _rng("cnt", s.get("_start", 0), i)
-    cs = "%02d" % r.integers(0, 100)
-    base = s.get("base", "0:15")
-    if s.get("baja") and i >= s["baja"]:
-        base = s.get("base2", "0:14")
-    txt = base + ":" + cs
-    dw, dh = cw * .075, ch * .36
-    x, y = cw * .16, ch * .36
+def _tipo(nombre, px, wg=900, wd=62):
+    """Letra de los letreros: Archivo variable (peso, ancho)."""
+    k = ("tipo", nombre, px, wg, wd)
+    if k not in _C:
+        from PIL import ImageFont
+        F = os.path.join(HERE, "..", "fonts")
+        f = ImageFont.truetype(os.path.join(F, "kt", "Archivo-var.ttf"), px)
+        f.set_variation_by_axes([wg, wd])
+        _C[k] = f
+    return _C[k]
+
+
+def _rot(g, text, x, y, alto, val=255, ancho=None, wg=900, wd=62, ancla="i"):
+    """Rótulo con la mayúscula de `alto` px y la base en y; `ancho` lo estira o aprieta a esa medida. ancla: i, c, d."""
+    from PIL import Image, ImageDraw
+    k = ("rot", text, int(alto), wg, wd)
+    if k not in _C:
+        px = int(alto * 1.44) + 1
+        f = _tipo("archivo", px, wg, wd)
+        bb = f.getbbox(text)
+        im = Image.new("L", (bb[2] - bb[0] + 4, bb[3] - bb[1] + 4), 0)
+        ImageDraw.Draw(im).text((2 - bb[0], 2 - bb[1]), text, font=f, fill=255)
+        a = np.asarray(im)
+        _C[k] = a
+    a = _C[k]
+    if ancho:
+        a = cv2.resize(a, (max(int(ancho), 2), a.shape[0]), interpolation=cv2.INTER_AREA)
+    h, w = a.shape
+    x0 = int(x - (w / 2 if ancla == "c" else w if ancla == "d" else 0)); y0 = int(y - h)
+    X0, Y0, X1, Y1 = max(x0, 0), max(y0, 0), min(x0 + w, g.shape[1]), min(y0 + h, g.shape[0])
+    if X1 > X0 and Y1 > Y0:
+        al = a[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]; reg = g[Y0:Y1, X0:X1]
+        g[Y0:Y1, X0:X1] = cv2.add(cv2.multiply(reg, 255 - al, scale=1 / 255), cv2.multiply(np.full_like(reg, val), al, scale=1 / 255))
+    return w
+
+
+def _cifras(g, txt, x, y, dw, dh, val=255, incl=.10):
+    """Cifras de 7 segmentos inclinadas; devuelve dónde termina."""
+    cap = np.zeros_like(g)
     for c in txt:
         if c == ":":
-            for yy in (.33, .67):
-                cv2.circle(g, (int(x + dw * .1), int(y + dh * yy)), int(dw * .11), 255, -1, cv2.LINE_AA)
-            x += dw * .55
+            for yy in (.30, .70):
+                cv2.circle(cap, (int(x + dw * .02), int(y + dh * yy)), max(int(round(dw * .15)), 2), val, -1, cv2.LINE_AA)
+            x += dw * .52
         else:
-            _digito(g, c, x, y, dw, dh)
-            x += dw * 1.5
-    _pega_txt(g, s.get("rotulo", "TIEMPO RESTANTE:"), int(ch * .035), cw * .16, ch * .31, 235, "SemiBold", anchor="l")
-    cj = s.get("caja", ["SISTEMA", "ENERGÍA PRINCIPAL"])
-    bx0, by0, bx1, by1 = int(cw * .58), int(ch * .2), int(cw * .86), int(ch * .43)
-    cv2.rectangle(g, (bx0, by0), (bx1, by1), 255, 3)
-    _pega_txt(g, cj[0], int(ch * .075), (bx0 + bx1) / 2 - cw * .03, by0 + (by1 - by0) * .36, 255, "Black")
-    cv2.line(g, (bx0, int(by0 + (by1 - by0) * .68)), (bx1, int(by0 + (by1 - by0) * .68)), 255, 3)
-    _pega_txt(g, cj[1], int(ch * .035), (bx0 + bx1) / 2, by0 + (by1 - by0) * .84, 235, "SemiBold")
-    for j in range(4):                                                                             # franjas de aviso
-        xx = bx1 - int(cw * .012) - j * int(cw * .016)
-        cv2.line(g, (xx, by0 + 6), (xx - int(cw * .012), int(by0 + (by1 - by0) * .6)), 200, 6, cv2.LINE_AA)
-    by = int(ch * .8)
-    cv2.rectangle(g, (int(cw * .14), by - int(ch * .035)), (int(cw * .6), by + int(ch * .035)), 110, -1)
-    for j, b in enumerate(s.get("botones", ["ALTO", "LENTO", "NORMAL", "RÁPIDO"])):
-        cxx = cw * (.2 + j * .105)
-        cv2.rectangle(g, (int(cxx - cw * .042), by - int(ch * .024)), (int(cxx + cw * .042), by + int(ch * .024)), 0 if j < 3 else 200, -1)
-        _pega_txt(g, b, int(ch * .028), cxx, by, 255 if j < 3 else 0, "Bold")
-    M = cv2.getRotationMatrix2D((cw / 2, ch / 2), s.get("rz", 17), s.get("escala", .98))
-    M[0, 2] += W / 2 - cw / 2 + s.get("dx", -.02) * Wc
-    M[1, 2] += bh / 2 - ch / 2 + s.get("dy", .02) * bh
-    return _fin(R, s, i, cv2.warpAffine(g, M, (W, bh), flags=cv2.INTER_LINEAR))
+            _digito(cap, c, x, y, dw, dh, val)
+            x += dw * 1.46
+    M = np.float32([[1, -incl, incl * (y + dh)], [0, 1, 0]])
+    cv2.max(g, cv2.warpAffine(cap, M, (g.shape[1], g.shape[0]), flags=cv2.INTER_LINEAR), g)
+    return x
+
+
+def _hora(cs):
+    cs = max(int(round(cs)), 0)
+    return "%d:%02d:%02d" % (cs // 6000, cs // 100 % 60, cs % 100)
+
+
+def sa_contador(R, s, i, k):
+    """Tablero inclinado con reloj de 7 segmentos y dos placas. Claves: cuenta [de, a] en centésimas (corre de
+    verdad a lo largo del plano) o base + baja/base2 (centésimas al azar, como en el original); rotulo; placa [grande,
+    chico]; placa2 [grande, chico]; botones y activo (cuál va encendido); rz, escala, dx, dy."""
+    W, bh, _ = _tam(R, s)
+    Wc = W if PE.fmt(R.W, R.H) == "v" else min(W, int(bh * 1.62))      # fuera de vertical el tablero conserva su proporción medida
+    cw, ch = int(Wc * 1.62), int(bh * 1.7)
+    if s.get("cuenta"):
+        a, b = s["cuenta"]
+        txt = _hora(a + (b - a) * min(i / max(s["dur"] - 1, 1), 1))
+    else:
+        cs = _rng("cnt", s.get("_start", 0), i).integers(0, 100)
+        txt = (s.get("base2", "0:14") if s.get("baja") and i >= s["baja"] else s.get("base", "0:15")) + ":%02d" % cs
+    ck = ("tablero", W, bh, repr([s.get(q) for q in ("rotulo", "placa", "placa2", "botones", "activo")]))
+    if ck not in _C:
+        g = np.zeros((ch, cw), np.uint8)
+
+        x0 = cw * .15
+        g[:int(ch * .26), :int(cw * .40)] = np.tile(np.linspace(205, 92, int(cw * .40)).astype(np.uint8), (int(ch * .26), 1))       # placa gris: se puntea
+        _rot(g, s.get("rotulo", "TIEMPO REAL"), x0, ch * .345, ch * .030, 255, wg=700, wd=80)
+        A, B = s.get("placa", ["PATADA", "LATERAL"]), s.get("placa2", ["1×", "SIN CÁMARA LENTA"])
+        px0, px1, py0 = cw * .555, cw * .90, ch * .155
+        gr = max(int(ch * .0045), 2)
+        h1, h2 = ch * .125, ch * .085                                          # placa grande con marco; placa chica invertida
+        cv2.rectangle(g, (int(px0), int(py0)), (int(px1), int(py0 + h1)), 255, gr)
+        w_ = _rot(g, A[0], px0 + cw * .012, py0 + h1 * .84, h1 * .66, 255)
+        _rot(g, A[1], px0 + cw * .022 + w_, py0 + h1 * .80, h1 * .30, 255, ancho=min(px1 - cw * .012 - (px0 + cw * .022 + w_), cw * .155))
+        for q in range(5):                                                      # franjas de aviso
+            xx = px0 + cw * .024 + w_ + q * cw * .020
+            cv2.fillConvexPoly(g, np.array([[xx + cw * .010, py0 + h1 * .16], [xx + cw * .020, py0 + h1 * .16], [xx + cw * .010, py0 + h1 * .40], [xx, py0 + h1 * .40]], np.int32), 215, cv2.LINE_AA)
+        y2 = py0 + h1 + ch * .012
+        cv2.rectangle(g, (int(px0), int(y2)), (int(px1), int(y2 + h2)), 255, -1)
+        w_ = _rot(g, B[0], px0 + cw * .012, y2 + h2 * .80, h2 * .60, 0)
+        _rot(g, B[1], px0 + cw * .024 + w_, y2 + h2 * .74, h2 * .36, 0, wg=800, wd=74, ancho=min(px1 - cw * .012 - (px0 + cw * .024 + w_), cw * .19))
+        by = ch * .80; bt = s.get("botones", ["SALUDO", "AIRE", "DISTANCIA", "YA"]); ac = s.get("activo", len(bt) - 1)
+        cv2.rectangle(g, (int(x0 - cw * .01), int(by - ch * .040)), (int(cw * .74), int(by + ch * .040)), 104, -1)
+        bw = (cw * .74 - x0) / len(bt)
+        for q, b_ in enumerate(bt):
+            xa, xb = int(x0 + q * bw + cw * .003), int(x0 + (q + 1) * bw - cw * .010)
+            cv2.rectangle(g, (xa, int(by - ch * .026)), (xb, int(by + ch * .026)), 255 if q == ac else 0, -1)
+            _rot(g, b_, (xa + xb) / 2, by + ch * .013, ch * .024, 0 if q == ac else 255, wg=800, wd=74, ancla="c")
+        _C[ck] = g
+    g = _C[ck].copy()
+    _cifras(g, txt, cw * .165, ch * .395, cw * .066, ch * .335)
+    M = cv2.getRotationMatrix2D((cw / 2, ch / 2), s.get("rz", 17), s.get("escala", .66))
+    M[0, 2] += W / 2 - cw / 2 + s.get("dx", -.01) * Wc
+    M[1, 2] += bh / 2 - ch / 2 + s.get("dy", .045) * bh
+    if s.get("umbral") is None:
+        s = dict(s, umbral={"trama": "difusion", "contraste": 1.0, "pivote": 128, "grano": max(int(round(W / 960.0)), 1), "bloom": .4})
+    return _fin(R, s, i, cv2.warpAffine(g, M, (W, bh), flags=cv2.INTER_AREA))
 
 
 def _letrero(word, px):
@@ -311,11 +426,37 @@ def _letrero(word, px):
     return _C[k]
 
 
+def _letrero_forma(sign):
+    """Contorno relleno del letrero (para que uno tape a otro)."""
+    k = ("forma", sign.shape, int(sign[::7, ::7].sum()))
+    if k not in _C:
+        cs, _ = cv2.findContours(sign, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        m = np.zeros_like(sign); cv2.drawContours(m, cs, -1, 255, -1)
+        _C[k] = m
+    return _C[k]
+
+
 def sa_letreros(R, s, i, k):
     """Letreros octagonales con una palabra que se multiplican: cada cuadro es un acomodo distinto con más letreros.
     Claves: palabra ("ALERTA"), cuenta ([2,2,2,4,5,6,8]), rz (-68: la palabra queda casi vertical), ruido (granos sueltos)."""
     W, bh, _ = _tam(R, s)
     g = np.zeros((bh, W), np.uint8)
+    if s.get("acumula"):                                                                             # cada letrero entra y se queda: suma sin parpadear
+        sign = _letrero(s.get("palabra", "YA"), int(bh * s.get("tam", .30)))
+        sh, sw = sign.shape
+        n = min(s.get("de", 0) + i // max(s.get("cada", 1), 1) + 1, s.get("max", 9))
+        r = _rng("letac", s.get("semilla", 1))
+        sit = s.get("sitios") or [[.50, .50, 1.0], [.16, .30, .72], [.84, .70, .78], [.80, .20, .56], [.22, .82, .60], [.36, .14, .46], [.64, .90, .50], [.04, .62, .52], [.97, .42, .50]]
+        for q in range(n):
+            x_, y_, e_ = sit[q % len(sit)]
+            M = cv2.getRotationMatrix2D((sw / 2, sh / 2), s.get("rz", -14) + r.uniform(-8, 8), e_ * (1.10 if q == n - 1 and i % max(s.get("cada", 1), 1) == 0 else 1.0))
+            M[0, 2] += x_ * W - sw / 2; M[1, 2] += y_ * bh - sh / 2
+            lay = cv2.warpAffine(sign, M, (W, bh), flags=cv2.INTER_AREA)
+            mk = cv2.dilate(cv2.warpAffine(_letrero_forma(sign), M, (W, bh), flags=cv2.INTER_NEAREST), np.ones((9, 9), np.uint8))
+            g = np.where(mk > 0, lay, g)
+        if s.get("umbral") is None:
+            s = dict(s, umbral={"trama": "difusion", "contraste": 1.0, "pivote": 128, "grano": max(int(round(W / 960.0)), 1), "bloom": .4})
+        return _fin(R, s, i, g)
     cu = s.get("cuenta", [2, 2, 2, 4, 5, 6, 8])
     n = cu[min(i, len(cu) - 1)]
     r = _rng("let", s.get("_start", 0), i)
@@ -547,6 +688,206 @@ def sa_silueta_roja(R, s, i, k):
     f = np.zeros((R.H, R.W, 3), np.uint8)
     f[y0:y0 + bh] = out
     return f
+
+
+# ───────────────────── personas filmadas sobre fondo negro ─────────────────────
+def _mate_negro(f, lim=9, pelo=3, cierra=.026, limpia=.0012, tapa=.34):
+    """Mate 0–255 de alguien filmado sobre negro: todo lo que recibe luz, con el cinturón, el cuello y el pelo (que casi
+    no la reciben) pegados al cuerpo y sin motas sueltas. No usa modelos: sale igual en cualquier máquina.
+    cierra: ancho de lo negro que se cose (acercamientos: .06–.09); tapa: parte de arriba del cuerpo donde ningún hueco
+    queda abierto (la cabeza); más abajo solo se tapan los chicos, para respetar el aire entre brazo y cuerpo."""
+    H0, W0 = f.shape[:2]
+    f = cv2.resize(f, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)
+    h, w = f.shape[:2]
+    M = max(h, w); u = M / 1920.0
+    b_, g_, r_ = cv2.split(f)
+    g = cv2.GaussianBlur(cv2.max(cv2.max(b_, g_), r_), (0, 0), max(1.1 * u, .5))
+    a = cv2.threshold(g, lim, 255, cv2.THRESH_BINARY)[1]
+    n, lab, st, _ = cv2.connectedComponentsWithStats(a, connectivity=8)
+    if n < 2:
+        return np.zeros((H0, W0), np.uint8)
+    gde = st[1:, cv2.CC_STAT_AREA].max()
+    ok = np.zeros(n, np.uint8); ok[1:] = (st[1:, cv2.CC_STAT_AREA] > max(limpia * h * w * .25, gde * .012)) * 255
+    a = ok[lab]
+    y0 = int(np.argmax(a.any(1))); y1 = h - int(np.argmax(a[::-1].any(1)))
+    if pelo:                                              # lo casi negro, solo si está pegado a la mitad de arriba del cuerpo
+        q = max(int(M * .024 / 2) | 1, 3)
+        cerca = cv2.resize(cv2.dilate(cv2.resize(a, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (q, q))), (w, h), interpolation=cv2.INTER_NEAREST)
+        cerca[y0 + int((y1 - y0) * .45):] = 0
+        bajo = cv2.threshold(cv2.GaussianBlur(g, (0, 0), max(2.2 * u, .8)), pelo, 255, cv2.THRESH_BINARY)[1]
+        a = cv2.bitwise_or(a, cv2.bitwise_and(bajo, cerca))
+    k = max(int(M * cierra) | 1, 3)                       # cose cinturón, solapa y pelo; lejos de la orilla no engorda
+    e = 1 if k < 31 else 3
+    z = cv2.resize(a, None, fx=1 / e, fy=1 / e, interpolation=cv2.INTER_AREA) if e > 1 else a
+    kz = max(k // e | 1, 3)
+    z = cv2.morphologyEx(cv2.copyMakeBorder(z, kz, kz, kz, kz, cv2.BORDER_REPLICATE), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kz, kz)))[kz:-kz, kz:-kz]
+    a = cv2.bitwise_or(a, cv2.threshold(cv2.resize(z, (w, h), interpolation=cv2.INTER_LINEAR), 127, 255, cv2.THRESH_BINARY)[1] if e > 1 else z)
+    cs, jer = cv2.findContours(a, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    for c, j in zip(cs, jer[0] if jer is not None else []):
+        if j[3] >= 0 and (cv2.contourArea(c) < limpia * h * w * 1.6 or c[:, 0, 1].mean() < y0 + (y1 - y0) * tapa):
+            cv2.drawContours(a, [c], -1, 255, -1)
+    a = cv2.resize(cv2.GaussianBlur(a, (0, 0), 1.0), (W0, H0), interpolation=cv2.INTER_CUBIC)
+    return cv2.convertScaleAbs(cv2.subtract(cv2.GaussianBlur(a, (0, 0), 1.2), 100), alpha=255 / 80.0)     # orilla lisa, un paso hacia adentro
+
+
+def _sin_filo(f, m, px=5):
+    """Quita el filo negro del recorte: cerca de la orilla, el color de la persona se toma de más adentro."""
+    d = cv2.erode(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (px * 2 + 1,) * 2))
+    r = .25
+    ds = cv2.resize(d, None, fx=r, fy=r, interpolation=cv2.INTER_AREA)
+    fs = cv2.resize(f, (ds.shape[1], ds.shape[0]), interpolation=cv2.INTER_AREA)
+    w = ds.astype(np.float32) / 255 + 1e-4
+    num = cv2.GaussianBlur(fs.astype(np.float32) * w[..., None], (0, 0), px * r * 1.6)
+    den = cv2.GaussianBlur(w, (0, 0), px * r * 1.6)[..., None]
+    rel = cv2.resize(np.clip(num / den, 0, 255).astype(np.uint8), (f.shape[1], f.shape[0]), interpolation=cv2.INTER_LINEAR)
+    d = cv2.GaussianBlur(d, (0, 0), px * .5)
+    return _mix(f, cv2.max(f, rel), d)
+
+
+def _cuadros_de(R, src, k):
+    """Cuadro k de una fuente, con memoria de los últimos 4 (pedir k y k+1 no regresa la lectura)."""
+    S = R.source(src)
+    if S.is_img:
+        return S.img
+    m = _C.setdefault(("cuad", S.path), {})
+    k = max(0, min(k, S.n - 1)) if S.n > 0 else max(k, 0)
+    if k not in m:
+        if len(m) >= 4:
+            m.pop(next(iter(m)))
+        m[k] = S.frame((k + .01) / S.sfps).copy()
+    return m[k]
+
+
+def _persona_en(R, src, t, mate_k):
+    """(color, mate) de la persona en el segundo t. Entre dos cuadros de la toma, los dobla con flujo óptico: la cámara
+    lenta sale lisa aunque la toma sea de 24 cuadros."""
+    S = R.source(src)
+    q = max(t, 0) * (S.sfps if not S.is_img else 1)
+    k = int(math.floor(q + 1e-4)); a = q - k
+
+    def par(j):
+        ck = ("pm", S.path, j, str(mate_k))
+        c = _C.setdefault("pmc", {})
+        if ck not in c:
+            if len(c) >= 6:
+                c.pop(next(iter(c)))
+            f = _cuadros_de(R, src, j)
+            mm = _mate_negro(f, **mate_k)
+            c[ck] = (_sin_filo(f, mm), mm)
+        return c[ck]
+    if S.is_img or a < .08 or (S.n > 0 and k >= S.n - 1):
+        return par(k)
+    if a > .92:
+        return par(k + 1)
+    (f0, m0), (f1, m1) = par(k), par(k + 1)
+    h, w = m0.shape
+    e = 480.0 / max(h, w)
+    fk = ("flujo", S.path, k)
+    c = _C.setdefault("flc", {})
+    if fk not in c:
+        if len(c) >= 3:
+            c.pop(next(iter(c)))
+        g = [cv2.resize(cv2.addWeighted(cv2.cvtColor(x, cv2.COLOR_BGR2GRAY), .55, y, .45, 0), None, fx=e, fy=e, interpolation=cv2.INTER_AREA) for x, y in ((f0, m0), (f1, m1))]
+        D = _C.setdefault("dis", cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM))
+        c[fk] = tuple(cv2.resize(D.calc(g[i_], g[1 - i_], None), (w, h), interpolation=cv2.INTER_LINEAR) / e for i_ in (0, 1))
+    ida, vta = c[fk]
+    yy, xx = _C.setdefault(("rej", h, w), np.mgrid[0:h, 0:w].astype(np.float32))
+
+    def va(im, fl, z):
+        return cv2.remap(im, xx - fl[..., 0] * z, yy - fl[..., 1] * z, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    f = cv2.addWeighted(va(f0, ida, a), 1 - a, va(f1, vta, 1 - a), a, 0)
+    m = cv2.addWeighted(va(m0, ida, a), 1 - a, va(m1, vta, 1 - a), a, 0)
+    m = cv2.convertScaleAbs(cv2.subtract(cv2.GaussianBlur(m, (0, 0), 1.6), 84), alpha=255 / 87.0)
+    return f, m
+
+
+def _reloj(fg, i, fps):
+    """Segundo de la toma en el cuadro i: "in" + "speed", o "tiempo": [[cuadro, segundo], …] para frenar y soltar."""
+    if fg.get("tiempo"):
+        k = fg["tiempo"]
+        return float(np.interp(i, [q[0] for q in k], [q[1] for q in k]))
+    return fg.get("in", 0) + i / fps * fg.get("speed", 1.0)
+
+
+def _figuras(R, s, i, W, H):
+    """Junta las personas de s["figuras"] a tamaño del lienzo: (color BGR, mate). Cada una: src, in, speed o tiempo, flip,
+    alto (altura del cuadro de la toma entre la del lienzo; [a, b] = empuje), x, y (dónde cae el punto "ancla" [ax, ay] de la
+    toma), rz, mate {lim, pelo, cierra, limpia}."""
+    col = np.zeros((H, W, 3), np.uint8); ma = np.zeros((H, W), np.uint8)
+    p = min(max(i / max(s["dur"] - 1, 1), 0), 1)
+
+    def v(q):
+        return q[0] + (q[1] - q[0]) * p if isinstance(q, (list, tuple)) else q
+    for fg in s["figuras"]:
+        f, m = _persona_en(R, fg["src"], _reloj(fg, i, R.fps), fg.get("mate", {}))
+        h, w = m.shape
+        e = v(fg.get("alto", 1.0)) * H / h
+        ax, ay = fg.get("ancla", [.5, .5])
+        an = math.radians(v(fg.get("rz", 0)))
+        c_, s_ = math.cos(an) * e, math.sin(an) * e
+        sx = -1 if fg.get("flip") else 1
+        M = np.float32([[c_ * sx, -s_, 0], [s_ * sx, c_, 0]])
+        o = M[:, :2] @ np.float32([ax * w, ay * h])
+        M[:, 2] = [v(fg.get("x", .5)) * W - o[0], v(fg.get("y", .5)) * H - o[1]]
+        itp = cv2.INTER_AREA if e < .7 else cv2.INTER_CUBIC
+        if e < .7:                                        # al reducir mucho, primero se achica: los cinturones no parpadean
+            r = max(e * 1.4, .02)
+            f, m = cv2.resize(f, None, fx=r, fy=r, interpolation=cv2.INTER_AREA), cv2.resize(m, None, fx=r, fy=r, interpolation=cv2.INTER_AREA)
+            M[:, :2] /= r; itp = cv2.INTER_LINEAR
+        fc = cv2.warpAffine(f, M, (W, H), flags=itp)
+        mc = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR)
+        if e > 1.05:                                      # al agrandar, la orilla se vuelve a apretar
+            mc = cv2.convertScaleAbs(cv2.subtract(cv2.GaussianBlur(mc, (0, 0), 1.1 * e), 90), alpha=255 / 75.0)
+        col = _mix(fc, col, mc) if mc.any() else col
+        ma = cv2.max(ma, mc)
+    return col, ma
+
+
+def sa_figuras(R, s, i, k):
+    """Familia A con personas filmadas sobre negro: se recortan y se ponen sobre "fondo": gris 0–255, [arriba, abajo] o
+    {"src", "in", "speed", "camara", "niveles"}. Sobre blanco el traje blanco se funde con el papel y quedan pelo, ojos y
+    cinturón. "tono" [negro, blanco, gamma] de la persona; "invertir", "sacudida", "umbral" y "banda" como en sa_plano.
+    "raya": {"x0","x1","y","marcas"} dibuja una medida (fracción del lienzo)."""
+    W, bh, _ = _tam(R, s)
+    fo = s.get("fondo", 0)
+    if isinstance(fo, dict):
+        sp = {kk: v for kk, v in fo.items() if kk in ("src", "in", "speed", "flip", "fit")}
+        sp["cam"] = fo.get("camara", {"s": [1.0, 1.0]})
+        g = cv2.cvtColor(R.plate(sp, i, s["dur"], 1.0, W, bh), cv2.COLOR_BGR2GRAY)
+        if fo.get("niveles"):
+            key = ("nivf", s.get("_start", 0), fo.get("src"), k)
+            if key not in _C:
+                lo, hi = np.percentile(g[::4, ::4], [fo["niveles"][0] * 100, 100 - fo["niveles"][1] * 100])
+                _C[key] = np.clip((np.arange(256, dtype=np.float32) - lo) / max(hi - lo, 1) * 255, 0, 255).astype(np.uint8)
+            g = cv2.LUT(g, _C[key])
+        g = cv2.convertScaleAbs(g, alpha=fo.get("gain", 1.0))
+    elif isinstance(fo, (list, tuple)):
+        g = np.repeat(np.linspace(fo[0], fo[1], bh).astype(np.uint8)[:, None], W, 1)
+    else:
+        g = np.full((bh, W), int(fo), np.uint8)
+    col, m = _figuras(R, s, i, W, bh)
+    lo, hi, gm = (list(s.get("tono", [8, 150, .85])) + [1.0])[:3]
+    tk = ("tono", lo, hi, gm)
+    if tk not in _C:
+        _C[tk] = np.clip(255 * np.clip((np.arange(256, dtype=np.float32) - lo) / max(hi - lo, 1), 0, 1) ** gm, 0, 255).astype(np.uint8)
+    pg = cv2.LUT(cv2.cvtColor(col, cv2.COLOR_BGR2GRAY), _C[tk])
+    if s.get("silueta"):
+        pg = np.zeros_like(pg)
+    g = cv2.add(cv2.multiply(pg, m, scale=1 / 255), cv2.multiply(g, 255 - m, scale=1 / 255))
+    ry = s.get("raya")
+    if ry:                                                # medida con marcas que se traza en "traza" cuadros
+        q = min((i + 1) / max(ry.get("traza", 6), 1), 1)
+        xa, xb, yy = ry["x0"] * W, (ry["x0"] + (ry["x1"] - ry["x0"]) * q) * W, int(ry["y"] * bh)
+        gr = max(int(round(bh * .0035)), 2); v_ = ry.get("valor", 255)
+        cv2.line(g, (int(xa), yy), (int(xb), yy), v_, gr)
+        n_ = ry.get("marcas", 9)
+        for q_ in range(n_):
+            x_ = (ry["x0"] + (ry["x1"] - ry["x0"]) * q_ / (n_ - 1)) * W
+            if (x_ - xa) * (xb - xa) >= 0 and abs(x_ - xa) <= abs(xb - xa) + 1:
+                l_ = int(bh * (.030 if q_ in (0, n_ - 1) else .014))
+                cv2.line(g, (int(x_), yy - l_), (int(x_), yy + l_), v_, gr)
+    u = {"trama": "difusion", "contraste": 1.0, "pivote": 128, "grano": max(int(round(W / 960.0)), 1), **s.get("umbral", {})}
+    return _fin(R, dict(s, umbral=u), i, g)
 
 
 # ───────────────────── variante «reel» de la silueta roja (DdmKrMEN_b-) ─────────────────────
@@ -805,9 +1146,38 @@ def _silueta_reel(R, s, i, k):
             col, Y = _natural(Y, nat, (k, s.get("src")), sa_figura_reel(W, bh, s["figura"], s["dur"] - 1) if s.get("figura") else None)
         if fijo:
             _C[pk] = (col, Y)
-    # persona: figura por código, máscara en archivo o MediaPipe en vivo
+    sol = s.get("sol")                                                                             # disco detrás de la persona: {x, y, r, luz, filo}
+    if sol and sol.get("src"):                                                                     # filmado sobre negro (la luna): se suma al cielo con su halo
+        xs_, ys_, rs_ = [PE.kf(sol[q], min(i / max(s["dur"] - 1, 1), 1)) if isinstance(sol[q], list) else sol[q] for q in ("x", "y", "r")]
+        lf_ = _cuadros_de(R, sol["src"], int((sol.get("in", 0) + i / R.fps * sol.get("speed", 1.0)) * (24 if R.source(sol["src"]).is_img else R.source(sol["src"]).sfps)))
+        cx_, cy_, cr_ = sol.get("disco", [.5, .5, .18])                                            # dónde está el disco en su toma: x, y (fracción) y radio (del alto)
+        e_ = rs_ * min(W, bh) / (cr_ * lf_.shape[0])
+        M_ = np.float32([[e_, 0, xs_ * W - cx_ * lf_.shape[1] * e_], [0, e_, ys_ * bh - cy_ * lf_.shape[0] * e_]])
+        lu = cv2.cvtColor(cv2.warpAffine(lf_, M_, (W, bh), flags=cv2.INTER_AREA if e_ < 1 else cv2.INTER_CUBIC), cv2.COLOR_BGR2GRAY)
+        lu = cv2.convertScaleAbs(lu, alpha=sol.get("luz", 1.0))
+        tl = cv2.multiply(cv2.merge([lu, lu, lu]), np.full_like(col, PE.hex2bgr(sol.get("color", "#fbf4e6"))), scale=1 / 255)
+        col = cv2.bitwise_not(cv2.multiply(cv2.bitwise_not(col), cv2.bitwise_not(tl), scale=1 / 255))
+        Y = cv2.bitwise_not(cv2.multiply(cv2.bitwise_not(Y), cv2.bitwise_not(lu), scale=1 / 255))
+    elif sol:
+        xs_, ys_, rs_ = [PE.kf(sol[q], min(i / max(s["dur"] - 1, 1), 1)) if isinstance(sol[q], list) else sol[q] for q in ("x", "y", "r")]
+        ds = np.zeros((bh, W), np.uint8)
+        cv2.circle(ds, (int(xs_ * W * 8), int(ys_ * bh * 8)), int(rs_ * min(W, bh) * 8), 255, -1, cv2.LINE_AA, 3)
+        ds = cv2.GaussianBlur(ds, (0, 0), sol.get("filo", 1.2) * bh / 1080.0)
+        tex = cv2.addWeighted(Y, sol.get("nubes", .22), np.full_like(Y, 255), 1 - sol.get("nubes", .22), 0)     # las nubes lo cruzan apenas
+        Yd = cv2.add(cv2.multiply(tex, ds, scale=1 / 255), cv2.multiply(Y, 255 - ds, scale=1 / 255))
+        ccol = np.full_like(col, PE.hex2bgr(sol.get("color", "#f3efe6")))
+        col = _mix(cv2.addWeighted(ccol, 1 - sol.get("nubes", .22), col, sol.get("nubes", .22), 0), col, ds)
+        Y = Yd
+    # persona: filmada sobre negro, figura por código, máscara en archivo o MediaPipe en vivo
     fg = s.get("figura")
-    if fg:
+    pleno = None
+    if s.get("figuras"):
+        pleno, m = _figuras(R, s, i, W, bh)
+        pc = {"gain": .34, "tinte": "#7f93b4", "mezcla": .45, "sube": 3, **s.get("persona", {})} if s.get("persona") is not False else {"gain": 1.0, "mezcla": 0, "sube": 0, "tinte": "#ffffff"}
+        pg = cv2.cvtColor(cv2.cvtColor(pleno, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+        pt = cv2.addWeighted(pleno, 1 - pc["mezcla"], cv2.multiply(pg, np.full_like(pg, PE.hex2bgr(pc["tinte"])), scale=1.7 / 255), pc["mezcla"], 0)
+        col = _mix(cv2.convertScaleAbs(pt, alpha=pc["gain"], beta=pc["sube"]), col, m)              # natural: a contraluz, con el color del cielo
+    elif fg:
         m = sa_figura_reel(W, bh, fg, i)
         col = _mix(_cuerpo_natural(W, bh, fg.get("seed", 7)), col, m)
     elif s.get("matte"):
@@ -830,9 +1200,11 @@ def _silueta_reel(R, s, i, k):
             return col if gain == 1.0 else cv2.convertScaleAbs(col, alpha=gain)
         if nombre == "claro":                                                                      # persona recortada sobre blanco
             c = cfg["claro"]
-            pg = cv2.cvtColor(cv2.cvtColor(col, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
-            pp = cv2.addWeighted(col, 1 - c.get("desat", .6), pg, c.get("desat", .6), 0)
-            return _mix(cv2.convertScaleAbs(pp, alpha=c.get("gain", 3.2), beta=c.get("sube", 4)), np.full_like(col, PE.hex2bgr(c.get("fondo", "#fcfcfc"))), m)
+            bs = col if pleno is None else pleno
+            pg = cv2.cvtColor(cv2.cvtColor(bs, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+            pp = cv2.addWeighted(bs, 1 - c.get("desat", .6), pg, c.get("desat", .6), 0)
+            return _mix(cv2.convertScaleAbs(pp, alpha=c.get("gain", 3.2) if pleno is None else c.get("gain_pleno", 1.25), beta=c.get("sube", 4)),
+                        np.full_like(col, PE.hex2bgr(c.get("fondo", "#fcfcfc"))), m)
         if nombre == "negativo":
             return _negativo(col, cfg["negativo"])
         rj = _rojo_reel(Y, W, bh, cfg, gain)                                                       # "silueta"
@@ -869,6 +1241,11 @@ def _silueta_reel(R, s, i, k):
                 out[ya:ya + g, xa:xb] = cfl
             else:
                 out[yb - g:yb, xa:xb] = cfl
+    su = s.get("suelo")                                                                            # loma negra donde pisan, igual en todos los acabados: {y, curva}
+    if su:
+        out = out.copy()
+        xx = np.linspace(-1, 1, 120); yy = (su["y"] + su.get("curva", .03) * xx ** 2) * bh
+        cv2.fillPoly(out, [np.int32(np.concatenate([np.stack([(xx + 1) / 2 * W, yy], 1), [[W, bh], [0, bh]]]))], (0, 0, 0), cv2.LINE_AA)
     if bh == R.H:
         return out
     f = np.zeros((R.H, R.W, 3), np.uint8)
@@ -898,8 +1275,22 @@ def sa_texto(frame, g, lf, W, H, seed, R):
     PE.blit(frame, rgba, cx, cy, 1.0, sc)
 
 
+def sa_reloj(frame, g, lf, W, H, seed, R):
+    """Reloj de 7 segmentos en el lugar del subtítulo. cuenta [de, a] en centésimas durante "corre" cuadros; después se queda.
+    size (fracción del alto), x, y, color."""
+    a, b = g.get("cuenta", [0, 50])
+    txt = _hora(a + (b - a) * min(lf / max(g.get("corre", g.get("dur", 25)) - 1, 1), 1))
+    h = g.get("size", .045) * H
+    dw = h * .50
+    lar = int(dw * 1.46 * sum(c != ":" for c in txt) + dw * .52 * txt.count(":"))
+    m = np.zeros((int(h * 1.5), lar + int(h)), np.uint8)
+    _cifras(m, txt, h * .3, h * .25, dw, h)
+    col = PE.hex2bgr(g.get("color", "#ffffff"))
+    PE.blit(frame, cv2.merge([np.full_like(m, c) for c in col] + [m]), g.get("x", .5) * W, g.get("y", .5) * H, 1.0)
+
+
 SHOTS = {"sa_plano": sa_plano, "sa_blanco": sa_blanco, "sa_figura": sa_figura, "sa_contador": sa_contador, "sa_letreros": sa_letreros,
-         "sa_espiral": sa_espiral, "sa_ojo": sa_ojo, "sa_esfera": sa_esfera, "sa_silueta_roja": sa_silueta_roja, "sa_silueta_reel": sa_silueta_reel}
-GFX = {"sa_texto": sa_texto}
+         "sa_espiral": sa_espiral, "sa_ojo": sa_ojo, "sa_esfera": sa_esfera, "sa_silueta_roja": sa_silueta_roja, "sa_silueta_reel": sa_silueta_reel, "sa_figuras": sa_figuras}
+GFX = {"sa_texto": sa_texto, "sa_reloj": sa_reloj}
 TRANS = {}
 POST = {}

@@ -261,14 +261,15 @@ def _toma(R, b, i, W, H):
     return f
 
 
-def _negativo(f, k, sat=1.0):
+def _negativo(f, k, sat=1.0, piso=0.0):
     """Relleno de letra: el negativo del fondo, con contraste y color subidos para que la palabra se lea de lejos.
-    k = 1 (negativo simple) a 2.2 (muy marcado). sat < 1 apaga el color: úsalo cuando el fondo tiene muchos tonos."""
+    k = 1 (negativo simple) a 2.2 (muy marcado). sat < 1 apaga el color: úsalo cuando el fondo tiene muchos tonos.
+    piso (0-1): lo más oscura que puede quedar la letra cuando detrás hay una luz fuerte."""
     g = cv2.bitwise_not(f).astype(np.float32) / 255
     l = g.max(2, keepdims=True)
     c = np.clip(g * (1 / np.clip(l, .25, 1)) ** (.55 * k), 0, 1)          # luz hacia arriba sin perder el tono
     m = c.mean(2, keepdims=True)
-    return (np.clip(m + (c - m) * (1 + .35 * k) * sat, 0, 1) * 255).astype(np.uint8)
+    return ((piso + (1 - piso) * np.clip(m + (c - m) * (1 + .35 * k) * sat, 0, 1)) * 255).astype(np.uint8)
 
 
 def _bg(R, b, i, W, H):
@@ -331,18 +332,65 @@ def _fill(R, spec, i, W, H):
 
 
 # ----------------------------------------------------------------------------- silueta (mate de video)
+def _clave(src, c):
+    """Mate sacado de la propia toma, sin recortar nada antes: sirve cuando la persona se filmó a contraluz.
+    c: canal ('y' luz, 'r', 'g', 'b'), corte (0-255: por debajo es persona), gana (dureza del borde),
+    llena (tapa huecos: destellos del lente sobre la cabeza), quita [[x0, y0, x1, y1], …] zonas que no son la persona."""
+    ch = {"b": 0, "g": 1, "r": 2}.get(c.get("canal", "y"))
+    g = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY) if ch is None else src[..., ch]
+    if c.get("suave", 1.6):
+        g = cv2.GaussianBlur(g, (0, 0), c.get("suave", 1.6))
+    m = cv2.LUT(g, np.clip((c.get("corte", 60) - np.arange(256)) * float(c.get("gana", 8)), 0, 255).astype(np.uint8))
+    h, w = m.shape
+    for x0, y0, x1, y1 in c.get("quita", []):
+        m[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)] = 0
+    if c.get("llena"):
+        cs = cv2.findContours(cv2.threshold(m, 128, 255, cv2.THRESH_BINARY)[1], cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[-2]
+        if cs:                                 # solo la mancha más grande, rellena
+            dentro = np.zeros_like(m); cv2.drawContours(dentro, [max(cs, key=cv2.contourArea)], -1, 255, -1)
+            cerca = cv2.dilate(dentro, np.ones((7, 7), np.uint8))
+            m = cv2.bitwise_and(cv2.max(m, cv2.erode(dentro, np.ones((5, 5), np.uint8))), cerca)
+    return m
+
+
+def _sigue(m, lado, ancho=.35):
+    """La persona llega cortada a la orilla de su toma: su espalda sigue bajando con la misma pendiente, para poder recorrerla
+    hacia el centro sin que se vea el corte recto. Devuelve el mate ensanchado por `lado` ('der' o 'izq')."""
+    if lado == "izq":
+        return cv2.flip(_sigue(cv2.flip(m, 1), "der", ancho), 1)
+    h, w = m.shape
+    ys = [int(np.argmax(m[:, c] > 128)) if (m[:, c] > 128).any() else h for c in (w - 90, w - 45, w - 3)]
+    ex = int(w * ancho); out = np.zeros((h, w + ex), np.uint8); out[:, :w] = m
+    if ys[-1] >= h:
+        return out
+    pend = min(max((ys[2] - ys[0]) / 87.0, .3), 1.6)
+    j = np.arange(0, ex, 6, np.float32); y = ys[2] + pend * j + .0011 * j * j
+    pts = np.int32([[w - 14, h], [w - 14, ys[2] - pend * 11 + 3]] + [[w - 3 + a, min(b, h)] for a, b in zip(j, y)] + [[w + ex, h]])
+    capa = np.zeros_like(out); cv2.fillPoly(capa, [pts], 255, cv2.LINE_AA)
+    out = cv2.max(out, capa)
+    a = slice(w - 90, w + 90)                  # la junta se cierra para que no quede una muesca
+    out[:, a] = cv2.morphologyEx(out[:, a], cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (75, 75)))
+    return out
+
+
 def _sil(R, sp, i, W, H):
     """Máscara de la silueta a partir de un mate gris (video). sp: {matte, in, speed, h (alto de la fuente en fracción), x, y_bottom, flip, rise:[a,b]}."""
     src = R.source(sp["matte"]).frame(sp.get("in", 0) + i / R.fps * sp.get("speed", 1.0))
-    g = src[..., 1] if src.ndim == 3 else src
+    g = _clave(src, sp["clave"]) if sp.get("clave") else src[..., 1] if src.ndim == 3 else src
+    gw, antes = g.shape[1], 0                  # ancho de la toma original: el ancla se mide ahí
+    if sp.get("sigue"):
+        g = _sigue(g, sp["sigue"]); antes = g.shape[1] - gw if sp["sigue"] == "izq" else 0
     if sp.get("flip"):
         g = cv2.flip(g, 1)
     if sp.get("fino"):                         # mate ya limpio (PNG con pelo): cámara propia, sin endurecer el borde
         p = i / max(sp.get("dur", _AHORA["n"]) - 1.0, 1)
         s = _val(sp.get("h", .8), p) * _S(W, H) / g.shape[0]
         ax, ay = sp.get("ancla", [.5, 1.0])    # punto del mate que se queda quieto en (x, y_bottom)
-        M = cv2.getRotationMatrix2D((g.shape[1] * ax, g.shape[0] * ay), _val(sp.get("rz", 0), p) + sp.get("vaiven", .4) * math.sin(i * .17), s)
-        M[0, 2] += _val(sp.get("x", .5), p) * W - g.shape[1] * ax
+        px = gw * ax + antes                   # (con flip, el ancla se da sobre la toma ya volteada)
+        if sp.get("flip") and sp.get("sigue"):
+            px = gw * ax + (g.shape[1] - gw - antes)
+        M = cv2.getRotationMatrix2D((px, g.shape[0] * ay), _val(sp.get("rz", 0), p) + sp.get("vaiven", .4) * math.sin(i * .17), s)
+        M[0, 2] += _val(sp.get("x", .5), p) * W - px
         M[1, 2] += _val(sp.get("y_bottom", 1.0), p) * H - g.shape[0] * ay
         return cv2.warpAffine(g, M, (W, H), flags=cv2.INTER_AREA if s < .7 else cv2.INTER_LINEAR)
     hh = sp.get("h", .8) * _S(W, H); s = hh / g.shape[0]
@@ -435,8 +483,12 @@ def _fig(pose, hpx, rot=0.0):
 
 def _mate_fig(g, i, W, H):
     """Mate propio girado y a tamaño: h (alto en fracción), rot, spin (grados por cuadro), flip, crece (por cuadro)."""
-    src = _AHORA["R"].source(g["mate"]).frame(0)
-    a = src[..., 1] if src.ndim == 3 else src
+    R = _AHORA["R"]
+    src = R.source(g["mate"]).frame(g.get("in", 0) + (i / R.fps * g.get("speed", 1.0) if "in" in g else 0))
+    if g.get("caja"):                          # [x0, y0, x1, y1]: solo esa parte de la toma
+        x0, y0, x1, y1 = g["caja"]; sh, sw = src.shape[:2]
+        src = src[int(y0 * sh):int(y1 * sh), int(x0 * sw):int(x1 * sw)]
+    a = _clave(src, g["clave"]) if g.get("clave") else src[..., 1] if src.ndim == 3 else src
     k = g.get("h", .3) * _S(W, H) / a.shape[0] * (1 + g.get("crece", 0) * i)
     if g.get("flip"):
         a = cv2.flip(a, 1)
@@ -595,6 +647,8 @@ def _deco_mask(d, i, W, H):
 def _deco(R, f, d, i, W, H):
     if d["type"] == "bokeh":
         return _bokeh(f, d, i, W, H)
+    if d["type"] == "luz":                     # otra toma sobre negro que se suma: chispas, brasas, polvo
+        return cv2.add(f, cv2.convertScaleAbs(_toma(R, d, i, W, H), alpha=d.get("alpha", 1.0)))
     m = _deco_mask(d, i, W, H)
     if d.get("blur"):
         m = cv2.GaussianBlur(m, (0, 0), d["blur"])
@@ -717,6 +771,10 @@ def sx_palabra(R, s, i, k):
     for d in s.get("deco_back", []):
         f = _deco(R, f, d, i, W, H)
     wm = _word_mask(s, i, W, H)
+    if wm is not None and s.get("contraluz"):  # lo oscuro de la toma (persona a contraluz, postes) queda DELANTE de la letra
+        g = cv2.GaussianBlur(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (0, 0), max(H, W) / 1500.0)
+        c = float(s["contraluz"]) if not isinstance(s["contraluz"], bool) else 46.0
+        wm = cv2.multiply(wm, cv2.LUT(g, np.clip((np.arange(256) - c * .55) * 255 / (c * .45), 0, 255).astype(np.uint8)), scale=1 / 255)
     lb = s.get("label")
 
     def put_word(f):
@@ -725,7 +783,10 @@ def sx_palabra(R, s, i, k):
         if s.get("fg_glow"):
             f = _glow(f, wm, PE.hex2bgr(s["fg_glow"]), 30, .8)
         if s.get("fg_neg"):                    # letras = negativo del fondo, reforzado
-            return _over(f, _negativo(cv2.GaussianBlur(f, (0, 0), s.get("neg_blur", 1.2)), float(s["fg_neg"]), s.get("neg_sat", 1.0)), wm)
+            neg = _negativo(cv2.GaussianBlur(f, (0, 0), s.get("neg_blur", 1.2)), float(s["fg_neg"]), s.get("neg_sat", 1.0), s.get("neg_piso", 0.0))
+            if s.get("neg_tono"):              # con neg_sat 0: letra hueso que se oscurece donde el fondo brilla
+                neg = cv2.multiply(neg, np.full_like(neg, PE.hex2bgr(s["neg_tono"])), scale=1 / 255)
+            return _over(f, neg, wm)
         if s.get("fg_diff"):
             return cv2.absdiff(f, cv2.merge([wm, wm, wm]))
         src = _fill(R, s.get("fg", "#ffffff"), i, W, H)
@@ -757,6 +818,9 @@ def sx_palabra(R, s, i, k):
             b = int(W * s["bars"]); f[:, :b] = 0; f[:, W - b:] = 0
     if s.get("inv_all") or i in s.get("inv", []):
         f = cv2.bitwise_not(f)
+        if s.get("inv_sat") is not None:       # 0 = destello en negativo sin color (tinta sobre hueso)
+            g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+            f = cv2.addWeighted(f, s["inv_sat"], cv2.merge([cv2.convertScaleAbs(g, alpha=.95), g, g]), 1 - s["inv_sat"], 0)
     return f
 
 
@@ -1072,9 +1136,9 @@ def sx_frase(frame, g, lf, W, H, seed, R):
             m = mm if mm.shape[1] > m.shape[1] or n == 0 else m
     wp = g.get("wipe", 4)
     if wp and lf < wp:
-        x = int(W * .5 - m.shape[1] / 2 + m.shape[1] * (lf + 1) / wp); lay[:, x:] = 0
-    sh = cv2.GaussianBlur(lay, (0, 0), 3)
-    frame[:] = _over(frame, (0, 0, 0), cv2.convertScaleAbs(sh, alpha=.5))
+        x = int(W * (g.get("x", .5) if _nat(W, H) else .5) - m.shape[1] / 2 + m.shape[1] * (lf + 1) / wp); lay[:, x:] = 0
+    sh = cv2.GaussianBlur(lay, (0, 0), g.get("sombra_r", 3))        # sombra: la frase se separa de un fondo con detalle
+    frame[:] = _over(frame, (0, 0, 0), cv2.convertScaleAbs(sh, alpha=g.get("sombra", .5)))
     frame[:] = _over(frame, PE.hex2bgr(g.get("color", "#f0c81e")), lay)
 
 

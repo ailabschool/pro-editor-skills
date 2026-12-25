@@ -1,185 +1,387 @@
 {
+ "_nota": "Un taller de reparación con ocho objetos reales (Cleveland Museum of Art, CC0, vienen recortados en objetos/). Primero uno solo, luego cada cosa con lo que le falta, una ráfaga y todo junto.",
  "salida": {
   "ancho": 1080,
   "alto": 1920,
-  "fps": 30,
-  "duracion": 13.5,
+  "fps": 24,
+  "duracion": 18.9,
+  "crf": 17,
   "video_mudo": "video_mudo.mp4"
  },
  "ritmo": {
-  "bpm": 96,
-  "desfase": 0.0,
-  "stopmotion": true,
-  "fps_animacion": 12,
-  "hervor_px": 1.2
+  "bpm": 100,
+  "desfase": 0,
+  "stopmotion": false,
+  "hervor_px": 0
  },
  "fondo": {
-  "color": "#B7C4AE",
-  "textura": "papel",
-  "ruido": 0.02,
-  "vineta": 0.1
+  "color": "#22332A",
+  "textura": "tela",
+  "ruido": 0.018,
+  "vineta": 0.3,
+  "luz_lateral": 0.22
  },
  "luz": {
-  "angulo": 120,
-  "distancia": 0.01,
-  "blur": 0.01,
-  "opacidad": 0.42,
-  "contacto": 0.5,
-  "tono": 0.3
+  "angulo": 52,
+  "distancia": 0.011,
+  "blur": 0.013,
+  "opacidad": 0.62,
+  "contacto": 0.6,
+  "blur_contacto": 0.0028,
+  "tono": 0.1
  },
  "objetos": {
-  "taza": "objetos_demo/taza.png",
-  "limon": "objetos_demo/limon.png",
-  "galleta": "objetos_demo/galleta.png",
-  "hoja": "objetos_demo/hoja.png",
-  "lata": "objetos_demo/lata.png",
-  "miel": "objetos_demo/miel.png",
-  "bolsita": "objetos_demo/bolsita.png",
-  "cuchara": "objetos_demo/cuchara.png"
+  "plato": "objetos/plato.webp",
+  "reloj": "objetos/reloj.webp",
+  "tijeras": "objetos/tijeras.webp",
+  "cuchara": "objetos/cuchara.webp",
+  "tenedor": "objetos/tenedor.webp",
+  "broche": "objetos/broche.webp",
+  "brujula": "objetos/brujula.webp",
+  "pulsera": "objetos/pulsera.webp"
  },
  "escenas": [
   {
-   "nombre": "acumular",
+   "nombre": "el plato",
    "inicio": 0,
-   "fin": "b10",
-   "modo": "acumular",
+   "fin": "b5",
+   "empuje": [
+    1,
+    1.02
+   ],
    "objetos": [
     {
-     "id": "taza",
-     "x": 0.63,
-     "y": 0.26,
-     "ancho": 0.55,
-     "rot": -8,
-     "entra": "b4",
-     "entrada": "pop"
-    },
-    {
-     "id": "limon",
-     "x": 0.22,
-     "y": 0.39,
-     "ancho": 0.3,
+     "id": "plato",
+     "x": 0.5,
+     "y": 0.42,
+     "ancho": 0.74,
      "rot": 0,
+     "entra": 0,
+     "giro": 1.0,
+     "horizontal": {
+      "x": 0.36,
+      "y": 0.5,
+      "ancho": 0.74
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "reloj",
+   "inicio": "b5",
+   "fin": "b8",
+   "objetos": [
+    {
+     "id": "reloj",
+     "x": 0.5,
+     "y": 0.42,
+     "ancho": 0.6,
+     "rot": -14,
      "entra": "b5",
-     "entrada": "deslizar",
-     "desde": "izquierda"
-    },
+     "entrada": "caer",
+     "dur_entrada": 0.42,
+     "giro": 1.4,
+     "horizontal": {
+      "x": 0.36,
+      "y": 0.5,
+      "ancho": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "tijeras",
+   "inicio": "b8",
+   "fin": "b11",
+   "objetos": [
     {
-     "id": "galleta",
-     "x": 0.72,
-     "y": 0.69,
+     "id": "tijeras",
+     "x": 0.5,
+     "y": 0.38,
+     "ancho": 0.155,
+     "rot": 24,
+     "entra": "b8",
+     "entrada": "caer",
+     "dur_entrada": 0.42,
+     "giro": 1.4,
+     "horizontal": {
+      "x": 0.36,
+      "y": 0.5,
+      "ancho": 0.155
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "brujula",
+   "inicio": "b11",
+   "fin": "b14",
+   "objetos": [
+    {
+     "id": "brujula",
+     "x": 0.5,
+     "y": 0.42,
+     "ancho": 0.62,
+     "rot": 8,
+     "entra": "b11",
+     "entrada": "caer",
+     "dur_entrada": 0.42,
+     "giro": 1.4,
+     "horizontal": {
+      "x": 0.36,
+      "y": 0.5,
+      "ancho": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "broche",
+   "inicio": "b14",
+   "fin": "b17",
+   "objetos": [
+    {
+     "id": "broche",
+     "x": 0.5,
+     "y": 0.42,
+     "ancho": 0.66,
+     "rot": -8,
+     "entra": "b14",
+     "entrada": "caer",
+     "dur_entrada": 0.42,
+     "giro": 1.4,
+     "horizontal": {
+      "x": 0.36,
+      "y": 0.5,
+      "ancho": 0.66
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "rafaga",
+   "inicio": "b17",
+   "fin": "b18",
+   "objetos": [
+    {
+     "id": "cuchara",
+     "x": 0.5,
+     "y": 0.48,
+     "ancho": 0.2,
+     "rot": -32,
+     "entra": "b17",
+     "giro": 2,
+     "horizontal": {
+      "x": 0.5,
+      "y": 0.5,
+      "ancho": 0.36,
+      "rot": -62,
+      "alto_max": 0.98
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "rafaga",
+   "inicio": "b18",
+   "fin": "b19",
+   "objetos": [
+    {
+     "id": "pulsera",
+     "x": 0.5,
+     "y": 0.48,
+     "ancho": 0.8,
+     "rot": 0,
+     "entra": "b18",
+     "giro": 2,
+     "horizontal": {
+      "x": 0.5,
+      "y": 0.5,
+      "ancho": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "rafaga",
+   "inicio": "b19",
+   "fin": "b20",
+   "objetos": [
+    {
+     "id": "tenedor",
+     "x": 0.5,
+     "y": 0.48,
+     "ancho": 0.21,
+     "rot": 28,
+     "entra": "b19",
+     "giro": 2,
+     "horizontal": {
+      "x": 0.5,
+      "y": 0.5,
+      "ancho": 0.4,
+      "rot": 62,
+      "alto_max": 0.98
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "rafaga",
+   "inicio": "b20",
+   "fin": "b21",
+   "objetos": [
+    {
+     "id": "reloj",
+     "x": 0.5,
+     "y": 0.48,
+     "ancho": 0.98,
+     "rot": 38,
+     "entra": "b20",
+     "giro": 2,
+     "horizontal": {
+      "x": 0.5,
+      "y": 0.5,
+      "ancho": 0.98
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "todo junto",
+   "inicio": "b21",
+   "fin": 18.9,
+   "empuje": [
+    1,
+    1.025
+   ],
+   "objetos": [
+    {
+     "id": "reloj",
+     "x": 0.26,
+     "y": 0.165,
      "ancho": 0.32,
-     "rot": 12,
-     "entra": "b6",
-     "entrada": "caer"
+     "rot": -12,
+     "entra": "b21.0",
+     "entrada": "caer",
+     "dur_entrada": 0.34,
+     "horizontal": {
+      "x": 0.125,
+      "y": 0.27,
+      "ancho": 0.31,
+      "rot": -12
+     }
     },
     {
-     "id": "hoja",
-     "x": 0.28,
-     "y": 0.75,
-     "ancho": 0.17,
-     "rot": 35,
-     "entra": "b7",
-     "entrada": "pop"
+     "id": "plato",
+     "x": 0.75,
+     "y": 0.165,
+     "ancho": 0.4,
+     "rot": 20,
+     "entra": "b21.5",
+     "entrada": "caer",
+     "dur_entrada": 0.34,
+     "horizontal": {
+      "x": 0.86,
+      "y": 0.25,
+      "ancho": 0.42,
+      "rot": 20
+     }
+    },
+    {
+     "id": "pulsera",
+     "x": 0.565,
+     "y": 0.845,
+     "ancho": 0.2,
+     "rot": 0,
+     "entra": "b22.0",
+     "entrada": "caer",
+     "dur_entrada": 0.34,
+     "horizontal": {
+      "x": 0.32,
+      "y": 0.81,
+      "ancho": 0.24,
+      "rot": 0
+     }
+    },
+    {
+     "id": "tijeras",
+     "x": 0.7,
+     "y": 0.385,
+     "ancho": 0.062,
+     "rot": 62,
+     "entra": "b22.5",
+     "entrada": "caer",
+     "dur_entrada": 0.34,
+     "horizontal": {
+      "x": 0.845,
+      "y": 0.775,
+      "ancho": 0.07,
+      "rot": 66
+     }
+    },
+    {
+     "id": "broche",
+     "x": 0.245,
+     "y": 0.385,
+     "ancho": 0.29,
+     "rot": 6,
+     "entra": "b23.0",
+     "entrada": "caer",
+     "dur_entrada": 0.34,
+     "horizontal": {
+      "x": 0.3,
+      "y": 0.19,
+      "ancho": 0.27,
+      "rot": 6
+     }
+    },
+    {
+     "id": "brujula",
+     "x": 0.245,
+     "y": 0.85,
+     "ancho": 0.33,
+     "rot": -8,
+     "entra": "b23.5",
+     "entrada": "caer",
+     "dur_entrada": 0.34,
+     "horizontal": {
+      "x": 0.125,
+      "y": 0.76,
+      "ancho": 0.36,
+      "rot": -8
+     }
     },
     {
      "id": "cuchara",
-     "x": 0.9,
-     "y": 0.45,
-     "ancho": 0.06,
-     "rot": 14,
-     "entra": "b8",
-     "entrada": "deslizar",
-     "desde": "derecha",
-     "z": -1
-    }
-   ]
-  },
-  {
-   "nombre": "uno por tiempo",
-   "inicio": "b10",
-   "fin": "b19",
-   "modo": "uno_por_tiempo",
-   "paso": "b1",
-   "y_objeto": 0.47,
-   "fondo": {
-    "color": "#C2683F",
-    "textura": "papel",
-    "ruido": 0.02,
-    "vineta": 0.14
-   },
-   "transicion": {
-    "tipo": "mosaico",
-    "dur": 0.8,
-    "columnas": 8,
-    "semilla": 5,
-    "sesgo": [
-     0.7,
-     -0.5
-    ],
-    "reticula_alfa": 0.25
-   },
-   "secuencia": [
-    {
-     "id": "lata",
-     "ancho": 0.5,
-     "tiempos": 2
+     "x": 0.765,
+     "y": 0.845,
+     "ancho": 0.07,
+     "rot": 12,
+     "entra": "b24.0",
+     "entrada": "caer",
+     "dur_entrada": 0.34,
+     "horizontal": {
+      "x": 0.69,
+      "y": 0.8,
+      "ancho": 0.062,
+      "rot": 14
+     }
     },
     {
-     "id": "bolsita",
-     "ancho": 0.3,
-     "rot": -6
-    },
-    {
-     "id": "miel",
-     "ancho": 0.42
-    },
-    {
-     "id": "taza",
-     "ancho": 0.56,
-     "rot": 10
-    },
-    {
-     "id": "galleta",
-     "ancho": 0.36
-    },
-    {
-     "id": "limon",
-     "ancho": 0.34
-    },
-    {
-     "id": "lata",
-     "ancho": 0.5,
-     "rot": 8,
-     "tiempos": 2
-    }
-   ]
-  },
-  {
-   "nombre": "tarjeta final",
-   "inicio": "b19",
-   "fin": 13.5,
-   "modo": "tarjeta",
-   "fondo": {
-    "color": "#C2683F",
-    "textura": "papel",
-    "ruido": 0.02,
-    "vineta": 0.14
-   },
-   "textos": [
-    {
-     "texto": "té de hojas enteras",
-     "y": 0.46,
-     "tam": 0.05,
-     "color": "#FFF6EA"
-    },
-    {
-     "texto": "PEDIDOS EN EL PERFIL",
-     "y": 0.53,
-     "tam": 0.018,
-     "fuente": "Oswald.ttf",
-     "tracking": 0.2,
-     "color": "#FFF6EA",
-     "sombra": 0
+     "id": "tenedor",
+     "x": 0.905,
+     "y": 0.845,
+     "ancho": 0.075,
+     "rot": -6,
+     "entra": "b24.5",
+     "entrada": "caer",
+     "dur_entrada": 0.34,
+     "horizontal": {
+      "x": 0.695,
+      "y": 0.225,
+      "ancho": 0.06,
+      "rot": -7
+     }
     }
    ]
   }
@@ -188,62 +390,129 @@
   {
    "inicio": 0,
    "fin": "b2",
-   "texto": "no estaba cansada",
-   "y": 0.5,
-   "tam": 0.038,
-   "color": "#26301F",
-   "sombra": 0
+   "texto": "no está roto.",
+   "y": 0.735,
+   "horizontal": {
+    "x": 0.63,
+    "y": 0.5,
+    "alinear": "izquierda"
+   },
+   "fuente": "InstrumentSerif-Regular.ttf",
+   "tam": 0.05,
+   "color": "#EDE3CF",
+   "sombra": 0,
+   "fundido": 0
   },
   {
    "inicio": "b2",
-   "fin": "b4",
-   "texto": "solo me faltaba",
-   "y": 0.5,
-   "tam": 0.038,
-   "color": "#26301F",
-   "sombra": 0
-  },
-  {
-   "inicio": "b4",
    "fin": "b5",
-   "texto": "una taza",
-   "y": 0.5,
-   "tam": 0.038,
-   "color": "#26301F",
-   "sombra": 0
+   "texto": "le falta un pedazo\nde historia.",
+   "y": 0.735,
+   "horizontal": {
+    "x": 0.63,
+    "y": 0.5,
+    "alinear": "izquierda"
+   },
+   "fuente": "InstrumentSerif-Regular.ttf",
+   "tam": 0.05,
+   "color": "#EDE3CF",
+   "sombra": 0,
+   "fundido": 0
   },
   {
-   "inicio": "b5",
-   "fin": "b6",
-   "texto": "un limón",
-   "y": 0.5,
-   "tam": 0.038,
-   "color": "#26301F",
-   "sombra": 0
+   "inicio": "b5.5",
+   "fin": "b8",
+   "texto": "al reloj,\ncuerda.",
+   "y": 0.735,
+   "horizontal": {
+    "x": 0.63,
+    "y": 0.5,
+    "alinear": "izquierda"
+   },
+   "fuente": "InstrumentSerif-Regular.ttf",
+   "tam": 0.05,
+   "color": "#EDE3CF",
+   "sombra": 0,
+   "fundido": 0
   },
   {
-   "inicio": "b6",
-   "fin": "b7",
-   "texto": "algo dulce",
-   "y": 0.5,
-   "tam": 0.038,
-   "color": "#26301F",
-   "sombra": 0
+   "inicio": "b8.5",
+   "fin": "b11",
+   "texto": "a las tijeras,\nfilo.",
+   "y": 0.735,
+   "horizontal": {
+    "x": 0.63,
+    "y": 0.5,
+    "alinear": "izquierda"
+   },
+   "fuente": "InstrumentSerif-Regular.ttf",
+   "tam": 0.05,
+   "color": "#EDE3CF",
+   "sombra": 0,
+   "fundido": 0
   },
   {
-   "inicio": "b7",
-   "fin": "b10",
-   "texto": "y una pausa",
-   "y": 0.5,
-   "tam": 0.038,
-   "color": "#26301F",
-   "sombra": 0
+   "inicio": "b11.5",
+   "fin": "b14",
+   "texto": "a la brújula,\nnorte.",
+   "y": 0.735,
+   "horizontal": {
+    "x": 0.63,
+    "y": 0.5,
+    "alinear": "izquierda"
+   },
+   "fuente": "InstrumentSerif-Regular.ttf",
+   "tam": 0.05,
+   "color": "#EDE3CF",
+   "sombra": 0,
+   "fundido": 0
+  },
+  {
+   "inicio": "b14.5",
+   "fin": "b17",
+   "texto": "al broche,\nuna fiesta.",
+   "y": 0.735,
+   "horizontal": {
+    "x": 0.63,
+    "y": 0.5,
+    "alinear": "izquierda"
+   },
+   "fuente": "InstrumentSerif-Regular.ttf",
+   "tam": 0.05,
+   "color": "#EDE3CF",
+   "sombra": 0,
+   "fundido": 0
+  },
+  {
+   "inicio": "b25.5",
+   "fin": 18.9,
+   "texto": "lo que se arregla\nse vuelve a estrenar.",
+   "y": 0.57,
+   "fuente": "InstrumentSerif-Regular.ttf",
+   "tam": 0.05,
+   "color": "#EDE3CF",
+   "sombra": 0,
+   "fundido": 0.25,
+   "horizontal": {
+    "x": 0.5,
+    "y": 0.47
+   }
+  },
+  {
+   "inicio": "b26.5",
+   "fin": 18.9,
+   "texto": "TALLER REMEDIO",
+   "y": 0.665,
+   "tam": 0.02,
+   "fuente": "Oswald.ttf",
+   "tracking": 0.34,
+   "color": "#C9A46A",
+   "sombra": 0,
+   "fundido": 0.25,
+   "horizontal": {
+    "x": 0.5,
+    "y": 0.655
+   }
   }
- ],
- "logo": {
-  "png": "objetos_demo/logo.png",
-  "ancho": 0.22,
-  "y": 0.9,
-  "inicio": 7.1
- }
+ ]
 }

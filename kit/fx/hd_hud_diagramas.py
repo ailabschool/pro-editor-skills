@@ -1,19 +1,21 @@
 """hd_hud_diagramas: datos sobre la imagen (skill general `hud-y-diagramas-sobre-la-toma`).
 
-8 técnicas para poner encima de cualquier plano (propio) una capa de «lectura»: mira, rastreo, geometría, neón dibujado,
-cintillo de titular, ráfaga de titulares y recuadro testigo. Tamaños en fracción del lado corto: 16:9, 9:16 y 1:1.
+Técnicas para poner una capa de lectura encima de una toma filmada con acción. Trazo de 1.5 a 2 px a 1080, letra chica sin placas y un
+solo color de acento. Tamaños en fracción del lado corto: 16:9, 9:16 y 1:1.
 
-GFX   hd_vigilancia  regla con cifras, cajas de detección que siguen puntos, rótulo mecanografiado, barrido y alerta
-      hd_rastreo     malla de puntos con coordenadas, losetas desplazadas y golpes en negativo
-      hd_diagrama    círculos, triángulos, ejes, ángulos y fórmulas que se trazan uno a uno alrededor de un punto
-      hd_neon        marco, subrayado, flecha, círculo, tache, corona o palabra a mano, luminosos, que hierven y se queman a blanco
-      hd_cintillo    banda translúcida con titular que corre, caja de fecha y sección
-      hd_testigo     ventana chica redondeada con un segundo video, con fugas de luz que laten
-SHOT  hd_titulares   10–15 titulares propios de 2 cuadros, en papel de periódico, con desfase de color y subtítulo fijo
-POST  hd_umbral      pasa el plano a grabado (umbral con trama de línea) para que el neón resalte
+GFX   hd_vigilancia  cajas que siguen algo de la toma, con guías a la orilla, coordenadas, nombre, dato y estela
+      hd_rastreo     puntos de la imagen unidos por líneas, con coordenadas, y recortes en negativo que se corren
+      hd_diagrama    líneas, arcos, zonas, cotas y textos que se trazan en orden (o las figuras de siempre: circulo, ejes, triangulo…)
+      hd_neon        marco, subrayado, flecha, círculo, tache, corona o palabra a mano, con un lápiz de luz que hierve
+      hd_cintillo    renglón de dato: línea que se abre, fuente en chico y cifra que cuenta
+      hd_testigo     segundo video en un recuadro que se abre desde una línea
+      hd_frase       frase chica en el hueco de la toma, palabra por palabra; *palabra* va en cursiva
+SHOT  hd_titulares   ráfaga de titulares propios en papel de periódico, con una pregunta quieta abajo
+POST  hd_tono        prepara la toma: baja un solo color (verde, azul, rojo), la luz o el foco para que el dato se lea
+      hd_umbral      pasa el plano a blanco y negro esmerilado para que el neón resalte ("trama": grano, lineas, puntos, plana)
 
-Puntos a seguir: "puntos": [[x, y], ...] en fracción ("sigue": true para que persigan la imagen), o "auto": N (esquinas
-detectadas en el primer cuadro y seguidas por flujo óptico).
+Seguir algo: "pistas": [{"claves": [[segundo de la toma, cx, cy, ancho, alto], …]}] en fracción de la toma (la cámara del plano ya va
+descontada), o "puntos": [[x, y], …] con "sigue": true, o "auto": N (esquinas detectadas y seguidas por flujo óptico).
 """
 import os, math
 import numpy as np, cv2
@@ -55,15 +57,6 @@ def _rng(*k):
 
 def _col(g, k="color", d="#ffffff"):
     return PE.hex2bgr(g.get(k, d))
-
-
-def _entra(lf, n=4):
-    return PE.EASE["out"](PE.clamp((lf + 1) / float(max(1, n))))
-
-
-def _rebote(t, s=1.5):
-    t = PE.clamp(t) - 1
-    return t * t * ((s + 1) * t + s) + 1
 
 
 def _area(W, H, texto=True):
@@ -175,48 +168,192 @@ class _Lienzo:
         f[:] = cv2.add(cv2.multiply(c3, m3, scale=1 / 255.0), cv2.multiply(f, 255 - m3, scale=1 / 255.0))
 
 
-def _etiqueta(frame, t, px, x, y, col="#ffffff", fondo=(12, 14, 14), al=.62, fuente="mono", tr=-0.02, rad=None):
-    """Texto sobre placa oscura translúcida; (x, y) = esquina de arriba a la izquierda. Devuelve (ancho, alto)."""
-    a, ox, oy, av = _glifo(t, px, fuente, tr)
-    cap = _cap(px, fuente)
-    w, h = int(av + px * .62), int(cap + px * .72)
-    if al > 0:
-        _mete(frame, _caja(w, h, px * .14 if rad is None else rad), fondo, x, y, al)
-    _escribe(frame, t, px, fuente, PE.hex2bgr(col) if isinstance(col, str) else col, x + px * .31, y + (h + cap) / 2.0, tr)
-    return w, h
+# ----------------------------------------------------------------------------- base de dibujo
+_m = {}
 
 
-def _mide(t, px, fuente="mono", tr=-0.02):
-    return int(_glifo(t, px, fuente, tr)[3] + px * .62), int(_cap(px, fuente) + px * .72)
+def _memo(key, fn, tope=300):
+    if key not in _m:
+        if len(_m) > tope:
+            _m.clear()
+        _m[key] = fn()
+    return _m[key]
 
 
-def _velo(f, cx, cy, rx, ry, k=.45, tono=0):
-    """Oscurece (o aclara, tono=255) suave detrás de lo que se dibuja, más cuanto más claro es el fondo."""
-    if k <= 0:
+def _bgr(c):
+    return PE.hex2bgr(c) if isinstance(c, str) else tuple(int(x) for x in c)
+
+
+def _mezcla(a, b, m):
+    """m uint8 (H, W): 255 = b."""
+    m3 = cv2.merge([m, m, m])
+    return cv2.add(cv2.multiply(b, m3, scale=1 / 255.0), cv2.multiply(a, 255 - m3, scale=1 / 255.0))
+
+
+def _pinta(f, lay, col, a=1.0, brillo=.35, u=1080):
+    """Tinta una capa uint8 sobre f y le deja un respiro de luz alrededor, muy corto."""
+    if a <= 0:
         return
+    l = cv2.convertScaleAbs(lay, alpha=a) if a < 1 else lay
     H, W = f.shape[:2]
-    w, h = W // 8, H // 8
-    xx = (np.abs(np.arange(w, dtype=np.float32) * 8 + 4 - cx) / max(1.0, rx)) ** 2.4
-    yy = (np.abs(np.arange(h, dtype=np.float32) * 8 + 4 - cy) / max(1.0, ry)) ** 2.4
-    m = np.exp(-(xx[None] + yy[:, None]) * .8)
-    gr = cv2.cvtColor(cv2.resize(f, (w, h), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
-    lum = float((gr * m).sum() / max(1e-3, m.sum()))
-    k = min(.9, k * (.55 + 1.1 * (1 - lum if tono else lum)))
-    m8 = cv2.resize((m * k * 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_CUBIC)
-    f[:] = cv2.multiply(f, cv2.merge([255 - m8] * 3), scale=1 / 255.0)
-    if tono:
-        f[:] = cv2.add(f, cv2.merge([cv2.convertScaleAbs(m8, alpha=tono / 255.0 * c) for c in (.93, .96, .98)]))
+    if brillo > 0:
+        g = cv2.resize(cv2.GaussianBlur(cv2.resize(l, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), max(.6, .006 * u / 4)), (W, H), interpolation=cv2.INTER_LINEAR)
+        f[:] = cv2.add(f, cv2.merge([cv2.convertScaleAbs(g, alpha=brillo * c / 255.0) for c in _bgr(col)]))
+    z = np.empty_like(f); z[:] = _bgr(col)
+    f[:] = _mezcla(f, z, l)
 
 
-def _apaga(f, k, tinte="#9db8ac", gris=.6):
-    """Baja el plano y lo tiñe para que los datos manden. k: 0–1."""
-    if k <= 0:
+def _i(p):
+    return int(round(p[0] * 16)), int(round(p[1] * 16))
+
+
+def _raya(lay, a, b, g, v=255):
+    cv2.line(lay, _i(a), _i(b), int(v), g, cv2.LINE_AA, 4)
+
+
+def _guiones(lay, a, b, g, v, paso):
+    a, b = np.float32(a), np.float32(b)
+    n = max(1, int(np.hypot(*(b - a)) / paso))
+    for q in range(n):
+        _raya(lay, a + (b - a) * q / n, a + (b - a) * (q + .5) / n, g, v)
+
+
+def _dato(f, t, x, y, alto, col, an="l", a=1.0, fuente="mono", sombra=.6):
+    """Dato chico sin placa: (x, y) = centro vertical del renglón."""
+    _frase(f, t, 99, f.shape[1], f.shape[0], x, y, alto, _ft(fuente), col, 9e9, an, 0, None, 1, None, 0, 1, sombra, a)
+
+
+# ----------------------------------------------------------------------------- letra chica, palabra por palabra
+LETRAS = {"bodoni": "BodoniModa-var.ttf", "cursiva": "InstrumentSerif-Italic.ttf", "serif": "InstrumentSerif-Regular.ttf", "lectura": "PTSerif-Regular.ttf", "lectura_negra": "PTSerif-Bold.ttf",
+          "maquina": "eg/CourierPrime-Bold.ttf", "mano": "PermanentMarker-Regular.ttf"}
+LETRAS_KIT = {"mono": "Inter-Medium", "sans": "Inter-Medium", "sans_regular": "Inter-Regular", "sans_negrita": "Inter-SemiBold"}
+
+
+def _ft(v, d="sans"):
+    """Nombre corto → fuente: "sans", "cursiva", "serif", "bodoni", "lectura", "maquina"… También acepta un peso del motor o la ruta de un .ttf."""
+    v = v or d
+    return os.path.join(FD, LETRAS[v]) if v in LETRAS else LETRAS_KIT.get(v, v)
+
+
+def _capw(w, px):
+    """Altura de la mayúscula y línea base dentro de PE.text_rgba, en px."""
+    def hace():
+        b = PE.font(w, int(px)).getbbox("H")
+        return b[3] - b[1], b[3]
+    return _memo(("cap", w, int(px)), hace, 400)
+
+
+def _px_cap(w, alto):
+    return max(8, alto * 200.0 / max(1, _capw(w, 200)[0]))
+
+
+def _anc(t, px, w, tr=0.0):
+    f = PE.font(w, int(round(px)))
+    return f.getlength(t) + tr * px * max(0, len(t) - 1)
+
+
+def _pal(t, px, w, tr=0.0):
+    """Máscara uint8 de una palabra: (máscara, margen, y de la línea base)."""
+    def hace():
+        return PE.text_rgba(str(t), int(round(px)), w, "#ffffff", tr)[..., 3]
+    m = _memo(("pal", str(t), int(round(px)), w, tr), hace, 400)
+    return m, 4, 4 + _capw(w, int(round(px)))[1]
+
+
+def _pon8(im, x, y, m8, col, a=1.0):
+    """Pega un color plano con máscara uint8 en (x, y)."""
+    H, W = im.shape[:2]
+    x, y = int(round(x)), int(round(y))
+    h, w = m8.shape[:2]
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    if a <= 0 or x1 <= x0 or y1 <= y0:
         return
-    g3 = cv2.cvtColor(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
-    b = cv2.addWeighted(f, 1 - gris * min(1, k * 1.5), g3, gris * min(1, k * 1.5), 0)
-    t = np.array(PE.hex2bgr(tinte), np.float32)
-    t = t / max(1.0, t.max())
-    f[:] = cv2.merge([cv2.convertScaleAbs(ch, alpha=(1 - k) + k * (.22 + .62 * float(c)), beta=k * (9 * float(c) - 5)) for ch, c in zip(cv2.split(b), t)])
+    m = m8[y0 - y:y1 - y, x0 - x:x1 - x]
+    m = cv2.convertScaleAbs(m, alpha=a) if a < 1 else m
+    z = im[y0:y1, x0:x1]
+    c = np.empty_like(z); c[:] = _bgr(col)
+    im[y0:y1, x0:x1] = _mezcla(z, c, m)
+
+
+def _apaga8(im, x, y, m8, a=1.0):
+    H, W = im.shape[:2]
+    x, y = int(round(x)), int(round(y))
+    h, w = m8.shape[:2]
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    if a <= 0 or x1 <= x0 or y1 <= y0:
+        return
+    m = 255 - cv2.convertScaleAbs(m8[y0 - y:y1 - y, x0 - x:x1 - x], alpha=a)
+    im[y0:y1, x0:x1] = cv2.multiply(im[y0:y1, x0:x1], cv2.merge([m, m, m]), scale=1 / 255.0)
+
+
+def _halo8(clave, m8, sig):
+    """Copia muy difusa de una máscara: sirve de sombra para leer sobre la toma sin poner caja."""
+    p = int(sig * 2.6)
+
+    def hace():
+        g = cv2.copyMakeBorder(m8, p, p, p, p, cv2.BORDER_CONSTANT, value=0)
+        q = max(1, int(sig / 3))
+        z = cv2.GaussianBlur(cv2.resize(g, (max(1, g.shape[1] // q), max(1, g.shape[0] // q)), interpolation=cv2.INTER_AREA), (0, 0), sig / q)
+        z = cv2.convertScaleAbs(z, alpha=min(3.0, 255.0 / max(1, int(z.max()))))
+        return cv2.resize(z, (g.shape[1], g.shape[0]), interpolation=cv2.INTER_LINEAR)
+    return _memo(("h8",) + clave + (int(sig),), hace, 400), p
+
+
+def _maqueta(t, px, w, maxw, tr, wc=None, kc=1.0):
+    """Renglones parejos. «|» fuerza renglón y *palabra* pide la fuente de énfasis. → [[(texto, x, fuente, px), …], …], anchos."""
+    esp, out = PE.font(w, int(round(px))).getlength(" ") + tr * px, []
+    for r in str(t).split("|"):
+        ps, enf = [], False
+        for p in r.split():                                   # *una* o *varias palabras* en la fuente de énfasis
+            enf = enf or (p[:1] == "*" and len(p) > 1)
+            cie = enf and p[1 if p[:1] == "*" else 0:].rstrip(".,;:!?…»)")[-1:] == "*"
+            ps.append((p.replace("*", ""), wc if enf and wc else w, px * kc if enf and wc else px))
+            enf = enf and not cie
+        an = lambda p: _anc(p[0], p[2], p[1], tr)
+        tot = sum(an(p) for p in ps) + esp * max(0, len(ps) - 1)
+        n = max(1, int(math.ceil(tot / max(1.0, maxw))))
+        obj, l, x = tot / n, [], 0.0
+        for p in ps:
+            a = an(p)
+            if l and (x + a > maxw or (n > 1 and x + a * .5 > obj * 1.06)):
+                out.append(l); l, x = [], 0.0
+            l.append((p[0], x, p[1], p[2])); x += a + esp
+        out.append(l)
+    return out, [l[-1][1] + _anc(l[-1][0], l[-1][3], l[-1][2], tr) if l else 0 for l in out]
+
+
+def _frase(f, t, lf, W, H, x, y, alto, w, col, maxw, an="l", tr=-.012, wc=None, kc=1.24, tiempos=None, cada=3, entra=3, sombra=.55, a=1.0, lh=1.62):
+    """Frase chica en el hueco de la toma, palabra por palabra. (x, y) = ancla y centro del bloque en px; alto = altura de la mayúscula en px."""
+    px = _px_cap(w, alto)
+    ls, anc = _maqueta(t, px, w, maxw, tr, wc, kc)
+    n, y0 = 0, y - (len(ls) - 1) * alto * lh / 2.0 + alto / 2.0
+    for r, l in enumerate(ls):
+        xb, yb = x - {"l": 0, "c": anc[r] / 2.0, "r": anc[r]}[an], y0 + r * alto * lh
+        for p, dx, wf, pf in l:
+            t0 = tiempos[min(n, len(tiempos) - 1)] if tiempos else n * cada
+            n += 1
+            q = PE.clamp((lf - t0 + 1) / float(max(1, entra))) * a
+            if q <= 0:
+                continue
+            m, pad, base = _pal(p, pf, wf, tr)
+            if sombra > 0:
+                h8, mg = _halo8(("fr", p, int(pf), wf, tr), m, alto * .62)
+                _apaga8(f, xb + dx - pad - mg, yb - base - mg, h8, sombra * q)
+            _pon8(f, xb + dx - pad, yb - base, m, col, q)
+    return len(ls) * alto * lh
+
+
+def hd_frase(f, g, lf, W, H, seed, R):
+    """GFX: frase corta en el hueco de la toma. *palabra* pasa a cursiva; «|» corta renglón."""
+    u, v = PE.corto(W, H), PE.fmt(W, H) != "h"
+    if g.get("franja"):                                       # suelo claro: la franja del texto baja de luz, sin caja
+        y_ = g.get("y", .5 if not v else .68)
+        _apaga8(f, 0, 0, _memo(("frj", W, H, y_), lambda: np.repeat((np.exp(-((np.arange(H, dtype=np.float32) / H - y_) * H / (.13 * u)) ** 4) * 255).astype(np.uint8)[:, None], W, 1)), g["franja"])
+    al, sale = g.get("alto", .034 if not v else .043) * u, g.get("sale", 0)
+    a = PE.clamp((g.get("dur", 10 ** 6) - lf) / float(sale)) if sale else 1.0
+    _frase(f, g.get("texto", ""), lf, W, H, g.get("x", .07 if not v else .5) * W, g.get("y", .5 if not v else .68) * H, al, _ft(g.get("fuente"), "sans"), g.get("color", "#f3ecdf"),
+           g.get("ancho", .40 if not v else .82) * W, g.get("an", "l" if not v else "c"), g.get("tr", -.012), _ft(g.get("fuente_clave"), "cursiva"), g.get("escala_clave", 1.24),
+           g.get("tiempos"), g.get("cada", 3), g.get("entra", 3), g.get("sombra", .55), a, g.get("interlinea", 1.62))
 
 
 # ----------------------------------------------------------------------------- puntos que siguen la imagen
@@ -249,392 +386,6 @@ def _puntos(frame, g, W, H, seed, lf=0, margen=.1):
     return list(pts)
 
 
-def _acomoda(cajas, w, h, px_, py_, sep, W, H, clave=None):
-    """Sitio libre para una etiqueta alrededor de un punto (arriba, abajo, derecha, izquierda), dentro del cuadro."""
-    x0, y0, x1, y1 = _area(W, H, False)
-    ops = [(px_ - sep, py_ - sep - h), (px_ - sep, py_ + sep), (px_ + sep, py_ - h / 2), (px_ - sep - w, py_ - h / 2), (px_ + sep - w, py_ - sep - h), (px_ + sep - w, py_ + sep)]
-    mejor, coste, cual = ops[0], 1e9, 0
-    prev = _c.get(("lab",) + clave) if clave else None         # se queda en su lado salvo que de verdad estorbe
-    for j, (x, y) in enumerate(ops):
-        x, y = min(max(x, x0), x1 - w), min(max(y, y0), y1 - h)
-        c = j * .02 * w * h - (.7 * w * h if j == prev else 0)
-        for a, b, cw, ch in cajas:
-            c += max(0, min(x + w, a + cw) - max(x, a)) * max(0, min(y + h, b + ch) - max(y, b)) * 4
-        if c < coste:
-            mejor, coste, cual = (x, y), c, j
-    if clave:
-        _c[("lab",) + clave] = cual
-    return mejor
-
-
-# ----------------------------------------------------------------------------- HUD de vigilancia
-def hd_vigilancia(frame, g, lf, W, H, seed, R):
-    u = PE.corto(W, H)
-    v = PE.fmt(W, H) == "v"
-    col, ac = _col(g, "color", "#eafff2"), _col(g, "acento", "#7dffb2")
-    fino, grueso = max(1, round(.0016 * u)), max(2, round(.0042 * u))
-    px = g.get("letra", .036 if v else .031) * u
-    x0, y0, x1, y1 = _area(W, H, False)
-    pts = _puntos(frame, g, W, H, seed, lf)
-    k = g.get("apaga", .5)
-    limpio = frame.copy()
-    _apaga(frame, k * _entra(lf, 8), g.get("tinte", "#8ff0c0"), .9)
-    if g.get("lineas", .1):                                   # renglones de monitor, muy tenues
-        key = ("scan", W, H, g.get("lineas", .1))
-        if key not in _PZ:
-            p = max(3, int(round(.0037 * u)))
-            s = np.full((H, 1), 255, np.uint8)
-            s[(np.arange(H) % p) < p // 2 + 1] = int(255 * (1 - g.get("lineas", .1)))
-            _PZ[key] = cv2.merge([np.repeat(s, W, 1)] * 3)
-        frame[:] = cv2.multiply(frame, _PZ[key], scale=1 / 255.0)
-    b = lf / float(g.get("barre", 26))                        # línea de barrido que «lee» el cuadro una vez
-    if 0 <= b < 1.15:
-        yb = y0 + (y1 - y0) * PE.EASE["inout"](PE.clamp(b))
-        yy = np.clip((np.arange(H, dtype=np.float32) - yb) / (.14 * u), -8, 1)
-        m = np.where(yy <= 0, np.exp(np.minimum(yy, 0) * 3), np.exp(-np.maximum(yy, 0) * 60)) * .2 * PE.clamp((1.15 - b) * 6)
-        frame[:] = cv2.add(frame, cv2.merge([np.repeat((m * c).astype(np.uint8)[:, None], W, 1) for c in ac]))
-    L, LA = _Lienzo(W, H), _Lienzo(W, H)
-    e = _entra(lf, 8)
-    ab = (1 - e) * .02 * u                                    # el marco se cierra al entrar
-    L.esquinas(x0 - ab, y0 - ab, x1 + ab, y1 + ab, .055 * u, grueso, e)
-    # regla de abajo: cifras grandes, rayas en tres alturas y aguja fija al centro
-    pr = px * .92
-    paso = .026 * u
-    off = lf * .0022 * u
-    xa, xb = x0 + .085 * u, x1 - .085 * u
-    yb = y1 - .03 * u
-    n0 = int(off // paso)
-    textos = []
-    for q in range(int((xb - xa) / paso) + 2):
-        x = xa + (q + 1) * paso - off % paso
-        if x > xb:
-            break
-        t = n0 + q
-        borde = PE.clamp(min(x - xa, xb - x) / (.1 * u))
-        alto = .026 if t % 10 == 0 else .018 if t % 5 == 0 else .01
-        L.linea((x, yb), (x, yb - alto * u), fino if t % 10 else fino * 1.6, (.95 if t % 5 == 0 else .6) * borde * e)
-        if t % 10 == 0:
-            textos.append((x, yb - .036 * u, "%03d" % ((t * 2) % 1000), borde))
-    L.linea((xa, yb), (xb, yb), fino, .55 * e)
-    LA.linea(((x0 + x1) / 2.0, yb), ((x0 + x1) / 2.0, yb - .03 * u), fino * 1.6, e)
-    cxr = (x0 + x1) / 2.0
-    tri = np.int32(np.array([(cxr - .011 * u, yb + .026 * u), (cxr + .011 * u, yb + .026 * u), (cxr, yb + .007 * u)]) * 8)
-    if not v:                                                 # altímetro a la derecha en horizontal
-        for q in range(21):
-            y = H * .5 + (q - 10) * .024 * u
-            L.linea((x1, y), (x1 - (.024 if q % 5 == 0 else .012) * u, y), fino, .6 * e)
-        yk = H * .5 + math.sin(lf * .06) * .12 * u
-        LA.poli([(x1 - .05 * u, yk - .01 * u), (x1 - .032 * u, yk), (x1 - .05 * u, yk + .01 * u)], fino * 1.6, e)
-    # cajas de detección
-    cajas, etiq = [], []
-    cada = g.get("cada", 4)
-    lado = g.get("caja", .13 if v else .115) * u
-    for q, (px_, py_) in enumerate(pts):
-        vq = lf - q * cada - 3
-        if vq < 0:
-            continue
-        r = _rng("vig", seed, q)
-        s = lado * r.uniform(.85, 1.15) * (g["puntos"][q][2] if g.get("puntos") and len(g["puntos"][q]) > 2 else 1)
-        z = 1.7 - .7 * _rebote((vq + 1) / 8.0, 1.1)
-        al = PE.clamp((vq + 1) / 3.0) * (1 if vq > 7 or vq % 2 == 0 else .55)
-        hw, hh = s * .46 * z, s * .58 * z
-        xa_, ya_, xb_, yb_ = max(0, int(px_ - hw)), max(0, int(py_ - hh)), min(W, int(px_ + hw)), min(H, int(py_ + hh))
-        if xb_ > xa_ and yb_ > ya_:                           # dentro de la caja el plano recupera su color: es lo que la máquina «ve»
-            frame[ya_:yb_, xa_:xb_] = cv2.addWeighted(frame[ya_:yb_, xa_:xb_], 1 - .85 * al, limpio[ya_:yb_, xa_:xb_], .85 * al, 4)
-        L.esquinas(px_ - hw, py_ - hh, px_ + hw, py_ + hh, s * .24, grueso * .8, al)
-        LA.punto((px_, py_), .0042 * u, al)
-        cajas.append((px_ - hw, py_ - hh, 2 * hw, 2 * hh))
-        if vq >= 3:
-            t = "ID%02d %d%%" % (q + 1, min(99, int(62 + 35 * PE.clamp((vq - 3) / 12.0) + r.randint(0, 3)))) if g.get("certeza", True) else "ID%02d" % (q + 1)
-            etiq.append((px_, py_, hh, t, PE.clamp((vq - 2) / 3.0), (id(g), q)))
-    L.pega(frame, col, .55)
-    cv2.fillPoly(LA.m, [tri], int(255 * e), cv2.LINE_AA, 3)
-    LA.pega(frame, ac, .4, .35)
-    for x, y, t, al in textos:
-        _escribe(frame, t, pr, "mono", col, x, y, -0.02, al * e, "c")
-    pe = px * .94
-    puestas = list(cajas)
-    for px_, py_, hh, t, al, cl in etiq:
-        w, h = _mide(t, pe)
-        x, y = _acomoda(puestas, w, h, px_, py_, hh + .008 * u, W, H, cl)
-        puestas.append((x, y, w, h))
-        _etiqueta(frame, t, pe, x, y, col, al=.66 * al)
-    # cabecera: punto de grabación + reloj, y el rótulo que se teclea
-    xh, yh = x0 + .034 * u, y0 + .032 * u
-    seg = lf / float(R.fps if R is not None else 30)
-    reloj = "REC %02d:%02d:%02d" % (int(seg // 60), int(seg % 60), int((seg % 1) * 100))
-    if g.get("reloj", True):
-        rr = .0105 * u
-        w, h = _mide(reloj, px)
-        if (lf // 12) % 2 == 0:
-            cv2.circle(frame, (int((xh + rr) * 8), int((yh + h / 2) * 8)), int(rr * 8), (52, 58, 245), -1, cv2.LINE_AA, 3)
-        _escribe(frame, reloj, px, "mono", col, xh + rr * 3, yh + (h + _cap(px, "mono")) / 2.0, -0.02, e)
-        yh += h + .006 * u
-    if g.get("rotulo"):
-        t = g["rotulo"]
-        pt = _cabe(t + "M", px * 1.12, "mono", -0.02, (x1 - x0) * (.9 if v else .5))
-        n = int(PE.clamp((lf - g.get("rotulo_en", 6) + 1) / float(max(1, len(t) * .9))) * len(t))
-        if n:
-            w, h = _etiqueta(frame, t[:n], pt, xh - px * .05, yh, "#0b1410", tuple(int(c) for c in ac), .95)
-            if n < len(t) or (lf // 8) % 2 == 0:
-                _mete(frame, _caja(pt * .5, h, 1), ac, xh + w + pt * .05, yh, .9)
-        yh += _mide(t, pt)[1] + .012 * u
-    en = g.get("alerta_en", 20)
-    if g.get("alerta") and lf >= en:                          # alerta: placa roja que late, con triángulo
-        va = lf - en
-        pa = _cabe(g["alerta"], (.05 if v else .046) * u, "sans", 0, (x1 - x0) * .6)
-        a, ox, oy, av = _glifo(g["alerta"], pa, "sans", 0)
-        cap = _cap(pa, "sans")
-        h = int(cap + pa * 1.05)
-        w = int(av + h * 1.32)
-        ez = _entra(va, 6)
-        xe, ye = xh - px * .05, yh                            # columna de lectura: reloj, rótulo y alerta
-        late = .82 + .18 * math.cos(va * .55)
-        pl = _caja(int(w * max(.05, ez)), h, .012 * u)
-        q = np.zeros((h // 2 + int(.06 * u), pl.shape[1] // 2 + int(.06 * u)), np.uint8)      # resplandor de la placa
-        o = int(.03 * u)
-        cv2.rectangle(q, (o, o), (q.shape[1] - o, q.shape[0] - o), 255, -1)
-        q = cv2.resize(cv2.GaussianBlur(q, (0, 0), .012 * u), None, fx=2, fy=2)
-        _mete(frame, q, (30, 34, 226), xe - 2 * o, ye - 2 * o, .5 * late)
-        _mete(frame, pl, tuple(int(c * late) for c in (44, 46, 232)), xe, ye, 1.0)
-        if va >= 3:
-            tx, ty = xe + h * .58, ye + h * .5
-            T = np.array([(tx, ty - h * .25), (tx + h * .28, ty + h * .22), (tx - h * .28, ty + h * .22)])
-            cv2.fillPoly(frame, [np.int32(T * 8)], (255, 255, 255), cv2.LINE_AA, 3)
-            _mete(frame, _caja(max(2, h * .055), h * .19, 1), (40, 42, 215), tx - h * .0275, ty - h * .08)
-            _mete(frame, _caja(max(2, h * .06), max(2, h * .06), 1), (40, 42, 215), tx - h * .03, ty + h * .135)
-            _escribe(frame, g["alerta"], pa, "sans", (255, 255, 255), xe + h * 1.02, ye + (h + cap) / 2.0, 0, PE.clamp((va - 2) / 3.0))
-
-
-# ----------------------------------------------------------------------------- rastreo de datos
-def hd_rastreo(frame, g, lf, W, H, seed, R):
-    u = PE.corto(W, H)
-    v = PE.fmt(W, H) == "v"
-    col, ac = _col(g, "color", "#ffffff"), _col(g, "acento", "#ff4631")
-    fino, grueso = max(1, round(.0015 * u)), max(2, round(.0036 * u))
-    pts = _puntos(frame, g, W, H, seed, lf, .04)
-    limpio = frame.copy()
-    _apaga(frame, g.get("apaga", .62) * _entra(lf, 6), g.get("tinte", "#8fb4ea"), .9)
-    cada = max(1, g.get("cada", 4))
-    L, LA = _Lienzo(W, H), _Lienzo(W, H)
-    if len(pts) > 2:                                          # orden alrededor del centro: el trazo no se cruza
-        mx, my = np.mean([p[0] for p in pts]), np.mean([p[1] for p in pts])
-        orden = _c.setdefault(("ord", seed, id(g), len(pts), (_c.get(("pts", seed, id(g))) or (0, 0, 0, 0))[3]), sorted(range(len(pts)), key=lambda q: math.atan2(pts[q][1] - my, pts[q][0] - mx)))
-        pts = [pts[q] for q in orden]
-    n = min(len(pts), 1 + lf // cada)
-    act = min(n - 1, len(pts) - 1) if lf // cada < len(pts) else ((lf // (cada * 2)) % max(1, len(pts)))
-    dentro = [q for q in range(n) if 0 <= pts[q][0] <= W and 0 <= pts[q][1] <= H]
-    if dentro and act not in dentro:                          # si el activo ya salió del cuadro, pasa al siguiente visible
-        act = dentro[act % len(dentro)]
-    if g.get("losetas", True) and pts:                        # losetas del plano sin apagar, corridas y con otro revelado
-        salto = max(1, g.get("salto", 4))
-        r = _rng("ras", seed, lf // salto)
-        m_ = .04 * u
-        for q in range(g.get("n_losetas", 4)):
-            px_, py_ = pts[r.randint(len(pts))] if q < 3 else (r.uniform(0, W), r.uniform(0, H))
-            w, h = int(r.randint(3, 8) * m_), int(r.randint(2, 6) * m_)
-            x = int(np.clip(round((px_ + r.uniform(-.16, .16) * u) / m_) * m_ - w / 2, 0, W - w))
-            y = int(np.clip(round((py_ + r.uniform(-.12, .12) * u) / m_) * m_ - h / 2, 0, H - h))
-            dx, dy = int(r.uniform(-.09, .09) * u), int(r.uniform(-.03, .03) * u)
-            xs, ys = int(np.clip(x + dx, 0, W - w)), int(np.clip(y + dy, 0, H - h))
-            t = limpio[ys:ys + h, xs:xs + w].copy()
-            tipo = r.randint(3)
-            if tipo == 0:                                     # negativo quemado
-                t = cv2.cvtColor(cv2.convertScaleAbs(255 - cv2.cvtColor(t, cv2.COLOR_BGR2GRAY), alpha=1.5, beta=-60), cv2.COLOR_GRAY2BGR)
-            elif tipo == 1:                                   # ampliación
-                t = cv2.resize(t[h // 4:h // 4 + max(2, h // 2), w // 4:w // 4 + max(2, w // 2)], (w, h), interpolation=cv2.INTER_CUBIC)
-            else:                                             # canales corridos
-                d = max(2, int(.006 * u))
-                b_, g_, r_ = cv2.split(t)
-                t = cv2.merge([np.roll(b_, d, 1), g_, np.roll(r_, -d, 1)])
-            frame[y:y + h, x:x + w] = t
-            L.poli([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], fino, .55, True)
-    if n > 2 and len(pts) > 3:                                # malla tenue entre los puntos ya vistos
-        try:
-            sd = cv2.Subdiv2D((0, 0, W, H))
-            for p in pts[:n]:
-                sd.insert((float(np.clip(p[0], 1, W - 2)), float(np.clip(p[1], 1, H - 2))))
-            for t in sd.getEdgeList():
-                if 0 <= t[0] < W and 0 <= t[2] < W and 0 <= t[1] < H and 0 <= t[3] < H:
-                    L.linea((t[0], t[1]), (t[2], t[3]), fino, .32)
-        except cv2.error:
-            pass
-    if pts:                                                   # mira a todo el cuadro sobre el punto activo
-        a = pts[act]
-        L.linea((0, a[1]), (W, a[1]), fino, .3)
-        L.linea((a[0], 0), (a[0], H), fino, .3)
-    for q in range(1, n):                                     # la ruta se estira hasta el punto nuevo
-        e = PE.EASE["out"](PE.clamp((lf - q * cada + 1) / float(cada)))
-        p0, p1 = pts[q - 1], pts[q]
-        L.linea(p0, (p0[0] + (p1[0] - p0[0]) * e, p0[1] + (p1[1] - p0[1]) * e), grueso, 1)
-    if n == len(pts) and n > 2 and g.get("cierra", True):
-        e = PE.EASE["out"](PE.clamp((lf - n * cada + 1) / float(cada)))
-        p0, p1 = pts[-1], pts[0]
-        L.linea(p0, (p0[0] + (p1[0] - p0[0]) * e, p0[1] + (p1[1] - p0[1]) * e), grueso, 1)
-    for q in range(n):
-        vq = lf - q * cada
-        e = _rebote((vq + 1) / 7.0, 2.0)
-        L.punto(pts[q], .02 * u * max(.05, e), 1, fino * 1.4)
-        (LA if q == act else L).punto(pts[q], (.0095 if q == act else .0068) * u, 1)
-        o = PE.clamp(vq / 12.0)
-        if o < 1:                                             # onda al fijarse
-            L.punto(pts[q], (.02 + .05 * o) * u, .6 * (1 - o), fino)
-    L.pega(frame, col, .6)
-    LA.pega(frame, ac, .3, .5)
-    px = g.get("letra", .036 if v else .03) * u
-    puestas = [(p[0] - .02 * u, p[1] - .02 * u, .04 * u, .04 * u) for p in pts[:n]]
-    for q in range(n):
-        vq = lf - q * cada
-        if vq < 1 or not (0 <= pts[q][0] <= W and 0 <= pts[q][1] <= H):
-            continue
-        x_, y_ = pts[q][0] / W, pts[q][1] / H
-        if vq < 7:                                            # las cifras corren antes de fijarse
-            r = _rng("cif", seed, q, lf)
-            x_, y_ = x_ + r.uniform(-.3, .3) * (1 - vq / 7.0), y_ + r.uniform(-.3, .3) * (1 - vq / 7.0)
-        t = "%.3f  %.3f" % (abs(x_), abs(y_))
-        w, h = _mide(t, px)
-        x, y = _acomoda(puestas, w, h, pts[q][0], pts[q][1], .03 * u, W, H, (id(g), q))
-        puestas.append((x, y, w, h))
-        if q == act:
-            _etiqueta(frame, t, px, x, y, "#ffffff" if sum(ac) < 520 else "#101010", tuple(int(c) for c in ac), .95)
-        else:
-            _etiqueta(frame, t, px, x, y, col, al=.62)
-    if g.get("rotulo"):
-        x0, y0, x1, y1 = _area(W, H)
-        pt = _cabe(g["rotulo"], px * 1.25, "mono", -0.02, (x1 - x0) * .9)
-        _etiqueta(frame, "%s  %02d/%02d" % (g["rotulo"], n, len(pts)), pt, x0, y0, col, al=.6)
-    nd = g.get("neg_dura", 2)
-    for a in g.get("negativos", []):                          # golpes de 1–2 cuadros en negativo quemado
-        if a <= lf < a + nd:
-            inv = cv2.bitwise_not(frame)
-            g3 = cv2.cvtColor(cv2.cvtColor(inv, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
-            frame[:] = cv2.convertScaleAbs(cv2.addWeighted(inv, .35, g3, .65, 0), alpha=1.45, beta=-95)
-
-
-# ----------------------------------------------------------------------------- diagramas sobre la toma
-def hd_diagrama(frame, g, lf, W, H, seed, R):
-    u = PE.corto(W, H)
-    h_ = PE.fmt(W, H) == "h"
-    x0, y0, x1, y1 = _area(W, H)
-    fondo = g.get("fondo", "oscuro")
-    quem = fondo == "quemado"
-    col = _col(g, "color", "#16130f" if quem else "#ffffff")
-    ac = _col(g, "acento", "#e0321f" if quem else "#ffc83d")
-    e0 = PE.EASE["out"](PE.clamp((lf + 1) / 8.0))
-    cx, cy = g.get("x", .5) * W, g.get("y", .45) * H
-    rad = g.get("radio", .22) * u
-    if quem:                                                  # el plano se quema a papel claro y queda solo la forma
-        gr = cv2.GaussianBlur(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), (0, 0), .0012 * u)
-        gr = cv2.convertScaleAbs(gr, alpha=1.5, beta=62)
-        p = np.float32(PE.hex2bgr(g.get("papel", "#f6f2ea"))) / 255.0
-        frame[:] = cv2.addWeighted(frame, 1 - e0, cv2.merge([cv2.convertScaleAbs(gr, alpha=float(c)) for c in p]), e0, 0)
-    elif fondo != "ninguno":
-        _apaga(frame, g.get("apaga", .3) * e0, "#bdbdbd", .5)
-        _velo(frame, cx, cy, rad * 2.0, rad * 1.8, .4 * e0)
-    gm, gf = max(2, g.get("grosor", .0034) * u), max(1, .0017 * u)
-    fig = g.get("figuras", ["circulo", "ejes", "triangulo", "angulo", "circulo2", "formula"])
-    cada = max(1, g.get("cada", 8))
-    L, LA = _Lienzo(W, H), _Lienzo(W, H)
-    textos = []
-    sh = .85 if quem else 1.0
-
-    def traza(pts, e, g_, al=1.0):
-        """Línea que avanza con una punta de color delante, como un compás."""
-        pts = np.asarray(pts, float)
-        d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
-        s = d[-1] * e
-        j = int(np.searchsorted(d, s, "right"))
-        ult = np.array([np.interp(s, d, pts[:, 0]), np.interp(s, d, pts[:, 1])])
-        L.poli(np.vstack([pts[:j], ult[None]]), g_, al * sh)
-        if e < .999:
-            LA.punto(ult, .0085 * u, 1)
-
-    def letra(t, x, y, al):
-        textos.append((t, x, y, al, "cursiva", (.062 if h_ else .07) * u, col))
-    formula = None
-    for q, f in enumerate(fig):
-        t = (lf - q * cada + 1) / float(cada * 1.5)
-        e = PE.EASE["inout"](PE.clamp(t))
-        if e <= 0:
-            continue
-        s = PE.clamp((t - .7) * 2)
-        a = np.linspace(0, 2 * math.pi, 160)
-        if f == "circulo":
-            traza(np.stack([cx + np.cos(a - math.pi / 2) * rad, cy + np.sin(a - math.pi / 2) * rad], 1), e, gm)
-            L.punto((cx, cy), .006 * u, s)
-            for z in range(60):                               # graduación fina alrededor
-                if z / 60.0 <= e:
-                    w = z * math.pi / 30 - math.pi / 2
-                    r2 = 1.075 if z % 5 == 0 else 1.05
-                    L.linea((cx + math.cos(w) * rad * 1.03, cy + math.sin(w) * rad * 1.03), (cx + math.cos(w) * rad * r2, cy + math.sin(w) * rad * r2), gf, .6 * sh)
-        elif f == "circulo2":
-            traza(np.stack([cx + rad * .62 + np.cos(a) * rad * .62, cy + np.sin(a) * rad * .62], 1), e, gf * 1.3, .85)
-        elif f == "ejes":
-            for (xa, ya), (xb, yb) in ((((cx - rad * 1.42 * e, cy)), (cx + rad * 1.42 * e, cy)), ((cx, cy - rad * 1.3 * e), (cx, cy + rad * 1.3 * e))):
-                L.punteada((xa, ya), (xb, yb), .02 * u, gf, .8 * sh, .62)
-            if s > 0:
-                letra("x", cx + rad * 1.42 + .022 * u, cy + .014 * u, s); letra("y", cx + .034 * u, cy - rad * 1.27, s)
-        elif f == "triangulo":
-            p = [(cx, cy - rad), (cx + rad * .866, cy + rad * .5), (cx - rad * .866, cy + rad * .5), (cx, cy - rad)]
-            traza(np.concatenate([np.linspace(p[j], p[j + 1], 30) for j in range(3)]), e, gm)
-            for j, (n_, ox, oy) in enumerate((("A", -.034, -.018), ("B", .034, .046), ("C", -.034, .046))):
-                al = PE.clamp((e - j / 3.0) * 6)
-                L.punto(p[j], .0085 * u, al)
-                if al > 0:
-                    letra(n_, p[j][0] + ox * u, p[j][1] + oy * u, al)
-        elif f == "angulo":
-            am = np.linspace(-math.pi / 2, -math.pi / 2 + 2 * math.pi / 3, 60)
-            LA.poli(np.stack([cx + np.cos(am) * rad * .3, cy + np.sin(am) * rad * .3], 1)[:max(2, int(60 * e))], gm, 1)
-            L.linea((cx, cy), (cx + rad * .866 * e, cy + rad * .5 * e), gf * 1.3, .9 * sh)
-            if s > 0:
-                textos.append((g.get("angulo", "120°"), cx + rad * .665, cy - rad * .36, s, "math", (.052 if h_ else .058) * u, ac))
-        elif f == "formula":
-            formula = (lf - q * cada, g.get("formulas", ["a² + b² = c²", "φ = 1.618", "r = d / 2"]))
-        elif f == "espiral":                                  # espiral áurea que termina en el círculo
-            th = np.linspace(-4.6 * math.pi, 0, 220)
-            rr = rad * np.exp(.3063 * th * .8)
-            traza(np.stack([cx + np.cos(th - math.pi / 2) * rr, cy + np.sin(th - math.pi / 2) * rr], 1), e, gm, 1)
-        elif f == "rect":
-            p = np.float32([[cx - rad * 1.2, cy - rad * .742], [cx + rad * 1.2, cy - rad * .742], [cx + rad * 1.2, cy + rad * .742], [cx - rad * 1.2, cy + rad * .742], [cx - rad * 1.2, cy - rad * .742]])
-            traza(np.concatenate([np.linspace(p[j], p[j + 1], 30) for j in range(4)]), e, gm)
-            xc = cx - rad * 1.2 + rad * 1.484
-            L.punteada((xc, cy - rad * .742), (xc, cy - rad * .742 + rad * 1.484 * e), .02 * u, gf, .8 * sh)
-    if formula:                                               # las fórmulas en columna: al lado en horizontal, debajo en vertical
-        lo, fo = formula
-        pf = g.get("letra", .07 if h_ else .08) * u
-        paso = pf * 1.24
-        pf = min(_cabe(t, pf, "math", 0, (x1 - x0) * (.42 if h_ else .94)) for t in fo)
-        paso = min(pf * 1.24, (y1 - y0) / max(1, len(fo)))
-        ancho = max(_glifo(t, pf, "math", 0)[3] for t in fo)
-        if h_:
-            der = x1 - (cx + rad * 1.42 + .1 * u) >= ancho + .03 * u or x1 - cx >= cx - x0
-            xf = min(cx + rad * 1.42 + .1 * u, x1 - ancho) if der else max(x0 + .03 * u, cx - rad * 1.42 - .1 * u - ancho)
-            yf = min(max(cy - paso * (len(fo) - 1) / 2.0, y0 + _cap(pf, "math")), y1 - paso * (len(fo) - 1))
-        else:
-            xf = max(x0 + .03 * u, min(cx - ancho / 2.0, x1 - ancho))
-            yf = min(cy + rad * 1.5 + _cap(pf, "math"), y1 - paso * (len(fo) - 1) - .01 * u)
-        cf = _cap(pf, "math")
-        _velo(frame, xf + ancho / 2.0, yf + paso * (len(fo) - 1) / 2.0 - cf / 2, ancho * .85, paso * len(fo) * .72, (.8 if quem else .4) * _entra(lo, 8), 255 if quem else 0)
-        el = PE.EASE["out"](PE.clamp((lo + 1) / 10.0))
-        LA.linea((xf - .026 * u, yf - cf * 1.1), (xf - .026 * u, yf - cf * 1.1 + (paso * (len(fo) - 1) + cf * 1.25) * el), gm, 1)
-        for j, t in enumerate(fo):
-            vj = lo - 2 - j * max(3, cada // 2)
-            if vj >= 0:
-                textos.append((t, xf + (1 - _entra(vj, 7)) * .03 * u, yf + j * paso, PE.clamp((vj + 1) / 5.0), "math*", pf, col))
-    L.pega(frame, col, 0 if quem else .6)
-    LA.pega(frame, ac, 0 if quem else .4, 0 if quem else .3)
-    for t, x, y, al, fu, px, c in textos:
-        iz = fu.endswith("*")
-        fu = fu.rstrip("*")
-        base = y if iz else y + _cap(px, fu) * .5 - .012 * u
-        x = min(max(x, x0 * .5), W - x0 * .5)
-        a, ox, oy, av = _glifo(t, px, fu, 0)                  # halo corto (tinta o papel) para que la letra no se pierda
-        b = cv2.GaussianBlur(cv2.copyMakeBorder(a, 24, 24, 24, 24, cv2.BORDER_CONSTANT), (0, 0), 6 if quem else 5)
-        b = cv2.convertScaleAbs(b, alpha=2.2 if quem else 1.0)
-        _mete(frame, b, PE.hex2bgr(g.get("papel", "#f6f2ea")) if quem else (0, 0, 0), (x if iz else x - av / 2.0) + ox - 24, base + oy - (24 if quem else 22), (.8 if quem else .75) * al)
-        _escribe(frame, t, px, fu, c, x, base, 0, al, "l" if iz else "c")
-
-
 # ----------------------------------------------------------------------------- grabado y neón dibujado a mano
 def hd_umbral(frame, p, i, s, R):
     """Umbral con trama: sombras a tinta plena, luces a papel y los medios resueltos con línea de buril (o punto)."""
@@ -647,7 +398,7 @@ def hd_umbral(frame, p, i, s, R):
     l = cv2.resize(q, (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
     um = p.get("umbral", .32)
     t = np.clip((l - um * .62) / (.98 - um * .62), 0, 1) ** p.get("gamma", .8)
-    trama = p.get("trama", "lineas")
+    trama = p.get("trama", "grano")
     paso = p.get("paso", .0085) * u
     key = ("rej", W, H, paso)
     if key not in _PZ:
@@ -655,6 +406,9 @@ def hd_umbral(frame, p, i, s, R):
     yy, xx = _PZ[key]
     if trama == "plana":
         k = np.clip((t - .3) * 14 + .5, 0, 1)
+    elif trama == "grano":                                    # luces de vidrio esmerilado: puntos sueltos que cambian cada 2 cuadros
+        n = _rng("gr", i // 2).rand(int(H / (.0022 * u)) + 1, int(W / (.0022 * u)) + 1).astype(np.float32)
+        k = np.clip((t * 1.25 - .10 - cv2.resize(n, (W, H), interpolation=cv2.INTER_LINEAR) * .80) * 3.2 + .28, 0, 1)
     else:
         rel = cv2.GaussianBlur(cv2.resize(q, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), .014 * u / 4)
         rel = cv2.resize(rel, (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
@@ -672,7 +426,7 @@ def hd_umbral(frame, p, i, s, R):
     vi = p.get("vineta", .55)
     d = ((xx / W - .5) ** 2 + (yy / H - .5) ** 2) * 2
     k = k * (1 - vi * np.clip(d - .12, 0, 1)) * p.get("luz", 1.0)
-    a, b = np.array(PE.hex2bgr(p.get("tinta", "#0d0c0e")), np.float32), np.array(PE.hex2bgr(p.get("papel", "#d9d2c3")), np.float32)
+    a, b = np.array(PE.hex2bgr(p.get("tinta", "#0d0c0e")), np.float32), np.array(PE.hex2bgr(p.get("papel", "#e2d8c4")), np.float32)
     return (a + (b - a) * k[..., None]).astype(np.uint8)
 
 
@@ -683,7 +437,7 @@ def _ruido_suave(r, n, nudos):
 
 def hd_neon(frame, g, lf, W, H, seed, R):
     u = PE.corto(W, H)
-    col = np.array(_col(g, "color", "#39ff88"), np.float32)
+    col = np.array(_col(g, "color", "#ffb27a"), np.float32)
     x0, y0, x1, y1 = _area(W, H)
     cx, cy = g.get("x", .5) * W, g.get("y", .5) * H
     w, h = g.get("ancho", .5) * min(W, (x1 - x0)), g.get("alto", .34) * u
@@ -691,7 +445,7 @@ def hd_neon(frame, g, lf, W, H, seed, R):
     paso = lf // max(1, g.get("hierve", 3))                   # la línea cambia un poco cada 3 cuadros
     r, rf = _rng("neo", seed, forma, paso), _rng("neof", seed, forma)
     e = PE.EASE["inout"](PE.clamp((lf + 1) / float(max(1, g.get("traza", 12)))))
-    gro = max(3.0, g.get("grosor", .011) * u)
+    gro = max(2.0, g.get("grosor", .0048) * u)
     lay = np.zeros((H, W), np.uint8)
     puntas = []
 
@@ -710,7 +464,7 @@ def hd_neon(frame, g, lf, W, H, seed, R):
         pres = (.5 + .5 * np.clip(np.minimum(s * 7, (1 - s) * 5), 0, 1) ** .7) * (1 + .2 * _ruido_suave(rf, n, nd + 3) + .1 * _ruido_suave(r, n, nd * 2))
         m = max(2, int(round(n * ee)))
         for j in range(m - 1):
-            cv2.line(lay, tuple(int(v) for v in np.round(q[j] * 8)), tuple(int(v) for v in np.round(q[j + 1] * 8)), 255, max(2, int(round(gro * k * pres[j]))), cv2.LINE_AA, 3)
+            cv2.line(lay, tuple(int(v) for v in np.round(q[j] * 8)), tuple(int(v) for v in np.round(q[j + 1] * 8)), 255, max(1, int(round(gro * k * pres[j]))), cv2.LINE_AA, 3)
         if ee < 1:
             puntas.append(q[m - 1])
     lin = lambda a, b, n=30: np.linspace(a, b, n)
@@ -734,7 +488,7 @@ def hd_neon(frame, g, lf, W, H, seed, R):
         trazo(np.stack([cx + np.cos(a) * w / 2 * (1.03 - z * .07), cy + np.sin(a) * h / 2 * (1.05 - z * .1)], 1))
     elif forma == "flecha":                                   # curva con lazo de muñeca y punta de dos golpes
         t = np.linspace(0, 1, 60)
-        p = np.stack([cx - w / 2 + t * w, cy + h * .3 - np.sin(t * math.pi * .78) * h * .75], 1)
+        p = np.stack([cx + (-w / 2 + t * w) * (-1 if g.get("espejo") else 1), cy + h * .3 - np.sin(t * math.pi * .78) * h * .75], 1)
         trazo(p, 0, .72)
         d = p[-1] - p[-6]
         a = math.atan2(d[1], d[0])
@@ -795,7 +549,7 @@ def hd_neon(frame, g, lf, W, H, seed, R):
     b3 = cv2.GaussianBlur(q4, (0, 0), .085 * u / 4 * k).astype(np.float32) / 255
     L = lambda m: cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
     osc = L(np.clip(b2 * 1.5 + b3 * 2.0, 0, 1)) * g.get("apaga", .7) * (1 - qk)   # primero se apaga lo de alrededor: sobre papel claro el brillo no se ve
-    luz = L((b1 * .55 + b2 * .95 + b3 * 1.25) * fl * (1 + 1.6 * qk))
+    luz = L((b1 * .60 + b2 * .70 + b3 * .55) * g.get("brillo", 1.0) * fl * (1 + 1.6 * qk))
     A = (lay.astype(np.float32) / 255)[..., None]
     nuc = np.clip(cv2.GaussianBlur(lay, (0, 0), max(1.0, gro * .2)).astype(np.float32) / 255 * 2.1 - 1.02, 0, 1)[..., None]
     tubo = col * .8 + 51
@@ -805,178 +559,6 @@ def hd_neon(frame, g, lf, W, H, seed, R):
     if qk > 0:                                                # el plano se sobreexpone y termina en blanco
         f = f * (1 + 1.4 * qk) + 255 * PE.EASE["in"](PE.clamp((lf - quema - 1) / 5.0))
     frame[:] = np.clip(f, 0, 255).astype(np.uint8)
-
-
-# ----------------------------------------------------------------------------- cintillo de titular
-def hd_cintillo(frame, g, lf, W, H, seed, R):
-    u = PE.corto(W, H)
-    v = PE.fmt(W, H) != "h"
-    x0, y0, x1, y1 = _area(W, H)
-    alto = int(g.get("alto", .125 if v else .115) * u)
-    pie = int(alto * .44) if g.get("pie") else 0
-    sec = g.get("seccion", "ÚLTIMA HORA")
-    hs = int(alto * .46) if sec else 0
-    cy = g["y"] * H if g.get("y") is not None else y1 - alto / 2.0 - pie
-    ya = int(min(max(cy - alto / 2.0, hs), H - alto - pie)); yb = ya + alto
-    ac, fo = _col(g, "acento", "#e5281d"), np.float32(_col(g, "fondo", "#0b0b0d"))
-    e = PE.EASE["out"](PE.clamp((lf + 1) / 9.0))
-    xe = int(W * e)
-    blanco = PE.hex2bgr(g.get("color", "#ffffff"))
-    # sombra que la banda deja sobre el plano, arriba y abajo
-    d = np.abs(np.arange(H, dtype=np.float32) - (ya + yb + pie) / 2.0) - (alto + pie) / 2.0
-    s = 255 - (np.exp(-np.maximum(0, d) / (.045 * u)) * 95 * e).astype(np.uint8)
-    frame[:] = cv2.multiply(frame, cv2.merge([np.repeat(s[:, None], W, 1)] * 3), scale=1 / 255.0)
-    band = frame[ya:yb + pie, :xe]                            # vidrio oscuro: plano desenfocado + tinte con degradado
-    if band.size:
-        q = cv2.resize(cv2.GaussianBlur(cv2.resize(band, (max(2, xe // 8), max(2, (alto + pie) // 8)), interpolation=cv2.INTER_AREA), (0, 0), 3), (xe, alto + pie), interpolation=cv2.INTER_LINEAR).astype(np.float32)
-        t = np.linspace(.76, .9, alto + pie, dtype=np.float32)[:, None, None]
-        t[alto:] = .95
-        q = q * (1 - t) + (fo * 1.5 + 10) * t
-        q[:max(1, int(.0018 * u))] += 34
-        frame[ya:yb + pie, :xe] = np.clip(q, 0, 255).astype(np.uint8)
-    # titular en serif que corre por detrás de la caja
-    px = alto * .56
-    fecha = g.get("fecha", "24 DIC").split()
-    dos = len(fecha) == 2 and len(fecha[0]) <= 3
-    if dos:                                                   # día grande y mes chico, como hoja de calendario
-        pd, pm = alto * .66, max(.036 * u, alto * .3)
-        fw = int(_glifo(fecha[0], pd, "sans", -0.05)[3] + _glifo(fecha[1], pm, "negrita", .02)[3] + alto * .62)
-    else:
-        pd = alto * .42
-        fw = int(_glifo(" ".join(fecha), pd, "sans", -0.01)[3] + alto * .6)
-    ef = _entra(lf - 3, 8)
-    xf = int(x0)
-    fu = "serif" if g.get("serif", True) else "negrita"
-    a, ox, oy, av = _glifo(g["texto"], px, fu, -0.015)
-    sep = alto * .9
-    per = av + sep
-    vel = g.get("velocidad", .0048) * u
-    off = max(0, lf - g.get("espera", 14)) * vel
-    ini = xf + fw + int(alto * .36)
-    cap = _cap(px, fu)
-    base = int(ya + (alto + cap) / 2.0)
-    capa = np.zeros((alto, max(1, W - ini)), np.uint8)
-    x = -(off % per)
-    et = _entra(lf - 5, 10)
-    while x < capa.shape[1]:
-        X, Y = int(round(x + ox + (1 - et) * .1 * u)), base + oy - ya
-        xa, xb_ = max(0, X), min(capa.shape[1], X + a.shape[1])
-        ya_, yb_ = max(0, Y), min(alto, Y + a.shape[0])
-        if xb_ > xa and yb_ > ya_:
-            capa[ya_:yb_, xa:xb_] = np.maximum(capa[ya_:yb_, xa:xb_], a[ya_ - Y:yb_ - Y, xa - X:xb_ - X])
-        x += per
-    fin = np.clip(np.minimum((np.arange(capa.shape[1]) + (.0 if off == 0 else .0) * u) / (.05 * u) + (1 if off <= 0 else .0), (capa.shape[1] - np.arange(capa.shape[1])) / (.09 * u)), 0, 1)
-    capa = (capa * fin[None] * PE.clamp((lf - 4) / 6.0)).astype(np.uint8)
-    _mete(frame, capa, blanco, ini, ya)
-    x = -(off % per) - sep / 2.0                              # rombo entre vuelta y vuelta
-    while x < capa.shape[1]:
-        if x > .02 * u and lf > 8:
-            c_ = np.array([ini + x, ya + alto / 2.0])
-            rr = alto * .085
-            cv2.fillPoly(frame, [np.int32((c_ + np.array([(0, -rr), (rr, 0), (0, rr), (-rr, 0)])) * 8)], ac, cv2.LINE_AA, 3)
-        x += per
-    # caja de fecha: baja desde la banda, con luz arriba y filo abajo
-    hh = alto + int(.012 * u)
-    yy0 = ya - int(.006 * u) - int((1 - ef) * alto * .5)
-    if lf >= 3:
-        som = cv2.GaussianBlur(cv2.copyMakeBorder(np.full((hh, fw), 255, np.uint8), 30, 30, 30, 30, cv2.BORDER_CONSTANT), (0, 0), 11)
-        _mete(frame, som, (0, 0, 0), xf - 24, yy0 - 24, .5 * ef)
-        t = np.linspace(1.12, .82, hh, dtype=np.float32)[:, None, None]
-        tex = np.clip(np.float32(ac) * t + np.linspace(14, 0, hh, dtype=np.float32)[:, None, None], 0, 255) * np.ones((1, fw, 1), np.float32)
-        _mete(frame, _caja(fw, hh, .004 * u), tex.astype(np.uint8), xf, yy0, PE.clamp((lf - 2) / 3.0))
-        b = yy0 + (hh + (_cap(pd, "sans"))) / 2.0
-        if dos:
-            x = xf + alto * .22
-            x += _escribe(frame, fecha[0], pd, "sans", (255, 255, 255), x, b, -0.05, ef) + alto * .14
-            _escribe(frame, fecha[1], pm, "negrita", (255, 255, 255), x, b, .02, ef)
-        else:
-            _escribe(frame, " ".join(fecha), pd, "sans", (255, 255, 255), xf + fw / 2.0, b, -0.01, ef, "c")
-    if sec:                                                   # pestaña de sección encima de la banda
-        es = _entra(lf - 6, 8)
-        ps = max(.034 * u, hs * .56)
-        w = int(_glifo(sec, ps, "negrita", .06)[3] + hs * .9)
-        ys = int(ya - hs * es)
-        if lf >= 6 and ya > ys:
-            _mete(frame, np.full((ya - ys, w), 255, np.uint8), (246, 246, 246), xf + fw, ys)
-            tmp = frame[ys:ya]
-            punto = .8 + .2 * math.cos(lf * .5)
-            _mete(tmp, _caja(hs * .2, hs * .2, hs * .1), ac, xf + fw + hs * .34, (hs - hs * .2) / 2.0, punto)
-            _escribe(tmp, sec, ps, "negrita", (20, 18, 18), xf + fw + hs * .68, (hs + _cap(ps, "negrita")) / 2.0, .04)
-    if pie:
-        pp = _cabe(g["pie"], max(.034 * u, pie * .56), "media", 0, x1 - x0)
-        _escribe(frame, g["pie"], pp, "media", blanco, x0, yb + (pie + _cap(pp, "media")) / 2.0, 0, .8 * et)
-    cv2.rectangle(frame, (0, yb + pie), (xe, yb + pie + max(2, int(.005 * u))), ac, -1)
-
-
-# ----------------------------------------------------------------------------- recuadro testigo
-def hd_testigo(frame, g, lf, W, H, seed, R):
-    u = PE.corto(W, H)
-    v = PE.fmt(W, H) != "h"
-    x0, y0, x1, y1 = _area(W, H)
-    w = int(g.get("ancho", .5 if not v else .56) * u)
-    h = int(w * g.get("aspecto", .68))
-    esq = g.get("esquina", "abajo_der")
-    cx = (x1 - w / 2.0) if "der" in esq else (x0 + w / 2.0) if "izq" in esq else W / 2.0
-    cy = (y1 - h / 2.0) if "abajo" in esq else (y0 + h / 2.0) if "arriba" in esq else H / 2.0
-    e = _rebote((lf + 1) / 10.0, 1.2)
-    fl = math.sin(lf * .07) * .0035 * u
-    src = R.source(g["src"]).frame(g.get("in", 0) + lf / float(R.fps))
-    k = max(w / src.shape[1], h / src.shape[0]) * (1.14 - .06 * PE.clamp(lf / 60.0))
-    M = np.float32([[k, 0, w / 2.0 - k * src.shape[1] / 2], [0, k, h / 2.0 - k * src.shape[0] / 2]])
-    if k < .7:                                                # reduce por área antes de encuadrar, para que no parpadee
-        z = cv2.resize(src, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
-        ox, oy = max(0, (z.shape[1] - w) // 2), max(0, (z.shape[0] - h) // 2)
-        rec = cv2.resize(z[oy:oy + h, ox:ox + w], (w, h))
-    else:
-        rec = cv2.warpAffine(src, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
-    # fuga de luz: dos manchas que se mueven y laten, en pantalla (no lavan los negros)
-    lat = .5 + .5 * math.sin(lf * g.get("late", .35))
-    yy, xx = np.mgrid[0:h // 4 + 1, 0:w // 4 + 1].astype(np.float32) * 4
-    xx, yy = xx / w, yy / h
-    c1, c2 = np.float32(_col(g, "fuga", "#ff7a2f")), np.float32(_col(g, "fuga2", "#ffd27a"))
-    m1 = np.exp(-(((xx + .04 - .1 * lat) / .3) ** 2 + ((yy - .35 - .18 * math.sin(lf * .11)) / .75) ** 2)) * (.3 + .5 * lat)
-    m2 = np.exp(-(((xx - .03) / .12) ** 2 + ((yy - .55 + .2 * math.sin(lf * .09)) / .5) ** 2)) * (.15 + .6 * lat ** 2)
-    m3 = np.exp(-(((xx - 1.03) / .13) ** 2 + ((yy - .2) / .5) ** 2)) * .4 * (1 - lat)
-    fuga = cv2.resize(m1[..., None] * c1 + (m2 + m3)[..., None] * c2, (w, h), interpolation=cv2.INTER_LINEAR)
-    rec = 255 - (255 - rec.astype(np.float32)) * (1 - np.clip(fuga, 0, 255) / 255.0)
-    rad = g.get("radio", .034) * u
-    m = _caja(w, h, rad)
-    t = np.linspace(1, .35, h, dtype=np.float32)[:, None]     # filo claro, más vivo arriba
-    fi = cv2.subtract(m, _caja_dentro(w, h, rad, max(2, .0032 * u))).astype(np.float32) / 255 * t * g.get("filo", .85)
-    rec = np.clip(rec * (1 - fi[..., None]) + 255 * fi[..., None], 0, 255).astype(np.uint8)
-    ap = g.get("apaga", .28) * PE.clamp((lf + 1) / 10.0)      # el plano grande cede un poco
-    if ap:
-        frame[:] = cv2.convertScaleAbs(frame, alpha=1 - ap)
-    s = .72 + .28 * e
-    ww, hh = max(2, int(w * s)), max(2, int(h * s))
-    if s != 1:
-        rec, m = cv2.resize(rec, (ww, hh), interpolation=cv2.INTER_LINEAR), cv2.resize(m, (ww, hh), interpolation=cv2.INTER_LINEAR)
-    al = PE.clamp((lf + 1) / 4.0)
-    X, Y = cx - ww / 2.0, cy - hh / 2.0 + fl
-    p = int(.07 * u)
-    sm = cv2.copyMakeBorder(cv2.resize(m, (ww // 4 + 1, hh // 4 + 1), interpolation=cv2.INTER_AREA), p // 4, p // 4, p // 4, p // 4, cv2.BORDER_CONSTANT)
-    for sg, dy, a_ in ((.02, .022, .6), (.005, .006, .4)):
-        b = cv2.resize(cv2.GaussianBlur(sm, (0, 0), sg * u / 4), None, fx=4, fy=4, interpolation=cv2.INTER_LINEAR)
-        _mete(frame, b, (0, 0, 0), X - p // 4 * 4, Y - p // 4 * 4 + dy * u, a_ * al)
-    _mete(frame, m, rec, X, Y, al)
-    if g.get("rotulo") and lf >= 5:                           # rótulo dentro de la ventana, con punto rojo que late
-        er = _entra(lf - 5, 7)
-        px = _cabe(g["rotulo"], g.get("letra", .036 if v else .032) * u, "negrita", .03, w * .72)
-        cap = _cap(px, "negrita")
-        hp = int(cap + px * .95)
-        wp = int(_glifo(g["rotulo"], px, "negrita", .03)[3] + hp * 1.15)
-        xp, yp = X + .022 * u, Y + .022 * u
-        _mete(frame, _caja(max(hp, wp * er), hp, hp / 2.0), (14, 13, 12), xp, yp, .72 * er)
-        cv2.circle(frame, (int((xp + hp * .5) * 8), int((yp + hp / 2.0) * 8)), int(hp * .15 * 8), tuple(int(c * (.75 + .25 * math.cos(lf * .4))) for c in (52, 58, 245)), -1, cv2.LINE_AA, 3)
-        _escribe(frame, g["rotulo"], px, "negrita", (255, 255, 255), xp + hp * .82, yp + (hp + cap) / 2.0, .03, PE.clamp((lf - 7) / 5.0))
-
-
-def _caja_dentro(w, h, rad, g_):
-    m = np.zeros((h, w), np.uint8)
-    o = int(round(g_))
-    c = _caja(w - 2 * o, h - 2 * o, max(1.0, rad - o))
-    m[o:o + c.shape[0], o:o + c.shape[1]] = c
-    return m
 
 
 # ----------------------------------------------------------------------------- ráfaga de titulares
@@ -990,7 +572,7 @@ def _hoja(s, n, k, W, H, R):
     v = PE.fmt(W, H) == "v"
     r = _rng("tit", k, n)
     x0, y0, x1, y1 = _area(W, H)
-    papel = np.float32([(214, 229, 238), (205, 222, 233), (222, 233, 239), (196, 214, 226)][r.randint(4)])
+    papel = np.float32([(168, 194, 208), (160, 186, 201), (174, 199, 211), (152, 178, 194)][r.randint(4)])
     fib = _rng("fibra", n % 3)
     ru = cv2.GaussianBlur(fib.standard_normal((H // 2, W // 2)).astype(np.float32), (0, 0), .9) * 11
     ru += cv2.resize(fib.standard_normal((9, 9)).astype(np.float32), (W // 2, H // 2), interpolation=cv2.INTER_CUBIC) * 4.5
@@ -1012,9 +594,9 @@ def _hoja(s, n, k, W, H, R):
         return av
     m = (W * .1, W * .9) if not v else (W * .085, W * .915)
     ancho = m[1] - m[0]
-    fuente = ["serif", "bodoni", "serif", "condensada"][r.randint(4)]
+    fuente = ["serif", "bodoni", "serif", "bodoni"][r.randint(4)]
     tr = -0.02 if fuente != "condensada" else 0.0
-    px = r.uniform(.15, .185) * u * (1.0 if fuente != "condensada" else 1.15)
+    px = r.uniform(*s.get("alto", (.115, .150))) * u * (1.0 if fuente != "condensada" else 1.15)
     ws = tit[n].split()
     for _ in range(30):                                       # el titular manda: hasta 3 (h) o 5 (v) renglones a todo el ancho
         lin, cur = [], ""
@@ -1034,7 +616,7 @@ def _hoja(s, n, k, W, H, R):
     med = s.get("medios", ["EL DIARIO", "LA GACETA", "CRÓNICA", "EL MATUTINO"])
     pc = .05 * u                                              # cabecera: medio en rojo, fecha a la derecha y filete doble
     yb = top - .075 * u
-    imp(roja, med[r.randint(len(med))], pc, "sans", m[0], yb, .02)
+    imp(tinta, med[r.randint(len(med))], pc, "bodoni", m[0], yb, .02)
     t = s.get("fecha", "EDICIÓN DE LA MAÑANA")
     pf = .032 * u
     imp(tinta, t, pf, "negrita", m[1] - _glifo(t, pf, "negrita", .06)[3], yb, .06, .85)
@@ -1094,11 +676,11 @@ def _hoja(s, n, k, W, H, R):
     kt = tinta.astype(np.float32) / 255 * np.clip(.93 - np.maximum(0, ru) * .012, 0, 1)      # la tinta no tapa toda la fibra
     if marca.any():
         km = (cv2.GaussianBlur(marca, (0, 0), 1.2).astype(np.float32) / 255 * .9)[..., None]
-        f = f * (1 - km) + f * (np.float32(_col(s, "acento", "#ffd62e")) / 255.0) * km
+        f = f * (1 - km) + f * (np.float32(_col(s, "acento", "#e8a06a")) / 255.0) * km
     f = f * (1 - kt[..., None]) + np.float32((26, 22, 22)) * kt[..., None]
     kr = roja.astype(np.float32)[..., None] / 255 * .92
     f = f * (1 - kr) + np.float32((32, 30, 186)) * kr
-    f *= (1.03 - .2 * np.clip(((xx / W - .5) ** 2 + (yy / H - .45) ** 2) * 1.7, 0, 1))[..., None]
+    f *= (np.clip(1.06 - 1.15 * np.hypot((xx / W - .42) * (1.0 if not v else .8), yy / H - .36) ** 1.35, .10, 1))[..., None]
     _PZ[key] = (np.clip(f, 0, 255).astype(np.uint8), r.uniform(-3.5, 3.5), r.uniform(1.04, 1.09), r.uniform(-.008, .008), r.uniform(-.015, .015))
     return _PZ[key]
 
@@ -1118,38 +700,304 @@ def hd_titulares(R, s, i, k):
     b, g_, r_ = cv2.split(f)
     T = lambda c, a: cv2.warpAffine(c, np.float32([[1, 0, a], [0, 1, a * .15]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
     f = cv2.merge([T(b, d), g_, T(r_, -d)])
-    if s.get("sub"):                                          # subtítulo quieto: lo único que no se mueve en la ráfaga
-        h_ = PE.fmt(W, H) == "h"
-        px = s.get("alto_sub", .078 if h_ else .082) * u
-        ls = [s["sub"]]
-        mx = (x1 - x0) * .92
-        while max(_glifo(l, px, "negrita", -0.04)[3] for l in ls) > mx:       # largo: dos o tres renglones antes que letra chica
-            ws, m_ = s["sub"].split(), len(ls) + 1
-            if m_ > min(3, len(ws)):
-                px *= .94
-                continue
-            tot, ls, cur = len(s["sub"]) / float(m_), [], ""
-            for w in ws:
-                if cur and len(cur) + len(w) / 2.0 > tot and len(ls) < m_ - 1:
-                    ls.append(cur); cur = w
-                else:
-                    cur = (cur + " " + w).strip()
-            ls.append(cur)
-        cap = _cap(px, "negrita")
-        w, h = int(max(_glifo(l, px, "negrita", -0.04)[3] for l in ls) + px * .95), int(cap + px * 1.2 * (len(ls) - 1) + px * .95)
-        e = _rebote((i + 1) / 7.0, 1.3)
-        cy = y1 - h / 2.0
-        X, Y = W / 2.0 - w / 2.0, cy - h / 2.0 + (1 - e) * .04 * u
-        p = int(.06 * u)
-        sm = cv2.GaussianBlur(cv2.copyMakeBorder(cv2.resize(_caja(w, h, .012 * u), (max(1, w // 4), max(1, h // 4))), p // 4, p // 4, p // 4, p // 4, cv2.BORDER_CONSTANT), (0, 0), .018 * u / 4)
-        _mete(f, cv2.resize(sm, None, fx=4, fy=4), (0, 0, 0), X - p, Y - p + .014 * u, .6)
-        _mete(f, _caja(w, h, .012 * u), (16, 14, 14), X, Y, PE.clamp((i + 1) / 3.0))
-        for q_, l in enumerate(ls):
-            _escribe(f, l, px, "negrita", (255, 255, 255), W / 2.0, Y + px * .475 + cap + q_ * px * 1.2, -0.04, 1, "c")
+    v = PE.fmt(W, H) != "h"
+    if s.get("sub"):                                          # la pregunta queda quieta abajo, donde el papel se va a la sombra
+        yy = np.arange(H, dtype=np.float32)[:, None] / H
+        _apaga8(f, 0, 0, _memo(("tsb", W, H), lambda: np.repeat((np.clip((yy - (.50 if not v else .46)) / .22, 0, 1) * 255).astype(np.uint8), W, 1)), .93)
+        _frase(f, s["sub"], i, W, H, W * .5, H * s.get("sub_y", .82 if not v else .70), s.get("alto_sub", .044 if not v else .052) * u, _ft(s.get("fuente"), "sans"), "#f3ecdf", W * (.7 if not v else .82), "c", -.012, _ft("cursiva"), cada=2)
     return f
 
 
+def _toma_a_cuadro(R, k, lf, g):
+    """Función que lleva un punto de la toma (fracción de la fuente) al cuadro, siguiendo la cámara del plano. Devuelve también el segundo de la toma."""
+    s = R.shots[k] if k < len(R.shots) else R.shots[-1]
+    i = lf + g.get("start", 0)
+    im = R.source(s["src"]).frame(s.get("in", 0) + i / float(R.fps) * s.get("speed", 1.0))
+    h, w = im.shape[:2]
+    c = s.get("cam", {})
+    p = PE.EASE[c.get("ease", "linear")](PE.clamp(i / float(max(s["dur"] - 1, 1))))
+    q = PE.quad(w, h, R.W, R.H, PE.kf(c.get("s", [1.0, 1.06]), p), PE.kf(c.get("x", 0), p), PE.kf(c.get("y", 0), p), PE.kf(c.get("rz", 0), p))
+    M = cv2.getPerspectiveTransform(np.float32([[0, 0], [1, 0], [1, 1], [0, 1]]), np.float32(q))
+    return (lambda pts: cv2.perspectiveTransform(np.float32(pts).reshape(-1, 1, 2), M).reshape(-1, 2)), s.get("in", 0) + i / float(R.fps) * s.get("speed", 1.0)
+
+
+def _pista(p, t):
+    """Caja (cx, cy, ancho, alto) de una pista en el segundo t. claves: [[segundo, cx, cy, ancho, alto], …]; None fuera de su tramo."""
+    c = np.float32(p["claves"])
+    if t < c[0, 0] - .021 or t > c[-1, 0] + p.get("dura", .05):
+        return None
+    return [float(np.interp(t, c[:, 0], c[:, j])) for j in range(1, 5)]
+
+
+# ----------------------------------------------------------------------------- seguimiento con cajas
+def hd_vigilancia(frame, g, lf, W, H, seed, R):
+    """Cajas de detección que siguen algo de la toma: esquinas finas, guías hasta la orilla con su coordenada, nombre y dato. Sin placas ni marcos.
+    pistas: [{"claves": [[segundo, cx, cy, ancho, alto], …] en fracción de la toma, "nombre", "dato", "estela", "principal"}] · o puntos/auto."""
+    u, v = PE.corto(W, H), PE.fmt(W, H) != "h"
+    col, ac = g.get("color", "#e9e6dc"), g.get("acento", "#ff6a2b")
+    fino, al = max(1, int(round(g.get("trazo", .0016) * u))), g.get("alto", .024 if not v else .028) * u
+    cajas = []
+    if g.get("pistas"):
+        T, t = _toma_a_cuadro(R, seed, lf, g)
+        for p in g["pistas"]:
+            c = _pista(p, t)
+            if c is None:
+                continue
+            q = T([[c[0] - c[2] / 2, c[1] - c[3] / 2], [c[0] + c[2] / 2, c[1] + c[3] / 2]])
+            e = []
+            if p.get("estela"):                               # por dónde ha pasado
+                for z in np.linspace(max(p["claves"][0][0], t - p["estela"]), t, 26):
+                    b = _pista(p, z)
+                    if b:
+                        e.append(T([[b[0], b[1]]])[0])
+            cajas.append((q[0], q[1], p, e))
+    else:
+        for n, (x, y) in enumerate(_puntos(frame, g, W, H, seed, lf)):
+            d = np.float32([1, 1]) * g.get("caja", .12) * u / 2
+            cajas.append((np.float32([x, y]) - d, np.float32([x, y]) + d, {"nombre": "%02d" % (n + 1), "guias": False}, []))
+    for n, (a, b, p, est) in enumerate(cajas):
+        lo = lf - p.get("entra", n * 4)
+        if lo < 0:
+            continue
+        e = PE.EASE["out"](PE.clamp((lo + 1) / 7.0))
+        a, b = a - (1 - e) * .05 * u - .010 * u, b + (1 - e) * .05 * u + .010 * u
+        lay, ten = np.zeros((H, W), np.uint8), np.zeros((H, W), np.uint8)
+        L = min(.030 * u, .32 * min(b - a))
+        for sx, sy in ((0, 0), (1, 0), (1, 1), (0, 1)):
+            c = np.float32([(a, b)[sx][0], (a, b)[sy][1]])
+            _raya(lay, c, c + (L * (1 - 2 * sx), 0), fino + 1); _raya(lay, c, c + (0, L * (1 - 2 * sy)), fino + 1)
+        cx, cy = (a + b) / 2
+        if p.get("guias", True):                              # guías: van del borde de la caja a la orilla
+            for q0, q1 in (((0, cy), (a[0], cy)), ((b[0], cy), (W, cy)), ((cx, 0), (cx, a[1])), ((cx, b[1]), (cx, H))):
+                _raya(ten, q0, q1, fino, 95 * e)
+        for q in range(1, len(est)):
+            _raya(lay, est[q - 1], est[q], fino + 1, 255 * q / float(len(est)))
+        c = ac if p.get("principal", n == 0) else col
+        _pinta(frame, ten, col, 1, 0, u); _pinta(frame, lay, c, e, .5, u)
+        x0, y0, x1, y1 = _area(W, H, False)
+        if p.get("nombre"):
+            t_ = p["nombre"]
+            ab = b[1] + al * 3.4 < y1 and not p.get("arriba")
+            y = b[1] + al * 1.5 if ab else a[1] - al * (3.0 if p.get("dato") else 1.4)
+            _dato(frame, t_, a[0], y, al, c, "l", e)
+            if p.get("dato"):
+                _dato(frame, p["dato"], a[0], y + al * 1.7, al, col, "l", PE.clamp((lo - 5) / 4.0))
+        if p.get("guias", True):
+            _dato(frame, "%04d" % int(cx / W * 1920), min(cx + al * .7, x1 - al * 4), y0 + al * .5, al * .88, col, "l", .8 * e)
+            _dato(frame, "%04d" % int(cy / H * 1080), x0, cy - al * 1.1, al * .88, col, "l", .8 * e)
+
+
+# ----------------------------------------------------------------------------- rastreo
+def hd_rastreo(frame, g, lf, W, H, seed, R):
+    """Puntos de la imagen unidos por líneas finas, con su coordenada, y dos o tres recortes en negativo que se corren. auto: N o puntos."""
+    u, v = PE.corto(W, H), PE.fmt(W, H) != "h"
+    col, ac = g.get("color", "#e9e6dc"), g.get("acento", "#ff6a2b")
+    pts = [np.float32(p) for p in _puntos(frame, g, W, H, seed, lf)]
+    if not pts:
+        return
+    r, ori = _rng("ras", seed, lf // g.get("salta", 5)), frame.copy()
+    for q in range(g.get("recortes", 3)):                     # losetas: la imagen misma, corrida y en negativo
+        p = pts[r.randint(len(pts))]
+        w, h = [int(z * u) for z in (r.uniform(.08, .20), r.uniform(.05, .11))]
+        x, y = int(np.clip(p[0] - w / 2, 0, W - w)), int(np.clip(p[1] - h / 2, 0, H - h))
+        x2, y2 = int(np.clip(x + r.uniform(-.09, .09) * u, 0, W - w)), int(np.clip(y + r.uniform(-.06, .06) * u, 0, H - h))
+        t = ori[y:y + h, x:x + w]
+        gr = cv2.cvtColor(255 - t if q % 2 == 0 else t, cv2.COLOR_BGR2GRAY)
+        frame[y2:y2 + h, x2:x2 + w] = cv2.convertScaleAbs(cv2.merge([gr] * 3), alpha=g.get("recorte_luz", .72))
+    lay, fino = np.zeros((H, W), np.uint8), max(1, int(round(.0015 * u)))
+    orden = sorted(range(len(pts)), key=lambda q: pts[q][0] if not v else pts[q][1])
+    e = PE.clamp((lf + 1) / float(g.get("traza", 14))) * (len(pts) - 1)
+    for j in range(len(orden) - 1):
+        z = PE.clamp(e - j)
+        if z > 0:
+            a, b = pts[orden[j]], pts[orden[j + 1]]
+            _raya(lay, a, a + (b - a) * z, fino, 210)
+    for j, q in enumerate(orden):
+        if e >= j - .01:
+            cv2.circle(lay, _i(pts[q]), int(.0060 * u * 16), 255, fino, cv2.LINE_AA, 4)
+            cv2.circle(lay, _i(pts[q]), int(.0018 * u * 16), 255, -1, cv2.LINE_AA, 4)
+    _pinta(frame, lay, col, 1, .4, u)
+    al = g.get("alto", .022 if not v else .026) * u
+    x0, y0, x1, y1 = _area(W, H, False)
+    for j, q in enumerate(orden):
+        if e >= j - .01:
+            p = pts[q]
+            iz = p[0] > x1 - al * 9
+            _dato(frame, "%.3f  %.3f" % (p[0] / W, p[1] / H), p[0] + (-1 if iz else 1) * .012 * u, p[1] - al * 1.1, al, ac if j == int(lf / 6) % len(orden) else col, "r" if iz else "l")
+
+
+# ----------------------------------------------------------------------------- diagramas
+def _presets(g, W, H, u):
+    """Las figuras de siempre (circulo, ejes, triangulo, angulo, espiral, formula) como trazos sueltos alrededor de (x, y)."""
+    cx, cy, r = g.get("x", .5) * W, g.get("y", .5) * H, g.get("radio", .26) * u
+    P = lambda a, z=1.0: [(cx + math.cos(a) * r * z) / W, (cy + math.sin(a) * r * z) / H]
+    V = [P(-math.pi / 2 + q * 2 * math.pi / 3) for q in range(3)]
+    d = {"circulo": [{"linea": [P(-1.6 + q * 2 * math.pi / 72) for q in range(73)]}],
+         "ejes": [{"linea": [[(cx - 1.35 * r) / W, cy / H], [(cx + 1.35 * r) / W, cy / H]], "guiones": True, "tenue": True}, {"linea": [[cx / W, (cy + 1.3 * r) / H], [cx / W, (cy - 1.3 * r) / H]], "guiones": True, "tenue": True}],
+         "triangulo": [{"linea": V + V[:1]}], "angulo": [{"linea": [P(-math.pi / 2 + q * (2 * math.pi / 3) / 24, .34) for q in range(25)], "acento": True, "cota": "120°"}],
+         "espiral": [{"linea": [P(-1.6 + q * .13, .98 * math.exp(-q * .034)) for q in range(110)], "tenue": True}],
+         "formula": [{"texto": t, "en": [(cx + 1.42 * r) / W if W > H else (cx - .5 * r) / W, (cy + (q - 1) * .075 * u + (0 if W > H else 1.5 * r)) / H], "an": "l"} for q, t in enumerate(g.get("formulas", ["a² + b² = c²", "φ = 1.618", "r = d / 2"]))]}
+    return [t for f in g["figuras"] for t in d.get(f, [])]
+
+
+def hd_diagrama(frame, g, lf, W, H, seed, R):
+    """Geometría que se traza en orden. trazos: {"linea": [[x, y], …]} · {"arco": [x, y, radio (u), de°, a°]} · {"zona": [[x, y], …]} ·
+    {"punto": [x, y]} · {"texto": "…", "en": [x, y]}; en cada uno: en_cuadro, dura, acento, tenue, guiones, topes, cota, cota_en, lado.
+    "sobre": "toma" lee las coordenadas en la toma y las mueve con la cámara; si no, son del cuadro."""
+    u, v = PE.corto(W, H), PE.fmt(W, H) != "h"
+    col, ac = g.get("color", "#efe9dc"), g.get("acento", "#ff6a2b")
+    T = _toma_a_cuadro(R, seed, lf, g)[0] if g.get("sobre") == "toma" else (lambda p: np.float32(p).reshape(-1, 2) * np.float32([W, H]))
+    tz = _presets(g, W, H, u) if g.get("figuras") else g.get("trazos", [])
+    fino, al = max(1, int(round(g.get("trazo", .0018) * u))), g.get("alto", .026 if not v else .032) * u
+    capas = {False: np.zeros((H, W), np.uint8), True: np.zeros((H, W), np.uint8)}
+    textos = []
+    for n, t in enumerate(tz):
+        lo = lf - t.get("en_cuadro", g.get("inicio", 0) + n * g.get("cada", 6))
+        if lo < 0:
+            continue
+        e = PE.EASE["inout"](PE.clamp((lo + 1) / float(t.get("dura", 10))))
+        es, k = bool(t.get("acento")), 120 if t.get("tenue") else 255
+        lay, c = capas[es], ac if es else col
+        if "zona" in t:
+            z = np.zeros((H, W), np.uint8)
+            cv2.fillPoly(z, [np.int32(np.round(T(t["zona"]) * 16))], int(255 * t.get("luz", .22) * e), cv2.LINE_AA, 4)
+            zz = np.empty_like(frame); zz[:] = _bgr(c)
+            frame[:] = _mezcla(frame, zz, z)
+            if t.get("cota"):
+                textos.append((t["cota"], T([np.mean(t["zona"], 0)])[0], "c", c, PE.clamp((lo - 3) / 5.0), t.get("alto", 1)))
+            continue
+        if "punto" in t:
+            p = T([t["punto"]])[0]
+            cv2.circle(lay, _i(p), int(.0055 * u * 16 * e), 255, -1, cv2.LINE_AA, 4)
+            cv2.circle(lay, _i(p), int((.010 + .020 * (lo % 24) / 24.0) * u * 16), int(150 * (1 - (lo % 24) / 24.0)), fino, cv2.LINE_AA, 4)
+            continue
+        if "arco" in t:
+            x, y, r, a0, a1 = t["arco"]
+            o = T([[x, y]])[0]
+            a = np.radians(np.linspace(a0, a1, 40))
+            P = o + np.stack([np.cos(a), np.sin(a)], 1) * r * u
+        elif "linea" in t:
+            P = T(t["linea"])
+        else:
+            textos.append((t["texto"], T([t["en"]])[0], t.get("an", "c"), c, PE.clamp((lo + 1) / 5.0), t.get("alto", 1)))
+            continue
+        d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        z = d[-1] * e
+        q = np.r_[d[d < z], z]
+        L = np.stack([np.interp(q, d, P[:, j]) for j in (0, 1)], 1)
+        if t.get("guiones"):
+            for j in range(len(L) - 1):
+                _guiones(lay, L[j], L[j + 1], fino, k, .016 * u)
+        else:
+            cv2.polylines(lay, [np.int32(np.round(L * 16))], False, k, fino + (1 if es else 0), cv2.LINE_AA, 4)
+        if t.get("topes"):                                    # marcas de cota en las puntas
+            for a_, b_, s_ in ((P[0], P[1], 1), (P[-1], P[-2], e >= 1)):
+                if s_:
+                    w = b_ - a_; w = np.float32([-w[1], w[0]]) / max(1.0, np.hypot(*w)) * .010 * u
+                    _raya(lay, a_ - w, a_ + w, fino, k)
+        if t.get("cota"):
+            j = len(P) // 2
+            m = (P[0] + P[-1]) / 2 if len(P) == 2 else P[j]
+            dx, dy, an = {"arriba": (0, -1.5, "c"), "abajo": (0, 1.5, "c"), "der": (1.0, 0, "l"), "izq": (-1.0, 0, "r")}[t.get("lado", "arriba")]
+            textos.append((t["cota"], m + np.float32([dx, dy]) * al, an, c, PE.clamp((lo - t.get("dura", 10) * .6) / 5.0), t.get("alto", 1)))
+    for es, lay in capas.items():
+        if lay.any():
+            _pinta(frame, lay, ac if es else col, 1, .45, u)
+    for t, p, an, c, a, z in textos:
+        _dato(frame, t, p[0], p[1], al * z, c, an, a, g.get("fuente", "sans"), .7)
+
+
+# ----------------------------------------------------------------------------- tono de la toma
+def hd_tono(frame, p, i, s, R):
+    """POST: prepara la toma para recibir datos. verde/azul/rojo: cuánto color les queda (0–1); luz, desenfoque (u), centro [x, y] que se queda claro."""
+    H, W = frame.shape[:2]
+    u = PE.corto(W, H)
+    f = cv2.GaussianBlur(frame, (0, 0), p["desenfoque"] * u) if p.get("desenfoque") else frame
+    if any(k in p for k in ("verde", "azul", "rojo")):
+        h = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
+        x = np.arange(256, dtype=np.float32)
+        q, l = np.ones(256, np.float32), np.ones(256, np.float32)
+        for k, c, a in (("verde", 55, 32), ("azul", 108, 22), ("rojo", 175, 14)):
+            if k in p:
+                d = np.minimum(np.abs(x - c), 180 - np.abs(x - c))
+                m = np.clip((a - d) / 10 + .5, 0, 1)
+                q, l = q * (1 - m * (1 - p[k])), l * (1 - m * (1 - p.get("luz_" + k, 1.0)))
+        sa = cv2.multiply(h[..., 1], cv2.LUT(h[..., 0], (q * 255).astype(np.uint8)), scale=1 / 255.0)
+        va = cv2.multiply(h[..., 2], cv2.LUT(h[..., 0], (l * 255).astype(np.uint8)), scale=1 / 255.0)
+        f = cv2.cvtColor(cv2.merge([h[..., 0], sa, va]), cv2.COLOR_HSV2BGR)
+    lz = PE.kf(p.get("luz", 1.0), PE.clamp((i - p.get("start", 0)) / float(p.get("entra", 12))))
+    if p.get("centro"):
+        cx, cy = p["centro"]; r = p.get("radio", .5)
+        m = _memo(("cen", W, H, cx, cy, r), lambda: (np.exp(-(np.hypot((np.arange(W) - cx * W)[None], (np.arange(H) - cy * H)[:, None]) / (r * u)) ** 2.2) * 255).astype(np.uint8))
+        return _mezcla(cv2.convertScaleAbs(f, alpha=lz), f, m)
+    return cv2.convertScaleAbs(f, alpha=lz) if lz != 1 else f
+
+
+# ----------------------------------------------------------------------------- cintillo
+def hd_cintillo(frame, g, lf, W, H, seed, R):
+    """Renglón de dato al pie: una línea fina que se abre, la fuente en chico y el dato en grande con la cifra contando. cifra, sufijo, texto, fuente_dato."""
+    u, v = PE.corto(W, H), PE.fmt(W, H) != "h"
+    x0, y0, x1, y1 = _area(W, H)
+    x0, x1 = max(x0, .07 * W if not v else .085 * W), min(x1, .93 * W if not v else .915 * W)
+    col, ac = g.get("color", "#efe9dc"), g.get("acento", "#ff6a2b")
+    y = g.get("y", .755 if not v else .655) * H
+    e = PE.EASE["inout"](PE.clamp((lf + 1) / 14.0))
+    s = _memo(("cin", W, H, int(y)), lambda: np.repeat((np.clip((np.arange(H, dtype=np.float32) - (y - .16 * u)) / (.22 * u), 0, 1) * 255).astype(np.uint8)[:, None], W, 1))
+    _apaga8(frame, 0, 0, s, g.get("velo", .62) * e)
+    lay = np.zeros((H, W), np.uint8)
+    _raya(lay, (x0, y), (x0 + (x1 - x0) * e, y), max(1, int(round(.0015 * u))), 200)
+    _pinta(frame, lay, col, 1, .2, u)
+    a2 = (.026 if not v else .030) * u
+    if g.get("seccion"):
+        _dato(frame, g["seccion"], x0, y - a2 * 1.5, a2, ac, "l", PE.clamp((lf - 3) / 5.0), "sans")
+    if g.get("fecha"):
+        _dato(frame, g["fecha"], x1, y - a2 * 1.5, a2, col, "r", .75 * PE.clamp((lf - 6) / 5.0), "sans")
+    xt, yt, an = x0, y + (.085 if not v else .095) * u, x1 - x0
+    if g.get("cifra") is not None:
+        a1 = g.get("alto_cifra", .088 if not v else .105) * u
+        n = g["cifra"] * PE.EASE["out"](PE.clamp((lf - 4) / float(g.get("cuenta", 20))))
+        t = ("%." + str(g.get("decimales", 0)) + "f") % n + g.get("sufijo", "")
+        fu = _ft(g.get("fuente_cifra", "bodoni"))
+        yt = y + a1 * .5 + .045 * u
+        _frase(frame, t, lf - 4, W, H, x0, yt, a1, fu, col, 9e9, "l", 0, sombra=.3)
+        xt = x0 + _anc(("%." + str(g.get("decimales", 0)) + "f") % g["cifra"] + g.get("sufijo", ""), _px_cap(fu, a1), fu) + .045 * u
+        an = x1 - xt
+    _frase(frame, g.get("texto", ""), lf - 10, W, H, xt, yt, g.get("alto", .032 if not v else .040) * u, _ft(g.get("fuente"), "sans"), col, an, "l", -.012, _ft("cursiva"), cada=2, sombra=.3)
+
+
+# ----------------------------------------------------------------------------- recuadro con segundo video
+def hd_testigo(frame, g, lf, W, H, seed, R):
+    """Segundo video en un recuadro de esquina casi recta, sin borde: se abre desde una línea. src, in, foco, x, y (centro), ancho (fracción del cuadro), rotulo."""
+    u, v = PE.corto(W, H), PE.fmt(W, H) != "h"
+    w = g.get("ancho", .34 if not v else .62) * W
+    h = w / g.get("aspecto", 1.6)
+    d = {"abajo_der": (.93 * W - w / 2, .86 * H - h / 2), "abajo_izq": (.07 * W + w / 2, .86 * H - h / 2), "arriba_der": (.93 * W - w / 2, .12 * H + h / 2), "arriba_izq": (.07 * W + w / 2, .12 * H + h / 2), "abajo": (.5 * W, .64 * H)}
+    cx, cy = d.get(g.get("esquina"), (g.get("x", .74 if not v else .5) * W, g.get("y", .36 if not v else .24) * H))
+    e = PE.EASE["out_expo"](PE.clamp((lf + 1) / 13.0))
+    im = R.source(g["src"]).frame(g.get("in", 0) + lf / float(R.fps) * g.get("velocidad", 1.0))
+    z, fo = max(w / im.shape[1], h / im.shape[0]) * g.get("zoom", 1.0) * (1 + .0006 * lf), g.get("foco", [.5, .5])
+    wi, hi = int(w), int(h)
+    ox, oy = np.clip(fo[0] * im.shape[1] * z - w / 2, 0, im.shape[1] * z - w), np.clip(fo[1] * im.shape[0] * z - h / 2, 0, im.shape[0] * z - h)
+    t = cv2.warpAffine(im, np.float32([[z, 0, -ox], [0, z, -oy]]), (wi, hi), flags=cv2.INTER_LINEAR if z > .6 else cv2.INTER_AREA)
+    if g.get("look"):
+        t = PE.grade(t, g["look"])
+    if g.get("tono"):
+        t = hd_tono(t, g["tono"], 99, {}, R)
+    hh = max(2, int(hi * e))
+    x, y = int(cx - w / 2), int(cy - hh / 2)
+    m = np.zeros((H, W), np.uint8)
+    cv2.rectangle(m, (x, y), (x + wi, y + hh), 255, -1)
+    so = cv2.resize(cv2.GaussianBlur(cv2.resize(m, (W // 8, H // 8), interpolation=cv2.INTER_AREA), (0, 0), max(1, .035 * u / 8)), (W, H), interpolation=cv2.INTER_LINEAR)
+    _apaga8(frame, 0, .014 * u, so, .60 * e)
+    a, b, c, q = max(0, y), max(0, x), min(H, y + hh), min(W, x + wi)
+    y0 = (hi - hh) // 2
+    frame[a:c, b:q] = t[y0 + a - y:y0 + c - y, b - x:q - x][:c - a, :q - b]
+    if g.get("rotulo"):
+        al = (.026 if not v else .030) * u
+        _dato(frame, g["rotulo"], x, y + hh + al * 1.6, al, g.get("color", "#efe9dc"), "l", PE.clamp((lf - 7) / 5.0), "sans")
+
+
 SHOTS = {"hd_titulares": hd_titulares}
-GFX = {"hd_vigilancia": hd_vigilancia, "hd_rastreo": hd_rastreo, "hd_diagrama": hd_diagrama, "hd_neon": hd_neon, "hd_cintillo": hd_cintillo, "hd_testigo": hd_testigo}
+GFX = {"hd_vigilancia": hd_vigilancia, "hd_rastreo": hd_rastreo, "hd_diagrama": hd_diagrama, "hd_neon": hd_neon, "hd_cintillo": hd_cintillo, "hd_testigo": hd_testigo, "hd_frase": hd_frase}
 TRANS = {}
-POST = {"hd_umbral": hd_umbral}
+POST = {"hd_umbral": hd_umbral, "hd_tono": hd_tono}

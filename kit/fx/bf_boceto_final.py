@@ -198,6 +198,53 @@ def bf_boceto(img, w=None, h=None, trazo=1.0, sombreado=0.62, rayado_fondo=0.5, 
     out = cv2.subtract(out, cv2.convertScaleAbs(tinta, alpha=0.92))
     return cv2.cvtColor(out, cv2.COLOR_GRAY2BGR)
 
+def bf_silueta(img, w=None, h=None, trazo=1.0, sombreado=0.62, rayado_fondo=0.5, seed=7, corte=None, **_):
+    """Boceto de una figura a CONTRALUZ (negra sobre color): contorno a dos pasadas, relleno de rayado denso con la luz
+    entrando por la izquierda y papel limpio alrededor. bf_boceto() la dejaría hueca o toda negra."""
+    if w is None or h is None:
+        h, w = img.shape[:2]
+    S = 2                                                                 # se dibuja al doble y se reduce: línea fina
+    g = cv2.cvtColor(_cubre(img, w * S, h * S), cv2.COLOR_BGR2GRAY)
+    u = w / 422.0
+    g = cv2.GaussianBlur(g, (0, 0), max(.6, .7 * u * S))
+    if corte is None:
+        corte = cv2.threshold(g, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[0] * 0.72
+    m = cv2.GaussianBlur(cv2.threshold(g, corte, 255, cv2.THRESH_BINARY_INV)[1], (0, 0), max(.6, .7 * u * S))
+    m = cv2.threshold(m, 127, 255, cv2.THRESH_BINARY)[1]
+    W, H = w * S, h * S
+    rnd = np.random.RandomState(seed)
+    linea = np.zeros((H, W), np.uint8)
+    cs = [c for c in cv2.findContours(m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)[0] if len(c) > 60 * u]
+    for pasada, (gr, tono, des) in enumerate(((2.2, 255, 0.0), (1.1, 170, 2.4))):
+        for c in cs:
+            q = c[:, 0].astype(np.float32)
+            n = len(q)
+            k = max(3, n // max(int(26 * u), 1))                          # temblor suave de la mano a lo largo del trazo
+            for e in range(2):
+                r = rnd.normal(0, 1, k)
+                q[:, e] += np.interp(np.arange(n), np.linspace(0, n, k), r) * des * u * S
+            borde = (q[:, 0] < 3) | (q[:, 0] > W - 4) | (q[:, 1] < 3) | (q[:, 1] > H - 4)
+            pts = q[::3].astype(np.int32)
+            for a, b, x in zip(pts[:-1], pts[1:], borde[::3][:-1]):
+                if not x:
+                    cv2.line(linea, tuple(int(v) for v in a), tuple(int(v) for v in b), int(tono), max(1, int(round(gr * trazo * u * S / 2))), cv2.LINE_AA)
+    p1 = max(4, int(round(5 * u * S)))
+    r1, r2, r3 = (_rayado(W, H, 52, p1, seed, grosor=max(1, int(u * S * .8)), hueco=.1), _rayado(W, H, 47, max(3, p1 - 3), seed + 1, grosor=max(1, int(u * S * .7)), hueco=.15),
+                  _rayado(W, H, -38, p1, seed + 2, grosor=max(1, int(u * S * .7)), hueco=.2))
+    den = cv2.convertScaleAbs(cv2.distanceTransform(m, cv2.DIST_L2, 3), alpha=6.0 / (u * S))      # el centro de la masa, más oscuro que la orilla
+    gx = np.repeat(np.linspace(110, 255, W).astype(np.uint8)[None], H, 0)                          # la luz entra por la izquierda
+    d1 = cv2.multiply(den, gx, scale=1 / 255.0)
+    som = cv2.convertScaleAbs(m, alpha=0.24)
+    for r, z, k in ((r1, m, .6), (r2, den, .62), (r3, d1, .55)):
+        som = cv2.add(som, cv2.multiply(r, z, scale=k / 255.0))
+    som = cv2.convertScaleAbs(som, alpha=sombreado / 0.62)
+    out = np.full((H, W), 255, np.uint8)
+    if rayado_fondo > 0:
+        rf = _rayado(W, H, 55, max(9, int(15 * u * S)), seed + 5, hueco=0.6, largo=(50, 160))
+        out = cv2.subtract(out, cv2.multiply(rf, 255 - m, scale=0.20 * rayado_fondo / 255))
+    out = cv2.subtract(cv2.subtract(out, som), linea)
+    return cv2.cvtColor(cv2.resize(out, (w, h), interpolation=cv2.INTER_AREA), cv2.COLOR_GRAY2BGR)
+
 # ------------------------------------------------------------------ fondo: negro con panel de capas apenas visible
 _NOMBRES = ["boceto.borde.{n}", "final.punto.{n}", "capa.sombra.{n}", "Sólido blanco {n}", "[boceto.trazo.{n},y]", "Mate apagado",
             "final.capa.{n}", "Cuadro frente {n}", "Cuadro atrás {n}", "Ancla círculo {n}", "Forma capa {n}", "[Lado oscuro]",
@@ -615,10 +662,30 @@ def _boceto_de(R, s, par, kpar, w, h, wf, hf):
             im = bf_boceto(im, w, h)
     else:
         clave = b.get("clave", par.get("clave", sum(p["dur"] for p in par["planos"]) // 2))
-        fin = _final(R, dict(s, cadencia=0), {"planos": [dict(p, cadencia=0, aterriza=0) for p in par["planos"]]}, clave, clave, wf, hf)
+        # las palabras se dibujan aparte, limpias y en gris: pasadas por el filtro quedarían hechas mancha
+        fin = _final(R, dict(s, cadencia=0), {"planos": [dict(p, cadencia=0, aterriza=0, textos=[]) for p in par["planos"]]}, clave, clave, wf, hf)
         op = {q: b[q] for q in ("trazo", "sombreado", "rayado_fondo", "detalle", "seed") if q in b}
         op.setdefault("seed", 7 + kpar)
-        im = bf_boceto(_cubre(fin, w, h), w, h, **op)
+        if b.get("silueta"):
+            if not isinstance(b["silueta"], bool):
+                op["corte"] = b["silueta"]
+            im = bf_silueta(fin, w, h, **op)
+        elif b.get("aclara"):                                        # plano en penumbra: abre las sombras antes de sacar la línea
+            lab = cv2.cvtColor(_cubre(fin, w, h), cv2.COLOR_BGR2LAB)
+            lab[..., 0] = cv2.createCLAHE(4.0, (4, 4)).apply(lab[..., 0])
+            im = bf_boceto(cv2.cvtColor(lab, cv2.COLOR_LAB2BGR), w, h, **op)
+        elif all(p.get("src") == "black" for p in par["planos"]):
+            im = np.full((h, w, 3), 255, np.uint8)
+        else:
+            im = bf_boceto(_cubre(fin, w, h), w, h, **op)
+        a_ = 0
+        for pl in par["planos"]:
+            if clave < a_ + pl["dur"] or pl is par["planos"][-1]:
+                break
+            a_ += pl["dur"]
+        for tx in pl.get("textos", []):
+            fuente = {"serif": SERIF_IT, "sans": SANS_IT, "pixel": PIXEL}.get(tx.get("fuente", "serif"), tx.get("fuente"))
+            _pega(im, _texto(tx["t"], int(min(w, h) * tx.get("size", 0.11)), fuente, "#3c3c3c", tx.get("tracking", 0.0)), w * tx.get("x", 0.5), h * tx.get("y", 0.2))
     if b.get("filas"):                                               # filas de guiones «texto por definir» (plano de texto)
         rnd = random.Random(kpar)
         fn = _font(PIXEL, max(8, int(w * 0.035)))

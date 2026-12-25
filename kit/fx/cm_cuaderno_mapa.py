@@ -248,18 +248,46 @@ def _mascara_frente(gray, p, W, H, fx=None):
     return cv2.GaussianBlur(m, (0, 0), p.get("suave", .003) * H)
 
 
+def _mascara_mano(bgr, p, W, H):
+    """Mano y pluma FILMADAS por delante del texto: piel (Cr y Cb del plano sin etalonar) + color de la pluma (`tono` [h0, h1] de OpenCV)
+    y sus sombras propias. Se queda con las manchas grandes dentro de `zona` [x0, y0, x1, y1]."""
+    q = 480 / float(max(W, H)); s = cv2.GaussianBlur(cv2.resize(bgr, None, fx=q, fy=q, interpolation=cv2.INTER_AREA), (0, 0), 1.2)
+    y, cr, cb = cv2.split(cv2.cvtColor(s, cv2.COLOR_BGR2YCrCb)); h, sa, v = cv2.split(cv2.cvtColor(s, cv2.COLOR_BGR2HSV))
+    lo = p.get("piel", [146, 25, 215])                                       # Cr mínimo, brillo mínimo y máximo
+    m = np.zeros_like(y) if not lo else ((cr > lo[0]) & (y > lo[1]) & (y < lo[2]) & (sa > p.get("sat", 60))).astype(np.uint8) * 255
+    t = p.get("tono")
+    if t:
+        m = cv2.bitwise_or(m, ((h >= t[0]) & (h <= t[1]) & (sa > 90)).astype(np.uint8) * 255)
+    hh, ww = m.shape; z = p.get("zona")
+    if z:
+        zz = np.zeros_like(m); zz[int(z[1] * hh):int(z[3] * hh), int(z[0] * ww):int(z[2] * ww)] = 255; m = cv2.bitwise_and(m, zz)
+    el = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)), cv2.MORPH_CLOSE, el, iterations=2)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    for j in range(1, n):
+        if st[j, cv2.CC_STAT_AREA] < p.get("min", .012) * hh * ww:
+            m[lab == j] = 0
+    inv = cv2.bitwise_not(m); n, lab, st, _ = cv2.connectedComponentsWithStats(inv)      # tapa huecos (uñas, brillos)
+    for j in range(1, n):
+        if st[j, cv2.CC_STAT_AREA] < .006 * hh * ww:
+            m[lab == j] = 255
+    m = cv2.resize(cv2.GaussianBlur(m, (0, 0), 1.6), (W, H), interpolation=cv2.INTER_CUBIC)
+    return cv2.convertScaleAbs(cv2.subtract(m, 70), alpha=255 / 115.0)
+
+
 def cm_gancho(R, s, i, k):
     W, H = R.W, R.H
     ii = i // s.get("cadencia", 1) * s.get("cadencia", 1)
     f = R.plate(s["placa"], ii, s["dur"])
     gray = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+    mano = _mascara_mano(f, s["frente"], W, H) if (s.get("frente") or {}).get("tipo") == "mano" else None
     if s.get("tinte"):
         f = PE.grade(f, s["tinte"])
     if s.get("luz"):
         l = s["luz"]
         f = cv2.multiply(f, _luz(W, H, l.get("ang", -160), l.get("lo", .35), l.get("hi", 1.1), l.get("vig", .5)), scale=1 / 128)
     fx, _k = _placa_xy(R, s["placa"], W, H)
-    mask = _mascara_frente(gray, s["frente"], W, H, None if _k == 1.0 else fx) if s.get("frente") else None
+    mask = mano if mano is not None else (_mascara_frente(gray, s["frente"], W, H, None if _k == 1.0 else fx) if s.get("frente") else None)
     t, tx = None, dict(s.get("texto", {}))
     for pw in s.get("palabras", []):              # [cuadro, "PALABRA"] o [cuadro, "PALABRA", tracking_em] (el original varía 0-0.54)
         if i >= pw[0]:
@@ -477,6 +505,12 @@ def _garabato(seed, n_rizos=46):
 
 def cm_dibujo(R, s, i, k):
     W, H = R.W, R.H
+    if s.get("placa"):                                        # la buena: una mano de verdad dibujando, en cámara rápida
+        f = R.plate(s["placa"], i, s["dur"])
+        if s.get("tinte"):
+            f = PE.grade(f, s["tinte"])
+        l = s.get("luz", {})
+        return cv2.multiply(f, _luz(W, H, l.get("ang", 150), l.get("lo", .62), l.get("hi", 1.12), l.get("vig", .45)), scale=1 / 128)
     pts = _garabato(s.get("seed", 3))
     hw, hh = 1500, 1060
     p0, p1 = s.get("avance", [.55, .78])
@@ -597,7 +631,7 @@ def cm_ojo(R, s, i, k):
 
 
 # ----------------------------------------------------------------------------- 5 · hoja que se arruga y revela el dibujo
-def _boceto(path, w, h, fuerza=.85):
+def _boceto(path, w, h, fuerza=.85, limpio=False):
     """Convierte una imagen en 'dibujo a lápiz' (dodge + niveles) para multiplicarla sobre el papel."""
     im = cv2.imread(path)
     g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
@@ -606,6 +640,8 @@ def _boceto(path, w, h, fuerza=.85):
     y0, x0 = (g.shape[0] - h) // 2, (g.shape[1] - w) // 2
     g = g[y0:y0 + h, x0:x0 + w]
     inv = cv2.GaussianBlur(255 - g, (0, 0), max(2, w * .012))
+    if limpio:                                               # ya es un dibujo limpio sobre blanco: solo se baja la fuerza
+        return cv2.bitwise_not(cv2.convertScaleAbs(cv2.bitwise_not(g), alpha=fuerza))
     dodge = cv2.divide(g, 255 - inv, scale=256)
     tono = cv2.addWeighted(dodge, .5, cv2.createCLAHE(2.5, (8, 8)).apply(g), .5, 0)
     tono = cv2.convertScaleAbs(tono, alpha=1.7, beta=-150)
@@ -627,11 +663,11 @@ def _cuaderno(R, s, W, H):
     sh = np.zeros((H, W), np.uint8)
     cv2.rectangle(sh, (x0 + 14, y0 + 18), (x1 + 26, y1 + 30), 255, -1)
     f = cv2.multiply(f, cv2.merge([cv2.bitwise_not(cv2.convertScaleAbs(cv2.GaussianBlur(sh, (0, 0), 14), alpha=.8))] * 3), scale=1 / 255)
-    pap = _papel(x1 - x0, y1 - y0, s.get("papel", "#c79a8c"), 31, .55).copy()
+    pap = _papel(x1 - x0, y1 - y0, s.get("papel", "#c79a8c"), 31, .32).copy()
     if s.get("dibujo"):
         p = s["dibujo"] if os.path.isabs(s["dibujo"]) else os.path.join(R.base, s["dibujo"])
         dw, dh = int((x1 - x0) * s.get("dib_w", .62)), int((y1 - y0) * s.get("dib_h", .9))
-        bz = _boceto(p, dw, dh, s.get("dib_fuerza", .88))
+        bz = _boceto(p, dw, dh, s.get("dib_fuerza", .88), s.get("dib_limpio", False))
         m = np.zeros((dh, dw), np.uint8)                                   # viñeta ovalada: el dibujo se pierde en el papel
         cv2.ellipse(m, (dw // 2, dh // 2), (int(dw * .44), int(dh * .46)), 0, 0, 360, 255, -1)
         m = cv2.GaussianBlur(m, (0, 0), dw * .05)

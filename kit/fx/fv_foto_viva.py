@@ -349,7 +349,7 @@ def _tunel(W, H, t, c1, c2):
 
 def tarjetas_tunel(R, s, i, k):
     """srcs: 3 (o 4) {"src", "in", "look", "foco"}; la última es a la que empuja la cámara desde el cuadro "empuja" (16).
-    colores: [cálido, frío] del túnel. Curva medida: entran a −14° y 1.4x, se asientan a −6° en 8 cuadros."""
+    colores: [cálido, frío] del túnel; borde: filo claro (0 lo quita). Curva medida: entran a −14° y 1.4x, se asientan a −6° en 8 cuadros."""
     W, H = R.W, R.H
     U = PE.corto(W, H)
     f = _tunel(W, H, i, *s.get("colores", ["#ff8a3c", "#7f93c8"]))
@@ -398,7 +398,8 @@ def tarjetas_tunel(R, s, i, k):
         t = cv2.warpPerspective(im, M, (W, H), flags=cv2.INTER_LINEAR if ww > cw * .7 else cv2.INTER_AREA)
         m = np.zeros((H, W), np.uint8)
         cv2.fillConvexPoly(m, np.int32(np.round(q * 8)), 255, cv2.LINE_AA, 3)
-        cv2.polylines(t, [np.int32(np.round(q * 8))], True, (226, 232, 236), max(int(U * .005), 2), cv2.LINE_AA, 3)
+        if s.get("borde", .005):                             # grosor del filo claro sobre el lado corto; 0 = sin filo, como en el reel
+            cv2.polylines(t, [np.int32(np.round(q * 8))], True, (226, 232, 236), max(int(U * s.get("borde", .005)), 2), cv2.LINE_AA, 3)
         mb = .03 * W * (1 - min(i / 6, 1)) + (.05 * W * pe * (1 - pe) * 4 if not ult and i > e0 else 0)
         if mb > 3:
             t, m = PE.dir_blur(t, mb, rot), PE.dir_blur(m, mb, rot)

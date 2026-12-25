@@ -1,22 +1,213 @@
 {
-  "entrada": "../../../03-pruebas/efecto-just-start/material/escena_demo.mp4",
-  "salida": "../../../03-pruebas/efecto-just-start/prueba.mp4",
-  "inicio_clip": 0.0,
-  "formato": {"w": 1080, "h": 1920, "fps": 30, "encuadre": "llenar", "centro_x": 0.5},
-  "texto": {
-    "fija": "empieza",
-    "variables": ["chiquito", "con dudas", "con miedo", "torpe", "lento"],
-    "remate": ["solo", "empieza"],
-    "orden": "fija_primero",
-    "fuente_bold": "InterDisplay-Bold.otf",
-    "fuente_regular": "InterDisplay-Regular.otf",
-    "tam_rel_ancho": 0.05,
-    "color": "#FFFFFF",
-    "x_ancla": null,
-    "y_base": 0.6
+ "_nota": "Una corredora duda en la línea de salida mientras el texto enlista pretextos; arranca justo en el remate. Material: python3 scripts/bajar_material.py",
+ "entrada": "material/salida.mp4",
+ "salida": "ejemplo.mp4",
+ "inicio_clip": 0.0,
+ "crf": 17,
+ "formato": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 24,
+  "encuadre": "llenar"
+ },
+ "vertical": {
+  "formato": {
+   "centro_x": [
+    0.95,
+    0.74
+   ]
   },
-  "ritmo": {"bpm": 70, "primer_cambio": 0.75, "ultima_palabra_pulsos": 1.0, "remate_pulsos_tras_caida": 1.75,
-            "dur_remate_pulsos": 3.25, "cola_s": 4.8, "fundido_salida_cuadros": 2},
-  "look": {"modo": "natural", "grade": "tarde", "contraste": 1.12, "saturacion": 1.08, "grano": 0.03},
-  "audio": {"musica": "generada", "semilla": 3}
+  "texto": {
+   "y_base": 0.775,
+   "tam_rel_ancho": 0.086,
+   "velo": 0.42
+  }
+ },
+ "horizontal": {
+  "formato": {
+   "zoom": 1.0
+  },
+  "texto": {
+   "y_base": 0.8,
+   "x_ancla": 0.07,
+   "x_remate": "ancla",
+   "tam_rel_ancho": 0.074,
+   "velo": 0.25
+  }
+ },
+ "texto": {
+  "fija": "empiezo",
+  "variables": [
+   "mañana",
+   "el lunes",
+   "en enero",
+   "cuando sepa",
+   "cuando pueda"
+  ],
+  "remate": [
+   "ya",
+   "empezaste."
+  ],
+  "orden": "fija_primero",
+  "fuente_bold": "InterDisplay-Bold.otf",
+  "fuente_regular": "InterDisplay-Regular.otf",
+  "tam_rel_ancho": 0.045,
+  "color": "#FFFFFF",
+  "x_ancla": null,
+  "y_base": 0.6
+ },
+ "ritmo": {
+  "bpm": 75,
+  "primer_cambio": 0.728,
+  "ultima_palabra_pulsos": 1.0,
+  "remate_pulsos_tras_caida": 1.75,
+  "dur_remate_pulsos": 3.25,
+  "cola_s": 1.45,
+  "fundido_salida_cuadros": 2
+ },
+ "look": {
+  "modo": "natural",
+  "grade": "tarde",
+  "exposicion": 0.74,
+  "contraste": 1.22,
+  "saturacion": 0.72,
+  "vineta_natural": 0.55,
+  "grano": 0.022
+ },
+ "audio": {
+  "musica": "generada",
+  "semilla": 3
+ },
+ "borrar": [
+  {
+   "cuadros": [
+    [
+     109,
+     1305,
+     350,
+     1340,
+     425
+    ],
+    [
+     110,
+     1295,
+     350,
+     1345,
+     440
+    ],
+    [
+     113,
+     1265,
+     280,
+     1345,
+     455
+    ],
+    [
+     116,
+     1250,
+     230,
+     1315,
+     455
+    ],
+    [
+     119,
+     1245,
+     225,
+     1298,
+     455
+    ],
+    [
+     122,
+     1230,
+     225,
+     1268,
+     465
+    ],
+    [
+     125,
+     1210,
+     230,
+     1248,
+     500
+    ],
+    [
+     128,
+     1195,
+     165,
+     1228,
+     438
+    ],
+    [
+     131,
+     1165,
+     115,
+     1202,
+     338
+    ],
+    [
+     134,
+     1110,
+     60,
+     1152,
+     362
+    ],
+    [
+     136,
+     1080,
+     65,
+     1128,
+     355
+    ]
+   ],
+   "trazo": 51
+  },
+  {
+   "cuadros": [
+    [
+     137,
+     1035,
+     70,
+     1110,
+     350
+    ],
+    [
+     138,
+     980,
+     75,
+     1070,
+     350
+    ],
+    [
+     140,
+     955,
+     55,
+     1048,
+     335
+    ],
+    [
+     143,
+     855,
+     5,
+     1035,
+     245
+    ],
+    [
+     146,
+     815,
+     0,
+     975,
+     115
+    ],
+    [
+     148,
+     790,
+     0,
+     955,
+     35
+    ]
+   ],
+   "trazo": 61,
+   "sat_max": 72
+  }
+ ]
 }

@@ -16,6 +16,7 @@ GFX:
 POST:
   pb_tinte      virados por plano: negativo_cian, rojo, verde, verde_claro, bar (cálido oscuro)
   pb_tv         pantalla de tubo cian con franjas verticales
+  pb_limpia     empareja tomas: menos nitidez, azules más callados y marcas desenfocadas
 """
 import os, math
 import numpy as np, cv2
@@ -143,8 +144,8 @@ def _linea_sub(text, px, tracking, seed, gastado, sans=None):
         out[y:y + ah, x:x + aw] = np.maximum(out[y:y + ah, x:x + aw], a)
         if es_serif:
             ser[y:y + ah, x:x + aw] = a
-        x += aw - int(px * .06)             # los bloques traen margen; se enciman un poco
-    out, ser = out[:, :x + int(px * .06)], ser[:, :x + int(px * .06)]
+        x += aw - int(px * .06) - 8         # los bloques traen margen (4 px por lado y 4 de cola); se enciman un poco
+    out, ser = out[:, :x + int(px * .06) + 8], ser[:, :x + int(px * .06) + 8]
     out = _gastar(out, seed, gastado)
     _C[key] = (out, ser)
     return _C[key]
@@ -226,7 +227,7 @@ def pb_sub(frame, g, lf, W, H, seed, R):
 
 def pb_titulo_rojo(frame, g, lf, W, H, seed, R):
     """Palabra roja condensada gigante (Anton, OFL). Medido: ancho 0.84 del cuadro, alto de letra 0.50 del alto, rojo #f0121a,
-    sombra negra suave, entra por corte y crece 1.00 -> 1.03 mientras dura."""
+    sombra negra suave, entra por corte y crece 1.00 -> 1.03 mientras dura. "plano": true = color parejo, sin sombra."""
     txt = g.get("text", "IDEA")
     ancho = g.get("w", _fv(W, H, .86, .92)) * W
     alto = g.get("alto", _fv(W, H, .60, .20)) * H
@@ -245,6 +246,10 @@ def pb_titulo_rojo(frame, g, lf, W, H, seed, R):
         a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_LINEAR)
     h, w = a.shape
     cx, cy = g.get("x", .5) * W, g.get("y", .5) * H
+    if g.get("plano"):                                     # rojo parejo, sin sombra ni degradado (como en el reel)
+        col = np.empty((h, w, 3), np.uint8); col[:] = _hex(g.get("color", "#f0121a"))
+        _pegar(frame, col, a, cx - w / 2, cy - h / 2)
+        return
     pad = int(H * .05)
     sh = cv2.GaussianBlur(cv2.copyMakeBorder(a, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0), (0, 0), H * .012)
     _pegar(frame, np.zeros(sh.shape + (3,), np.uint8), cv2.convertScaleAbs(sh, alpha=.8), cx - w / 2 - pad + H * .006, cy - h / 2 - pad + H * .01)
@@ -274,6 +279,37 @@ def pb_tinte(frame, p, i, s, R):
     if c != 1:
         f = cv2.convertScaleAbs(f, alpha=c, beta=128 * (1 - c))
     return PE.grade(f, TINTES[modo])
+
+_LIMPIA = {}
+def pb_limpia(frame, p, i, s, R):
+    """Empareja una toma con las demás antes del revelado. suave 0-1: baja la nitidez dura de cámara (parece HDR) · azul 0-1: cuánta
+    saturación se le quita solo a los azules · tapa [[cuadro, x, y, rx, ry], ...]: desenfoca una marca y la sigue (fracción del cuadro)."""
+    f, (H, W) = frame, frame.shape[:2]
+    q = p.get("suave", 0)
+    if q > 0:
+        f = cv2.addWeighted(f, 1 - q, cv2.GaussianBlur(f, (0, 0), min(W, H) * p.get("radio", .0022)), q, 0)
+    az = p.get("azul", 0)
+    if az > 0:
+        b, g_, r = cv2.split(f)
+        d = cv2.subtract(b, cv2.max(g_, r))                       # cuánto manda el azul en cada punto
+        m = cv2.convertScaleAbs(d, alpha=min(255 * az / 40.0, 255))
+        m = cv2.min(m, int(255 * az))
+        gris = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+        m3, g3 = cv2.merge([m, m, m]), cv2.merge([gris, gris, gris])
+        f = cv2.add(cv2.multiply(f, cv2.bitwise_not(m3), scale=1 / 255.0), cv2.multiply(g3, m3, scale=1 / 255.0))
+    tp = p.get("tapa")
+    if tp:
+        k = [np.interp(i, [t[0] for t in tp], [t[j] for t in tp]) for j in (1, 2, 3, 4)]
+        x0, x1 = int(max((k[0] - 1.6 * k[2]) * W, 0)), int(min((k[0] + 1.6 * k[2]) * W, W))
+        y0, y1 = int(max((k[1] - 1.6 * k[3]) * H, 0)), int(min((k[1] + 1.6 * k[3]) * H, H))
+        if x1 - x0 > 4 and y1 - y0 > 4:
+            f = f.copy(); roi = f[y0:y1, x0:x1]
+            mt = np.zeros(roi.shape[:2], np.uint8)
+            cv2.ellipse(mt, (int(k[0] * W) - x0, int(k[1] * H) - y0), (int(k[2] * W), int(k[3] * H)), 0, 0, 360, 255, -1)
+            mt = cv2.GaussianBlur(mt, (0, 0), max(k[3] * H * .25, 1)).astype(np.float32)[..., None] / 255
+            bl = cv2.GaussianBlur(roi, (0, 0), max(k[3] * H * .55, 1))
+            f[y0:y1, x0:x1] = (roi * (1 - mt) + bl * mt).astype(np.uint8)
+    return f
 
 def pb_tv(frame, p, i, s, R):
     """Pantalla de tubo refotografiada: baja resolución, cian lavado, franjas verticales de fósforo y banda que rueda."""
@@ -456,7 +492,8 @@ def pb_marco_luz(R, s, i, k):
     cx, cy = (x0 + x1) / 2 * W, (y0 + y1) / 2 * H
     w, h = int((x1 - x0) * W * sc), int((y1 - y0) * H * sc)
     img = _fuente(R, s["src"], s.get("in", 0) + j / R.fps * s.get("speed", 1.0))
-    foto = _cover(img, w, h, s.get("zoom", 1.0), s.get("fx", .5), s.get("fy", .4))
+    fu, fv = s.get("foco") or (.5, s.get("fy", .4))                # "foco": [u, v] = punto de la toma al centro del marco
+    foto = _cover(img, w, h, s.get("zoom", 1.0), fu, fv)
     foto = cv2.convertScaleAbs(foto, alpha=s.get("contraste", 1.12), beta=4)
     if s.get("tinte"):
         foto = PE.grade(foto, TINTES[s["tinte"]])
@@ -970,4 +1007,4 @@ SHOTS = {"pb_columnas": pb_columnas, "pb_mosaico": pb_mosaico, "pb_marco_luz": p
          "pb_palabra": pb_palabra, "pb_billete": pb_billete, "pb_carta": pb_carta, "pb_collage": pb_collage, "pb_logo": pb_logo}
 GFX = {"pb_sub": pb_sub, "pb_titulo_rojo": pb_titulo_rojo}
 TRANS = {}
-POST = {"pb_tinte": pb_tinte, "pb_tv": pb_tv}
+POST = {"pb_tinte": pb_tinte, "pb_tv": pb_tv, "pb_limpia": pb_limpia}

@@ -77,9 +77,13 @@ def baja(url, base):
 def lee(p, vel=1.0):
     """Audio completo a 48 kHz estéreo. `vel` cambia la velocidad como un tornamesa (tiempo y tono): no mancha los golpes."""
     af = ["-af", f"aresample={SR},asetrate={int(round(SR * vel))},aresample={SR}"] if abs(vel - 1) > 1e-6 else []
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vn"] + af + ["-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True)
+    q = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout.strip(); espera = float(q) / vel if re.match(r"^[\d.]+$", q) else 0
+    for _ in range(4):                                                         # si a la máquina le falta memoria, ffmpeg puede entregar la pista a medias
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vn"] + af + ["-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True)
+        if r.returncode == 0 and len(r.stdout) / 8 / SR > espera - .5: break
+        time.sleep(3)
     x = np.frombuffer(r.stdout, np.float32).reshape(-1, 2)
-    if len(x) < 100:
+    if len(x) < 100 or r.returncode:
         fin(f"ffmpeg no pudo leer {p}: {r.stderr.decode(errors='ignore')[-300:]}\n  Si quedó a medias, bórralo y vuelve a correr esto.")
     return x.copy()
 
@@ -270,9 +274,11 @@ def master(m, lufs=LUFS, techo=TECHO, pico=None):
     return y
 
 def mide_archivo(p):
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", p, "-map", "0:a:0", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
-    r = r[r.rfind("Summary:"):]; g = lambda k: float(re.search(k + r":\s+(-?[\d.]+)", r).group(1))
-    return dict(I=g("I"), LRA=g("LRA"), pico=g("Peak"))
+    for _ in range(3):                                                         # si a la máquina le falta memoria, ffmpeg puede morir a medias
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", p, "-map", "0:a:0", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+        q = {k: re.search(k + r":\s+(-?[\d.]+)", r[r.rfind("Summary:"):]) for k in ("I", "LRA", "Peak")}
+        if "Summary:" in r and all(q.values()): return dict(I=float(q["I"].group(1)), LRA=float(q["LRA"].group(1)), pico=float(q["Peak"].group(1)))
+    fin(f"No pude medir el volumen de {p}. Lo último que dijo ffmpeg:\n" + r[-400:])
 
 def pega(m, video, sal, ligero=False, kbps=192):
     """Codifica y mide el archivo ya escrito: el AAC mueve los picos, así que se corrige hasta cumplir en el MP4."""
@@ -281,7 +287,7 @@ def pega(m, video, sal, ligero=False, kbps=192):
         q = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", video], capture_output=True, text=True).stdout.strip().split(",")
         br = int(min(3200, 6.3 * 8000 / (len(m) / SR) - kbps)); v = ["-vf", ("scale=-2:720" if int(q[0]) > int(q[1]) else "scale=720:-2") + ":flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-maxrate", f"{br}k", "-bufsize", f"{2 * br}k"]
     tmp = sal + ".tmp.mp4"; hecho = None
-    for _ in range(5):
+    for _ in range(8):
         a = master(m, lufs, techo, env)
         r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", hecho or video, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-map", "0:v:0", "-map", "1:a:0"] + (["-c:v", "copy"] if hecho else v)
                            + ["-c:a", "aac", "-b:a", f"{kbps}k", "-shortest", "-movflags", "+faststart", tmp], input=a.astype(np.float32).tobytes(), capture_output=True)
@@ -289,7 +295,11 @@ def pega(m, video, sal, ligero=False, kbps=192):
         os.replace(tmp, sal); q = mide_archivo(sal)
         if q["pico"] <= TECHO and abs(q["I"] - LUFS) <= .3: break
         if hecho is None: hecho = sal + ".v.mp4"; subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", sal, "-map", "0:v:0", "-c", "copy", hecho], check=True)
-        techo -= min(1.2, max(0, q["pico"] - TECHO + .1)); lufs += float(np.clip(LUFS - q["I"], -.6, .6))
+        if q["pico"] > TECHO:              # el AAC sube algunos picos: se bajan solo ahí, sin aplastar el resto
+            r = subprocess.run(["ffmpeg", "-v", "error", "-i", sal, "-map", "0:a:0", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-"], capture_output=True).stdout
+            y = np.zeros((len(m), 2), np.float32); w = np.frombuffer(r, np.float32).reshape(-1, 2)[:len(m)]; y[:len(w)] = w; h = 960
+            c = cuatro(y); k = -(-len(c) // h); e = np.maximum(1.0, np.pad(c, (0, k * h - len(c))).reshape(-1, h).max(1) / db(TECHO - .25)); e = np.maximum.reduce([np.r_[e[1:], 1], e, np.r_[1, e[:-1]]]); env = env * np.repeat(e, h)[:len(env)]
+        lufs += float(np.clip(LUFS - q["I"], -.6, .6))
     if hecho: os.remove(hecho)
     return a, q
 
@@ -383,8 +393,9 @@ def main():
         ap.print_help(); return
     base = os.path.abspath(a.ejemplo); base = os.path.dirname(base) if base.endswith(".json") else base
     pe, E = (a.edl, json.load(open(a.edl, encoding="utf-8"))) if a.edl else edl_de(base, a.formato); vertical = E["h"] > E["w"]
-    ps = a.sonido or next((p for p in ([os.path.join(base, "sonido_916.json")] if vertical else []) + [os.path.join(base, "sonido.json")] if os.path.exists(p)), None)
-    if not ps: fin(f"{a.ejemplo} no tiene sonido.json. Copia el de otro ejemplo y cambia los segundos; los cortes te los da --lista.")
+    n = os.path.splitext(os.path.basename(pe))[0]; raiz = re.sub(r"_?(169|916)$", "", n[3:].replace("_ailab", "")) if n.startswith("edl") else ""   # edl_camara_169.json → sonido_camara.json
+    ps = a.sonido or next((p for p in [os.path.join(base, f"sonido{r}{v}.json") for r in ([raiz] if raiz else [""]) for v in (["_916", ""] if vertical else [""])] if os.path.exists(p)), None)
+    if not ps: fin(f"{a.ejemplo} no tiene sonido{raiz}.json. Copia el de otro ejemplo y cambia los segundos; los cortes te los da --lista.")
     J = json.load(open(ps, encoding="utf-8")); C, dur = cortes(E); valida(J, dur, ps); ev = sorted(J.get("efectos", []), key=lambda e: e["s"])
     M = J.get("musica") or {}; print(f"{os.path.relpath(base)} · {os.path.basename(pe)} · {dur:.2f} s, {len(C)} cortes" + (f" · «{M.get('titulo', '')}», {M.get('autor', '')}" if M else ""))
     if a.lista:

@@ -409,11 +409,15 @@ _LOREM = ("la inteligencia artificial llega a las aulas y a los talleres de la c
           "los negocios pequeños atienden a sus clientes de día y de noche el reto ya no es la herramienta sino saber qué "
           "pedirle y cómo revisar lo que entrega dicen quienes ya la usan todos los días en su trabajo").split()
 
+_NOCHE = ("en la cabina de la esquina suena un teléfono a las tres de la mañana y nadie sabe quién contesta los vecinos dicen que no da consejos "
+          "que no pregunta el nombre y que tampoco cuelga primero hay quien llama porque no duerme quien se acaba de mudar y quien solo quería "
+          "oír que alguien estaba del otro lado la compañía asegura que esa línea se dio de baja hace años pero el aparato sigue tibio")
+
 def periodico(w=900, h=1240, cabecera="LA GACETA IA", titular="LA IA YA ESTÁ AQUÍ", foto=None, seed=1,
-              color_cab="#1c1b1a", papel_color="#efe9da", sub="EDICIÓN DEL FUTURO · TIJUANA, B. C."):
+              color_cab="#1c1b1a", papel_color="#efe9da", sub="EDICIÓN DEL FUTURO · TIJUANA, B. C.", columnas=None, texto=None):
     """Página de periódico inventada (cabecera propia, titular, foto y columnas de texto). BGR uint8, cacheada.
     `foto`: imagen BGR opcional para el recuadro (se imprime en semitono)."""
-    key = ("per", w, h, cabecera, titular, seed, color_cab, papel_color, None if foto is None else foto.tobytes()[:64])
+    key = ("per", w, h, cabecera, titular, seed, color_cab, papel_color, sub, tuple(columnas or ()), texto, None if foto is None else foto.tobytes()[:64])
     if key in _C:
         return _C[key]
     pg = papel(w, h, papel_color, seed + 20, fibra=.12).copy()
@@ -456,14 +460,17 @@ def periodico(w=900, h=1240, cabecera="LA GACETA IA", titular="LA IA YA ESTÁ AQ
     im = Image.fromarray(pg); d = ImageDraw.Draw(im)
     for c in range(cols):
         x = mg + c * (cw + gap); y = fy1 + int(h * .03)
-        if c in (0, 2):
+        if columnas:
+            d.text((x, y), columnas[c % len(columnas)], font=fuente("ExtraBold", int(fpx * 1.25)), fill=tinta[::-1]); y += int(fpx * 2.1)
+        elif c in (0, 2):
             d.text((x, y), rnd.choice(["APRENDER", "TRABAJO", "FUTURO", "AULA"]) + " " + rnd.choice(["HOY", "CON IA", "NUEVO"]),
                    font=fuente("ExtraBold", int(fpx * 1.25)), fill=tinta[::-1]); y += int(fpx * 2.1)
-        k = rnd.randrange(len(_LOREM))
+        pal = (texto or _NOCHE).split() if columnas else _LOREM
+        k = rnd.randrange(len(pal))
         while y < h - int(h * .05):
             line = ""
             while True:
-                wd = _LOREM[k % len(_LOREM)]
+                wd = pal[k % len(pal)]
                 if d.textlength(line + " " + wd, font=f) > cw:
                     break
                 line = (line + " " + wd).strip(); k += 1

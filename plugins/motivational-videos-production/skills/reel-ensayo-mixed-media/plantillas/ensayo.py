@@ -9,6 +9,10 @@ Uso:
   python ensayo.py proyecto.json --escala 0.5 ...       # previa más rápida
   python ensayo.py proyecto.json --marcas marcas.json   # sólo escribe tiempos de claves y escenas (para el sonido)
   python ensayo.py proyecto.json --formato 16:9 ...     # cambia el formato del lienzo sin tocar el JSON
+  python ensayo.py proyecto.json --hoja hoja.jpg        # un cuadro por escena (el momento en que ya se leyó todo)
+
+Los insertos y los fondos pueden ser foto o video (.mp4, .mov, .webm): el clip corre mientras dura la escena, desde el
+segundo que diga "desde". Una escena puede traer "h": {…} y "v": {…} con lo que cambia en horizontal y en vertical.
 
 Formatos ("lienzo": {"formato"} o --formato): 4:3_en_9:16 (1080x1920, escenario 4:3 con barras arriba y abajo),
 9:16 (1080x1920 nativo), 4:3 (1440x1080), 16:9 (1920x1080 nativo: los layouts horizontales a todo el cuadro) y
@@ -37,7 +41,7 @@ ALIAS = {
 }
 PALETA = {"negro": "#080808", "blanco": "#F7F8FB", "amarillo": "#F5D157", "rojo": "#D22024", "rojo_claro": "#FA4244",
           "papel": "#F8F8F8", "crema": "#E8E0B0", "azul": "#0848E8", "azul_vhs": "#1828D8", "rojo_papel": "#E82828",
-          "mostaza": "#D9A21B", "verde": "#2E6B4A", "regla": "#262626", "dorado": "#C9A24A", "tinta": "#141414",
+          "mostaza": "#D9A21B", "verde": "#2E6B4A", "regla": "#4A4230", "dorado": "#C9A24A", "tinta": "#141414",
           "crema_txt": "#F8F8D8"}
 
 
@@ -77,9 +81,46 @@ class Fuentes:
         return self.cache[k]
 
 
+VIDEO = (".mp4", ".mov", ".m4v", ".webm")
+
+
+class Videos:
+    """Lee cada clip en orden con ffmpeg, ya escalado y recortado; no guarda más que el último cuadro (poca memoria)."""
+
+    def __init__(self, fps, look):
+        self.fps = fps; self.look = look; self.ab = {}
+
+    def cuadro(self, ruta, w, h, foco, zoom, t, look=None, vel=1.0, borrar=None):
+        k = (ruta, w, h, tuple(foco), zoom, look, vel)
+        n = int(round(t * self.fps))
+        a = self.ab.get(k)
+        if a is None or n < a["n"] or n > a["n"] + 45:
+            if a:
+                a["p"].kill(); a["p"].wait()
+            if len(self.ab) > 3:                         # solo quedan abiertos los clips que se están usando
+                v = min(self.ab, key=lambda q: self.ab[q]["uso"]); self.ab[v]["p"].kill(); self.ab[v]["p"].wait(); del self.ab[v]
+            W2, H2 = int(math.ceil(w * zoom / 2) * 2), int(math.ceil(h * zoom / 2) * 2)
+            vf = ("delogo=" + ":".join(map(str, borrar)) + "," if borrar else "") + (f"setpts=PTS/{vel}," if vel != 1 else "") + (f"fps={self.fps},scale={W2}:{H2}:force_original_aspect_ratio=increase:flags=bicubic,"
+                  + (f"{look or self.look}," if (look or self.look) else "") + f"format=rgba,crop={w}:{h}:(iw-{w})*{foco[0]}:(ih-{h})*{foco[1]}")
+            pr = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "fatal", "-threads", "1", "-ss", f"{n / self.fps * vel:.4f}", "-i", ruta, "-vf", vf,
+                                   "-f", "rawvideo", "-pix_fmt", "rgba", "-"], stdout=subprocess.PIPE, bufsize=w * h * 4)
+            a = self.ab[k] = {"p": pr, "n": n - 1, "im": None}
+        a["uso"] = self.reloj = getattr(self, "reloj", 0) + 1
+        while a["n"] < n:
+            b = a["p"].stdout.read(w * h * 4)
+            if len(b) < w * h * 4:                       # se acabó el clip: se queda en su último cuadro
+                a["n"] = n; break
+            a["im"] = b; a["n"] += 1
+        if a["im"] is None:
+            raise SystemExit(f"no pude leer {ruta} en el segundo {t:.2f}")
+        return Image.frombytes("RGBA", (w, h), a["im"])
+
+
 class Imagenes:
-    def __init__(self, base):
-        self.base = base; self.cache = {}
+    estricto = True
+
+    def __init__(self, base, fps=30, look=None):
+        self.base = base; self.cache = {}; self.V = Videos(fps, look); self.t = 0.0; self.e = {}
 
     def lista(self, spec):
         if spec is None:
@@ -99,6 +140,9 @@ class Imagenes:
             if os.path.exists(ruta):
                 self.cache[ruta] = Image.open(ruta).convert("RGBA")
             else:   # marcador visible para maquetar antes de tener el material
+                if self.estricto:
+                    raise SystemExit(f"Falta el material {os.path.relpath(ruta, self.base)}.\n  Tráelo con: python3 {os.path.relpath(os.path.join(AQUI, '..', 'scripts', 'material.py'))} {os.path.relpath(self.base)}\n"
+                                     "  o pon ahí un clip o una foto tuya con ese nombre. Para maquetar sin material: --borrador")
                 print(f"  ! falta {os.path.relpath(ruta, self.base)}: uso un marcador", file=sys.stderr)
                 h = sum(os.path.basename(ruta).encode()) * 37 % 360
                 im = Image.new("RGBA", (900, 1100), (0, 0, 0, 255))
@@ -113,6 +157,12 @@ class Imagenes:
         return self.cache[ruta]
 
     def cubrir(self, ruta, w, h, foco=(0.5, 0.5), zoom=1.0, filtro=None):
+        if ruta.lower().endswith(VIDEO) and os.path.exists(ruta):
+            e = self.e; d = e.get("desde", 0); n = os.path.splitext(os.path.basename(ruta))[0]
+            d = d.get(n, 0) if isinstance(d, dict) else d
+            f = e.get("foco_de", {}).get(n, foco)
+            return filtrar(self.V.cuadro(ruta, w, h, f, e.get("acercar", 1.0), d + self.t * e.get("vel", 1.0), e.get("look"), 1.0, e.get("borrar", {}).get(n)), filtro)
+        zoom *= self.e.get("acercar", 1.0)
         k = (ruta, w, h, tuple(foco), round(zoom, 3), json.dumps(filtro, sort_keys=True))
         if k in self.cache:
             return self.cache[k]
@@ -279,6 +329,24 @@ class Maqueta:
         return (min(i["X"] for i in cs), min(i["Y"] - i["asc"] for i in cs), max(i["X"] + i["w"] for i in cs), max(i["Y"] + i["desc"] for i in cs))
 
 
+def letra_tinta(it, c, fuerza, S):
+    """La palabra como salida de imprenta: orilla un poco comida, esquinas suaves y motas dentro de la letra."""
+    k = (tuple(c), fuerza)
+    if it.get("_tk") != k:
+        x0, y0, x1, y1 = it["f"].getbbox(it["txt"], anchor="ls"); m = max(4, int(S * 0.006)); w, h = int(x1 - x0) + 2 * m, int(y1 - y0) + 2 * m
+        a = Image.new("L", (w, h), 0); ImageDraw.Draw(a).text((m - x0, m - y0), it["txt"], font=it["f"], fill=255, anchor="ls")
+        rng = np.random.default_rng(sum(it["txt"].encode()) * 7 + w)
+        def ruido(paso):
+            n = rng.normal(0, 1, (int(h / paso) + 3, int(w / paso) + 3)).astype(np.float32)
+            return np.asarray(Image.fromarray(n).resize((w, h), Image.BICUBIC))
+        b = np.asarray(a.filter(ImageFilter.GaussianBlur(S * 0.0021)), np.float32) / 255
+        b = np.clip((b + fuerza * (0.10 * ruido(S * 0.006) + 0.05 * ruido(S * 0.0025)) - 0.5) * 4.5 + 0.5, 0, 1)      # orilla irregular
+        mota = np.clip((ruido(S * 0.0028) + 0.5 * ruido(S * 0.02) - 1.75) * 1.4, 0, 1)                                    # poros sin tinta
+        b *= 1 - np.clip(fuerza * 0.6 * mota, 0, 0.75)
+        im = Image.new("RGBA", (w, h), tuple(c[:3]) + (0,)); im.putalpha(Image.fromarray((b * 255).astype(np.uint8))); it["_t"] = (im, x0 - m, y0 - m); it["_tk"] = k
+    return it["_t"]
+
+
 def dibujar_texto(img, maq, t, pal, sombra=False):
     d = ImageDraw.Draw(img)
     cic = maq.est["clave"].get("ciclo")   # {"variantes": [alias…], "paso": 0.27, "vueltas": 1}
@@ -295,6 +363,8 @@ def dibujar_texto(img, maq, t, pal, sombra=False):
             continue
         if sombra:
             d.text((it["X"] + 3, it["Y"] + 4), it["txt"], font=it["f"], fill=(0, 0, 0, 140), anchor="ls")
+        if maq.est.get("tinta"):
+            im, dx, dy = letra_tinta(it, c, maq.est["tinta"], maq.S); img.alpha_composite(im, (max(0, int(it["X"] + dx)), max(0, int(it["Y"] + dy)))); continue
         d.text((it["X"], it["Y"]), it["txt"], font=it["f"], fill=c, anchor="ls")
 
 
@@ -354,7 +424,7 @@ def iris(img, fondo_prev, t_rel, dur, aro):
     if t_rel >= dur:
         return img
     w, h = img.size
-    r = ease_out(t_rel / dur) * math.hypot(w, h) / 2
+    r = (0.42 + 0.58 * ease_out(t_rel / dur)) * math.hypot(w, h) / 2   # ya abierto en el cuadro 0: sirve de miniatura
     m = Image.new("L", (w, h), 0)
     ImageDraw.Draw(m).ellipse([w / 2 - r, h / 2 - r, w / 2 + r, h / 2 + r], fill=255)
     out = Image.composite(img, fondo_prev, m)
@@ -403,6 +473,21 @@ def circulo(img, im_src, cx, cy, d, aro, ancho_aro):
     img.alpha_composite(c, (int(cx - d / 2), int(cy - d / 2)))
     if aro:
         ImageDraw.Draw(img).ellipse([cx - d / 2, cy - d / 2, cx + d / 2, cy + d / 2], outline=aro, width=ancho_aro)
+
+
+_rayos = {}
+
+
+def rayos(w, h, color):
+    """Bloque de color con rayos tenues desde abajo y grano de papel."""
+    k = (w, h, tuple(color))
+    if k not in _rayos:
+        im = textura_papel(w, h, color, 5, 8); ov = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(ov); R = w + h
+        for i in range(0, 48, 2):
+            a, b = 2 * math.pi * i / 48, 2 * math.pi * (i + 1) / 48
+            d.polygon([(w / 2, h * 0.62), (w / 2 + R * math.cos(a), h * 0.62 + R * math.sin(a)), (w / 2 + R * math.cos(b), h * 0.62 + R * math.sin(b))], fill=(255, 240, 200, 22))
+        im.alpha_composite(ov); _rayos[k] = im
+    return _rayos[k]
 
 
 def mascara_rasgada(w, h, semilla, margen=0.06):
@@ -480,13 +565,15 @@ class Motor:
         self.vertical = self.SH > self.SW * 1.2
         self.pal = dict(PALETA); self.pal.update(proy.get("paleta", {}))
         self.F = Fuentes(proy.get("fuentes"), base)
-        self.I = Imagenes(base)
+        self.I = Imagenes(base, self.fps, proy.get("look_video"))
         self.dur = L.get("dur")
         v = proy.get("vhs", {})
         self.vhs = {"scanlines": v.get("scanlines", 0.16), "periodo": v.get("periodo", 0.021), "grosor": v.get("grosor", 0.0032),
                     "jitter": v.get("jitter", 0.04), "grano": v.get("grano", 0.02), "deriva": v.get("deriva", 1.0)}
         self.scan = capa_scanlines(self.SW, self.SH, int(self.vhs["periodo"] * self.SH), max(2, int(self.vhs["grosor"] * self.SH)), self.vhs["scanlines"])
-        self.escenas = proy["escenas"]
+        self.escenas = []
+        for e in proy["escenas"]:            # "h"/"v": lo que cambia en cada formato
+            q = {k: v for k, v in e.items() if k not in ("h", "v")}; q.update(e.get("v" if self.vertical else "h", {})); self.escenas.append(q)
         self.words = self.cargar_words()
         self.preparar()
 
@@ -569,9 +656,14 @@ class Motor:
     def est(self, e, tam=0.085, color=None, clave=None, **kw):
         oscuro = self.es_oscuro(e)
         c = e.get("color_texto") or color or ("blanco" if oscuro else "tinta")
-        cl = {"tam": 0.16, "color": "amarillo" if oscuro else "rojo", "fuente": "clave" if oscuro else "clave_it"}
-        cl.update(clave or {}); cl.update(e.get("clave", {}))
-        d = {"tam": e.get("tam_texto", tam), "color": c, "clave": cl, "acento": {"color": "rojo_claro" if oscuro else "rojo", "tam": e.get("tam_texto", tam) * 1.1}}
+        cl = {"tam": 0.16, "color": "amarillo" if oscuro else "rojo", "fuente": e.get("fuente_clave", "clave" if oscuro else "clave_it")}
+        cl.update(clave or {})
+        fc = self.P.get("fuente_clave")        # una sola familia en toda la pieza: "base" va más ancha, así que baja de tamaño
+        if fc and "fuente" not in (clave or {}):
+            cl["fuente"] = fc; cl["tam"] *= 0.76 if fc == "base" else 1
+        cl.update(e.get("clave", {}))
+        d = {"tam": e.get("tam_texto", tam), "color": c, "clave": cl, "acento": {"color": "rojo_claro" if oscuro else "rojo", "tam": e.get("tam_texto", tam) * 1.1, "fuente": fc or "clave_it"}}
+        d["tinta"] = self.P.get("tinta", 0)
         d.update(kw)
         return d
 
@@ -589,7 +681,7 @@ class Motor:
         key = (gi, json.dumps(est, sort_keys=True))
         cache = e.setdefault("_mcache", {})
         if key not in cache:
-            m = Maqueta(g[gi], self.F, est, self.S)
+            m = Maqueta(g[gi], self.F, est, self.S * (self.P.get("escala_texto", {}).get("v" if self.vertical else "h", 1.0)))
             for it in m.tokens():
                 it["t"] = it["tk"]["t"]
             cache[key] = m
@@ -608,7 +700,16 @@ class Motor:
             srcs = self.I.lista(f["src"])
             r = srcs[int((t - e["inicio"]) / f.get("intervalo", 99)) % len(srcs)]
             z = 1 + (f.get("zoom", 1.06) - 1) * (t - e["inicio"]) / max(0.1, e["fin"] - e["inicio"])
-            return self.I.cubrir(r, W, H, f.get("foco", (0.5, 0.5)), z, f.get("filtro")).copy()
+            im = self.I.cubrir(r, W, H, f.get("foco", (0.5, 0.5)), z, f.get("filtro")).copy()
+            o = f.get("oscurecer", 0)
+            if o:                            # sombra pareja + esquinas donde cae el texto, para que la letra se lea sin contorno
+                k = ("sombra", o, W, H)
+                if k not in self.I.cache:
+                    x = np.linspace(0, 1, W)[None, :]; y = np.linspace(0, 1, H)[:, None]
+                    s = np.maximum(np.clip(1 - np.hypot(x, y) / 0.95, 0, 1), np.clip(1 - np.hypot(1 - x, 1 - y) / 0.95, 0, 1))
+                    m = Image.new("RGBA", (W, H), (6, 6, 8, 0)); m.putalpha(Image.fromarray((255 * np.clip(o * 0.35 + s * o * 1.1, 0, 0.92)).astype(np.uint8))); self.I.cache[k] = m
+                im.alpha_composite(self.I.cache[k])
+            return im
         return Image.new("RGBA", (W, H), col(f.get("color", "negro"), self.pal))
 
     def secuencia(self, spec, t, t0, intervalo):
@@ -651,6 +752,7 @@ class Motor:
     # ---- layouts
     def render_escena(self, e, t):
         W, H, S, V = self.SW, self.SH, self.S, self.vertical
+        self.I.e = e; self.I.t = max(0.0, t - e["inicio"])
         img = self.fondo(e, t)
         lay = e.get("layout", "diagonal")
         tr = t - e["inicio"]
@@ -664,8 +766,11 @@ class Motor:
                 self.reglas(img, [0.36, 0.80] if not V else [0.30, 0.78])
             mA = self.maq(e, 0, self.est(e, 0.085))
             mB = self.maq(e, 1, self.est(e, 0.085))
-            if mA: mA.colocar(W * 0.045, H * (0.10 if not V else 0.12))
-            if mB: mB.colocar(W * 0.955, H * (0.76 if not V else 0.72), "der", "abajo")
+            if mA: mA.colocar(W * (0.045 if not V else 0.07), H * (0.10 if not V else 0.13))
+            if mB: mB.colocar(W * (0.90 if e.get("corchetes") or e.get("ovalo") else 0.955 if not V else 0.93), H * (0.76 if not V else 0.72), "der", "abajo")
+
+        elif lay == "pleno":        # la toma sola, sin texto: un respiro entre tarjetas
+            pass
 
         elif lay == "centrado":
             mA = self.maq(e, 0, self.est(e, e.get("tam_texto", 0.10)))
@@ -707,7 +812,7 @@ class Motor:
             mB = self.maq(e, 1, self.est(e, 0.055, tinta, {"tam": 0.15}))
             if not V:
                 if mA: mA.colocar(W * 0.06, H * 0.5, "izq", "centro")
-                if mB: mB.colocar(W * 0.95, H * 0.5 + (mB.h * 0.0), "der", "centro")
+                if mB: mB.colocar(W * (0.90 if e.get("ovalo") else 0.95), H * 0.5, "der", "centro")
                 if mA and mB and mB.items[0]["fila"][0].get("t", 0) <= t:
                     yl = mA.y0 + mA.items[-1]["base"] - mA.items[-1]["top"] - S * 0.012 if len(mA.items) else H / 2
                     x0 = mA.x0 + mA.w + S * 0.02; x1 = mB.x0 - S * 0.02
@@ -740,7 +845,7 @@ class Motor:
                 if mA: mA.colocar(tx, H * 0.30)
                 if mB: mB.colocar(tx, (mA.y0 + mA.h + S * 0.02) if mA else H * 0.4)
             else:
-                ih = int(H * e.get("alto_imagen", 0.48))
+                ih = int(H * e.get("alto_imagen", 0.54))
                 if r:
                     if e.get("contener"):
                         img.alpha_composite(Image.new("RGBA", (W, ih), col(e.get("color_bloque", "verde"), pal)), (0, 0))
@@ -760,7 +865,7 @@ class Motor:
             r = self.secuencia(ims, t, e["inicio"], inter)
             giro = e.get("giro", -6)
             if not V:
-                cw, ch = W * 0.30, H * 0.50; cx, cy = W * 0.47, H * 0.60
+                cw, ch = H * 0.66, H * 0.62; cx, cy = W * 0.49, H * 0.56
             else:
                 cw, ch = W * 0.66, H * 0.36; cx, cy = W * 0.5, H * 0.52
             if r:
@@ -779,7 +884,7 @@ class Motor:
             r = self.secuencia(ims, t, e["inicio"], inter)
             lado = e.get("lado", "izq")
             if not V:
-                d = H * 0.66; cx = W * (0.30 if lado == "izq" else 0.70); cy = H * 0.48
+                d = H * 0.80; cx = W * (0.36 if lado == "izq" else 0.64); cy = H * 0.48
             else:
                 d = W * 0.78; cx = W * 0.5; cy = H * 0.34
             if r:
@@ -788,7 +893,7 @@ class Motor:
             mA = m
             if m:
                 if not V:
-                    if lado == "izq": m.colocar(W * 0.955, H * 0.86, "der", "abajo")
+                    if lado == "izq": m.colocar(W * 0.62, H * 0.86, "izq", "abajo")
                     else: m.colocar(W * 0.045, H * 0.14)
                 else:
                     m.colocar(W * 0.08, H * 0.64)
@@ -886,7 +991,7 @@ class Motor:
                 circulo(img, self.I.cubrir(r2, int(q * 0.8), int(q * 0.8)), cx2, cy2, q * 0.8, None, 0)
             mA = self.maq(e, 0, self.est(e, 0.075)); mB = self.maq(e, 1, self.est(e, 0.075))
             if not V:
-                if mA: mA.colocar(cx2 - q * 0.35, cy2, "izq", "centro")
+                if mA: mA.colocar(cx2 + q * 0.62, cy2, "izq", "centro")
                 if mB: mB.colocar(qx, H * 0.84, "izq", "abajo")
             else:
                 if mA: mA.colocar(W * 0.08, H * 0.48)
@@ -902,7 +1007,7 @@ class Motor:
                     pim = self.I.contener(r, int(iw * 0.8), int(H * 0.86 * (1 + 0.04 * tr)), e.get("filtro"))
                     img.alpha_composite(pim, ((iw - pim.width) // 2, int(H * 0.94 - pim.height)))
                 elif r: img.alpha_composite(self.I.cubrir(r, iw, H, e.get("foco", (0.5, 0.5)), 1 + 0.05 * tr, e.get("filtro")), (0, 0))
-                img.alpha_composite(Image.new("RGBA", (W - iw, H), bloque), (iw, 0))
+                img.alpha_composite(rayos(W - iw, H, bloque), (iw, 0))
                 mA = self.maq(e, 0, self.est(e, 0.10, "blanco"));
                 if mA: mA.colocar(iw + W * 0.04, H * 0.5, "izq", "centro")
             else:
@@ -912,7 +1017,7 @@ class Motor:
                     pim = self.I.contener(r, int(W * 0.7), int(ih * 0.9), e.get("filtro"))
                     img.alpha_composite(pim, ((W - pim.width) // 2, ih - pim.height - int(ih * 0.03)))
                 elif r: img.alpha_composite(self.I.cubrir(r, W, ih, e.get("foco", (0.5, 0.5)), 1 + 0.05 * tr, e.get("filtro")), (0, 0))
-                img.alpha_composite(Image.new("RGBA", (W, H - ih), bloque), (0, ih))
+                img.alpha_composite(rayos(W, H - ih, bloque), (0, ih))
                 mA = self.maq(e, 0, self.est(e, 0.10, "blanco"))
                 if mA: mA.colocar(W * 0.07, ih + (H - ih) / 2, "izq", "centro")
 
@@ -972,6 +1077,10 @@ class Motor:
         e = self.escena_en(t)
         st = self.render_escena(e, t)
         tr = t - e["inicio"]
+        emp = e.get("empuje", self.P.get("empuje", 0.0)) * tr     # la tarjeta entera crece despacio: nada se queda quieto
+        if emp > 0:
+            bx, by = self.SW * emp / (1 + emp) / 2, self.SH * emp / (1 + emp) / 2
+            st = st.resize(st.size, Image.BILINEAR, box=(bx, by, self.SW - bx, self.SH - by))
         ent = e.get("entrada", "corte")
         i = e["_i"]
         if ent == "iris":
@@ -987,14 +1096,18 @@ class Motor:
         elif ent == "negro" and tr < e.get("dur_entrada", 2 / self.fps):
             st = Image.new("RGBA", st.size, col("negro", self.pal))
         # VHS: scanlines con deriva + grano + jitter
-        if self.vhs["scanlines"] > 0 and not e.get("sin_vhs"):
+        video = str(e.get("fondo", {}).get("src", "")).lower().find(".mp4") > 0   # sobre una toma a cuadro lleno no van líneas: ensucian la cara
+        if self.vhs["scanlines"] > 0 and not e.get("sin_vhs") and not video:
             off = int((n * self.vhs["deriva"]) % max(3, int(self.vhs["periodo"] * self.SH)))
             st.alpha_composite(self.scan.crop((0, off, self.SW, off + self.SH)))
-        a = np.asarray(st.convert("RGB"), np.int16)
+        a = np.array(st.convert("RGB")).astype(np.int16)
         if self.vhs["grano"] > 0:
-            rng = np.random.default_rng(n)
-            g = rng.normal(0, 255 * self.vhs["grano"], (self.SH // 2, self.SW // 2)).astype(np.int16)
-            a = a + np.repeat(np.repeat(g, 2, 0), 2, 1)[:self.SH, :self.SW, None]
+            if not hasattr(self, "_granos"):
+                self._granos = []
+                for k in range(8):               # ocho texturas en ciclo: se ve igual que sortear cada cuadro y cuesta una fracción
+                    g = np.random.default_rng(k).normal(0, 255 * self.vhs["grano"], (self.SH // 2 + 1, self.SW // 2 + 1)).astype(np.int16)
+                    self._granos.append(np.repeat(np.repeat(np.repeat(g, 2, 0), 2, 1)[:self.SH, :self.SW, None], 3, 2))
+            a += self._granos[(n * 5) % 8]
         rng = np.random.default_rng(n * 7 + 1)
         if rng.random() < self.vhs["jitter"]:
             y0 = int(rng.uniform(0, self.SH * 0.8)); y1 = y0 + int(self.SH * rng.uniform(0.03, 0.12))
@@ -1021,22 +1134,33 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("proyecto"); ap.add_argument("-o", "--out")
     ap.add_argument("--cuadro", type=float); ap.add_argument("--escala", type=float, default=1.0)
+    ap.add_argument("--hoja", help="un cuadro por escena en una sola imagen"); ap.add_argument("--borrador", action="store_true", help="dibuja marcadores donde falte material")
     ap.add_argument("--marcas"); ap.add_argument("--desde", type=float, default=0); ap.add_argument("--hasta", type=float)
+    ap.add_argument("--crf", type=int, default=18)
     ap.add_argument("--formato", default=None, choices=["4:3_en_9:16", "9:16", "4:3", "16:9", "4:3_en_16:9"],
                     help="formato del lienzo (por defecto el del proyecto)")
     a = ap.parse_args()
     base = os.path.dirname(os.path.abspath(a.proyecto))
-    P = json.load(open(a.proyecto))
+    P = json.load(open(a.proyecto)); Imagenes.estricto = not a.borrador
     M = Motor(P, base, a.escala, a.formato)
     if a.marcas:
         json.dump(M.marcas(), open(a.marcas, "w"), indent=1); print(a.marcas)
         if not a.out:
             return
+    if a.hoja:
+        M.vhs["jitter"] = 0; L = []
+        for e in M.escenas:
+            im = M.cuadro(int((e["fin"] - 0.07) * M.fps)); w = 420 if M.W > M.H else 236
+            im = im.resize((w, round(M.H * w / M.W)), Image.LANCZOS); ImageDraw.Draw(im).text((4, 2), f"{e['fin']:.1f}", fill=(255, 220, 60)); L.append(im)
+        c = 5 if M.W > M.H else 10; w, h = L[0].size; o = Image.new("RGB", (c * w, -(-len(L) // c) * h))
+        for i, im in enumerate(L):
+            o.paste(im, (i % c * w, i // c * h))
+        o.save(a.hoja, quality=88); print(a.hoja); return
     if a.cuadro is not None:
         M.cuadro(int(round(a.cuadro * M.fps))).save(a.out); print(a.out); return
     n0 = int(a.desde * M.fps); n1 = int((a.hasta or M.dur) * M.fps)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{M.W}x{M.H}", "-r", str(M.fps), "-i", "-",
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "2", a.out]
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", str(a.crf), "-pix_fmt", "yuv420p", "-threads", "2", a.out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for n in range(n0, n1):
         p.stdin.write(M.cuadro(n).tobytes())

@@ -13,9 +13,12 @@ GFX   eg_titular   bloque de renglones ajustados al ancho (segmentos sans / gót
       eg_sello     sello circular: aros + texto en círculo que gira + marca central
 SHOTS eg_vhs       pantalla negra de VHS: texto que desborda el cuadro + barra de tracking de guiones
       eg_foto      foto/video con esquinas redondeadas y borde suave sobre negro
+      eg_cola      cola de película: el último cuadro del rollo, barrido a lo ancho y quemado por una cuña de luz
       eg_nota      nota manuscrita blanca sobre papel verde (girada 90°), generada
-      eg_fuga      cuadros de fuga de luz, blanco o rayas horizontales de color (golpes de 1–4 cuadros)
-POST  eg_rojo      barrido rojo plano (banda diagonal, zigzag, disco o franja) solo sobre las zonas claras del plano
+      eg_fuga      cuadros de color casi planos (blanco, rayas de cinta); para una fuga con textura usa eg_cola
+POST  eg_quemado   fuga de luz SOBRE el plano (entra por una orilla, rojo → naranja → crema), a golpes de 2–5 cuadros
+      eg_luz       la silueta negra del plano se enciende: figura blanca con halo
+      eg_rojo      rojo plano (cielo, banda diagonal, zigzag, disco o franja) solo sobre las zonas claras del plano
       eg_derrame   derrame de píxeles hacia abajo desde una línea
       eg_estatica  nieve de TV con bandas
 """
@@ -31,6 +34,7 @@ FUENTES = {
     "anton": os.path.join(_F, "ce", "Anton-Regular.ttf"),
     "got": os.path.join(_F, "mg", "unifrakturcook_UnifrakturCook-Bold.ttf"),      # gótica gruesa
     "maguntia": os.path.join(_F, "mg", "unifrakturmaguntia_UnifrakturMaguntia-Book.ttf"),
+    "inglesa": os.path.join(_F, "eg", "ManufacturingConsent-Regular.ttf"),        # gótica inglesa (la del reel): trae ü, ñ y acentos
     "mono": os.path.join(_F, "eg", "CourierPrime-Bold.ttf"),                      # subtítulo
     "serif": os.path.join(_F, "PTSerif-Regular.ttf"),
     "vhs": os.path.join(_F, "vo", "VT323-Regular.ttf"),
@@ -40,6 +44,10 @@ FUENTES = {
     "semibold": os.path.join(_F, "Montserrat-SemiBold.ttf"),
 }
 _c = {}
+
+
+GOTICAS = ("got", "maguntia", "inglesa")          # van en rojo y casi sin temblor
+PESO = {"inglesa": .034, "anton": .022, "sans": .018}   # cuánto engorda el trazo (fracción del alto de la letra)
 
 
 def _bgr(h):
@@ -64,14 +72,16 @@ def _tinta(text, fname, px, tracking=0.0):
         return _c[k]
     f = _font(fname, px)
     tr = tracking * px
-    w = int(sum(f.getlength(ch) + tr for ch in text) + px)
+    w = int(sum(f.getlength(ch) + tr for ch in text) + px * 1.4)
     asc, desc = f.getmetrics()
     im = Image.new("L", (w + px, asc + desc + px), 0)
     d = ImageDraw.Draw(im)
     x = px / 2
-    for ch in text:
+    for j, ch in enumerate(text):
+        if ch in "”’»" and j:                            # las comillas respiran: pegadas a la letra se leen como mancha
+            x += .05 * px
         d.text((x, px / 2), ch, font=f, fill=255)
-        x += f.getlength(ch) + tr
+        x += f.getlength(ch) + tr + (.05 * px if ch in "“‘«" else 0)
     a = np.asarray(im)
     ys, xs = np.where(a > 10)
     if len(ys) == 0:
@@ -98,6 +108,32 @@ def _rugoso(mask, amt, seed=7):
     return cv2.subtract(m, holes)
 
 
+def _ruido(h, w, paso, rng):
+    k = max(1, int(round(paso)))
+    n = cv2.resize(rng.random((h // k + 3, w // k + 3)).astype(np.float32), (w + 2 * k, h + 2 * k), interpolation=cv2.INTER_CUBIC)
+    return n[k:k + h, k:k + w] - .5
+
+
+def _tinta_vieja(mask, amt, u=1.0, seed=7):
+    """Letra impresa y gastada, medida sobre el reel a tamaño real: el borde tiembla ±2 px con onda de 3–6 px, las
+    esquinas se redondean y hay picaduras negras cerca del filo. "u" = ancho del cuadro / 1080. Devuelve (máscara, margen)."""
+    p = int(8 * u) + 1
+    m = cv2.copyMakeBorder(mask, p, p, p, p, cv2.BORDER_CONSTANT, value=0)
+    if amt <= 0:
+        return m, p
+    h, w = m.shape
+    rng = np.random.default_rng(seed * 1009 + w * 3 + h)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    dx = (_ruido(h, w, 6 * u, rng) * 3.4 + _ruido(h, w, 2.5 * u, rng) * 3.2) * u * amt
+    dy = (_ruido(h, w, 6 * u, rng) * 3.4 + _ruido(h, w, 2.5 * u, rng) * 3.2) * u * amt
+    b = cv2.GaussianBlur(cv2.remap(m, xx + dx, yy + dy, cv2.INTER_LINEAR), (0, 0), 1.7 * u).astype(np.float32) / 255
+    a = np.clip((b - .42) * 5.5 + .5, 0, 1)
+    dentro = cv2.GaussianBlur(m, (0, 0), 5 * u).astype(np.float32) / 255
+    n = _ruido(h, w, 2.2 * u, rng) + .75 * _ruido(h, w, 16 * u, rng)
+    pica = np.clip((n - (.60 + .42 * np.clip(dentro - .6, 0, 1))) * 16, 0, 1) * min(amt, 1.0)
+    return (a * (1 - pica * .95) * 255).astype(np.uint8), p
+
+
 def _rgba(mask, color, op=1.0):
     out = np.empty(mask.shape + (4,), np.uint8)
     out[..., 0], out[..., 1], out[..., 2] = _bgr(color)
@@ -120,55 +156,72 @@ def _lienzo(W, H):
 
 
 # ----------------------------------------------------------------------------- GFX: titular
+def _cap(fname, px):
+    """Alto de una mayúscula sin acento: la medida que manda en los renglones de sans (la coma y el acento no cuentan)."""
+    return _tinta("H", fname, px)[0].shape[0]
+
+
 def _armar_titular(g, W, H):
-    """Calcula una vez la posición y la imagen de cada segmento. Devuelve lista de (f, rgba, x, y)."""
+    """Calcula una vez la posición y la imagen de cada segmento. Devuelve lista de (f, rgba, x, y).
+    Tres clases de renglón, medidas en el reel:
+      · solo sans con "h": mayúsculas de alto fijo h·H estiradas hasta llenar el bloque (así salen condensadas);
+      · sans chica + gótica: la chica lleva "h" en su segmento (el mismo alto que los demás renglones, "cond" .70) y la
+        gótica llena el ancho que sobra a escala uniforme, las dos sobre la misma línea base;
+      · solo gótica (o sin "h"): escala uniforme hasta llenar el ancho."""
     x0, x1 = g.get("x0", .139) * W, g.get("x1", .862) * W
     bw = x1 - x0
-    gap = g.get("gap", .0125) * H
+    u = W / 1080.0
     crema, rojo = g.get("color", "#c4bcb1"), g.get("rojo", "#97140f")
-    rug = g.get("rugoso", .32)
+    rug = g.get("rugoso", .8)
     y = g.get("y", .13) * H
     items = []
     REF = 300
     for ri, row in enumerate(g["rows"]):
-        segs = row["segs"] if isinstance(row, dict) else row
-        rf = row.get("f", 0) if isinstance(row, dict) else 0
+        row = row if isinstance(row, dict) else {"segs": row}
+        segs, rf = row["segs"], row.get("f", 0)
         parts = []
         for sg in segs:
             fn = sg.get("font", "sans")
-            m, base = _tinta(sg["t"], fn, int(REF * sg.get("s", 1.0)), sg.get("tracking", 0.0))
-            parts.append((sg, m, base))
-        sp = row.get("sp", .09) * REF if isinstance(row, dict) else .09 * REF
-        tw = sum(p[1].shape[1] for p in parts) + sp * (len(parts) - 1)
-        kx = bw / tw
-        hfix = row.get("h") if isinstance(row, dict) else None
-        # altura del renglón = la del segmento más alto (escala uniforme) o la fija "h" (se estira a lo ancho)
-        top = max(p[2] for p in parts)                           # ascenso máximo sobre la línea base
-        bot = max(p[1].shape[0] - p[2] for p in parts)
-        ky = (hfix * H / (top + bot)) if hfix else kx
+            px = int(REF * sg.get("s", 1.0))
+            m, base = _tinta(sg["t"], fn, px, sg.get("tracking", .012 if fn == "inglesa" else 0.0))
+            parts.append([sg, fn, m, base, fn in GOTICAS, _cap(fn, px)])
+        sp = row.get("sp", .09) * REF
+        fijas = [q for q in parts if q[0].get("h")]
+        if fijas and len(fijas) < len(parts):                    # sans chica de alto propio + gótica que llena lo demás
+            hueco = row.get("sp", .03) * W
+            esc = {id(q): (q[0]["h"] * H / q[5] * q[0].get("cond", .70), q[0]["h"] * H / q[5]) for q in fijas}
+            libre = bw - sum(q[2].shape[1] * esc[id(q)][0] for q in fijas) - hueco * (len(parts) - 1)
+            k = libre / sum(q[2].shape[1] for q in parts if id(q) not in esc)
+            esc.update({id(q): (k, k) for q in parts if id(q) not in esc})
+        else:
+            kx = bw / (sum(q[2].shape[1] for q in parts) + sp * (len(parts) - 1))
+            ky = row["h"] * H / parts[0][5] if row.get("h") else kx
+            esc, hueco = {id(q): (kx, ky) for q in parts}, sp * kx
+        top = max((q[3] if q[4] else q[5]) * esc[id(q)][1] for q in parts)                     # de la línea base hacia arriba
+        bot = max(((q[2].shape[0] - q[3]) if q[4] else 0) * esc[id(q)][1] for q in parts)      # solo la gótica baja
         x = x0
-        for sg, m, base in parts:
-            w2, h2 = max(int(round(m.shape[1] * kx)), 2), max(int(round(m.shape[0] * ky)), 2)
+        for q in parts:
+            sg, fn, m, base, gotica, _ = q
+            kx_, ky_ = esc[id(q)]
+            w2, h2 = max(int(round(m.shape[1] * kx_)), 2), max(int(round(m.shape[0] * ky_)), 2)
             mm = cv2.resize(m, (w2, h2), interpolation=cv2.INTER_AREA)
-            mm = _rugoso(mm, rug * sg.get("rugoso", 1.0), seed=ri * 13 + len(items))
+            gr = int(round(sg.get("peso", PESO.get(fn, 0)) * (base if gotica else q[5]) * ky_)) | 1
+            if gr > 1:                                           # engorda el trazo hasta el peso medido
+                mm = cv2.dilate(mm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (gr, gr)))
+            mm, mg = _tinta_vieja(mm, rug * sg.get("rugoso", .2 if gotica else 1.0), u, seed=ri * 13 + len(items) + 1)
             va = sg.get("va", "base")
-            if va == "top":
-                yy = y
-            elif va == "mid":
-                yy = y + ((top + bot) * ky - h2) / 2
-            else:
-                yy = y + (top - base) * ky
-            col = sg.get("color") or (rojo if sg.get("font", "sans") in ("got", "maguntia") else crema)
-            items.append((sg.get("f", rf), _rgba(mm, col, sg.get("op", g.get("op", .97))), x, yy + sg.get("dy", 0) * H))
-            x += w2 + sp * kx
-        y += (top + bot) * ky + (row.get("gap", g.get("gap", .0125)) * H if isinstance(row, dict) else gap)
+            yy = y if va == "top" else (y + (top + bot - h2) / 2 if va == "mid" else y + top - base * ky_)
+            col = sg.get("color") or (rojo if gotica else crema)
+            items.append((sg.get("f", rf), _rgba(mm, col, sg.get("op", g.get("op", .97))), x - mg, yy - mg + sg.get("dy", 0) * H))
+            x += w2 + hueco
+        y += top + bot + row.get("gap", g.get("gap", .0125)) * H
     return items
 
 
 def eg_titular(frame, g, lf, W, H, seed, R):
-    """Bloque de titular. rows: [{"f": cuadro, "h": alto fijo opcional, "segs": [{"t","font","f","s","va","color"}]}].
+    """Bloque de titular. rows: [{"f": cuadro, "h": alto de mayúscula, "segs": [{"t","font","f","h","va","color"}]}].
     Cada segmento aparece en su cuadro "f" (relativo al inicio del gráfico) y queda fijo; los 2 primeros cuadros
-    sale doble (medido). "x0"/"x1" bordes del bloque, "y" borde superior."""
+    sale doble (medido). "x0"/"x1" bordes del bloque, "y" borde superior; en horizontal mandan "cx_h", "cy_h", "alto_h"."""
     k = ("tit", repr(g["rows"]), g.get("y"), g.get("x0"), g.get("x1"), g.get("color"), g.get("rojo"), W, H)
     Wv, Hv = _lienzo(W, H)
     if k not in _c:
@@ -198,16 +251,18 @@ def eg_titular(frame, g, lf, W, H, seed, R):
 
 # ----------------------------------------------------------------------------- GFX: subtítulo, palabra, sello
 def eg_sub(frame, g, lf, W, H, seed, R):
-    """Frase en mono (Courier Prime Bold), amarillo pálido #e6dba3, centrada en y 0.821, tamaño 0.0266 del alto."""
+    """Frase en mono (Courier Prime Bold), amarillo pálido #e6dba3, centrada en y 0.821, tamaño 0.0266 del alto.
+    "sombra" fuerza (0–2), "difumina" su radio (fracción de la letra) y "sombra_color": con tinta oscura sobre luz, un halo claro."""
     px = int(g.get("size", .0266) * _lienzo(W, H)[1])
     fn = g.get("font", "mono")
-    k = ("sub", g["text"], px, fn, g.get("color", "#e6dba3"), g.get("tracking", 0.0))
+    k = ("sub", g["text"], px, fn, g.get("color", "#e6dba3"), g.get("tracking", 0.0), g.get("sombra", .75), g.get("difumina", .16), g.get("sombra_color", "#000000"))
     if k not in _c:
         m, _ = _tinta(g["text"], fn, px, g.get("tracking", 0.0))
-        pad = int(px * .6)
+        dif = g.get("difumina", .16)
+        pad = int(px * max(.6, dif * 3))
         m = cv2.copyMakeBorder(m, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
-        sh = cv2.convertScaleAbs(cv2.GaussianBlur(m, (0, 0), px * .16), alpha=g.get("sombra", .75))
-        _c[k] = (PE.fit_w(_rgba(sh, "#000000"), .94 * W), PE.fit_w(_rgba(m, g.get("color", "#e6dba3")), .94 * W))
+        sh = cv2.convertScaleAbs(cv2.GaussianBlur(m, (0, 0), px * dif), alpha=g.get("sombra", .75))
+        _c[k] = (PE.fit_w(_rgba(sh, g.get("sombra_color", "#000000")), .94 * W), PE.fit_w(_rgba(m, g.get("color", "#e6dba3")), .94 * W))
     sh, tx = _c[k]
     cx, cy = g.get("x", .5) * W, g.get("y", .821) * H
     PE.blit(frame, sh, cx, cy + px * .06, 1.0)
@@ -254,13 +309,26 @@ def _sello_capas(g, W):
         d.ellipse([(c - r) * SS, (c - r) * SS, (c + r) * SS, (c + r) * SS], outline=255, width=max(int(t * SS), 1))
     aro(Rout, Rout * g.get("grosor", .045))
     aro(Rout * g.get("r_int", .715), Rout * g.get("grosor_int", .018))
-    centro = g.get("centro", "IA")
+    centro = g.get("centro", "IA") if g.get("marca") != "ojo" else ""
     if centro:
         f = _font(g.get("font_centro", "black"), int(Rout * g.get("centro_px", .62) * SS))
         bb = d.textbbox((0, 0), centro, font=f)
         d.text((c * SS - (bb[0] + bb[2]) / 2, c * SS - (bb[1] + bb[3]) / 2), centro, font=f, fill=255)
     marca = g.get("marca", "subrayado")
-    if marca == "subrayado":                           # doble raya bajo la marca (sello propio, no una tachadura)
+    if marca == "ojo":                                 # ojo de línea, del mismo grueso que los aros; "raya" 0–1 = tachadura
+        a, b, gr = Rout * .47, Rout * .27, Rout * .062
+        t = np.linspace(-1, 1, 90)
+        arr = [((c + a * q) * SS, (c - b * (1 - q * q) ** .82) * SS) for q in t]
+        aba = [((c + a * q) * SS, (c + b * (1 - q * q) ** .82) * SS) for q in t[::-1]]
+        d.line(arr + aba + arr[:2], fill=255, width=int(gr * SS), joint="curve")
+        ri = Rout * .155
+        d.ellipse([(c - ri) * SS, (c - ri) * SS, (c + ri) * SS, (c + ri) * SS], fill=255)
+        ry = g.get("raya", 1.0)
+        if ry > 0:
+            q0, q1 = -.40, -.40 + .80 * ry
+            for col_, w_ in ((0, gr * 3.1), (255, gr * 1.15)):       # primero abre un canal y luego traza la raya
+                d.line([((c + Rout * q0) * SS, (c + Rout * q0) * SS), ((c + Rout * q1) * SS, (c + Rout * q1) * SS)], fill=col_, width=int(w_ * SS))
+    elif marca == "subrayado":                           # doble raya bajo la marca (sello propio, no una tachadura)
         y = (c + Rout * .36) * SS
         d.rectangle([(c - Rout * .30) * SS, y, (c + Rout * .30) * SS, y + Rout * .06 * SS], fill=255)
     elif marca == "estrella":
@@ -300,7 +368,9 @@ def eg_sello(frame, g, lf, W, H, seed, R):
     """Sello circular. Entra por corte a tamaño final; solo gira el aro de texto ("vel" grados por cuadro, medido
     ≈ −0.25). "r" radio exterior (fracción del ancho), "x","y" centro, "text" (se reparte en 360°), "centro"."""
     Wv = _lienzo(W, H)[0]
-    k = ("sello", g.get("text"), g.get("centro"), g.get("r"), g.get("color"), g.get("marca"), g.get("font"), Wv)
+    if g.get("marca") == "ojo" and g.get("abre") is not None:        # desde el cuadro "abre" la raya se recoge en 5 cuadros
+        g = dict(g, raya=round(1 - min(max((lf - g["abre"] + 1) / 5, 0), 1), 2))
+    k = ("sello", g.get("text"), g.get("centro"), g.get("r"), g.get("color"), g.get("marca"), g.get("font"), g.get("raya", 1.0), Wv)
     if k not in _c:
         _c[k] = _sello_capas(g, Wv)
     fija, anillo = _c[k]
@@ -350,7 +420,7 @@ def eg_vhs(R, s, i, k):
 
 def eg_foto(R, s, i, k):
     """Foto o video con esquinas redondeadas sobre negro. "caja": [x0, y0, x1, y1] (medido .093, .283, .906, .682),
-    "radio" (fracción del ancho), borde interior suave. El material va en "img" con "cam"/"in" propios."""
+    "radio" y "filo" (caída de la orilla) en fracción del ancho. El material va en "img" con "cam"/"in" propios."""
     W, H = R.W, R.H
     x0, y0, x1, y1 = s.get("caja", [.093, .283, .906, .682])
     Wv, Hv = _lienzo(W, H)
@@ -372,9 +442,9 @@ def eg_foto(R, s, i, k):
         cv2.rectangle(m, (0, r), (bw, bh - r), 255, -1)
         for cx_, cy_ in ((r, r), (bw - r, r), (r, bh - r), (bw - r, bh - r)):
             cv2.circle(m, (cx_, cy_), r, 255, -1, cv2.LINE_AA)
-        inner = cv2.GaussianBlur(cv2.erode(m, np.ones((31, 31), np.uint8)), (0, 0), 14)     # borde interior suave
-        m = cv2.GaussianBlur(m, (0, 0), 2.5)
-        _c[key] = cv2.merge([cv2.multiply(m, cv2.addWeighted(inner, .55, m, .45, 0), scale=1 / 255)] * 3)
+        d = cv2.distanceTransform(cv2.copyMakeBorder(m, 2, 2, 2, 2, cv2.BORDER_CONSTANT, value=0), cv2.DIST_L2, 5)[2:-2, 2:-2]
+        q = np.clip(d / (s.get("filo", .022) * Wv), 0, 1)                 # la orilla cae pareja, también en las esquinas
+        _c[key] = cv2.merge([(q * q * (3 - 2 * q) * 255).astype(np.uint8)] * 3)
     f = np.full((H, W, 3), _bgr(s.get("fondo", "#020104")), np.uint8)
     xx, yy = int(x0 * W), int(y0 * H)
     roi = f[yy:yy + bh, xx:xx + bw]
@@ -454,6 +524,62 @@ def eg_fuga(R, s, i, k):
     return f
 
 
+# Colas de película medidas en el reel: (posición, color) de arriba abajo, cuña de luz (color, ángulo, sitio, ancho) y cometas
+_COLAS = {
+    "noche": dict(p=[(0, "#150c18"), (1, "#100a12")], cometas=[(.36, .05, .5), (.45, .55, .62)]),
+    "brasa": dict(p=[(0, "#150c18"), (.38, "#1c0c14"), (.55, "#7a1a18"), (.72, "#cf3f20"), (1, "#e4713a")], cometas=[(.27, .12, .85)], raya=.34),
+    "fuego": dict(p=[(0, "#d9762a"), (.3, "#d1481d"), (.55, "#5c1a16"), (1, "#c98a2c")], cuna=("#dca632", -52, .62, .30), raya=.22),
+    "ambar": dict(p=[(0, "#dba52e"), (1, "#170c12")], cuna=("#160b12", -52, .60, .26), borde="#7c1c12", raya=.10),
+    "hielo": dict(p=[(0, "#bfd0d6"), (.5, "#c9d8dc"), (1, "#c3d2d6")], cuna=("#8ccfd0", 8, .97, .16), raya=.05),
+    "rosa": dict(p=[(0, "#dda0a4"), (.86, "#e0a3aa"), (.93, "#b7a3a0"), (1, "#a9a09c")], raya=.06),
+    "miel": dict(p=[(0, "#d9a433"), (1, "#d6a031")], raya=.05),
+    "azul": dict(p=[(0, "#1c2c84"), (.6, "#243594"), (.8, "#7f68ac"), (.92, "#c793b4"), (1, "#544c9c")], raya=.24),
+    "oro": dict(p=[(0, "#160c16"), (1, "#1a0e14")], cuna=("#d3a336", -48, .50, .24), borde="#7a2414", raya=.10),
+    "cian": dict(p=[(0, "#243a9c"), (.3, "#2f6fb8"), (.6, "#48a9c6"), (1, "#4aaac6")], cuna=("#c99a4e", -48, 1.02, .20), raya=.18),
+    "aqua": dict(p=[(0, "#62b6c2"), (1, "#7cc8ca")], raya=.08),
+}
+
+
+def eg_cola(R, s, i, k):
+    """Cola de rollo: lo que queda al final de una película escaneada. Cada cuadro es un color barrido a lo ancho (rayas
+    finas horizontales de verdad, no una franja lisa) con una cuña de luz. "cuadros": lista de noche, brasa, fuego, ambar,
+    hielo, rosa, miel, azul, oro, cian, aqua; "src" + "in" opcional: las rayas salen de tu propia toma."""
+    W, H = R.W, R.H
+    seq = s.get("cuadros", ["brasa"])
+    t = _COLAS[seq[min(i, len(seq) - 1)]]
+    rng = np.random.default_rng(700 + k * 13 + i)
+    ys = np.linspace(0, 1, H, dtype=np.float32)
+    pos = [q[0] for q in t["p"]]
+    col = np.array([_bgr(q[1]) for q in t["p"]], np.float32)
+    perf = np.stack([np.interp(ys, pos, col[:, j]) for j in range(3)], 1).astype(np.float32)
+    f = np.repeat(perf[:, None, :], W, 1)
+    if s.get("src"):                                    # el barrido de la toma manda en las rayas
+        im = R.plate({"src": s["src"], "in": s.get("in", 0), "cam": {"s": [1, 1]}}, i, s["dur"], W=W, H=H)
+        g = cv2.resize(cv2.resize(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (5, H), interpolation=cv2.INTER_AREA), (W, H)).astype(np.float32)
+        f *= (1 + (g - g.mean()) / 255 * s.get("rayas", 1.1))[..., None]
+    fina = np.repeat(rng.normal(0, 1, (H // 2 + 1, 6)).astype(np.float32), 2, 0)[:H]
+    gruesa = cv2.resize(rng.normal(0, 1, (H // 26 + 2, 4)).astype(np.float32), (6, H), interpolation=cv2.INTER_CUBIC)
+    rayas = cv2.resize(fina * .55 + gruesa * .75, (W, H), interpolation=cv2.INTER_LINEAR)
+    f *= (1 + rayas * t.get("raya", .08))[..., None]
+    if t.get("cuna"):
+        c_, ang, sit, an = t["cuna"]
+        xx, yy = np.meshgrid(np.linspace(0, 1, W, dtype=np.float32), ys)
+        a = math.radians(ang)
+        z = xx * math.cos(a) - yy * math.sin(a) if ang < 0 else xx * math.cos(a) + yy * math.sin(a)
+        m = np.clip((z - sit) / an + .5 + rayas * .10, 0, 1)
+        m = (m * m * (3 - 2 * m))[..., None]
+        if t.get("borde"):                              # el filo de la cuña pasa por rojo, como la película velada
+            f = f * (1 - m) + np.float32(_bgr(t["borde"])) * m
+            m = np.clip(m * 1.9 - .9, 0, 1)
+        f = f * (1 - m) + np.float32(_bgr(c_)) * (1 + rayas[..., None] * .055) * m
+    for cy_, x0, op in t.get("cometas", []):           # destello largo y delgado
+        yy = (np.arange(H, dtype=np.float32) - cy_ * H) / (.006 * H)
+        xx = np.clip(1 - np.abs(np.linspace(0, 1, W, dtype=np.float32) - x0 - .2) / .42, 0, 1) ** 1.6
+        f += (np.exp(-yy * yy)[:, None] * xx[None, :] * op)[..., None] * np.float32(_bgr("#cfe0ff"))
+    f = np.clip(f, 0, 255).astype(np.uint8)
+    return cv2.GaussianBlur(f, (0, 0), .8)
+
+
 # ----------------------------------------------------------------------------- POST
 def _on(p, i):
     on = p.get("on")
@@ -473,7 +599,9 @@ def eg_rojo(frame, p, i, s, R):
     forma = p.get("forma", "banda")
     an = math.radians(p.get("ang", 40))
     wd = p.get("ancho", .32) * W
-    if forma == "banda":
+    if forma == "cielo":                               # todo lo claro del plano: el cielo o la ventana, con las siluetas intactas
+        m[:] = 255
+    elif forma == "banda":
         cx_, cy_ = W * c, H * p.get("cy", .42)
         dx, dy = math.cos(an) * 3000, math.sin(an) * 3000
         cv2.line(m, (int(cx_ - dx), int(cy_ - dy)), (int(cx_ + dx), int(cy_ + dy)), 255, int(wd))
@@ -492,10 +620,80 @@ def eg_rojo(frame, p, i, s, R):
     if thr > 0:
         g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         g = cv2.GaussianBlur(g, (0, 0), 2)
-        m = cv2.bitwise_and(m, cv2.threshold(g, int(thr * 255), 255, cv2.THRESH_BINARY)[1])
+        if p.get("suave"):                             # orilla con caída de luz en vez de recorte duro
+            sv = p["suave"] * 255
+            m = cv2.min(m, np.clip((g.astype(np.float32) - thr * 255) / sv * 255 + 127, 0, 255).astype(np.uint8))
+        else:
+            m = cv2.bitwise_and(m, cv2.threshold(g, int(thr * 255), 255, cv2.THRESH_BINARY)[1])
     red = np.full_like(frame, _bgr(p.get("color", "#d8100c")))
+    if forma == "cielo":                               # el rojo no es una plasta: conserva las nubes y la caída de luz del plano
+        luz = cv2.GaussianBlur(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), (0, 0), 1.2).astype(np.float32) / 255
+        ref = max(float(np.percentile(luz[m > 128], 85)) if (m > 128).any() else 1.0, .05)
+        red = np.clip(red * np.clip(.50 + .55 * luz / ref, 0, 1.08)[..., None], 0, 255).astype(np.uint8)
     m3 = cv2.merge([m] * 3)
     return cv2.add(cv2.multiply(red, m3, scale=1 / 255), cv2.multiply(frame, cv2.bitwise_not(m3), scale=1 / 255))
+
+
+_VELOS = {  # rampa de la luz que vela la película, de la sombra al centro
+    "rojo": ["#000000", "#2c0703", "#8e1f0a", "#dc6a1e", "#f3c277", "#fff6e6"],
+    "azul": ["#000000", "#04121f", "#0f4a6a", "#5aa6b8", "#cfe6e4", "#ffffff"],
+    "ambar": ["#000000", "#1e0d02", "#7d4408", "#d99a2c", "#f5dc9a", "#fffaf0"],
+}
+
+
+def eg_quemado(frame, p, i, s, R):
+    """Fuga de luz encima del plano: entra por una orilla ("lado": izq, der, arriba, abajo), tiñe primero las sombras y
+    quema el centro. "on": [[a, b], …] cuadros en que está; cada golpe trae otra forma. "tono": rojo, azul, ambar."""
+    if not _on(p, i):
+        return frame
+    H, W = frame.shape[:2]
+    gol = next((j for j, (a, b) in enumerate(p.get("on", [[0, 999]])) if a <= i < b), 0)
+    key = ("quem", W, H, p.get("lado", "der"), p.get("seed", 1), gol, (i // 2) % 3, p.get("alcance", .55), p.get("fuerza", 1.0), p.get("tono", "rojo"))
+    if key not in _c:
+        h, w = H // 6, W // 6
+        rng = np.random.default_rng(p.get("seed", 1) * 31 + gol * 7 + (i // 2) % 3)
+        n = cv2.resize(rng.random((5, 5)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+        xx, yy = np.meshgrid(np.linspace(0, 1, w, dtype=np.float32), np.linspace(0, 1, h, dtype=np.float32))
+        d = {"izq": xx, "der": 1 - xx, "arriba": yy, "abajo": 1 - yy}[p.get("lado", "der")]
+        v = np.clip(1.05 - d / max(p.get("alcance", .55), .05) + (n - .5) * 1.15, 0, 1) * p.get("fuerza", 1.0)
+        v = cv2.GaussianBlur(v, (0, 0), w * .03)
+        lut = np.array([_bgr(c_) for c_ in _VELOS[p.get("tono", "rojo")]], np.float32)
+        q = np.linspace(0, 1, len(lut))
+        _c[key] = cv2.resize(np.stack([np.interp(v, q, lut[:, j]) for j in range(3)], -1).astype(np.uint8), (W, H), interpolation=cv2.INTER_CUBIC)
+    return cv2.bitwise_not(cv2.multiply(cv2.bitwise_not(frame), cv2.bitwise_not(_c[key]), scale=1 / 255))
+
+
+def eg_luz(frame, p, i, s, R):
+    """La silueta negra se enciende: la mancha oscura que contiene "semilla" [x, y] se vuelve blanca y echa halo sobre el
+    plano. "desde": cuadro en que prende, "sube": cuadros que tarda, "umbral" de sombra (0–1), "halo": color."""
+    a = i - p.get("desde", 0)
+    if a < 0:
+        return frame
+    H, W = frame.shape[:2]
+    q = min((a + 1) / max(p.get("sube", 3), 1), 1.0)
+    h, w = H // 2, W // 2
+    g = cv2.GaussianBlur(cv2.cvtColor(cv2.resize(frame, (w, h), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY), (0, 0), 1.6)
+    # negro absoluto, o mucho más oscuro que lo que lo rodea: así entra también la mano que cruza la zona más clara
+    cerca = cv2.resize(cv2.GaussianBlur(cv2.resize(g, (w // 8, h // 8), interpolation=cv2.INTER_AREA), (0, 0), h / 8 * .035), (w, h))
+    lim = np.maximum(p.get("umbral", .07) * 255, cerca.astype(np.float32) * p.get("relativo", .5))
+    osc = (g < lim).astype(np.uint8)
+    sx, sy = p.get("semilla", [.5, .92])
+    unida = cv2.morphologyEx(osc, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, w // 45) | 1,) * 2))   # que una muñeca con luz no corte la mano
+    nl, lab = cv2.connectedComponents(unida)
+    et = lab[min(int(sy * h), h - 1), min(int(sx * w), w - 1)]
+    if et == 0:
+        return frame
+    m = cv2.GaussianBlur((lab == et).astype(np.uint8) * 255, (0, 0), 1.3)
+    m = cv2.resize(m, (W, H), interpolation=cv2.INTER_CUBIC)
+    ch = cv2.resize(m, (W // 8, H // 8), interpolation=cv2.INTER_AREA)
+    u = W / 1080.0 if PE.fmt(W, H) == "v" else H / 1080.0
+    halo = np.zeros((H, W), np.float32)
+    for sg_, pe in ((3.0 * u, .85), (9 * u, .7), (24 * u, .6)):
+        halo += cv2.resize(cv2.GaussianBlur(ch, (0, 0), max(sg_, .6)), (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255 * pe
+    f = frame.astype(np.float32) + halo[..., None] * np.float32(_bgr(p.get("halo", "#6fb4e8"))) * q
+    al = (m.astype(np.float32) / 255 * q)[..., None]
+    f = f * (1 - al) + np.float32(_bgr(p.get("color", "#f6fbff"))) * al
+    return np.clip(f, 0, 255).astype(np.uint8)
 
 
 def eg_derrame(frame, p, i, s, R):
@@ -536,7 +734,7 @@ def eg_estatica(frame, p, i, s, R):
     return out
 
 
-SHOTS = {"eg_vhs": eg_vhs, "eg_foto": eg_foto, "eg_nota": eg_nota, "eg_fuga": eg_fuga}
+SHOTS = {"eg_vhs": eg_vhs, "eg_foto": eg_foto, "eg_cola": eg_cola, "eg_nota": eg_nota, "eg_fuga": eg_fuga}
 GFX = {"eg_titular": eg_titular, "eg_sub": eg_sub, "eg_palabra": eg_palabra, "eg_sello": eg_sello}
 TRANS = {}
-POST = {"eg_rojo": eg_rojo, "eg_derrame": eg_derrame, "eg_estatica": eg_estatica}
+POST = {"eg_quemado": eg_quemado, "eg_luz": eg_luz, "eg_rojo": eg_rojo, "eg_derrame": eg_derrame, "eg_estatica": eg_estatica}

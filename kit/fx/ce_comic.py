@@ -77,6 +77,19 @@ def _foto(R, src, t=0.5, w=640, h=400):
     return B.cuadro_src(R, src, t, w, h) if src else None
 
 # ----------------------------------------------------------------------------- 1. apertura de periódicos
+def _con_trama(f, k):
+    """Fondo de color impreso: puntos más oscuros que crecen hacia las orillas y fibra de papel. k 0 = liso (como antes)."""
+    if not k:
+        return f.copy()
+    H, W = f.shape[:2]; key = ("fct", W, H, k, f[H // 2, W // 2].tobytes())
+    if key not in _C:
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32); U = B.unidad(W, H)
+        d = np.sqrt(((x / W - .5) * 1.1) ** 2 + ((y / H - .5) * 1.1) ** 2)
+        m = B.trama(np.clip(255 - (30 + 300 * d) * k * 1.4, 0, 255).astype(np.uint8), 14 * U / 1080, 45)
+        g = f.copy(); B.over(g, cv2.multiply(f, (.68, .68, .68, 0)), m)
+        _C[key] = cv2.multiply(g, B.papel(W, H, "#ffffff", 9, fibra=.14), scale=1 / 248.0)
+    return _C[key].copy()
+
 def ce_periodicos(R, s, i, k):
     """Claves: paginas [{cabecera, titular, foto, x, y, s, rz, rx, ry, dx, dy, ds, drz}], luz [de, a], fondo, lado."""
     W, H = R.W, R.H
@@ -241,9 +254,9 @@ def ce_pagina(R, s, i, k):
 def ce_tarjeta_gira(R, s, i, k):
     """Claves: cabecera, titular, foto, fondo, de {x, y, s, rz, rx, ry}, a {…}, llega (cuadro), blur."""
     W, H = R.W, R.H
-    f = B.fondo_plano(W, H, s.get("fondo", ROJO)).copy()
+    f = _con_trama(B.fondo_plano(W, H, s.get("fondo", ROJO)), s.get("trama", 0))
     tex = B.periodico(cabecera=s.get("cabecera", "LA GACETA IA"), titular=s.get("titular", "APRENDE HOY"),
-                      foto=_foto(R, s.get("foto")), seed=s.get("seed", 4))
+                      foto=_foto(R, s.get("foto")), seed=s.get("seed", 4), **{q: s[q] for q in ("sub", "columnas") if s.get(q)})
     de = {"x": 1.0, "y": .0, "s": 1.05, "rz": -118, "rx": 10, "ry": 30}; de.update(s.get("de", {}))
     a_ = {"x": .56, "y": .56, "s": .82, "rz": -6, "rx": 14, "ry": -6}; a_.update(s.get("a", {}))
     n = s.get("llega", int(s["dur"] * .7))
@@ -271,6 +284,8 @@ def _capa_tipo(R, st, t, ancho):
     if st.get("src"):
         vid = B.cuadro_src(R, st["src"], st.get("in", 0) + t, w, h, zoom=st.get("zoom", 1.0))
         vid = _contraste(vid, 1.2, -10)
+        if st.get("estira"):                                      # material oscuro: abre el rango para que la letra no se apague
+            a, b = np.percentile(vid, (4, 97)); vid = cv2.convertScaleAbs(cv2.subtract(vid, (float(a),) * 3 + (0,)), alpha=255 / max(b - a, 20)); vid = cv2.LUT(vid, (255 * (np.arange(256) / 255) ** .6).astype(np.uint8))
         if st.get("tinte"):
             vid = _duotono(vid, *st["tinte"])
     else:
@@ -284,7 +299,7 @@ def ce_tipo_video(R, s, i, k):
     W, H = R.W, R.H
     cada = s.get("cada", 2)
     j = i // cada * cada
-    f = B.fondo_plano(W, H, s.get("fondo", ROJO)).copy()
+    f = _con_trama(B.fondo_plano(W, H, s.get("fondo", ROJO)), s.get("trama", 0))
     ry_ = s.get("rayos")
     if ry_ and j >= ry_.get("f", 0):
         u = B.clamp((j - ry_["f"]) / 8.0)
@@ -326,7 +341,7 @@ def ce_visor(R, s, i, k):
     """Dos lentes de visor (diseño geométrico propio) que crecen y se abren con núcleo blanco y resplandor.
     Claves: abre [cuadro_ini, cuadro_fin], escala [a, b], rayos {f}, fondo, color_marco, separa."""
     W, H = R.W, R.H
-    f = B.fondo_plano(W, H, s.get("fondo", ROJO)).copy()
+    f = _con_trama(B.fondo_plano(W, H, s.get("fondo", ROJO)), s.get("trama", 0))
     a0, a1 = s.get("abre", [2, int(s["dur"] * .75)])
     u = B.ease((i - a0) / max(a1 - a0, 1), "out")
     e0, e1 = s.get("escala", [.55, 1.0])
@@ -356,7 +371,7 @@ def ce_laser(R, s, i, k):
     """Líneas de luz blancas, quebradas, que giran alrededor de un pivote hasta quedar horizontales.
     Claves: lineas [{pivote [x, y], ang [de, a] grados, f [ini, fin], largo}], fondo, cada."""
     W, H = R.W, R.H
-    f = B.fondo_plano(W, H, s.get("fondo", ROJO)).copy()
+    f = _con_trama(B.fondo_plano(W, H, s.get("fondo", ROJO)), s.get("trama", 0))
     m = np.zeros((H, W), np.uint8)
     cada = s.get("cada", 2)
     for n, ln in enumerate(s.get("lineas", [{"pivote": [.0, .98], "ang": [-82, -3], "f": [0, s["dur"] - 1]}])):
@@ -377,7 +392,7 @@ def ce_palabra_luz(R, s, i, k):
     """Palabra enorme que cruza el cuadro de derecha a izquierda entre dos láseres; a partir de `quema` va en blanco quemado.
     Claves: txt, fnt, alto (fracción), color, borde, y, quema (cuadro), vel (anchos de pantalla por segundo), pausa [a, b]."""
     W, H = R.W, R.H
-    f = B.fondo_plano(W, H, s.get("fondo", ROJO)).copy()
+    f = _con_trama(B.fondo_plano(W, H, s.get("fondo", ROJO)), s.get("trama", 0))
     q = s.get("quema", int(s["dur"] * .7))
     pa = s.get("pausa", [q - 8, q])
     hot = i >= q
@@ -674,7 +689,58 @@ def ce_cierre(R, s, i, k):
         f = cv2.convertScaleAbs(f, alpha=1 - (i - (s["dur"] - osc) + 1) / osc)
     return f
 
-SHOTS = {"ce_periodicos": ce_periodicos, "ce_emblema": ce_emblema, "ce_pagina": ce_pagina, "ce_tarjeta_gira": ce_tarjeta_gira,
+# ----------------------------------------------------------------------------- 14. viñeta a golpes
+def rotulo(txt, px, fill="#f2ead2", tinta="#17110f", fnt="Bangers", borde=.07, sombra=.10, tracking=.02):
+    """Onomatopeya: letra con contorno de tinta y sombra dura. Devuelve (bgr, alfa)."""
+    key = ("rot", txt, int(px), fill, tinta, fnt, borde, sombra)
+    if key not in _C:
+        m = B.texto_mask(txt, px, fnt, tracking); b, d = max(int(px * borde), 2), int(px * sombra); g = b + d + 4
+        t = cv2.copyMakeBorder(m, g, g, g, g, cv2.BORDER_CONSTANT); c = B.contorno(t, 2 * b); a = cv2.max(c, B.desplaza(c, d, d))
+        im = np.full(t.shape + (3,), B.hexc(tinta), np.uint8); B.over_color(im, B.hexc(fill), t); _C[key] = (im, a)
+    return _C[key]
+
+def ce_vineta(R, s, i, k):
+    """Una viñeta que cambia de golpe sin cortar el plano (el reel cambia de imagen 3.5 veces por segundo).
+    Claves: las de una viñeta de ce_pagina (src, matte, in, fondo 'bn'|hex, contorno, desfase, sujeto, cx, cy, zoom, celda, osc),
+            golpes [{f, …cualquiera de esas claves}] desde el cuadro f, marco (margen de papel, fracción del lado corto; 0 = a sangre),
+            papel, giro (grados), cajas [{txt, x, y, px, rz, f, hasta, fill}], rotulos [{txt, x, y, px, rz, f, hasta, fill, tiembla}],
+            cada (2 = a doses), entra (cuadros de golpe de escala), golpe (cuánto crece al cambiar)."""
+    W, H = R.W, R.H; U = B.unidad(W, H); cada = s.get("cada", 2); j = i // cada * cada
+    v = {q: s[q] for q in ("src", "matte", "in", "fondo", "contorno", "desfase", "grosor", "sujeto", "cx", "cy", "zoom", "celda", "osc", "gamma", "flip") if q in s}
+    f0 = 0
+    for g in s.get("golpes", []):
+        if i >= g["f"]:
+            v.update({q: x for q, x in g.items() if q != "f"}); f0 = g["f"]
+    if not v.get("matte"):
+        v.pop("matte", None)
+    v.setdefault("celda", 11 * U / 1080)
+    v["zoom"] = v.get("zoom", 1.0) * (1 + s.get("golpe", .05) * (1 - B.ease((i - f0) / s.get("entra", 5))))
+    im = _vineta(R, v, j / R.fps, W, H)
+    if s.get("tinte_todo"):
+        im = cv2.multiply(im, np.full_like(im, B.hexc(s["tinte_todo"])), scale=1 / 255.0)
+    im = cv2.multiply(im, cv2.cvtColor(B.papel(W, H, "#ffffff", 5, fibra=.10), cv2.COLOR_BGR2RGB), scale=1 / 250.0)   # se ve impreso
+    mg = s.get("marco", .0) * U
+    if mg:
+        rnd = random.Random(k * 7 + 3); q = lambda: rnd.uniform(-.25, .25) * mg
+        dst = np.float32([[mg + q(), mg + q()], [W - mg + q(), mg + q()], [W - mg + q(), H - mg + q()], [mg + q(), H - mg + q()]])
+        c = math.radians(s.get("giro", 0)); cc = np.float32([W / 2, H / 2]); dst = (dst - cc) @ np.float32([[math.cos(c), math.sin(c)], [-math.sin(c), math.cos(c)]]) + cc
+        a = np.zeros((H, W), np.uint8); cv2.fillPoly(a, [dst.astype(np.int32)], 255, cv2.LINE_AA)
+        f = B.papel(W, H, s.get("papel", "#efe6c8"), 3, fibra=.16).copy(); B.over(f, im, a)
+        cv2.polylines(f, [dst.astype(np.int32)], True, (24, 18, 22), max(int(.009 * U), 3), cv2.LINE_AA)
+    else:
+        f = im
+    for c in s.get("rotulos", []):
+        if c.get("f", 0) <= i < c.get("hasta", 9999):
+            u = B.ease((i - c.get("f", 0)) / 4.0, "back"); t = c.get("tiembla", 0); r = random.Random(k * 31 + j)
+            B.pon_caja(f, rotulo(c["txt"], c.get("px", .2) * U, c.get("fill", "#f2ead2"), fnt=c.get("fnt", "Bangers")), c["x"] + r.uniform(-t, t), c["y"] + r.uniform(-t, t),
+                       c.get("rz", -6) + r.uniform(-t, t) * 200, .6 + .4 * u)
+    for c in s.get("cajas", []):
+        if c.get("f", 0) <= i < c.get("hasta", 9999):
+            u = B.ease((i - c.get("f", 0)) / 4.0, "back")
+            B.pon_caja(f, B.caja_texto(c["txt"], int(c.get("px", .062) * U), c.get("fill", "#d9992b"), fnt=c.get("fnt", "Bangers")), c["x"], c["y"], c.get("rz", -3), .6 + .4 * u)
+    return f
+
+SHOTS = {"ce_vineta": ce_vineta, "ce_periodicos": ce_periodicos, "ce_emblema": ce_emblema, "ce_pagina": ce_pagina, "ce_tarjeta_gira": ce_tarjeta_gira,
          "ce_tipo_video": ce_tipo_video, "ce_visor": ce_visor, "ce_laser": ce_laser, "ce_palabra_luz": ce_palabra_luz,
          "ce_retrato": ce_retrato, "ce_glitch": ce_glitch, "ce_mosaico": ce_mosaico, "ce_titulo_detras": ce_titulo_detras,
          "ce_cierre": ce_cierre}

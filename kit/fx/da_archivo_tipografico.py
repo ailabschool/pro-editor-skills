@@ -255,6 +255,13 @@ def _dibuja_item(f, it, lf, W, H, R, pos=None):
     nat = _nat(W, H)
     U = H if nat else PE.corto(W, H)
     x0, y0 = pos or (it.get("x", .5) * W, it.get("y", .5) * H)
+    if it.get("mancha"):                     # penumbra amplia y blanda detrás de la palabra (0–1): sobre fondo claro
+        an = max(texto(p["t"], int(p.get("size", it.get("size", .04)) * U), p.get("e", it.get("e", "sans")), None, 0, R).shape[1] for p in partes)
+        q = np.zeros((H // 8 + 1, W // 8 + 1), np.uint8)
+        cv2.ellipse(q, (int(x0 / 8), int(y0 / 8)), (int(an * .5 / 8), int(U * .085 / 8)), 0, 0, 360, 255, -1)
+        q = cv2.resize(cv2.GaussianBlur(q, (0, 0), U * .045 / 8), (W, H), interpolation=cv2.INTER_LINEAR)
+        q = cv2.bitwise_not(cv2.convertScaleAbs(q, alpha=it["mancha"] * a))
+        f[:] = cv2.multiply(f, cv2.merge([q, q, q]), scale=1 / 255.)
     for p in partes:
         size = p.get("size", it.get("size", .04))
         px = int(size * U)

@@ -7,6 +7,8 @@ Uso:
   python3 flatlay.py escena.json                 # render completo -> video mudo + eventos.json
   python3 flatlay.py escena.json --preview 0.33  # 1/3 de resolución para iterar rápido
   python3 flatlay.py escena.json --frame 4.2     # un cuadro suelto a PNG (revisión)
+  python3 flatlay.py escena.json --hoja hoja.jpg [--cada 0.7]   # hoja de cuadros (repítela con --formato 16:9)
+  python3 flatlay.py escena.json --salida ruta.mp4
   python3 flatlay.py escena.json --formato 16:9  # horizontal 1920x1080 (9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO)
 
 Formato: "salida": {"ancho", "alto"} o "salida": {"formato": "16:9"} o --formato (que manda). Los anchos de
@@ -93,6 +95,10 @@ def hacer_fondo(cfg, W, H, seed=7):
         img *= (1 + 0.02 * trama[..., None] + 0.22 * arr[..., None] + cfg.get("ruido", 0.02) * rng.normal(0, 1, (H, W, 1)))
     elif cfg.get("ruido", 0) > 0:
         img *= (1 + cfg["ruido"] * rng.normal(0, 1, (H, W, 1)))
+    ll = cfg.get("luz_lateral", 0)      # ventana arriba a la izquierda: la tela se apaga hacia la esquina contraria
+    if ll > 0:
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        img *= (1 + ll * (0.5 - 0.5 * (x / W + y / H)) * 2)[..., None]
     v = cfg.get("vineta", 0.12)
     if v > 0:
         y, x = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -116,14 +122,15 @@ class Sprites:
             self.src[k] = im.crop(bb) if bb else im
         self.cache = {}
 
-    def get(self, oid, ancho_frac, rot):
-        key = (oid, round(ancho_frac * self.W), round(rot * 2) / 2)
+    def get(self, oid, ancho_frac, rot, tope=None):
+        tope = tope * self.alto_max / 0.62 if tope and self.alto_max else self.alto_max   # "alto_max" del objeto: para uno acostado, que sí cabe más largo
+        key = (oid, round(ancho_frac * self.W), round(rot * 2) / 2, tope)
         if key not in self.cache:
             im = self.src[oid]
             w = max(2, key[1])
             h = max(2, round(im.height * w / im.width))
-            if self.alto_max and h > self.alto_max:  # objeto alto en cuadro apaisado: se encoge entero
-                w, h = max(2, round(w * self.alto_max / h)), int(self.alto_max)
+            if tope and h > tope:  # objeto alto en cuadro apaisado: se encoge entero
+                w, h = max(2, round(w * tope / h)), int(tope)
             im = im.resize((w, h), Image.LANCZOS)
             if key[2]:
                 im = im.rotate(key[2], resample=Image.BICUBIC, expand=True)
@@ -176,9 +183,15 @@ def estado_objeto(o, t, cfg, W, H, frame_anim):
         return None
     x, y, rot = o.get("x", 0.5) * W, o.get("y", 0.5) * H, o.get("rot", 0.0)
     esc, elev, opac = 1.0, 1.0, 1.0
+    if o.get("giro"):                    # deriva lenta de rotación (grados por segundo): el objeto nunca queda congelado
+        rot += o["giro"] * (t - t_in)
     modo = o.get("entrada", "pop")
     dur = o.get("dur_entrada", {"pop": 0, "deslizar": 0.45, "caer": 0.3, "girar": 0.4}.get(modo, 0.3))
     p = 1.0 if dur <= 0 else clamp((t - t_in) / dur)
+    if t_out < 1e8 and o.get("dur_salida") and t > t_out - o["dur_salida"]:   # sale resbalando, acelerando
+        q = clamp((t - t_out + o["dur_salida"]) / o["dur_salida"]) ** 2.2
+        ox, oy = {"izquierda": (-1, 0), "derecha": (1, 0), "arriba": (0, -1), "abajo": (0, 1)}[o.get("hacia", "derecha")]
+        x += ox * q * W * 1.1; y += oy * q * H * 1.1
     if cfg.get("stopmotion", True) and dur > 0:  # cuantiza la animación a fps de stop-motion (12 por defecto)
         fa = cfg.get("fps_animacion", 12)
         p = clamp(math.floor((t - t_in) * fa) / max(1, dur * fa))
@@ -394,7 +407,7 @@ class Render:
 
     def escena_en(self, e, t, frame_anim):
         bg, bgc = self.fondo(e)
-        c = bg.copy()
+        ck = None
         luz = dict(self.cfg.get("luz", {}))
         luz.update(e.get("luz", {}))
         ani = dict(self.ritmo)
@@ -405,10 +418,17 @@ class Render:
             if st:
                 vis.append((o.get("z", 0), o, st))
         vis.sort(key=lambda v: v[0])
+        ck = repr((e["inicio"], [(o["id"], [round(z, 2) for z in st]) for _, o, st in vis]))   # si nada se movió, reutiliza el cuadro
+        if getattr(self, "_ult", (None,))[0] == ck:
+            return self._ult[1].copy()
+        c = bg.copy()
         for _, o, (x, y, rot, esc, elev, opac) in vis:
             ancho = o.get("ancho", 0.3) * esc
-            spr = self.spr.get(o["id"], ancho, rot)
+            spr = self.spr.get(o["id"], ancho, rot, o.get("alto_max"))
             pegar_objeto(c, spr, x, y, luz, bgc, elev, opac, self.U)
+        self._ult = (ck, c.copy())
+        if e.get("textos"):
+            self._ult = (None,)
         for tx in e.get("textos", []):  # textos propios de la escena (p. ej. tarjeta final)
             dibujar_texto(c, tx, self.W, self.H)
         return c
@@ -440,6 +460,11 @@ class Render:
                 cols, filas = self._reticula(tr)
                 dibujar_reticula(img, cols, filas, alfa=tr.get("reticula_alfa", 0.3),
                                  grosor=max(1, int(self.corto / 700)))
+        em = e.get("empuje")            # empuje de cámara muy lento sobre toda la escena
+        if em:
+            z = em[0] + (em[1] - em[0]) * clamp((t - e["inicio"]) / max(1e-6, e["fin"] - e["inicio"]))
+            w, h = self.W / z, self.H / z; x0, y0 = (self.W - w) / 2, (self.H - h) / 2
+            img = img.transform((self.W, self.H), Image.AFFINE, (1 / z, 0, x0, 0, 1 / z, y0), resample=Image.BICUBIC)
         # textos globales (secuenciales)
         for tx in self.cfg.get("textos", []):
             if tx["inicio"] <= t < tx["fin"]:
@@ -479,7 +504,7 @@ class Render:
     def render(self, salida):
         n = int(round(self.dur * self.fps))
         cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{self.W}x{self.H}",
-               "-r", str(self.fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+               "-r", str(self.fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(self.cfg["salida"].get("crf", 18)),
                "-pix_fmt", "yuv420p", salida]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         for i in range(n):
@@ -503,7 +528,14 @@ if __name__ == "__main__":
         out = os.path.join(r.base, f"cuadro_{t:05.2f}.png")
         r.cuadro(t).save(out)
         print(out)
+    elif "--hoja" in sys.argv:
+        paso = float(sys.argv[sys.argv.index("--cada") + 1]) if "--cada" in sys.argv else 0.7
+        L, t = [], paso / 2
+        while t < r.dur:
+            q = r.cuadro(t); q.thumbnail((420, 420) if r.horiz else (250, 445)); ImageDraw.Draw(q).text((4, 3), f"{t:.1f}s", fill=(255, 255, 0)); L.append(np.asarray(q)); t += paso
+        c = 5 if r.horiz else 8; L += [np.zeros_like(L[0])] * (-len(L) % c)
+        Image.fromarray(np.vstack([np.hstack(L[k:k + c]) for k in range(0, len(L), c)])).save(sys.argv[sys.argv.index("--hoja") + 1], quality=88)
     else:
-        out = os.path.join(r.base, r.cfg["salida"].get("video_mudo", "video_mudo.mp4"))
+        out = os.path.abspath(sys.argv[sys.argv.index("--salida") + 1]) if "--salida" in sys.argv else os.path.join(r.base, r.cfg["salida"].get("video_mudo", "video_mudo.mp4"))
         r.render(out)
         print(out)

@@ -197,6 +197,18 @@ def _forma(c):
         V = [[.4 * math.cos(math.radians(a)), .4 * math.sin(math.radians(a))] for a in (0, 125, 235)]
         L += [V + [V[0]]] + [_arc(v[0], v[1], .035, 0, 360, 14) for v in V]
         return L
+    if f == "reloj":                                  # carátula de doce marcas y dos manecillas
+        L = [_arc(0, 0, .5, -90, 270, 72)]
+        L += [[[(.42 if i % 3 else .37) * math.cos(math.pi * i / 6), (.42 if i % 3 else .37) * math.sin(math.pi * i / 6)],
+               [.47 * math.cos(math.pi * i / 6), .47 * math.sin(math.pi * i / 6)]] for i in range(12)]
+        return L + [[[0, .03], [0, -.33]], [[0, -.03], [0, .22]], _arc(0, 0, .025, 0, 360, 12)]
+    if f == "escalera":                               # escalones que suben y bandera arriba
+        n = c.get("pasos", 5); P = [[-.75, .42]]
+        for i in range(n):
+            x, y = -.75 + 1.3 * (i + 1) / n, .42 - .62 * (i + 1) / n
+            P += [[P[-1][0], y], [x, y]]
+        x, y = P[-1]
+        return [P, [[x, y], [x + .2, y]], [[x + .1, y], [x + .1, y - .36]], [[x + .1, y - .36], [x + .32, y - .28], [x + .1, y - .19]]]
     if f == "reticula":                               # subdivisión tipo sección áurea que llena el cuadro
         return [[[-.64, -.5], [-.64, .5]], [[.02, -.5], [.02, .5]], [[-.64, .07], [.02, .07]], [[-.26, .07], [-.26, .5]],
                 [[-.26, .26], [.02, .26]], [[-.64, .47], [.70, .47]], [[-.14, .07], [-.14, .26]], [[-.26, .17], [-.14, .17]]]
@@ -278,6 +290,15 @@ def _trazo(f, c, lf, W, H, key, seed, R):
     else:
         a = cv2.compare(d["mp"][y0:y1, x0:x1], int((lf + 1) * 16), cv2.CMP_LE)
         a = cv2.GaussianBlur(a, (0, 0), max(.8, d["g"] * .09))
+        rg = c.get("rasgo", 1.0)                                    # tinta corrida en papel: orilla mordida, fija (no hierve)
+        if rg:
+            if "nz" not in d:
+                q = max(2.0, d["g"] * .30)
+                d["nz"] = cv2.addWeighted(_noise8(y1 - y0, x1 - x0, q, seed + 41), .6, _noise8(y1 - y0, x1 - x0, q * 2.7, seed + 42), .4, 0)
+                d["to"] = _noise8(y1 - y0, x1 - x0, d["g"] * 2.2, seed + 43)
+            a = cv2.addWeighted(a, 1.0, d["nz"], .85 * rg, -108 * rg)
+            a = cv2.threshold(a, 118, 255, cv2.THRESH_BINARY)[1]
+            a = cv2.GaussianBlur(a, (0, 0), max(.8, d["g"] * .05))
         if lf > d["fin"] + 1:
             d["full"] = a
     if c.get("tiza"):                                           # tiza blanca sobre negro: textura rayada + línea doble
@@ -296,6 +317,10 @@ def _trazo(f, c, lf, W, H, key, seed, R):
     if c.get("desenfoque"):
         a = cv2.GaussianBlur(a, (0, 0), c["desenfoque"] * H)
     _ink(f, a, col, x0, y0, c.get("op", .93))
+    if c.get("rasgo", 1.0) and "to" in d and not c.get("desenfoque"):   # charcos más claros dentro de la línea: la tinta no seca pareja
+        if "cl" not in d or lf <= d["fin"] + 1:
+            d["cl"] = cv2.multiply(cv2.erode(a, np.ones((3, 3), np.uint8)), d["to"], scale=1 / 255.0)
+        _ink(f, d["cl"], tuple(min(255, int(v * 1.45) + 8) for v in col), x0, y0, .55)
     if c.get("punta", True):                                    # punta húmeda + sombra del plumón mientras dibuja
         for (x, y, rad, _), (t0, t1) in zip(d["strokes"], d["T"]):
             if t0 <= lf < t1 and t1 > t0:
@@ -354,12 +379,21 @@ def _mano(f, c, lf, W, H, key, seed, R):
     Opciones: font marcador|mano, ca (aberración cromática, fracción del alto), vblur, x/y con claves, pasos_in/out."""
     if key not in _C:
         m = _fit(c, H, W, c["t"], c.get("font", "marcador"), c.get("tracking", 0.0))
+        k = c.get("endereza", .27 if c.get("font", "marcador") == "marcador" else 0)   # Permanent Marker viene inclinada: se endereza
+        if k:
+            dx = int(m.shape[0] * k) + 1
+            m = cv2.warpAffine(cv2.copyMakeBorder(m, 0, 0, dx, dx, cv2.BORDER_CONSTANT, value=0),
+                               np.float32([[1, k, -m.shape[0] * k / 2], [0, 1, 0]]), (m.shape[1] + 2 * dx, m.shape[0]))
+            xs = np.where(m.max(0) > 8)[0]; m = np.ascontiguousarray(m[:, xs[0]:xs[-1] + 1])
         e = int(c.get("engrosa", .045 if c.get("font", "marcador") == "marcador" else 0) * m.shape[0])
         if e > 0:                                                    # marcador grueso: engorda el trazo de la fuente
             m = cv2.dilate(cv2.copyMakeBorder(m, e, e, e, e, cv2.BORDER_CONSTANT, value=0),
                            cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * e + 1, 2 * e + 1)))
         n = _noise8(m.shape[0], m.shape[1], max(2.0, min(7.0, m.shape[0] * .05)), seed)
-        m = cv2.multiply(m, cv2.addWeighted(n, .3, n, 0, 190), scale=1 / 255.0)          # marcador seco
+        m = cv2.multiply(m, cv2.addWeighted(n, .10, n, 0, 236), scale=1 / 255.0)         # marcador seco
+        v = cv2.resize(_noise8(max(4, m.shape[0] // 3), max(4, m.shape[1] // 26), 1.1, seed + 3), (m.shape[1], m.shape[0]))
+        v = cv2.threshold(v, 204, 120, cv2.THRESH_BINARY)[1]                              # vetas donde el plumón ya no pintó
+        m = cv2.subtract(m, cv2.GaussianBlur(cv2.bitwise_and(v, m), (0, 0), .8))
         _C[key] = m
     m = _C[key]
     f0, f1 = c.get("f0", 0), c.get("f1", 10 ** 6)
@@ -555,7 +589,161 @@ def _plumon(f, c, lf, W, H, key, seed, R):
     _ink(f, pu, _bgr(c.get("color", "#7a1420")), dx, dy)
     _ink(f, de, (28, 26, 34), 0, 0, .96)
 
-CAPAS = {"trazo": _trazo, "etiqueta": _etiqueta, "columna": _columna, "mano": _mano, "cinta": _cinta,
+def _curva(P, n=9, cerrada=True):
+    """Catmull-Rom: contorno suave por los puntos dados. Un punto [x, y, 1] es esquina viva (oreja, uña de tijera)."""
+    Q = [q[:2] for q in P]; e = [len(q) > 2 for q in P]; N = len(Q); out = []
+    for i in range(N if cerrada else N - 1):
+        a, b, c, d = (np.array(Q[j % N] if cerrada else Q[min(max(j, 0), N - 1)], np.float32) for j in (i - 1, i, i + 1, i + 2))
+        m1 = 0 * a if e[i] else (c - a) / 2; m2 = 0 * a if e[(i + 1) % N] else (d - b) / 2
+        for t in np.linspace(0, 1, n, endpoint=False):
+            out.append((2 * t**3 - 3 * t**2 + 1) * b + (t**3 - 2 * t**2 + t) * m1 + (-2 * t**3 + 3 * t**2) * c + (t**3 - t**2) * m2)
+    if not cerrada:
+        out.append(np.array(Q[-1], np.float32))
+    return np.array(out, np.float32)
+
+def _tira(P, r0, r1):
+    """Contorno de una tira que adelgaza (cola, pata) a lo largo de una curva."""
+    c = _curva(P, 10, False); d = np.gradient(c, axis=0); d /= np.maximum(1e-6, np.hypot(d[:, 0], d[:, 1]))[:, None]
+    n = np.c_[-d[:, 1], d[:, 0]]; r = np.linspace(r0, r1, len(c))[:, None]
+    a = math.atan2(d[-1, 1], d[-1, 0]); p = np.linspace(a + math.pi / 2, a - math.pi / 2, 9)
+    return np.concatenate([c + n * r, c[-1] + r1 * np.c_[np.cos(p), np.sin(p)], (c - n * r)[::-1]])
+
+CABEZA = [[0, -.16], [.07, -.165], [.105, -.18], [.215, -.335, 1], [.25, -.10], [.262, .02], [.20, .135], [.08, .18], [-.08, .18], [-.20, .135],
+          [-.262, .02], [-.25, -.10], [-.215, -.335, 1], [-.105, -.18], [-.07, -.165]]
+
+def _gato(f, c, lf, W, H, key, seed, R):
+    """Recorte negro original «el Imprevisto»: un gato de papel. Una pose cada `paso` cuadros (2 = 15 por segundo).
+    pose: {forma: sentado|camina|duerme|cabeza|pata, dx, dy, s, rot, estira, cola (-1..1), cab [dx, dy, rot], ojos, mira [x, y],
+    pata [x, y] (brazo que empuja), pie 0|1 (paso al caminar), espejo}. ojos: abiertos|platos|desden|linea|feliz|guino."""
+    st = int((lf - c.get("f0", 0)) / c.get("paso", 2))
+    p = c["poses"][min(max(0, st), len(c["poses"]) - 1)]
+    S = c.get("s", .8) * H * p.get("s", 1.0); est = p.get("estira", 1.0); mx = -1 if p.get("espejo") else 1
+    cx, cy = (c.get("x", .5) + p.get("dx", 0)) * W + _O["ox"], (c.get("y", .5) + p.get("dy", 0)) * H + _O["oy"]
+    a = math.radians(p.get("rot", 0)); r = np.random.RandomState(seed + (st // 2) * 13)
+    M = np.array([[math.cos(a), math.sin(a)], [-math.sin(a), math.cos(a)]], np.float32)
+    def tf(P):
+        return np.int32(((np.array(P, np.float32) * (S * mx / est, S * est)) @ M + (cx, cy)) * 16)
+    fo = p.get("forma", "sentado"); co = p.get("cola", 0.0); K = []; hx, hy, hr = p.get("cab", [0, 0, 0]); kh = 1.0
+    if fo == "sentado":
+        K.append(_tira([[.16, .43], [.34, .45], [.45, .34], [.44 + .05 * co, .17], [.50 + .10 * co, .02], [.60 + .08 * co, .01 - .05 * co]], .05, .034))
+        K.append(_curva([[-.12, -.14], [.12, -.14], [.17, .06], [.245, .28], [.25, .44], [.19, .485], [.02, .47], [0, .44, 1], [-.02, .47], [-.19, .485], [-.25, .44], [-.245, .28], [-.17, .06]]))
+        hc = (0, -.27)
+    elif fo == "camina":
+        q = .07 if p.get("pie") else -.05
+        for x, g in ((-.27, q), (-.17, -q), (.22, q), (.33, -q)):
+            K.append(_tira([[x, .0], [x + g * .5, .18], [x + g, .36], [x + g - .035, .37]], .062, .036))
+        K.append(_curva([[-.42, -.12], [-.2, -.17], [.08, -.15], [.32, -.18], [.43, -.08], [.41, .07], [.2, .10], [0, .13], [-.25, .12], [-.42, .05]]))
+        K.append(_tira([[.38, -.10], [.52, -.14], [.56, -.32], [.53 + .07 * co, -.48], [.60 + .10 * co, -.58]], .042, .03))
+        hc = (-.47, -.22); kh = .92
+    elif fo == "duerme":
+        K.append(_curva([[-.46, .16], [-.44, -.02], [-.26, -.17], [.02, -.23], [.30, -.17], [.46, .0], [.46, .15], [.34, .215], [0, .225], [-.34, .215]]))
+        hc = (-.27, .055); kh = .74; hr += -8
+    elif fo == "pata":                                              # la pata que cae sobre el plan (origen = donde pisa)
+        K.append(_curva([[-.13, -2.2, 1], [.13, -2.2, 1], [.125, -.5], [.135, -.2], [.19, -.06], [.17, .03], [.10, .055], [.055, .04, 1], [.0, .065], [-.055, .04, 1], [-.10, .055], [-.17, .03], [-.19, -.06], [-.135, -.2], [-.125, -.5]]))
+        hc = None
+    else:
+        hc = (0, 0)
+    brazo = p.get("pata") if fo == "sentado" else None
+    if brazo:
+        K.append(_tira([[-.10, .02], [(brazo[0] - .1) / 2, (brazo[1] + .02) / 2 - .05], brazo], .062, .05))
+    if hc:
+        b = math.radians(hr); Mh = np.array([[math.cos(b), math.sin(b)], [-math.sin(b), math.cos(b)]], np.float32) * kh
+        hd = lambda P: np.array(P, np.float32) @ Mh + (hc[0] + hx, hc[1] + hy)
+        K.append(hd(_curva(CABEZA)))
+    K = [k * (1 + .006 * r.randn(len(k), 1)) for k in K]            # tijera: la orilla cambia un poco cada dos poses
+    negro = _bgr(c.get("color", "#121212"))
+    so = np.zeros((_O["FH"] // 4, _O["FW"] // 4), np.uint8)
+    for k in K:
+        cv2.fillPoly(so, [tf(k) // 4 + 26], 255, cv2.LINE_AA, 4)
+    _ink(f, cv2.resize(cv2.GaussianBlur(so, (0, 0), max(1.5, S * .004)), (_O["FW"], _O["FH"])), (8, 8, 18), 0, 0, .34)
+    for k in K:
+        cv2.fillPoly(f, [tf(k)], negro, cv2.LINE_AA, 4)
+    bl = _bgr(c.get("blanco", "#e9e6e1")); gr = max(2, int(S * .017 * kh))
+    if fo == "pata":
+        for x in (-.055, .055):
+            cv2.polylines(f, [tf([[x, .035], [x * .95, -.04]])], False, bl, max(2, int(S * .008)), cv2.LINE_AA, 4)
+        return
+    if fo == "duerme":                                              # lomo: una línea de papel deja ver la cola enroscada
+        cv2.polylines(f, [tf(_curva([[.42, .07], [.24, .135], [.02, .15], [-.05, .13]], 8, False))], False, bl, max(2, int(S * .009)), cv2.LINE_AA, 4)
+    big = max(2, int(S * .0075))
+    for sx in (-1, 1):                                              # bigotes
+        for y0, y1 in ((.055, .03), (.085, .10)):
+            cv2.polylines(f, [tf(hd([[sx * .235, y0], [sx * .345, y1]]))], False, negro, big, cv2.LINE_AA, 4)
+    oj = p.get("ojos", "abiertos"); gx, gy = p.get("mira", [0, 0]); th = np.linspace(0, 2 * math.pi, 30, endpoint=False)
+    for sx in (-1, 1):
+        ex, ey = sx * .112, -.005; o = oj if not (oj == "guino" and sx == -1) else "abiertos"
+        if o in ("abiertos", "platos", "desden"):
+            rx, ry = (.082, .092) if o == "platos" else (.070, .078)
+            e = np.c_[np.cos(th) * rx, np.sin(th) * ry]
+            if o == "desden":
+                e[:, 1] = np.maximum(e[:, 1], -.012 - sx * e[:, 0] * .22)
+            cv2.fillPoly(f, [tf(hd(e + (ex, ey)))], bl, cv2.LINE_AA, 4)
+            px, py = (.046, .054) if o == "platos" else (.020, .056)
+            q = np.c_[np.cos(th) * px + gx * .034, np.sin(th) * py + gy * .026]
+            if o == "desden":
+                q[:, 1] = np.clip(q[:, 1], -.012 - sx * q[:, 0] * .22, .07)
+            cv2.fillPoly(f, [tf(hd(q + (ex, ey)))], negro, cv2.LINE_AA, 4)
+        elif o == "feliz":
+            cv2.polylines(f, [tf(hd(_curva([[ex - .065, ey + .025], [ex, ey - .035], [ex + .065, ey + .025]], 8, False)))], False, bl, gr, cv2.LINE_AA, 4)
+        elif o == "dormido":
+            cv2.polylines(f, [tf(hd(_curva([[ex - .06, ey + .01], [ex, ey + .045], [ex + .06, ey + .01]], 8, False)))], False, bl, gr, cv2.LINE_AA, 4)
+        else:
+            cv2.polylines(f, [tf(hd([[ex - .07, ey + .01], [ex + .07, ey + .01]]))], False, bl, gr, cv2.LINE_AA, 4)
+    ac = _bgr(c.get("acento", "#e8982a"))
+    cv2.fillPoly(f, [tf(hd([[-.022, .075], [.022, .075], [0, .10]]))], ac, cv2.LINE_AA, 4)      # nariz: el único acento
+
+def _sombra_pata(f, c, lf, W, H, key, seed, R):
+    """Pata de gato que se apoya por detrás del papel (sombra al trasluz, con las almohadillas más oscuras)."""
+    if key not in _C:
+        x, y, s, ar = c.get("x", .5), c.get("y", .5), c.get("s", .8), H / W
+        T = lambda P: [[x + s * ar * a, y + s * b] for a, b in P]
+        el = lambda a, b, r1, r2, g=0: T([[a + r1 * math.cos(t) * math.cos(g) - r2 * math.sin(t) * math.sin(g), b + r1 * math.cos(t) * math.sin(g) + r2 * math.sin(t) * math.cos(g)] for t in np.linspace(0, 6.28, 26)])
+        br = [T(_curva([[-.17, .1], [.17, .1], [.15, .5], [.17, 1.6, 1], [-.17, 1.6, 1], [-.15, .5]]).tolist()), el(0, .04, .25, .22),
+              el(-.20, -.13, .085, .12, -.35), el(-.075, -.22, .085, .13, -.1), el(.075, -.22, .085, .13, .1), el(.20, -.13, .085, .12, .35)]
+        al = [el(0, .06, .13, .10), el(-.20, -.15, .042, .062, -.35), el(-.075, -.25, .042, .066, -.1), el(.075, -.25, .042, .066, .1), el(.20, -.15, .042, .062, .35)]
+        _C[key] = (_blob(br, W, H, c.get("blur", .012)), _blob(al, W, H, c.get("blur", .012) * .8))
+    a, b = _C[key]; e = lf - c.get("f0", 0) + 1; op = min(1.0, e / c.get("entra", 4.0)) * c.get("op", .74)
+    _ink(f, a, (34, 28, 62), 0, 0, op); _ink(f, b, (18, 14, 26), 0, 0, op * .85)
+
+def _taza(f, c, lf, W, H, key, seed, R):
+    """Taza recortada en tinta roja; x, y y rot aceptan claves [[cuadro, valor], …] para que la tiren."""
+    S = c.get("s", .2) * H; a = math.radians(_kf(c.get("rot", 0), lf)); x = _kf(c.get("x", .5), lf) * W + _O["ox"]; y = _kf(c.get("y", .5), lf) * H + _O["oy"]
+    M = np.array([[math.cos(a), math.sin(a)], [-math.sin(a), math.cos(a)]], np.float32)
+    tf = lambda P: np.int32(((np.array(P, np.float32) * S) @ M + (x, y)) * 16)
+    col = _bgr(c.get("color", ROJO))
+    asa = _curva([[-.36, -.24], [-.60, -.24], [-.64, .06], [-.40, .20]], 10, False)
+    cv2.polylines(f, [tf(asa)], False, col, max(3, int(S * .11)), cv2.LINE_AA, 4)
+    cv2.fillPoly(f, [tf(_curva([[-.42, -.46, 1], [.42, -.46, 1], [.40, .1], [.30, .46], [0, .5], [-.30, .46], [-.40, .1]]))], col, cv2.LINE_AA, 4)
+    cv2.polylines(f, [tf([[-.34, -.33], [.34, -.33]])], False, _bgr(c.get("blanco", "#e9e6e1")), max(2, int(S * .035)), cv2.LINE_AA, 4)
+
+def _huellas(f, c, lf, W, H, key, seed, R):
+    """Huellas en cuadrícula que se multiplican: `serie` [[cuadro, columnas], …]; deja libre la franja del texto (`hueco`, `hueco_alto`)."""
+    n = [k for k in c["serie"] if lf >= k[0]][-1]; co = n[1]; FW, FH = _O["FW"], _O["FH"]; ro = max(2, int(round(co * FH / FW / 2.0)) * 2)
+    fk = key + (n[0],)
+    if fk not in _C:
+        a = np.zeros((FH, FW), np.uint8); s = min(FW / co, FH / ro) * c.get("lleno", .30); rr = np.random.RandomState(seed)
+        for j in range(ro):
+            for i in range(co):
+                x, y = FW * (i + .5) / co, FH * (j + .5) / ro
+                if abs(y - (_O["oy"] + c.get("hueco", .5) * H)) < c.get("hueco_alto", .06) * H + s * .5: continue
+                g = math.radians(rr.randint(-22, 23))
+                for u, v, p, q in ((0, .22, .34, .27), (-.42, -.18, .13, .19), (-.15, -.42, .135, .20), (.15, -.42, .135, .20), (.42, -.18, .13, .19)):
+                    X, Y = x + s * (u * math.cos(g) - v * math.sin(g)), y + s * (u * math.sin(g) + v * math.cos(g))
+                    cv2.ellipse(a, (int(X * 16), int(Y * 16)), (int(p * s * 16), int(q * s * 16)), math.degrees(g), 0, 360, 255, -1, cv2.LINE_AA, 4)
+        _C[fk] = a
+    _ink(f, _C[fk], _bgr(c.get("color", "#141212")), 0, 0, c.get("op", .94))
+
+def _tecleo(f, c, lf, W, H, key, seed, R):
+    """Subtítulo que se escribe palabra por palabra; la última entra al 45 %. `cada` = cuadros por palabra."""
+    pal = c["t"].split(" "); n = min(len(pal), 1 + int((lf - c.get("f0", 0)) / c.get("cada", 4)))
+    m = _tmask(c["t"], c.get("size", .046) * H, c.get("font", "ExtraBold"), c.get("tracking", -.02)) if key not in _C else _C[key]; _C[key] = m
+    w = lambda k: m.shape[1] if k == len(pal) else (_tmask(" ".join(pal[:k]), c.get("size", .046) * H, c.get("font", "ExtraBold"), c.get("tracking", -.02)).shape[1] if k else 0)
+    if key + (n,) not in _C: _C[key + (n,)] = (w(n - 1), w(n))
+    a, b = _C[key + (n,)]; x0, y0 = _place(m, c, W, H, lf); nueva = (lf - c.get("f0", 0)) - (n - 1) * c.get("cada", 4) < 2; col = _bgr(c.get("color", "#141212"))
+    if a: _ink(f, np.ascontiguousarray(m[:, :a]), col, x0, y0, .93)
+    _ink(f, np.ascontiguousarray(m[:, a:b]), col, x0 + a, y0, .45 if nueva else .93)
+
+CAPAS = {"gato": _gato, "sombra_pata": _sombra_pata, "taza": _taza, "huellas": _huellas, "tecleo": _tecleo, "trazo": _trazo, "etiqueta": _etiqueta, "columna": _columna, "mano": _mano, "cinta": _cinta,
          "sombra_mano": _sombra_mano, "personaje": _personaje, "patron": _patron, "plumon": _plumon}
 
 def _borde(f, W, H, color):
@@ -583,6 +771,13 @@ def pr_escena(R, s, i, k):
     fondo = s.get("fondo", "papel")
     col, fib = FONDOS.get(fondo, (fondo, 1.0))
     f = _papel(W, H, s.get("color", col), seed if s.get("papel_propio") else 11, fib).copy()
+    if s.get("salpica"):                                        # gotitas de tinta sueltas, siempre en el mismo lugar del plano
+        rr = np.random.RandomState(seed + 5)
+        for _ in range(int(s["salpica"])):
+            u, v = rr.rand(), rr.rand()
+            if abs(u - .5) < .36 and abs(v - .45) < .38:            # nunca donde va la letra: una gota sobre una A parece acento
+                continue
+            cv2.circle(f, (int(u * W * 16), int(v * H * 16)), int((.0008 + .0022 * rr.rand() ** 3) * H * 16), _bgr(s.get("tinta", ROJO)), -1, cv2.LINE_AA, 4)
     for n, c in enumerate(s.get("capas", [])):
         if i < c.get("f0", 0) and c["tipo"] not in ("trazo", "columna"):
             continue
@@ -608,7 +803,7 @@ def pr_escena(R, s, i, k):
     if i in s.get("negativo", []):
         f = cv2.bitwise_not(f)
     if s.get("borde", False):
-        _borde(f, W, H, s.get("borde_color", "#c97a2c"))
+        _borde(f, W, H, s.get("borde_color", "#6b2a16"))
     return f
 
 SHOTS = {"pr_escena": pr_escena}

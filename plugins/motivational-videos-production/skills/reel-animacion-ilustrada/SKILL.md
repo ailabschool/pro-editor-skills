@@ -47,7 +47,9 @@ Detalle de cada técnica: `referencias/tecnicas-f7.md`.
 
 Se combinan: la prueba usa C (0–5 s) como gancho y A (5–15 s) como desarrollo y remate sobre el mismo paisaje.
 
-## Estructura temporal tipo (variante A+C, 15 s)
+**Una variante por video.** El doodle (B) es otro mundo, papel y rellenos planos: nunca cierra una pieza de colina nocturna; ahí parece de otro video.
+
+## Estructura temporal tipo (variante A+C, 17.5 s)
 
 | Tiempo | Imagen | Texto | Sonido |
 |---|---|---|---|
@@ -60,7 +62,8 @@ Se combinan: la prueba usa C (0–5 s) como gancho y A (5–15 s) como desarroll
 | 5.4–8.9 | la figura sube por el camino | frase 1 palabra a palabra al pulso (0.4 s); palabra clave 1.45× en serif | tic por palabra |
 | 9.1–11.2 | sigue subiendo | frase 2, palabra final en mayúsculas | tics |
 | 11.2–14.4 | llega a la cima (82 %), brazos arriba, el brillo crece | **ruleta**: 9 palabras, intervalos de 0.42 → 0.26 s, fuente distinta en cada una | tics que aceleran + destello |
-| 14.4–15.0 | figura brillando en la cima | última palabra de la ruleta | campanita, el video corta (loop) |
+| 14.4–15.5 | figura en la cima; ya dejó el costal en el suelo | última palabra de la ruleta | campanita |
+| 15.3–17.5 | se sienta a ver la luna; empuje lento hacia la cima y **la colina de noche queda sola, sin texto** | — | la música respira y termina |
 
 Variante B (12 s): 0 s acción en curso + frase fija → ciclo de 2–4 s repetido 3–4 veces → último cuadro = primero. Sin cierre.
 
@@ -73,6 +76,9 @@ Variante B (12 s): 0 s acción en curso + frase fija → ciclo de 2–4 s repeti
 - **Óleo:** radios de pincel `[34, 17, 9, 5]` px a 1080 (escala con la resolución), umbral de error 0.045, fases `[0, 0.30, 0.42, 0.90, 1.0]` (lápiz, lavado, pintura, relieve), relieve 0.6–0.9.
 - **Texto manuscrito:** Caveat o Kalam (OFL, en `assets/fuentes/`), 3.4–6.5 % de la altura, centrado en el tercio superior (y 0.07–0.42·H), color crema/amarillo `#FFE9A8` sobre noche, grafito `#3A332C` sobre papel. Escritura a 11–14 caracteres/s. Palabra clave: otra familia (serif Cormorant Garamond itálica o mayúsculas manuscritas) a 1.4–1.5×.
 - **Subtítulo fijo (variante B):** sans bold (Poppins/Inter) 2–2.4 % de la altura, blanco con sombra suave, y ≈ 0.41·H.
+- **Cielo limpio tras la letra:** `sin_estrellas` [x0, y0, x1, y1] en el bloque; una estrella encima de una palabra parece acento. Las estrellas nunca caen sobre las colinas, el árbol ni la luna.
+- **Cierre:** `se_sienta` (segundo en que baja los brazos y se sienta), `acercar` {`t0`, `t1`, `z` 1.14}; el costal queda en el suelo al llegar.
+- **Ruleta:** solo letra manuscrita (Kalam y Caveat); una serif o una sans en medio de la frase se ve de otra pieza.
 - **Grano** 3 %, **viñeta** 0.35. Sin cortes de cámara: el montaje lo hace el texto.
 
 ## Plantilla de texto en pantalla

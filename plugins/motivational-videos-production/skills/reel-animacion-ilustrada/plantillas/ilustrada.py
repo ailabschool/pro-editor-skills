@@ -179,6 +179,13 @@ class Paisaje:
                                    r.random(260)], 1)
         luna = cfg.get("luna", [0.26, 0.17, 0.055])
         self.luna = (luna[0] * W, luna[1] * H, luna[2] * W)
+        # las estrellas viven en el cielo: ninguna sobre las colinas, el árbol ni la luna
+        tapa = np.maximum(*self.mascaras())
+        for dx, dy, rr in ((0.05, -0.133, 0.055), (0.02, -0.107, 0.045), (0.08, -0.110, 0.045), (0.05, -0.05, 0.03)):
+            cv2.circle(tapa, (int(cx + min(W, H) * dx), int(cy + min(W, H) * dy)), int(min(W, H) * rr), 1.0, -1)
+        cv2.circle(tapa, (int(self.luna[0]), int(self.luna[1])), int(self.luna[2] * 1.3), 1.0, -1)
+        e = self.estrellas
+        self.estrellas = e[tapa[np.clip(e[:, 1].astype(int), 0, H - 1), np.clip(e[:, 0].astype(int), 0, W - 1)] < 0.5]
 
     def mascaras(self):
         W, H = self.W, self.H
@@ -224,9 +231,10 @@ class Paisaje:
         # árbol solitario en la cima
         cx, cy = self.cima
         arb = np.zeros((H, W), np.float32)
-        cv2.line(arb, (int(cx + W * 0.05), int(cy + 4)), (int(cx + W * 0.05), int(cy - H * 0.06)), 1.0, 9)
-        for k, (dx, dy, rr) in enumerate([(0, -0.075, 0.045), (-0.03, -0.06, 0.035), (0.03, -0.062, 0.035)]):
-            cv2.circle(arb, (int(cx + W * (0.05 + dx)), int(cy + H * dy)), int(W * rr), 1.0, -1, cv2.LINE_AA)
+        B = min(W, H)  # el árbol se mide con el lado corto: el mismo árbol, con tronco, en los dos formatos
+        cv2.line(arb, (int(cx + B * 0.05), int(cy + 8)), (int(cx + B * 0.05), int(cy - B * 0.107)), 1.0, max(3, round(B / 105)))
+        for k, (dx, dy, rr) in enumerate([(0, -0.133, 0.045), (-0.03, -0.107, 0.035), (0.03, -0.110, 0.035)]):
+            cv2.circle(arb, (int(cx + B * (0.05 + dx)), int(cy + B * dy)), int(B * rr), 1.0, -1, cv2.LINE_AA)
         img = img * (1 - arb[..., None]) + arb[..., None] * (self.c_colina * 0.6)
         return np.clip(img, 0, 1)
 
@@ -336,7 +344,7 @@ class BocetoOleo:
         self.lapiz = np.zeros((self.H, self.W), np.float32)
         # imprimatura: el objetivo muy desenfocado sobre el papel = fase de 'lavado' en manchas
         lav = cv2.GaussianBlur(self.obj, (0, 0), max(8, self.W * 0.035))
-        self.pint = base * 0.25 + lav * 0.75
+        self.pint = base * 0.08 + lav * 0.92  # poco papel: si una esquina se queda sin pincelada, no brilla
         self.altura = np.zeros((self.H, self.W), np.float32)
         self.n_cont = 0; self.n_ray = 0; self.n_traz = 0
 
@@ -345,17 +353,17 @@ class BocetoOleo:
         meta = int(f_lapiz * self.len_acum[-1]) if len(self.contornos) else 0
         while self.n_cont < len(self.contornos) and self.len_acum[self.n_cont] <= meta:
             c = self.contornos[self.n_cont]
-            cv2.polylines(self.lapiz, [tambalear(c, 0.8, self.n_cont).astype(np.int32)], False, 0.85, 2, cv2.LINE_AA)
+            cv2.polylines(self.lapiz, [tambalear(c, 0.8, self.n_cont).astype(np.int32)], False, 0.85, max(2, round(min(self.W, self.H) / 270)), cv2.LINE_AA)
             self.n_cont += 1
         if self.n_cont < len(self.contornos) and len(self.contornos):
             c = self.contornos[self.n_cont]
             prev = self.len_acum[self.n_cont - 1] if self.n_cont else 0
             k = int(np.clip(meta - prev, 0, len(c)))
             if k > 1:
-                cv2.polylines(self.lapiz, [c[:k].astype(np.int32)], False, 0.85, 2, cv2.LINE_AA)
+                cv2.polylines(self.lapiz, [c[:k].astype(np.int32)], False, 0.85, max(2, round(min(self.W, self.H) / 270)), cv2.LINE_AA)
         meta = int(f_ray * len(self.rayado))
         while self.n_ray < meta:
-            cv2.polylines(self.lapiz, [self.rayado[self.n_ray].astype(np.int32)], False, 0.45, 1, cv2.LINE_AA)
+            cv2.polylines(self.lapiz, [self.rayado[self.n_ray].astype(np.int32)], False, 0.45, max(1, round(min(self.W, self.H) / 540)), cv2.LINE_AA)
             self.n_ray += 1
         meta = int(f_traz * len(self.trazos))
         while self.n_traz < meta:
@@ -684,7 +692,14 @@ class Motor:
             if y > self.paisaje.perfil[:, 1].min() + 0.0:
                 pass
             v = 0.35 + 0.65 * ((k + 0.25 * r.random()) % 1)
-            cv2.circle(lay, (int(x), int(y)), 1 if k < 0.85 else 2, v, -1, cv2.LINE_AA)
+            cv2.circle(lay, (int(x), int(y)), max(1, round((1.0 if k < 0.85 else 1.9) * unidad(self.W, self.H) / 620)), v, -1, cv2.LINE_AA)
+        z = b.get("sin_estrellas")  # [x0, y0, x1, y1]: cielo limpio detrás de la letra, con orilla suave
+        if z:
+            if "limpio" not in self.cache:
+                c = np.ones((self.H, self.W), np.float32)
+                c[int(z[1] * self.H):int(z[3] * self.H), int(z[0] * self.W):int(z[2] * self.W)] = 0
+                self.cache["limpio"] = cv2.GaussianBlur(c, (0, 0), unidad(self.W, self.H) * 0.012)
+            lay *= self.cache["limpio"]
         img = pantalla(base, lay[..., None] * np.array([1.0, 0.97, 0.88], np.float32))
         return img
 
@@ -699,6 +714,11 @@ class Motor:
         pose = pose_caminar(0 if llegado else fase, 0 if llegado else b.get("inclinacion", 12))
         if llegado:
             pose["brazo_i"] = [150, 10]; pose["brazo_d"] = [-150, -10]; pose["cabeza"] = -14
+        sent = ease((t - b["se_sienta"]) / 0.5) if "se_sienta" in b else 0.0  # ya arriba, baja los brazos y se sienta a ver la luna
+        if llegado and sent > 0:
+            fin_p = {"torso": 8, "cabeza": -10, "pierna_i": [78, -62], "pierna_d": [66, -40], "brazo_i": [-24, 14], "brazo_d": [34, 30], "rebote": 0.0}
+            pose = {k: ([v[m] * (1 - sent) + fin_p[k][m] * sent for m in range(2)] if isinstance(v, list) else v * (1 - sent) + fin_p[k] * sent) for k, v in pose.items()}
+            p = p + np.array([0, 0.40 * h * sent], np.float32)
         espejo = 1 if math.cos(ang) >= 0 else -1
         cadera = p - np.array([0, 0.46 * h], np.float32)
         seg, cab = esqueleto(pose, cadera, h, 0, espejo)
@@ -707,6 +727,10 @@ class Motor:
             cuello = seg[0][1]
             atras = -espejo
             cen = cuello + np.array([atras * 0.17 * h, 0.06 * h], np.float32)
+            if llegado:  # deja el costal en el suelo, a su lado
+                q = ease((t - b["t0"] - b.get("llega_en", 0.85) * (b["t1"] - b["t0"])) / 0.35, "in")
+                suelo = self.paisaje.punto_camino(pos)[0] + np.array([atras * 0.52 * h, -0.17 * h], np.float32)
+                cen = cen * (1 - q) + suelo * q
             ejes = (int(0.19 * h * b.get("tam_carga", 1.0)), int(0.25 * h * b.get("tam_carga", 1.0)))
             sm = np.zeros((self.H, self.W), np.float32)
             cv2.ellipse(sm, tuple(cen.astype(int)), ejes, -atras * 25, 0, 360, 1.0, -1, cv2.LINE_AA)
@@ -801,6 +825,12 @@ class Motor:
         elif b["tipo"] == "colina_nocturna":
             img = self.fondo_noche(b, cd)
             img = self.personaje(b, t, cd, img)
+            ac = b.get("acercar")  # {"t0", "t1", "z"}: empuje muy lento hacia la cima para cerrar
+            if ac and t > ac["t0"]:
+                z = 1 + (ac.get("z", 1.1) - 1) * ease((t - ac["t0"]) / (ac["t1"] - ac["t0"]))
+                c = self.paisaje.punto_camino(1.0)[0]
+                M = np.float32([[z, 0, (1 - z) * c[0]], [0, z, (1 - z) * c[1]]])
+                img = cv2.warpAffine(img, M, (self.W, self.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         elif b["tipo"] == "doodle_loop":
             img = self.doodle(b, t, cd)
         else:

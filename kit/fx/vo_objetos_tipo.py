@@ -271,7 +271,7 @@ def _sombra(frame, x0, y0, x1, y1, a=.35, blur=18):
     roi = frame[ya:yb, xa:xb]
     frame[ya:yb, xa:xb] = cv2.multiply(roi, cv2.merge([255 - m] * 3), scale=1 / 255.0)
 
-def celular(frame, cx, cy, h, yaw=0.0, acento="#e9f01a", sombra=True):
+def celular(frame, cx, cy, h, yaw=0.0, acento="#e9f01a", sombra=True, pantalla=None):
     """Celular genérico sin marca. yaw en grados: 0 = pantalla de frente, 180 = espalda. Devuelve el centro del botón."""
     H, W = frame.shape[:2]
     c = math.cos(math.radians(yaw))
@@ -296,7 +296,11 @@ def celular(frame, cx, cy, h, yaw=0.0, acento="#e9f01a", sombra=True):
     _rrect(frame, x0, y0, x1, y1, r, (40, 36, 36))     # frente: marco, pantalla negra con arco, botón
     _rrect(frame, x0 + w * .035, y0 + w * .035, x1 - w * .035, y1 - w * .035, r * .8, (12, 10, 10))
     sub = frame[max(0, int(y0)):int(y0 + h * .62), max(0, int(x0 + w * .05)):int(x1 - w * .05)]
-    if sub.size:
+    if sub.size and pantalla is not None:              # lo que ve el celular: tu foto en el visor
+        ph, pw = sub.shape[:2]
+        t0 = int(ph * .12)
+        sub[t0:] = pantalla(pw, ph - t0)
+    elif sub.size:
         ov = sub.copy()
         cv2.ellipse(ov, (int(sub.shape[1] * 1.0), int(sub.shape[0] * 1.25)), (int(sub.shape[1] * .95), int(sub.shape[0] * .95)), 0, 180, 270, (120, 118, 116), -1, cv2.LINE_AA)
         cv2.ellipse(ov, (int(sub.shape[1] * 1.0), int(sub.shape[0] * 1.25)), (int(sub.shape[1] * .93), int(sub.shape[0] * .93)), 0, 180, 270, (30, 28, 28), -1, cv2.LINE_AA)
@@ -332,7 +336,24 @@ def foco(frame, cx, cy, h, rot=0.0, acento="#f2c230"):
     _sombra(frame, cx - h * .3, cy + h * .38, cx + h * .34, cy + h * .47, .28, h * .04)
     _paste(frame, L, cx - c, cy - c)
 
-def camara(frame, cx, cy, h, flash=0.0, eject=0.0, plana=False, xs=1.0, luz=1.0, rot=0.0, acento="#c0392b"):
+def _volumen(L, luz_x=-.35, luz_y=-.8, fuerza=.5, grano=5, seed=4):
+    """Da volumen a un objeto dibujado plano (BGRA): bisel de luz y sombra en cada borde de color, caída de luz general y grano."""
+    a = L[..., 3]
+    ys, xs = np.nonzero(a)
+    if not len(ys):
+        return
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    R_ = L[y0:y1, x0:x1]
+    h, w = R_.shape[:2]
+    g = cv2.GaussianBlur(cv2.cvtColor(R_[..., :3], cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), max(1.0, h * .007))
+    rel = cv2.Sobel(g, cv2.CV_32F, 1, 0, ksize=3) * luz_x + cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3) * luz_y      # bordes que miran a la luz
+    rel = np.clip(-rel * .55, -34, 34)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    cae = 1 + fuerza * (.16 - .42 * (yy / h) ** 1.4 - .22 * np.abs(xx / w - .36))
+    n = cv2.GaussianBlur(np.random.default_rng(seed).normal(0, grano * 2.2, (h, w)).astype(np.float32), (0, 0), .8)
+    R_[..., :3] = np.clip(R_[..., :3].astype(np.float32) * cae[..., None] + (rel + n)[..., None], 0, 255).astype(np.uint8)
+
+def camara(frame, cx, cy, h, flash=0.0, eject=0.0, plana=False, xs=1.0, luz=1.0, rot=0.0, acento="#c0392b", impresa=None):
     """Cámara instantánea genérica (sin marca). plana=True: versión simplificada sobre claro con sombra dura."""
     S = int(h * 1.7)
     L = np.zeros((S, S, 4), np.uint8)
@@ -345,7 +366,14 @@ def camara(frame, cx, cy, h, flash=0.0, eject=0.0, plana=False, xs=1.0, luz=1.0,
     if eject > 0:
         e = eject
         P([(.0, .90), (.56, .90), (.56 - .14 * e, .90 + .13 * e), (-.14 * e, .90 + .13 * e)], (236, 240, 244))
-        if e > .5:
+        if impresa is not None:                        # la foto que sale: el papel lleva TU imagen, en perspectiva
+            q = np.float32([[o + x * h, o + y * h] for x, y in ((.03, .905), (.53, .905), (.53 - .14 * e, .905 + .105 * e), (.03 - .14 * e, .905 + .105 * e))])
+            im = impresa(240, 200)
+            M = cv2.getPerspectiveTransform(np.float32([[0, 0], [240, 0], [240, 200], [0, 200]]), q)
+            m_ = cv2.warpPerspective(np.full((200, 240), 255, np.uint8), M, (S, S), flags=cv2.INTER_AREA)
+            w_ = cv2.warpPerspective(im, M, (S, S), flags=cv2.INTER_AREA)
+            L[m_ > 127, :3] = cv2.convertScaleAbs(w_[m_ > 127], alpha=luz).reshape(-1, 3)
+        elif e > .5:
             P([(.02 - .12 * e * .2, .915), (.53, .915), (.53 - .12 * e, .90 + .115 * e), (.02 - .125 * e, .90 + .115 * e)], (150, 200, 225))
             P([(.05 - .1 * e, .95), (.5 - .06 * e, .95), (.5 - .09 * e, .975), (.05 - .12 * e, .975)], (110, 150, 185))
     body, side, top, base = ((214, 214, 214), (58, 58, 58), (110, 110, 110), (232, 232, 232)) if plana else ((178, 180, 182), (40, 40, 42), (96, 97, 99), (150, 152, 154))
@@ -368,6 +396,10 @@ def camara(frame, cx, cy, h, flash=0.0, eject=0.0, plana=False, xs=1.0, luz=1.0,
     if not plana:
         cv2.circle(L, (int(o + .135 * h), int(o + .63 * h)), int(.032 * h), tuple(int(v * luz) for v in _bgr(acento)) + (255,), -1, cv2.LINE_AA)
     cv2.circle(L, (int(o + .54 * h), int(o + .63 * h)), int(.028 * h), (30, 30, 32, 255) if not plana else (200, 200, 200, 255), -1, cv2.LINE_AA)
+    if not plana:
+        for rr, k_ in ((.142, 60), (.11, 30), (.08, 46)):                             # aros del lente: brillo arriba a la izquierda
+            cv2.ellipse(L, lc, (int(rr * h), int(rr * h)), 0, 190, 275, (int(90 * luz) + k_,) * 3 + (255,), max(1, int(.006 * h)), cv2.LINE_AA)
+        _volumen(L)
     if xs != 1.0:
         L = cv2.warpAffine(L, np.float32([[xs, 0, (1 - xs) * S / 2], [0, 1, 0]]), (S, S), flags=cv2.INTER_LINEAR)
     if rot:
@@ -504,7 +536,7 @@ def vo_celular(R, s, i, k):
     yaw = yaws[i] if i < len(yaws) else 0
     cy = .5 if i < 8 else .55
     hh = (.5 - .012 * i if i < 8 else .47) * U
-    bx, by = celular(f, .5 * W, Y0 + cy * U, hh, yaw, ac)
+    bx, by = celular(f, .5 * W, Y0 + cy * U, hh, yaw, ac, pantalla=(lambda w, h: foto(R, s["foto"], w, h, s.get("tono", "papel"))) if s.get("foto") else None)
     if tap - 5 <= i < push + 2:                    # puntero (sustituye al dedo del original): disco que sube y toca
         py = by + max(0, (tap - 1 - i)) * .07 * U + .035 * U
         cv2.circle(f, (int(bx + .012 * U), int(py)), int(.03 * U), (150, 160, 175), -1, cv2.LINE_AA)
@@ -605,6 +637,61 @@ def vo_contador(R, s, i, k):
     _textos(f, s, i)
     return f
 
+_fotoc = {}
+def foto(R, spec, w, h, tono="papel"):
+    """Foto real recortada a w×h (BGR). spec = ruta o {"src", "x", "y", "zoom"} (centro del recorte, 0–1).
+    tono: "papel" = color de instantánea (negros levantados, tibio) · "bn" = plata · "tinta" = alto contraste · "negativo" = fotograma de película."""
+    if spec is None or spec == "vacia":                # papel sin revelar: la foto que falta
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        t = 62 + 26 * (1 - yy / h) + 16 * np.exp(-(((xx / w - yy / h * .5 - .28) / .16) ** 2)) + np.random.default_rng(9).normal(0, 2.2, (h, w))
+        return np.clip(t[..., None] * np.array([.93, 1.0, 1.01]), 0, 255).astype(np.uint8)
+    if isinstance(spec, str):
+        spec = {"src": spec}
+    key = (id(R), spec["src"], spec.get("x"), spec.get("y"), spec.get("zoom"), w, h, tono)
+    if key in _fotoc:
+        return _fotoc[key]
+    im = R.source(spec["src"]).frame(0)
+    H, W = im.shape[:2]
+    k = max(w / W, h / H) * spec.get("zoom", 1.0)
+    cw, ch = w / k, h / k
+    x0 = min(max(spec.get("x", .5) * W - cw / 2, 0), W - cw); y0 = min(max(spec.get("y", .5) * H - ch / 2, 0), H - ch)
+    f = cv2.resize(im[int(y0):int(y0 + ch), int(x0):int(x0 + cw)], (w, h), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
+    if tono == "papel":
+        f = PE.grade(f, {"stops": [[0, "#1c1512"], [.5, "#8a7a66"], [1, "#f6ead2"]], "mix": .38})
+        f = cv2.convertScaleAbs(f, alpha=1.06, beta=6)
+    else:
+        g = cv2.createCLAHE(2.0, (4, 4)).apply(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY))
+        if tono == "negativo":
+            q = (255 - g).astype(np.float32)[..., None] / 255
+            f = (np.array([22, 24, 34], np.float32) + q * np.array([38, 62, 104], np.float32)).astype(np.uint8)
+        else:
+            g = cv2.convertScaleAbs(cv2.addWeighted(g, 1.5 if tono == "tinta" else 1.15, g, 0, -44 if tono == "tinta" else -10))
+            f = cv2.merge([g, g, g])
+    f = cv2.GaussianBlur(f, (0, 0), .6)
+    _fotoc[key] = f
+    return f
+
+def instantanea(R, spec, S, tono="papel", pie=None, lf=0):
+    """Instantánea con su foto: papel tibio, foto hundida y margen ancho abajo. Devuelve BGRA de S × 1.2 S."""
+    card = np.full((int(S * 1.2), S, 4), 255, np.uint8)
+    card[..., :3] = (232, 241, 245)
+    a, b = int(S * .06), int(S * .88)
+    card[a:a + b, a:a + b, :3] = foto(R, spec, b, b, tono)
+    cv2.rectangle(card, (a, a), (a + b, a + b), (150, 158, 165, 255), max(1, S // 260))
+    if pie:
+        q = dict(pie); q["x"] = .07; q["y"] = .985 * S / card.shape[0] if _CTX[2] != card.shape[0] else .985
+        bloque(card[..., :3], q, lf)
+    return card
+
+def _pega_rot(f, card, cx, cy, rz, sc, U):
+    D = int(card.shape[0] * 1.6 * sc)
+    M = cv2.getRotationMatrix2D((card.shape[1] / 2, card.shape[0] / 2), rz, sc)
+    M[0, 2] += D / 2 - card.shape[1] / 2; M[1, 2] += D / 2 - card.shape[0] / 2
+    rc = cv2.warpAffine(card, M, (D, D), flags=cv2.INTER_LINEAR)
+    sh = np.zeros_like(rc); sh[..., 3] = cv2.convertScaleAbs(cv2.GaussianBlur(rc[..., 3], (0, 0), .014 * U), alpha=.42)      # sombra con la forma girada
+    _paste(f, sh, cx - D / 2 + .008 * U, cy - D / 2 + .016 * U)
+    _paste(f, rc, cx - D / 2, cy - D / 2)
+
 def vo_titular(R, s, i, k):
     """Genérica: bg + objeto opcional {"tipo": "foco"|"camara"|"celular", "path": [[cuadro, x, y, rot], ...], "h"} + textos.
     `dim`: [inicio, dur, hasta] atenúa todo (fundido del final). `cam_keys`: estados de la cámara plana [[cuadro, flash]]."""
@@ -625,6 +712,12 @@ def vo_titular(R, s, i, k):
         elif o["tipo"] == "camara":
             st = o.get("plana_desde", 0)
             camara(f, x * W, y * H, h, flash=float(_key(o.get("flash", [[0, 0]]), i)[0]), plana=i >= st, xs=o.get("xs", 1), acento=o.get("acento", "#c0392b"))
+        elif o["tipo"] == "foto":                      # instantánea real: h = lado
+            im = instantanea(R, o["foto"], int(h), o.get("tono", "papel"))
+            if o.get("revela"):                        # la foto sale del papel gris en [inicio, dur] cuadros
+                q = min(1.0, max(0.0, (i - o["revela"][0]) / float(o["revela"][1])))
+                im = cv2.addWeighted(instantanea(R, "vacia", int(h)), 1 - q, im, q, 0)
+            _pega_rot(f, im, x * W, y * H, rot, 1.0, U)
         elif o["tipo"] == "celular":
             celular(f, x * W, y * H, h, rot, o.get("acento", "#e9f01a"))
     _textos(f, s, i, "frente")
@@ -681,6 +774,16 @@ def vo_rollo(R, s, i, k):
     if j >= 1:                                        # tira hacia arriba, con scroll
         period = int(.32 * U)
         st = _tira(int(sw), period * 12, period, ac)
+        if s.get("fotos"):
+            kf = ("fotos", int(sw), period, repr(s["fotos"]))
+            if kf not in _stripc:
+                st = st.copy()
+                for n, y in enumerate(range(0, st.shape[0], period)):
+                    if n % 3 != 1:
+                        xa_, xb_ = int(sw * .14), int(sw * .86)
+                        st[y:y + int(period * .9), xa_:xb_] = foto(R, s["fotos"][(n - n // 3) % len(s["fotos"])], xb_ - xa_, int(period * .9), "negativo")
+                _stripc[kf] = st
+            st = _stripc[kf]
         off = float(_key(s.get("scroll", [[0, 0], [20, 0], [23, .23], [34, .49], [40, .57], [43, .58]]), j)[0]) * U
         y1 = int(top + ch * .08)
         y0 = max(0, int(y1 - min(Y0 + U * 1.2, (j - .5) * .45 * (U + Y0))))
@@ -723,6 +826,14 @@ def vo_rollo(R, s, i, k):
     for q in range(4):
         cv2.rectangle(L, (int(x0 + cw * (.1 + .2 * q)), int(y0 + ch * .58)), (int(x0 + cw * (.2 + .2 * q)), int(y0 + ch * (.74 + .08 * (q % 2)))), (20, 20, 20, 255), -1)
     cv2.line(L, (int(x0 + 6), int(y0 + ch * .5)), (int(x1 - cw * .1), int(y0 + ch * .5)), (20, 20, 20, 255), 2)
+    if s.get("fotos"):                                # cartucho metálico: luz de cilindro de arriba abajo y grano
+        a_, b_ = max(0, int(y0)), min(H, int(y1) + 1)
+        if b_ - a_ > 8:
+            t_ = (np.arange(a_, b_) - y0) / max(ch, 1)
+            luz_ = np.interp(t_, [0, .1, .24, .5, .8, 1], [.62, 1.06, 1.16, .98, .72, .45]).astype(np.float32)[:, None, None]
+            z = L[a_:b_, max(0, int(x0)):min(W, int(x1 + cw * .08)), :3]
+            n_ = np.random.default_rng(3).normal(0, 5, z.shape[:2]).astype(np.float32)[..., None]
+            z[:] = np.clip(z.astype(np.float32) * luz_ + n_, 0, 255).astype(np.uint8)
     if abs(sway) > .05:
         M = cv2.getRotationMatrix2D((cx, y1), sway, 1)
         L = cv2.warpAffine(L, M, (W, H), flags=cv2.INTER_LINEAR)
@@ -738,7 +849,8 @@ def vo_rollo(R, s, i, k):
         al = min(1, (.25, .6, 1)[min(a0, 2)]) * (1 if j < nxt else .3)
         bloque(f, {"text": mm.get("text", "+$0.25"), "size": mm.get("size", .047), "x": mm.get("x", .37), "y": mm.get("y", .425) - .0012 * a0 + (.03 if j >= nxt else 0),
                    "font": "intertight:500", "tracking": -.04, "color": mm.get("color", "#2f7d32"), "enter": "none", "opacity": al}, j)
-    _textos(f, s, j)
+    if not (s.get("pausa_limpia") and ps is not None and i >= ps):
+        _textos(f, s, j)
     if ps is not None and i >= ps:
         f = cv2.convertScaleAbs(f, alpha=.11, beta=12)
         sc = (.72, .9, 1.0)[min(i - ps, 2)]
@@ -760,7 +872,8 @@ def vo_camara(R, s, i, k):
     bl = s.get("blur", 23)
     h = s.get("h", .56) * U * (1 + .0025 * min(i, bl))
     ej = min(1, max(0, (i - 3) / 7.0))
-    camara(f, s.get("x", .5) * W, Y0 + s.get("y", .5) * U, h, flash=fl, eject=ej, xs=xs, luz=luz, rot=-7 if i == fl0 + fld - 1 else 0, acento=s.get("acento", "#c0392b"))
+    camara(f, s.get("x", .5) * W, Y0 + s.get("y", .5) * U, h, flash=fl, eject=ej, xs=xs, luz=luz, rot=-7 if i == fl0 + fld - 1 else 0, acento=s.get("acento", "#c0392b"),
+           impresa=(lambda w, h: foto(R, s["foto"], w, h, "papel")) if s.get("foto") else None)
     if i >= bl:
         f = cv2.GaussianBlur(f, (0, 0), .011 * U)
         f = cv2.convertScaleAbs(f, alpha=.82, beta=6)
@@ -791,6 +904,11 @@ def vo_mesa(R, s, i, k):
     for n, p in enumerate(fotos):
         a0 = i - p["f"]
         if a0 < 0:
+            continue
+        if p.get("foto"):
+            sc = (1.35, 1.1)[a0] if a0 < 2 else 1.0
+            _pega_rot(f, instantanea(R, p["foto"], S, p.get("tono", "papel"), s.get("pie") if n == 0 else None, i), p["x"] * W, p["y"] * H,
+                      p["rz"] + ((14, 5)[a0] if a0 < 2 else 0), sc, U)
             continue
         card = np.full((int(S * 1.2), S, 4), 255, np.uint8)
         card[..., :3] = (244, 246, 248)
@@ -835,6 +953,11 @@ def vo_estela(R, s, i, k):
     if rt is not None and i >= rt:
         n = max(1, n - (i - rt + 1) * s.get("retira_paso", 2))
     for c in range(n - 1, -1, -1):
+        if s.get("fotos"):                             # la misma toma casi igual: una por copia, en ciclo
+            im = cv2.cvtColor(foto(R, s["fotos"][c % len(s["fotos"])], S, S, s.get("tono", "tinta")), cv2.COLOR_BGR2BGRA)
+            cv2.rectangle(im, (0, 0), (S - 1, S - 1), (255, 255, 255, 255), max(2, S // 90))
+            _paste(f, im, (bx + dx * c) * W, Y0 + (by + dy * c) * U)
+            continue
         im = tarjeta(S, s.get("kind", 0) if c % 2 == 0 else s.get("kind2", s.get("kind", 0)), max(2, S // 90))
         if c % 2 == 1 and s.get("kind2") is None:
             im = im.copy(); im[..., :3] = np.roll(im[..., :3], S // 5, 1)

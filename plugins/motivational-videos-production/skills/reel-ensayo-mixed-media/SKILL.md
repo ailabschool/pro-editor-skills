@@ -14,17 +14,13 @@ Si eres un agente, sigue estos pasos en orden y no entregues sin haber revisado 
 3. **Copia la skill completa** (`scripts/`, `plantillas/`, `assets/`, `referencias/`): los scripts se buscan entre sí con rutas relativas.
 4. **Empieza por la plantilla de ejemplo sin tocarla** y saca una previa o unos cuadros sueltos (los comandos están más abajo). Compáralos con `formatos.jpg`: así sabes que tu instalación produce lo mismo antes de meter tu contenido.
 5. **Con tu contenido** cambia textos, clips y música en el JSON; no cambies tamaños, tiempos de la rejilla ni colores del look salvo que la skill lo indique: son las medidas del formato.
-6. **El material lo pones tú**: esta skill no trae videos ni fotos de terceros. Lo que no encuentre lo marca en la salida (no lo inventa); revisa esos avisos antes del render final.
+6. **El material del ejemplo se baja con un comando**: `python3 scripts/material.py plantillas/ejemplos`. Son 14 tomas de Mixkit; su licencia deja usarlas dentro de un video, también comercial, pero no repartirlas sueltas, por eso no vienen aquí. El script las corta igual que el original y comprueba tamaño, duración e imagen (`--ver` solo revisa). Las 6 láminas de patentes antiguas sí vienen, en `assets/laminas/`.
+7. **Si falta un archivo, el render se detiene y dice cómo traerlo.** Para maquetar sin material usa `--borrador`: dibuja un marcador. Nunca entregues un video hecho con `--borrador`.
 
-## Ejemplos visuales
-
-Los ejemplos animados (WebP) y las cuadrículas de control de esta skill están en el repo `ailabschool/pro-editor-skills`, en `skills/reel-ensayo-mixed-media/ejemplos/`. No van dentro del plugin para que pese menos.
-
-
-Ensayo corto (30–50 s) narrado por una voz en primera persona. Cada palabra aparece cuando la voz la dice y cada frase estrena un layout distinto: bloque chico arriba y palabra clave enorme en amarillo abajo, papel blanco con conectores rojos, imagen a media pantalla tras un barrido de color, tarjeta inclinada, recorte circular con estrobo, columna de íconos, sticker rasgado, tarjeta-estampilla en ráfaga, pantalla VHS pop-art. Todo sobre negro con scanlines. A dos tercios la tesis aterriza en una categoría y gira a la marca como ejemplo de esa idea. Se produce desde cero con `plantillas/ensayo.py` (Python + Pillow + numpy + ffmpeg) a partir de un proyecto JSON y del `words.json` de la voz.
+Ensayo corto (25–50 s) narrado por una voz en primera persona. Cada palabra aparece cuando la voz la dice y cada frase estrena un layout distinto: bloque chico arriba y palabra clave enorme en amarillo abajo, papel blanco con conectores rojos, imagen a media pantalla tras un barrido de color, tarjeta inclinada, recorte circular con estrobo, columna de íconos, sticker rasgado, tarjeta-estampilla en ráfaga, pantalla VHS pop-art. Todo sobre negro con scanlines. A dos tercios la tesis aterriza en una categoría y gira a la marca como ejemplo de esa idea. Se produce desde cero con `plantillas/ensayo.py` (Python + Pillow + numpy + ffmpeg) a partir de un proyecto JSON y del `words.json` de la voz.
 
 Referencias (análisis en `references/motivacionales/F9-ensayo-mixed-media/` del repo y en `01-referencias/` del encargo):
-- **F9-01**: ensayo 4:3 de 46.5 s, «no caber en una sola caja», con marca de comida integrada. Es la base de esta skill.
+- **F9-01**: ensayo 4:3 de 46.5 s con marca integrada. Es la base de esta skill.
 - **F2-03**: negro con tipografía crema escalonada, serif + grotesca, remate con cambio de fuente. Da los tamaños, el escalonado y el ritmo del layout `escalonado`.
 - **F9-02 y F9-03**: ensayos verticales con voz, un corte por segundo, subtítulo chico centrado y palabra clave en gótica gigante. De ahí sale el preset `voz_vertical`.
 
@@ -43,37 +39,46 @@ No la uses cuando:
 
 ## Guion primero
 
-Escribe con `../guion-reels-motivacionales/SKILL.md` (gancho 0–3 s, reenganche antes de 25 s, identificable → compartible). Estructura propia del ensayo con marca, en 9 pasos (plantilla completa y ejemplos en [`referencias/guion-ensayo.md`](referencias/guion-ensayo.md)):
+Escribe con `../guion-reels-motivacionales/SKILL.md` (gancho 0–3 s, reenganche antes de 25 s, identificable → compartible). Estructura propia del ensayo con marca, en 8 pasos (plantilla completa y ejemplos en [`referencias/guion-ensayo.md`](referencias/guion-ensayo.md)):
 
-| # | Paso | % del video | Qué dice |
+| # | Paso | % | Qué dice | En el ejemplo |
+|---|---|---|---|---|
+| 1 | Escena | 0–5 | Algo pasó y se ve pasar | «La tele ya no prende.» |
+| 2 | Salidas falsas | 5–16 | Lo que todos hacen; la primera da risa | «Opción uno: a golpes.» |
+| 3 | Giro | 16–26 | Una orden de una palabra | «Antes de tirarla, ábrela.» |
+| 4 | Por dentro | 26–43 | Tres cosas chicas y concretas | «Un cable suelto, un tornillo flojo…» |
+| 5 | Oficio | 43–57 | Tres verbos, tres tomas | «Lo flojo se aprieta.» |
+| 6 | Premio y respiro | 57–70 | Qué se gana; luego una toma sin letra | «Es tuya.» |
+| 7 | Marca | 70–76 | Qué enseña o hace, una sola vez | «Eso enseñamos en La Compostura.» |
+| 8 | Cierre | 76–92 | La última palabra es la marca con otro sentido | «No pierdas la compostura.» |
+| | Tarjeta | 92–100 | Nombre y oficio, sin voz | |
+
+Reglas: 2.8–3.2 palabras por segundo; frases de 3–9 palabras (una frase = una escena); una palabra clave por frase (la que carga el sentido); la marca no se nombra antes del paso 7.
+
+## El ejemplo, escena por escena (28 s)
+
+| Segundos | Layout | Texto y voz | Imagen |
 |---|---|---|---|
-| 1 | Gancho de opinión | 0–7 % | Primera persona contra un hábito común: «Me cansa que…», «Odio cuando…». |
-| 2 | Lista o contraste | 7–11 % | 3–4 etiquetas o ejemplos del hábito. Primer cambio fuerte de fondo (papel blanco). |
-| 3 | Tesis | 11–16 % | La idea en una frase. |
-| 4 | Ejemplos en pares | 16–32 % | 2–3 pares contrastantes («puedes ser X y también Y»). Un layout por par. |
-| 5 | Generalización con número | 32–39 % | «Puedes ser 100 cosas y seguir siendo tú». Reenganche visual. |
-| 6 | Reformulación | 39–49 % | «Eso es ser humano: probar, equivocarse, tener gustos raros». |
-| 7 | Puente a la categoría | 49–63 % | «Piensa en la comida / la música / la ropa…» + 3–4 variantes con la misma muletilla; la última es sorpresa. |
-| 8 | Giro a la marca | 63–82 % | «Esa es la idea detrás de [marca]» + producto + 2–3 beneficios cortos. |
-| 9 | Cierre con callback | 82–90 % | Vuelve a la palabra del gancho con la clave más grande del video. Luego, tarjeta de marca 3–4 s sin voz. |
-
-Reglas: 2.8–3.2 palabras por segundo; frases de 3–9 palabras (una frase = una escena); una palabra clave por frase (la que carga el sentido); la marca no se nombra antes del paso 8.
-
-## Estructura temporal tipo (40 s)
-
-| Tiempo | Escena | Layout sugerido |
-|---|---|---|
-| 0.0–1.8 | Gancho, entra con iris dorado | `centrado` con paréntesis, fondo de imagen en duotono azul |
-| 1.8–4.5 | Gancho (2.ª mitad) | `diagonal` |
-| 4.5–6.5 | Lista | `papel` blanco con conector rojo |
-| 6.5–9.0 | Tesis | `escalonado` o `diagonal` con óvalo |
-| 9–16 | Pares | `media` con barrido azul → `media` con barrido rojo → `tarjeta` → `circulo` |
-| 16–19 | Número | `columna` sobre papel rojo |
-| 19–21 | Reformulación | `diagonal` con óvalo |
-| 21–26 | Puente + variantes | `centrado` → `sticker` → `estampilla` derecha → `estampilla` izquierda (ráfaga) |
-| 26–33 | Marca | `revelacion` (producto + bloque mostaza) → `media` con producto contenido |
-| 33–37 | Cierre | `vhs_pop` → `diagonal` con corchetes |
-| 37–40 | Tarjeta de marca | `final`, fundido 0.4 s, sólo música |
+| 0.0–1.3 | `diagonal` · iris | LA TELE YA NO PRENDE. | tele_amenaza.mp4 |
+| 1.3–2.7 | `diagonal` | OPCIÓN UNO: A GOLPES. | tele_golpe.mp4 + tele_patada.mp4 |
+| 2.7–4.1 | `media` · barrido | OPCIÓN DOS: COMPRAR OTRA. | patio.mp4 |
+| 4.1–5.2 | `papel` | HAY UNA TERCERA. | — |
+| 5.2–6.9 | `diagonal` | ANTES DE TIRARLA, ÁBRELA. | mesa.mp4 |
+| 6.9–8.4 | `circulo` | CASI NUNCA HAY UN MISTERIO. | lámina television.jpg + lámina camara.jpg… |
+| 8.4–9.5 | `tarjeta` | HAY UN CABLE SUELTO, | lámina television.jpg + lámina radio.jpg |
+| 9.5–10.4 | `estampilla` | UN TORNILLO FLOJO | mecanico.mp4 |
+| 10.4–11.4 | `estampilla` | Y MUCHO POLVO. | plumero.mp4 |
+| 11.4–12.5 | `diagonal` | LO ROTO SE COSE. | costura.mp4 |
+| 12.5–13.8 | `diagonal` | LO FLOJO SE APRIETA. | tuerca.mp4 |
+| 13.8–15.0 | `diagonal` | LO SECO SE ENGRASA. | aceite.mp4 |
+| 15.0–16.3 | `media` · barrido | Y CUANDO VUELVE A SONAR, | radio.mp4 |
+| 16.3–18.2 | `papel` | YA NO ES UNA COSA: ES TUYA. | — |
+| 18.2–19.4 | `pleno` | (sin letra) | baila.mp4 |
+| 19.4–21.4 | `revelacion` | ESO ENSEÑAMOS EN LA COMPOSTURA. | cajones.mp4 |
+| 21.4–22.8 | `vhs_pop` | PUEDES PERDER EL RECIBO. | lámina camara.jpg + lámina radio.jpg… |
+| 22.8–23.9 | `centrado` | HASTA UN TORNILLO. | — |
+| 23.9–25.7 | `diagonal` | PERO NO PIERDAS LA COMPOSTURA. | — |
+| 25.7–28.1 | `final` · fundido | LA COMPOSTURA | — |
 
 Reglas de rotación: nunca el mismo layout en dos frases seguidas, salvo `diagonal`, que hace de estribillo cada 3–5 frases. Alterna fondo oscuro y claro al menos cada 4 escenas. Las ráfagas (cambio de foto cada 4–5 cuadros) van en los listados, no en la tesis.
 
@@ -81,7 +86,7 @@ Reglas de rotación: nunca el mismo layout en dos frases seguidas, salvo `diagon
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Seis momentos del ejemplo «La Compostura»: arriba en 16:9, abajo en 9:16. Es el resultado de `02_ensayo_9x16_nativo.json` sin tocarlo. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Se elige con `lienzo.formato` o con `--formato` (manda sobre el JSON y descarta su `w`/`h`):
 
@@ -115,16 +120,36 @@ python <skill>/plantillas/ensayo.py proyecto.json -o mudo.mp4 --formato 16:9
 | `revelacion` | Producto a la izquierda (o arriba) y bloque de color con el texto | `contener`, `color_imagen`, `color_bloque` |
 | `lamina` | Ilustración o foto a pantalla completa con etiqueta y título script (ficha del producto) | `etiqueta`, `titulo` |
 | `voz_vertical` | (F9-02/03) plano completo que cambia cada ~1 s, subtítulo máquina de escribir centrado, clave en gótica gigante | `fondo.intervalo`, `y_sub`, `color_clave`, `vineta` |
+| `pleno` | La toma sola, sin letra: un respiro de 1 a 1.5 s | `fondo` de video |
 | `final` | Logo (PNG o texto) + eslogan con fundido | `logo`, `eslogan`, `ancho_logo` |
 
 Entradas (`entrada`): `corte` (por defecto), `iris` (círculo dorado que abre), `barrido` (paralelogramo de color), `destello` (2 cuadros blancos, para `voz_vertical`), `fundido`, `negro`.
 
+## Tomas filmadas
+
+Cualquier `fondo.src` o `imagenes` puede ser un clip. Corre mientras dura la escena y se lee en orden, sin cargarlo en memoria.
+
+| Clave de la escena | Para qué |
+|---|---|
+| `desde` | segundo del clip donde empieza; con varios clips, `{"nombre": 1.2}` |
+| `foco`, `foco_de` | punto que queda en cuadro al recortar, para todos o por clip |
+| `acercar` | 1.0–1.7: recorte más cerrado (también en fotos y láminas) |
+| `look`, `look_video` | filtro de ffmpeg para esa escena o para todo el proyecto: es lo que hace que clips de distinto origen parezcan del mismo rodaje |
+| `fondo.oscurecer` | 0.35–0.6: sombra solo en las esquinas donde cae el texto |
+| `h`, `v` | lo que cambia en horizontal y en vertical: `"v": {"foco_de": {"mesa": [0.3, 0.6]}}` |
+| `borrar` | `{"clip": [x, y, ancho, alto]}`: tapa una marca que se vea en la toma |
+| `empuje` | 0.022 por segundo: la tarjeta crece despacio y nada queda quieto |
+
+Qué toma pedir: una acción por clip (golpear, coser, apretar, vaciar), manos o cara, y luz de un solo lado. Una toma a cuadro lleno cada 3 o 4 tarjetas basta para que no parezca presentación. Sobre ellas no se ponen líneas de barrido.
+
 ## Parámetros
 
+- **Letra impresa** (`tinta`, 0 a 1.3): orilla un poco comida y motas dentro de la letra; con 0 queda lisa y se ve digital. `escala_texto` (`{"h": 1.17, "v": 1.05}`) sube toda la letra por formato.
 - **Ritmo**: escena = frase de la voz (1.0–2.7 s; media 1.5 s). Ráfagas a 0.13–0.15 s por foto. Tarjeta final de 3–4.5 s.
 - **Sincronía**: cada palabra aparece en el `start` de su palabra en `words.json` (la referencia mide mediana +0.01 s, ±2 cuadros). Las escenas sin `inicio`/`fin` se calculan solas: empiezan 0.08 s antes de su primera palabra (`pre_escena`) y terminan donde empieza la siguiente.
 - **Tipografía** (todas OFL, en `assets/fonts/`; tamaños en fracción del lado corto del escenario):
   - texto chico y mediano → `base` (Bricolage Grotesque Bold), 0.055–0.10, mayúsculas, interlineado 0.22;
+  - **una sola familia**: `"fuente_clave": "base"` en el proyecto pone la clave en la misma letra que el resto y la baja de tamaño; es lo que usa el ejemplo y lo más cercano a la referencia. Sin esa línea:
   - clave → `clave` (Barlow Condensed ExtraBold), 0.12–0.16; sobre papel `clave_it` (itálica) en rojo; número enorme → `impacto` (Anton) 0.22;
   - escalonado → `serif` / `serif_it` (Cormorant Garamond) mezclada con `base`;
   - vertical → `mono` (Courier Prime) para el subtítulo y `gotica` (UnifrakturMaguntia) para la clave.
@@ -139,6 +164,10 @@ Entradas (`entrada`): `corte` (por defecto), `iris` (círculo dorado que abre), 
 ## Implementación por código
 
 ```bash
+python3 scripts/material.py plantillas/ejemplos            # trae las tomas del ejemplo y las comprueba
+python3 plantillas/ensayo.py plantillas/ejemplos/02_ensayo_9x16_nativo.json --hoja hoja.jpg --escala 0.4   # un cuadro por escena
+python3 plantillas/ensayo.py plantillas/ejemplos/02_ensayo_9x16_nativo.json --formato 16:9 -o ejemplo_h.mp4
+
 cd mi-reel/                                   # material/ + proyecto.json (copia un preset de plantillas/ejemplos/)
 python <skill>/scripts/words_simulados.py proyecto.json -o words.json --ppm 190 --pausa_punto 0.5   # mientras no hay voz
 python <skill>/scripts/transcribir.py voz.wav -o words.json                                        # cuando llega la voz
@@ -150,7 +179,7 @@ python <skill>/scripts/mezcla.py mudo.mp4 musica.wav -o final.mp4 --voz voz.wav
 python <skill>/scripts/qa.py final.mp4 --cuadricula cuadricula.jpg        # --res 1440x1080 si es 4:3 nativo; 1920x1080 si es 16:9 o 4:3_en_16:9
 ```
 
-Presets en `plantillas/ejemplos/`: `01_ensayo_4x3_en_9x16`, `02_ensayo_9x16_nativo`, `03_ensayo_4x3_nativo` (el mismo ensayo de prueba, 19 escenas), `04_voz_vertical` (F9-02/03), `05_escalonado_negro` (F2-03). Si falta una imagen, el motor dibuja un marcador con su nombre para que puedas maquetar antes de tener el material. Producto o logo de marcador: `scripts/producto_generico.py`. Esquema completo en [`referencias/esquema.md`](referencias/esquema.md).
+Presets en `plantillas/ejemplos/`: `01_ensayo_4x3_en_9x16`, `02_ensayo_9x16_nativo`, `03_ensayo_4x3_nativo` («La Compostura», 20 escenas en los tres), `04_voz_vertical` (F9-02/03), `05_escalonado_negro` (F2-03). Con `--borrador` el motor dibuja marcadores donde falte material. Producto o logo de marcador: `scripts/producto_generico.py`. Esquema completo en [`referencias/esquema.md`](referencias/esquema.md).
 
 Relación con `reel-texto-es-la-imagen` (F2): esta skill toma de su motor la idea del alineado con `words.json`, la maqueta fija con la frase completa y el ciclo de fuentes de la clave. Las reescribe en un motor propio y no importa ni modifica el de F2. Si sólo necesitas una frase sin voz, usa F2.
 
@@ -171,6 +200,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ## Lista de verificación final
 
+- [ ] `material.py … --ver` dice «Material completo» y el render no usó `--borrador`.
 - [ ] Cuadro 0 con texto o imagen (iris ya abriendo); gancho legible sin sonido en 3 s.
 - [ ] Ninguna frase repite el layout de la anterior (salvo `diagonal`); fondo claro al menos cada 4 escenas.
 - [ ] Cada palabra a ±2 cuadros de su sonido (`--marcas` + `--cuadro` en 3–4 palabras); ninguna escena arranca vacía más de 0.1 s.
@@ -198,5 +228,6 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 - `plantillas/ensayo.py`: el motor. `plantillas/ejemplos/`: 5 presets y sus `words_*.json` simulados. `plantillas/busquedas_material.json`.
 - `scripts/`: `words_simulados.py`, `transcribir.py`, `sonido.py`, `mezcla.py`, `qa.py`, `producto_generico.py`, `buscar_material.py`.
+- `scripts/material.py` y `plantillas/ejemplos/material.json`: el material del ejemplo. `assets/laminas/`: patentes antiguas de dominio público.
 - `assets/fonts/` (OFL) con `assets/CREDITOS.md`.
 - `referencias/`: `guion-ensayo.md`, `esquema.md`, `busqueda-material.md`, `mapa-referencias.md`.

@@ -6,10 +6,14 @@ silueta negra sobre color sólido con transición de ventanas rectangulares.
 Uso:
   python3 render.py config.json            # render final
   python3 render.py config.json --preview  # mitad de tamaño (540x960 o 960x540), sin loudnorm de 2 pasadas
+  python3 render.py config.json --hoja hoja.jpg   # un cuadro por cada estado del texto, sin renderizar
   python3 render.py config.json --formato 16:9   # horizontal 1920x1080 (9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO)
 
 Formato: "formato": {"w", "h"} del JSON o --formato (que manda). El tamaño del texto es una fracción del
 lado corto (tam_rel_ancho; en vertical el lado corto es el ancho), así la letra mide lo mismo en ambos.
+
+"vertical": {...} y "horizontal": {...} en el JSON pisan lo demás solo en ese formato (encuadre, letra, zoom).
+"formato": {"estabilizar": true} clava la toma si la cámara deriva un poco (mide el corrimiento contra el primer cuadro).
 
 Todo se controla desde el JSON (ver plantillas/config_ejemplo.json).
 """
@@ -27,15 +31,20 @@ ap.add_argument("config")
 ap.add_argument("--preview", action="store_true")
 ap.add_argument("--formato", default=None, help="9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO; por defecto el del JSON")
 ap.add_argument("--salida", default=None, help="ruta del MP4 (por defecto la del JSON)")
+ap.add_argument("--hoja", default=None, help="guarda una hoja con un cuadro por estado y termina")
+ap.add_argument("--sin-audio", action="store_true")
 args = ap.parse_args()
 cfg = json.load(open(args.config))
+FORMATOS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
+_f = cfg.get("formato", {}); _w, _h = (FORMATOS.get(args.formato) or tuple(int(v) for v in args.formato.lower().split("x"))) if args.formato else (_f.get("w", 1080), _f.get("h", 1920))
+for _k, _v in cfg.get("horizontal" if _w > _h else "vertical", {}).items():
+    cfg[_k] = {**cfg.get(_k, {}), **_v} if isinstance(_v, dict) else _v
 base_dir = os.path.dirname(os.path.abspath(args.config))
 P = lambda p: p if os.path.isabs(p) else os.path.normpath(os.path.join(base_dir, p))
 
 F = cfg.get("formato", {})
 W, H, FPS = F.get("w", 1080), F.get("h", 1920), F.get("fps", 30)
 if args.formato:
-    FORMATOS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
     W, H = FORMATOS.get(args.formato) or tuple(int(v) for v in args.formato.lower().split("x"))
 if args.preview:
     W, H = W // 2, H // 2
@@ -81,10 +90,36 @@ if trans:
 
 # ---------------- entrada ----------------
 src = P(cfg["entrada"])
+if not os.path.exists(src):
+    raise SystemExit(f"Falta {src}. Si es el ejemplo de la skill, bájalo con: python3 scripts/bajar_material.py")
 es_img = os.path.splitext(src)[1].lower() in (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff")
 off = cfg.get("inicio_clip", 0.0)
 encuadre = F.get("encuadre", "llenar")                     # llenar | banda
-cx = F.get("centro_x", 0.5)
+cx = F.get("centro_x", 0.5)                               # número, o [al abrir, en el remate] para seguir a quien se mueve
+
+
+reloj = [0.0]
+desp = [0.0, 0.0]                                             # corrimiento de la cámara respecto al primer cuadro (px del clip)
+_ref = None
+
+
+def medir_deriva(img):
+    """Cuánto se corrió la toma: el recorte con más contraste del primer cuadro se busca en el actual."""
+    global _ref
+    e = 960 / img.shape[1]; g = cv2.cvtColor(cv2.resize(img, None, fx=e, fy=e, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+    h, w = g.shape
+    if _ref is None:
+        a, b_, c, d = F.get("zona_fija", [0.2, 0.25, 0.8, 0.95]); m = [int(a * w), int(b_ * h), int(c * w), int(d * h)]
+        _ref = (g[m[1]:m[3], m[0]:m[2]].copy(), m, e); return
+    t, m, e = _ref; R = 90; x0, y0 = max(0, m[0] - R), max(0, m[1] - R)
+    z = g[y0:min(h, m[3] + R), x0:min(w, m[2] + R)]; q = cv2.matchTemplate(z, t, cv2.TM_CCOEFF_NORMED); _, _, _, (px, py) = cv2.minMaxLoc(q)
+    def sub(a, i):                                           # afina por debajo del pixel con una parábola
+        if 0 < i < len(a) - 1:
+            l, c, r_ = a[i - 1], a[i], a[i + 1]; k = l - 2 * c + r_; return 0.5 * (l - r_) / k if k else 0
+        return 0
+    dx = px + sub(q[py], px) + x0 - m[0]; dy = py + sub(q[:, px], py) + y0 - m[1]
+    k = 0.5 if (desp[0] or desp[1]) else 1.0                  # suaviza para que no tiemble
+    desp[0] += (-dx / e - desp[0]) * k; desp[1] += (-dy / e - desp[1]) * k
 
 
 def ajustar(img):
@@ -93,13 +128,37 @@ def ajustar(img):
         asp = F.get("banda_aspecto", 4 / 3)
         bw, bh = W, int(round(W / asp))
         s = max(bw / w, bh / h); r = cv2.resize(img, (int(w * s + 0.5), int(h * s + 0.5)), interpolation=cv2.INTER_AREA)
-        x0 = int((r.shape[1] - bw) * cx); y0 = (r.shape[0] - bh) // 2
+        x0 = int((r.shape[1] - bw) * (cx[0] if isinstance(cx, list) else cx)); y0 = (r.shape[0] - bh) // 2
         canvas = np.empty((H, W, 3), np.uint8); canvas[:] = hex2bgr(F.get("fondo_banda", "#000000")).astype(np.uint8)
         yb = (H - bh) // 2; canvas[yb:yb + bh] = r[y0:y0 + bh, x0:x0 + bw]
         return canvas
-    s = max(W / w, H / h); r = cv2.resize(img, (int(w * s + 0.5), int(h * s + 0.5)), interpolation=cv2.INTER_AREA)
-    x0 = int((r.shape[1] - W) * cx); y0 = (r.shape[0] - H) // 2
-    return r[y0:y0 + H, x0:x0 + W]
+    s = max(W / w, H / h) * F.get("zoom", 1.0)
+    c = cx if not isinstance(cx, list) else cx[0] + (cx[1] - cx[0]) * (lambda q: q * q * (3 - 2 * q))(min(1.0, reloj[0] / max(0.1, remate)))
+    x0 = (w * s - W) * c - desp[0] * s; y0 = (h * s - H) * F.get("centro_y", 0.5) - desp[1] * s
+    x0 = min(max(x0, 0), w * s - W); y0 = min(max(y0, 0), h * s - H)
+    M = np.float32([[s, 0, -x0], [0, s, -y0]])
+    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+
+
+def borrar_marcas(img, k):
+    """"borrar" en el JSON: quita letras o logotipos claros sobre tela oscura (una marca ajena en la ropa). Cada tramo es una lista
+    [cuadro, x0, y0, x1, y1] en px de la toma; la caja viaja entre claves y ahí se quitan los trazos claros más angostos que "trazo"."""
+    for tr in cfg.get("borrar", []):
+        c = np.array(tr["cuadros"], np.float64)
+        if not c[0, 0] <= k <= c[-1, 0]:
+            continue
+        x0, y0, x1, y1 = (int(np.interp(k, c[:, 0], c[:, j])) for j in (1, 2, 3, 4)); d = tr.get("trazo", 45); h, w = img.shape[:2]
+        X0, Y0, X1, Y1 = max(0, x0 - d), max(0, y0 - d), min(w, x1 + d), min(h, y1 + d); z = img[Y0:Y1, X0:X1]
+        if z.size == 0:
+            continue
+        lim = cv2.morphologyEx(z, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d)))
+        lim = cv2.GaussianBlur(lim, (0, 0), d / 10)
+        hsv = cv2.cvtColor(z, cv2.COLOR_BGR2HSV); m = ((z.max(2).astype(int) - lim.max(2) > 7) & (hsv[..., 1] < tr.get("sat_max", 34)) & (hsv[..., 2] < tr.get("luz_max", 200))).astype(np.uint8)
+        m = cv2.dilate(m, np.ones((7, 7), np.uint8)).astype(np.float32)
+        caja = np.zeros(m.shape, np.float32); caja[max(0, y0 - Y0):y1 - Y0, max(0, x0 - X0):x1 - X0] = 1
+        a = (cv2.GaussianBlur(m, (0, 0), 2.5) * cv2.GaussianBlur(caja, (0, 0), 3))[..., None]
+        img = img.copy(); img[Y0:Y1, X0:X1] = (z * (1 - a) + lim * a).astype(np.uint8)
+    return img
 
 
 class Fuente:
@@ -119,6 +178,10 @@ class Fuente:
             ok, f = self.cap.read()
             if not ok:
                 break                                       # si se acaba el clip, congela el último cuadro
+            if F.get("estabilizar"):
+                medir_deriva(f)
+            if cfg.get("borrar"):
+                f = borrar_marcas(f, int(self.cap.get(cv2.CAP_PROP_POS_FRAMES)) - 1)
             self.last = f; self.pos = self.cap.get(cv2.CAP_PROP_POS_MSEC) / 1000
         return ajustar(self.last)
 
@@ -130,12 +193,16 @@ def grade(img):
         return img.astype(np.float32)
     x = img.astype(np.float32) / 255
     lum = (0.114 * x[..., 0] + 0.587 * x[..., 1] + 0.299 * x[..., 2])[..., None]
+    x = x * LK.get("exposicion", 1.0)
     c = LK.get("contraste", 1.12)
     x = np.clip((x - 0.5) * c + 0.5, 0, 1)
     sat = LK.get("saturacion", 1.08)
     x = lum + (x - lum) * sat
     sombra = np.array(LK.get("tinte_sombras_bgr", [0.10, 0.03, -0.02]), np.float32)   # azul en negros
     alta = np.array(LK.get("tinte_altas_bgr", [-0.05, 0.0, 0.04]), np.float32)        # ámbar en altas
+    vg = LK.get("vineta_natural", 0)
+    if vg:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); x = x * (1 - vg * np.clip(((xx / W - 0.5) * 1.5) ** 2 + ((yy / H - 0.5) * 1.35) ** 2, 0, 1))[..., None]
     x = x + (1 - lum) ** 2 * sombra + lum ** 2 * alta
     return np.clip(x, 0, 1) * 255
 
@@ -185,7 +252,14 @@ def mascara(i, frame_bgr):
 def mascara_cruda(i, frame_bgr):
     """Busca la máscara del cuadro i en la carpeta; si falta, la calcula con el método
     configurado (rembg | fondo_fijo | umbral) y la guarda."""
-    path = os.path.join(mask_dir, f"m{i:05d}.png")
+    import hashlib                                              # el caché distingue tamaño, encuadre y ajustes: la máscara de un formato no sirve en otro
+    clave = hashlib.md5(json.dumps([frame_bgr.shape[:2], SI, F, cfg.get("clip")], sort_keys=True, default=str).encode()).hexdigest()[:8]
+    path = os.path.join(mask_dir, f"{clave}_m{i:05d}.png")
+    propia = os.path.join(mask_dir, f"m{i:05d}.png")            # máscaras hechas aparte: valen si tienen la misma proporción
+    if os.path.exists(propia):
+        mh, mw = cv2.imread(propia, cv2.IMREAD_GRAYSCALE).shape
+        if abs(mw / mh - W / H) < 0.02:
+            path = propia
     if os.path.exists(path):
         m = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
         if m.shape != (H, W):
@@ -286,7 +360,7 @@ def construir(clave):
         r = [r] if isinstance(r, str) else r
         r1, r2 = r[0], " ".join(r[1:])
         w1 = fb.getlength(r1); w2 = fr.getlength(r2) if r2 else 0
-        x0 = (W - (w1 + (esp + w2 if r2 else 0))) / 2
+        x0 = x_anc if TX.get("x_remate") == "ancla" else (W - (w1 + (esp + w2 if r2 else 0))) / 2   # centrado, o donde estaba la palabra fija
         partes = [(r1, fb, x0)] + ([(r2, fr, x0 + w1 + esp)] if r2 else [])
     arr = capa_texto(partes)
     cache_txt[clave] = (arr[..., :3][..., ::-1].astype(np.float32), arr[..., 3:].astype(np.float32) / 255)
@@ -303,7 +377,7 @@ granos = [cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 
 tmp = tempfile.mkdtemp(prefix="jstart_")
 wav = os.path.join(tmp, "mezcla.wav")
 if AU.get("musica", "generada") == "generada":
-    st, sr = musica.generar(tl, dur_total, silueta_golpes=(trans["golpes"] if trans else None), semilla=AU.get("semilla", 3))
+    st, sr = (np.zeros((48000, 2), np.float32), 48000) if (args.hoja or args.sin_audio) else musica.generar(tl, dur_total, silueta_golpes=(trans["golpes"] if trans else None), semilla=AU.get("semilla", 3))
     musica.guardar_wav(wav, st, sr)
 else:
     # pista propia: se recorta y se le agregan los clics; la estructura (adelgazada/caída) se logra con filtros
@@ -321,7 +395,7 @@ else:
 
 wav_norm = os.path.join(tmp, "norm.wav")
 ln = "loudnorm=I=-14:TP=-1.5:LRA=11"   # -1.5 deja margen al AAC para quedar <= -1 dBTP
-if not args.preview:
+if not (args.preview or args.hoja or args.sin_audio):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", ln + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True)
     js = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
     ln += (f":measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}"
@@ -335,11 +409,12 @@ salida = os.path.abspath(args.salida) if args.salida else P(cfg.get("salida", "p
 if args.preview:
     salida = salida.replace(".mp4", "_preview.mp4")
 os.makedirs(os.path.dirname(salida), exist_ok=True)
+con_a = not args.sin_audio
 cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-       "-i", wav_norm, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-       "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
+       *(["-i", wav_norm, "-map", "0:v", "-map", "1:a"] if con_a else []), "-c:v", "libx264", "-preset", "veryfast", "-crf", str(cfg.get("crf", 20)), "-pix_fmt", "yuv420p",
+       *(["-c:a", "aac", "-b:a", "192k", "-shortest"] if con_a else []), "-movflags", "+faststart",
        "-map_metadata", "-1", "-map_chapters", "-1", "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact", salida]
-pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+pr = None if args.hoja else subprocess.Popen(cmd, stdin=subprocess.PIPE)
 fu = Fuente()
 N = int(round(dur_total * FPS))
 
@@ -358,8 +433,11 @@ def ventana_activa(t):
     return None, "natural" if a_sil else "silueta"
 
 
-for i in range(N):
+estados = sorted({int(FPS * x) for x in [0.1] + [c + 0.3 for c in cambios] + ([(g + 0.05) for g in trans["golpes"]] if trans else []) + [fin_lista + 0.3 if not trans else remate - 0.7, remate + 0.5, fin_remate - 0.2, dur_total - 0.3]})
+muestras = []
+for i in (estados if args.hoja else range(N)):
     t = i / FPS
+    reloj[0] = t
     raw = fu.frame(t)
     base = grade(raw)
     k, estado = ventana_activa(t)
@@ -374,18 +452,30 @@ for i in range(N):
             x0, y0, x1, y1 = int(v["x0"] * W), int(v["y0"] * H), int(v["x1"] * W), int(v["y1"] * H)
             img = img.copy()
             dentro = otro[y0:y1, x0:x1]
+            if v.get("negativo") == "gris":                       # negativo sin color: el azul del cielo no se vuelve naranja ni turquesa
+                dentro = np.repeat(base[y0:y1, x0:x1].mean(2, keepdims=True), 3, 2)
             img[y0:y1, x0:x1] = (255 - dentro) if v.get("negativo") else dentro
     else:
         img = base
     img = img + granos[i % len(granos)][..., None]
     clave, a = texto_en(t)
+    if TX.get("velo") and t < fin_remate:                    # sombra ancha y suave detrás del texto (no es caja ni contorno)
+        if "_velo" not in globals():
+            yy = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]; _velo = 1 - TX["velo"] * np.exp(-((yy - (y_base - tam * 0.35) / H) / 0.085) ** 2)
+        img = img * _velo
     if clave is not None and a > 0:
         rgb, al = construir(clave)
         al = al * a
         img = img * (1 - al) + rgb * al
+    if args.hoja:
+        q = np.clip(img, 0, 255).astype(np.uint8).copy(); q = cv2.resize(q, (480, round(480 * H / W)) if W > H else (270, round(270 * H / W)), interpolation=cv2.INTER_AREA)
+        cv2.putText(q, f"{t:.1f}s", (6, 16), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 255, 255), 1, cv2.LINE_AA); muestras.append(q); continue
     pr.stdin.write(np.clip(img, 0, 255).astype(np.uint8).tobytes())
     if i % 60 == 0:
         print(f"  cuadro {i}/{N}", flush=True)
+if args.hoja:
+    c_ = 4 if W > H else 7; muestras += [np.zeros_like(muestras[0])] * (-len(muestras) % c_)
+    cv2.imwrite(args.hoja, np.concatenate([np.concatenate(muestras[k:k + c_], 1) for k in range(0, len(muestras), c_)], 0), [1, 88]); print("hoja:", args.hoja); sys.exit()
 pr.stdin.close(); pr.wait()
 json.dump(dict(pulso=b, cambios=cambios, caida=drop, fin_lista=fin_lista, remate=remate, fin_remate=fin_remate, total=dur_total,
                silueta=trans), open(salida.replace(".mp4", "_tiempos.json"), "w"), indent=1, ensure_ascii=False)

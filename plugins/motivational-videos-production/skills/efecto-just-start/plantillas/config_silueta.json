@@ -1,70 +1,107 @@
 {
-  "entrada": "../../../03-pruebas/efecto-just-start/material/escena_demo.mp4",
-  "salida": "../../../03-pruebas/efecto-just-start/prueba_silueta.mp4",
-  "inicio_clip": 0.0,
+ "_nota": "Variante silueta: un hombre a contraluz en un túnel que da al mar. En el remate la salida se vuelve de un solo color y todo lo oscuro queda en negro (basta \"umbral\", sin recorte por IA). Material: python3 scripts/bajar_material.py",
+ "entrada": "material/tunel.mp4",
+ "salida": "ejemplo_silueta.mp4",
+ "inicio_clip": 0.0,
+ "crf": 17,
+ "formato": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 24,
+  "encuadre": "llenar"
+ },
+ "vertical": {
   "formato": {
-    "w": 1080,
-    "h": 1920,
-    "fps": 30,
-    "encuadre": "llenar",
-    "centro_x": 0.5
+   "centro_x": 0.5
   },
   "texto": {
-    "fija": "empieza",
-    "variables": [
-      "chiquito",
-      "con dudas",
-      "con miedo",
-      "torpe",
-      "lento"
-    ],
-    "remate": [
-      "solo",
-      "empieza"
-    ],
-    "orden": "fija_primero",
-    "fuente_bold": "InterDisplay-Bold.otf",
-    "fuente_regular": "InterDisplay-Regular.otf",
-    "tam_rel_ancho": 0.05,
-    "color": "#FFFFFF",
-    "x_ancla": null,
-    "y_base": 0.6
-  },
-  "ritmo": {
-    "bpm": 70,
-    "primer_cambio": 0.75,
-    "ultima_palabra_pulsos": 1.0,
-    "remate_pulsos_tras_caida": 1.75,
-    "dur_remate_pulsos": 3.25,
-    "cola_s": 4.8,
-    "fundido_salida_cuadros": 2
-  },
-  "look": {
-    "modo": "silueta",
-    "grade": "tarde",
-    "contraste": 1.12,
-    "saturacion": 1.08,
-    "grano": 0.03,
-    "color": "#D0000A",
-    "vineta": 0.35,
-    "silueta_oscuro": 0.16,
-    "silueta_gamma": 0.8
-  },
-  "audio": {
-    "musica": "generada",
-    "semilla": 3
-  },
-  "silueta": {
-    "cambiar_en": "remate",
-    "direccion": "a_silueta",
-    "metodo": "rembg",
-    "modelo_rembg": "u2netp",
-    "carpeta_mascaras": "../../../03-pruebas/efecto-just-start/material/mascaras",
-    "pluma_px": 1.2,
-    "endurecer": [
-      0.15,
-      0.45
-    ],
-    "rellenar_oscuro": 80
+   "y_base": 0.155,
+   "tam_rel_ancho": 0.074
   }
+ },
+ "horizontal": {
+  "texto": {
+   "y_base": 0.125,
+   "tam_rel_ancho": 0.074
+  }
+ },
+ "texto": {
+  "fija": "me quedo",
+  "variables": [
+   "un rato",
+   "donde siempre",
+   "por si acaso",
+   "otro año"
+  ],
+  "remate": [
+   "o",
+   "salgo."
+  ],
+  "orden": "fija_primero",
+  "fuente_bold": "InterDisplay-Bold.otf",
+  "fuente_regular": "InterDisplay-Regular.otf",
+  "tam_rel_ancho": 0.056,
+  "color": "#FFFFFF",
+  "x_ancla": null,
+  "y_base": 0.6
+ },
+ "ritmo": {
+  "bpm": 70,
+  "primer_cambio": 0.75,
+  "ultima_palabra_pulsos": 1.0,
+  "remate_pulsos_tras_caida": 1.75,
+  "dur_remate_pulsos": 3.25,
+  "cola_s": 4.8,
+  "fundido_salida_cuadros": 2
+ },
+ "look": {
+  "modo": "silueta",
+  "grade": "tarde",
+  "contraste": 1.18,
+  "saturacion": 0.85,
+  "grano": 0.022,
+  "color": "#B8702A",
+  "vineta": 0.3,
+  "silueta_oscuro": 0.12,
+  "silueta_gamma": 1.1,
+  "exposicion": 0.95
+ },
+ "audio": {
+  "musica": "generada",
+  "semilla": 3
+ },
+ "silueta": {
+  "cambiar_en": "remate",
+  "direccion": "a_silueta",
+  "metodo": "umbral",
+  "umbral": 92,
+  "carpeta_mascaras": "material/mascaras",
+  "pluma_px": 1.0,
+  "endurecer": [
+   0.3,
+   0.7
+  ],
+  "rellenar_oscuro": 0,
+  "ventanas": [
+   {
+    "x0": 0.41,
+    "y0": 0,
+    "x1": 0.59,
+    "y1": 1
+   },
+   {
+    "x0": 0.15,
+    "y0": 0.53,
+    "x1": 0.85,
+    "y1": 1,
+    "negativo": "gris"
+   },
+   {
+    "x0": 0.32,
+    "y0": 0.06,
+    "x1": 0.86,
+    "y1": 0.61
+   }
+  ]
+ }
 }

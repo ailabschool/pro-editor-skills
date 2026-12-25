@@ -14,12 +14,21 @@ Si eres un agente, sigue estos pasos en orden y no entregues sin haber revisado 
 3. **Copia la skill completa** (`scripts/`, `plantillas/`, `assets/`, `referencias/`): los scripts se buscan entre sí con rutas relativas.
 4. **Empieza por la plantilla de ejemplo sin tocarla** y saca una previa o unos cuadros sueltos (los comandos están más abajo). Compáralos con `formatos.jpg`: así sabes que tu instalación produce lo mismo antes de meter tu contenido.
 5. **Con tu contenido** cambia textos, clips y música en el JSON; no cambies tamaños, tiempos de la rejilla ni colores del look salvo que la skill lo indique: son las medidas del formato.
-6. **El material lo pones tú**: esta skill no trae videos ni fotos de terceros. Lo que no encuentre lo marca en la salida (no lo inventa); revisa esos avisos antes del render final.
+6. **Baja las tomas de los ejemplos**: `python3 scripts/bajar_material.py`. Son un clip de Mixkit y uno de Coverr: se pueden usar dentro de un video (también comercial), pero no repartir sueltos, por eso **no vienen en el repo**. El script los baja, los corta igual y comprueba con una huella que sean las mismas tomas. Créditos en `assets/CREDITOS.md`.
 
-## Ejemplos visuales
+## El ejemplo: «ya empezaste»
 
-Los ejemplos animados (WebP) y las cuadrículas de control de esta skill están en el repo `ailabschool/pro-editor-skills`, en `skills/efecto-just-start/ejemplos/`. No van dentro del plugin para que pese menos.
+Una corredora en la línea de salida. Mientras el texto enlista pretextos (**empiezo** mañana / el lunes / en enero / cuando sepa / cuando pueda) ella levanta la vista, se acomoda y sube la cadera. Medio respiro sin texto. Arranca hacia la cámara y en ese cuadro cae el remate: **ya** empezaste. Queda la pista vacía.
 
+**Lo que hace que funcione, y lo que lo echa a perder:**
+- **El gesto decisivo cae en el remate, al cuadro.** Busca primero la toma donde alguien duda y luego actúa; mide el segundo en que arranca y recorta el clip (`inicio_clip` o `ini` en `material.json`) para que coincida con el remate (4.53 s a 75 bpm en el ejemplo).
+- **Que la imagen no se pueda leer mal.** Este ejemplo empezó con un hombre solo al borde de un trampolín: la foto era más bonita, pero sin agua ni clavado podía entenderse como alguien en peligro. Se cambió. Antes de publicar pregúntate qué vería ahí alguien que está pasando un mal día.
+- **Plano fijo de verdad.** Si la cámara deriva, `"formato": {"estabilizar": true}` la clava. En vertical, `"centro_x": [0.95, 0.74]` sigue a quien se mueve, sin que se note.
+- **Letra que se lea en el celular:** 7 a 9 % del lado corto cuando hay una persona en cuadro, con `"velo": 0.25–0.42` (sombra ancha y suave, no caja) si cae sobre ropa o rejas.
+- **Marcas en la ropa.** Bórralas con `"borrar"` (claves de una caja que sigue al logotipo). Funciona con letras claras sobre tela oscura; revisa cuadro por cuadro.
+- Un muñeco o una escena dibujada mata el formato: nadie se reconoce en ella. `escena_demo.py` queda solo para probar tiempos sin internet.
+
+La variante silueta (`config_silueta.json`) usa a un hombre a contraluz en un túnel que da al mar: **me quedo** un rato / donde siempre / por si acaso / otro año → **o** salgo. A contraluz basta `"metodo": "umbral"`, sin recorte por IA. El color, un paso más apagado de lo que uno recuerda (`#B8702A`), y el negativo de la ventana en gris (`"negativo": "gris"`): a color, un cielo azul sale turquesa y parece error.
 
 Un plano fijo (o una imagen), una palabra fija en negrita que no se mueve y una segunda
 palabra que cambia en cada pulso de la música con un clic seco. La música empieza
@@ -80,8 +89,8 @@ Variantes de estructura:
 
 ## Parámetros
 
-- **Duración**: 11–14 s (12.4 s por defecto). Formato 1080×1920 (o 1920×1080 con `--formato 16:9`), 30 fps.
-- **Cámara**: inmóvil. Si el clip se mueve, estabilízalo antes; el efecto se rompe con paneos.
+- **Duración**: 11–14 s (12.4 s por defecto). Formato 1080×1920 (o 1920×1080 con `--formato 16:9`), 24 fps si la toma es de cine, 30 si es de celular.
+- **Cámara**: inmóvil. Una deriva lenta se corrige con `formato.estabilizar` (y `zoom` 1.08–1.12 en horizontal, para tener margen); con paneos el efecto se rompe.
 - **Encuadre**: sujeto pequeño o medio (20–35% de la altura) en un tercio; el texto vive en
   la zona lisa a la altura del pecho del sujeto (`y_base` 0.50–0.60). El texto va **encima** del sujeto, no detrás.
 - **Tipografía**: neo-grotesca (Inter Display o Helvetica/Arial), minúsculas. Palabra fija
@@ -125,21 +134,23 @@ tiempo fuerte caiga en la caída (`audio.inicio_pista`) y ajusta `ritmo.bpm` al 
 ## Implementación por código
 
 ```
+scripts/render.py config.json --hoja h.jpg   # un cuadro por cada estado del texto (--formato 16:9 para la otra)
 scripts/render.py config.json [--preview]   # render completo (video + audio + mezcla + entrega sin metadatos)
 scripts/musica.py                           # música y efectos generados (lo usa render.py)
 scripts/qa.py video.mp4 --grid c.jpg [--ref ref.mp4 --cmp comp.jpg]   # LUFS, pico, formato, cuadrícula, comparación
 scripts/escena_demo.py salida.mp4           # material de prueba propio (muro + figura que actúa la lista)
 scripts/remezclar_audio.py video.mp4        # rehace sólo el audio (lee <video>_tiempos.json) sin re-renderizar
-plantillas/config_ejemplo.json              # modo natural (la prueba)
-plantillas/config_silueta.json              # variante silueta con ventanas
+scripts/bajar_material.py                   # baja, corta y comprueba la toma del ejemplo
+plantillas/config_ejemplo.json              # el ejemplo de la portada: la corredora, modo natural
+plantillas/config_silueta.json              # variante silueta con ventanas: el túnel
 ```
 Campos clave del JSON: `entrada` (video o imagen), `inicio_clip`, `formato` (w, h, fps,
 encuadre llenar|banda, centro_x), `texto` (fija, variables, remate, orden, fuentes,
 tam_rel_ancho, color, x_ancla, y_base), `ritmo` (bpm, primer_cambio, …), `look` (modo,
 grade, color, grano…), `silueta` (cambiar_en, direccion, metodo, ventanas), `audio`.
 `render.py` escribe además `<salida>_tiempos.json` con todos los tiempos calculados. Las rutas
-relativas del JSON se resuelven desde la carpeta del JSON: en las plantillas apuntan a la carpeta de
-pruebas del encargo; cámbialas a tu material antes de usarlas.
+relativas del JSON se resuelven desde la carpeta del JSON. `"vertical": {…}` y `"horizontal": {…}` pisan
+lo demás solo en ese formato (`formato.centro_x`, `formato.zoom`, `texto.y_base`, `texto.x_ancla`…).
 
 **Separar sujeto y fondo (variante silueta)**, todo en CPU, en `silueta.metodo`:
 - `rembg` (por defecto, modelo `u2netp` de 4.6 MB; `u2net_human_seg` es mejor para personas
@@ -188,7 +199,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos en 9:16, con su propio encuadre. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Por defecto 1080×1920. Horizontal 1920×1080: `python3 scripts/render.py config.json --formato 16:9` (también `1:1`, `4:5` o `ANCHOxALTO`), o en el JSON `"formato": {"w": 1920, "h": 1080, ...}`. `--salida ruta.mp4` evita pisar la versión vertical; `--preview` rinde a la mitad (540×960 o 960×540).
 
@@ -209,7 +220,7 @@ En vertical el texto debe quedar entre 13 % y 76 % del alto (zona libre de Reels
 - [ ] Respiro sin texto de ¾ de pulso; cola limpia de 4–5 s.
 - [ ] Texto legible en móvil: si se pierde sobre el fondo, oscurece la zona del fondo (no sombra).
 - [ ] Variante silueta: máscara sin huecos ni halo; ventanas de 5–7 cuadros; una en negativo.
-- [ ] `qa.py`: 1080×1920 (o 1920×1080), 30 fps, −14 LUFS ±0.5, pico ≤ −1 dBTP, sin metadatos (sólo la marca del contenedor).
+- [ ] `qa.py`: 1080×1920 (o 1920×1080), 24 o 30 fps, −14 LUFS ±0.5, pico ≤ −1 dBTP, sin metadatos (sólo la marca del contenedor).
 
 ## Errores conocidos
 

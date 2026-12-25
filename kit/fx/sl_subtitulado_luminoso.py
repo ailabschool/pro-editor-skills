@@ -1030,7 +1030,7 @@ def sl_etalon(f, p, i, s, R):
 CURVA_DESTELLO = [0.10, 0.62, 1.0, 0.92, 0.42, 0.14, 0.0]
 
 def sl_destello(f, p, i, s, R):
-    """Destello cálido. p: start, dur, curva (intensidad por cuadro desde start)."""
+    """Destello cálido. p: start, dur, curva (intensidad por cuadro desde start), tono "rojo" (sin amarillo)."""
     cur = p.get("curva", CURVA_DESTELLO)
     j = i - p.get("start", 0)
     if j < 0 or j >= len(cur):
@@ -1050,6 +1050,8 @@ def sl_destello(f, p, i, s, R):
     r = np.clip(q * 2.6 * sp, 0, 1)
     gch = np.clip((q * sp - 0.18) / 0.62, 0, 1) ** 1.2
     bch = np.clip((q * sp - 0.45) / 0.55, 0, 1) ** 1.6 * 0.88
+    if p.get("tono") == "rojo":                      # para piezas roja, negra y blanca: el destello pasa de rojo a blanco sin amarillo
+        gch = bch = np.clip((q * sp - 0.55) / 0.55, 0, 1) ** 1.3 * 0.8
     L = (np.dstack([bch, gch, r]) * 255).astype(np.uint8)
     # trama "screen": 255 - (255-f)(255-L)/255
     return cv2.bitwise_not(cv2.multiply(cv2.bitwise_not(f), cv2.bitwise_not(L), scale=1 / 255))

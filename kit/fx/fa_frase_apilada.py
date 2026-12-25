@@ -47,7 +47,7 @@ FONTS = {
     "m_reg_up":  ("Montserrat-Regular.ttf", None, 0.06, 0.0, True),
     "m_black_up": ("Montserrat-Black.ttf", None, -0.03, 0.0, True),
 }
-# ciclo medido en «yo» (cuadros 181-252): 9 variantes, 7-9 cuadros cada una
+# ciclo medido en la última palabra (cuadros 181-252): 9 variantes, 7-9 cuadros cada una
 CICLO = ["sans", "mano", "gorda", "brocha", "fina", "cooper", "mano2", "estrecha", "italica"]
 CICLO_DUR = [9, 8, 9, 8, 8, 7, 9, 7, 7]
 CICLO_AILAB = ["m_black", "m_reg_up", "m_semi_it", "m_black_up", "m_med", "m_black_it", "m_xbold", "m_reg", "m_black"]

@@ -44,7 +44,11 @@ fe_lente
    "forma": [[0,12],[65,12],[85,2.2]],      # exponente de la superelipse: 12 = tarjeta, 2 = disco
    "fuerza": [[0,.15],[65,.15],[85,1.0]],   # abombado (0 plano, 1 ojo de pez, 1.4 extremo)
    "vineta": .0–1, "aro": 0–1, "aro_ang": -55, "rejilla": .22, "ca": 0–.03, "pluma": .012,
-   "entrada": "glitch" | "glitch_blanco" | null, "asienta": 12, "fondo": "#0d0b09", "textos": [...]}
+   "entrada": "glitch" | "glitch_blanco" | null, "asienta": 12, "fondo": "#0d0b09", "textos": [...],
+   "curva": [[0, 0], [90, 60], [255, 235]],  # luz de la toma (entrada → salida, 0–255): hunde sombras y cielo claro
+   "foco": [[[0, .4], [60, .6]], .5],        # también animado: sigue a la persona dentro de la lente
+   "satura": 1.0, "tibio": 0–1,              # color de la toma y cuánto se va a luz de tarde
+   "ambiente": 0–1}                          # la propia toma, muy borrosa, ilumina lo negro alrededor de la lente
 fe_tres
   {"scene": "fe_tres", "dur": 96, "look": "none", "n": 3, "activa": 2 | null, "fichas": {"x": .52, "y": .44, "paso": .25,
    "lado": .133, "f": [1, 3, 5] | "desliza"}, "flecha": {"a": 2, "f": [41, 55], "desde": "abajo" | "arriba"},
@@ -193,7 +197,8 @@ class _Tinta:
             if sombra > 0:
                 out *= (1 - sombra * np.minimum(g.astype(np.float32) / 110, 1))[..., None]
             if brillo > 0:
-                out += (g.astype(np.float32) * (brillo / 255 * 1.6))[..., None] * col
+                k = .5 if col.min() < .6 * col.max() else 1.0      # la clave de color lleva la mitad de halo: si no, se empasta
+                out += (g.astype(np.float32) * (k * brillo / 255 * 1.6))[..., None] * col
             a = (mm.astype(np.float32) / 255)[..., None]
             out = out * (1 - a) + col * a
             frame[y0:y1, x0:x1] = np.clip(out, 0, 255).astype(np.uint8)
@@ -395,18 +400,38 @@ def _glitch(f, i, blanco, U):
     cv2.line(f, (int(W * .15), H // 2), (int(W * .85), H // 2), (235, 235, 235), 1, cv2.LINE_AA)
     return cv2.bitwise_not(f) if blanco else f
 
+def _luz_toma(f, s):
+    """Luz de la toma antes de entrar a la lente: curva, color y tibieza. Sin claves, la toma queda igual."""
+    c = s.get("curva")
+    if c:
+        xs, ys = zip(*c)
+        f = cv2.LUT(f, np.clip(np.interp(np.arange(256), xs, ys), 0, 255).astype(np.uint8))
+    k = s.get("satura", 1.0)
+    if k != 1:
+        g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+        f = cv2.addWeighted(f, k, cv2.merge([g, g, g]), 1 - k, 0)
+    t = s.get("tibio", 0.0)
+    if t:
+        f = cv2.multiply(f, (1 - .30 * t, 1 - .05 * t, 1 + .06 * t, 0))
+    return f
+
 def fe_lente(R, s, i, k):
     W, H, U = R.W, R.H, _U(R)
     est = _est(s)
     cx, cy = _kf(s.get("cx", .5), i), _kf(s.get("cy", .48), i)
     f = _fondo_oscuro(W, H, s.get("fondo", est["fondo"]), cx, cy)
+    toma = _luz_toma(_src_frame(R, s, i), s)
+    amb = _kf(s.get("ambiente", 0.0), i)
+    if amb > 0:                              # el lugar sigue afuera de la lente: su luz, sin forma
+        q = cv2.GaussianBlur(cv2.resize(toma, (48, 48), interpolation=cv2.INTER_AREA), (0, 0), 5)
+        f = cv2.add(f, cv2.convertScaleAbs(cv2.resize(q, (W, H), interpolation=cv2.INTER_CUBIC), alpha=amb))
     asi = s.get("asienta", 12)
     esc = 1 + .10 * (1 - _EASE["out"](min(i / max(asi, 1), 1))) if asi else 1.0
     a = _kf(s.get("ancho", .8), i) * U / 2 * esc
     b = _kf(s.get("alto", .7), i) * U / 2 * esc
     c = _kf(s.get("fuerza", 1.0), i)
     n = _kf(s.get("forma", 2.0), i)
-    img, alpha, d, (X, Y) = _lente(_src_frame(R, s, i), a, b, c, n, s.get("foco", (.5, .5)), _kf(s.get("zoom", 1.0), i),
+    img, alpha, d, (X, Y) = _lente(toma, a, b, c, n, [_kf(q, i) for q in s.get("foco", (.5, .5))], _kf(s.get("zoom", 1.0), i),
                                    s.get("rejilla", .22), _kf(s.get("ca", 0.0), i), _kf(s.get("vineta", .6), i),
                                    _kf(s.get("pluma", .012), i))
     aro = _kf(s.get("aro", 0.0), i)
