@@ -47,7 +47,26 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 | Cámara sobre fotos y capturas, tarjetas inclinadas, muro, pantalla partida, ventana 4:3 | `references/camara-y-tarjetas.md` |
 | Contador, fechas gigantes, marca que se arma, título de una palabra, HUD, barras, cierre | `references/graficos.md` |
 | Línea de tiempo completa del original, paleta y ritmo medidos | `references/referencia-DgseSddIpQy.md` |
-| Un ejemplo que funciona | `scripts/examples/demo-hipercorte/build_edl.py` (21 s) y `scripts/examples/paridad/<tramo>/build_edl.py` (las 75.7 s, escena por escena) |
+| Un ejemplo que funciona | `scripts/examples/demo-hipercorte/build_edl.py` («El espejo de oro», 24.5 s, material moderno) y `scripts/examples/paridad/<tramo>/build_edl.py` (las 75.7 s, escena por escena) |
+
+## Escenas que se llenan con tu material
+
+El ejemplo «El espejo de oro» (24.5 s, 29 planos, 16:9 y 9:16) está hecho solo con clips y fotos modernas a color. Estas son las piezas; cópialas de `build_edl.py` y cambia `src`, textos e `in`:
+
+| Escena | Qué hace | Claves que vas a tocar |
+|---|---|---|
+| `ap_tarjeta` + `src` | Gancho: tu clip en una tarjeta luminosa que crece sobre un campo 3D de cifras. `desde: 13` hace que el primer cuadro ya sirva de miniatura | `src`, `in`, `foco` [x, y], `zoom`, `dentro` (look), `titulo` [chica, grande, chica], `titulo_escala`, `corre` (tarjeta a la derecha), `campo` (tus cifras), `detras` (imagen borrosa de fondo) |
+| `ap_zambullida` + `src` | Sigue la tarjeta y cae hacia un punto con giro, vetas de luz y partículas | las mismas y `punto` [x, y]; `in` = donde quedó la tarjeta |
+| gfx `contador_relieve` | Cifra gigante que nace girada y cruza el corte | `de`, `a`, `cuadros`, `persp`, `sufijo`, `alto`, `x`, `y` |
+| `panal` | Retícula de hexágonos de luz que converge sobre tu imagen | `src`, `luz`, `reticula`, `color` |
+| `tarjetas_tunel` | Tres clips inclinados sobre un túnel; la cámara empuja hacia el último | `srcs` [{`src`, `in`, `look`, `foco`, `zoom`}], `empuja`, `colores` |
+| `foto_viva` | Una foto fija que parece toma: cámara 2.5D por capas, humo o gas que fluye, chispas | `src`, `s`, `x`, `y`, `amp`, `mov`, `flujo`, `chispas`, `respira`; usa `<foto>_prof.jpg` |
+| `rastreo_puntos` | N puntos de rastreo reales, pegados a lo que se mueve en la toma | `src`, `n`, `llena`, `etiquetas`, `look_toma`, `fondo` |
+| `ocular_propio` | Match cut de círculos: una imagen por cuadro en la misma apertura | `discos` [{`src`, `c` [x, y], `r`, `in`}], `diam`, `giro` |
+| `muro_tarjetas` + `srcs` | Muro de imágenes con retroceso 1 → 0.22, cada una con su color | `srcs` (ruta o [ruta, segundo, look]), `seed` |
+| post `termico` | Paleta de cámara térmica sobre el plano | `sube`, `mezcla` |
+
+**Mapa de profundidad para `foto_viva`**: imagen gris del mismo encuadre (claro = cerca), 420–480 px de lado. Sale de cualquier modelo de profundidad (los del ejemplo, con MiDaS small) o la pintas a mano con tres grises: fondo, medio, frente. Sin mapa usa una rampa vertical, que sirve para paisajes.
 
 ## La gramática en 12 reglas
 
@@ -82,7 +101,7 @@ Para piezas de 20–30 s: gancho, aceleración, una pieza grande, énfasis y cie
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 El motor y las siete familias de escenas (`a_`…`g_`) componen en horizontal y en vertical; el reel de referencia es 16:9 y ese camino no cambia.
 
@@ -98,11 +117,22 @@ El motor y las siete familias de escenas (`a_`…`g_`) componen en horizontal y 
 1. **Guion a frases**: parte el texto en frases de 1–4 palabras. Marca la frase clave (énfasis) y la llamada a la acción.
 2. **Tiempos**: con voz, alinea palabras y pásalas a cuadros (`round(t*24)`). Sin voz, 5–8 cuadros por palabra y 2–4 de aire entre frases.
 3. **Lista de planos**: una fila por idea — material literal, duración, escena o fuente, look, cámara, recurso de entrada. Revisa contra las reglas 1, 5 y 8.
-4. **Material**: fotos y video reales en HD con licencia clara (stock, dominio público, material propio). **Es lo que más decide el nivel**: con archivo de 480p o imágenes dibujadas por código la escena queda «casi».
+4. **Material**: fotos y video reales en HD y a color, con licencia clara (stock, dominio público, material propio). **Es lo que más decide el nivel**: con archivo de 480p o imágenes dibujadas por código la escena queda «casi».
 5. **EDL**: escribe un `build_edl.py` como los de `scripts/examples/` (los subtítulos se anclan al plano donde arrancan). Copia las escenas del catálogo y cambia material y textos; deja duración, cámara y transición.
 6. **Revisión rápida**: `--sheet` cada 4 cuadros y `--still` de 8 cuadros clave. Corrige antes de renderizar.
 7. **Render** y audio aparte con ffmpeg.
 8. **Control de calidad** (abajo) y entrega.
+
+## Errores comunes
+
+| Se ve así | Es por esto | Corrígelo así |
+|---|---|---|
+| Oscuro y vacío | Material de archivo, un solo elemento chico sobre negro | Llena el cuadro: `detras` en la tarjeta, `panal` sobre una imagen, foto a sangre; deja en negro solo la frase clave |
+| La foto se «derrite» | `flujo` con `zona: "todo"` y `amp` arriba de 0.03, o con edificios y rostros | Baja `amp` a 0.02, usa `zona: "claro"` para humo y fuego, o quita `flujo` |
+| Bordes que se estiran en `foto_viva` | `amp` mayor a 0.1 o mapa de profundidad con cortes duros | `amp` 0.03–0.09; el mapa se suaviza solo si mide 420–480 px |
+| El subtítulo se pierde | Cae sobre lo más claro de la toma | Mueve el encuadre (`x`, `y`) para que la parte oscura quede al centro, o `fx.gain` 0.6–0.8 |
+| El título tapa la tarjeta | Título largo en 16:9 | `corre` 0.06–0.1 y `titulo_escala` 1.0–1.4 |
+| Los puntos de rastreo flotan | El plano corta dentro de `rastreo_puntos` | Un solo clip continuo por escena |
 
 ## Control de calidad
 
@@ -133,7 +163,16 @@ Personas, marcas, logotipos, textos y el material del video de referencia. Se re
 
 ## Material de los ejemplos
 
-Los ejemplos esperan material de dominio público en `/home/claude/demo/src` (lista y fuentes en `scripts/examples/demo-hipercorte/CREDITS.md` y `scripts/examples/paridad/a_apertura/CREDITS.md`). En otra máquina pon ese material en una carpeta y define `PROEDIT_MEDIA=<carpeta>`; el motor reescribe las rutas. `scripts/examples/paridad/c_dinero_tierra/gen_assets.py` genera sus imágenes.
+- `scripts/examples/demo-hipercorte/src`: clips y fotos modernas (NASA, dominio público; ESA/Webb, CC BY 4.0). Autor, licencia y enlace de cada uno en su `CREDITS.md`.
+- `clip_*`, `still_*` y `extra/` dentro de `examples/demo-hipercorte/src` (solo en el repositorio; el paquete `.skill` no los trae por peso): archivo de los 40 y 50 con que se midió la paridad. Esos EDL lo nombran como `/home/claude/demo/src/…`; el motor lo encuentra solo, o en la carpeta que pongas en `PROEDIT_MEDIA`. `scripts/examples/paridad/c_dinero_tierra/gen_assets.py` genera sus imágenes.
+- **Qué material elegir**: a color, 1080p, con una luz clara y un solo sujeto. Es lo que más cambia el resultado. Una foto grande con `foto_viva` le gana a un clip viejo de 480p.
+
+## Qué cambió (25 dic 2026)
+
+- El ejemplo es otro: antes, archivo en blanco y negro de los 50, oscuro y con poco en cuadro; ahora, material moderno a color de la NASA y ESA/Webb. Medido contra el reel en los primeros 25 s: movimiento por cuadro 14.2 (reel 13.7), saturación 124 (123), luz media 59 (67).
+- Escenas nuevas o abiertas a tu material: la tabla de arriba.
+- El archivo viejo (`clip_*`, `still_*` y `extra/` en `examples/demo-hipercorte/src` del repositorio) queda solo para la reconstrucción medida; el ejemplo ya no lo usa.
+- **Lo que sigue por debajo del reel**: el reel tiene rostros en primer plano y tomas propias filmadas; aquí no hay rostros a propósito (nadie identificable) y la luz media queda un poco más baja.
 
 ## Piezas que embonan
 

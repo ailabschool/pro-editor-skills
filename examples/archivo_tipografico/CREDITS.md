@@ -1,26 +1,32 @@
 # Créditos del material (archivo_tipografico)
 
-Nada de los reels originales (DfhzVs8q9NH, DgLsl-oOTR_) se reutiliza: ni personas, ni marcas, ni logotipos, ni textos.
-Clips recortados a 4–18 s, sin audio, 480 px de alto.
+Todo el material de `src/` es de la NASA y de su antecesora, la NACA: obra del gobierno de Estados Unidos, sin derechos de autor
+(<https://www.nasa.gov/nasa-brand-center/images-and-media/>). Viene completo en el repo, recortado y comprimido. Nada sale de los reels
+de referencia: ni cuadros, ni personas, ni marcas, ni textos.
 
-| Archivo | Fuente | Licencia declarada | URL |
+| Archivo | Ficha | Año | Enlace |
 |---|---|---|---|
-| `src/sage_0150.mp4`, `src/sage_0330.mp4`, `src/sage_0520.mp4`, `src/sage_0640.mp4` | archive.org `OnGuard1956`, "On Guard! The Story of SAGE" (ca. 1956), IBM Corporation, Military Products Division, Prelinger Archives (src 02:30, 05:30, 08:40, 10:40; 4 s cada uno) | creativecommons.org/licenses/publicdomain/ | https://archive.org/details/OnGuard1956 |
-| `src/sage_radar.mp4` | mismo título (src 04:30–04:38) | creativecommons.org/licenses/publicdomain/ | https://archive.org/details/OnGuard1956 |
-| `src/oficina.mp4` | archive.org `Usingthe1947`, "Using the Bank" (1947), Encyclopaedia Britannica Films, Prelinger Archives (src 03:42–03:50) | creativecommons.org/licenses/publicdomain/ | https://archive.org/details/Usingthe1947 |
-| `src/manos_cheque.mp4` | mismo título (src 06:53–07:01) | creativecommons.org/licenses/publicdomain/ | https://archive.org/details/Usingthe1947 |
-| `src/conferencista.mp4` | archive.org `200768_The_Grand_Design_R2`, "The Grand Design: A Lecture on U.S. Foreign Policy (Reel 2)", Prelinger Archives (src 04:04–04:22) | Etiqueta de dominio público de Prelinger en archive.org | https://archive.org/details/200768_The_Grand_Design_R2 |
-| `src/multitud.mp4` | archive.org `Achievem1955`, "Achievement USA" (1955), Sound Masters (GM), Prelinger Archives (src 09:45–09:49) | creativecommons.org/licenses/publicdomain/ | https://archive.org/details/Achievem1955 |
-| `src/exterior_lago.mp4`, `src/exterior_edificio.mp4` | archive.org `amateur_northwest`, "Amateur Film: Northwest", Prelinger Archives (src ≈03:26 y 00:26) | creativecommons.org/licenses/publicdomain/ | https://archive.org/details/amateur_northwest |
-| `src/cohete.mp4` | archive.org `SpaceShuttleLaunchAndLandingHighlights`, NASA JSC (src 00:53–00:57) | creativecommons.org/publicdomain/mark/1.0/ | https://archive.org/details/SpaceShuttleLaunchAndLandingHighlights |
-| Letrero de muro, televisor CRT, cuarto, pila de hojas, documento escaneado, etiquetas, palabra «FUTURO» | Generados por código (`kit/fx/da_archivo_tipografico.py`) | Propios | — |
-| Fuentes | Inter e Inter Italic (OFL, `kit/fonts/Inter-OFL.txt`), Instrument Serif (OFL, `kit/fonts/InstrumentSerif-OFL.txt`), Playfair Display (OFL, `kit/fonts/PlayfairDisplay-OFL.txt`), PT Serif (OFL, `kit/fonts/PTSerif-OFL.txt`), Montserrat (OFL, `kit/fonts/OFL.txt`) | SIL OFL 1.1 | https://github.com/google/fonts |
+| `heroina.jpg`, `heroina_mate.png` | LRC-1953-B701_P-80435, cintas perforadas de manómetro para la calculadora de relés | 1953 | https://images.nasa.gov/details/LRC-1953-B701_P-80435 |
+| `regla.jpg`, `regla_mate.png` | GRC-1951-C-27174, «NACA Computer» con regla y calculadora mecánica | 1951 | https://images.nasa.gov/details/GRC-1951-C-27174 |
+| `microscopio.jpg` | LRC-1952-B701_P-74769, «Women Computer» con lector y calculadora | 1952 | https://images.nasa.gov/details/LRC-1952-B701_P-74769 |
+| `manometro.jpg` | ARC-1943-AAL-4962, «Computers» leyendo el tablero de manómetros | 1943 | https://images.nasa.gov/details/ARC-1943-AAL-4962 |
+| `consola.jpg` | LRC-1953-B701_P-80138, trabajadoras en la consola de un túnel | 1953 | https://images.nasa.gov/details/LRC-1953-B701_P-80138 |
+| `telelector.jpg` | GRC-1952-C-29212, «NACA Computer» con el telelector | 1952 | https://images.nasa.gov/details/GRC-1952-C-29212 |
+| `oficina.jpg` | GRC-1957-C-43712, oficina de computadoras del túnel de 8 × 6 pies | 1957 | https://images.nasa.gov/details/GRC-1957-C-43712 |
+| `grupo.jpg`, `grupo_mate.png` | LRC-1959-B701_P-00007, «Women Scientists» | 1959 | https://images.nasa.gov/details/LRC-1959-B701_P-00007 |
+| `gabinetes.jpg` | LRC-1947-B701_P-51532, calculadora de relés | 1947 | https://images.nasa.gov/details/LRC-1947-B701_P-51532 |
+| `consola_1955.jpg` | GRC-1955-C-39782, máquina calculadora (sin su rótulo) | 1955 | https://images.nasa.gov/details/GRC-1955-C-39782 |
+| `mira.jpg`, `mira_mate.png` | LRC-1943-B701_P-33044, trabajadora del laboratorio | 1943 | https://images.nasa.gov/details/LRC-1943-B701_P-33044 |
+| `avion.mp4` | GRC-2014-CM-0141, «A Tunnel Through Time», película de archivo, 6:55–6:58 | 2014 | https://images.nasa.gov/details/GRC-2014-CM-0141 |
+| `placa_foco.mp4`, `placa_mano.mp4`, `racks.mp4` | ARC-20190821-AAV3214, tomas de apoyo del centro de supercómputo, 3:15, 2:57 y 1:18 | 2019 | https://images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb |
+| `chip.jpg` | GRC-2015-C-00595, circuito de carburo de silicio | 2015 | https://images.nasa.gov/details/GRC-2015-C-00595 |
+| `oblea.jpg` | NHQ201803280007, manos con una oblea (recorte sin rostro ni logotipo) | 2018 | https://images.nasa.gov/details/NHQ201803280007 |
+| `pasillo.jpg` | GSFC_20171208_Archive_e002027, pasillo de supercómputo | 2017 | https://images.nasa.gov/details/GSFC_20171208_Archive_e002027 |
 
-Notas:
-- Los títulos Prelinger se apoyan en la etiqueta de dominio público del propio archive.org; no se verificó cada película por separado.
-- El conferencista es un orador anónimo de una película de los años 50; sustituye a las personas reales de los reels.
-- Los letreros y la palabra-logo llevan texto genérico propio. No uses marcas ni logotipos reales en este estilo.
-- Texto en pantalla: propio (mini-historia de la IA: la pregunta de 1950 y el verano de 1956).
-
-
-> **Nota del repo público:** `src/conferencista.mp4` no se incluye aquí porque la ficha de "The Grand Design" en archive.org no trae una marca explícita de dominio público. Bájalo de la URL de arriba con el mismo recorte (o cámbialo por un clip con marca PD explícita) y ponlo en `src/` antes de correr `build_edl.py`.
+- **Datos en pantalla**: «computadora» como puesto y «unas 35 mujeres en una sola oficina» salen de la ficha GRC-1957-C-43712
+  («approximately 35 women with advanced mathematical skills»). Si cambias el tema, cambia también el dato y su fuente.
+- **Personas**: varias fichas traen nombres. El video no nombra a nadie ni pone palabras en su boca; haz lo mismo.
+- **Mates** (`*_mate.png`): hechos con `kit/mate_foto.py` (MediaPipe + GrabCut + filtro guiado).
+- **Por código**: televisor, hoja con resaltado, letrero de ladrillo, etiquetas y palabra-logo (`kit/fx/da_archivo_tipografico.py`).
+- **Fuentes**: Inter, Instrument Serif, Playfair Display, PT Serif, Montserrat y Liberation Serif, todas con licencia SIL OFL 1.1 en `kit/fonts`.
+- La NASA pide no usar su logotipo ni sugerir que respalda tu pieza.

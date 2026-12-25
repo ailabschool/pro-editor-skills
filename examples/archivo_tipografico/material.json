@@ -1,11 +1,4 @@
 {
- "aviso": "«The Grand Design» (Prelinger) no trae marca explícita de dominio público en su ficha: úsalo para probar; antes de publicar cámbialo por un clip tuyo o con licencia clara.",
- "archivos": [
-  {
-   "a": "src/conferencista.mp4",
-   "item": "200768_The_Grand_Design_R2",
-   "ini": "04:04",
-   "dur": 18
-  }
- ]
+ "aviso": "El material de este ejemplo ya viene completo en src/; no hay nada que bajar. Créditos en CREDITS.md.",
+ "archivos": []
 }

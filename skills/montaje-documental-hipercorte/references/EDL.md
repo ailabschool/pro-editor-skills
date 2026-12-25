@@ -73,9 +73,9 @@ Look propio: `{"stops":[[0,"#000"],[0.5,"#296b6a"],[1,"#b1afa0"]],"mix":1,"gamma
 `new` abre frase (borra la anterior en el mismo cuadro). `grow` hace crecer la frase entera. `big`, `x`, `y` por frase.
 Si la frase completa (con su `grow`) pasa de `caption_style.max_w` (0.9 del ancho; en 9:16 usa 0.86) se parte en renglones centrados y cada palabra aparece en su lugar final; una palabra sola que no cabe se reduce. `"wrap": false` en `caption_style` lo desactiva. Pasa sobre todo en vertical: frases de 2–3 palabras caben en un renglón.
 
-## Escenas de plugin (`scripts/kit/fx/*.py`)
+## Escenas de plugin (`kit/fx/*.py`)
 
-Cada archivo de `scripts/kit/fx/` (los que empiezan con `_` no se cargan) puede registrar:
+Cada archivo de `kit/fx/` (los que empiezan con `_` no se cargan) puede registrar:
 
 | Registro | Firma | Cómo se usa en el EDL |
 |---|---|---|
@@ -86,14 +86,28 @@ Cada archivo de `scripts/kit/fx/` (los que empiezan con `_` no se cargan) puede 
 
 El cargador inyecta `PE` (este módulo) con los helpers: `grade`, `text_rgba`, `blit`, `zoom_blur`, `rot_blur`, `dir_blur`, `tilt_dof`, `quad`, `warp`, `EASE`, `font`, `hex2bgr`…
 Toda escena debe componer en 16:9 y en 9:16. Helpers de formato: `PE.fmt(W, H)` → `"h"` (W/H ≥ 1.2), `"v"` (≤ 0.85) o `"c"`; `PE.corto(W, H)` (lado corto: mide ahí el texto); `PE.area_segura(W, H)` → `(x0, y0, x1, y1)` en fracción (en vertical deja libre la interfaz de la app); `PE.fit_w(rgba, maxw, maxh=None)` reduce un texto o tarjeta que no cabe; `PE.grid_fmt(cols, rows, W, H)` voltea una retícula en vertical; `PE.FORMATOS`. Ramifica con `PE.fmt` y deja intacto el camino del formato en que se midió la escena.
-En el plano de una escena no uses claves llamadas `hold` ni `step` para tus parámetros. Plantilla: `scripts/kit/fx/_ejemplo.py`.
-Catálogo de escenas existentes: `references/catalogo-escenas.md`.
+En el plano de una escena no uses claves llamadas `hold` ni `step` para tus parámetros. Plantilla: `kit/fx/_ejemplo.py`.
+Catálogo de escenas existentes: `skills/escenas-hipercorte-catalogo`.
+
+## Escenas que se llenan con tu material (`fv_foto_viva`, `a_apertura`)
+
+| Pieza | Claves |
+|---|---|
+| escena `foto_viva` | `src`, `prof` (por omisión `<foto>_prof.jpg`), `s`, `x`, `y`, `mov`, `amp`, `ease`, `flujo` {`dir`, `amp`, `vel`, `desde`, `hasta`, `zona`, `lejos`}, `chispas` {`n`, `color`, `sube`, `viento`}, `respira`, `foco` + `desenfoque` |
+| escena `rastreo_puntos` | `src`, `in`, `cam`, `n`, `llena`, `etiquetas` (número o lista), `look_toma`, `fondo`, `color`, `acento` |
+| escena `panal` | `src`, `luz`, `reticula`, `color`, `chispas` |
+| escena `ocular_propio` | `discos` [{`src`, `in`, `c`, `r`, `look`}], `diam`, `giro`, `cada` |
+| escena `tarjetas_tunel` | `srcs` [{`src`, `in`, `look`, `foco`, `zoom`}], `empuja`, `llega`, `colores` |
+| escenas `ap_tarjeta`, `ap_zambullida` con `src` | `foco`, `zoom`, `dentro`, `detras`, `campo`, `titulo`, `titulo_escala`, `corre`, `desde` · `punto`, `giro` |
+| escena `muro_tarjetas` con `srcs` | lista de rutas o de [ruta, segundo, look] |
+| gfx `contador_relieve` | `de`, `a`, `cuadros`, `persp`, `sufijo`, `sufijo_en`, `alto`, `x`, `y`, `formato` |
+| post `termico` | `sube`, `base`, `mezcla` |
 
 ## Opciones añadidas tras la prueba de paridad
 
 | Opción | Dónde | Qué hace |
 |---|---|---|
-| `"weight": "Inter-Medium"` | `caption_style`, `title` | Inter (OFL, `scripts/kit/fonts/Inter-var.ttf`), la más cercana al subtítulo del original. También acepta la ruta a cualquier `.ttf`. Subtítulo del original: `{"size": 0.064, "weight": "Inter-Medium", "color": "#ffffff", "tracking": -0.02, "shadow": 0}` |
+| `"weight": "Inter-Medium"` | `caption_style`, `title` | Inter (OFL, `kit/fonts/Inter-var.ttf`), la más cercana al subtítulo del original. También acepta la ruta a cualquier `.ttf`. Subtítulo del original: `{"size": 0.064, "weight": "Inter-Medium", "color": "#ffffff", "tracking": -0.02, "shadow": 0}` |
 | `finish.contrast`, `finish.pivot`, `finish.saturation` | `finish` | Contraste alrededor del gris medio y saturación. HyperFrames midió que faltaban: usa `contrast` 1.2, `saturation` 1.12 como punto de partida |
 | `"finish": {...}` en un plano | plano | Acabado propio de ese plano (al unir tramos con acabados distintos) |
 | `"over_finish": true` | gráfico | Se dibuja después del acabado: llega a blanco puro (títulos grandes, logotipos) |
@@ -102,3 +116,20 @@ Catálogo de escenas existentes: `references/catalogo-escenas.md`.
 | `tin.slide` + `window` | plano | Ahora se desliza la ventana completa, no la imagen dentro de ella |
 | `"skip": N` | plano | Salta los primeros N cuadros del plano (al empalmar tramos que comparten un cuadro) |
 | `PROEDIT_MEDIA` | variable de entorno | Carpeta del material en tu máquina; reescribe las rutas `/home/claude/demo/src/...` de los ejemplos |
+
+## Bloques (`kit/bloques.py` y `kit/fx/bl_bloques.py`)
+Un `montaje.json` (lista de bloques) se convierte en EDL con `python3 kit/bloques.py montaje.json --formato 16:9|9:16|1:1|4:5`. También puedes escribir las piezas a mano en un EDL:
+
+| Escena | Claves |
+|---|---|
+| `bl_dato` | `valor`, `desde`, `decimales`, `prefijo`, `sufijo`, `texto`, `etiqueta`, `fuente`, `grafica` (`barra`, `anillo`, `puntos`), `de` |
+| `bl_comparacion` | `a`, `b` {`valor`, `prefijo`, `sufijo`, `texto`}, `cuando`, `modo` (`mitades`, `barras`), `titulo` |
+| `bl_barras` · `bl_linea` | `titulo`, `items` [{`texto`, `valor`, `sufijo`, `clave`}] · `hitos` [{`cuando`, `texto`}] |
+| `bl_cita` · `bl_pregunta` | `texto`, `autor`, `cargo`, `retrato` · `texto`, `respuesta`, `cuando` |
+| `bl_lista` · `bl_definicion` · `bl_capitulo` | `titulo`, `puntos` · `palabra`, `clase`, `texto`, `nota` · `numero`, `de`, `titulo`, `etiqueta` |
+| `bl_tarjeta` · `bl_cierre` | `imagen`, `titulo`, `pie`, `lado` · `texto`, `marca`, `cuenta`, `logo` |
+| `bl_puente` | `texto`, `forma` (`barras`, `circulo`, `rasgado`, `tinta`, `ventanas`, `disolver`), `color`; con `"clean": true` |
+| `bl_anidado` | `edl`, `de`, `a`, `velocidad`: el EDL de otra skill como un solo plano; con `"clean": true` |
+| `gfx` `bl_rotulo` · `bl_ficha` | `nombre`, `cargo`, `lado` · `valor`, `sufijo`, `texto`, `esquina` |
+
+Todas piden `"piel"` (nombre en `kit/pieles.json`, o `{"como": "...", "acento": "#..."}`); o pon `"piel_edl"` una vez arriba en el EDL. Aceptan `"toma"` (tu video de fondo), `"golpes"` (cuadros de entrada) y `"acabado": true` con `"clean": true` para usar el acabado de la piel. En los textos, `*palabra*` es énfasis y `|` salto de renglón.

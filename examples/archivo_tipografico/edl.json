@@ -3,9 +3,9 @@
  "h": 1080,
  "fps": 30,
  "finish": {
-  "vignette": 0.42,
+  "vignette": 0.32,
   "grain": 0.045,
-  "bloom": 0.3,
+  "bloom": 0.36,
   "soft": 1.0,
   "ca": 0.0028,
   "cap": 1.0
@@ -13,43 +13,92 @@
  "shots": [
   {
    "scene": "da_plano",
-   "src": "src/sage_0640.mp4",
+   "src": "src/placa_foco.mp4",
+   "dur": 14,
+   "look": "none",
+   "virado": "oro",
+   "zoom": [
+    1.12,
+    1.2
+   ],
+   "alto_contraste": 1.35,
+   "luz": {
+    "x": [
+     0.1,
+     0.9
+    ],
+    "fuerza": 0.3,
+    "color": "#ffeccb"
+   }
+  },
+  {
+   "scene": "da_plano",
+   "src": "src/chip.jpg",
    "dur": 12,
    "look": "none",
    "virado": "oro",
    "zoom": [
-    1.25,
-    1.3
+    1.0,
+    1.1
    ],
-   "barrido": [
+   "alto_contraste": 1.45,
+   "pivote": 150,
+   "desenfoque": [
     [
      0,
-     0
+     9
     ],
     [
-     8,
+     6,
      0
-    ],
-    [
-     11,
-     160
     ]
-   ]
+   ],
+   "luz": {
+    "x": [
+     0,
+     0.9
+    ],
+    "fuerza": 0.3,
+    "color": "#ffeccb"
+   }
   },
   {
    "scene": "da_plano",
-   "src": "src/sage_0330.mp4",
-   "dur": 15,
+   "src": "src/oblea.jpg",
+   "dur": 12,
+   "look": "none",
+   "virado": "color",
+   "sat": 1.15,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "x": 0,
+   "alto_contraste": 1.25,
+   "luz": {
+    "x": [
+     0.3,
+     0.8
+    ],
+    "fuerza": 0.4,
+    "color": "#ffeccb"
+   }
+  },
+  {
+   "scene": "da_plano",
+   "src": "src/placa_mano.mp4",
+   "dur": 16,
    "look": "none",
    "virado": "oro",
    "zoom": [
     1.1,
     1.16
    ],
+   "alto_contraste": 1.25,
    "barrido": [
     [
      0,
-     110
+     90
     ],
     [
      3,
@@ -59,348 +108,414 @@
   },
   {
    "scene": "da_plano",
-   "src": "src/sage_radar.mp4",
-   "dur": 14,
+   "src": "src/racks.mp4",
+   "dur": 9,
    "look": "none",
-   "virado": "color",
-   "sat": 0.9,
-   "zoom": [
-    1.15,
-    1.3
-   ],
-   "destello": [
-    4,
-    7
-   ],
-   "in": 1
-  },
-  {
-   "scene": "da_plano",
-   "src": "src/sage_0150.mp4",
-   "dur": 15,
-   "look": "none",
-   "virado": "color",
-   "sat": 0.75,
-   "zoom": [
-    1.3,
-    1.36
-   ],
-   "desenfoque": 1.6
-  },
-  {
-   "scene": "da_plano",
-   "src": "src/sage_0520.mp4",
-   "dur": 16,
-   "look": "none",
-   "virado": "color",
-   "sat": 0.8,
+   "virado": "oro",
    "zoom": [
     1.2,
     1.26
    ],
-   "desenfoque": 1.2
-  },
-  {
-   "scene": "da_plano",
-   "src": "src/manos_cheque.mp4",
-   "dur": 23,
-   "look": "none",
-   "virado": "bn",
-   "zoom": [
-    1.5,
-    1.56
-   ],
-   "desenfoque": 1.4
+   "alto_contraste": 1.3,
+   "barrido": [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     8,
+     170
+    ]
+   ]
   },
   {
    "scene": "da_recorte",
-   "src": "src/conferencista.mp4",
-   "in": 2,
-   "dur": 69,
+   "src": "src/heroina.jpg",
+   "mate": "src/heroina_mate.png",
+   "dur": 80,
    "look": "none",
    "fondo": "rojo",
-   "virado": "sujeto_rojo",
-   "grano_sujeto": 0.22,
+   "finish": {
+    "vignette": 0.16,
+    "grain": 0.045,
+    "bloom": 0.36,
+    "soft": 1.0,
+    "ca": 0.0028,
+    "cap": 1.0
+   },
+   "virado": [
+    [
+     0,
+     "#1c0304"
+    ],
+    [
+     0.3,
+     "#74100a"
+    ],
+    [
+     0.62,
+     "#f2531f"
+    ],
+    [
+     1,
+     "#ffd2a4"
+    ]
+   ],
+   "contraste": 1.45,
+   "pivote": 105,
+   "grano_sujeto": 0.2,
+   "alto_v": 0.62,
    "alto": [
     [
      0,
-     1.0
+     1.05
     ],
     [
-     34,
-     1.0
+     18,
+     1.08
     ],
     [
-     37,
-     1.55
+     22,
+     1.62
     ],
     [
-     68,
-     1.6
+     79,
+     1.7
     ]
    ],
    "cx": [
     [
      0,
-     0.455
+     0.53
     ],
     [
-     34,
-     0.455
+     18,
+     0.53
     ],
     [
-     37,
-     0.43
+     22,
+     0.525
     ]
    ],
    "cy": [
     [
      0,
-     1.5
+     1.6
     ],
     [
      4,
-     1.0
+     1.05
     ],
     [
      10,
-     0.57
+     0.68
     ],
     [
-     34,
-     0.55
+     18,
+     0.66
     ],
     [
-     37,
-     0.72
+     22,
+     0.93
+    ],
+    [
+     79,
+     0.935
     ]
    ],
    "desenfoque": [
     [
-     33,
+     17,
      0
     ],
     [
-     35,
-     16
+     20,
+     14
     ],
     [
-     40,
+     25,
      0
+    ]
+   ],
+   "giro": [
+    [
+     22,
+     -0.6
+    ],
+    [
+     79,
+     0.8
     ]
    ],
    "textos": [
     {
-     "t": "pregunta",
-     "e": "serif_titulo",
-     "size": 0.33,
-     "x": 0.5,
-     "y": 0.2,
-     "start": 37,
+     "t": "una",
+     "e": "romana",
+     "size": 0.26,
+     "x": 0.17,
+     "y": 0.13,
+     "start": 21,
      "ent": "desenfoque",
      "detras": true,
-     "brillo": 0.7
+     "brillo": 0.8
     },
     {
-     "t": "loca",
-     "e": "serif_titulo",
-     "size": 0.5,
+     "t": "persona",
+     "e": "romana",
+     "size": 0.62,
      "x": 0.5,
-     "y": 0.66,
-     "start": 50,
+     "y": 0.36,
+     "start": 31,
      "ent": "desenfoque",
      "detras": true,
-     "brillo": 0.7
+     "brillo": 0.8
     }
    ]
-  },
-  {
-   "scene": "da_plano",
-   "src": "src/oficina.mp4",
-   "dur": 21,
-   "look": "none",
-   "virado": "bn",
-   "zoom": [
-    1.0,
-    1.03
-   ],
-   "alto_contraste": 1.2
-  },
-  {
-   "scene": "da_plano",
-   "src": "src/oficina.mp4",
-   "dur": 26,
-   "look": "none",
-   "virado": [
-    [
-     3,
-     "bn"
-    ],
-    [
-     22,
-     "rojo"
-    ]
-   ],
-   "zoom": [
-    2.3,
-    2.36
-   ],
-   "x": -0.5,
-   "y": 0.12,
-   "in": 3
-  },
-  {
-   "scene": "da_plano",
-   "src": "src/sage_0330.mp4",
-   "dur": 27,
-   "look": "none",
-   "virado": "rojo",
-   "zoom": [
-    1.0,
-    1.05
-   ],
-   "in": 1.5
   },
   {
    "src": "black",
    "color": "#f6e7db",
    "look": "none",
    "clean": true,
-   "dur": 5
+   "dur": 3
   },
   {
    "scene": "da_plano",
-   "src": "src/exterior_lago.mp4",
-   "dur": 44,
+   "src": "src/regla.jpg",
+   "dur": 27,
    "look": "none",
-   "virado": "color",
-   "sat": 0.7,
+   "mate": "src/regla_mate.png",
+   "virado": "bn",
+   "alto_contraste": 1.55,
+   "pivote": 118,
    "zoom": [
     1.0,
-    1.03
+    1.05
    ],
-   "desenfoque": 1.0
+   "x": -0.02,
+   "y": 0.08,
+   "paralaje": [
+    0,
+    0.07
+   ],
+   "fondo_borroso": 1.5
   },
   {
    "scene": "da_plano",
-   "src": "src/multitud.mp4",
-   "dur": 67,
+   "src": "src/microscopio.jpg",
+   "dur": 20,
    "look": "none",
-   "virado": "bn",
-   "alto_contraste": 1.7,
-   "zoom": [
-    1.15,
-    1.2
-   ],
-   "desenfoque": 1.6
-  },
-  {
-   "scene": "da_plano",
-   "src": "src/exterior_edificio.mp4",
-   "dur": 38,
-   "look": "none",
-   "virado": "bn",
+   "virado": "oro",
    "alto_contraste": 1.3,
    "zoom": [
-    1.0,
-    1.04
+    1.22,
+    1.3
    ],
-   "desenfoque": 1.0
+   "x": 0.0,
+   "y": 0.09,
+   "luz": {
+    "x": [
+     1.1,
+     0.1
+    ],
+    "fuerza": 0.3,
+    "color": "#ffeccb"
+   }
   },
   {
-   "scene": "da_letrero",
-   "dur": 52,
+   "scene": "da_plano",
+   "src": "src/manometro.jpg",
+   "dur": 22,
    "look": "none",
-   "lineas": [
-    "CÓMPUTO",
-    "LABORATORIO"
+   "virado": "menta",
+   "alto_contraste": 1.35,
+   "zoom": [
+    1.0,
+    1.06
    ],
-   "sub": "PROYECTO DE VERANO · INVESTIGACIÓN",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "scene": "da_plano",
+   "src": "src/consola.jpg",
+   "dur": 24,
+   "look": "none",
+   "virado": [
+    [
+     4,
+     "bn"
+    ],
+    [
+     18,
+     "rojo"
+    ]
+   ],
+   "alto_contraste": 1.5,
+   "pivote": 110,
+   "zoom": [
+    1.05,
+    1.12
+   ],
+   "x": 0,
+   "y": -0.06
+  },
+  {
+   "scene": "da_plano",
+   "src": "src/avion.mp4",
+   "dur": 24,
+   "look": "none",
+   "virado": "rojo",
+   "alto_contraste": 1.5,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "x": 0
+  },
+  {
+   "src": "black",
+   "color": "#f6e7db",
+   "look": "none",
+   "clean": true,
+   "dur": 3
+  },
+  {
+   "scene": "da_plano",
+   "src": "src/oficina.jpg",
+   "dur": 62,
+   "look": "none",
+   "virado": "gris_lavado",
+   "alto_contraste": 1.35,
+   "zoom": [
+    1.0,
+    1.09
+   ],
+   "x": 0,
+   "y": -0.05,
+   "desenfoque": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     0.8
+    ]
+   ]
+  },
+  {
+   "scene": "da_plano",
+   "src": "src/grupo.jpg",
+   "dur": 74,
+   "look": "none",
+   "mate": "src/grupo_mate.png",
+   "virado": "bn",
+   "alto_contraste": 1.6,
+   "pivote": 128,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "x": 0,
+   "y": 0.135,
+   "paralaje": [
+    0,
+    0.045
+   ],
+   "fondo_borroso": 2.2,
+   "textos": [
+    {
+     "t": "y a todas",
+     "e": "sans",
+     "size": 0.055,
+     "x": 0.29,
+     "y": 0.065,
+     "start": 4,
+     "end": 14
+    },
+    {
+     "t": "y a todas",
+     "e": "sans",
+     "size": 0.055,
+     "x": 0.29,
+     "y": 0.065,
+     "start": 14
+    },
+    {
+     "t": "les decían",
+     "e": "sans_cursiva",
+     "size": 0.07,
+     "x": 0.29,
+     "y": 0.135,
+     "start": 14
+    },
+    {
+     "t": "computadoras",
+     "e": "roja_gigante",
+     "size": 0.275,
+     "x": 0.5,
+     "y": 0.31,
+     "start": 26,
+     "ent": "fundido",
+     "detras": true,
+     "brillo": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "da_plano",
+   "src": "src/gabinetes.jpg",
+   "dur": 20,
+   "look": "none",
+   "virado": "frio",
+   "alto_contraste": 1.3,
+   "zoom": [
+    1.05,
+    1.12
+   ],
+   "x": 0,
+   "y": -0.04
+  },
+  {
+   "scene": "da_plano",
+   "src": "src/consola_1955.jpg",
+   "dur": 24,
+   "look": "none",
+   "virado": "sepia",
+   "alto_contraste": 1.25,
    "zoom": [
     1.0,
     1.07
-   ]
+   ],
+   "x": 0,
+   "y": -0.06
   },
   {
-   "scene": "da_recorte",
-   "src": "src/conferencista.mp4",
-   "in": 9,
-   "dur": 66,
+   "scene": "da_plano",
+   "src": "src/racks.mp4",
+   "dur": 26,
    "look": "none",
-   "fondo": "crema",
-   "virado": "bn",
-   "finish": {
-    "vignette": 0.42,
-    "grain": 0.045,
-    "bloom": 0,
-    "soft": 1.0,
-    "ca": 0.0028,
-    "cap": 1.0
-   },
-   "alto": [
-    1.12,
-    1.15
+   "virado": [
+    [
+     2,
+     "color"
+    ],
+    [
+     18,
+     "rojo"
+    ]
    ],
-   "cx": 0.47,
-   "cy": 0.6,
-   "negro": "#1b1718",
-   "textos": [
-    {
-     "t": "todo eso",
-     "e": "serif",
-     "size": 0.034,
-     "x": 0.205,
-     "y": 0.42,
-     "color": "#a07e78",
-     "brillo": 0
-    },
-    {
-     "t": "viene",
-     "e": "serif_cursiva",
-     "size": 0.17,
-     "x": 0.275,
-     "y": 0.5,
-     "start": 5,
-     "ent": "desenfoque",
-     "detras": true,
-     "color": "#75606a",
-     "brillo": 0
-    },
-    {
-     "t": "de una",
-     "e": "serif",
-     "size": 0.034,
-     "x": 0.47,
-     "y": 0.565,
-     "start": 18,
-     "color": "#5a4a50",
-     "brillo": 0
-    },
-    {
-     "t": "sola",
-     "e": "serif_cursiva",
-     "size": 0.17,
-     "x": 0.625,
-     "y": 0.5,
-     "start": 23,
-     "ent": "desenfoque",
-     "detras": true,
-     "color": "#75606a",
-     "brillo": 0
-    },
-    {
-     "t": "idea",
-     "e": "serif_cursiva",
-     "size": 0.17,
-     "x": 0.765,
-     "y": 0.5,
-     "start": 30,
-     "ent": "desenfoque",
-     "detras": true,
-     "color": "#75606a",
-     "brillo": 0
-    }
-   ]
+   "alto_contraste": 1.2,
+   "zoom": [
+    1.1,
+    1.16
+   ],
+   "in": 1.2
   },
   {
    "src": "black",
@@ -410,310 +525,376 @@
    "dur": 2
   },
   {
-   "scene": "da_plano",
-   "src": "src/oficina.mp4",
-   "dur": 38,
+   "scene": "da_recorte",
+   "src": "src/mira.jpg",
+   "mate": "src/mira_mate.png",
+   "dur": 62,
    "look": "none",
-   "virado": "gris_lavado",
-   "zoom": [
-    2.2,
-    2.25
+   "fondo": "crema",
+   "virado": "bn",
+   "contraste": 1.2,
+   "finish": {
+    "vignette": 0.08,
+    "grain": 0.045,
+    "bloom": 0,
+    "soft": 1.0,
+    "ca": 0.0028,
+    "cap": 1.0
+   },
+   "alto": [
+    1.62,
+    1.68
    ],
-   "x": 0.42,
-   "y": 0.1,
-   "desenfoque": 1.3,
-   "in": 5
-  }
- ],
- "captions": [],
- "gfx": [
-  {
-   "type": "da_palabras",
-   "start": 0,
-   "dur": 550,
-   "items": [
+   "cx": [
+    0.65,
+    0.645
+   ],
+   "cy": 0.76,
+   "negro": "#1b1718",
+   "textos": [
     {
-     "f": 0,
-     "t": "Toda",
-     "e": "sans_negra",
-     "size": 0.135
-    },
-    {
-     "f": 9,
-     "t": "la IA",
-     "e": "sans",
-     "size": 0.1
-    },
-    {
-     "f": 22,
-     "t": "de hoy",
-     "e": "sans",
-     "size": 0.06
-    },
-    {
-     "f": 29,
-     "t": "nació",
-     "e": "roja",
-     "size": 0.062
-    },
-    {
-     "f": 40,
-     "t": "nació aquí",
-     "e": "roja",
-     "size": 0.062
-    },
-    {
-     "f": 52,
-     "t": "en",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 56,
-     "partes": [
-      {
-       "t": "en",
-       "e": "sans",
-       "size": 0.034,
-       "dx": -0.022,
-       "dy": -0.036
-      },
-      {
-       "t": "papel",
-       "e": "serif",
-       "size": 0.105
-      }
-     ]
-    },
-    {
-     "f": 72,
-     "t": "existe",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 85,
-     "t": "porque",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 95,
-     "t": "un",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 102,
-     "t": "tipo",
-     "e": "sans_cursiva",
-     "size": 0.058,
-     "brillo": 0.9
-    },
-    {
-     "f": 117,
-     "t": "hizo",
-     "e": "sans",
-     "size": 0.038,
-     "x": 0.135
-    },
-    {
-     "f": 122,
-     "t": "una",
-     "e": "sans",
-     "size": 0.038,
-     "mas": true
-    },
-    {
-     "f": 127,
-     "t": "sola",
-     "e": "sans",
-     "size": 0.038,
-     "x": 0.775,
-     "mas": true
-    },
-    {
-     "f": 130,
-     "fin": true
-    },
-    {
-     "f": 164,
-     "t": "si",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 167,
-     "t": "las",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 170,
-     "t": "máquinas",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 185,
-     "t": "piensan",
-     "e": "sans_cursiva",
-     "size": 0.058,
-     "brillo": 0.9
-    },
-    {
-     "f": 195,
-     "t": "nadie",
-     "e": "serif",
-     "size": 0.1
-    },
-    {
-     "f": 205,
-     "t": "sabía",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 211,
-     "t": "la",
-     "e": "sans_cursiva",
-     "size": 0.058,
-     "brillo": 0.9
-    },
-    {
-     "f": 218,
-     "t": "respuesta",
-     "e": "sans_cursiva",
-     "size": 0.058,
-     "brillo": 0.9
-    },
-    {
-     "f": 238,
-     "fin": true
-    },
-    {
-     "f": 287,
-     "t": "diez",
-     "e": "roja",
-     "size": 0.062
-    },
-    {
-     "f": 292,
-     "t": "de los",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 301,
-     "t": "mejores",
-     "e": "roja",
-     "size": 0.062
-    },
-    {
-     "f": 310,
-     "t": "científicos",
-     "e": "roja",
-     "size": 0.062
-    },
-    {
-     "f": 325,
-     "t": "pasaron",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 332,
-     "t": "un",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 337,
-     "t": "verano",
-     "e": "sans_cursiva",
-     "size": 0.058,
-     "brillo": 0.9
-    },
-    {
-     "f": 354,
-     "t": "y",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 357,
-     "t": "fundaron",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 367,
-     "t": "un",
-     "e": "sans",
-     "size": 0.038
-    },
-    {
-     "f": 370,
-     "t": "nuevo",
-     "e": "sans_cursiva",
-     "size": 0.058,
-     "brillo": 0.9
-    },
-    {
-     "f": 375,
-     "t": "campo",
-     "e": "sans_cursiva",
-     "size": 0.058,
-     "brillo": 0.9
-    },
-    {
-     "f": 392,
-     "fin": true
-    },
-    {
-     "f": 512,
-     "t": "que",
-     "e": "roja_fina",
-     "size": 0.034,
-     "x": 0.262,
-     "y": 0.515,
+     "t": "el nombre",
+     "e": "romana",
+     "size": 0.06,
+     "x": 0.125,
+     "y": 0.33,
+     "color": "#8d6a62",
      "brillo": 0
     },
     {
-     "f": 517,
-     "t": "que nadie",
-     "e": "roja_fina",
-     "size": 0.034,
-     "x": 0.262,
-     "y": 0.515,
+     "t": "cambió",
+     "e": "serif_cursiva",
+     "size": 0.3,
+     "x": 0.235,
+     "y": 0.47,
+     "start": 6,
+     "ent": "desenfoque",
+     "detras": true,
+     "color": "#5d4650",
      "brillo": 0
     },
     {
-     "f": 534,
-     "t": "entendía",
-     "e": "serif_roja",
-     "size": 0.095,
-     "x": 0.385,
-     "y": 0.512,
-     "mas": true,
-     "ent": "fundido",
+     "t": "de",
+     "e": "romana",
+     "size": 0.06,
+     "x": 0.66,
+     "y": 0.33,
+     "start": 20,
+     "color": "#8d6a62",
+     "brillo": 0
+    },
+    {
+     "t": "dueño",
+     "e": "serif_cursiva",
+     "size": 0.3,
+     "x": 0.79,
+     "y": 0.47,
+     "start": 25,
+     "ent": "desenfoque",
+     "detras": true,
+     "color": "#e2170f",
      "brillo": 0
     }
    ]
   },
   {
+   "scene": "da_plano",
+   "src": "src/pasillo.jpg",
+   "dur": 48,
+   "look": "none",
+   "virado": "color",
+   "sat": 1.2,
+   "zoom": [
+    1.0,
+    1.25
+   ],
+   "y": [
+    -0.35,
+    -0.42
+   ],
+   "alto_contraste": 1.7,
+   "pivote": 8
+  }
+ ],
+ "captions": [],
+ "gfx": [
+  {
    "type": "da_numero",
-   "start": 255,
-   "dur": 32,
-   "text": "1956",
-   "inicial": 2,
+   "start": 270,
+   "dur": 58,
+   "text": "35",
+   "inicial": 1,
    "pasos": [
     0,
-    12,
-    17
+    9
    ],
-   "size": 0.215,
-   "y": 0.5
+   "e": "romana",
+   "size": 0.62,
+   "y": 0.43,
+   "brillo": 0.7
+  },
+  {
+   "type": "da_palabras",
+   "start": 0,
+   "dur": 584,
+   "items": [
+    {
+     "f": 0,
+     "t": "Computadora",
+     "e": "sans_negra",
+     "size": 0.17
+    },
+    {
+     "f": 14,
+     "t": "no era",
+     "e": "sans",
+     "size": 0.11
+    },
+    {
+     "f": 26,
+     "partes": [
+      {
+       "t": "una",
+       "e": "sans",
+       "size": 0.056,
+       "dx": -0.03,
+       "dy": -0.086
+      },
+      {
+       "t": "máquina",
+       "e": "romana",
+       "size": 0.2
+      }
+     ]
+    },
+    {
+     "f": 63,
+     "t": "Era",
+     "e": "sans",
+     "size": 0.062,
+     "y": 0.5
+    },
+    {
+     "f": 72,
+     "t": "Era",
+     "e": "sans_cursiva",
+     "size": 0.1,
+     "brillo": 0.9,
+     "y": 0.3
+    },
+    {
+     "f": 83,
+     "fin": true
+    },
+    {
+     "f": 148,
+     "t": "calculaba",
+     "e": "sans_cursiva",
+     "size": 0.1,
+     "brillo": 0.9,
+     "y": 0.78
+    },
+    {
+     "f": 161,
+     "t": "a mano",
+     "e": "romana",
+     "size": 0.17,
+     "y": 0.78
+    },
+    {
+     "f": 173,
+     "t": "punto",
+     "e": "sans",
+     "size": 0.062
+    },
+    {
+     "f": 182,
+     "t": "por punto",
+     "e": "sans_cursiva",
+     "size": 0.1,
+     "brillo": 0.9
+    },
+    {
+     "f": 193,
+     "partes": [
+      {
+       "t": "la",
+       "e": "sans",
+       "size": 0.056,
+       "dx": -0.03,
+       "dy": -0.0688
+      },
+      {
+       "t": "presión",
+       "e": "romana",
+       "size": 0.16
+      }
+     ]
+    },
+    {
+     "f": 206,
+     "t": "del aire",
+     "e": "sans_cursiva",
+     "size": 0.1,
+     "brillo": 0.9
+    },
+    {
+     "f": 215,
+     "t": "en cada",
+     "e": "sans",
+     "size": 0.062,
+     "x": 0.58,
+     "y": 0.5
+    },
+    {
+     "f": 224,
+     "t": "prueba",
+     "e": "sans_cursiva",
+     "size": 0.1,
+     "brillo": 0.9,
+     "x": 0.58,
+     "y": 0.5
+    },
+    {
+     "f": 239,
+     "partes": [
+      {
+       "t": "de",
+       "e": "sans",
+       "size": 0.056,
+       "dx": -0.03,
+       "dy": -0.0774
+      },
+      {
+       "t": "vuelo",
+       "e": "romana",
+       "size": 0.18
+      }
+     ]
+    },
+    {
+     "f": 263,
+     "fin": true
+    },
+    {
+     "f": 290,
+     "t": "mujeres",
+     "e": "roja",
+     "size": 0.1,
+     "y": 0.735
+    },
+    {
+     "f": 304,
+     "t": "en una sola",
+     "e": "sans",
+     "size": 0.062,
+     "y": 0.735
+    },
+    {
+     "f": 314,
+     "t": "oficina",
+     "e": "romana",
+     "size": 0.15,
+     "y": 0.735
+    },
+    {
+     "f": 328,
+     "fin": true
+    },
+    {
+     "f": 404,
+     "t": "Luego",
+     "e": "sans",
+     "size": 0.062
+    },
+    {
+     "f": 412,
+     "t": "llegó",
+     "e": "sans_cursiva",
+     "size": 0.1,
+     "brillo": 0.9
+    },
+    {
+     "f": 423,
+     "partes": [
+      {
+       "t": "la",
+       "e": "sans",
+       "size": 0.056,
+       "dx": -0.03,
+       "dy": -0.0774
+      },
+      {
+       "t": "máquina",
+       "e": "romana",
+       "size": 0.18
+      }
+     ]
+    },
+    {
+     "f": 447,
+     "t": "y se quedó",
+     "e": "sans",
+     "size": 0.062
+    },
+    {
+     "f": 458,
+     "partes": [
+      {
+       "t": "con su",
+       "e": "sans",
+       "size": 0.056,
+       "dx": -0.03,
+       "dy": -0.0774
+      },
+      {
+       "t": "nombre",
+       "e": "romana",
+       "size": 0.18
+      }
+     ]
+    },
+    {
+     "f": 472,
+     "fin": true
+    },
+    {
+     "f": 539,
+     "t": "El criterio",
+     "e": "sans_cursiva",
+     "size": 0.1,
+     "brillo": 0.9
+    },
+    {
+     "f": 551,
+     "t": "sigue siendo",
+     "e": "sans",
+     "size": 0.062
+    },
+    {
+     "f": 560,
+     "t": "tuyo",
+     "e": "romana",
+     "size": 0.56,
+     "y": 0.44,
+     "ent": "desenfoque",
+     "brillo": 0.9
+    }
+   ]
+  },
+  {
+   "type": "da_palabras",
+   "start": 270,
+   "dur": 58,
+   "items": [
+    {
+     "f": 0,
+     "t": "unas",
+     "e": "sans",
+     "size": 0.062,
+     "y": 0.16
+    }
+   ]
   }
  ]
 }

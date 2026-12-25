@@ -7,6 +7,17 @@
 
 ## Lo nuevo
 
+### Rehechas desde cero
+
+Ocho skills con ejemplo nuevo: material moderno, mejor composición y escenas que antes no existían.
+
+<table>
+<tr><td align="center" valign="top" width="50%"><a href="skills/montaje-documental-hipercorte"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/montaje-documental-hipercorte-formatos.webp" width="420" alt="montaje-documental-hipercorte"></a><br><b><a href="skills/montaje-documental-hipercorte">montaje-documental-hipercorte</a></b><br><sub>El telescopio que casi no abre, en 24 segundos</sub></td><td align="center" valign="top" width="50%"><a href="skills/kinetic-typography-video-ensayo"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/kinetic-typography-video-ensayo-formatos.webp" width="420" alt="kinetic-typography-video-ensayo"></a><br><b><a href="skills/kinetic-typography-video-ensayo">kinetic-typography-video-ensayo</a></b><br><sub>Dieciséis amaneceres al día</sub></td></tr>
+<tr><td align="center" valign="top" width="50%"><a href="skills/montaje-documental-archivo-tipografico"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/montaje-documental-archivo-tipografico-formatos.webp" width="420" alt="montaje-documental-archivo-tipografico"></a><br><b><a href="skills/montaje-documental-archivo-tipografico">montaje-documental-archivo-tipografico</a></b><br><sub>Cuando «computadora» era una persona</sub></td><td align="center" valign="top" width="50%"><a href="skills/motion-tipografia-retro-editorial"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/motion-tipografia-retro-editorial-formatos.webp" width="420" alt="motion-tipografia-retro-editorial"></a><br><b><a href="skills/motion-tipografia-retro-editorial">motion-tipografia-retro-editorial</a></b><br><sub>El café, de la fruta a la taza</sub></td></tr>
+<tr><td align="center" valign="top" width="50%"><a href="skills/siluetas-tipografia-experimental"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/siluetas-tipografia-experimental-formatos.webp" width="420" alt="siluetas-tipografia-experimental"></a><br><b><a href="skills/siluetas-tipografia-experimental">siluetas-tipografia-experimental</a></b><br><sub>El hierro de tu sangre nació en una estrella</sub></td><td align="center" valign="top" width="50%"><a href="skills/cinematographic-text"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/cinematographic-text-formatos.webp" width="420" alt="cinematographic-text"></a><br><b><a href="skills/cinematographic-text">cinematographic-text</a></b><br><sub>La mayor migración animal, cada noche</sub></td></tr>
+<tr><td align="center" valign="top" width="50%"><a href="skills/montaje-biografia-texto-grande"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/montaje-biografia-texto-grande-formatos.webp" width="420" alt="montaje-biografia-texto-grande"></a><br><b><a href="skills/montaje-biografia-texto-grande">montaje-biografia-texto-grande</a></b><br><sub>De 27 toneladas a tu mano</sub></td><td align="center" valign="top" width="50%"><a href="skills/subtitulado-luminoso"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/subtitulado-luminoso-formatos.webp" width="420" alt="subtitulado-luminoso"></a><br><b><a href="skills/subtitulado-luminoso">subtitulado-luminoso</a></b><br><sub>Podcast con estudio, gráficas y palabra de neón</sub></td></tr>
+</table>
+
 ### Arma videos completos
 
 Une varias skills en un solo video, o toca la edición completa de un documental con tu propio tema.
@@ -237,6 +248,7 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 | `kit/proedit.py` | Motor: lee un EDL en JSON y escribe el MP4. Python + OpenCV + Pillow + ffmpeg. 16:9 y 9:16. |
 | `kit/replica.py` | Rehace completa cualquiera de las 30 réplicas, con sonido, en 16:9, 9:16 o 4:3. |
 | `material/hipercorte/` | 182 clips y fotos libres con etiquetas y origen ([créditos](material/hipercorte/CREDITS.md)): la biblioteca de las réplicas; sirve también para tus videos. |
+| `kit/mate_foto.py` | Recorta personas u objetos de una foto para ponerles texto detrás o moverlos en capas. |
 | `kit/ritmo.py` | Recetas de ritmo que transforman un EDL (ráfaga, parpadeo, contraplano, eco, cierre, frases). |
 | `kit/fx/tg_transiciones.py` | 10 transiciones generales (`tin.type`: `tg_iris`, `tg_fuga`, `tg_quemado`, `tg_rasgado`, `tg_mancha`, `tg_garabatos`, `tg_persiana`, `tg_radial`, `tg_tapa`, `tg_temblor`). |
 | `kit/bloques.py` | Ensamblador de bloques, plantillas por tipo de video y consulta de combinaciones. |

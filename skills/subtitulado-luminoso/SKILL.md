@@ -6,7 +6,7 @@ description: "Úsala para poner por código la capa luminosa de un clip de podca
 # Subtitulado luminoso (capa gráfica de podcast)
 
 Estilo medido cuadro por cuadro en un reel de referencia (clip de podcast, 41.7 s, 1080×1920, 30 fps) y reconstruido
-en 15.4 s con sus tiempos exactos. Solo la capa gráfica: el metraje se sustituye por material de dominio público.
+con sus tiempos en un ejemplo propio de 18 s («Taller abierto»). El estudio del ejemplo se arma por capas con fotos nítidas de licencia libre.
 La idea: el fondo es gris oscuro y desaturado con viñeta fuerte, y **todo lo que importa brilla** encima: el
 subtítulo blanco con halo, una palabra roja neón enorme cuando se dice la idea clave y gráficos blancos/rojos que
 flotan en el tercio superior vacío del plano general.
@@ -34,9 +34,10 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 | Pieza | Dónde |
 |---|---|
 | Motor (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
-| Plugin | `scripts/kit/fx/sl_subtitulado_luminoso.py`: GFX `sl_capa`, SHOTS `sl_plato`, POST `sl_etalon`, `sl_destello` |
+| Plugin | `scripts/kit/fx/sl_subtitulado_luminoso.py`: GFX `sl_capa`, SHOTS `sl_estudio` y `sl_plato`, POST `sl_etalon`, `sl_destello` |
 | Fuentes OFL | `scripts/kit/fonts/` (Inter, Montserrat) y `scripts/kit/fonts/sl/` (Fraunces Italic, IBM Plex Mono) |
-| Ejemplo (reconstrucción 15.4 s) | `scripts/examples/subtitulado_luminoso/build_edl.py` |
+| Ejemplo (18 s, 540 cuadros) | `scripts/examples/subtitulado_luminoso/build_edl.py`; los dos planos del estudio, en `estudio.py` |
+| Armar el estudio con tus fotos | `scripts/examples/subtitulado_luminoso/hacer_estudio.py` |
 | Versión AI Lab School (7 s, 9:16 y 16:9) | `scripts/examples/subtitulado_luminoso/build_edl_ailab.py` |
 | Render con color exacto | `scripts/examples/subtitulado_luminoso/render.py` |
 | Mediciones y paridad | `references/analisis.md`, fichas por técnica en `references/escenas.md` |
@@ -46,7 +47,7 @@ pip install opencv-python numpy pillow          # y ffmpeg en el PATH
 cd <skill>/scripts/examples/subtitulado_luminoso
 python3 build_edl.py                                         # edl.json + palabras.json
 python3 ../../kit/proedit.py edl.json --still 105 prueba.png # un cuadro
-python3 render.py edl.json salida.mp4                        # video (≈50 s en 2 núcleos)
+python3 render.py edl.json salida.mp4                        # video (≈2 min en 2 núcleos)
 python3 build_edl_ailab.py && python3 render.py edl_ailab.json ailab.mp4
 python3 build_edl_ailab.py 169 && python3 render.py edl_ailab_169.json ailab_169.mp4
 ```
@@ -86,11 +87,34 @@ y mete un tinte verde de +3 en los grises, lo que en este estilo casi gris dobla
   nombre empieza en el 5 (10 cuadros).
 
 **Fondo y cámara**
-- Plano general: material pequeño abajo-centro sobre gris oscuro (`sl_plato`), tercio superior libre para gráficos.
+- Plano general: dos personas chicas (0.15 H) ante una mesa larga, casi en silueta, sobre un ciclorama gris con el piso encendido
+  (`sl_estudio`); tercio superior libre para gráficos. Si solo tienes un video, `sl_plato` lo pone chico abajo al centro.
+- Plano medio: una persona de medio cuerpo que llena el cuadro, micrófono en primer término, fondo gris liso y clave baja.
 - Etalonaje (`sl_etalon`, `pre: true`): saturación 0.45, ganancia 0.78, viñeta lateral 0.38, caída a negro de y 0.64 a 0.86.
-- Cada plano general se ALEJA con ease-out (1.38→1.0 en 4.6 s; 1.15→1.0 en 2 s) y los gráficos del mundo se alejan
-  igual (`zoom` de la capa con los mismos números); subtítulo bajo y rótulo quietos.
+- Cada plano general se ALEJA con ease-out (el original, 1.38→1.0 en 4.6 s; el ejemplo, 1.26→1.0) y los gráficos del mundo se
+  alejan con él (`zoom` de la capa, un poco menos: 1.20→1.0); subtítulo bajo y rótulo quietos.
 - Destello cálido en los cortes del plano general: 2 cuadros antes (0.045, 0.37) y 4 después (0.95, 0.90, 0.25, 0.08).
+
+## El estudio: de dónde sale el fondo
+
+La mitad de este estilo es una toma nítida de estudio. Tres caminos, del mejor al más rápido:
+
+1. **Tu grabación**: fondo gris liso a 2–3 m, una luz grande de lado, la persona con ropa oscura. Va directo como plano (`src`) con `sl_etalon`.
+2. **Fotos por capas** (`sl_estudio`, el camino del ejemplo): recortes con transparencia que la escena ilumina, mueve por capas y apoya en su piso. Funciona con fotos de stock y no pide cámara.
+3. **Un video cualquiera, chico** (`sl_plato`): sirve de apoyo; si el video es viejo o borroso, se nota.
+
+```json
+{"scene": "sl_estudio", "plano": "general", "dur": 138, "zoom": [1.26, 1.0], "piso": 0.612, "capas": [
+  {"src": "src/izquierda.webp", "x": 0.225, "y": 0.618, "alto": 0.15, "vaiven": 0.5, "refleja": 0.5},
+  {"src": "src/derecha.webp",   "x": 0.775, "y": 0.618, "alto": 0.15, "vaiven": 0.45, "refleja": 0.5},
+  {"src": "src/mesa.webp",      "x": 0.5,   "y": 0.622, "alto": 0.13, "z": 0.55, "refleja": 0.4}]}
+```
+
+- `x`, `y`: dónde se apoya la base de la capa; `alto`: fracción del cuadro; `z` 0–1: cuánto se mueve con la cámara; `vaiven` grados y `respira` fracción: vida mínima (0.5° y 0.002; más se ve de títere); `luz`: ganancia de la capa; `refleja` 0–1: sombra en el piso.
+- `zoom` va en la escena, no en `cam`: así cada capa se dibuja nítida a su tamaño. `plano: "medio"` cambia el fondo a gris liso; `lado` mueve la luz.
+- `estudio.py` ya trae los dos encuadres (`general`, `medio` y `medio(cerca=True)`) para 9:16 y 16:9.
+- **Con tus fotos**: pon `mesa.jpg` (dos personas sentadas de perfil) y `persona.jpg` (medio cuerpo) en una carpeta y corre `python3 hacer_estudio.py carpeta` (pide mediapipe). El contorno del micrófono y las patas de las sillas están trazados sobre las fotos del ejemplo: con otras hay que ajustarlos o dejar `micro.webp` como viene.
+- **No pongas palabras en boca de nadie**: con fotos de stock la voz es fuera de cuadro y el rótulo nombra al programa, no a la persona.
 
 ## Técnica → función / EDL
 
@@ -106,6 +130,10 @@ y mete un tinte verde de +3 en los grises, lo que en este estilo casi gris dobla
 | Tarjeta de video/foto | `{"tipo":"imagen","src","in","f0","f1","x","y","w","h","fundido"}` |
 | Logo genérico | `{"tipo":"logo","texto","f0","f1","x","y","w","h"}` |
 | Alejamiento del mundo | `"zoom":[{"f0","f1","s":[1.38,1.0]}]` en la capa + `"cam":{"s":[1.38,1.0],"ease":"out","auto_blur":false}` en el plano |
+| Fichas de iconos detrás de la palabra clave | `{"tipo":"fichas","lista":["duda","lista","palomita"],"f0","f1","x","y","alto","separa","inclina","z":-1}`; iconos: `lapiz play chat codigo duda lista palomita` o 1–2 letras |
+| Remate en cursiva grande que crece | frase con `"px": 0.047, "crece": [0.97, 1.05]` y todas sus palabras en `cursiva`; debajo, otra frase con `"px": 0.025` (pueden convivir) |
+| Cierre | plano negro con `"tin": {"type":"tg_quemado","frames":7,"negativo":0}` y dos frases centradas |
+| Estudio por capas | `{"scene":"sl_estudio","plano","zoom","capas"}` (arriba) |
 | Plató, etalonaje, destello | `{"scene":"sl_plato","src"}`, `post: [{"type":"sl_etalon","pre":true}, {"type":"sl_destello","start","curva"}]` |
 
 Los cuadros de los elementos son **globales** (la capa empieza en 0). `palabras` acepta la ruta a un JSON
@@ -126,6 +154,7 @@ Sin `frases`, la capa corta sola cada 4 palabras o en pausas de más de 0.35 s.
 - Ninguna palabra del subtítulo se mueve al entrar otra (la frase se maqueta completa).
 - Halo del subtítulo visible pero sin lavar: a 20 px del borde el fondo sube ≈ +20 niveles.
 - La palabra roja se lee: el núcleo #fb0102 destaca sobre el halo (si se ve un borrón, baja el primer término del halo).
+- Las personas del plano general se leen como personas a tamaño de celular: cabeza, brazo en la mesa, silla.
 - El fondo queda gris oscuro casi neutro (saturación HyperFrames ≈ 0.1) y negro abajo del subtítulo.
 - Logos y nombres inventados; nada de marcas reales ni de las personas del original.
 - Paridad con HyperFrames: `measure look REF --compare TUYO` (luma 0.98) y `measure energy` (r 0.76, lag 0).
@@ -134,18 +163,18 @@ Sin `frases`, la capa corta sola cada 4 palabras o en pausas de más de 0.35 s.
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - **Cómo pedirlo:** `python3 build_edl.py` → `edl.json` (9:16, el medido); `python3 build_edl.py --formato 16:9` → `edl_169.json`.
   Marca: `build_edl_ailab.py` (9:16) y `build_edl_ailab.py 169` (16:9). `render.py` toma el tamaño del EDL (`"w"`/`"h"`).
 - **Tamaños:** las medidas son fracción del ALTO de un 9:16. En horizontal `sl_capa` dibuja con unidad = alto × `"escala"`
   (1.6 en 16:9, 1.25 en 1:1 si no la pones; 1 en vertical): subtítulo 0.0285 → 49 px en 1080 de alto, misma lectura
   respecto al lado corto. `px`, `alto`, `r`, halos y grosores NO se cambian; las `x`/`y` siguen siendo fracción del cuadro.
   Un EDL que fija `estilo.sub_px` se toma como calibrado a mano (así está `edl_ailab_169.json`) y no se escala.
-- **Composición 16:9** (función `a_169` de `build_edl.py`): el material de `sl_plato` va a la derecha
-  (`"mat": {"x": 0.68, "w": 0.44, "y": 0.47}`, piso en y 0.66) y la zona de gráficos, que en vertical vive en el tercio
+- **Composición 16:9** (función `a_169` de `build_edl.py` y `estudio.py`): la mesa va a la derecha (centro x 0.71, piso en y 0.74),
+  la persona del plano medio también (x 0.80, el micrófono cruza hacia ella) y la zona de gráficos, que en vertical vive en el tercio
   de arriba (centro x 0.5, y 0.30), pasa a la izquierda con centro (0.27, 0.40): `x' = 0.27 + (x − 0.5)·0.506`,
   `y' = 0.40 + (y − 0.30)·1.6`, anchos de tarjeta × 0.506 y altos × 1.6. Subtítulo en y 0.86; frases «mundo» y
-  «repartida» dentro de la zona de gráficos; rótulo abajo a la izquierda (x 0.06, barra y 0.50–0.70).
+  «repartida» dentro de la zona de gráficos; rótulo abajo a la izquierda (x 0.06, barra y 0.50–0.70); remate a la izquierda (x 0.27, y 0.66).
 - **Por defecto en 16:9** (sin tocar el EDL): `sl_plato` usa material 0.42 del ancho centrado en y 0.60 y piso en 0.74;
   `sl_etalon` oscurece de y 0.78 a 1.0; el subtítulo sin `y` cae en 0.84.
 - Un EDL vertical renderizado tal cual a 1920×1080 se lee, pero conserva sus posiciones: pásalo por `a_169`.
@@ -162,8 +191,24 @@ Preset `"preset": "ailab"` en la capa (ejemplo: `build_edl_ailab.py`, 7 s vertic
 
 ## Limitaciones conocidas
 - La serif cursiva libre (Fraunces) es ~10 % más ancha que la del original a igual alto.
-- El destello del original llega a amarillo-blanco en todo el cuadro; aquí queda un poco más naranja en los bordes.
-- Con material en B/N la saturación queda en 0.08 (el original 0.12 por la ropa de color).
+- Con fotos la persona respira y el micrófono se mueve por capas, pero **no habla ni gesticula**: el plano medio aguanta 1.5–2 s. Para planos más largos graba video.
+- El recorte del pelo es bueno sobre gris oscuro; sobre un fondo claro se notaría la orilla.
+
+## Errores comunes
+
+| Se ve así | Es por esto | Corrígelo así |
+|---|---|---|
+| El plano general se siente vacío | Gráficos y mesa del mismo tamaño, o mesa muy chica | Personas a 0.15 H y un solo gráfico grande arriba (pastel r 0.0885, tarjeta 0.47–0.64 W) |
+| Se ve la base cortada de la persona | `alto` chico: la foto termina antes del fundido a negro | En el plano medio la base debe quedar abajo de y 0.86 (9:16) o fuera del cuadro (16:9) |
+| La persona parece títere | `vaiven` arriba de 1° o `respira` arriba de 0.004 | Baja los dos; en el medio, solo `respira` |
+| No se distingue la «h» cursiva | Fraunces con el eje Wonky en 1 | Ya va en 0; no lo cambies |
+
+## Qué cambió (25 dic 2026)
+
+- Ejemplo nuevo: estudio nítido por capas en lugar de un inserto chico de archivo de los 50; guion nuevo con cierre.
+- Nuevos: escena `sl_estudio`, `fichas` de iconos, frase que `crece`, cierre con quemado; destello con manchas naranjas y rojas; letra cursiva más legible.
+- Medido contra el reel: luz media 43 (reel 44), movimiento por cuadro en la mediana 0.53 (0.53), cortes y destellos 20 en 18 s (15 en 20 s).
+- **Lo que sigue por debajo del reel**: allá la persona habla y mueve las manos; aquí es una foto con vida mínima.
 
 ## Piezas que embonan
 
