@@ -1,0 +1,29 @@
+{
+ "idea": "La percusión es la del que está grabando: se arma por partes, se calla cuando lo mira el ojo y arranca con cada frase. La última toma se queda sola.",
+ "dur": 14.625,
+ "musica": {
+  "titulo": "Percussion 05", "autor": "Lily J", "url": "https://assets.mixkit.co/music/761/761.mp3",
+  "tramos": [
+   {"de": 0, "a": 2.25, "ini": 101.31, "vel": 0.988, "vol": -6, "agudos": 1800, "sale": 0.03, "que": "prueba el equipo"},
+   {"de": 2.875, "a": 4.96, "vol": 0, "entra": 0.004, "que": "nadie va a oír"},
+   {"de": 4.96, "a": 5.96, "vol": -9, "agudos": 500, "que": "respiro"},
+   {"de": 5.96, "a": 11.25, "vol": 1, "entra": 0.004, "que": "la que sí salió"},
+   {"de": 11.75, "a": 14.625, "vol": 1, "entra": 0.004, "sale": 1.3, "que": "otra vez"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.4, "url": "https://assets.mixkit.co/active_storage/sfx/578/578.wav", "vol": -9, "pan": 0.3, "antes": 0.05, "cola": 0.5, "sale": 0.2, "que": "platillo"},
+  {"s": 1.02, "url": "https://assets.mixkit.co/active_storage/sfx/1131/1131.wav", "vol": -9, "pan": -0.2, "antes": 0.05, "cola": 0.2, "que": "la mano en la consola"},
+  {"s": 1.22, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -3, "pan": 0.1, "vel": 1.15, "pico": 0.015, "antes": 0.01, "cola": 0.3, "que": "tarola"},
+  {"s": 2.89, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 1, "pico": 0.17, "antes": 0.02, "cola": 0.7, "baja": 2, "que": "nadie"},
+  {"s": 4.56, "url": "https://assets.mixkit.co/active_storage/sfx/565/565.wav", "vol": -5, "pico": 0.07, "antes": 0.02, "cola": 0.4, "que": "tiraste"},
+  {"s": 5.98, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 1, "pico": 0.17, "antes": 0.02, "cola": 0.7, "baja": 2, "que": "solo"},
+  {"s": 7.52, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -3, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "salió"},
+  {"s": 8.19, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -10, "pan": 0.3, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "barrido"},
+  {"s": 9.56, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -4, "pan": 0.1, "vel": 1.15, "pico": 0.015, "antes": 0.01, "cola": 0.3, "que": "tarola"},
+  {"s": 10.9, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -4, "pico": 0.035, "antes": 0.02, "cola": 0.35, "que": "el ojo"},
+  {"s": 11.77, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 2, "pico": 0.17, "antes": 0.02, "cola": 0.9, "baja": 2, "que": "otra vez"}
+ ],
+ "calla": [[2.3, 2.84], [11.45, 11.72]],
+ "sale": 1.0
+}

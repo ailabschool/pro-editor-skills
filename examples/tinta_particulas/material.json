@@ -1,0 +1,21 @@
+{
+ "aviso": "Clips de Mixkit (licencia gratuita de Mixkit): se pueden usar dentro de un video, también comercial, pero no redistribuir sueltos. Por eso no vienen en el repo: este comando los baja de su fuente y los corta igual. Los mates necesitan mediapipe.",
+ "archivos": [
+  {"a": "src/vaquero_acomoda.mp4", "url": "https://assets.mixkit.co/videos/525/525-1080.mp4", "ini": 12.6, "dur": 4.7, "tam": [1920, 1080], "fps": 30},
+  {"a": "src/vaquero_saluda.mp4", "url": "https://assets.mixkit.co/videos/525/525-1080.mp4", "ini": 3.4, "dur": 3.6, "tam": [1920, 1080], "fps": 30},
+  {"a": "src/rostro.mp4", "url": "https://assets.mixkit.co/videos/49910/49910-1080.mp4", "ini": 2.6, "dur": 3.4, "tam": [1080, 1920], "fps": 24},
+  {"a": "src/ella.mp4", "url": "https://assets.mixkit.co/videos/555/555-1080.mp4", "ini": 6.6, "dur": 2.9, "tam": [1920, 1080], "fps": 24},
+  {"a": "src/fogata.mp4", "url": "https://assets.mixkit.co/videos/514/514-1080.mp4", "ini": 3.6, "dur": 3.4, "tam": [1920, 1080], "fps": 30},
+  {"a": "src/cocina.mp4", "url": "https://assets.mixkit.co/videos/545/545-1080.mp4", "ini": 12.7, "dur": 2.6, "tam": [1920, 1080], "fps": 24},
+  {"a": "src/album.mp4", "url": "https://assets.mixkit.co/videos/547/547-1080.mp4", "ini": 9.0, "dur": 3.0, "tam": [1920, 1080], "fps": 24},
+  {"a": "src/camino.mp4", "url": "https://assets.mixkit.co/videos/517/517-1080.mp4", "ini": 3.2, "dur": 3.0, "tam": [1920, 1080], "fps": 24},
+  {"a": "src/cafe.mp4", "url": "https://assets.mixkit.co/videos/513/513-1080.mp4", "ini": 6.4, "dur": 3.0, "tam": [1920, 1080], "fps": 30},
+  {"a": "src/broche.mp4", "url": "https://assets.mixkit.co/videos/4644/4644-1080.mp4", "ini": 1.5, "dur": 2.0, "tam": [1920, 1080], "fps": 25},
+  {"a": "src/sien.mp4", "url": "https://assets.mixkit.co/videos/49896/49896-1080.mp4", "ini": 6.6, "dur": 2.2, "tam": [1920, 1080], "fps": 24},
+  {"a": "src/oleo.mp4", "url": "https://assets.mixkit.co/videos/51017/51017-1080.mp4", "ini": 5.0, "dur": 0.6, "tam": [1920, 1080], "fps": 24},
+  {"a": "src/vaquero_acomoda_mate.mp4", "mate_de": "src/vaquero_acomoda.mp4", "con": "hacer_mate.py", "args": false},
+  {"a": "src/vaquero_saluda_mate.mp4", "mate_de": "src/vaquero_saluda.mp4", "con": "hacer_mate.py", "args": false},
+  {"a": "src/cocina_mate.mp4", "mate_de": "src/cocina.mp4", "con": "hacer_mate.py", "args": false},
+  {"a": "src/ella_mate.mp4", "mate_de": "src/ella.mp4", "con": "hacer_mate.py", "args": false}
+ ]
+}

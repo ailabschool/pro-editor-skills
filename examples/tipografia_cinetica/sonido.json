@@ -1,0 +1,35 @@
+{
+ "idea": "Cada vuelta a la Tierra es un golpe con cola larga. En la ráfaga los cortes no suenan uno por uno: suena una sola subida. Al final, «ninguno» se queda sin música.",
+ "dur": 30.125,
+ "musica": {
+  "titulo": "Sonor 07", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/585/585.mp3",
+  "tramos": [
+   {"de": 0, "a": 10.417, "ini": 148.37, "vel": 0.988, "vol": 0, "que": "dieciséis amaneceres"},
+   {"de": 10.417, "a": 17.167, "vol": -4, "agudos": 2500, "que": "¿y qué hora es allá?"},
+   {"de": 17.167, "a": 27.458, "vol": 0, "que": "a ocho kilómetros por segundo"},
+   {"de": 28.458, "a": 30.125, "vol": -4, "entra": 0.3, "sale": 1.0, "que": "mañana sale otro"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 1, "pico": 0.17, "antes": 0.04, "cola": 1.2, "baja": 2, "que": "dieciséis amaneceres"},
+  {"s": 1.94, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -9, "pan": -0.2, "pico": 0.35, "antes": 0.15, "cola": 0.3, "que": "noventa minutos"},
+  {"s": 3.73, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "vel": 1.05, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "otra vez"},
+  {"s": 5.73, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -10, "pan": 0.3, "pico": 0.11, "antes": 0.08, "cola": 0.2, "que": "ráfaga"},
+  {"s": 6.52, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -4, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "dieciséis vueltas"},
+  {"s": 8.27, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": -0.4, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "uno"},
+  {"s": 8.7, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": 0, "vel": 1.03, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "tras"},
+  {"s": 9.13, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": 0.4, "vel": 0.97, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "otro"},
+  {"s": 10.44, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -9, "pico": 0.72, "antes": 0.35, "cola": 0.4, "que": "día y noche"},
+  {"s": 12.1, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "pan": -0.15, "pico": 0.115, "antes": 0.02, "cola": 0.08, "que": "teclea"},
+  {"s": 12.4, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "vel": 1.04, "pico": 0.115, "antes": 0.02, "cola": 0.08, "que": "teclea"},
+  {"s": 12.7, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "pan": 0.15, "vel": 0.96, "pico": 0.115, "antes": 0.02, "cola": 0.08, "que": "teclea"},
+  {"s": 15.6, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "desde el dos mil"},
+  {"s": 17.19, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -8, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "estación espacial"},
+  {"s": 21.35, "url": "https://assets.mixkit.co/active_storage/sfx/1474/1474.wav", "vol": -8, "pan": -0.3, "pico": 1.065, "antes": 0.35, "cola": 0.7, "que": "ocho kilómetros por segundo"},
+  {"s": 23.19, "url": "https://assets.mixkit.co/active_storage/sfx/1465/1465.wav", "vol": -10, "pan": 0.3, "pico": 1.57, "antes": 0.5, "cola": 0.6, "que": "da la vuelta"},
+  {"s": 24.27, "url": "https://assets.mixkit.co/active_storage/sfx/1104/1104.wav", "vol": -8, "pan": -0.2, "pico": 0.14, "antes": 0.08, "cola": 0.3, "que": "el titular"},
+  {"s": 26.06, "url": "https://assets.mixkit.co/active_storage/sfx/1041/1041.wav", "vol": -15, "pan": 0.2, "pico": 8.0, "antes": 0.05, "cola": 1.35, "sale": 0.05, "que": "¿y tú?"},
+  {"s": 27.48, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 2, "vel": 0.94, "pico": 0.17, "antes": 0.02, "cola": 0.98, "que": "ninguno"}
+ ],
+ "sale": 0.9
+}

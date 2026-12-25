@@ -117,6 +117,21 @@ Catálogo de escenas existentes: `skills/escenas-hipercorte-catalogo`.
 | gfx `contador_relieve` | `de`, `a`, `cuadros`, `persp`, `sufijo`, `sufijo_en`, `alto`, `x`, `y`, `formato` |
 | post `termico` | `sube`, `base`, `mezcla` |
 
+## Cámara, datos y óptica del documental (`ht_hipercorte_tecnicas`)
+Armadas en `examples/hipercorte_tecnicas/build_edl.py`.
+
+| Pieza | Claves |
+|---|---|
+| escena `ht_documento` | `src`, `claves` [{`f`, `c`, `a`, `rx`, `ry`, `rz`, `en`, `ease`}], `look_doc`, `desenfoque`, `nitido`, `q_foco`, `obturador`, `luz` {`r`, `min`, `en`}, `ruta` {`p`, `f`, `color`, `grosor`, `ease`}, `pulsos`, `notas`, `resalta` {`caja`, `f`, `resto`} |
+| escena `ht_tarjetas` | `tarjetas` [{`src`, `in`, `look`, `p`, `w`, `r`, `foco`, `zoom`}], `claves` [{`f`, `p`, `rz`, `z`, `ease`}], `fondo` {`src`, `in`, `look`, `luz`, `px`} |
+| escena `ht_encoge` | `tomas` [{`src`, `in`, `look`, `foco`, `zoom`, `f`}], `ancho`, `ar`, `cuadros`, `desde`, `deriva`, `esquinas`, `al_reves` |
+| escena `ht_rastreo` | `src`, `in`, `cam`, `look_toma`, `objetos` [{`p`, `f`, `n`, `b`}], `une`, `color`, `relleno` |
+| gfx `ht_horizonte` | `valores`, `y`, `x0`, `x1`, `alto`, `color`, `clave`, `entra`, `reflejo`, `ancho`, `max`, `marca` |
+| gfx `ht_tablero` | `valores` [[izq, der]…], `per`, `luz` |
+| gfx `ht_mono` | `lineas`, `x`, `y`, `size`, `alfa`, `lado`, `cps` |
+| post `ht_franjas` | `looks`, `luces`, `claves` [{`f`, `w`, `ease`}], `dir` (el plano va con `"look": "none"`) |
+| post `ht_lente`, `ht_sombra`, `ht_apoyo` | óptica (`borde`, `desde`, `hasta`, `px`, `halo`); orilla oscura (`de`, `y`, `suave`, `min`); caída de luz bajo el texto (`x`, `y`, `w`, `h`, `luz`). Con `"pre": true` van antes del texto |
+
 ## Opciones añadidas tras la prueba de paridad
 
 | Opción | Dónde | Qué hace |
@@ -136,14 +151,25 @@ Un `montaje.json` (lista de bloques) se convierte en EDL con `python3 kit/bloque
 
 | Escena | Claves |
 |---|---|
-| `bl_dato` | `valor`, `desde`, `decimales`, `prefijo`, `sufijo`, `texto`, `etiqueta`, `fuente`, `grafica` (`barra`, `anillo`, `puntos`), `de` |
-| `bl_comparacion` | `a`, `b` {`valor`, `prefijo`, `sufijo`, `texto`}, `cuando`, `modo` (`mitades`, `barras`), `titulo` |
-| `bl_barras` · `bl_linea` | `titulo`, `items` [{`texto`, `valor`, `sufijo`, `clave`}] · `hitos` [{`cuando`, `texto`}] |
-| `bl_cita` · `bl_pregunta` | `texto`, `autor`, `cargo`, `retrato` · `texto`, `respuesta`, `cuando` |
-| `bl_lista` · `bl_definicion` · `bl_capitulo` | `titulo`, `puntos` · `palabra`, `clase`, `texto`, `nota` · `numero`, `de`, `titulo`, `etiqueta` |
-| `bl_tarjeta` · `bl_cierre` | `imagen`, `titulo`, `pie`, `lado` · `texto`, `marca`, `cuenta`, `logo` |
-| `bl_puente` | `texto`, `forma` (`barras`, `circulo`, `rasgado`, `tinta`, `ventanas`, `disolver`), `color`; con `"clean": true` |
+| `bl_dato` | `valor`, `desde`, `decimales`, `prefijo`, `sufijo`, `texto`, `etiqueta`, `fuente`, `forma` (`pila`, `lado`, `fila`, `esquinas`), `grafica` (`barra`, `anillo`, `puntos`), `de`, `relleno` (`relieve`, `toma`) |
+| `bl_comparacion` | `a`, `b` {`valor`, `prefijo`, `sufijo`, `texto`, `toma`}, `cuando` (0–1), `modo` (`barras`), `titulo`, `fuente`. Con `toma` en cada lado, el cuadro se parte en dos tomas |
+| `bl_barras` · `bl_linea` | `titulo`, `items` [{`texto`, `valor`, `sufijo`, `clave`, `toma`}], `de`, `ancho` · `hitos` [{`cuando`, `texto`, `toma`}], `altura` |
+| `bl_cita` · `bl_pregunta` | `texto`, `autor`, `cargo`, `comillas` · `texto`, `etiqueta`, `respuesta`, `cuando`, `toma_respuesta`, `lugar_respuesta` |
+| `bl_lista` · `bl_definicion` · `bl_capitulo` | `titulo`, `puntos` ["…" o {`texto`, `toma`}], `cierra_junto` · `palabra`, `silabas`, `clase`, `texto`, `nota` · `numero`, `de`, `titulo`, `etiqueta` |
+| `bl_tarjeta` · `bl_cierre` | `imagen`, `titulo`, `pie`, `lado`, `proporcion`, `marco` · `texto`, `marca`, `cuenta`, `logo` |
+| `bl_puente` | `texto`, `forma` (`disolver`, `luz`, `negro`, `barras`, `circulo`, `ventanas`, `rasgado`, `tinta`), `color`; con `"clean": true`. Los planos vecinos siguen corriendo por debajo |
 | `bl_anidado` | `edl`, `de`, `a`, `velocidad`: el EDL de otra skill como un solo plano; con `"clean": true` |
-| `gfx` `bl_rotulo` · `bl_ficha` | `nombre`, `cargo`, `lado` · `valor`, `sufijo`, `texto`, `esquina` |
+| `gfx` `bl_rotulo` · `bl_ficha` | `nombre`, `cargo`, `lado` · `valor`, `sufijo`, `texto`, `esquina` (`ad`, `ai`, `bd`, `bi`). Van sin caja; `"placa": true` la pone |
+| `post` `bl_apaga` | `tono` (`azul`, `verde`… o grados), `cuanto` (0–1), `"pre": true`: baja un solo color de un plano |
 
-Todas piden `"piel"` (nombre en `kit/pieles.json`, o `{"como": "...", "acento": "#..."}`); o pon `"piel_edl"` una vez arriba en el EDL. Aceptan `"toma"` (tu video de fondo), `"golpes"` (cuadros de entrada) y `"acabado": true` con `"clean": true` para usar el acabado de la piel. En los textos, `*palabra*` es énfasis y `|` salto de renglón.
+Todas piden `"piel"` (nombre en `kit/pieles.json`, o `{"como": "...", "acento": "#..."}`); o pon `"piel_edl"` una vez arriba en el EDL. Con `"acabado": true` y `"clean": true` usan el acabado de su piel. Comunes a todas:
+
+| Clave | Qué hace |
+|---|---|
+| `toma` | Tu video o foto de fondo: `{"src", "in", "cam", "look", "luz", "desenfoque", "desde", "en", "apaga"}`. Se ve nítida unos cuadros, sale de foco, baja a `luz` (0–1) y le cede el cuadro al texto. En las pieles de papel queda impresa en la hoja |
+| `lugar`, `alinea` | `izq`, `centro`, `der`, `abajo-izq`, `arriba-der`… · `l`, `c`, `r` |
+| `tam` | Multiplica el tamaño medido en el reel (1.0). Casi nunca hace falta |
+| `golpes` | Cuadros en que entra cada palabra, punto, renglón o hito |
+| `espera` | Cuadros de toma limpia antes del texto (5; en un gancho, 0) |
+
+En los textos, `*palabra*` es énfasis y `|` salto de renglón.

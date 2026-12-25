@@ -1,110 +1,361 @@
 {
  "w": 1920,
  "h": 1080,
- "fps": 30,
+ "fps": 24,
  "finish": {
-  "vignette": 0.1,
-  "grain": 0,
-  "bloom": 0,
+  "vignette": 0.14,
+  "grain": 0.045,
+  "bloom": 0.04,
   "soft": 0,
   "ca": 0,
   "cap": 1.0
  },
  "shots": [
   {
-   "src": "src/nubes_atardecer.mp4",
-   "dur": 39,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "src": "src/cam_capucha.mp4",
+   "in": 0.2,
+   "dur": 42,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#7d776d"
+     ],
+     [
+      1,
+      "#fff8ec"
+     ]
+    ],
+    "mix": 0.35,
+    "gamma": 1.0
+   },
    "cam": {
     "s": [
      1.0,
-     1.05
+     1.04
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    }
   },
   {
-   "src": "src/canon_aereo_desert_view.mp4",
-   "dur": 39,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "src": "src/cam_perilla.mp4",
+   "in": 0.6,
+   "dur": 42,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#7d776d"
+     ],
+     [
+      1,
+      "#fff8ec"
+     ]
+    ],
+    "mix": 0.35,
+    "gamma": 1.0
+   },
    "cam": {
     "s": [
      1.0,
-     1.05
+     1.04
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/saluda.mp4",
+   "in": 0.5,
+   "dur": 44,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
    "tin": {
-    "type": "tg_iris",
-    "frames": 5,
-    "color": "#f2c230"
+    "type": "tg_temblor",
+    "frames": 22,
+    "escala": 0.3,
+    "giro": 4.0,
+    "espejo": 0
    }
   },
   {
-   "src": "src/rio_rapido_pinos.mp4",
-   "dur": 39,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "src": "src/cam_dedo.mp4",
+   "in": 0.6,
+   "dur": 10,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#7d776d"
+     ],
+     [
+      1,
+      "#fff8ec"
+     ]
+    ],
+    "mix": 0.35,
+    "gamma": 1.0
+   },
    "cam": {
     "s": [
      1.0,
-     1.05
+     1.04
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/ventana.mp4",
+   "in": 0.2,
+   "dur": 18,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/ventana.mp4",
+   "in": 2.0,
+   "dur": 26,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.06,
+     1.1
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
    "tin": {
     "type": "tg_fuga",
     "frames": 12,
-    "color": "#ff5fa2"
+    "color": "#ff7a3c",
+    "color2": "#ffd9a0"
    }
   },
   {
-   "src": "src/risco_redwall_cielo.mp4",
-   "dur": 39,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "src": "src/balcon.mp4",
+   "in": 0.5,
+   "dur": 30,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.1,
+     1.16
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.03,
+     0.03
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/cam_dedo.mp4",
+   "in": 1.4,
+   "dur": 14,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#7d776d"
+     ],
+     [
+      1,
+      "#fff8ec"
+     ]
+    ],
+    "mix": 0.35,
+    "gamma": 1.0
+   },
    "cam": {
     "s": [
      1.0,
-     1.05
+     1.04
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
@@ -115,187 +366,450 @@
    }
   },
   {
-   "src": "src/canon_cielo_bruma.mp4",
-   "dur": 39,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "src": "src/dibuja.mp4",
+   "in": 0.4,
+   "dur": 26,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
    "cam": {
     "s": [
      1.0,
-     1.05
+     1.04
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "black",
+   "color": "#050505",
+   "dur": 36,
+   "tin": {
+    "type": "tg_tapa",
+    "frames": 16,
+    "cubre": 0.72
+   }
+  },
+  {
+   "src": "src/perfil.mp4",
+   "in": 0.6,
+   "dur": 30,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/pinta.mp4",
+   "in": 0.3,
+   "dur": 30,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
    "tin": {
     "type": "tg_rasgado",
-    "frames": 18
+    "frames": 20,
+    "semilla": 3
    }
   },
   {
-   "src": "src/acantilado_excursionistas.mp4",
-   "dur": 39,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.0,
-     1.05
+   "src": "src/cocina.mp4",
+   "in": 0.4,
+   "dur": 13,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
     ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
+    "mix": 0.62,
+    "gamma": 0.94
    },
-   "tin": {
-    "type": "tg_mancha",
-    "frames": 22,
-    "desde": "abajo"
-   }
-  },
-  {
-   "src": "src/rio_vuelo_canon.mp4",
-   "dur": 39,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
    "cam": {
     "s": [
      1.0,
-     1.05
+     1.04
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
    "tin": {
     "type": "tg_garabatos",
-    "frames": 10
+    "frames": 8
    }
   },
   {
-   "src": "src/risco_redwall_sol.mp4",
-   "dur": 39,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "src": "src/reflejo.mp4",
+   "in": 0.5,
+   "dur": 13,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_garabatos",
+    "frames": 8
+   }
+  },
+  {
+   "src": "src/cafe.mp4",
+   "in": 0.4,
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/piensa.mp4",
+   "in": 0.4,
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/saluda.mp4",
+   "in": 2.6,
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/cara.mp4",
+   "in": 1.6,
+   "dur": 88,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#070504"
+     ],
+     [
+      0.08,
+      "#1a130e"
+     ],
+     [
+      0.28,
+      "#7d6a57"
+     ],
+     [
+      0.52,
+      "#e2cfb2"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.5,
+    "gamma": 0.86
+   },
    "cam": {
     "s": [
      1.0,
      1.05
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
    "tin": {
-    "type": "tg_persiana",
-    "frames": 12
-   }
-  },
-  {
-   "src": "src/rio_rapido_detalle.mp4",
-   "dur": 39,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.0,
-     1.05
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   },
-   "tin": {
-    "type": "tg_radial",
-    "frames": 9
-   }
-  },
-  {
-   "src": "src/nubes_atardecer.mp4",
-   "dur": 39,
-   "in": 2.2,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.0,
-     1.05
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   },
-   "tin": {
-    "type": "tg_tapa",
-    "frames": 14,
-    "cubre": 0.72
-   }
-  },
-  {
-   "src": "src/canon_aereo_desert_view.mp4",
-   "dur": 39,
-   "in": 2.2,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.0,
-     1.05
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   },
-   "tin": {
-    "type": "tg_temblor",
-    "frames": 14
+    "type": "tg_iris",
+    "frames": 9,
+    "color": "#0b0a09",
+    "abre": 0.1,
+    "centro": [
+     0.6,
+     0.46
+    ]
    }
   }
  ],
@@ -303,363 +817,387 @@
  "gfx": [
   {
    "type": "title",
-   "start": 39,
-   "dur": 39,
-   "text": "01  iris de color",
-   "x": 0.028958333333333332,
-   "y": 0.8,
+   "text": "un rollo trae doce fotos",
+   "start": 0,
+   "dur": 40,
    "anchor": "l",
-   "size": 0.066,
-   "weight": "Bold",
-   "tracking": -0.03,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 1.0,
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
-  },
-  {
-   "type": "title",
-   "start": 39,
-   "dur": 39,
-   "text": "tg_iris · 5 cuadros",
    "x": 0.0378125,
-   "y": 0.8640000000000001,
-   "anchor": "l",
-   "size": 0.042,
-   "weight": "Medium",
-   "tracking": -0.01,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 0.95,
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
-  },
-  {
-   "type": "title",
-   "start": 78,
-   "dur": 39,
-   "text": "02  fuga de luz",
-   "x": 0.028958333333333332,
-   "y": 0.8,
-   "anchor": "l",
+   "y": 0.86,
    "size": 0.066,
-   "weight": "Bold",
+   "weight": "Inter-SemiBold",
    "tracking": -0.03,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 1.0,
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 4,
+   "max_w": 0.86
   },
   {
    "type": "title",
-   "start": 78,
-   "dur": 39,
-   "text": "tg_fuga · 12 cuadros",
+   "text": "las doce eran para mi abuelo",
+   "start": 42,
+   "dur": 40,
+   "anchor": "l",
    "x": 0.0378125,
-   "y": 0.8640000000000001,
-   "anchor": "l",
-   "size": 0.042,
-   "weight": "Medium",
-   "tracking": -0.01,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 0.95,
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
-  },
-  {
-   "type": "title",
-   "start": 117,
-   "dur": 39,
-   "text": "03  quemado + negativo",
-   "x": 0.028958333333333332,
-   "y": 0.8,
-   "anchor": "l",
+   "y": 0.86,
    "size": 0.066,
-   "weight": "Bold",
+   "weight": "Inter-SemiBold",
    "tracking": -0.03,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 1.0,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
    "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
+   "fade_out": 4,
+   "max_w": 0.86
   },
   {
    "type": "title",
-   "start": 117,
-   "dur": 39,
-   "text": "tg_quemado · 8 cuadros",
+   "text": "1",
+   "start": 84,
+   "dur": 44,
+   "anchor": "l",
+   "x": 0.04145833333333333,
+   "y": 0.785,
+   "size": 0.05,
+   "weight": "Inter-SemiBold",
+   "tracking": 0,
+   "color": "#e6a344",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 1
+  },
+  {
+   "type": "title",
+   "text": "salió movida",
+   "start": 90,
+   "dur": 36,
+   "anchor": "l",
    "x": 0.0378125,
-   "y": 0.8640000000000001,
-   "anchor": "l",
-   "size": 0.042,
-   "weight": "Medium",
-   "tracking": -0.01,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 0.95,
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
-  },
-  {
-   "type": "title",
-   "start": 156,
-   "dur": 39,
-   "text": "04  papel rasgado",
-   "x": 0.028958333333333332,
-   "y": 0.8,
-   "anchor": "l",
+   "y": 0.86,
    "size": 0.066,
-   "weight": "Bold",
+   "weight": "Inter-SemiBold",
    "tracking": -0.03,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 1.0,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
    "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
+   "fade_out": 4,
+   "max_w": 0.86
   },
   {
    "type": "title",
-   "start": 156,
-   "dur": 39,
-   "text": "tg_rasgado · 18 cuadros",
+   "text": "2",
+   "start": 138,
+   "dur": 44,
+   "anchor": "l",
+   "x": 0.04145833333333333,
+   "y": 0.785,
+   "size": 0.05,
+   "weight": "Inter-SemiBold",
+   "tracking": 0,
+   "color": "#e6a344",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 1
+  },
+  {
+   "type": "title",
+   "text": "le entró luz",
+   "start": 142,
+   "dur": 38,
+   "anchor": "l",
    "x": 0.0378125,
-   "y": 0.8640000000000001,
-   "anchor": "l",
-   "size": 0.042,
-   "weight": "Medium",
-   "tracking": -0.01,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 0.95,
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
-  },
-  {
-   "type": "title",
-   "start": 195,
-   "dur": 39,
-   "text": "05  mancha de espuma",
-   "x": 0.028958333333333332,
-   "y": 0.8,
-   "anchor": "l",
+   "y": 0.86,
    "size": 0.066,
-   "weight": "Bold",
+   "weight": "Inter-SemiBold",
    "tracking": -0.03,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 1.0,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
    "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
+   "fade_out": 4,
+   "max_w": 0.86
   },
   {
    "type": "title",
-   "start": 195,
-   "dur": 39,
-   "text": "tg_mancha · 22 cuadros",
+   "text": "3",
+   "start": 182,
+   "dur": 30,
+   "anchor": "l",
+   "x": 0.04145833333333333,
+   "y": 0.785,
+   "size": 0.05,
+   "weight": "Inter-SemiBold",
+   "tracking": 0,
+   "color": "#e6a344",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 1
+  },
+  {
+   "type": "title",
+   "text": "se quemó",
+   "start": 188,
+   "dur": 24,
+   "anchor": "l",
    "x": 0.0378125,
-   "y": 0.8640000000000001,
-   "anchor": "l",
-   "size": 0.042,
-   "weight": "Medium",
-   "tracking": -0.01,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 0.95,
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
-  },
-  {
-   "type": "title",
-   "start": 234,
-   "dur": 39,
-   "text": "06  garabatos",
-   "x": 0.028958333333333332,
-   "y": 0.8,
-   "anchor": "l",
+   "y": 0.86,
    "size": 0.066,
-   "weight": "Bold",
+   "weight": "Inter-SemiBold",
    "tracking": -0.03,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 1.0,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
    "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
+   "fade_out": 4,
+   "max_w": 0.86
   },
   {
    "type": "title",
-   "start": 234,
-   "dur": 39,
-   "text": "tg_garabatos · 10 cuadros",
+   "text": "4",
+   "start": 226,
+   "dur": 62,
+   "anchor": "l",
+   "x": 0.04145833333333333,
+   "y": 0.785,
+   "size": 0.05,
+   "weight": "Inter-SemiBold",
+   "tracking": 0,
+   "color": "#e6a344",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 1
+  },
+  {
+   "type": "title",
+   "text": "se me olvidó quitarle la tapa",
+   "start": 242,
+   "dur": 46,
+   "anchor": "l",
    "x": 0.0378125,
-   "y": 0.8640000000000001,
-   "anchor": "l",
-   "size": 0.042,
-   "weight": "Medium",
-   "tracking": -0.01,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 0.95,
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
-  },
-  {
-   "type": "title",
-   "start": 273,
-   "dur": 39,
-   "text": "07  persiana de líneas",
-   "x": 0.028958333333333332,
-   "y": 0.8,
-   "anchor": "l",
+   "y": 0.86,
    "size": 0.066,
-   "weight": "Bold",
+   "weight": "Inter-SemiBold",
    "tracking": -0.03,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 1.0,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
    "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
+   "fade_out": 4,
+   "max_w": 0.86
   },
   {
    "type": "title",
-   "start": 273,
-   "dur": 39,
-   "text": "tg_persiana · 12 cuadros",
+   "text": "5",
+   "start": 288,
+   "dur": 34,
+   "anchor": "l",
+   "x": 0.04145833333333333,
+   "y": 0.785,
+   "size": 0.05,
+   "weight": "Inter-SemiBold",
+   "tracking": 0,
+   "color": "#e6a344",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 1
+  },
+  {
+   "type": "title",
+   "text": "ésta la rompió él",
+   "start": 290,
+   "dur": 34,
+   "anchor": "l",
    "x": 0.0378125,
-   "y": 0.8640000000000001,
-   "anchor": "l",
-   "size": 0.042,
-   "weight": "Medium",
-   "tracking": -0.01,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 0.95,
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
-  },
-  {
-   "type": "title",
-   "start": 312,
-   "dur": 39,
-   "text": "08  explosión radial",
-   "x": 0.028958333333333332,
-   "y": 0.8,
-   "anchor": "l",
+   "y": 0.86,
    "size": 0.066,
-   "weight": "Bold",
+   "weight": "Inter-SemiBold",
    "tracking": -0.03,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 1.0,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
    "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
+   "fade_out": 4,
+   "max_w": 0.86
   },
   {
    "type": "title",
-   "start": 312,
-   "dur": 39,
-   "text": "tg_radial · 9 cuadros",
+   "text": "6",
+   "start": 332,
+   "dur": 16,
+   "anchor": "l",
+   "x": 0.04145833333333333,
+   "y": 0.785,
+   "size": 0.05,
+   "weight": "Inter-SemiBold",
+   "tracking": 0,
+   "color": "#e6a344",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 1
+  },
+  {
+   "type": "title",
+   "text": "otras seis, y nada",
+   "start": 334,
+   "dur": 50,
+   "anchor": "l",
    "x": 0.0378125,
-   "y": 0.8640000000000001,
-   "anchor": "l",
-   "size": 0.042,
-   "weight": "Medium",
-   "tracking": -0.01,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 0.95,
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
-  },
-  {
-   "type": "title",
-   "start": 351,
-   "dur": 39,
-   "text": "09  tapa de lente",
-   "x": 0.028958333333333332,
-   "y": 0.8,
-   "anchor": "l",
+   "y": 0.86,
    "size": 0.066,
-   "weight": "Bold",
+   "weight": "Inter-SemiBold",
    "tracking": -0.03,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 1.0,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
    "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
+   "fade_out": 4,
+   "max_w": 0.86
   },
   {
    "type": "title",
-   "start": 351,
-   "dur": 39,
-   "text": "tg_tapa · 14 cuadros",
-   "x": 0.0378125,
-   "y": 0.8640000000000001,
+   "text": "7",
+   "start": 348,
+   "dur": 13,
    "anchor": "l",
-   "size": 0.042,
-   "weight": "Medium",
-   "tracking": -0.01,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 0.95,
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
+   "x": 0.04145833333333333,
+   "y": 0.785,
+   "size": 0.05,
+   "weight": "Inter-SemiBold",
+   "tracking": 0,
+   "color": "#e6a344",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 1
   },
   {
    "type": "title",
+   "text": "8",
+   "start": 361,
+   "dur": 13,
+   "anchor": "l",
+   "x": 0.04145833333333333,
+   "y": 0.785,
+   "size": 0.05,
+   "weight": "Inter-SemiBold",
+   "tracking": 0,
+   "color": "#e6a344",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 1
+  },
+  {
+   "type": "title",
+   "text": "9",
+   "start": 374,
+   "dur": 8,
+   "anchor": "l",
+   "x": 0.04145833333333333,
+   "y": 0.785,
+   "size": 0.05,
+   "weight": "Inter-SemiBold",
+   "tracking": 0,
+   "color": "#e6a344",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 1
+  },
+  {
+   "type": "title",
+   "text": "10",
+   "start": 382,
+   "dur": 8,
+   "anchor": "l",
+   "x": 0.04145833333333333,
+   "y": 0.785,
+   "size": 0.05,
+   "weight": "Inter-SemiBold",
+   "tracking": 0,
+   "color": "#e6a344",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 1
+  },
+  {
+   "type": "title",
+   "text": "11",
    "start": 390,
-   "dur": 39,
-   "text": "10  temblor de pantalla",
-   "x": 0.028958333333333332,
-   "y": 0.8,
+   "dur": 8,
    "anchor": "l",
-   "size": 0.066,
-   "weight": "Bold",
-   "tracking": -0.03,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 1.0,
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
+   "x": 0.04145833333333333,
+   "y": 0.785,
+   "size": 0.05,
+   "weight": "Inter-SemiBold",
+   "tracking": 0,
+   "color": "#e6a344",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 1
   },
   {
    "type": "title",
-   "start": 390,
-   "dur": 39,
-   "text": "tg_temblor · 14 cuadros",
-   "x": 0.0378125,
-   "y": 0.8640000000000001,
+   "text": "12",
+   "start": 404,
+   "dur": 80,
    "anchor": "l",
-   "size": 0.042,
-   "weight": "Medium",
-   "tracking": -0.01,
-   "color": "#ffffff",
-   "shadow": 0.22,
-   "opacity": 0.95,
+   "x": 0.04145833333333333,
+   "y": 0.785,
+   "size": 0.05,
+   "weight": "Inter-SemiBold",
+   "tracking": 0,
+   "color": "#e6a344",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 1,
+   "fade_out": 1
+  },
+  {
+   "type": "title",
+   "text": "me quedé con una",
+   "start": 406,
+   "dur": 36,
+   "anchor": "l",
+   "x": 0.0378125,
+   "y": 0.86,
+   "size": 0.066,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
    "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.9
+   "fade_out": 4,
+   "max_w": 0.86
+  },
+  {
+   "type": "title",
+   "text": "y con esa basta",
+   "start": 444,
+   "dur": 42,
+   "anchor": "l",
+   "x": 0.0378125,
+   "y": 0.86,
+   "size": 0.066,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 3,
+   "fade_out": 8,
+   "max_w": 0.86
   }
  ]
 }

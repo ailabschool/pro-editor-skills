@@ -8,7 +8,7 @@ import json, sys
 
 NEUTRO = {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1}      # el rojo llega puro
 ROJO = "#ff0000"
-LOOK = {"mix": .30, "exposicion": .94, "vineta": .42}                               # un solo etalonaje para todo el rodaje
+LOOK = {"mix": .30, "exposicion": 1.03, "vineta": .42}                               # un solo etalonaje para todo el rodaje
 LUZ = {"halo": .13, "borde": .42, "radio": .04}                                     # la letra alumbra pared y filo del pelo
 MATE = {"modelo": "multiclase", "sombras": .55, "limpia": True, "tiempo": True, "contorno": .003, "umbral": .42, "rampa": .12, "suaviza": .001}
 
@@ -40,21 +40,25 @@ def horizontal():
     cal = lambda t, x, y, en, **k: dict({"texto": t, "estilo": "caligrafica", "x": x, "y": y, "alto": .09, "grosor": .008, "start": en, "estados": "sub", "detras": False}, **k)   # la frase va detrás; el renglón chico, delante: se lee entero
     fina = lambda t, x, y, en: {"texto": t, "estilo": "sans", "x": x, "y": y, "alto": .05, "detras": False, "start": en, "estados": [[4, "in", .4, .004], [3, "in", 1, 0], [3, "off", 0, 0], [0, "in", 1, 0]]}
     return [
-        plano("h_mano", 204, {"s": [1.10, 1.14], "x": .10, "y": .05}, [.24, 0, .76, .92], .25, [
-            didona("NADIE PIERDE", [.07, .085, .90, .545], start=0, dur=204, estados=PORTADA, sub=cal("en la última jugada", .072, .63, 62))]),
+        # la cabeza cae en el hueco entre las dos palabras: cada una es una frase aparte, con la misma escala de letra
+        plano("h_mano", 204, {"s": [1.10, 1.14], "x": -.045, "y": .05}, [.24, 0, .76, .92], .25, [
+            didona("NADIE", [.045, .085, .395, .545], start=0, dur=204, estados=PORTADA, sub=cal("en la última jugada", .047, .63, 62)),
+            didona("PIERDE", [.55, .085, .96, .545], start=0, dur=204, estados=PORTADA)]),
         plano("mano_pieza", 44, {"s": [1.0, 1.05]}, ini=.35),
         plano("reloj", 26, {"s": [1.12, 1.16]}),
-        plano("m_retrato", 170, {"s": [1.02, 1.06], "x": .02}, [.12, 0, 1, 1], .45, [
-            didona("SE PIERDE", [.045, .10, .95, .59], start=10, dur=160, estados="auto", sub=cal("mucho antes", .052, .68, 46))]),
+        plano("m_retrato", 170, {"s": [1.02, 1.06], "x": -.245}, [.12, 0, 1, 1], .45, [
+            didona("SE", [.055, .10, .175, .57], start=10, dur=160, estados="auto"),
+            didona("PIERDE", [.555, .10, .96, .57], start=10, dur=160, estados="auto", sub=cal("mucho antes", .56, .66, 46))], sombra_x=[.65, .84]),
         plano("mano_alfil", 46, {"s": [1.08, 1.14]}, ini=.55),
         plano("h_prisa", 138, {"s": [1.0, 1.03]}, [0, 0, 1, 1], .3, [
-            sans("LA PRISA", [.05, .13, .93, .46], start=4, dur=134, estados="golpe", sub=fina("JUEGA EN TU CONTRA.", .055, .545, 30))]),
+            sans("LA", [.05, .13, .275, .46], start=4, dur=134, estados="golpe", sub=fina("JUEGA EN TU CONTRA.", .055, .545, 30)),
+            sans("PRISA", [.435, .13, .95, .46], start=4, dur=134, estados="golpe")]),      # sin la P se leería «la risa»
         plano("h_ojos", 92, {"s": [1.0, 1.04]}, ini=.55),
         plano("m_mesa", 176, {"s": [1.08, 1.12], "x": .11, "y": .04}, [.27, 0, .80, .94], 1.0, [
             didona("EL QUE ESPERA", [.055, .085, .93, .55], start=14, dur=162, estados="tras_hueco", sub=cal("también está jugando", .056, .64, 44))]),
         plano("m_piensa", 38, {"s": [1.0, 1.02]}, [.12, 0, 1, 1], .1, [sans("MIRA", [.05, .14, .93, .56], start=0, dur=38, estados=SECO)]),
         plano("h_perfil", 38, {"s": [1.0, 1.02]}, [.05, 0, 1, 1], 2.0, [sans("PIENSA", [.04, .16, .95, .50], start=0, dur=38, estados=SECO)]),
-        plano("m_mueve", 48, {"s": [1.0, 1.03]}, [0, 0, 1, 1], .6, [sans("MUEVE", [.10, .14, .95, .54], start=0, dur=48, estados=SECO)]),
+        plano("m_mueve", 48, {"s": [1.0, 1.03]}, [0, 0, 1, 1], .6, [sans("MUEVE", [.195, .15, .73, .48], start=0, dur=48, estados=SECO)]),
         plano("mano_reloj", 34, {"s": [1.06, 1.12]}, ini=.35),
         plano("h_turno", 152, {"s": [1.0, 1.0]}, [0, 0, .8, 1], .5, [
             didona("TU TURNO", [.075, .09, .925, .60], start=12, dur=140, estados="auto")]),

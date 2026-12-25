@@ -1,0 +1,214 @@
+{
+ "aviso": "Clips de Mixkit (licencia gratuita de Mixkit): se pueden usar dentro de un video, también comercial, pero no redistribuir sueltos. Por eso no vienen en el repo: este comando los baja de su fuente y los corta igual.",
+ "archivos": [
+  {
+   "a": "src/foto_rostro.mp4",
+   "url": "https://assets.mixkit.co/videos/50550/50550-1080.mp4",
+   "ini": 0,
+   "dur": 4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/foto_gira.mp4",
+   "url": "https://assets.mixkit.co/videos/50552/50552-1080.mp4",
+   "ini": 3,
+   "dur": 6.2,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/foto_perfil.mp4",
+   "url": "https://assets.mixkit.co/videos/50556/50556-1080.mp4",
+   "ini": 10.6,
+   "dur": 3.9,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cima.mp4",
+   "url": "https://assets.mixkit.co/videos/50548/50548-1080.mp4",
+   "ini": 6.5,
+   "dur": 3.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cascada.mp4",
+   "url": "https://assets.mixkit.co/videos/50567/50567-1080.mp4",
+   "ini": 5,
+   "dur": 3,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/poza.mp4",
+   "url": "https://assets.mixkit.co/videos/50544/50544-1080.mp4",
+   "ini": 2,
+   "dur": 3,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_ladera.mp4",
+   "url": "https://assets.mixkit.co/videos/50543/50543-1080.mp4",
+   "ini": 8,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_lentes.mp4",
+   "url": "https://assets.mixkit.co/videos/50546/50546-1080.mp4",
+   "ini": 0.6,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_mirador.mp4",
+   "url": "https://assets.mixkit.co/videos/50549/50549-1080.mp4",
+   "ini": 6,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_caida.mp4",
+   "url": "https://assets.mixkit.co/videos/50564/50564-1080.mp4",
+   "ini": 4,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_tronco.mp4",
+   "url": "https://assets.mixkit.co/videos/50545/50545-1080.mp4",
+   "ini": 4,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_cielo.mp4",
+   "url": "https://assets.mixkit.co/videos/50563/50563-1080.mp4",
+   "ini": 5.9,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_sendero.mp4",
+   "url": "https://assets.mixkit.co/videos/50560/50560-1080.mp4",
+   "ini": 6,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_contrapicado.mp4",
+   "url": "https://assets.mixkit.co/videos/50559/50559-1080.mp4",
+   "ini": 0.4,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_botas.mp4",
+   "url": "https://assets.mixkit.co/videos/50561/50561-1080.mp4",
+   "ini": 4,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_helecho.mp4",
+   "url": "https://assets.mixkit.co/videos/50557/50557-1080.mp4",
+   "ini": 3,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_roca.mp4",
+   "url": "https://assets.mixkit.co/videos/50553/50553-1080.mp4",
+   "ini": 6,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_sombra.mp4",
+   "url": "https://assets.mixkit.co/videos/50569/50569-1080.mp4",
+   "ini": 9,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/c_orilla.mp4",
+   "url": "https://assets.mixkit.co/videos/50568/50568-1080.mp4",
+   "ini": 2,
+   "dur": 3,
+   "tam": [
+    640,
+    360
+   ],
+   "fps": 24
+  }
+ ]
+}

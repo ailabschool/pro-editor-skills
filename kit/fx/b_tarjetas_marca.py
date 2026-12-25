@@ -288,8 +288,8 @@ FLAP_VALUES = ["ENE 03", "ENE 03", "FEB 04", "FEB 06", "MAR 09", "MAR 09", "MAR 
                "MAY 14", "MAY 14", "JUN 16", "JUL 19", "AGO 19", "SEP 29", "OCT 21", "NOV 22", "DIC 25", "DIC 25"]
 
 
-def _flap_glyphs(text, W, H):
-    key = ("flap", text, W, H)
+def _flap_glyphs(text, W, H, cond=.5):
+    key = ("flap", text, W, H, cond)
     if key in _C:
         return _C[key]
     if PE.fmt(W, H) != "h":                 # vertical: mes arriba y día abajo; la letra se mide sobre el ancho
@@ -302,7 +302,7 @@ def _flap_glyphs(text, W, H):
     ys, xs = np.where(a > 0)
     a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     capH = int(620 * H / 1080)
-    a = cv2.resize(a, (int(a.shape[1] * capH / a.shape[0] * .5), capH), interpolation=cv2.INTER_AREA)  # condensada
+    a = cv2.resize(a, (int(a.shape[1] * capH / a.shape[0] * cond), capH), interpolation=cv2.INTER_AREA)  # condensada
     _C[key] = a
     return a
 
@@ -312,22 +312,25 @@ def bt_flap(R, s, i, k):
     Medido: mes 3 letras a la izquierda (x 0–860, cortado en el borde), día 2 cifras a la derecha
     (x 1000–1916), altura de mayúscula ≈ 600–640 px, gris pizarra #666D6E sobre paneles #0A0E12,
     costura vertical x≈960 y horizontal a media letra; el valor cambia cada 1–2 f con desenfoque
-    vertical de rodillo y fantasma del valor anterior; acelera al final. Negativo de 1 f: accent."""
+    vertical de rodillo y fantasma del valor anterior; acelera al final. Negativo de 1 f: accent.
+    Para tu fecha: valores ["ENE 03", …] (uno por cuadro; el último se queda), condensa .5 (ancho de la letra: .4 si el mes se
+    corta en la orilla) y hueco [790, 1090]: orilla derecha del mes e izquierda del día sobre 1920; ahí cae el subtítulo."""
     W, H = R.W, R.H
     u = W / 1920
+    valores, cond, (xm, xd) = s.get("valores", FLAP_VALUES), s.get("condensa", .5), s.get("hueco", [790, 1090])
     if PE.fmt(W, H) != "h":
         return _flap_vertical(R, s, i, k)
     f = np.full((H, W, 3), _hx("#010407"), np.uint8)
     cv2.rectangle(f, (0, int(90 * u)), (int(930 * u), int(1000 * u)), tuple(int(v) for v in _hx("#0b1014")), -1)
     cv2.rectangle(f, (int(990 * u), int(90 * u)), (W, int(1000 * u)), tuple(int(v) for v in _hx("#0b1014")), -1)
     cv2.rectangle(f, (int(955 * u), int(20 * u)), (int(963 * u), int(60 * u)), (120, 124, 126), -1)   # marca de bisagra
-    ii = min(i, len(FLAP_VALUES) - 1)
-    val = FLAP_VALUES[ii]
-    prev = FLAP_VALUES[ii - 1] if ii > 0 else val
+    ii = min(i, len(valores) - 1)
+    val = valores[ii]
+    prev = valores[ii - 1] if ii > 0 and i == ii else val
     lay = np.zeros((H, W), np.float32)
 
     def put(text, x_right=None, x_left=None, alpha=1.0, dy=0):
-        g = _flap_glyphs(text, W, H).astype(np.float32) / 255 * alpha
+        g = _flap_glyphs(text, W, H, cond).astype(np.float32) / 255 * alpha
         gh, gw = g.shape
         y0 = int(540 * u - gh / 2) + dy
         x0 = int(x_right - gw) if x_right is not None else int(x_left)
@@ -337,9 +340,9 @@ def bt_flap(R, s, i, k):
 
     mon, day = val.split(); pmon, pday = prev.split()
     ch_m, ch_d = mon != pmon, day != pday
-    if ch_m: put(pmon, x_right=790 * u, alpha=.35, dy=int(-60 * u))
-    if ch_d: put(pday, x_left=1090 * u, alpha=.35, dy=int(-60 * u))
-    put(mon, x_right=790 * u); put(day, x_left=1090 * u)
+    if ch_m: put(pmon, x_right=xm * u, alpha=.35, dy=int(-60 * u))
+    if ch_d: put(pday, x_left=xd * u, alpha=.35, dy=int(-60 * u))
+    put(mon, x_right=xm * u); put(day, x_left=xd * u)
     # desenfoque vertical (rodillo) solo en la mitad que cambia
     if ch_m:
         lay[:, :int(940 * u)] = PE.dir_blur(lay[:, :int(940 * u)], int(46 * u), 90)
@@ -363,9 +366,10 @@ def _flap_vertical(R, s, i, k):
     pan = [(int(H * .03), H // 2 - gap), (H // 2 + gap, int(H * .97))]
     for a, b in pan:
         cv2.rectangle(f, (int(50 * u), a), (W - int(50 * u), b), tuple(int(v) for v in _hx("#0b1014")), -1)
-    ii = min(i, len(FLAP_VALUES) - 1)
-    val = FLAP_VALUES[ii]
-    prev = FLAP_VALUES[ii - 1] if ii > 0 else val
+    valores = s.get("valores", FLAP_VALUES)
+    ii = min(i, len(valores) - 1)
+    val = valores[ii]
+    prev = valores[ii - 1] if ii > 0 and i == ii else val
     lay = np.zeros((H, W), np.float32)
 
     def put(text, n, alpha=1.0, dy=0):

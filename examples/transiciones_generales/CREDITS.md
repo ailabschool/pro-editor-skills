@@ -1,18 +1,35 @@
-# Créditos del material — ejemplo transiciones_generales (mismos clips que palabra_viaje)
+# Créditos del ejemplo `transiciones_generales` («Un rollo trae doce fotos»)
 
-Todo el video es del National Park Service de EE. UU. (obra del gobierno federal, dominio público). Archive.org marca cada
-artículo con Public Domain Mark 1.0 (`licenseurl: https://creativecommons.org/publicdomain/mark/1.0/`). Se recortaron
-tramos de 1–5 s, cuadrados (1080×1080 → 720×720), 24 fps, sin audio. No aparecen personas identificables.
+Nada de los reels de referencia se reutiliza: ni cuadros, ni textos, ni personas, ni marcas. Los textos en pantalla se escribieron para este ejemplo y cuentan una historia inventada.
 
-| Archivo (src/) | Fuente (identificador archive.org) | Título | Autor | Tramo | Licencia | URL |
-|---|---|---|---|---|---|---|
-| acantilado_excursionistas.mp4 | nps-video-grca-nankoweap-granaries---hikers-pan-to-river | Nankoweap Granaries - Hikers, Pan to River (Grand Canyon NP) | NPS Video: Blum, Wells, and Wang | 0.5–4.1 s | Dominio público (obra federal, PDM 1.0) | https://archive.org/details/nps-video-grca-nankoweap-granaries---hikers-pan-to-river |
-| rio_vuelo_canon.mp4 | nps-video-grca-flying-downstream | Flying Downstream (Grand Canyon NP) | NPS Video: Richard Burton | 2.0–4.6 s | Dominio público (PDM 1.0) | https://archive.org/details/nps-video-grca-flying-downstream |
-| rio_rapido_pinos.mp4, rio_rapido_detalle.mp4 | nps-video-romo-b-roll-swift-water-flowing-in-summer-in-roaring-river-near-alluvial-fan | B-Roll: Swift Water Flowing in Summer in Roaring River (Rocky Mountain NP) | NPS | 1.0–4.8 s y 9.0–10.2 s | Dominio público (PDM 1.0) | https://archive.org/details/nps-video-romo-b-roll-swift-water-flowing-in-summer-in-roaring-river-near-alluvial-fan |
-| canon_aereo_desert_view.mp4, canon_cielo_bruma.mp4 | nps-video-grca-desert-view-rim-country---b-roll-video | Desert View Rim Country - B-Roll Video (Grand Canyon NP) | NPS Video: Richard Burton | 3.0–6.8 s y 26.0–30.4 s | Dominio público (PDM 1.0) | https://archive.org/details/nps-video-grca-desert-view-rim-country---b-roll-video |
-| risco_redwall_cielo.mp4, risco_redwall_sol.mp4 | nps-video-grca-redwall-limestone-abutment-in-sun---b-roll-video | Redwall Limestone Abutment in Sun - B-roll Video (Grand Canyon NP) | NPS Video: Richard Burton | 0.5–5.0 s y 12.0–13.2 s | Dominio público (PDM 1.0) | https://archive.org/details/nps-video-grca-redwall-limestone-abutment-in-sun---b-roll-video |
-| nubes_atardecer.mp4 | nps-video-romo-b-roll-clouds-over-mountain-peaks-at-sunset | B-Roll: Clouds Over Mountain Peaks at Sunset (Rocky Mountain NP) | NPS | 2.0–7.4 s | Dominio público (PDM 1.0) | https://archive.org/details/nps-video-romo-b-roll-clouds-over-mountain-peaks-at-sunset |
+## Tomas de Coverr (no vienen en el paquete; las baja `kit/material.py`)
 
-Tipografías (kit/fonts/pv/): Righteous, VT323, Alfa Slab One, IBM Plex Mono (SIL OFL 1.1, archivos OFL_*.txt incluidos);
-DejaVu Sans (licencia Bitstream Vera/DejaVu, LICENSE_DejaVu.txt). Inter y PT Serif ya venían en kit/fonts (OFL).
-Textos en pantalla: propios (no son traducción del reel).
+Licencia: **Coverr License** (https://coverr.co/license), gratuita y también comercial dentro de un video; no permite repartir el clip suelto. No pide atribución. La ficha de cada clip se revisó el 25 de diciembre de 2026 (`isPremium: false`, `isAiGenerated: false`). Las personas son modelos del banco de video: no se les nombra, y el parentesco que dice el texto es ficción.
+
+| Archivo | Tramo | Ficha | De paga | Hecho con IA |
+|---|---|---|---|---|
+| `src/cam_capucha.mp4` | 0.8–3.4 s | https://coverr.co/videos/a-photographer-adjusts-an-old-camera-to-take-photos-k3ubhip614 | no | no |
+| `src/cam_perilla.mp4` | 14.8–18.2 s | https://coverr.co/videos/a-photographer-adjusts-an-old-camera-to-take-photos-k3ubhip614 | no | no |
+| `src/cam_dedo.mp4` | 22–25 s | https://coverr.co/videos/a-photographer-adjusts-an-old-camera-to-take-photos-k3ubhip614 | no | no |
+| `src/saluda.mp4` | 4.8–8.8 s | https://coverr.co/videos/old-man-greeting-and-waving-to-his-neighbor-etemn70low | no | no |
+| `src/ventana.mp4` | 14.4–18.4 s | https://coverr.co/videos/an-old-man-looking-out-of-the-window-czawtxw8ov | no | no |
+| `src/balcon.mp4` | 1.8–5.4 s | https://coverr.co/videos/old-man-walking-out-onto-his-balcony-8pj0gwbsub | no | no |
+| `src/dibuja.mp4` | 2–5.6 s | https://coverr.co/videos/an-old-man-sitting-outside-while-drawing-in-his-notebook-pa7qskvkct | no | no |
+| `src/perfil.mp4` | 13.6–17.6 s | https://coverr.co/videos/old-man-sipping-coffee-fvh4gtmull | no | no |
+| `src/cocina.mp4` | 2–5 s | https://coverr.co/videos/old-man-pouring-sugar-into-coffee-yiymth6jre | no | no |
+| `src/reflejo.mp4` | 9–12 s | https://coverr.co/videos/old-mans-reflection-in-the-glass-as-he-makes-coffee-mfvt44prsl | no | no |
+| `src/cafe.mp4` | 9.4–12.4 s | https://coverr.co/videos/old-man-making-a-cup-of-coffee-axjhbnvf2t | no | no |
+| `src/pinta.mp4` | 6.4–9.4 s | https://coverr.co/videos/old-man-painting-on-a-canvas-2dmrtq5fiy | no | no |
+| `src/piensa.mp4` | 3–6 s | https://coverr.co/videos/old-man-concentrating-pllgqj6cdg | no | no |
+| `src/cara.mp4` | 2.2–9.6 s | https://coverr.co/videos/old-mans-face-yvxtg2z4nw | no | no |
+
+## Lo demás
+
+| Qué | Fuente | Licencia |
+|---|---|---|
+| Las diez transiciones | Dibujadas por código en `kit/fx/tg_transiciones.py` | Del proyecto |
+| Inter | `kit/fonts` | SIL OFL 1.1 |
+
+## Clips que siguen en `src/` y ya no usa el ejemplo
+
+Los paisajes (Servicio de Parques Nacionales de EE. UU., dominio público) eran del ejemplo anterior; se dejan por si alguien tiene un EDL que los nombre.

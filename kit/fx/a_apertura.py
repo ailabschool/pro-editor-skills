@@ -899,7 +899,17 @@ def _fondo_campo(R, s, g, W, H):
             _cache[kc] = cv2.convertScaleAbs(cv2.resize(d, (W, H), interpolation=cv2.INTER_CUBIC), alpha=s.get("detras_luz", .42))
         z = 1 + .0016 * g
         f = cv2.add(f, cv2.warpAffine(_cache[kc], np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H)))
+    libre = s.get("campo_libre")                 # [x0, y0, x1, y1]: zona sin cifras (ahí va el título)
+    base = f.copy() if libre else None
     draw_field(f, g, W, H, s.get("campo"), s.get("campo_luz", 1.0))
+    if libre:
+        km = ("campo_libre", tuple(libre), W, H)
+        if km not in _cache:
+            m = np.zeros((H // 4, W // 4), np.uint8)
+            cv2.rectangle(m, (int(libre[0] * W / 4), int(libre[1] * H / 4)), (int(libre[2] * W / 4), int(libre[3] * H / 4)), 255, -1)
+            m = cv2.resize(cv2.GaussianBlur(m, (0, 0), PE.corto(W, H) / 4 * .035), (W, H))
+            _cache[km] = cv2.merge([m, m, m]).astype(np.float32) / 255
+        f = (f * (1 - _cache[km]) + base * _cache[km]).astype(np.uint8)
     return f
 
 
@@ -1020,5 +1030,28 @@ def contador_relieve(frame, g, lf, W, H, seed, R):
         _over(frame, _rgba(m, (250, 245, 236)), x, cy - a_ * .6)
 
 
+def titulo_apertura(frame, g, lf, W, H, seed, R):
+    """GFX: el título de tres piezas de ap_tarjeta como gráfico. Con "over_finish": true queda en blanco puro, sin que la viñeta
+    ni el tope de luces lo agrisen (en el reel el título es blanco 255). titulo [chica, GRANDE, chica], escala, en [f, f, f]."""
+    en = g.get("en", [0, 0, 8])
+    capas = title_layers(W, H, g["titulo"], g.get("escala", 1.0))        # grande, chica de arriba, chica de abajo
+    for n, ((rgba, x, y, _), f0) in enumerate(zip(capas, en)):
+        if lf >= f0:                                                     # "separa": baja la tercera pieza si toca una j, g, p o y de la grande
+            _over(frame, rgba, x + g.get("dx", 0) * W, y + (g.get("dy", 0) + (g.get("separa", 0) if n == 2 else 0)) * H)
+
+
+def sombra_texto(frame, g, lf, W, H, seed, R):
+    """GFX: baja la luz de la toma solo detrás del renglón (mancha ovalada sin orilla), para que el subtítulo blanco se lea sobre
+    dorado, piel o cielo claro sin ponerle caja ni sombra a la letra. x, y centro; w, h tamaño del óvalo (.42 y .12 del cuadro);
+    fuerza .3–.5 (cuánta luz quita al centro)."""
+    kc = ("sombra_texto", W, H, g.get("x", .5), g.get("y", .505), g.get("w", .42), g.get("h", .12), g.get("fuerza", .4))
+    if kc not in _cache:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        d = ((xx / W - kc[3]) / (kc[5] * .62)) ** 2 + ((yy / H - kc[4]) / (kc[6] * .72)) ** 2
+        m = (255 * (1 - kc[7] * np.exp(-d ** 1.3))).astype(np.uint8)
+        _cache[kc] = cv2.merge([m, m, m])
+    frame[:] = cv2.multiply(frame, _cache[kc], scale=1 / 255)
+
+
 SHOTS = {"ap_tarjeta": ap_tarjeta, "ap_zambullida": ap_zambullida, "ap_reticula": ap_reticula}
-GFX, TRANS, POST = {"contador_relieve": contador_relieve}, {}, {}
+GFX, TRANS, POST = {"contador_relieve": contador_relieve, "titulo_apertura": titulo_apertura, "sombra_texto": sombra_texto}, {}, {}

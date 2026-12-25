@@ -21,12 +21,12 @@
      1.1,
      1.14
     ],
-    "x": 0.1,
+    "x": -0.045,
     "y": 0.05
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    },
    "ancla": 1.0,
@@ -147,15 +147,15 @@
    },
    "frases": [
     {
-     "texto": "NADIE PIERDE",
+     "texto": "NADIE",
      "fuente": "didona",
      "peso": 900,
      "optico": 11,
      "tracking": 0.05,
      "caja": [
-      0.07,
+      0.045,
       0.085,
-      0.9,
+      0.395,
       0.545
      ],
      "color": "#ff0000",
@@ -226,7 +226,7 @@
      "sub": {
       "texto": "en la última jugada",
       "estilo": "caligrafica",
-      "x": 0.072,
+      "x": 0.047,
       "y": 0.63,
       "alto": 0.09,
       "grosor": 0.008,
@@ -234,6 +234,84 @@
       "estados": "sub",
       "detras": false
      }
+    },
+    {
+     "texto": "PIERDE",
+     "fuente": "didona",
+     "peso": 900,
+     "optico": 11,
+     "tracking": 0.05,
+     "caja": [
+      0.55,
+      0.085,
+      0.96,
+      0.545
+     ],
+     "color": "#ff0000",
+     "start": 0,
+     "dur": 204,
+     "estados": [
+      [
+       9,
+       "color",
+       1,
+       0
+      ],
+      [
+       2,
+       "off",
+       0,
+       0
+      ],
+      [
+       1,
+       "in",
+       0.3,
+       0.01
+      ],
+      [
+       1,
+       "in",
+       1,
+       0.003
+      ],
+      [
+       1,
+       "in",
+       0.25,
+       0.01
+      ],
+      [
+       1,
+       "in",
+       0.55,
+       0.005
+      ],
+      [
+       1,
+       "in",
+       1,
+       0
+      ],
+      [
+       5,
+       "color",
+       1,
+       0
+      ],
+      [
+       6,
+       "in",
+       1,
+       0
+      ],
+      [
+       0,
+       "color",
+       1,
+       0
+      ]
+     ]
     }
    ]
   },
@@ -250,7 +328,7 @@
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    }
   },
@@ -267,7 +345,7 @@
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    }
   },
@@ -281,11 +359,11 @@
      1.02,
      1.06
     ],
-    "x": 0.02
+    "x": -0.245
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    },
    "ancla": 1.0,
@@ -312,16 +390,33 @@
    },
    "frases": [
     {
-     "texto": "SE PIERDE",
+     "texto": "SE",
      "fuente": "didona",
      "peso": 900,
      "optico": 11,
      "tracking": 0.05,
      "caja": [
-      0.045,
+      0.055,
       0.1,
-      0.95,
-      0.59
+      0.175,
+      0.57
+     ],
+     "color": "#ff0000",
+     "start": 10,
+     "dur": 160,
+     "estados": "auto"
+    },
+    {
+     "texto": "PIERDE",
+     "fuente": "didona",
+     "peso": 900,
+     "optico": 11,
+     "tracking": 0.05,
+     "caja": [
+      0.555,
+      0.1,
+      0.96,
+      0.57
      ],
      "color": "#ff0000",
      "start": 10,
@@ -330,8 +425,8 @@
      "sub": {
       "texto": "mucho antes",
       "estilo": "caligrafica",
-      "x": 0.052,
-      "y": 0.68,
+      "x": 0.56,
+      "y": 0.66,
       "alto": 0.09,
       "grosor": 0.008,
       "start": 46,
@@ -339,6 +434,10 @@
       "detras": false
      }
     }
+   ],
+   "sombra_x": [
+    0.65,
+    0.84
    ]
   },
   {
@@ -354,7 +453,7 @@
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    }
   },
@@ -371,7 +470,7 @@
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    },
    "ancla": 1.0,
@@ -418,12 +517,12 @@
    },
    "frases": [
     {
-     "texto": "LA PRISA",
+     "texto": "LA",
      "fuente": "sans",
      "caja": [
       0.05,
       0.13,
-      0.93,
+      0.275,
       0.46
      ],
      "color": "#ff0000",
@@ -465,6 +564,20 @@
        ]
       ]
      }
+    },
+    {
+     "texto": "PRISA",
+     "fuente": "sans",
+     "caja": [
+      0.435,
+      0.13,
+      0.95,
+      0.46
+     ],
+     "color": "#ff0000",
+     "start": 4,
+     "dur": 134,
+     "estados": "golpe"
     }
    ]
   },
@@ -481,7 +594,7 @@
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    }
   },
@@ -500,7 +613,7 @@
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    },
    "ancla": 1.0,
@@ -609,7 +722,7 @@
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    },
    "ancla": 1.0,
@@ -683,7 +796,7 @@
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    },
    "ancla": 1.0,
@@ -757,7 +870,7 @@
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    },
    "ancla": 1.0,
@@ -787,10 +900,10 @@
      "texto": "MUEVE",
      "fuente": "sans",
      "caja": [
-      0.1,
-      0.14,
-      0.95,
-      0.54
+      0.195,
+      0.15,
+      0.73,
+      0.48
      ],
      "color": "#ff0000",
      "start": 0,
@@ -831,7 +944,7 @@
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    }
   },
@@ -848,7 +961,7 @@
    },
    "etalonaje": {
     "mix": 0.3,
-    "exposicion": 0.94,
+    "exposicion": 1.03,
     "vineta": 0.42
    },
    "ancla": 1.0,

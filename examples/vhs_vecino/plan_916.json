@@ -1,0 +1,43 @@
+{
+ "tramos": [
+  {
+   "de": 0.0,
+   "a": 4.3333,
+   "look": "#B11+A08+E04+D09+C03?B11.sat=0.12&B11.gain=1.05&A08.snow=0.07&E04.closer=0&E04.depth=0.45&C03.distort=0.06&C03.grain=0.03",
+   "luz": 1.35
+  },
+  {
+   "de": 4.3333,
+   "a": 8.25,
+   "look": "#A13+E01+D09+C08?A13.tape=0.3&A13.track=0&E01.closer=0&E01.depth=0.5&C08.grain=0.25&C08.dust=0&C08.sheet=0&C08.vignette=0.2&C08.flicker=0.1",
+   "luz": 1.12
+  },
+  {
+   "de": 8.25,
+   "a": 10.5833,
+   "look": "#C08?C08.grain=0.45&C08.dust=0.1&C08.sheet=0&C08.vignette=0.25&C08.flicker=0.05",
+   "luz": 1.1
+  },
+  {
+   "de": 10.5833,
+   "a": 14.6667,
+   "look": "#A13+E02+D10+C08+C10?A13.tape=0.6&A13.track=0.08&E02.closer=0&E02.depth=0.35&C08.grain=0.4&C08.dust=0.2&C08.sheet=0.05&C08.vignette=0.25&C08.flicker=0.15&C10.amount=0.6",
+   "luz": 1.05
+  },
+  {
+   "de": 14.6667,
+   "a": 17.0833,
+   "look": "#C08?C08.grain=0.45&C08.dust=0.1&C08.sheet=0&C08.vignette=0.25&C08.flicker=0.05",
+   "luz": 1.05
+  }
+ ],
+ "cortes": [
+  4.3333,
+  8.25,
+  10.5833
+ ],
+ "fugas": [
+  11.5833,
+  13.0
+ ]
+}

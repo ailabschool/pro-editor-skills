@@ -1,0 +1,35 @@
+{
+ "idea": "Cada foto cae dentro de la siguiente con el mismo soplo, cada vez un poco más agudo, y la cascada se acerca. En la pantalla baja la selva y quedan los clics; la palabra «clase» es el único golpe grande.",
+ "dur": 23.023,
+ "musica": {
+  "titulo": "Hip Hop 03", "autor": "Lily J", "url": "https://assets.mixkit.co/music/739/739.mp3",
+  "tramos": [
+   {"de": 0, "a": 12.112, "ini": 77.1, "vel": 1.016, "vol": 0, "que": "un paso dentro de otro"},
+   {"de": 12.112, "a": 19.62, "vol": -4, "agudos": 2500, "que": "la pantalla"},
+   {"de": 19.62, "a": 23.023, "vol": 1, "sale": 0.7, "que": "así se aprende"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/2454/2454.wav", "vol": -13, "pan": 0.3, "pico": 8.0, "antes": 0.04, "cola": 8.7, "sale": 0.3, "que": "la cascada, lejos"},
+  {"s": 0.47, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -9, "pan": -0.2, "vel": 0.94, "pico": 0.72, "antes": 0.35, "cola": 0.35, "que": "zoom"},
+  {"s": 1.27, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -9, "pan": 0.2, "vel": 0.99, "pico": 0.72, "antes": 0.35, "cola": 0.35, "que": "zoom"},
+  {"s": 2.07, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -9, "pan": -0.2, "vel": 1.04, "pico": 0.72, "antes": 0.35, "cola": 0.35, "que": "zoom"},
+  {"s": 2.87, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -9, "pan": 0.2, "vel": 1.09, "pico": 0.72, "antes": 0.35, "cola": 0.35, "que": "zoom"},
+  {"s": 3.62, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -8, "pan": -0.4, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "látigo"},
+  {"s": 4.62, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -8, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "mosaico"},
+  {"s": 5.85, "url": "https://assets.mixkit.co/active_storage/sfx/1474/1474.wav", "vol": -10, "pan": 0.2, "pico": 1.065, "antes": 0.4, "cola": 0.8, "que": "se aleja"},
+  {"s": 8.0, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -10, "pan": -0.2, "pico": 0.16, "antes": 0.12, "cola": 0.35, "que": "regresa"},
+  {"s": 8.8, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -8, "pan": 0.4, "vel": 1.05, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "látigo"},
+  {"s": 9.24, "url": "https://assets.mixkit.co/active_storage/sfx/3109/3109.wav", "vol": -10, "pico": 0.07, "antes": 0.04, "cola": 0.9, "que": "el ícono"},
+  {"s": 12.13, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -5, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "la pantalla"},
+  {"s": 13.4, "url": "https://assets.mixkit.co/active_storage/sfx/2541/2541.wav", "vol": -4, "pan": -0.2, "pico": 0.13, "antes": 0.03, "cola": 0.12, "que": "clic"},
+  {"s": 14.2, "url": "https://assets.mixkit.co/active_storage/sfx/2541/2541.wav", "vol": -4, "pan": -0.1, "vel": 1.04, "pico": 0.13, "antes": 0.03, "cola": 0.12, "que": "selecciona"},
+  {"s": 15.2, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -11, "pan": 0.2, "pico": 0.35, "antes": 0.2, "cola": 0.3, "que": "arrastra"},
+  {"s": 16.05, "url": "https://assets.mixkit.co/active_storage/sfx/2541/2541.wav", "vol": -2, "pan": 0.2, "vel": 0.95, "pico": 0.13, "antes": 0.03, "cola": 0.12, "que": "envía"},
+  {"s": 18.4, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -11, "vel": 1.05, "pico": 0.72, "antes": 0.35, "cola": 0.35, "que": "otra vez el zoom"},
+  {"s": 19.64, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.08, "cola": 0.9, "que": "destello"},
+  {"s": 21.12, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 0, "vel": 1.06, "pico": 0.17, "antes": 0.08, "cola": 1.0, "baja": 2, "que": "clase"},
+  {"s": 22.84, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": -1, "antes": 0.03, "cola": 0.18, "que": "listo"}
+ ],
+ "sale": 0.3
+}

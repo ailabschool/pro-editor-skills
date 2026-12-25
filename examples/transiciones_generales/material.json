@@ -1,0 +1,159 @@
+{
+ "aviso": "Tomas de Coverr (licencia gratuita, también comercial). Se bajan de su fuente; no van dentro del paquete. Detalle en CREDITS.md.",
+ "archivos": [
+  {
+   "a": "src/cam_capucha.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr--07-022-22-girl-with-analog-camera_0007-9901/1080p.mp4",
+   "ini": 0.8,
+   "dur": 2.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cam_perilla.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr--07-022-22-girl-with-analog-camera_0007-9901/1080p.mp4",
+   "ini": 14.8,
+   "dur": 3.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cam_dedo.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr--07-022-22-girl-with-analog-camera_0007-9901/1080p.mp4",
+   "ini": 22.0,
+   "dur": 3.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/saluda.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-greeting-and-waving-to-his-neighbor-2794/1080p.mp4",
+   "ini": 4.8,
+   "dur": 4.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/ventana.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-an-old-man-looking-out-of-the-window-4931/1080p.mp4",
+   "ini": 14.4,
+   "dur": 4.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/balcon.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-walking-out-onto-his-balcony-6613/1080p.mp4",
+   "ini": 1.8,
+   "dur": 3.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/dibuja.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-an-old-man-sitting-outside-while-drawing-in-his-notebook-933/1080p.mp4",
+   "ini": 2.0,
+   "dur": 3.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/perfil.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-sipping-coffee-6836/1080p.mp4",
+   "ini": 13.6,
+   "dur": 4.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cocina.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-pouring-sugar-into-coffee-1931/1080p.mp4",
+   "ini": 2.0,
+   "dur": 3.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/reflejo.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-s-reflection-in-the-glass-as-he-makes-coffee-8130/1080p.mp4",
+   "ini": 9.0,
+   "dur": 3.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cafe.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-making-a-cup-of-coffee-8431/1080p.mp4",
+   "ini": 9.4,
+   "dur": 3.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/pinta.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-painting-on-a-canvas-8952/1080p.mp4",
+   "ini": 6.4,
+   "dur": 3.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/piensa.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-concentrating-1385/1080p.mp4",
+   "ini": 3.0,
+   "dur": 3.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cara.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-s-face-3379/1080p.mp4",
+   "ini": 2.2,
+   "dur": 7.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  }
+ ]
+}

@@ -1,19 +1,33 @@
 # Créditos del material — ejemplo zoom_infinito
 
-Todo el video es del National Park Service de EE. UU. (obra del gobierno federal: dominio público). Archive.org marca
-cada artículo con Public Domain Mark 1.0 (`licenseurl: https://creativecommons.org/publicdomain/mark/1.0/`). Se recortaron
-tramos cortos a 4:3, 24 fps, sin audio.
+Todo sale de un mismo rodaje de **Mixkit**: un fotógrafo joven en la selva, la cascada y un mirador. Los clips tienen la licencia
+gratuita de Mixkit (existen en 1080p, es decir, no son «Restricted»): se pueden usar dentro de un video, también comercial, pero **no
+redistribuir sueltos**, por eso no vienen en el repo. `python3 kit/material.py examples/zoom_infinito` los baja y los corta igual.
+Licencia: https://mixkit.co/license/#videoFree
 
-| Archivo (src/) | Fuente (identificador archive.org) | Título | Autor | Tramo | Licencia | URL |
-|---|---|---|---|---|---|---|
-| guardabosques.mp4 | nps-video-redw-redwood-ranger-minute-fog-in-the-redwoods | Redwood Ranger Minute: Fog in the Redwoods (Redwood National and State Parks) | NPS | 49.6–72.8 s (recorte 960×720) | Dominio público (obra federal, PDM 1.0) | https://archive.org/details/nps-video-redw-redwood-ranger-minute-fog-in-the-redwoods |
-| pradera.mp4, costa.mp4, farallones.mp4, niebla_mar.mp4, tronco.mp4, bosque_niebla.mp4, rayos.mp4, sendero.mp4, rayos_azul.mp4 | mismo artículo | mismo título | NPS | 12–15, 33.3–36.5, 37–40, 41.6–44.6, 76–79, 97–100, 105–108, 113–116, 128–131 s (640×480) | Dominio público (PDM 1.0) | misma URL |
-| rio_vuelo_canon.mp4 | nps-video-grca-flying-downstream | Flying Downstream (Grand Canyon NP) | NPS Video: Richard Burton | 2.0–4.6 s | Dominio público (PDM 1.0) | https://archive.org/details/nps-video-grca-flying-downstream |
-| acantilado_excursionistas.mp4 | nps-video-grca-nankoweap-granaries---hikers-pan-to-river | Nankoweap Granaries - Hikers, Pan to River (Grand Canyon NP) | NPS Video: Blum, Wells, and Wang | 0.5–4.1 s | Dominio público (PDM 1.0) | https://archive.org/details/nps-video-grca-nankoweap-granaries---hikers-pan-to-river |
-| risco_redwall_sol.mp4 | nps-video-grca-redwall-limestone-abutment-in-sun---b-roll-video | Redwall Limestone Abutment in Sun - B-roll Video (Grand Canyon NP) | NPS Video: Richard Burton | 12.0–13.2 s | Dominio público (PDM 1.0) | https://archive.org/details/nps-video-grca-redwall-limestone-abutment-in-sun---b-roll-video |
-| canon_aereo_desert_view.mp4 | nps-video-grca-desert-view-rim-country---b-roll-video | Desert View Rim Country - B-Roll Video (Grand Canyon NP) | NPS Video: Richard Burton | 3.0–6.8 s | Dominio público (PDM 1.0) | https://archive.org/details/nps-video-grca-desert-view-rim-country---b-roll-video |
+| Archivo (src/) | Id de Mixkit | Tramo | Ficha |
+|---|---|---|---|
+| foto_rostro.mp4 | 50550 | 0–4 s | https://mixkit.co/free-stock-video/50550/ |
+| foto_gira.mp4 | 50552 | 3–9.2 s | https://mixkit.co/free-stock-video/50552/ |
+| foto_perfil.mp4 | 50556 | 10.6–14.5 s | https://mixkit.co/free-stock-video/50556/ |
+| cima.mp4 | 50548 | 6.5–10.1 s | https://mixkit.co/free-stock-video/50548/ |
+| cascada.mp4 | 50567 | 5–8 s | https://mixkit.co/free-stock-video/50567/ |
+| poza.mp4 | 50544 | 2–5 s | https://mixkit.co/free-stock-video/50544/ |
+| c_ladera.mp4 | 50543 | 8–11 s | https://mixkit.co/free-stock-video/50543/ |
+| c_lentes.mp4 | 50546 | 0.6–3.6 s | https://mixkit.co/free-stock-video/50546/ |
+| c_mirador.mp4 | 50549 | 6–9 s | https://mixkit.co/free-stock-video/50549/ |
+| c_caida.mp4 | 50564 | 4–7 s | https://mixkit.co/free-stock-video/50564/ |
+| c_tronco.mp4 | 50545 | 4–7 s | https://mixkit.co/free-stock-video/50545/ |
+| c_cielo.mp4 | 50563 | 5.9–8.9 s | https://mixkit.co/free-stock-video/50563/ |
+| c_sendero.mp4 | 50560 | 6–9 s | https://mixkit.co/free-stock-video/50560/ |
+| c_contrapicado.mp4 | 50559 | 0.4–3.4 s | https://mixkit.co/free-stock-video/50559/ |
+| c_botas.mp4 | 50561 | 4–7 s | https://mixkit.co/free-stock-video/50561/ |
+| c_helecho.mp4 | 50557 | 3–6 s | https://mixkit.co/free-stock-video/50557/ |
+| c_roca.mp4 | 50553 | 6–9 s | https://mixkit.co/free-stock-video/50553/ |
+| c_sombra.mp4 | 50569 | 9–12 s | https://mixkit.co/free-stock-video/50569/ |
+| c_orilla.mp4 | 50568 | 2–5 s | https://mixkit.co/free-stock-video/50568/ |
 
-La persona a cámara es un guardabosques del NPS en un video oficial del servicio; no se usa a la persona del reel.
+La persona no se identifica ni se le atribuye lo que dice el texto.
 
 Interfaz de chat, íconos, nombres («Lumen», «Ana», archivos) y todos los textos en pantalla: propios, dibujados por
 código. No se usa ninguna marca ni logotipo real.

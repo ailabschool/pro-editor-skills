@@ -18,6 +18,7 @@ montaje.json:
      {"puente": "pero", "dur": 18},
      {"pieza": "cita", "dur": 84, "texto": "...", "autor": "..."} ]}
 
+Para encuadrar o acomodar distinto en un formato, cualquier parte del bloque acepta su ajuste: "toma": {"src": "a.mp4", "9:16": {"cam": {...}}}.
 Un bloque con "edl" entra completo como un solo plano: conserva sus cuadros por segundo, subtítulos, gráficos y acabado, aunque
 los demás sean distintos. Si apuntas al EDL de un formato y pides el otro, busca solo el hermano (edl_169.json / edl_916.json).
 Cada bloque acepta "une": "corte" | nombre de transición | {"type", "frames"} para mandar tú en la unión; si no, se elige sola.
@@ -46,7 +47,10 @@ def pieles():
 
 
 def piel(n, T=None):
+    """Una piel por nombre, o a tu medida: {"como": "nombre", "acento": "#..."}."""
     T = T or pieles()
+    if isinstance(n, dict):
+        return dict(piel(n["como"], T) if n.get("como") else {}, **{k: v for k, v in n.items() if k != "como"})
     if n not in T:
         raise SystemExit(f"No conozco la piel «{n}». Las que hay: " + ", ".join(sorted(T)))
     p = T[n]
@@ -65,6 +69,12 @@ def _lab(c):
 def _tono(c):
     L, a, b = _lab(c)
     return math.degrees(math.atan2(b, a)) % 360, math.hypot(a, b)
+
+
+def _estilo(p, que):
+    """Luz, acento y paso con los que se compara un estilo con otro: «estilo» en kit/pieles.json; si no lo trae, los de la piel."""
+    v = (p.get("estilo") or {}).get(que)
+    return v if v else p["fondo"]["color"] if que == "luz" else p.get("paso", 1) if que == "paso" else p.get("acento", "#ffffff")
 
 
 # qué texturas conviven: 2 = de la misma familia, 1 = se toleran, 0 = se pelean
@@ -87,8 +97,8 @@ def combina(a, b, T=None):
     T = T or pieles()
     A, B = piel(a, T), piel(b, T)
     favor, contra, n = [], [], 0.0
-    # luz del fondo
-    la, lb = _lab(A["fondo"]["color"])[0], _lab(B["fondo"]["color"])[0]
+    # luz del fondo (la del reel de cada estilo, no la del fondo de sus piezas, que siempre es más sobrio)
+    la, lb = _lab(_estilo(A, "luz"))[0], _lab(_estilo(B, "luz"))[0]
     dl = abs(la - lb)
     if dl < 14:
         n += 16; favor.append("fondos con la misma luz: el corte no deslumbra")
@@ -97,7 +107,7 @@ def combina(a, b, T=None):
     else:
         n += 2
     # color de acento
-    (ha, ca), (hb, cb) = _tono(A.get("acento", "#ffffff")), _tono(B.get("acento", "#ffffff"))
+    (ha, ca), (hb, cb) = _tono(_estilo(A, "acento")), _tono(_estilo(B, "acento"))
     d = min(abs(ha - hb), 360 - abs(ha - hb))
     if min(ca, cb) < 14:
         n += 16; favor.append("uno de los dos casi no usa color, así que el acento del otro manda")
@@ -124,7 +134,7 @@ def combina(a, b, T=None):
     n += {0: 6, 1: 6, 2: 3}.get(de, 0)
     if de >= 3:
         contra.append("uno va muy rápido y el otro muy lento: baja o sube la energía en medio")
-    if (A.get("paso", 1) > 1) != (B.get("paso", 1) > 1):
+    if (_estilo(A, "paso") > 1) != (_estilo(B, "paso") > 1):
         contra.append("uno se mueve a pasos (12 cuadros) y el otro continuo: se nota el cambio")
         n -= 4
     if dl >= 45:                                               # al final: casi siempre se arregla con un puente
@@ -197,18 +207,47 @@ def busca_formato(p, f):
     return p, False
 
 
+LEE = dict.fromkeys(("texto", "titulo", "respuesta", "palabra", "puntos", "nombre", "prefijo", "sufijo"), 1.0)   # lo que el público lee completo…
+LEE.update(dict.fromkeys(("autor", "cargo", "nota", "silabas", "clase", "pie"), .4))                            # …y lo que mira de reojo
+
+
 def _letras(b):
+    """Letras que hay que alcanzar a leer en una pieza (sin rutas, colores ni ajustes)."""
     n = 0
     def rec(v, k=""):
         nonlocal n
-        if isinstance(v, str) and k not in ("src", "imagen", "piel", "grafica", "fuente", "modo", "alinea", "etiqueta", "cuenta", "marca", "logo", "look", "lado", "forma", "pieza", "scene", "type"):
-            n += len(v.replace("*", "").replace("|", ""))
+        if isinstance(v, str):
+            n += LEE.get(k, 0) * len(v.replace("*", "").replace("|", ""))
         elif isinstance(v, dict):
-            for a, x in v.items(): rec(x, a)
+            for a, x in v.items():
+                if a not in ("toma", "retrato", "imagen", "toma_respuesta", "logo"): rec(x, a)
         elif isinstance(v, list):
             for x in v: rec(x, k)
     rec({k: v for k, v in b.items() if not k.startswith("_")})
-    return n
+    return int(round(n))
+
+
+ARCHIVOS = ("src", "imagen", "logo", "edl")                     # claves que llevan una ruta (a cualquier profundidad)
+
+
+def _rutas(v, rel, k=""):
+    """Copia de un bloque con todas sus rutas relativas al EDL de salida: toma, retrato, toma_respuesta, hitos[].toma, puntos[].toma, a.toma…"""
+    if isinstance(v, dict): return {a: _rutas(x, rel, a) for a, x in v.items()}
+    if isinstance(v, list): return [_rutas(x, rel, k) for x in v]
+    return rel(v) if isinstance(v, str) and v and k in ARCHIVOS else v
+
+
+def _formato(v, f):
+    """Ajustes por formato: cualquier parte de un bloque puede llevar "9:16": {...} (o "16:9", "1:1", "4:5") con lo que cambia ahí."""
+    if isinstance(v, list): return [_formato(x, f) for x in v]
+    if not isinstance(v, dict): return v
+    return {k: _formato(x, f) for k, x in dict({k: x for k, x in v.items() if k not in TAM}, **(v.get(f) or {})).items()}
+
+
+def _tomas(v):
+    """¿La pieza lleva alguna toma filmada o foto, aunque sea dentro de un punto o de un lado?"""
+    if isinstance(v, dict): return any(a in ("toma", "retrato", "toma_respuesta", "imagen") and x or _tomas(x) for a, x in v.items() if a != "_start")
+    return any(_tomas(x) for x in v) if isinstance(v, list) else False
 
 
 def arma(m, base, sal, f, medir=True):
@@ -221,7 +260,7 @@ def arma(m, base, sal, f, medir=True):
     rel = lambda p: os.path.relpath(os.path.join(base, p) if not os.path.isabs(p) else p, sal).replace(os.sep, "/")
     ult = m.get("piel")
     for j, b in enumerate(m["bloques"]):
-        b = dict(b)
+        b = _formato(b, f)
         une = b.pop("une", None)
         nom = b.pop("nombre", None)
         if "edl" in b:
@@ -259,10 +298,7 @@ def arma(m, base, sal, f, medir=True):
             pl = b.pop("piel", None) or ult
             if not pl:
                 raise SystemExit(f"Bloque {j + 1}: falta la piel. Ponla en el bloque o arriba, en \"piel\".")
-            for c in ("imagen", "logo"):
-                if isinstance(b.get(c), str): b[c] = rel(b[c])
-            for c in ("toma", "retrato", "imagen"):
-                if isinstance(b.get(c), dict) and b[c].get("src"): b[c] = dict(b[c], src=rel(b[c]["src"]))
+            b = _rutas(b, rel)
             n = _letras(b)
             nec = (n / CPS + .5) * fps
             s = dict({"scene": "bl_" + z, "piel": pl, "clean": True, "acabado": True}, **b)
@@ -280,9 +316,11 @@ def arma(m, base, sal, f, medir=True):
             info = dict(tipo="toma", piel=pl, nombre=nom or os.path.basename(b["src"]))
         else:
             raise SystemExit(f"Bloque {j + 1}: necesita \"edl\", \"pieza\", \"puente\" o \"src\".")
+        ult = info["piel"] or ult                              # una piel a la medida ({"como": ...}) también se hereda
+        if isinstance(info["piel"], dict):
+            info["piel"] = info["piel"].get("como")
         if info["piel"] and info["piel"] not in T:
-            info["piel"] = None
-        ult = info["piel"] or ult
+            ult = None if ult == info["piel"] else ult; info["piel"] = None
         planos.append((s, info, une))
     edl = {"w": W, "h": H, "fps": fps, "finish": {"grain": 0, "vignette": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1}, "shots": [p[0] for p in planos]}
     med = mide(edl, sal) if medir else None
@@ -384,7 +422,7 @@ def revisa(planos, avisos, fps):
         if i["tipo"] != "puente" and s["dur"] / fps < .4:
             avisos.append(f"bloque {k + 1} ({i['nombre']}): dura {seg(s['dur'])}; un bloque de menos de 0.4 s no se entiende solo, úsalo dentro de una ráfaga")
     tx = [i["tipo"] == "pieza" and i.get("pieza") in TEXTO for _, i, _ in planos]
-    toma = [bool(s.get("toma") or s.get("retrato")) for s, _, _ in planos]
+    toma = [_tomas(s) for s, _, _ in planos]
     for k in range(2, len(planos)):
         if all(tx[k - 2:k + 1]) and not any(toma[k - 2:k + 1]):
             avisos.append(f"bloques {k - 1} a {k + 1}: tres piezas de puro texto seguidas; mete una toma, una tarjeta o ponle \"toma\" a una de ellas")
@@ -435,7 +473,7 @@ def main():
     if x.plantilla is not None: return cmd_plantilla(x.plantilla)
     if x.pieles:
         for k, v in pieles().items():
-            v = piel(k); print(f"{k:42s} {v['textura']:9s} {v['letra']:12s} {v['tono']:10s} energía {v['energia']}  {v['fondo']['color']} {v['tinta']} {v['acento']}")
+            v = piel(k); print(f"{k:42s} {v['textura']:9s} {v['letra']:12s} {v['tono']:10s} energía {v['energia']}  {_estilo(v, 'luz')} {v['tinta']} {_estilo(v, 'acento')}")
         return
     if not x.montaje:
         a.error("falta el montaje.json (o usa --plantilla para empezar uno)")

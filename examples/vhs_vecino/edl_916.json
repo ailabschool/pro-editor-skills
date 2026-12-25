@@ -1,0 +1,837 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.15,
+  "grain": 0.01,
+  "bloom": 0.05,
+  "soft": 0.3,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "vh_toma",
+   "dur": 32,
+   "src": "src/v_sale.mp4",
+   "look": "none",
+   "in": 1.7,
+   "foco": [
+    0.45,
+    0.5
+   ],
+   "en": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1,
+    1
+   ],
+   "gana": [
+    1.4,
+    2
+   ],
+   "paso": 3,
+   "gfx": [
+    {
+     "type": "vh_osd",
+     "alto": 0.044,
+     "lineas": [
+      [
+       "CÁM 02  PASILLO",
+       0.08,
+       0.14
+      ],
+      [
+       "LUN",
+       0.92,
+       0.14,
+       "d"
+      ]
+     ],
+     "reloj": {
+      "desde": "19:02:04",
+      "x": 0.92,
+      "y": 0.17,
+      "ancla": "d"
+     },
+     "dur": 32,
+     "start": 0
+    },
+    {
+     "type": "title",
+     "text": "El vecino del 4",
+     "x": 0.5,
+     "y": 0.735,
+     "start": 0,
+     "dur": 32,
+     "size": 0.036,
+     "weight": "SemiBold",
+     "color": "#f4f1e8",
+     "tracking": -0.02,
+     "fade_in": 2,
+     "shadow": 1.0,
+     "max_w": 0.86
+    }
+   ]
+  },
+  {
+   "scene": "vh_toma",
+   "dur": 22,
+   "src": "src/v_oscuro.mp4",
+   "look": "none",
+   "in": 5.2,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "en": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1,
+    1
+   ],
+   "gana": [
+    1.95,
+    4
+   ],
+   "paso": 3,
+   "gfx": [
+    {
+     "type": "vh_osd",
+     "alto": 0.044,
+     "lineas": [
+      [
+       "CÁM 02  PASILLO",
+       0.08,
+       0.14
+      ],
+      [
+       "MAR",
+       0.92,
+       0.14,
+       "d"
+      ]
+     ],
+     "reloj": {
+      "desde": "19:01:47",
+      "x": 0.92,
+      "y": 0.17,
+      "ancla": "d"
+     },
+     "dur": 22,
+     "start": 0
+    },
+    {
+     "type": "title",
+     "text": "sale todas las noches.",
+     "x": 0.5,
+     "y": 0.735,
+     "start": 0,
+     "dur": 22,
+     "size": 0.036,
+     "weight": "SemiBold",
+     "color": "#f4f1e8",
+     "tracking": -0.02,
+     "fade_in": 2,
+     "shadow": 1.0,
+     "max_w": 0.86
+    }
+   ]
+  },
+  {
+   "scene": "vh_toma",
+   "dur": 20,
+   "src": "src/v_sale.mp4",
+   "look": "none",
+   "in": 5.4,
+   "foco": [
+    0.6,
+    0.4
+   ],
+   "en": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.1,
+    1.1
+   ],
+   "gana": [
+    1.4,
+    2
+   ],
+   "paso": 3,
+   "gfx": [
+    {
+     "type": "vh_osd",
+     "alto": 0.044,
+     "lineas": [
+      [
+       "CÁM 02  PASILLO",
+       0.08,
+       0.14
+      ],
+      [
+       "MIÉ",
+       0.92,
+       0.14,
+       "d"
+      ]
+     ],
+     "reloj": {
+      "desde": "19:02:31",
+      "x": 0.92,
+      "y": 0.17,
+      "ancla": "d"
+     },
+     "dur": 20,
+     "start": 0
+    },
+    {
+     "type": "title",
+     "text": "sale todas las noches.",
+     "x": 0.5,
+     "y": 0.735,
+     "start": 0,
+     "dur": 20,
+     "size": 0.036,
+     "weight": "SemiBold",
+     "color": "#f4f1e8",
+     "tracking": -0.02,
+     "fade_in": 2,
+     "shadow": 1.0,
+     "max_w": 0.86
+    }
+   ]
+  },
+  {
+   "scene": "vh_toma",
+   "dur": 30,
+   "src": "src/v_entra.mp4",
+   "look": "none",
+   "in": 5.0,
+   "foco": [
+    0.27,
+    0.5
+   ],
+   "en": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1,
+    1
+   ],
+   "gana": [
+    1.95,
+    4
+   ],
+   "paso": 3,
+   "gfx": [
+    {
+     "type": "vh_osd",
+     "alto": 0.044,
+     "lineas": [
+      [
+       "CÁM 02  PASILLO",
+       0.08,
+       0.14
+      ],
+      [
+       "JUE",
+       0.92,
+       0.14,
+       "d"
+      ]
+     ],
+     "reloj": {
+      "desde": "23:48:10",
+      "x": 0.92,
+      "y": 0.17,
+      "ancla": "d"
+     },
+     "dur": 30,
+     "start": 0
+    },
+    {
+     "type": "title",
+     "text": "Vuelve a medianoche.",
+     "x": 0.5,
+     "y": 0.735,
+     "start": 0,
+     "dur": 30,
+     "size": 0.036,
+     "weight": "SemiBold",
+     "color": "#f4f1e8",
+     "tracking": -0.02,
+     "fade_in": 2,
+     "shadow": 1.0,
+     "max_w": 0.86
+    }
+   ]
+  },
+  {
+   "scene": "vh_noticia",
+   "dur": 44,
+   "look": "none",
+   "src": "src/v_reportera.mp4",
+   "in": 0.3,
+   "foco": [
+    0.6,
+    0.5
+   ],
+   "en": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "fondo": {
+    "src": "src/v_sale.mp4",
+    "in": 0,
+    "foco": [
+     0.45,
+     0.5
+    ],
+    "en": [
+     0.5,
+     0.5
+    ],
+    "zoom": [
+     1.1,
+     1.14
+    ],
+    "gana": [
+     2.0,
+     8
+    ]
+   },
+   "gfx": [
+    {
+     "type": "vh_cintillo",
+     "arriba": "NOTAS DEL BARRIO",
+     "titulo": [
+      "¿A DÓNDE VA",
+      "EL VECINO DEL 4?"
+     ],
+     "y": 0.665,
+     "alto": 0.066,
+     "start": 0,
+     "dur": 44
+    },
+    {
+     "type": "vh_osd",
+     "alto": 0.042,
+     "lineas": [
+      [
+       "EN VIVO",
+       0.86,
+       0.14,
+       "d"
+      ]
+     ],
+     "rec": [
+      0.9,
+      0.152
+     ],
+     "start": 0,
+     "dur": 44
+    }
+   ]
+  },
+  {
+   "scene": "vh_toma",
+   "dur": 22,
+   "src": "src/v_sale.mp4",
+   "look": "none",
+   "in": 6.2,
+   "foco": [
+    0.62,
+    0.34
+   ],
+   "en": [
+    0.5,
+    0.42
+   ],
+   "zoom": [
+    1.5,
+    1.6
+   ],
+   "gana": [
+    1.9,
+    6
+   ],
+   "paso": 4,
+   "gfx": [
+    {
+     "type": "vh_cintillo",
+     "arriba": "NOTAS DEL BARRIO",
+     "titulo": [
+      "«NUNCA SALUDA»"
+     ],
+     "y": 0.665,
+     "alto": 0.066,
+     "dur": 22,
+     "start": 0
+    },
+    {
+     "type": "vh_osd",
+     "alto": 0.042,
+     "lineas": [
+      [
+       "EN VIVO",
+       0.86,
+       0.14,
+       "d"
+      ]
+     ],
+     "rec": [
+      0.9,
+      0.152
+     ],
+     "dur": 22,
+     "start": 0
+    }
+   ]
+  },
+  {
+   "scene": "vh_noticia",
+   "dur": 28,
+   "look": "none",
+   "src": "src/v_reportera.mp4",
+   "in": 2.4,
+   "foco": [
+    0.555,
+    0.36
+   ],
+   "en": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.25,
+    1.3
+   ],
+   "fondo": {
+    "src": "src/v_sale.mp4",
+    "in": 0,
+    "foco": [
+     0.45,
+     0.5
+    ],
+    "en": [
+     0.5,
+     0.5
+    ],
+    "zoom": [
+     1.4,
+     1.4
+    ],
+    "gana": [
+     2.0,
+     8
+    ]
+   },
+   "gfx": [
+    {
+     "type": "vh_cintillo",
+     "arriba": "NOTAS DEL BARRIO",
+     "titulo": [
+      "NADIE LO SABE."
+     ],
+     "y": 0.665,
+     "alto": 0.066,
+     "start": 0,
+     "dur": 28
+    },
+    {
+     "type": "vh_osd",
+     "alto": 0.042,
+     "lineas": [
+      [
+       "EN VIVO",
+       0.86,
+       0.14,
+       "d"
+      ]
+     ],
+     "rec": [
+      0.9,
+      0.152
+     ],
+     "start": 0,
+     "dur": 28
+    }
+   ]
+  },
+  {
+   "scene": "vh_toma",
+   "dur": 26,
+   "src": "src/v_tele.mp4",
+   "look": "none",
+   "in": 0.5,
+   "foco": [
+    0.62,
+    0.5
+   ],
+   "en": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "gana": [
+    1.7,
+    2
+   ],
+   "gfx": [
+    {
+     "type": "title",
+     "text": "Él también lo ve.",
+     "x": 0.5,
+     "y": 0.735,
+     "start": 4,
+     "dur": 22,
+     "size": 0.036,
+     "weight": "SemiBold",
+     "color": "#f4f1e8",
+     "tracking": -0.02,
+     "fade_in": 2,
+     "shadow": 1.0,
+     "max_w": 0.86
+    }
+   ]
+  },
+  {
+   "scene": "vh_toma",
+   "dur": 30,
+   "src": "src/v_control.mp4",
+   "look": "none",
+   "in": 1.0,
+   "foco": [
+    0.68,
+    0.5
+   ],
+   "en": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "gana": [
+    2.1,
+    2
+   ],
+   "gfx": [
+    {
+     "type": "title",
+     "text": "Y le apaga.",
+     "x": 0.5,
+     "y": 0.735,
+     "start": 8,
+     "dur": 22,
+     "size": 0.036,
+     "weight": "SemiBold",
+     "color": "#f4f1e8",
+     "tracking": -0.02,
+     "fade_in": 2,
+     "shadow": 1.0,
+     "max_w": 0.86
+    }
+   ]
+  },
+  {
+   "scene": "vh_toma",
+   "dur": 24,
+   "src": "src/v_negro.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#120b08"
+     ],
+     [
+      0.5,
+      "#8d6748"
+     ],
+     [
+      1,
+      "#ffe9c6"
+     ]
+    ],
+    "mix": 0.42,
+    "gamma": 1.0
+   },
+   "in": 2.0,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "en": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "gana": [
+    1.32,
+    6
+   ],
+   "gfx": [
+    {
+     "type": "vh_osd",
+     "alto": 0.05,
+     "lineas": [
+      [
+       "PLAY",
+       0.08,
+       0.14
+      ],
+      [
+       "SP",
+       0.92,
+       0.14,
+       "d"
+      ]
+     ],
+     "dur": 24,
+     "start": 0
+    }
+   ]
+  },
+  {
+   "scene": "vh_toma",
+   "dur": 34,
+   "src": "src/v_pinta2.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#120b08"
+     ],
+     [
+      0.5,
+      "#8d6748"
+     ],
+     [
+      1,
+      "#ffe9c6"
+     ]
+    ],
+    "mix": 0.42,
+    "gamma": 1.0
+   },
+   "in": 3.4,
+   "foco": [
+    0.55,
+    0.5
+   ],
+   "en": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "gana": [
+    1.12,
+    5
+   ],
+   "gfx": [
+    {
+     "type": "vh_osd",
+     "alto": 0.05,
+     "lineas": [
+      [
+       "PLAY",
+       0.08,
+       0.14
+      ],
+      [
+       "SP",
+       0.92,
+       0.14,
+       "d"
+      ]
+     ],
+     "dur": 34,
+     "start": 0
+    },
+    {
+     "type": "title",
+     "text": "Iba a clase",
+     "x": 0.5,
+     "y": 0.735,
+     "start": 2,
+     "dur": 16,
+     "size": 0.036,
+     "weight": "SemiBold",
+     "color": "#f4f1e8",
+     "tracking": -0.02,
+     "fade_in": 2,
+     "shadow": 1.0,
+     "max_w": 0.86
+    },
+    {
+     "type": "title",
+     "text": "de dibujo.",
+     "x": 0.5,
+     "y": 0.735,
+     "start": 18,
+     "dur": 16,
+     "size": 0.036,
+     "weight": "SemiBold",
+     "color": "#f4f1e8",
+     "tracking": -0.02,
+     "fade_in": 2,
+     "shadow": 1.0,
+     "max_w": 0.86
+    }
+   ]
+  },
+  {
+   "scene": "vh_toma",
+   "dur": 40,
+   "src": "src/v_pinta.mp4",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#120b08"
+     ],
+     [
+      0.5,
+      "#8d6748"
+     ],
+     [
+      1,
+      "#ffe9c6"
+     ]
+    ],
+    "mix": 0.42,
+    "gamma": 1.0
+   },
+   "in": 6.6,
+   "foco": [
+    0.6,
+    0.5
+   ],
+   "en": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "gana": [
+    1.12,
+    5
+   ],
+   "gfx": [
+    {
+     "type": "vh_osd",
+     "alto": 0.05,
+     "lineas": [
+      [
+       "PLAY",
+       0.08,
+       0.14
+      ],
+      [
+       "SP",
+       0.92,
+       0.14,
+       "d"
+      ]
+     ],
+     "dur": 40,
+     "start": 0
+    },
+    {
+     "type": "title",
+     "text": "Su primer retrato",
+     "x": 0.5,
+     "y": 0.735,
+     "start": 6,
+     "dur": 34,
+     "size": 0.036,
+     "weight": "SemiBold",
+     "color": "#f4f1e8",
+     "tracking": -0.02,
+     "fade_in": 2,
+     "shadow": 1.0,
+     "max_w": 0.86
+    }
+   ]
+  },
+  {
+   "scene": "vh_par",
+   "dur": 58,
+   "look": "none",
+   "a": {
+    "src": "src/v_pinta.mp4",
+    "in": 8.2,
+    "foco": [
+     0.62,
+     0.4
+    ],
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "gana": [
+     1.25,
+     4
+    ]
+   },
+   "b": {
+    "src": "src/v_cara.mp4",
+    "in": 1.0,
+    "foco": [
+     0.56,
+     0.45
+    ],
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "gana": [
+     1.4,
+     4
+    ]
+   },
+   "gfx": [
+    {
+     "type": "title",
+     "text": "fue el suyo.",
+     "x": 0.5,
+     "y": 0.535,
+     "start": 6,
+     "dur": 52,
+     "size": 0.036,
+     "weight": "SemiBold",
+     "color": "#f4f1e8",
+     "tracking": -0.02,
+     "fade_in": 2,
+     "shadow": 1.0,
+     "max_w": 0.86
+    }
+   ]
+  }
+ ]
+}

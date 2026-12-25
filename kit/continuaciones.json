@@ -1178,7 +1178,7 @@
      "bloque": {
       "pieza": "pregunta",
       "dur": 48,
-      "texto": "¿Qué se *queda*?"
+      "texto": "¿A quién *copias*?"
      }
     },
     {
@@ -1186,9 +1186,9 @@
      "bloque": {
       "pieza": "definicion",
       "dur": 89,
-      "palabra": "oficio",
+      "palabra": "voz",
       "clase": "sustantivo",
-      "texto": "Hacerlo *bien* cuando nadie está viendo."
+      "texto": "Lo que queda cuando dejas de *imitar*."
      }
     },
     {
@@ -1196,7 +1196,7 @@
      "bloque": {
       "pieza": "cierre",
       "dur": 54,
-      "texto": "Sigue *leyendo*",
+      "texto": "Sigue *probando*",
       "marca": "Tu marca",
       "cuenta": "@tucuenta"
      }

@@ -64,38 +64,40 @@ shots.append({"scene": "kt_detras", "dur": 48, "clean": True, "src": "src/astron
               "cam": {"s": [1.0, 1.04]}, "cam_sujeto": {"s": e([.80, .86], [.76, .82]), "x": e([.028, .036], [-.02, .0]), "y": e([-.125, -.173], [.125, .095])},
               "fondo_src": "src/nubes.mp4", "fondo_in": .4, "cam_fondo": {"s": [1.3, 1.08], "y": e(0, 0)}, "fondo": "bn", "borde": AMB, "sujeto_f": 5,
               "caja": CAJA,
-              "textos": [{"t": "otra", "f": 21, "x": e(.022, .08), "y": e(.34, .235), "cap": e(.19 if AILAB else .225, .27), "font": FB},
-                         {"t": "vez", "f": 28, "x": e(.70 if AILAB else .712, .47), "y": e(.34, .37), "cap": e(.19 if AILAB else .225, .27), "font": FB}],
+              "textos": [{"t": "otra", "f": 21, "x": e(.05, .08), "y": e(.34, .235), "cap": e(.17 if AILAB else .198, .27), "font": FB},
+                         {"t": "vez", "f": 28, "x": e(.695 if AILAB else .70, .47), "y": e(.34, .37), "cap": e(.17 if AILAB else .198, .27), "font": FB}],
               "accent": ["", "invert_pure"] + [""] * 45 + ["invert_pure"],
               "gfx": [fila([{"w": "y", "f": 0}, {"w": "el Sol", "f": 4}, {"w": "sale", "f": 10}], modo="centro", y=e(.84, .74), size=.07, gap=.03, sombra=.8)]})
 
 # 5 · cifra gigante sobre metraje que corta cada 3–5 cuadros [5–7.5 s]
 t0 = T()
 DURS = [3, 3, 3, 2, 3, 3, 2, 3, 2, 3, 3, 2, 5, 3, 3, 4, 3, 2, 3, 2, 3, 1]      # cortes medidos del fondo
-CL = [("nubes", 0, 1.35), ("costa", .5, 1.5), ("desierto", .2, 1.35), ("aurora", 1.2, 1.4), ("noche", .5, 1.4), ("sol", .4, 1.35), ("azul", .1, 1.2), e(("caja", .6, 1.4), ("desierto", 1.8, 1.5))]
+# primero la Tierra que cambia y, cuando la frase ya está completa, solo la aurora: una imagen limpia detrás de tres tamaños de letra
+CL = [("nubes", 0, 1.35), ("costa", .5, 1.5), ("desierto", .2, 1.35), ("sol", .4, 1.35), ("nubes", 1.4, 1.5), ("costa", 1.6, 1.3), ("desierto", 1.8, 1.5)]
 for j, d in enumerate(DURS):
-    n, a, z = CL[j % len(CL)]
-    shots.append({"src": f"src/{n}.mp4", "in": round(a + (j // len(CL)) * .7, 2) if n != "azul" else .1, "dur": d, "look": FRIO,
-                  "cam": {"s": [z, z + .05]}, "clean": True, "fx": {"dof": {"strength": .4}}})
-gfx.append({"type": "kt_cifra", "start": t0, "dur": T() - t0, "cap": e(.34, .30), "y": e(.5, .44), "ancho": e(.86, .88), "color": BLA,
+    n, a, z = CL[j] if j < len(CL) else ("aurora", [.3, 1.6, 2.7][(j - 7) % 3] + (j - 7) * .03, [1.3, 1.5, 1.15][(j - 7) % 3])
+    shots.append({"src": f"src/{n}.mp4", "in": round(a, 2), "dur": d, "look": FRIO,
+                  "cam": {"s": [z, z + .05]}, "clean": True, "fx": {"dof": {"strength": .4}, "gain": .85}})
+gfx.append({"type": "kt_cifra", "start": t0, "dur": T() - t0, "cap": e(.24, .21), "y": e(.5, .44), "ancho": e(.66, .74), "color": BLA,
             "parts": [{"t": "1", "f": 4, "font": FX, "color": AMB}, {"t": "6", "f": 10, "font": FX, "color": AMB}, {"t": " vueltas", "f": 20, "font": FB, "stretch": True}],
-            "arriba": {"t": "Son", "f": 1, "font": F, "color": BLA}, "abajo": {"t": "en 24 horas.", "f": 36, "font": F, "color": BLA}, "zoom": [50, 1.12, 9]})
+            "arriba": {"t": "Son", "f": 1, "font": F, "color": BLA, "cap": e(.036, .034)}, "abajo": {"t": "en 24 horas.", "f": 36, "font": F, "color": BLA, "cap": e(.036, .034)}, "zoom": [50, 1.12, 9]})
 
 # 6 · dieciséis fotos reales en cascada, que se abren; luego la línea día/noche [9.4–12 s: portadas y gráfica]
-ONDA = [[0, .62], [.04, .5], [.08, .36], [.12, .26], [.16, .22], [.2, .26], [.24, .36], [.28, .5], [.32, .62], [.36, .74], [.40, .82], [.44, .85], [.48, .82], [.52, .74], [.56, .62],
-        [.60, .5], [.64, .36], [.68, .26], [.72, .22], [.76, .26], [.80, .36], [.84, .5], [.88, .62], [.92, .74], [.96, .82], [1.0, .85]]
-if V:
-    ONDA = [[x, round(.30 + (y - .22) * .42, 4)] for x, y in ONDA]
-TR = [[0, AMB], [8, AZUL], [14, AMB], [22, AZUL]]
+import math
+N_ONDA = 120                                         # muchos puntos: con pocos la curva se ve quebrada
+ONDA = [[round(k / N_ONDA, 4), round(e(.30, .33) - e(.13, .10) * math.sin(2 * math.pi * 2 * k / N_ONDA), 4)] for k in range(N_ONDA + 1)]
+TR = [[0, AMB], [30, AZUL], [60, AMB], [90, AZUL]]     # arriba del eje es día; abajo, noche
 shots.append({"scene": "kt_negro", "dur": 52, "clean": True,
               "gfx": [{"type": "kt_iconos", "srcs": [f"src/am_{k:02d}.jpg" for k in range(1, 17)], "cols": 4, "rows": 4, "box": e([.17, .06, .83, .94], [.06, .16, .94, .76]),
                        "celda": 1.28, "paso": 1.5, "dispersa": 38, "abre": .5, "deriva": .1, "fuera": 46, "fuera_paso": 2.2},
                       {"type": "kt_cifra", "start": 33, "dur": 19, "cap": e(.17, .15), "y": e(.5, .46), "ancho": .88, "parts": [{"t": "uno tras otro", "f": 0, "font": FB, "stretch": True}]}],
               "post": [{"type": "kt_glitch", "start": 36, "dur": 16, "fuerza": .8}]})
 shots.append({"src": "src/sol.mp4", "in": .2, "dur": 36, "clean": True, "look": HONDO, "cam": {"s": e([1.12, 1.22], [1.05, 1.14]), "x": e([-.02, .02], [.17, .14])},
-              "gfx": [{"type": "kt_grafica", "frames": 28, "pts": ONDA, "tramos": TR, "grosor": .008},
-                      fila([{"w": "día", "f": 3, "color": AMB, "font": FB}, {"w": "noche", "f": 11, "color": "#8fbcff", "font": FB}, {"w": "día", "f": 18, "color": AMB, "font": FB},
-                            {"w": "noche", "f": 26, "color": "#8fbcff", "font": FB}], modo="cuartos", y=e(.5, .68), size=.075, sombra=.8)],
+              "gfx": [{"type": "kt_grafica", "frames": 28, "pts": ONDA, "tramos": TR, "grosor": .006},
+                      *([{"type": "kt_bajo", "y": .575, "size": .056, "font": FB, "color": c, "words": ws} for c, ws in (      # en vertical, cada palabra bajo su curva
+                          (AMB, [{"w": "día", "x": .07, "f": 3}, {"w": "día", "x": .57, "f": 18}]), ("#8fbcff", [{"w": "noche", "x": .295, "f": 11}, {"w": "noche", "x": .79, "f": 26}]))] if V else
+                      [fila([{"w": "día", "f": 3, "color": AMB, "font": FB}, {"w": "noche", "f": 11, "color": "#8fbcff", "font": FB}, {"w": "día", "f": 18, "color": AMB, "font": FB},
+                            {"w": "noche", "f": 26, "color": "#8fbcff", "font": FB}], modo="cuartos", y=.60, size=.06, sombra=.8)])],
               "post": [{"type": "kt_glitch", "start": 0, "dur": 3, "fuerza": 1.0}]})
 
 # 7 · pregunta de terminal, sol de puntos que persigue a otro y respuesta que se descifra [12–16 s y 37–38 s]
@@ -115,10 +117,10 @@ if V:                                                # en vertical los dos soles
 shots.append({"src": "src/noche.mp4", "in": .3, "dur": 24, "look": "none", "clean": True, "cam": {"s": [1.02, 1.16], "x": e([-.03, .03], [-.05, .02])},
               "gfx": [fila([{"w": "Siempre", "f": 0}, {"w": "hay", "f": 6}, {"w": "alguien", "f": 12}], modo="cuartos", y=e(.5, .66), size=.07, sombra=.9)]})
 shots.append({"scene": "kt_detras", "dur": 38, "clean": True, "src": "src/estacion_foto.jpg", "matte": "src/estacion_m.png",
-              "cam": {"s": [1.0, 1.05]}, "cam_sujeto": {"s": e([.80, .87], [.52, .57]), "x": e([.03, .02], [.02, .0]), "y": e([.0, .0], [.095, .085]), "rz": e([0, 2.4], [-6, -3])},
-              "fondo_src": "src/aurora.mp4", "fondo_in": 1.6, "cam_fondo": {"s": [1.35, 1.15], "y": e(.05, .1)}, "fondo": "color", "borde": AMB,
+              "cam": {"s": [1.0, 1.05]}, "cam_sujeto": {"s": e([.62, .67], [.52, .57]), "x": e([.05, .04], [.02, .0]), "y": e([.27, .25], [.095, .085]), "rz": e([0, 2.4], [-6, -3])},
+              "fondo_src": "src/aurora.mp4", "fondo_in": 1.6, "cam_fondo": {"s": [1.35, 1.15], "y": e(.05, .1)}, "fondo": "color", "borde": AMB, "borde_k": .5,
               "textos": [{"t": "desde", "f": 0, "x": e(.045, .06), "y": e(.17, .185), "cap": e(.13, .13), "font": FB, "mosaico": False},
-                         {"t": "2000", "f": 10, "x": e(.045, .06), "y": e(.55, .325), "cap": e(.43 if AILAB else .50, .40), "font": FB, "color": BLA}],
+                         {"t": "2000", "f": 10, "x": e(.045, .06), "y": e(.46, .325), "cap": e(.38 if AILAB else .42, .40), "font": FB, "color": BLA}],
               "accent": [""] * 34 + ["invert_pure", "", "invert_pure", ""]})
 
 # 9 · ficha sobre papel: siglas que se arman con dos datos [8.6–9.4 s]

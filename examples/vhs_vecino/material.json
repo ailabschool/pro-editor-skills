@@ -1,0 +1,65 @@
+{
+ "aviso": "Clips de Coverr y Mixkit (gratis, uso comercial): se usan dentro de un video, no se reparten sueltos; por eso no vienen en el repo y este comando los baja y corta.",
+ "archivos": [
+  {
+   "a": "src/v_sale.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-an-old-man-leaving-his-apartment-9731/1080p.mp4",
+   "ini": 0.6,
+   "dur": 8.2
+  },
+  {
+   "a": "src/v_oscuro.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-closing-a-door-240/1080p.mp4",
+   "ini": 0,
+   "dur": 16
+  },
+  {
+   "a": "src/v_entra.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-entering-his-apartment-9667/1080p.mp4",
+   "ini": 0,
+   "dur": 14
+  },
+  {
+   "a": "src/v_tele.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-watching-tv-on-the-couch-9269/1080p.mp4",
+   "ini": 0.3,
+   "dur": 4
+  },
+  {
+   "a": "src/v_control.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-switching-between-channels-using-a-remote-control-5689/1080p.mp4",
+   "ini": 12,
+   "dur": 6
+  },
+  {
+   "a": "src/v_pinta.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-painting-a-self-portrait-1249/1080p.mp4",
+   "ini": 2,
+   "dur": 12
+  },
+  {
+   "a": "src/v_pinta2.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-painting-a-portrait-8242/1080p.mp4",
+   "ini": 4,
+   "dur": 11
+  },
+  {
+   "a": "src/v_negro.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-painting-with-black-paint-445/1080p.mp4",
+   "ini": 0,
+   "dur": 14
+  },
+  {
+   "a": "src/v_cara.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-old-man-s-face-3379/1080p.mp4",
+   "ini": 2.5,
+   "dur": 7
+  },
+  {
+   "a": "src/v_reportera.mp4",
+   "url": "https://assets.mixkit.co/videos/28293/28293-1080.mp4",
+   "ini": 1,
+   "dur": 6
+  }
+ ]
+}

@@ -1,0 +1,741 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.14,
+  "grain": 0.045,
+  "bloom": 0.04,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "src": "src/cam_capucha.mp4",
+   "in": 0.2,
+   "dur": 26,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#7d776d"
+     ],
+     [
+      1,
+      "#fff8ec"
+     ]
+    ],
+    "mix": 0.35,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.09480000000000009,
+     0.09480000000000009
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/cara.mp4",
+   "in": 2.0,
+   "dur": 38,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#070504"
+     ],
+     [
+      0.08,
+      "#1a130e"
+     ],
+     [
+      0.28,
+      "#7d6a57"
+     ],
+     [
+      0.52,
+      "#e2cfb2"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.5,
+    "gamma": 0.86
+   },
+   "cam": {
+    "s": [
+     0.55,
+     0.56
+    ],
+    "x": [
+     -0.21,
+     -0.21
+    ],
+    "y": [
+     -0.085,
+     -0.085
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_iris",
+    "frames": 9,
+    "color": "#0b0a09",
+    "abre": 0.1,
+    "centro": [
+     0.5,
+     0.46
+    ]
+   }
+  },
+  {
+   "src": "src/ventana.mp4",
+   "in": 0.4,
+   "dur": 38,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.5056000000000002,
+     -0.5056000000000002
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_fuga",
+    "frames": 12,
+    "color": "#ff7a3c",
+    "color2": "#ffd9a0"
+   }
+  },
+  {
+   "src": "src/cam_perilla.mp4",
+   "in": 0.5,
+   "dur": 38,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#7d776d"
+     ],
+     [
+      1,
+      "#fff8ec"
+     ]
+    ],
+    "mix": 0.35,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.09480000000000009,
+     0.09480000000000009
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_quemado",
+    "frames": 8,
+    "negativo": 2
+   }
+  },
+  {
+   "src": "src/perfil.mp4",
+   "in": 0.8,
+   "dur": 38,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.25279999999999986,
+     -0.25279999999999986
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_mancha",
+    "frames": 22,
+    "espuma": false,
+    "color": "#efe2cc",
+    "desde": "izq"
+   }
+  },
+  {
+   "src": "src/dibuja.mp4",
+   "in": 0.6,
+   "dur": 38,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.18960000000000019,
+     -0.18960000000000019
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_rasgado",
+    "frames": 20,
+    "semilla": 3
+   }
+  },
+  {
+   "src": "src/cocina.mp4",
+   "in": 0.4,
+   "dur": 38,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.44240000000000007,
+     0.44240000000000007
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_garabatos",
+    "frames": 8
+   }
+  },
+  {
+   "src": "src/balcon.mp4",
+   "in": 0.4,
+   "dur": 38,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.1,
+     1.16
+    ],
+    "x": [
+     0.09480000000000009,
+     0.09480000000000009
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_persiana",
+    "frames": 10
+   }
+  },
+  {
+   "src": "src/saluda.mp4",
+   "in": 0.6,
+   "dur": 38,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.31599999999999995,
+     -0.31599999999999995
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_radial",
+    "frames": 9,
+    "centro": [
+     0.5,
+     0.4
+    ]
+   }
+  },
+  {
+   "src": "src/pinta.mp4",
+   "in": 0.4,
+   "dur": 38,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060505"
+     ],
+     [
+      0.1,
+      "#15110e"
+     ],
+     [
+      0.34,
+      "#73675a"
+     ],
+     [
+      0.62,
+      "#dccdb4"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 0.62,
+    "gamma": 0.94
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.2528000000000001,
+     0.2528000000000001
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_temblor",
+    "frames": 20,
+    "escala": 0.3,
+    "giro": 4.0,
+    "espejo": 0
+   }
+  },
+  {
+   "src": "src/cam_dedo.mp4",
+   "in": 0.4,
+   "dur": 38,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#050505"
+     ],
+     [
+      0.5,
+      "#7d776d"
+     ],
+     [
+      1,
+      "#fff8ec"
+     ]
+    ],
+    "mix": 0.35,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.06320000000000006,
+     -0.06320000000000006
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "tg_tapa",
+    "frames": 16,
+    "cubre": 0.72
+   }
+  }
+ ],
+ "captions": [],
+ "gfx": [
+  {
+   "type": "title",
+   "text": "iris",
+   "start": 26,
+   "dur": 38,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.715,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 3,
+   "fade_out": 3,
+   "max_w": 0.86
+  },
+  {
+   "type": "title",
+   "text": "fuga de luz",
+   "start": 64,
+   "dur": 38,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.715,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 3,
+   "fade_out": 3,
+   "max_w": 0.86
+  },
+  {
+   "type": "title",
+   "text": "quemado y negativo",
+   "start": 102,
+   "dur": 38,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.715,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 3,
+   "fade_out": 3,
+   "max_w": 0.86
+  },
+  {
+   "type": "title",
+   "text": "revelador",
+   "start": 140,
+   "dur": 38,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.715,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 3,
+   "fade_out": 3,
+   "max_w": 0.86
+  },
+  {
+   "type": "title",
+   "text": "papel rasgado",
+   "start": 178,
+   "dur": 38,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.715,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 3,
+   "fade_out": 3,
+   "max_w": 0.86
+  },
+  {
+   "type": "title",
+   "text": "lápiz graso",
+   "start": 216,
+   "dur": 38,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.715,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 3,
+   "fade_out": 3,
+   "max_w": 0.86
+  },
+  {
+   "type": "title",
+   "text": "persiana",
+   "start": 254,
+   "dur": 38,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.715,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 3,
+   "fade_out": 3,
+   "max_w": 0.86
+  },
+  {
+   "type": "title",
+   "text": "golpe de flash",
+   "start": 292,
+   "dur": 38,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.715,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 3,
+   "fade_out": 3,
+   "max_w": 0.86
+  },
+  {
+   "type": "title",
+   "text": "temblor",
+   "start": 330,
+   "dur": 38,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.715,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 3,
+   "fade_out": 3,
+   "max_w": 0.86
+  },
+  {
+   "type": "title",
+   "text": "tapa de lente",
+   "start": 368,
+   "dur": 38,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.715,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#14100c",
+   "fade_in": 3,
+   "fade_out": 3,
+   "max_w": 0.86
+  }
+ ]
+}

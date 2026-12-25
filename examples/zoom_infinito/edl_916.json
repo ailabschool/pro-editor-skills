@@ -9,8 +9,8 @@
   "soft": 0.15,
   "ca": 0,
   "cap": 1.0,
-  "contrast": 1.1,
-  "saturation": 1.22
+  "contrast": 1.08,
+  "saturation": 1.12
  },
  "shots": [
   {
@@ -19,9 +19,9 @@
    "look": "none",
    "niveles": [
     {
-     "src": "src/guardabosques.mp4",
-     "in": 0.0,
-     "cx": 0.5,
+     "src": "src/foto_rostro.mp4",
+     "in": 0.15,
+     "cx": 0.55,
      "cy": 0.47,
      "zoom": [
       1.0,
@@ -58,13 +58,19 @@
         ]
        ],
        "x": 0.5,
-       "y": 0.52,
-       "ancho": 0.8
+       "y": 0.665,
+       "ancho": 0.8,
+       "sombra": 0.5
       }
      ]
     },
     {
-     "src": "src/costa.mp4",
+     "src": "src/cima.mp4",
+     "tono": [
+      0.55,
+      0.84
+     ],
+     "cx": 0.41,
      "f": 14,
      "caja": [
       0.2497,
@@ -96,15 +102,16 @@
         ]
        ],
        "ancla": "l",
-       "x": 0.1,
-       "y": 0.5,
-       "ancho": 0.52,
+       "x": 0.07,
+       "y": 0.6,
+       "ancho": 0.42,
        "interlinea": 0.8
       }
      ]
     },
     {
-     "src": "src/rayos.mp4",
+     "src": "src/cascada.mp4",
+     "cx": 0.45,
      "f": 38,
      "caja": [
       0.26,
@@ -123,19 +130,19 @@
        "degradado": [
         [
          0,
-         "#f3d21c"
+         "#d9b53a"
         ],
         [
          0.3,
-         "#58c832"
+         "#6fa94a"
         ],
         [
          0.62,
-         "#f2c41c"
+         "#dcae3c"
         ],
         [
          1,
-         "#f0641e"
+         "#d8743a"
         ]
        ],
        "desliza": {
@@ -168,7 +175,7 @@
      ]
     },
     {
-     "src": "src/sendero.mp4",
+     "src": "src/poza.mp4",
      "f": 62,
      "caja": [
       0.84,
@@ -199,9 +206,9 @@
      ]
     },
     {
-     "src": "src/guardabosques.mp4",
-     "in": 0.0,
-     "cx": 0.5,
+     "src": "src/foto_gira.mp4",
+     "in": -2.8695,
+     "cx": 0.54,
      "cy": 0.47,
      "zoom": [
       1.0,
@@ -242,17 +249,17 @@
    ],
    "paso_fps": 12,
    "expo": [
-    0.84,
-    1.16
+    1.02,
+    1.0
    ]
   },
   {
    "scene": "zi_cabeza",
    "dur": 30,
    "look": "none",
-   "src": "src/guardabosques.mp4",
-   "in": 3.6036036036036037,
-   "cx": 0.5,
+   "src": "src/foto_gira.mp4",
+   "in": 0.7341,
+   "cx": 0.54,
    "cy": 0.47,
    "zoom": [
     1.0,
@@ -302,8 +309,8 @@
     }
    ],
    "expo": [
-    0.84,
-    1.16
+    1.02,
+    1.0
    ]
   },
   {
@@ -312,9 +319,9 @@
    "curva_dur": 116,
    "look": "none",
    "centro": {
-    "src": "src/guardabosques.mp4",
-    "in": 4.604604604604605,
-    "cx": 0.5,
+    "src": "src/foto_gira.mp4",
+    "in": 1.7351,
+    "cx": 0.54,
     "cy": 0.47,
     "zoom": [
      1.0,
@@ -322,19 +329,78 @@
     ]
    },
    "celdas": [
-    "src/costa.mp4",
-    "src/rayos.mp4",
-    "src/tronco.mp4",
-    "src/rio_vuelo_canon.mp4",
-    "src/sendero.mp4",
-    "src/niebla_mar.mp4",
-    "src/acantilado_excursionistas.mp4",
-    "src/bosque_niebla.mp4",
-    "src/farallones.mp4",
-    "src/rayos_azul.mp4",
-    "src/risco_redwall_sol.mp4",
-    "src/pradera.mp4",
-    "src/canon_aereo_desert_view.mp4"
+    {
+     "src": "src/c_mirador.mp4",
+     "cx": 0.62,
+     "tono": [
+      0.55,
+      0.84
+     ]
+    },
+    {
+     "src": "src/c_caida.mp4",
+     "cx": 0.5
+    },
+    {
+     "src": "src/c_lentes.mp4",
+     "cx": 0.3
+    },
+    {
+     "src": "src/c_tronco.mp4",
+     "cx": 0.55
+    },
+    {
+     "src": "src/c_cielo.mp4",
+     "cx": 0.42,
+     "tono": [
+      0.55,
+      0.84
+     ]
+    },
+    {
+     "src": "src/c_sendero.mp4",
+     "cx": 0.42,
+     "tono": [
+      0.55,
+      0.84
+     ]
+    },
+    {
+     "src": "src/c_contrapicado.mp4",
+     "cx": 0.5,
+     "tono": [
+      0.55,
+      0.84
+     ]
+    },
+    {
+     "src": "src/c_roca.mp4",
+     "cx": 0.62
+    },
+    {
+     "src": "src/c_helecho.mp4",
+     "cx": 0.38
+    },
+    {
+     "src": "src/c_botas.mp4",
+     "cx": 0.42
+    },
+    {
+     "src": "src/c_ladera.mp4",
+     "cx": 0.62,
+     "tono": [
+      0.55,
+      0.84
+     ]
+    },
+    {
+     "src": "src/c_orilla.mp4",
+     "cx": 0.5
+    },
+    {
+     "src": "src/c_sombra.mp4",
+     "cx": 0.58
+    }
    ],
    "cols": 7,
    "rows": 7,
@@ -418,17 +484,17 @@
     }
    ],
    "expo": [
-    0.84,
-    1.16
+    1.02,
+    1.0
    ]
   },
   {
    "scene": "zi_cabeza",
    "dur": 100,
    "look": "none",
-   "src": "src/guardabosques.mp4",
-   "in": 8.775442108775442,
-   "cx": 0.5,
+   "src": "src/foto_perfil.mp4",
+   "in": 0.3,
+   "cx": 0.56,
    "cy": 0.47,
    "zoom": [
     1.0,
@@ -444,7 +510,7 @@
      "fuente": "Inter-Medium",
      "tracking": -0.03,
      "x": 0.5,
-     "y": 0.5,
+     "y": 0.755,
      "size": 0.026,
      "sombra": 0.45,
      "hasta": 30,
@@ -497,7 +563,7 @@
      "f": 79,
      "pop": 4,
      "x": 0.59,
-     "y": 0.502,
+     "y": 0.755,
      "lado": 0.1,
      "color": "#12123a",
      "glifo": "Ed",
@@ -508,7 +574,7 @@
      "f": 13,
      "sube": 22,
      "x": 0.5,
-     "y": 0.5,
+     "y": 0.755,
      "lado": 0.105,
      "color": "#5b4bdb",
      "glifo": "destello",
@@ -524,8 +590,8 @@
     }
    ],
    "expo": [
-    0.84,
-    1.16
+    1.02,
+    1.0
    ]
   },
   {
@@ -550,24 +616,101 @@
    "saludo": "Buenas tardes, Ana",
    "modelo": "Lumen 2",
    "miniaturas": [
-    "src/costa.mp4",
-    "src/rayos.mp4",
-    "src/tronco.mp4",
-    "src/rio_vuelo_canon.mp4",
-    "src/sendero.mp4",
-    "src/niebla_mar.mp4",
-    "src/acantilado_excursionistas.mp4",
-    "src/bosque_niebla.mp4",
-    "src/farallones.mp4"
+    {
+     "src": "src/c_mirador.mp4",
+     "cx": 0.62,
+     "tono": [
+      0.55,
+      0.84
+     ]
+    },
+    {
+     "src": "src/c_caida.mp4",
+     "cx": 0.5
+    },
+    {
+     "src": "src/c_lentes.mp4",
+     "cx": 0.3
+    },
+    {
+     "src": "src/c_tronco.mp4",
+     "cx": 0.55
+    },
+    {
+     "src": "src/c_cielo.mp4",
+     "cx": 0.42,
+     "tono": [
+      0.55,
+      0.84
+     ]
+    },
+    {
+     "src": "src/c_sendero.mp4",
+     "cx": 0.42,
+     "tono": [
+      0.55,
+      0.84
+     ]
+    },
+    {
+     "src": "src/c_contrapicado.mp4",
+     "cx": 0.5,
+     "tono": [
+      0.55,
+      0.84
+     ]
+    },
+    {
+     "src": "src/c_roca.mp4",
+     "cx": 0.62
+    },
+    {
+     "src": "src/c_helecho.mp4",
+     "cx": 0.38
+    }
    ],
    "adjuntos": [
-    "src/costa.mp4",
-    "src/rayos.mp4",
-    "src/tronco.mp4",
-    "src/rio_vuelo_canon.mp4",
-    "src/sendero.mp4",
-    "src/niebla_mar.mp4",
-    "src/acantilado_excursionistas.mp4"
+    {
+     "src": "src/c_mirador.mp4",
+     "cx": 0.62,
+     "tono": [
+      0.55,
+      0.84
+     ]
+    },
+    {
+     "src": "src/c_caida.mp4",
+     "cx": 0.5
+    },
+    {
+     "src": "src/c_lentes.mp4",
+     "cx": 0.3
+    },
+    {
+     "src": "src/c_tronco.mp4",
+     "cx": 0.55
+    },
+    {
+     "src": "src/c_cielo.mp4",
+     "cx": 0.42,
+     "tono": [
+      0.55,
+      0.84
+     ]
+    }
+   ],
+   "archivos": [
+    "clip-01-mirador",
+    "clip-02-cascada",
+    "clip-03-lentes",
+    "clip-04-tronco",
+    "clip-05-cielo"
+   ],
+   "pasos_txt": [
+    "Importando los 5 clips al proyecto",
+    "Armando una composición por toma",
+    "Anidando cada plano dentro del siguiente",
+    "Exportando el resultado"
    ],
    "caja_chat": [
     0.1,
@@ -640,9 +783,9 @@
     ],
     "niveles": [
      {
-      "src": "src/guardabosques.mp4",
-      "in": 0.0,
-      "cx": 0.5,
+      "src": "src/foto_rostro.mp4",
+      "in": 0.15,
+      "cx": 0.55,
       "cy": 0.47,
       "zoom": [
        1.0,
@@ -679,13 +822,19 @@
          ]
         ],
         "x": 0.5,
-        "y": 0.52,
-        "ancho": 0.8
+        "y": 0.665,
+        "ancho": 0.8,
+        "sombra": 0.5
        }
       ]
      },
      {
-      "src": "src/costa.mp4",
+      "src": "src/cima.mp4",
+      "tono": [
+       0.55,
+       0.84
+      ],
+      "cx": 0.41,
       "f": 14,
       "caja": [
        0.2497,
@@ -717,15 +866,16 @@
          ]
         ],
         "ancla": "l",
-        "x": 0.1,
-        "y": 0.5,
-        "ancho": 0.52,
+        "x": 0.07,
+        "y": 0.6,
+        "ancho": 0.42,
         "interlinea": 0.8
        }
       ]
      },
      {
-      "src": "src/rayos.mp4",
+      "src": "src/cascada.mp4",
+      "cx": 0.45,
       "f": 38,
       "caja": [
        0.26,
@@ -744,19 +894,19 @@
         "degradado": [
          [
           0,
-          "#f3d21c"
+          "#d9b53a"
          ],
          [
           0.3,
-          "#58c832"
+          "#6fa94a"
          ],
          [
           0.62,
-          "#f2c41c"
+          "#dcae3c"
          ],
          [
           1,
-          "#f0641e"
+          "#d8743a"
          ]
         ],
         "desliza": {
@@ -789,7 +939,7 @@
       ]
      },
      {
-      "src": "src/sendero.mp4",
+      "src": "src/poza.mp4",
       "f": 62,
       "caja": [
        0.84,
@@ -820,9 +970,9 @@
       ]
      },
      {
-      "src": "src/guardabosques.mp4",
-      "in": 0.0,
-      "cx": 0.5,
+      "src": "src/foto_gira.mp4",
+      "in": -2.8695,
+      "cx": 0.54,
       "cy": 0.47,
       "zoom": [
        1.0,
@@ -1000,9 +1150,9 @@
    "scene": "zi_cabeza",
    "dur": 96,
    "look": "none",
-   "src": "src/guardabosques.mp4",
-   "in": 19.61961961961962,
-   "cx": 0.5,
+   "src": "src/foto_rostro.mp4",
+   "in": 0.05,
+   "cx": 0.55,
    "cy": 0.47,
    "zoom": [
     1.0,
@@ -1090,27 +1240,57 @@
     "f": 45,
     "frames": 4,
     "ancho": 0.8,
-    "y": 0.543,
+    "y": 0.7,
     "rugoso": 1.0,
+    "degradado": [
+     [
+      0,
+      "#4b9440"
+     ],
+     [
+      0.3,
+      "#4f9a41"
+     ],
+     [
+      0.42,
+      "#a89a3c"
+     ],
+     [
+      0.52,
+      "#cf9d35"
+     ],
+     [
+      0.62,
+      "#93993d"
+     ],
+     [
+      0.73,
+      "#469043"
+     ],
+     [
+      1,
+      "#4a9244"
+     ]
+    ],
     "encima": {
      "t": "comenta",
      "f": 29,
      "size": 0.022,
-     "y": 0.505
+     "y": 0.622
     }
    },
    "expo": [
-    0.84,
-    1.16
+    1.02,
+    1.0
    ]
   },
   {
    "scene": "zi_cabeza",
    "dur": 6,
    "look": "none",
-   "src": "src/guardabosques.mp4",
-   "in": 22.822822822822825,
-   "cx": 0.5,
+   "src": "src/foto_rostro.mp4",
+   "in": 3.2532,
+   "cx": 0.55,
    "cy": 0.47,
    "zoom": [
     1.0,
@@ -1136,8 +1316,8 @@
     }
    ],
    "expo": [
-    0.84,
-    1.16
+    1.02,
+    1.0
    ]
   }
  ]
