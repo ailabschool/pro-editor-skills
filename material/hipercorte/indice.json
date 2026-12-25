@@ -1,0 +1,4189 @@
+[
+{
+"f": "maquina_01.mp4",
+"tags": [
+"maquina",
+"cielo"
+],
+"foco": [
+0.35,
+0.4
+],
+"color": true,
+"item": "archive.org American1956 — American Engineer (Part I)",
+"t0": 57.13,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "laboratorio_01.mp4",
+"tags": [
+"laboratorio",
+"retrato_perfil"
+],
+"foco": [
+0.23,
+0.356
+],
+"color": true,
+"item": "archive.org American1956 — American Engineer (Part I)",
+"t0": 98.61,
+"dur": 4.92,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956",
+"persona": true,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "laboratorio_02.mp4",
+"tags": [
+"laboratorio",
+"manos"
+],
+"foco": [
+0.5,
+0.45
+],
+"color": true,
+"item": "archive.org American1956 — American Engineer (Part I)",
+"t0": 127.37,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956",
+"persona": true,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "aula_01.mp4",
+"tags": [
+"aula"
+],
+"foco": [
+0.65,
+0.4
+],
+"color": true,
+"item": "archive.org American1956 — American Engineer (Part I)",
+"t0": 134.8,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956",
+"persona": true,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "laboratorio_03.mp4",
+"tags": [
+"laboratorio"
+],
+"foco": [
+0.6,
+0.35
+],
+"color": true,
+"item": "archive.org American1956 — American Engineer (Part I)",
+"t0": 146.44,
+"dur": 4.08,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956",
+"persona": true,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "edificio_01.mp4",
+"tags": [
+"edificio"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1956 — American Engineer (Part I)",
+"t0": 222.48,
+"dur": 5.17,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "edificio_02.mp4",
+"tags": [
+"edificio",
+"ciudad"
+],
+"foco": [
+0.7,
+0.5
+],
+"color": true,
+"item": "archive.org American1956 — American Engineer (Part I)",
+"t0": 244.8,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "ciudad_01.mp4",
+"tags": [
+"ciudad",
+"edificio"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1956 — American Engineer (Part I)",
+"t0": 204.03,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "mar_01.mp4",
+"tags": [
+"mar",
+"maquina"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1956 — American Engineer (Part I)",
+"t0": 362.67,
+"dur": 5.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "fabrica_01.mp4",
+"tags": [
+"fabrica"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1956 — American Engineer (Part I)",
+"t0": 510.87,
+"dur": 5.92,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "retrato_perfil_01.mp4",
+"tags": [
+"retrato_perfil",
+"laboratorio"
+],
+"foco": [
+0.93,
+0.4
+],
+"color": true,
+"item": "archive.org American1956 — American Engineer (Part I)",
+"t0": 527.17,
+"dur": 4.71,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956",
+"persona": true,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "edificio_03.mp4",
+"tags": [
+"edificio"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1956_2 — American Engineer (Part II)",
+"t0": 107.37,
+"dur": 5.79,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956_2",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "deporte_01.mp4",
+"tags": [
+"deporte"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1956_2 — American Engineer (Part II)",
+"t0": 136.3,
+"dur": 4.04,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956_2",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "escenario_01.mp4",
+"tags": [
+"escenario"
+],
+"foco": [
+0.62,
+0.5
+],
+"color": true,
+"item": "archive.org American1956_2 — American Engineer (Part II)",
+"t0": 161.63,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956_2",
+"persona": true,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "mar_02.mp4",
+"tags": [
+"mar"
+],
+"foco": [
+0.45,
+0.5
+],
+"color": true,
+"item": "archive.org American1956_2 — American Engineer (Part II)",
+"t0": 277.2,
+"dur": 5.92,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956_2",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "auto_01.mp4",
+"tags": [
+"auto",
+"ciudad"
+],
+"foco": [
+0.6,
+0.6
+],
+"color": true,
+"item": "archive.org American1956_2 — American Engineer (Part II)",
+"t0": 359.07,
+"dur": 5.5,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956_2",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "calle_noche_01.mp4",
+"tags": [
+"calle_noche",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1956_2 — American Engineer (Part II)",
+"t0": 121.84,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956_2",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "computadora_01.mp4",
+"tags": [
+"computadora",
+"laboratorio"
+],
+"foco": [
+0.5,
+0.4
+],
+"color": true,
+"item": "archive.org American1956_2 — American Engineer (Part II)",
+"t0": 8.4,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1956_2",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "avion_01.mp4",
+"tags": [
+"avion",
+"cielo"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org 612Magic1958 — 6 1/2 Magic Hours",
+"t0": 550.57,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/612Magic1958",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "avion_02.mp4",
+"tags": [
+"avion"
+],
+"foco": [
+0.5,
+0.45
+],
+"color": false,
+"item": "archive.org 612Magic1958 — 6 1/2 Magic Hours",
+"t0": 513.48,
+"dur": 4.38,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/612Magic1958",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "cielo_01.mp4",
+"tags": [
+"cielo",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org 612Magic1958 — 6 1/2 Magic Hours",
+"t0": 145.83,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/612Magic1958",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "multitud_01.mp4",
+"tags": [
+"multitud",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org 612Magic1958 — 6 1/2 Magic Hours",
+"t0": 613.68,
+"dur": 4.17,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/612Magic1958",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "multitud_02.mp4",
+"tags": [
+"multitud"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org 612Magic1958 — 6 1/2 Magic Hours",
+"t0": 618.41,
+"dur": 3.92,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/612Magic1958",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "manos_01.mp4",
+"tags": [
+"manos"
+],
+"foco": [
+0.5,
+0.6
+],
+"color": true,
+"item": "archive.org 612Magic1958 — 6 1/2 Magic Hours",
+"t0": 494.5,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/612Magic1958",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "retrato_01.mp4",
+"tags": [
+"retrato"
+],
+"foco": [
+0.539,
+0.367
+],
+"color": true,
+"item": "archive.org American1962 — American Thrift (Part I)",
+"t0": 285.4,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1962",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"mate": "retrato_01_matte.mp4",
+"mate_cubre": 0.24
+},
+{
+"f": "retrato_02.mp4",
+"tags": [
+"retrato"
+],
+"foco": [
+0.342,
+0.422
+],
+"color": true,
+"item": "archive.org American1962 — American Thrift (Part I)",
+"t0": 642.82,
+"dur": 4.96,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1962",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"mate": "retrato_02_matte.mp4",
+"mate_cubre": 0.33
+},
+{
+"f": "dinero_01.mp4",
+"tags": [
+"dinero",
+"manos"
+],
+"foco": [
+0.5,
+0.6
+],
+"color": true,
+"item": "archive.org American1962 — American Thrift (Part I)",
+"t0": 111.34,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1962",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "dinero_02.mp4",
+"tags": [
+"dinero",
+"auto"
+],
+"foco": [
+0.45,
+0.4
+],
+"color": true,
+"item": "archive.org American1962 — American Thrift (Part I)",
+"t0": 611.59,
+"dur": 3.96,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1962",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "fabrica_02.mp4",
+"tags": [
+"fabrica",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1962 — American Thrift (Part I)",
+"t0": 788.8,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1962",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "ciudad_02.mp4",
+"tags": [
+"ciudad"
+],
+"foco": [
+0.6,
+0.5
+],
+"color": true,
+"item": "archive.org American1962 — American Thrift (Part I)",
+"t0": 770.07,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1962",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "textura_01.mp4",
+"tags": [
+"textura",
+"manos"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1962 — American Thrift (Part I)",
+"t0": 662.49,
+"dur": 4.75,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1962",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "retrato_03.mp4",
+"tags": [
+"retrato"
+],
+"foco": [
+0.531,
+0.485
+],
+"color": true,
+"item": "archive.org Century21964 — Century 21 Calling",
+"t0": 461.63,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Century21964",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"mate": "retrato_03_matte.mp4",
+"mate_cubre": 0.32
+},
+{
+"f": "telefono_01.mp4",
+"tags": [
+"telefono"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org Century21964 — Century 21 Calling",
+"t0": 350.96,
+"dur": 5.96,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Century21964",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "telefono_02.mp4",
+"tags": [
+"telefono",
+"manos"
+],
+"foco": [
+0.4,
+0.6
+],
+"color": true,
+"item": "archive.org Century21964 — Century 21 Calling",
+"t0": 543.63,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Century21964",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "retrato_14.mp4",
+"tags": [
+"retrato",
+"telefono"
+],
+"foco": [
+0.529,
+0.479
+],
+"color": true,
+"item": "archive.org Century21964 — Century 21 Calling",
+"t0": 593.1,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Century21964",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"mate": "retrato_14_matte.mp4",
+"mate_cubre": 0.27
+},
+{
+"f": "multitud_03.mp4",
+"tags": [
+"multitud",
+"escenario"
+],
+"foco": [
+0.5,
+0.6
+],
+"color": true,
+"item": "archive.org Century21964 — Century 21 Calling",
+"t0": 262.26,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Century21964",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "multitud_04.mp4",
+"tags": [
+"multitud"
+],
+"foco": [
+0.5,
+0.6
+],
+"color": true,
+"item": "archive.org Century21964 — Century 21 Calling",
+"t0": 283.03,
+"dur": 5.79,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Century21964",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "computadora_02.mp4",
+"tags": [
+"computadora",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org Century21964 — Century 21 Calling",
+"t0": 511.94,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Century21964",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "calle_noche_02.mp4",
+"tags": [
+"calle_noche",
+"ciudad"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org Century21964 — Century 21 Calling",
+"t0": 809.22,
+"dur": 5.17,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Century21964",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "ciudad_03.mp4",
+"tags": [
+"ciudad"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org Century21964 — Century 21 Calling",
+"t0": 36.15,
+"dur": 4.04,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Century21964",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "multitud_05.mp4",
+"tags": [
+"multitud"
+],
+"foco": [
+0.6,
+0.5
+],
+"color": true,
+"item": "NASA KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905",
+"t0": 688.26,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "cohete_01.mp4",
+"tags": [
+"cohete"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905",
+"t0": 783.57,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "cohete_02.mp4",
+"tags": [
+"cohete"
+],
+"foco": [
+0.5,
+0.4
+],
+"color": true,
+"item": "NASA KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905",
+"t0": 821.13,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "fuego_01.mp4",
+"tags": [
+"fuego"
+],
+"foco": [
+0.5,
+0.4
+],
+"color": true,
+"item": "NASA KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905",
+"t0": 710.37,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "laboratorio_04.mp4",
+"tags": [
+"laboratorio"
+],
+"foco": [
+0.4,
+0.4
+],
+"color": true,
+"item": "NASA JPL-20230817-CLIPPRf-0001-Europa Clipper Spacecraft Assembly Media Reel",
+"t0": 136.44,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/JPL-20230817-CLIPPRf-0001-Europa%20Clipper%20Spacecraft%20Assembly%20Media%20Reel",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "laboratorio_05.mp4",
+"tags": [
+"laboratorio",
+"manos"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA JPL-20230817-CLIPPRf-0001-Europa Clipper Spacecraft Assembly Media Reel",
+"t0": 177.61,
+"dur": 5.71,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/JPL-20230817-CLIPPRf-0001-Europa%20Clipper%20Spacecraft%20Assembly%20Media%20Reel",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "manos_02.mp4",
+"tags": [
+"manos",
+"maquina"
+],
+"foco": [
+0.3,
+0.5
+],
+"color": true,
+"item": "NASA JPL-20230817-CLIPPRf-0001-Europa Clipper Spacecraft Assembly Media Reel",
+"t0": 89.83,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/JPL-20230817-CLIPPRf-0001-Europa%20Clipper%20Spacecraft%20Assembly%20Media%20Reel",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "laboratorio_06.mp4",
+"tags": [
+"laboratorio"
+],
+"foco": [
+0.4,
+0.5
+],
+"color": true,
+"item": "NASA JPL-20230817-CLIPPRf-0001-Europa Clipper Spacecraft Assembly Media Reel",
+"t0": 422.0,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/JPL-20230817-CLIPPRf-0001-Europa%20Clipper%20Spacecraft%20Assembly%20Media%20Reel",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "computadora_03.mp4",
+"tags": [
+"computadora",
+"oficina"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"t0": 0.29,
+"dur": 4.75,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "multitud_06.mp4",
+"tags": [
+"multitud"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"t0": 176.63,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "multitud_07.mp4",
+"tags": [
+"multitud"
+],
+"foco": [
+0.5,
+0.4
+],
+"color": true,
+"item": "NASA jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"t0": 189.0,
+"dur": 4.21,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "oficina_01.mp4",
+"tags": [
+"oficina",
+"computadora"
+],
+"foco": [
+0.45,
+0.4
+],
+"color": true,
+"item": "NASA jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"t0": 105.73,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "computadora_04.mp4",
+"tags": [
+"computadora"
+],
+"foco": [
+0.65,
+0.5
+],
+"color": true,
+"item": "NASA jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"t0": 261.84,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "computadora_05.mp4",
+"tags": [
+"computadora"
+],
+"foco": [
+0.3,
+0.5
+],
+"color": true,
+"item": "NASA jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"t0": 286.4,
+"dur": 4.04,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "espacio_01.mp4",
+"tags": [
+"espacio"
+],
+"foco": [
+0.55,
+0.4
+],
+"color": true,
+"item": "NASA jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"t0": 228.2,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/jsc2019m000563_Apollo_MissionControl_Media_B_roll",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "computadora_06.mp4",
+"tags": [
+"computadora"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
+"t0": 78.34,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "computadora_07.mp4",
+"tags": [
+"computadora",
+"textura"
+],
+"foco": [
+0.4,
+0.5
+],
+"color": true,
+"item": "NASA ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
+"t0": 104.97,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "manos_03.mp4",
+"tags": [
+"manos",
+"computadora"
+],
+"foco": [
+0.35,
+0.5
+],
+"color": true,
+"item": "NASA ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
+"t0": 178.57,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "computadora_08.mp4",
+"tags": [
+"computadora",
+"maquina"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
+"t0": 196.44,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "espacio_02.mp4",
+"tags": [
+"espacio"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
+"t0": 206.74,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "computadora_09.mp4",
+"tags": [
+"computadora"
+],
+"foco": [
+0.75,
+0.4
+],
+"color": true,
+"item": "NASA ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
+"t0": 89.2,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
+"persona": true,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "avion_03.mp4",
+"tags": [
+"avion"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 1.08,
+"dur": 5.83,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "avion_04.mp4",
+"tags": [
+"avion"
+],
+"foco": [
+0.55,
+0.4
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 114.6,
+"dur": 4.29,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "telefono_04.mp4",
+"tags": [
+"telefono",
+"retrato",
+"archivo_bn"
+],
+"foco": [
+0.689,
+0.317
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 306.89,
+"dur": 4.62,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "telefono_05.mp4",
+"tags": [
+"telefono",
+"archivo_bn"
+],
+"foco": [
+0.6,
+0.4
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 283.2,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "telefono_06.mp4",
+"tags": [
+"telefono",
+"oficina",
+"archivo_bn"
+],
+"foco": [
+0.55,
+0.4
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 459.92,
+"dur": 3.92,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "manos_04.mp4",
+"tags": [
+"manos",
+"maquina",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 466.7,
+"dur": 5.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "oficina_02.mp4",
+"tags": [
+"oficina",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 450.06,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "manos_05.mp4",
+"tags": [
+"manos",
+"computadora",
+"archivo_bn"
+],
+"foco": [
+0.6,
+0.5
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 532.66,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "computadora_10.mp4",
+"tags": [
+"computadora",
+"maquina",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 539.9,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "oficina_03.mp4",
+"tags": [
+"oficina",
+"computadora",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 497.89,
+"dur": 3.79,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "retrato_04.mp4",
+"tags": [
+"retrato",
+"telefono",
+"oficina"
+],
+"foco": [
+0.509,
+0.388
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 598.5,
+"dur": 5.21,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro",
+"mate": "retrato_04_matte.mp4",
+"mate_cubre": 0.44
+},
+{
+"f": "oficina_04.mp4",
+"tags": [
+"oficina",
+"avion",
+"archivo_bn"
+],
+"foco": [
+0.55,
+0.35
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 788.16,
+"dur": 4.42,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "maquina_02.mp4",
+"tags": [
+"maquina",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 770.07,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "telefono_07.mp4",
+"tags": [
+"telefono",
+"maquina"
+],
+"foco": [
+0.8,
+0.5
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 874.27,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "avion_05.mp4",
+"tags": [
+"avion",
+"cielo"
+],
+"foco": [
+0.5,
+0.4
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 779.63,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "oficina_05.mp4",
+"tags": [
+"oficina",
+"maquina"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 612.84,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro"
+},
+{
+"f": "cohete_03.mp4",
+"tags": [
+"cohete"
+],
+"foco": [
+0.5,
+0.4
+],
+"color": true,
+"item": "NASA KSC-20200730-VP-MMS01-0001-Mars_2020_Live_Launch_Coverage_ISO_Broll_String-3254502",
+"t0": 111.4,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/KSC-20200730-VP-MMS01-0001-Mars_2020_Live_Launch_Coverage_ISO_Broll_String-3254502",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "cohete_04.mp4",
+"tags": [
+"cohete",
+"fuego"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA KSC-20200730-VP-MMS01-0001-Mars_2020_Live_Launch_Coverage_ISO_Broll_String-3254502",
+"t0": 300.44,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/KSC-20200730-VP-MMS01-0001-Mars_2020_Live_Launch_Coverage_ISO_Broll_String-3254502",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "cohete_05.mp4",
+"tags": [
+"cohete"
+],
+"foco": [
+0.35,
+0.5
+],
+"color": true,
+"item": "NASA KSC-20200730-VP-MMS01-0001-Mars_2020_Live_Launch_Coverage_ISO_Broll_String-3254502",
+"t0": 365.26,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/KSC-20200730-VP-MMS01-0001-Mars_2020_Live_Launch_Coverage_ISO_Broll_String-3254502",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "espacio_03.mp4",
+"tags": [
+"espacio"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA jsc2025m000148-Hurricane_Erin_Seen_From_International_Space_Station",
+"t0": 151.87,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/jsc2025m000148-Hurricane_Erin_Seen_From_International_Space_Station",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "espacio_04.mp4",
+"tags": [
+"espacio"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA jsc2021m000138_4K_Earth_Views_Extended_Cut_for_Earth_Day_ 2021_210422-4KMP4",
+"t0": 334.53,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/jsc2021m000138_4K_Earth_Views_Extended_Cut_for_Earth_Day_%202021_210422-4KMP4",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "laboratorio_07.mp4",
+"tags": [
+"laboratorio"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA JPL-20250410-NISARf-0001-NISAR_Media_Reel",
+"t0": 211.97,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/JPL-20250410-NISARf-0001-NISAR_Media_Reel",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "multitud_08.mp4",
+"tags": [
+"multitud"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA JPL-20250410-NISARf-0001-NISAR_Media_Reel",
+"t0": 481.95,
+"dur": 4.5,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/JPL-20250410-NISARf-0001-NISAR_Media_Reel",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "multitud_09.mp4",
+"tags": [
+"multitud",
+"escenario"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA JPL-20250410-NISARf-0001-NISAR_Media_Reel",
+"t0": 503.84,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/JPL-20250410-NISARf-0001-NISAR_Media_Reel",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "escenario_02.mp4",
+"tags": [
+"escenario"
+],
+"foco": [
+0.65,
+0.35
+],
+"color": true,
+"item": "NASA JPL-20250410-NISARf-0001-NISAR_Media_Reel",
+"t0": 497.0,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/JPL-20250410-NISARf-0001-NISAR_Media_Reel",
+"persona": true,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "maquina_03.mp4",
+"tags": [
+"maquina"
+],
+"foco": [
+0.4,
+0.5
+],
+"color": true,
+"item": "NASA JPL-20250410-NISARf-0001-NISAR_Media_Reel",
+"t0": 429.13,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/JPL-20250410-NISARf-0001-NISAR_Media_Reel",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "calle_noche_03.mp4",
+"tags": [
+"calle_noche",
+"auto"
+],
+"foco": [
+0.5,
+0.6
+],
+"color": true,
+"item": "NASA JPL-20250410-NISARf-0001-NISAR_Media_Reel",
+"t0": 624.66,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/JPL-20250410-NISARf-0001-NISAR_Media_Reel",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "maquina_04.mp4",
+"tags": [
+"maquina",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA February 2021 SLS Resource Reel(V2)",
+"t0": 137.9,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/February%202021%20SLS%20Resource%20Reel%28V2%29",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "avion_06.mp4",
+"tags": [
+"avion"
+],
+"foco": [
+0.45,
+0.5
+],
+"color": true,
+"item": "NASA AFRC-2023-13962-DC-8_AEROMMA_stock",
+"t0": 0.6,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/AFRC-2023-13962-DC-8_AEROMMA_stock",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "ciudad_04.mp4",
+"tags": [
+"ciudad",
+"avion"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA AFRC-2023-13962-DC-8_AEROMMA_stock",
+"t0": 18.17,
+"dur": 5.21,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/AFRC-2023-13962-DC-8_AEROMMA_stock",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "manos_06.mp4",
+"tags": [
+"manos",
+"oficina",
+"maquina"
+],
+"foco": [
+0.55,
+0.4
+],
+"color": true,
+"item": "archive.org American1958_2 — American Look (Part II)",
+"t0": 39.77,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1958_2",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "oficina_06.mp4",
+"tags": [
+"oficina"
+],
+"foco": [
+0.6,
+0.6
+],
+"color": true,
+"item": "archive.org American1958_2 — American Look (Part II)",
+"t0": 15.93,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1958_2",
+"persona": true,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "mar_03.mp4",
+"tags": [
+"mar",
+"deporte"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1958_2 — American Look (Part II)",
+"t0": 201.0,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1958_2",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "deporte_02.mp4",
+"tags": [
+"deporte",
+"mar"
+],
+"foco": [
+0.6,
+0.5
+],
+"color": true,
+"item": "archive.org American1958_2 — American Look (Part II)",
+"t0": 226.3,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1958_2",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "deporte_03.mp4",
+"tags": [
+"deporte"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1958_2 — American Look (Part II)",
+"t0": 252.23,
+"dur": 4.71,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1958_2",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "deporte_04.mp4",
+"tags": [
+"deporte"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1958_2 — American Look (Part II)",
+"t0": 332.2,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1958_2",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "edificio_04.mp4",
+"tags": [
+"edificio",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org American1958_2 — American Look (Part II)",
+"t0": 513.66,
+"dur": 5.29,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1958_2",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "manos_07.mp4",
+"tags": [
+"manos"
+],
+"foco": [
+0.4,
+0.5
+],
+"color": true,
+"item": "archive.org American1958 — American Look (Part I)",
+"t0": 379.94,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/American1958",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "cohete_06.mp4",
+"tags": [
+"cohete"
+],
+"foco": [
+0.55,
+0.6
+],
+"color": true,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 4.4,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "avion_07.mp4",
+"tags": [
+"avion"
+],
+"foco": [
+0.6,
+0.5
+],
+"color": true,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 22.02,
+"dur": 4.29,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "computadora_11.mp4",
+"tags": [
+"computadora"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 121.3,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "computadora_12.mp4",
+"tags": [
+"computadora"
+],
+"foco": [
+0.6,
+0.5
+],
+"color": true,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 237.94,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "manos_08.mp4",
+"tags": [
+"manos",
+"oficina"
+],
+"foco": [
+0.5,
+0.6
+],
+"color": true,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 262.03,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "maquina_05.mp4",
+"tags": [
+"maquina",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 269.87,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "manos_09.mp4",
+"tags": [
+"manos",
+"maquina"
+],
+"foco": [
+0.4,
+0.5
+],
+"color": true,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 330.15,
+"dur": 4.83,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "mapa_01.mp4",
+"tags": [
+"mapa"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 338.37,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "mapa_02.mp4",
+"tags": [
+"mapa"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 317.81,
+"dur": 5.71,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "oficina_07.mp4",
+"tags": [
+"oficina"
+],
+"foco": [
+0.4,
+0.5
+],
+"color": true,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 492.9,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "manos_10.mp4",
+"tags": [
+"manos",
+"maquina"
+],
+"foco": [
+0.35,
+0.5
+],
+"color": true,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 597.07,
+"dur": 4.58,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "textura_02.mp4",
+"tags": [
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 557.83,
+"dur": 4.08,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "maquina_06.mp4",
+"tags": [
+"maquina"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org OnGuard1956 — On Guard! The Story of SAGE",
+"t0": 613.33,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnGuard1956",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "multitud_10.mp4",
+"tags": [
+"multitud",
+"ciudad"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org 17DaysTh1945 — 17 Days: The Story of Newspaper History in the Making",
+"t0": 125.3,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/17DaysTh1945",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "periodico_01.mp4",
+"tags": [
+"periodico",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org 17DaysTh1945 — 17 Days: The Story of Newspaper History in the Making",
+"t0": 136.26,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/17DaysTh1945",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "periodico_02.mp4",
+"tags": [
+"periodico"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org 17DaysTh1945 — 17 Days: The Story of Newspaper History in the Making",
+"t0": 146.8,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/17DaysTh1945",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "periodico_03.mp4",
+"tags": [
+"periodico"
+],
+"foco": [
+0.5,
+0.4
+],
+"color": true,
+"item": "archive.org 17DaysTh1945 — 17 Days: The Story of Newspaper History in the Making",
+"t0": 247.4,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/17DaysTh1945",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "periodico_04.mp4",
+"tags": [
+"periodico"
+],
+"foco": [
+0.3,
+0.5
+],
+"color": true,
+"item": "archive.org 17DaysTh1945 — 17 Days: The Story of Newspaper History in the Making",
+"t0": 186.07,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/17DaysTh1945",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "telefono_08.mp4",
+"tags": [
+"telefono",
+"manos"
+],
+"foco": [
+0.7,
+0.5
+],
+"color": true,
+"item": "archive.org 17DaysTh1945 — 17 Days: The Story of Newspaper History in the Making",
+"t0": 333.23,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/17DaysTh1945",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "fuego_02.mp4",
+"tags": [
+"fuego",
+"naturaleza"
+],
+"foco": [
+0.7,
+0.6
+],
+"color": true,
+"item": "archive.org nps-video-havo-start-of-june-2023-summit-eruption-time-lapse — Start of June 2023 Summit Eruption (Time Lapse) (Hawaiʻi Volcanoes National Park, NPS video)",
+"t0": 35.63,
+"dur": 6.0,
+"lic": "https://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/nps-video-havo-start-of-june-2023-summit-eruption-time-lapse",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "mar_04.mp4",
+"tags": [
+"mar"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org nps-video-redw-storm-waves-at-redwood-national-park — Storm Waves at Redwood National Park (Redwood National and State Parks, NPS video)",
+"t0": 40.53,
+"dur": 6.0,
+"lic": "https://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/nps-video-redw-storm-waves-at-redwood-national-park",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "cielo_02.mp4",
+"tags": [
+"cielo",
+"naturaleza"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org nps-video-romo-b-roll-clouds-over-mountain-peaks-at-sunset — B-Roll: Clouds Over Mountain Peaks at Sunset (Rocky Mountain National Park, NPS video)",
+"t0": 4.3,
+"dur": 6.0,
+"lic": "https://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/nps-video-romo-b-roll-clouds-over-mountain-peaks-at-sunset",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "oficina_08.mp4",
+"tags": [
+"oficina",
+"telefono"
+],
+"foco": [
+0.3,
+0.5
+],
+"color": true,
+"item": "archive.org OnceUpon1956 — Once Upon a Honeymoon",
+"t0": 241.09,
+"dur": 4.75,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/OnceUpon1956",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "retrato_05.mp4",
+"tags": [
+"retrato",
+"telefono"
+],
+"foco": [
+0.534,
+0.536
+],
+"color": true,
+"item": "archive.org WeLearnA1965 — We Learn About the Telephone I",
+"t0": 30.69,
+"dur": 5.54,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/WeLearnA1965",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"mate": "retrato_05_matte.mp4",
+"mate_cubre": 0.39
+},
+{
+"f": "retrato_06.mp4",
+"tags": [
+"retrato"
+],
+"foco": [
+0.491,
+0.619
+],
+"color": true,
+"item": "archive.org WeLearnA1965 — We Learn About the Telephone I",
+"t0": 331.21,
+"dur": 4.71,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/WeLearnA1965",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"mate": "retrato_06_matte.mp4",
+"mate_cubre": 0.42
+},
+{
+"f": "retrato_07.mp4",
+"tags": [
+"retrato",
+"archivo_bn"
+],
+"foco": [
+0.502,
+0.381
+],
+"color": false,
+"item": "archive.org Usingthe1947 — Using the Bank",
+"t0": 357.5,
+"dur": 4.92,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Usingthe1947",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"mate": "retrato_07_matte.mp4",
+"mate_cubre": 0.48
+},
+{
+"f": "retrato_08.mp4",
+"tags": [
+"retrato",
+"oficina",
+"archivo_bn"
+],
+"foco": [
+0.459,
+0.34
+],
+"color": false,
+"item": "archive.org Usingthe1947 — Using the Bank",
+"t0": 253.6,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Usingthe1947",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"mate": "retrato_08_matte.mp4",
+"mate_cubre": 0.36
+},
+{
+"f": "retrato_09.mp4",
+"tags": [
+"retrato",
+"archivo_bn"
+],
+"foco": [
+0.547,
+0.432
+],
+"color": false,
+"item": "archive.org Usingthe1947 — Using the Bank",
+"t0": 346.96,
+"dur": 5.96,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Usingthe1947",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"mate": "retrato_09_matte.mp4",
+"mate_cubre": 0.48
+},
+{
+"f": "manos_11.mp4",
+"tags": [
+"manos",
+"dinero",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org Usingthe1947 — Using the Bank",
+"t0": 425.47,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Usingthe1947",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "manos_12.mp4",
+"tags": [
+"manos",
+"dinero",
+"maquina"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org Usingthe1947 — Using the Bank",
+"t0": 494.97,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Usingthe1947",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "dinero_03.mp4",
+"tags": [
+"dinero",
+"maquina",
+"archivo_bn"
+],
+"foco": [
+0.4,
+0.5
+],
+"color": false,
+"item": "archive.org Usingthe1947 — Using the Bank",
+"t0": 162.0,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Usingthe1947",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "retrato_10.mp4",
+"tags": [
+"retrato",
+"archivo_bn"
+],
+"foco": [
+0.594,
+0.366
+],
+"color": false,
+"item": "archive.org PlaneTal1965 — Plane Talk",
+"t0": 487.63,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/PlaneTal1965",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro",
+"mate": "retrato_10_matte.mp4",
+"mate_cubre": 0.35
+},
+{
+"f": "retrato_perfil_02.mp4",
+"tags": [
+"retrato_perfil"
+],
+"foco": [
+0.714,
+0.613
+],
+"color": true,
+"item": "archive.org DrugAbus1969 — Drug Abuse: The Chemical Tomb",
+"t0": 542.76,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/DrugAbus1969",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "multitud_11.mp4",
+"tags": [
+"multitud"
+],
+"foco": [
+0.5,
+0.6
+],
+"color": true,
+"item": "archive.org DrugAbus1969 — Drug Abuse: The Chemical Tomb",
+"t0": 109.07,
+"dur": 6.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/DrugAbus1969",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "cielo_03.mp4",
+"tags": [
+"cielo",
+"naturaleza"
+],
+"foco": [
+0.6,
+0.4
+],
+"color": true,
+"item": "archive.org nps-video-grca-grand-canyon-total-cloud-inversion-timelapse---jan-28-2015 — Grand Canyon Total Cloud Inversion Timelapse - Jan. 28, 2015 (Grand Canyon National Park, NPS video)",
+"t0": 2.14,
+"dur": 6.0,
+"lic": "https://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/nps-video-grca-grand-canyon-total-cloud-inversion-timelapse---jan-28-2015",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "naturaleza_01.mp4",
+"tags": [
+"naturaleza"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org nps-video-grca-grand-canyon-total-cloud-inversion-timelapse---jan-28-2015 — Grand Canyon Total Cloud Inversion Timelapse - Jan. 28, 2015 (Grand Canyon National Park, NPS video)",
+"t0": 42.03,
+"dur": 6.0,
+"lic": "https://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/nps-video-grca-grand-canyon-total-cloud-inversion-timelapse---jan-28-2015",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "retrato_11.mp4",
+"tags": [
+"retrato",
+"archivo_bn"
+],
+"foco": [
+0.591,
+0.272
+],
+"color": false,
+"item": "archive.org BuildYou1948 — Build Your Vocabulary",
+"t0": 513.0,
+"dur": 4.5,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/BuildYou1948",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"mate": "retrato_11_matte.mp4",
+"mate_cubre": 0.6
+},
+{
+"f": "retrato_12.mp4",
+"tags": [
+"retrato",
+"archivo_bn"
+],
+"foco": [
+0.562,
+0.409
+],
+"color": false,
+"item": "archive.org BuildYou1948 — Build Your Vocabulary",
+"t0": 43.0,
+"dur": 4.5,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/BuildYou1948",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"mate": "retrato_12_matte.mp4",
+"mate_cubre": 0.43
+},
+{
+"f": "retrato_13.mp4",
+"tags": [
+"retrato",
+"archivo_bn"
+],
+"foco": [
+0.509,
+0.54
+],
+"color": false,
+"item": "archive.org BuildYou1948 — Build Your Vocabulary",
+"t0": 394.0,
+"dur": 4.5,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/BuildYou1948",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"mate": "retrato_13_matte.mp4",
+"mate_cubre": 0.74
+},
+{
+"f": "retrato_perfil_03.mp4",
+"tags": [
+"retrato_perfil",
+"archivo_bn"
+],
+"foco": [
+0.547,
+0.407
+],
+"color": false,
+"item": "archive.org BuildYou1948 — Build Your Vocabulary",
+"t0": 492.0,
+"dur": 4.5,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/BuildYou1948",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "aula_02.mp4",
+"tags": [
+"aula",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org BuildYou1948 — Build Your Vocabulary",
+"t0": 604.0,
+"dur": 4.5,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/BuildYou1948",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "fabrica_03.mp4",
+"tags": [
+"fabrica",
+"periodico",
+"archivo_bn"
+],
+"foco": [
+0.6,
+0.5
+],
+"color": false,
+"item": "archive.org MakingBo1947 — Making Books",
+"t0": 397.5,
+"dur": 4.0,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/MakingBo1947",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "fabrica_04.mp4",
+"tags": [
+"fabrica",
+"maquina",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org MakingBo1947 — Making Books",
+"t0": 417.0,
+"dur": 4.5,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/MakingBo1947",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "fabrica_05.mp4",
+"tags": [
+"fabrica",
+"periodico",
+"archivo_bn"
+],
+"foco": [
+0.4,
+0.6
+],
+"color": false,
+"item": "archive.org MakingBo1947 — Making Books",
+"t0": 429.0,
+"dur": 4.29,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/MakingBo1947",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "naturaleza_02.mp4",
+"tags": [
+"naturaleza",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org nps-video-grsm-fall-b-roll — Fall B-roll (Great Smoky Mountains National Park, NPS video)",
+"t0": 39.0,
+"dur": 5.0,
+"lic": "https://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/nps-video-grsm-fall-b-roll",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "auto_02.mp4",
+"tags": [
+"auto",
+"naturaleza"
+],
+"foco": [
+0.6,
+0.7
+],
+"color": true,
+"item": "archive.org nps-video-grsm-fall-b-roll — Fall B-roll (Great Smoky Mountains National Park, NPS video)",
+"t0": 58.4,
+"dur": 4.62,
+"lic": "https://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/nps-video-grsm-fall-b-roll",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "naturaleza_03.mp4",
+"tags": [
+"naturaleza",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org nps-video-grsm-fall-b-roll — Fall B-roll (Great Smoky Mountains National Park, NPS video)",
+"t0": 99.0,
+"dur": 5.0,
+"lic": "https://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/nps-video-grsm-fall-b-roll",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "fuego_03.mp4",
+"tags": [
+"fuego"
+],
+"foco": [
+0.5,
+0.6
+],
+"color": true,
+"item": "archive.org nps-video-grca-conducting-a-prescribed-fire-b-roll-video — Conducting a Prescribed Fire B-Roll Video (Grand Canyon National Park, NPS video)",
+"t0": 33.0,
+"dur": 5.0,
+"lic": "https://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/nps-video-grca-conducting-a-prescribed-fire-b-roll-video",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "fuego_04.mp4",
+"tags": [
+"fuego"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org nps-video-grca-conducting-a-prescribed-fire-b-roll-video — Conducting a Prescribed Fire B-Roll Video (Grand Canyon National Park, NPS video)",
+"t0": 99.0,
+"dur": 5.0,
+"lic": "https://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/nps-video-grca-conducting-a-prescribed-fire-b-roll-video",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "mar_05.mp4",
+"tags": [
+"mar",
+"naturaleza"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org nps-video-lacl-changing-tides-the-ocean-connection — Changing Tides: The Ocean Connection (Lake Clark National Park & Preserve, NPS video)",
+"t0": 35.42,
+"dur": 4.08,
+"lic": "https://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/nps-video-lacl-changing-tides-the-ocean-connection",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "manos_13.mp4",
+"tags": [
+"manos",
+"laboratorio"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org nps-video-lacl-changing-tides-the-ocean-connection — Changing Tides: The Ocean Connection (Lake Clark National Park & Preserve, NPS video)",
+"t0": 211.0,
+"dur": 4.5,
+"lic": "https://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/nps-video-lacl-changing-tides-the-ocean-connection",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "espacio_05.mp4",
+"tags": [
+"espacio"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA jsc2021m000138_4K_Earth_Views_Extended_Cut_for_Earth_Day_ 2021_210422-4KMP4",
+"t0": 784.34,
+"dur": 6.0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/jsc2021m000138_4K_Earth_Views_Extended_Cut_for_Earth_Day_%202021_210422-4KMP4",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "espacio_06.mp4",
+"tags": [
+"espacio"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "archive.org a-is-for-atom-1953 — A Is for Atom",
+"t0": 47.0,
+"dur": 4.5,
+"lic": "http://creativecommons.org/publicdomain/mark/1.0/",
+"url": "https://archive.org/details/a-is-for-atom-1953",
+"persona": false,
+"tipo": "video",
+"px": [
+1280,
+720
+]
+},
+{
+"f": "fabrica_06.mp4",
+"tags": [
+"fabrica",
+"maquina",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "archive.org Achievem1955 — Achievement USA",
+"t0": 196.0,
+"dur": 5.33,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/Achievem1955",
+"persona": false,
+"tipo": "video",
+"px": [
+960,
+720
+],
+"nota": "original en color desvanecido, pasado a blanco y negro; reutilizado del repo examples/demo-hipercorte/src/clip_05_factory.mp4"
+},
+{
+"f": "aula_03.mp4",
+"tags": [
+"aula",
+"archivo_bn"
+],
+"foco": [
+0.6,
+0.5
+],
+"color": false,
+"item": "archive.org BuildYou1948 — Build Your Vocabulary",
+"t0": 621.02,
+"dur": 4.17,
+"lic": "http://creativecommons.org/licenses/publicdomain/",
+"url": "https://archive.org/details/BuildYou1948",
+"persona": true,
+"tipo": "video",
+"px": [
+960,
+720
+]
+},
+{
+"f": "foto_cohete_01.jpg",
+"tags": [
+"cohete",
+"archivo_bn"
+],
+"foco": [
+0.45,
+0.35
+],
+"color": false,
+"item": "NASA 6900556 — Saturn Apollo Program",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/6900556",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1523
+]
+},
+{
+"f": "foto_cohete_02.jpg",
+"tags": [
+"cohete"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA 6901000 — Saturn Apollo Program",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/6901000",
+"persona": false,
+"tipo": "foto",
+"px": [
+1729,
+1920
+]
+},
+{
+"f": "foto_cohete_03.jpg",
+"tags": [
+"cohete",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "NASA 7012482 — Saturn Apollo Program",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/7012482",
+"persona": false,
+"tipo": "foto",
+"px": [
+1282,
+1920
+]
+},
+{
+"f": "foto_avion_01.jpg",
+"tags": [
+"avion",
+"fabrica",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "NASA E-959 — E-959",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/E-959",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1475
+]
+},
+{
+"f": "foto_maquina_01.jpg",
+"tags": [
+"maquina",
+"textura",
+"archivo_bn"
+],
+"foco": [
+0.4,
+0.5
+],
+"color": false,
+"item": "NASA GRC-1950-C-26414 — Noise Suppression Addition to the 8- by 6-Foot Supersonic Wind Tunnel",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/GRC-1950-C-26414",
+"persona": false,
+"tipo": "foto",
+"px": [
+2048,
+1536
+]
+},
+{
+"f": "foto_retrato_01.jpg",
+"tags": [
+"retrato",
+"computadora",
+"archivo_bn"
+],
+"foco": [
+0.28,
+0.35
+],
+"color": false,
+"item": "NASA GRC-1951-C-27875 — Harry Mergler with His Modified Differential Analyzer",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/GRC-1951-C-27875",
+"persona": true,
+"tipo": "foto",
+"px": [
+2048,
+1536
+]
+},
+{
+"f": "foto_fabrica_01.jpg",
+"tags": [
+"fabrica",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "NASA GRC-1951-C-28240 — New Set of Fan Blades for the Altitude Wind Tunnel",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/GRC-1951-C-28240",
+"persona": false,
+"tipo": "foto",
+"px": [
+2048,
+1536
+]
+},
+{
+"f": "foto_computadora_01.jpg",
+"tags": [
+"computadora",
+"oficina",
+"archivo_bn"
+],
+"foco": [
+0.4,
+0.4
+],
+"color": false,
+"item": "NASA GRC-1952-C-29212 — NACA Computer Operates an IBM Telereader",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/GRC-1952-C-29212",
+"persona": true,
+"tipo": "foto",
+"px": [
+2048,
+1536
+]
+},
+{
+"f": "foto_maquina_02.jpg",
+"tags": [
+"maquina",
+"textura",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "NASA GRC-1955-C-39724 — NACA Apprentice is Trained on the Lab's Altitude Systems",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/GRC-1955-C-39724",
+"persona": false,
+"tipo": "foto",
+"px": [
+2048,
+1536
+]
+},
+{
+"f": "foto_maquina_03.jpg",
+"tags": [
+"maquina",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "NASA GRC-1956-C-41394 — Rolls Royce Avon RA-14 Engine in the Altitude Wind Tunnel",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/GRC-1956-C-41394",
+"persona": false,
+"tipo": "foto",
+"px": [
+2048,
+1536
+]
+},
+{
+"f": "foto_avion_02.jpg",
+"tags": [
+"avion",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "NASA GRC-1972-C-01076 — NASA Researcher Examines an Aircraft Model with a Four-Fan Thrust Reverser",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/GRC-1972-C-01076",
+"persona": true,
+"tipo": "foto",
+"px": [
+2048,
+1536
+]
+},
+{
+"f": "foto_espacio_01.jpg",
+"tags": [
+"espacio",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA GSFC_20171208_Archive_e000017 — Hubble’s Hunting Dog Galaxy",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000017",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1697
+]
+},
+{
+"f": "foto_espacio_02.jpg",
+"tags": [
+"espacio",
+"textura"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA GSFC_20171208_Archive_e000117 — Hubble's Glittering Frisbee Galaxy",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000117",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1699
+]
+},
+{
+"f": "foto_espacio_03.jpg",
+"tags": [
+"espacio",
+"fuego"
+],
+"foco": [
+0.45,
+0.5
+],
+"color": true,
+"item": "NASA GSFC_20171208_Archive_e001163 — X-class Solar Flare on March 29, 2014",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001163",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1920
+]
+},
+{
+"f": "foto_espacio_04.jpg",
+"tags": [
+"espacio",
+"fuego"
+],
+"foco": [
+0.45,
+0.5
+],
+"color": true,
+"item": "NASA GSFC_20171208_Archive_e001245 — NASA's SDO Sees a Solar Flare and a Lunar Transit",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001245",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1920
+]
+},
+{
+"f": "foto_laboratorio_01.jpg",
+"tags": [
+"laboratorio",
+"manos"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "NASA KSC-2011-7761 — KSC-2011-7761",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/KSC-2011-7761",
+"persona": true,
+"tipo": "foto",
+"px": [
+1280,
+1920
+]
+},
+{
+"f": "foto_maquina_04.jpg",
+"tags": [
+"maquina",
+"textura",
+"archivo_bn"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "NASA LRC-1957-B701_P-00959 — 8-Foot High Speed Tunnel (HST)",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/LRC-1957-B701_P-00959",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1378
+]
+},
+{
+"f": "foto_espacio_05.jpg",
+"tags": [
+"espacio"
+],
+"foco": [
+0.55,
+0.6
+],
+"color": false,
+"item": "NASA as08-14-2506 — Photograph of nearly full moon taken from Apollo 8",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/as08-14-2506",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1920
+]
+},
+{
+"f": "foto_calle_noche_01.jpg",
+"tags": [
+"calle_noche",
+"ciudad",
+"textura"
+],
+"foco": [
+0.45,
+0.5
+],
+"color": true,
+"item": "NASA iss026e016368 — Earth Observations taken by Expedition 26 crewmember",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/iss026e016368",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1254
+]
+},
+{
+"f": "foto_calle_noche_02.jpg",
+"tags": [
+"calle_noche",
+"espacio"
+],
+"foco": [
+0.6,
+0.6
+],
+"color": true,
+"item": "NASA iss067e302248 — iss067e302248",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/iss067e302248",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1280
+]
+},
+{
+"f": "foto_calle_noche_03.jpg",
+"tags": [
+"calle_noche",
+"espacio"
+],
+"foco": [
+0.5,
+0.6
+],
+"color": true,
+"item": "NASA iss070e062746 — iss070e062746",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/iss070e062746",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1280
+]
+},
+{
+"f": "foto_espacio_06.jpg",
+"tags": [
+"espacio"
+],
+"foco": [
+0.48,
+0.4
+],
+"color": true,
+"item": "NASA S84-27018 — INFLIGHT (CREW ACTIVITY) - STS-11/41B",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/S84-27018",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1920
+]
+},
+{
+"f": "foto_laboratorio_02.jpg",
+"tags": [
+"laboratorio",
+"maquina"
+],
+"foco": [
+0.5,
+0.4
+],
+"color": true,
+"item": "NASA PIA25567 — NISAR Science Payload Gets Packaged for Shipment to India",
+"t0": 0,
+"dur": 0,
+"lic": "La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA)",
+"url": "https://images.nasa.gov/details/PIA25567",
+"persona": false,
+"tipo": "foto",
+"px": [
+1920,
+1440
+]
+},
+{
+"f": "foto_mapa_01.jpg",
+"tags": [
+"mapa"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": true,
+"item": "Map Urbano Monte (1587), Urbano Monte (archive.org mapa-urbano-monte-hd)",
+"t0": 0,
+"dur": 0,
+"lic": "Public Domain Mark 1.0 (creativecommons.org/publicdomain/mark/1.0/)",
+"url": "https://archive.org/details/mapa-urbano-monte-hd",
+"persona": false,
+"tipo": "foto",
+"px": [
+1199,
+1200
+],
+"origen": "repo examples/cabeza_cortes/src/mapa_urbano_monte.jpg"
+},
+{
+"f": "foto_periodico_01.jpg",
+"tags": [
+"periodico",
+"fabrica"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "Nova Reperta: The Invention of Book Printing, lám. 4 (ca. 1600), Jan Collaert I, The Met Open Access",
+"t0": 0,
+"dur": 0,
+"lic": "isPublicDomain: true (CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/659683",
+"persona": false,
+"tipo": "foto",
+"px": [
+1200,
+916
+],
+"origen": "repo examples/cabeza_cortes/src/grabado_imprenta_nova_reperta.jpg"
+},
+{
+"f": "foto_fabrica_02.jpg",
+"tags": [
+"fabrica"
+],
+"foco": [
+0.5,
+0.5
+],
+"color": false,
+"item": "Nova Reperta: The Invention of Copper Engraving, lám. 19 (ca. 1600), Jan Collaert I, The Met Open Access",
+"t0": 0,
+"dur": 0,
+"lic": "isPublicDomain: true (CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/659685",
+"persona": false,
+"tipo": "foto",
+"px": [
+1200,
+897
+],
+"origen": "repo examples/cabeza_cortes/src/grabado_taller_nova_reperta.jpg"
+},
+{
+"f": "foto_periodico_02.jpg",
+"tags": [
+"periodico",
+"textura"
+],
+"foco": [
+0.5,
+0.3
+],
+"color": true,
+"item": "Boston Gazette & Country Journal, 12 mar 1770 (archive.org BostonGazetteCountryJournalMarch1217702)",
+"t0": 0,
+"dur": 0,
+"lic": "Public Domain Mark 1.0 (creativecommons.org/publicdomain/mark/1.0/)",
+"url": "https://archive.org/details/BostonGazetteCountryJournalMarch1217702",
+"persona": false,
+"tipo": "foto",
+"px": [
+819,
+1200
+],
+"origen": "repo examples/cabeza_cortes/src/periodico_1770_b.jpg"
+},
+{
+"f": "foto_espacio_07.jpg",
+"tags": [
+"espacio"
+],
+"foco": [
+0.58,
+0.5
+],
+"color": true,
+"item": "Apollo 8, Earth over the horizon of the moon (as08-14-2383), NASA",
+"t0": 0,
+"dur": 0,
+"lic": "rights: Public Domain",
+"url": "https://archive.org/details/as08-14-2383",
+"persona": false,
+"tipo": "foto",
+"px": [
+1200,
+1200
+],
+"origen": "repo examples/cabeza_cortes/src/tierra_nasa_as08.jpg"
+}
+]
