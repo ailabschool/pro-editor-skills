@@ -14,6 +14,15 @@ Cuatro ejemplos hechos con tomas filmadas, escritos y montados por código. Cada
 <tr><td align="center" valign="top" width="50%"><a href="skills/edit-motivacional-hud-palabras"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/edit-motivacional-hud-palabras-formatos.webp" width="420" alt="edit-motivacional-hud-palabras"></a><br><b><a href="skills/edit-motivacional-hud-palabras">edit-motivacional-hud-palabras</a></b><br><sub>Lo que la cámara no graba de una peleadora</sub><br><a href="https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/edit-motivacional-hud-palabras.mp4">▶ Verlo con sonido</a></td><td align="center" valign="top" width="50%"><a href="skills/montaje-cabeza-parlante-cortes"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/montaje-cabeza-parlante-cortes-formatos.webp" width="420" alt="montaje-cabeza-parlante-cortes"></a><br><b><a href="skills/montaje-cabeza-parlante-cortes">montaje-cabeza-parlante-cortes</a></b><br><sub>Lo que saben tus manos y no puedes explicar</sub><br><a href="https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/montaje-cabeza-parlante-cortes.mp4">▶ Verlo con sonido</a></td></tr>
 </table>
 
+### De la voz al archivo final
+
+El flujo con que se hace un explicativo con voz: montaje palabra por palabra, música original, voz revisada y render que no se pierde. Cada una trae su prueba: `python3 skills/NOMBRE/scripts/prueba.py` (en el montaje, `verifica.py`).
+
+<table>
+<tr><td align="center" valign="top" width="50%"><a href="skills/montaje-racimo-palabra-exacta"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/nuevas/montaje-racimo-palabra-exacta.webp" width="420" alt="montaje-racimo-palabra-exacta"></a><br><b><a href="skills/montaje-racimo-palabra-exacta">montaje-racimo-palabra-exacta</a></b><br><sub>Cada palabra entra cuando se dice y cada frase tiene su dibujo</sub></td><td align="center" valign="top" width="50%"><a href="skills/musica-original-ace-step"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/musica-original-ace-step/ejemplo.jpg" width="420" alt="musica-original-ace-step"></a><br><b><a href="skills/musica-original-ace-step">musica-original-ace-step</a></b><br><sub>Música propia, con la batería justo en la palabra clave</sub></td></tr>
+<tr><td align="center" valign="top" width="50%"><a href="skills/revision-pronunciacion-voz"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/revision-pronunciacion-voz/ejemplo.jpg" width="420" alt="revision-pronunciacion-voz"></a><br><b><a href="skills/revision-pronunciacion-voz">revision-pronunciacion-voz</a></b><br><sub>«OpenAIAI»: ver la sílaba de más y quitarla sin mover el video</sub></td><td align="center" valign="top" width="50%"><a href="skills/granja-render-por-tramos"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/granja-render-por-tramos/ejemplo.jpg" width="420" alt="granja-render-por-tramos"></a><br><b><a href="skills/granja-render-por-tramos">granja-render-por-tramos</a></b><br><sub>Render en paralelo que sigue donde se quedó</sub></td></tr>
+</table>
+
 ## Empieza aquí
 
 | Si quieres… | Haz esto |
@@ -239,6 +248,10 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 | **Un ensayo documental de hipercorte completo**, tomando la edición medida de un video entero | [`hipercorte-editorial-partituras`](skills/hipercorte-editorial-partituras) (30 partituras) |
 | Contar una historia real con evidencia en pantalla, con estilo propio | [`historia-con-evidencia`](skills/historia-con-evidencia) |
 | Diseño sonoro y música original que siguen las transiciones | [`diseno-sonoro-partitura`](skills/diseno-sonoro-partitura) |
+| **Un explicativo con voz donde cada palabra aparece justo cuando se dice**, con ventanas, palabras enormes y un dibujo propio por frase | [`montaje-racimo-palabra-exacta`](skills/montaje-racimo-palabra-exacta) |
+| Música original hecha en tu computadora, medida contra referencias y con la caída en la palabra clave | [`musica-original-ace-step`](skills/musica-original-ace-step) |
+| Revisar cómo pronuncia una voz sintética las siglas y marcas, y quitar una sílaba repetida sin mover los tiempos | [`revision-pronunciacion-voz`](skills/revision-pronunciacion-voz) |
+| Renderizar más rápido, reanudar un render cortado o rehacer solo unos segundos | [`granja-render-por-tramos`](skills/granja-render-por-tramos) |
 
 ## Qué hay
 
