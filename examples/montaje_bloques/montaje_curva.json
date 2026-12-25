@@ -1,0 +1,43 @@
+{
+ "_para": "curva de energía 4 → 2 → 3 → 5 → 1 → 1: gancho fuerte, respiro, ráfaga y silencio",
+ "piel": "montaje-tipografia-gigante",
+ "fps": 24,
+ "bloques": [
+  {
+   "edl": "../tarjetas_cabeza/edl_169.json",
+   "skill": "montaje-tarjetas-apiladas",
+   "de": 0,
+   "a": 96
+  },
+  {
+   "pieza": "dato",
+   "piel": "montaje-tarjetas-apiladas",
+   "dur": 54,
+   "valor": 41,
+   "texto": "caras en *cuatro* segundos",
+   "fuente": "Dato de ejemplo"
+  },
+  {
+   "edl": "../palabra_viaje/edl_169.json",
+   "skill": "montaje-palabra-centrada-viaje",
+   "de": 0,
+   "a": 96
+  },
+  {
+   "edl": "../tipografia_gigante/edl_169.json",
+   "skill": "montaje-tipografia-gigante",
+   "de": 0,
+   "a": 96
+  },
+  {
+   "pieza": "pregunta",
+   "dur": 60,
+   "texto": "¿Y si *paras*?"
+  },
+  {
+   "pieza": "cierre",
+   "dur": 60,
+   "texto": "Respira. *Sigue.*"
+  }
+ ]
+}

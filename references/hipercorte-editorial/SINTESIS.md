@@ -2,6 +2,8 @@
 
 3,539 planos, 39.0 minutos medidos completos, cuadro por cuadro. Son los 30 reels con más reproducciones de una misma cuenta de ensayos documentales (corte al 24 dic 2026, de 168 reels leídos). Aquí solo hay mediciones y descripciones propias: ni video, ni audio, ni textos de los originales.
 
+**Míralas animadas, de principio a fin:** [docs/PARTITURAS.md](../../docs/PARTITURAS.md).
+
 ## Ritmo
 
 - Duración de plano: mediana 0.42 s; el 25 % dura menos de 0.08 s y el 10 % menos de 0.04 s; el 10 % más largo pasa de 1.56 s.
