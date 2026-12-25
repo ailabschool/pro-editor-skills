@@ -1,34 +1,33 @@
 # Qué tan cerca está cada skill de su referencia
 
-Revisión del 23 de diciembre de 2026: se bajó el reel de referencia de cada skill y se comparó, cuadro contra cuadro, con el render de nuestro ejemplo (8 momentos repartidos por pieza). Las hojas de comparación no van en el repo porque contienen cuadros de los reels originales.
+Revisión del 25 de diciembre de 2026. Se mezclaron cuadros del reel de referencia con cuadros de nuestro ejemplo, sin rótulo, y se marcó cuáles se distinguían por peores. Las hojas no van en el repo porque contienen cuadros de los reels originales.
 
-## Hallazgo principal
+La técnica (composición, letra, ritmo, transiciones) está reconstruida en casi todas. **Lo que más separa a un ejemplo de su referencia es el material y la medida de la letra**: los reels usan tomas filmadas, con personas y luz de cine, y una letra más chica de lo que uno recuerda.
 
-La técnica (composición, tipografía, ritmo, transiciones) está bien reconstruida en casi todas. **Lo que más separa a nuestros ejemplos de las referencias es el material**: los reels usan tomas modernas a color, con personas y luz de cine; nuestros ejemplos usan archivo de dominio público de los años 50, en blanco y negro y virado. Con el mismo material que la referencia, la skill da el nivel de la referencia; con archivo viejo, el ejemplo se ve por debajo aunque la técnica sea la misma.
+## Pasan por un corte del mismo editor
 
-Consecuencia práctica: **el ejemplo sirve para comprobar que la skill funciona, no como muestra del resultado final.** Para publicar, usa material propio preparado con `preparar-material-propio`.
+Hechas con tomas filmadas:
 
-## Por skill
+| Skill | Ejemplo | Qué le falta |
+|---|---|---|
+| `cinematic-text-behind-character` | Un duelo de ajedrez | En «SE PIERDE» la persona tapa dos letras seguidas |
+| `cinematic-journal-handwriting` | «Doce en punto», una noche sin dormir | Nada urgente |
+| `edit-motivacional-hud-palabras` | Lo que la cámara no graba de una peleadora | Rojo sobre morado en vertical |
+| `montaje-cabeza-parlante-cortes` | Lo que saben tus manos | Detalles de encuadre |
 
-**A · a la altura de la referencia** (técnica y aspecto general): `animacion-papel-rojo-negro`, `comic-edit`, `comparativa-boceto-final`, `cuaderno-mapa-mental-dibujado`, `documental-filosofia-grabado`, `montaje-relleno-fractal`, `portal-iris-zoom`, `frase-apilada-tipografias`, `ensayo-visual-objetos-tipografia`, `zoom-infinito-mosaico`, `siluetas-alto-contraste`, `glitch-onirico-terminal`, `montaje-tipografia-gigante`, `recomendacion-dia-n-cartel`, `ojo-pez-texto-curvo`, `transicion-rectangulos-revelado`, `edit-motivacional-hud-palabras`, `montaje-palabra-centrada-viaje`, `cinematic-text-behind-character` (16:9).
+Con archivo y objetos: `cinematographic-text`, `subtitulado-luminoso`, `motion-tipografia-retro-editorial`.
 
-**B · técnica correcta, el material del ejemplo la baja**: `montaje-cabeza-parlante-cortes`, `cabeza-parlante-texto-lateral-tv`, `montaje-tarjetas-apiladas`, `video-ensayo-perfil-biografico`, `ensayo-cinematico-titular-gotico`, `edit-motivacional-palabra-gotica`, `cinematic-journal-handwriting`, `subtitulo-palabra-detras`, `tinta-particulas-tipografia`, `subtitulo-repartido-en-pantalla`, `subtitulo-palabra-cambia-tipografia`, `montaje-collage-papel`.
+## Se sostienen, con arreglos pendientes
 
-**C · por debajo de la referencia también en ejecución**: ninguna. Las que estaban aquí se rehicieron el 25 de diciembre (abajo).
+`montaje-documental-hipercorte`, `kinetic-typography-video-ensayo`, `montaje-documental-archivo-tipografico`, `documental-filosofia-grabado`, `animacion-papel-rojo-negro`, `zoom-infinito-mosaico`, `glitch-onirico-terminal`, `tecleo-matriz-de-puntos`, `recomendacion-dia-n-cartel`, `historia-con-evidencia`, `interfaz-simulada-recorrido`, `cuaderno-mapa-mental-dibujado`, `frase-apilada-tipografias`, `reel-texto-es-la-imagen`, `reel-animacion-ilustrada`.
 
-## Corregido en esta revisión
+## En taller
 
-- `subtitulo-repartido-en-pantalla` y `subtitulo-palabra-cambia-tipografia`: tipografía 20 % más grande, una palabra en serif dentro del bloque (como en la referencia) y etalonaje con negros de verdad en vez del velo gris.
-- `montaje-collage-papel`: dos textos que no se leían (morado sobre plano morado; negro sobre el pelo del personaje).
-- `cinematic-text-behind-character` en 9:16: el texto quedaba tapado por la persona.
+El resto funciona, pero su ejemplo todavía usa archivo de los años 50 o parece plantilla. Se está rehaciendo; la lista vive en la portada, en «En taller». Mientras tanto usa tu propio material, preparado con `preparar-material-propio`: la skill da el nivel que le dé la toma.
 
-## Lo que falta
+## Rehechas con archivo el 25 de diciembre de 2026
 
-Subir las de la lista C y rehacer los ejemplos de la lista B con material moderno (propio o generado), que es lo único que cierra la distancia con las referencias.
-
-## Rehechas el 25 de diciembre de 2026
-
-Ocho skills con ejemplo nuevo: material moderno y nítido que ya viene en el repo, composición propia para cada formato y escenas nuevas en el motor. Se revisaron a ojo contra su reel; esto es lo que todavía las separa.
+Ocho skills con ejemplo nuevo: material moderno y nítido que ya viene en el repo, composición propia para cada formato y escenas nuevas en el motor. Esto es lo que todavía las separa de su reel.
 
 | Skill | Ejemplo nuevo | Lo que la referencia tiene y aquí falta |
 |---|---|---|

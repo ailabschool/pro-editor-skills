@@ -14,10 +14,20 @@ Plano (EDL)
   {"scene": "tb_plano", "dur": 535, "src": "src/clip.mp4", "in": 0.0, "speed": 1.0, "fit": "cover",
    "plate_cam": {"s": [1.0, 1.0], "x": 0, "y": 0},          # cámara del material (la máscara la sigue)
    "etalonaje": {...}                                         # ver ETALONAJE
-   "mascara": {"modelo": "multiclase"|"persona", "suaviza": 0.002, "contrae": 0.0, "umbral": 0.5, "cache": carpeta},
+   "mascara": {"modelo": "multiclase"|"persona", "suaviza": 0.002, "contrae": 0.0, "umbral": 0.5, "cache": carpeta,
+               "zona": [x0, y0, x1, y1],                    # recorta la toma a la persona antes de segmentar: borde 2–3 veces más fino
+               "sombras": 0.55,                             # gamma con que se levantan las sombras SOLO para el modelo (tomas oscuras)
+               "limpia": true,                              # quita islas sueltas (muebles, estatuas) que el modelo confunde
+               "contorno": 0.003, "rampa": 0.12,            # con "tiempo": contorno suavizado y corte firme, como rotoscopia a mano
+               "quita": [[[x,y], ...], ...],                # polígonos (fracción de la TOMA) que nunca son persona: silla, estatua, sombra
+               "tiempo": true},                             # promedia con el cuadro anterior y el siguiente: el borde no hierve
+   "sombra": [0.02, 0.26],                                  # la toma nace del negro entre esas alturas: techo para la frase en 9:16
+   "ancla": 1.0,                                            # 0–1: el texto se queda pegado al FONDO cuando la cámara se mueve
+   "luz": {"halo": .10, "borde": .35, "radio": .035},      # el color del texto ilumina el fondo y el filo de la persona
    "frases": [ {"texto": "AL FINAL", "start": 35, "dur": 43, "fuente": "didona"|"sans"|"black"|ruta.ttf,
                 "caja": [x0, y0, x1, y1],                    # fracción del cuadro; la tinta se ajusta a la caja
                 "ajuste": "caja"|"ancho",                    # caja = deforma hasta llenar (condensada); ancho = proporción intacta
+                "peso": 900, "optico": 11,                   # solo didona: trazo grueso y filete delgado, sin engrosar por código
                 "color": "#ff0000", "color_in": "#ffffff", "estados": "auto"|[[n, "in"|"color"|"off", alfa, blur], ...],
                 "sub": {"texto": "...", "estilo": "caligrafica"|"sans", "x": .066, "y": .61, "alto": .058,
                         "start": 53, "estados": "auto"|[...], "detras": true}} ],
@@ -68,6 +78,11 @@ ETALONAJE = {"stops": [[0, "#0d0809"], [0.2, "#23110f"], [0.5, "#573427"], [0.8,
 def _ttf(fuente, px):
     """didona = Bodoni Moda 900/opsz 96 (OFL) · sans = Inter Bold · black = Montserrat Black · caligrafica = Great Vibes."""
     f = str(fuente)
+    if f.startswith("didona:"):                                # "didona:900:11" = peso y tamaño óptico propios
+        _, w, o = f.split(":")
+        ft = ImageFont.truetype(os.path.join(_FONTS, "BodoniModa-var.ttf"), px)
+        ft.set_variation_by_axes([float(w), float(o)])
+        return ft
     if f.lower().endswith((".ttf", ".otf")):
         return ImageFont.truetype(f if os.path.isabs(f) else os.path.join(_FONTS, f), px)
     if f == "didona":
@@ -149,7 +164,7 @@ def capa_texto(texto, fuente, W, H, caja=None, ajuste="caja", tracking=0.0, x=No
         im = Image.new("L", (int(xx) + 2 * pad, asc + desc + 2 * pad), 0)
         d = ImageDraw.Draw(im)
         for ch, cx in zip(texto, xs):
-            d.text((pad + cx, pad), ch, font=ft, fill=255)
+            d.text((pad + cx, pad), ch, font=ft, fill=255, stroke_width=int(round(grosor * px)))
         a = np.asarray(im).copy()
         tw = xx - tracking * px
         x0 = x * W - pad - (tw / 2 if ancla == "c" else 0)
@@ -190,19 +205,39 @@ def _segmenta(img, m):
     if sg is None:
         return None
     mp, seg = sg
+    H0, W0 = img.shape[:2]
+    z = m.get("zona")
+    if z:
+        zx0, zy0, zx1, zy1 = int(z[0] * W0), int(z[1] * H0), int(z[2] * W0), int(z[3] * H0)
+        img = img[zy0:zy1, zx0:zx1]
+    if m.get("sombras"):                                         # el modelo distingue mejor pelo negro sobre pared negra
+        img = cv2.LUT(img, np.clip((np.arange(256) / 255.0) ** m["sombras"] * 255, 0, 255).astype(np.uint8))
     r = seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))))
     c = r.confidence_masks[0].numpy_view()
     c = (1 - c) if "multiclass" in model else c
     c = cv2.resize(np.squeeze(c), (img.shape[1], img.shape[0]), interpolation=cv2.INTER_LINEAR)
     u = m.get("umbral", .5)
-    c = np.clip((c - u) / max(m.get("rampa", .25), 1e-3) + .5, 0, 1)      # borde con rampa, no escalón
-    return (c * 255).astype(np.uint8)
+    if not m.get("contorno"):                                    # con "contorno" se guarda la confianza cruda: el borde se decide al final
+        c = np.clip((c - u) / max(m.get("rampa", .25), 1e-3) + .5, 0, 1)  # borde con rampa, no escalón
+    c = (c * 255).astype(np.uint8)
+    if m.get("limpia"):                                          # se queda con la persona: la mancha más grande y lo que mida ≥ 12 % de ella
+        n, lab, st, _ = cv2.connectedComponentsWithStats((c > 90).astype(np.uint8))
+        if n > 2:
+            mx = st[1:, 4].max()
+            fuera = np.isin(lab, [i for i in range(1, n) if st[i, 4] < .12 * mx]).astype(np.uint8)
+            c[cv2.dilate(fuera, np.ones((31, 31), np.uint8)) > 0] = 0
+    if z:
+        full = np.zeros((H0, W0), np.uint8); full[zy0:zy1, zx0:zx1] = c
+        return full
+    return c
 
 _mem = {}
 def mascara(R, m, key, img_fn):
     """Máscara cacheada en memoria y en disco (<EDL>/_cache_tb/<md5>.png)."""
     m = m or {}
-    h = hashlib.md5((key + repr(sorted((k, v) for k, v in m.items() if k != "cache"))).encode()).hexdigest()[:16]
+    h = hashlib.md5((key + repr(sorted((k, v) for k, v in m.items() if k not in ("cache", "quita", "tiempo", "contorno" if m.get("contorno") else "",
+                                                                                 "umbral" if m.get("contorno") else "", "rampa" if m.get("contorno") else "")))
+                     + str(bool(m.get("contorno")))).encode()).hexdigest()[:16]
     if h in _mem:
         return _mem[h]
     cdir = m.get("cache") or os.path.join(getattr(R, "base", "."), "_cache_tb")
@@ -230,6 +265,121 @@ def mascara(R, m, key, img_fn):
     _mem[h] = mk
     return mk
 
+_fr = {}
+def _cuadro(S, idx):
+    """Cuadro idx de la fuente con memoria corta: pedir el siguiente no obliga a rebobinar el video."""
+    idx = max(0, min(idx, S.n - 1)) if S.n > 0 else max(idx, 0)
+    k = (S.path, idx)
+    if k not in _fr:
+        if len(_fr) > 8:
+            _fr.pop(next(iter(_fr)))
+        _fr[k] = S.frame(idx / S.sfps)
+    return _fr[k]
+
+def _huella(S):
+    """Tamaño del archivo: si cambias el clip y conservas el nombre, la caché vieja no se reutiliza."""
+    try:
+        return os.path.getsize(S.path)
+    except OSError:
+        return 0
+
+_est = {}
+def mascara_estable(R, S, s, idx):
+    """Máscara del cuadro idx promediada con sus vecinos (¼ · ½ · ¼). Se guarda la de cada cuadro, no se recalcula."""
+    m = s.get("mascara") or {}
+    fl = bool(s.get("flip"))
+    def una(j):
+        j = max(0, min(j, S.n - 1))
+        im = _cuadro(S, j)
+        sh, sw = im.shape[:2]
+        return mascara(R, m, f"{s['src']}|{_huella(S)}|{j}|{sw}x{sh}|{fl}", lambda: cv2.flip(im, 1) if fl else im)
+    if not m.get("tiempo"):
+        return una(idx)
+    k = (S.path, idx, repr(m), fl)                              # "quita" y "contorno" no obligan a volver a segmentar
+    if k not in _est:
+        if len(_est) > 3:
+            _est.pop(next(iter(_est)))
+        a, b, c = una(idx - 1), una(idx), una(idx + 1)
+        c = cv2.addWeighted(b, .5, cv2.addWeighted(a, .5, c, .5, 0), .5, 0)
+        for z in m.get("quita", []):                             # mate de basura: polígonos que nunca son persona (silla, estatua, sombra)
+            if isinstance(z, dict):                              # {"poli": [...], "de": s, "a": s}: solo entre esos segundos de la toma
+                if not z.get("de", 0) <= idx / S.sfps < z.get("a", 1e9):
+                    continue
+                z = z["poli"]
+            cv2.fillPoly(c, [np.int32([[x * c.shape[1], y * c.shape[0]] for x, y in z])], 0)
+        if m.get("contorno"):                                    # rotoscopia: contorno suave, corte firme y 1–2 px de difuminado
+            W0 = c.shape[1]
+            g = cv2.GaussianBlur(cv2.resize(c, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), (0, 0), max(m["contorno"] * W0 / 2, .8))
+            u, r = m.get("umbral", .5) * 255, max(m.get("rampa", .12), .02) * 255
+            g = cv2.LUT(g, np.clip(((np.arange(256) - u) / r + .5) * 255, 0, 255).astype(np.uint8))
+            if m.get("limpia"):
+                n, lab, st, _ = cv2.connectedComponentsWithStats((g > 60).astype(np.uint8))
+                for i in range(1, n):
+                    if st[i, 4] < .12 * st[1:, 4].max():
+                        g[cv2.dilate((lab == i).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0] = 0
+            c = cv2.GaussianBlur(cv2.resize(g, (W0, c.shape[0]), interpolation=cv2.INTER_LINEAR), (0, 0), max(.0007 * W0, .6))
+        _est[k] = c
+    return _est[k]
+
+_seg_cam = {}
+def camara_fondo(R, S, s, de, a):
+    """Movimiento de la cámara entre los cuadros de..a de la fuente: lista de matrices 3×3 (acumuladas, en px de la fuente).
+    Puntos del fondo (sin la persona) + similitud robusta, suavizada; así el texto se queda pegado a la pared."""
+    k = (S.path, de, a, bool(s.get("flip")))
+    if k in _seg_cam:
+        return _seg_cam[k]
+    h = hashlib.md5(("cam|" + str(s["src"]) + str(_huella(S)) + repr(k[1:]) + repr((s.get("mascara") or {}).get("zona"))).encode()).hexdigest()[:16]
+    cdir = (s.get("mascara") or {}).get("cache") or os.path.join(getattr(R, "base", "."), "_cache_tb")
+    p = os.path.join(cdir, "cam_" + h + ".npy")
+    if os.path.exists(p):
+        _seg_cam[k] = np.load(p)
+        return _seg_cam[k]
+    E = 4                                                       # se sigue a 1/4 de tamaño: sobra para una cámara en riel
+    prev, pts, acum, out = None, None, np.zeros(4), [np.zeros(4)]    # dx, dy, giro, log(escala)
+    for j in range(de, a + 1):
+        im = _cuadro(S, j)
+        if s.get("flip"):
+            im = cv2.flip(im, 1)
+        g = cv2.cvtColor(cv2.resize(im, None, fx=1 / E, fy=1 / E, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+        g = cv2.LUT(g, np.clip((np.arange(256) / 255.0) ** .5 * 255, 0, 255).astype(np.uint8))
+        if prev is not None:
+            d = np.zeros(4)
+            if pts is None or len(pts) < 60 or (j - de) % 8 == 0:
+                fondo = cv2.resize(mascara_estable(R, S, s, j - 1), (g.shape[1], g.shape[0]), interpolation=cv2.INTER_AREA)
+                fondo = 255 - cv2.dilate(fondo, np.ones((15, 15), np.uint8))
+                pts = cv2.goodFeaturesToTrack(prev, 260, .008, 7, mask=(fondo > 200).astype(np.uint8))
+            if pts is not None and len(pts) >= 8:
+                q, ok, _ = cv2.calcOpticalFlowPyrLK(prev, g, pts, None, winSize=(21, 21), maxLevel=3)
+                ok = ok.ravel() == 1
+                if ok.sum() >= 8:
+                    M, inl = cv2.estimateAffinePartial2D(pts[ok], q[ok], method=cv2.RANSAC, ransacReprojThreshold=.6)
+                    if M is not None:
+                        c = np.array([g.shape[1] / 2, g.shape[0] / 2])
+                        mov = M[:, :2] @ c + M[:, 2] - c              # desplazamiento del centro: no mezcla giro con traslado
+                        d = np.array([mov[0] * E, mov[1] * E, math.atan2(M[1, 0], M[0, 0]), math.log(max(math.hypot(M[0, 0], M[1, 0]), 1e-6))])
+                pts = q[ok].reshape(-1, 1, 2)
+            acum = acum + d
+            out.append(acum.copy())
+        prev = g
+    v = np.array(out)
+    if len(v) > 5:                                              # quita el temblor de la medición, no el movimiento
+        ker = np.exp(-.5 * (np.arange(-6, 7) / 2.6) ** 2); ker /= ker.sum()
+        ext = np.concatenate([2 * v[:1] - v[1:7][::-1], v, 2 * v[-1:] - v[-7:-1][::-1]]) if len(v) > 7 else np.pad(v, ((6, 6), (0, 0)), "edge")
+        v = np.stack([np.convolve(ext[:, c], ker, "valid") for c in range(4)], 1)
+    _seg_cam[k] = v
+    try:
+        os.makedirs(cdir, exist_ok=True); np.save(p, v)
+    except Exception:
+        pass
+    return v
+
+def _sim(v, cx, cy):
+    """Matriz 3×3 de (dx, dy, giro, log escala) alrededor del centro del cuadro."""
+    c, sn, e = math.cos(v[2]), math.sin(v[2]), math.exp(v[3])
+    A = np.array([[e * c, -e * sn], [e * sn, e * c]])
+    t = np.array([cx + v[0], cy + v[1]]) - A @ np.array([cx, cy])
+    return np.array([[A[0, 0], A[0, 1], t[0]], [A[1, 0], A[1, 1], t[1]], [0, 0, 1.0]])
+
 # ----------------------------------------------------------------------------- composición
 def _escala(estados, fps):
     k = fps / 60.0
@@ -247,11 +397,51 @@ def estado(estados, lf, fps=60, defecto="auto"):
         t += n
     return es[-1][1:]
 
-def pinta(frame, alfa, x0, y0, color, opac=1.0, blur=0.0, mask=None):
+def _mueve(alfa, x0, y0, M, W, H):
+    """Lleva la capa con la matriz M (px de salida → px de salida) y devuelve la nueva capa recortada a lo visible."""
+    h, w = alfa.shape
+    q = (M @ np.array([[x0, x0 + w, x0 + w, x0], [y0, y0, y0 + h, y0 + h], [1, 1, 1, 1.0]]))
+    q = q[:2] / q[2]
+    X0, Y0 = int(max(math.floor(q[0].min()) - 1, -4)), int(max(math.floor(q[1].min()) - 1, -H))
+    X1, Y1 = int(min(math.ceil(q[0].max()) + 1, W + 4)), int(min(math.ceil(q[1].max()) + 1, H + 4))
+    if X1 <= X0 or Y1 <= Y0:
+        return alfa[:0, :0], 0, 0
+    T = np.array([[1, 0, -X0], [0, 1, -Y0], [0, 0, 1.0]]) @ M @ np.array([[1, 0, x0], [0, 1, y0], [0, 0, 1.0]])
+    return cv2.warpAffine(alfa, T[:2], (X1 - X0, Y1 - Y0), flags=cv2.INTER_LINEAR), X0, Y0
+
+def ilumina(frame, alfa, x0, y0, color, opac, mask, luz):
+    """La letra alumbra: halo tenue en el fondo y filo de color en la orilla de la persona. Se calcula a 1/8 de tamaño."""
+    H, W = frame.shape[:2]
+    e = 8
+    w8, h8 = W // e, H // e
+    xa, ya, xb, yb = max(x0, 0), max(y0, 0), min(x0 + alfa.shape[1], W), min(y0 + alfa.shape[0], H)
+    if xb <= xa or yb <= ya:
+        return
+    t = np.zeros((H, W), np.uint8); t[ya:yb, xa:xb] = alfa[ya - y0:yb - y0, xa - x0:xb - x0]
+    t = cv2.resize(t, (w8, h8), interpolation=cv2.INTER_AREA)
+    sg = max(luz.get("radio", .035) * H / e, .8)
+    g = cv2.GaussianBlur(t, (0, 0), sg).astype(np.float32) / 255
+    if mask is None:
+        k = g * luz.get("halo", .1)
+    else:
+        m = cv2.resize(mask, (w8, h8), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+        dentro = cv2.GaussianBlur(m, (0, 0), max(sg * .45, .6))
+        k = g * ((1 - m) * luz.get("halo", .1) + m * np.clip(2 * (1 - dentro), 0, 1) * luz.get("borde", .35))
+    k = cv2.resize(np.clip(k * opac * 255, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_LINEAR)
+    b = PE.hex2bgr(color)
+    cv2.add(frame, cv2.merge([cv2.convertScaleAbs(k, alpha=float(c) / 255) for c in b]), dst=frame)
+
+def pinta(frame, alfa, x0, y0, color, opac=1.0, blur=0.0, mask=None, M=None, luz=None):
     """Pega una capa alfa (uint8) de un color sobre frame, multiplicada por (255 − mask). Todo en uint8."""
     H, W = frame.shape[:2]
     if opac <= 0:
         return
+    if M is not None:
+        alfa, x0, y0 = _mueve(alfa, x0, y0, M, W, H)
+        if alfa.size == 0:
+            return
+    if luz:
+        ilumina(frame, alfa, x0, y0, color, opac, mask, luz)
     if blur > 0:
         pad = int(blur * H * 3) + 2
         alfa = cv2.copyMakeBorder(alfa, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
@@ -277,17 +467,20 @@ def caja_defecto(W, H):
     f = PE.fmt(W, H)
     return [.09, .08, .91, .59] if f == "h" else ([.07, .14, .93, .36] if f == "v" else [.07, .09, .93, .5])
 
-def dibuja_frase(frame, fr, lf, W, H, fps, mask):
+def dibuja_frase(frame, fr, lf, W, H, fps, mask, M=None, luz=None):
     """Dibuja una frase (y su subtítulo) en su cuadro local lf."""
     if lf < 0 or lf >= fr.get("dur", 10 ** 9):
         return
     capa, a, b = estado(fr.get("estados", "auto"), lf, fps)
     mk = mask if fr.get("detras", True) else None
     if capa != "off" and a > 0:
-        al, x0, y0 = capa_texto(fr["texto"], fr.get("fuente", "didona"), W, H, fr.get("caja") or caja_defecto(W, H),
+        fu = fr.get("fuente", "didona")
+        if fu == "didona" and fr.get("peso"):
+            fu = f"didona:{fr['peso']}:{fr.get('optico', 11)}"
+        al, x0, y0 = capa_texto(fr["texto"], fu, W, H, fr.get("caja") or caja_defecto(W, H),
                                 fr.get("ajuste", "caja"), fr.get("tracking", 0.0),
-                                grosor=fr.get("grosor", .0022 if fr.get("fuente", "didona") == "didona" else 0))
-        pinta(frame, al, x0, y0, fr.get("color", "#ff0000") if capa == "color" else fr.get("color_in", "#ffffff"), a, b, mk)
+                                grosor=fr.get("grosor", .0022 if fu == "didona" else 0))
+        pinta(frame, al, x0, y0, fr.get("color", "#ff0000") if capa == "color" else fr.get("color_in", "#ffffff"), a, b, mk, M, luz)
     sb = fr.get("sub")
     if sb:
         ls = lf - int(round(sb.get("start", 50) * fps / 60.0))
@@ -297,9 +490,9 @@ def dibuja_frase(frame, fr, lf, W, H, fps, mask):
                 cal = sb.get("estilo", "caligrafica") == "caligrafica"
                 al, x0, y0 = capa_texto(sb["texto"], sb.get("fuente", "caligrafica" if cal else "sans_fina"), W, H, None, None,
                                         sb.get("tracking", 0.0), sb.get("x", .066), sb.get("y", .64),
-                                        sb.get("alto", .058 if cal else .05), sb.get("ancla", "l"))
+                                        sb.get("alto", .058 if cal else .05), sb.get("ancla", "l"), sb.get("grosor", 0.0))
                 pinta(frame, al, x0, y0, sb.get("color", "#ffffff"), a * sb.get("opacidad", 1), b,
-                      mask if sb.get("detras", True) else None)
+                      mask if sb.get("detras", True) else None, M)
 
 def etalona(img, e):
     """Etalonaje oscuro: curva de color por luma + exposición + viñeta. uint8."""
@@ -346,13 +539,42 @@ def tb_plano(R, s, i, k):
                     PE.kf(cam.get("rz", 0), p), 0, 0, s.get("fit", "cover"))
         f = PE.warp(srcf, q, W, H)
         f = etalona(f, s.get("etalonaje"))
+        if s.get("sombra"):                                    # [y0, y1]: la toma nace del negro entre esas alturas (da techo para la frase en vertical)
+            y0, y1 = s["sombra"]
+            u = np.clip((np.arange(H) / H - y0) / max(y1 - y0, 1e-3), 0, 1)
+            u = ((u * u * (3 - 2 * u)) * 255).astype(np.uint8)
+            f = cv2.multiply(f, np.repeat(np.repeat(u[:, None, None], W, 1), 3, 2), scale=1 / 255)
         mask = None
-        if any(fr.get("detras", True) for fr in s.get("frases", [])):
-            idx = getattr(S, "cur", 0) if not S.is_img else 0
-            m0 = mascara(R, s.get("mascara"), f"{s['src']}|{idx}|{sw}x{sh}|{bool(s.get('flip'))}", lambda: srcf)
+        vivas = [fr for fr in s.get("frases", []) if 0 <= i - fr.get("start", 0) < fr.get("dur", 10 ** 9)]
+        if any(fr.get("detras", True) for fr in vivas):
+            if S.is_img:
+                m0 = mascara(R, s.get("mascara"), f"{s['src']}|0|{sw}x{sh}|{bool(s.get('flip'))}", lambda: srcf)
+            else:
+                m0 = mascara_estable(R, S, s, max(0, min(int(round(max(t, 0) * S.sfps)), S.n - 1)))
             mask = PE.warp(m0, q, W, H, cv2.BORDER_CONSTANT)
+        anc = s.get("ancla", 0)
+        if anc and vivas and not S.is_img:                     # el texto vive en la pared: sigue a la cámara de la toma y a plate_cam
+            u = lambda c: max(0, min(int(round((s.get("in", 0) + c / fps * s.get("speed", 1.0)) * S.sfps)), S.n - 1))
+            de, a_ = u(0), u(max(s["dur"] - 1, 0))
+            cam_v = camara_fondo(R, S, s, de, a_)
+            esq = np.float32([[0, 0], [sw, 0], [sw, sh], [0, sh]])
+            Qi = cv2.getPerspectiveTransform(esq, q).astype(np.float64)
     for fr in s.get("frases", []):
-        dibuja_frase(f, fr, i - fr.get("start", 0), W, H, fps, mask)
+        lf = i - fr.get("start", 0)
+        if lf < 0 or lf >= fr.get("dur", 10 ** 9):
+            continue
+        M = None
+        if mask is not None and s.get("ancla", 0) and not S.is_img:
+            ir = int(fr.get("start", 0) + fr.get("fija", .5) * min(fr.get("dur", s["dur"]), s["dur"] - fr.get("start", 0)))   # cuadro en que la caja cae justo donde la pediste
+            pr = PE.EASE[cam.get("ease", "linear")](PE.clamp(ir / max(s["dur"] - 1, 1)))
+            Qr = cv2.getPerspectiveTransform(esq, PE.quad(sw, sh, W, H, PE.kf(cam.get("s", 1.0), pr), PE.kf(cam.get("x", 0), pr), PE.kf(cam.get("y", 0), pr),
+                                                          PE.kf(cam.get("rz", 0), pr), 0, 0, s.get("fit", "cover"))).astype(np.float64)
+            tf = (s.get("in", 0) + i / fps * s.get("speed", 1.0)) * S.sfps - de; tr = (s.get("in", 0) + ir / fps * s.get("speed", 1.0)) * S.sfps - de
+            val = lambda c: cam_v[max(0, min(int(round(c)), len(cam_v) - 1))]
+            D = _sim(val(tf), sw / 2, sh / 2) @ np.linalg.inv(_sim(val(tr), sw / 2, sh / 2))
+            M = Qi @ D @ np.linalg.inv(Qr); M /= M[2, 2]
+            M = np.eye(3) + float(anc) * (M - np.eye(3)); M[2] = [0, 0, 1]
+        dibuja_frase(f, fr, lf, W, H, fps, mask, M, s.get("luz"))
     _marca(f, s.get("marca"), W, H)
     return f
 

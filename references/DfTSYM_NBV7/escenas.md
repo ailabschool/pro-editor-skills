@@ -29,3 +29,26 @@
 - **Cómo**: 6 recortes de UNA pintura (`recorte` [cx, cy, zoom]), 4 golpes en 5 cuadros (1, 1, 2, 2); las del tercer golpe entran
   detrás (`z` menor). Frase serif blanca en 3 líneas, x 0.12, base 0.648, ~3 palabras/s, espacio ancho entre palabras.
 - **Motor**: plano `"src":"black"` + `tc_tarjetas` (`z` por tarjeta) + `tc_palabras` modo `parrafo`.
+
+## Ficha 4 · Lámina carmesí en zigzag (14.8–19 s del reel)
+
+- **Para qué**: enumerar tres cosas concretas sin hacer una lista.
+- **Cómo**: fondo de un color con cuerpo (yeso, vetas, orillas casi negras); tres imágenes de ~0.45 W que alternan derecha, izquierda,
+  derecha y se tocan apenas; el texto de cada una se arma palabra por palabra en el hueco de al lado. Todo se queda hasta el corte.
+- **Motor**: escena `tc_muro` + `tc_tarjetas` + tres `tc_palabras` modo `parrafo`.
+
+## Ficha 5 · Cartel con palabra gigante (46–47.6 s)
+
+- **Cómo**: tarjeta de 0.56–0.70 W al centro del carmesí, línea chica en sans y debajo la palabra serif que casi llena el ancho de la
+  tarjeta y se releva en seco cada ~0.6 s.
+- **Motor**: `tc_palabras` modo `cartel` (`ancho` ajusta el cuerpo a cada palabra, `alto_max` le pone techo a las cortas).
+
+## Ficha 6 · Tarjeta sobre negro con cursiva que se desborda (55–58 s)
+
+- **Cómo**: tarjeta cuadrada de 0.66 W; la cursiva empieza fuera de su orilla izquierda y monta sobre el borde de abajo.
+- **Motor**: `tc_tarjetas` + `tc_palabras` con `cursiva: true`.
+
+## Ficha 7 · Tarjetas vivas y ventanas sincronizadas (propias, no del reel)
+
+- El reel usa imágenes fijas. Con `"vivo": true` la tarjeta es un clip que corre desde que aparece; con `"sincro": true` varias tarjetas
+  del mismo clip corren juntas desde el inicio del plano, como seis huecos al mismo cuarto.

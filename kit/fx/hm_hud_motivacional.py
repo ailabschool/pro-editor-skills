@@ -147,6 +147,8 @@ def _persona(R, per, i, W, H):
     img = _tsrc(R, per["src"], i, per.get("in", 0), per.get("speed", 1))
     mt = _tsrc(R, per["matte"], i, per.get("in", 0), per.get("speed", 1))
     mt = mt[:, :, 1] if mt.ndim == 3 else mt
+    if mt.shape[:2] != img.shape[:2]:            # el mate puede venir a otra resolución que el clip
+        mt = cv2.resize(mt, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_LINEAR)
     mt = cv2.threshold(mt, 96, 255, cv2.THRESH_BINARY)[1]
     n, lab, st, _ = cv2.connectedComponentsWithStats(mt)
     if n > 2:                                   # solo la figura más grande (quita manchas de otras personas)
@@ -475,7 +477,8 @@ def hm_hud(R, s, i, k):
     s: interior {src, in, speed, look, s, x, y}, ancho [inicio, final], aspecto (ancho/alto del marco, 1.78), centro [x, y],
        color_marco, color (palabras), font, palabras [{t, x, y, size, in, m0, tau, font}], destellos [[cuadro, índice, dur]],
        etiquetas {tc, rec, clip, tarjeta [a, b], formato, vivo}, intro (cuadros de entrada con parpadeo),
-       zoom (cuadros finales en los que el marco crece hasta salirse), zoom_foco [x, y] dentro del video."""
+       zoom (cuadros finales en los que el marco crece hasta salirse), zoom_foco [x, y] dentro del video,
+       apaga (cuadros finales en los que la cámara se apaga: la imagen se aplasta en una línea de luz y desaparece)."""
     W, H = R.W, R.H
     dur = s["dur"]
     nz = s.get("zoom", 0)
@@ -597,9 +600,44 @@ def hm_hud(R, s, i, k):
         if i % 5 == 2:                                           # palabras lavadas hacia rosa
             f = cv2.addWeighted(f, .8, cv2.GaussianBlur(f, (0, 0), 6 * u), .5, 0)
         f = cv2.convertScaleAbs(f, alpha=a)
-    elif i == intro:                                              # un cuadro fantasma desenfocado y luego limpio
+    elif i == intro and intro:                                    # un cuadro fantasma desenfocado y luego limpio
         f = cv2.addWeighted(f, .75, cv2.GaussianBlur(f, (0, 0), 9 * u), .6, 0)
+    na = s.get("apaga", 0)
+    if na and i >= dur - na:                                      # la cámara se apaga
+        q = (i - (dur - na) + 1) / na
+        ky, kx = max((1 - q) ** 3, .0025), (1.0 if q < .6 else max(1 - ((q - .6) / .4) ** 2, 0))
+        if kx <= 0.01:
+            return np.zeros_like(f)
+        M = np.float32([[kx, 0, cx * W * (1 - kx)], [0, ky, cy * H * (1 - ky)]])
+        f = cv2.warpAffine(cv2.convertScaleAbs(f, alpha=1 + 2.6 * q), M, (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_CONSTANT)
+        if q > .45:                                               # lo que queda es una línea de luz
+            L_ = int(rw / 2 * kx)
+            cv2.line(f, (int(cx * W) - L_, int(cy * H)), (int(cx * W) + L_, int(cy * H)), (255, 244, 236), max(2, int(3 * u)), cv2.LINE_AA)
+        f = cv2.add(f, cv2.resize(cv2.GaussianBlur(cv2.resize(f, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 6 * u), (W, H)))
     return f
+
+
+def hm_palabras(frame, g, lf, W, H, seed, R):
+    """Gráfico: las mismas palabras rojas con resplandor sobre cualquier toma, chicas y con aire.
+    {"type": "hm_palabras", "start": 0, "dur": 40, "palabras": [{"t": "otra vez", "x": .2, "y": .5, "size": .045, "in": 0, "out": 30}],
+     "color": "#ff1f1f", "font": "bold"}. Cada palabra entra con un cuadro fantasma, dos en blanco y se queda roja; sale por corte."""
+    col = _hex(g.get("color", "#ff1f1f"))
+    red, wht = np.zeros((H, W), np.uint8), np.zeros((H, W), np.uint8)
+    for w in g.get("palabras", []):
+        q = lf - w.get("in", 0)
+        if q < 0 or lf >= w.get("out", 10 ** 9):
+            continue
+        fijo = w.get("fijo")                                      # ya estaba ahí: sin destello (primer cuadro del video)
+        capa = wht if (q in (1, 2) and not fijo) else red
+        _word(capa, w["t"], w["x"] * W, w["y"] * H, w.get("size", .045) * H, w.get("font", g.get("font", "bold")), w.get("tr", -0.02),
+              blur=(H * .009 if q == 0 and not fijo else 0), ref=g.get("ref", "x"))
+    u = min(W, H) / 1080
+    f = frame
+    if red.any():
+        f = _glow(f, red, col, 26 * u, .5); f = _glow(f, red, col, 7 * u, .8); f = _over(f, col, red)
+    if wht.any():
+        f = _glow(f, wht, (235, 235, 255), 22 * u, 1.2); f = _over(f, (255, 255, 255), wht)
+    frame[:] = f
 
 
 # ----------------------------------------------------------------------------- 4 · calendario + fuego
@@ -940,7 +978,9 @@ def hm_cara_codigo(R, s, i, k):
         c = s.get("caja")
         if c:
             r = _rng(900 + i // 3)
-            x, y = c["x"] + r.normal(0, .0015), c["y"] + r.normal(0, .0015)
+            pc = i / max(s["dur"] - 1, 1)                          # x, y pueden ir de un valor a otro: la caja sigue al ojo
+            kfc = lambda q_: q_[0] + (q_[1] - q_[0]) * pc if isinstance(q_, (list, tuple)) else q_
+            x, y = kfc(c["x"]) + r.normal(0, .0015), kfc(c["y"]) + r.normal(0, .0015)
             a, b2 = (int((x - c["w"] / 2) * W), int((y - c["h"] / 2) * H)), (int((x + c["w"] / 2) * W), int((y + c["h"] / 2) * H))
             roi = f[a[1]:b2[1], a[0]:b2[0]]
             f[a[1]:b2[1], a[0]:b2[0]] = cv2.convertScaleAbs(roi, alpha=1.12, beta=14)
@@ -1000,6 +1040,6 @@ def _fx(fn):
 
 SHOTS = {"hm_silueta": _fx(hm_silueta), "hm_circulo": _fx(hm_circulo), "hm_hud": _fx(hm_hud), "hm_calendario": _fx(hm_calendario),
          "hm_rebanadas": _fx(hm_rebanadas), "hm_tunel": _fx(hm_tunel), "hm_cara_codigo": _fx(hm_cara_codigo)}
-GFX = {}
+GFX = {"hm_palabras": hm_palabras}
 TRANS = {"hm_losetas": hm_losetas}
 POST = {}

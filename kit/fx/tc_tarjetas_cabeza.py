@@ -7,6 +7,8 @@ Registros:
                            (algoritmo que llena una zona sin tapar la cara), con orden de capas.
   GFX    tc_palabras       texto serif (Instrument Serif) que se arma palabra por palabra en posiciones FIJAS
                            ("columnas" a ambos lados de la cara o "parrafo" con espacio ancho entre palabras).
+  SHOTS  tc_muro           fondo carmesí con cuerpo (yeso, vetas, orillas quemadas) para láminas y carteles
+  POST   tc_piso           la toma se hunde en sombra hacia un lado: deja sitio para tarjetas y texto
   GFX    tc_subtitulo      subtítulo pequeño sans negro de 1–2 líneas junto a la cabeza, cambia por frase.
 
 Números medidos en references/DfTSYM_NBV7/analisis.md. Todo uint8 + OpenCV.
@@ -40,6 +42,12 @@ def _path(R, src):
 
 _IMG = {}
 def _img(R, src, maxside=2000):
+    """src: ruta de una imagen, o {"src": "clip.mp4", "t": 1.2} para usar un cuadro de un video."""
+    if isinstance(src, dict):
+        key = (_path(R, src["src"]), float(src.get("t", 0)))
+        if key not in _IMG:
+            _IMG[key] = R.source(src["src"]).frame(key[1]).copy()
+        return _IMG[key]
     p = _path(R, src)
     if p not in _IMG:
         im = cv2.imread(p, cv2.IMREAD_COLOR)
@@ -118,7 +126,9 @@ def _detector():
 _CARAS = {}
 def cara(R, src):
     """{ojos:[x,y] px, alto: px (frente 10 -> barbilla 152), giro: grados} o None. Se guarda en _cache_caras.json."""
-    p = _path(R, src)
+    t = "@%g" % float(src.get("t", 0)) if isinstance(src, dict) else ""
+    ruta = _path(R, src["src"] if t else src)
+    p = ruta + t
     if p in _CARAS:
         return _CARAS[p]
     cache_f = os.path.join(R.base, "_cache_caras.json")
@@ -126,7 +136,7 @@ def cara(R, src):
     if os.path.exists(cache_f):
         try: disk = json.load(open(cache_f))
         except Exception: disk = {}
-    key = os.path.relpath(p, R.base)
+    key = os.path.relpath(ruta, R.base) + t
     if key in disk:
         _CARAS[p] = disk[key]; return disk[key]
     im = _img(R, src)
@@ -292,8 +302,14 @@ def reparte(n, zona=(0.0, 0.5, 1.0, 1.0), evitar=None, tam=((0.26, 0.19), (0.36,
 
 # ----------------------------------------------------------------------------- GFX: ráfaga de tarjetas
 _CARD = {}
-def _card_img(R, c, w, h):
+def _card_img(R, c, w, h, lf=0):
     rc = c.get("recorte", [0.5, 0.5, 1.0])
+    if c.get("vivo"):                           # la tarjeta es una toma en movimiento: sigue corriendo mientras está en pantalla
+        q = lf - (0 if c.get("sincro") else c["f"])
+        im = _frame_de(R, c["src"], c.get("in", 0.0) + q / R.fps * c.get("vel", 1.0))
+        z = (rc[2] if len(rc) > 2 else 1.0) * (1 + c.get("empuje", 0) * q / R.fps)
+        im = _look(_cover(im, w, h, rc[0], rc[1], z), c.get("look"))
+        return cv2.convertScaleAbs(im, alpha=c["luz"]) if c.get("luz") else im
     key = (c["src"], w, h, tuple(rc), c.get("look"), c.get("in", 0))
     if key not in _CARD:
         im = _frame_de(R, c["src"], c.get("in", 0.0))
@@ -324,7 +340,9 @@ def _lista_tarjetas(g):
     return out
 
 def tc_tarjetas(frame, g, lf, W, H, seed, R):
-    """{"type":"tc_tarjetas", "tarjetas":[{"src","f","x","y","w","h","z","recorte":[cx,cy,zoom],"look","hasta"}],
+    """{"type":"tc_tarjetas", "tarjetas":[{"src","f","x","y","w","h","z","recorte":[cx,cy,zoom],"look","hasta",
+        "vivo":true,"in":s,"vel","empuje","luz","sincro"}],   (vivo: la tarjeta es un clip corriendo; sincro: varias tarjetas del
+        mismo clip corren al mismo tiempo; empuje: acercamiento por segundo; luz: ganancia)
         "auto":{"srcs":[...],"n":16,"cada":2,"zona":[0,0.5,1,1],"evitar":[x0,y0,x1,y1],"tam":[[.26,.19],[.36,.27]]},
         "borde":0, "borde_color":"#ffffff", "sombra":0, "entrada":"seco"|"escala", "entrada_cuadros":2}"""
     vis = [c for c in _lista_tarjetas(g) if c["f"] <= lf < c.get("hasta", 10 ** 9)]
@@ -348,7 +366,7 @@ def tc_tarjetas(frame, g, lf, W, H, seed, R):
             x0 += int(w * (1 - sc) / 2); y0 += int(h * (1 - sc) / 2); w = int(w * sc); h = int(h * sc)
         if w < 4 or h < 4:
             continue
-        im = _card_img(R, c, w, h)
+        im = _card_img(R, c, w, h, lf)
         if bd:
             im = cv2.copyMakeBorder(im[bd:-bd, bd:-bd], bd, bd, bd, bd, cv2.BORDER_CONSTANT, value=PE.hex2bgr(g.get("borde_color", "#ffffff")))
         if sh > 0:
@@ -375,7 +393,8 @@ def tc_palabras(frame, g, lf, W, H, seed, R):
        col 0 = columna izquierda alineada a la izquierda en x_izq; col 1 = derecha alineada a la derecha en x_der.
        y0 = línea base de la primera línea (fracción del alto). Las palabras entran en seco y no se mueven.
        Modo "parrafo": {"modo":"parrafo","lineas":[["Porque",0],["desear",5]] por línea..., "x":0.12,"y0":0.648,
-         "paso":0.034,"size":0.030,"espacio":0.45}  (espacio entre palabras en em)."""
+         "paso":0.034,"size":0.030,"espacio":0.45}  (espacio entre palabras en em).
+       Modo "cartel": {"modo":"cartel","palabras":[["CIEN",0,14],["INTENTOS",14,30]],"x":0.5,"y0":0.62,"ancho":0.6,"alto_max":0.2}"""
     Hr = _caja916(W, H)[1]                      # letra e interlínea sobre la caja 9:16; posiciones sobre el cuadro
     px = int(g.get("size", 0.064) * Hr)
     col = g.get("color", "#ffffff")
@@ -396,6 +415,16 @@ def tc_palabras(frame, g, lf, W, H, seed, R):
                     put(p["w"], g.get("x_izq", 0.124) * W, yb, "l")
                 else:
                     put(p["w"], g.get("x_der", 0.870) * W, yb, "r")
+    elif g["modo"] == "cartel":                 # una palabra gigante que llena un ancho fijo y se releva en seco
+        for w_, f0, f1 in g["palabras"]:
+            if not f0 <= lf < f1:
+                continue
+            ancho = g.get("ancho", 0.5) * _caja916(W, H)[0]
+            pw = int(min(100.0 * ancho / max(PE.font(fnt, 100).getlength(w_), 1), g.get("alto_max", 0.2) * Hr / 0.7))
+            rg = PE.text_rgba(w_, pw, fnt, col, g.get("tracking", -0.02), g.get("sombra", 0))
+            a_, d_ = PE.font(fnt, pw).getmetrics()
+            pad = (rg.shape[0] - a_ - d_) // 2
+            PE.blit(frame, rg, g.get("x", 0.5) * W, g.get("y0", 0.6) * H - a_ - pad + rg.shape[0] / 2, g.get("opacity", 1.0))
     else:
         sp = g.get("espacio", 0.45) * px
         f_ = PE.font(fnt, px)
@@ -423,7 +452,48 @@ def tc_subtitulo(frame, g, lf, W, H, seed, R):
                 yb = g.get("y0", 0.418) * H + li * g.get("paso", 0.0234) * Hr
                 PE.blit(frame, rg, g.get("x", 0.26) * W, yb - asc - pad + rg.shape[0] / 2, 1.0)
 
-SHOTS = {"tc_rafaga_caras": tc_rafaga_caras}
+# ----------------------------------------------------------------------------- fondo de muro y piso de sombra
+_MURO = {}
+def tc_muro(R, s, i, k):
+    """Fondo liso con cuerpo: carmesí (o el color que pidas) con mancha de yeso, vetas y orillas quemadas; respira apenas.
+    {"scene":"tc_muro","dur":80,"color":"#7c1220","orilla":"#25030a"}"""
+    W, H = R.W, R.H
+    key = (W, H, s.get("color", "#7c1220"), s.get("orilla", "#25030a"))
+    if key not in _MURO:
+        rng = np.random.default_rng(PE.hash_estable("muro") & 0xffff)
+        u = min(W, H)
+        def capa(paso, ax=1.0):
+            n = rng.normal(0, 1, (max(int(H / paso), 2) + 1, max(int(W / (paso * ax)), 2) + 1)).astype(np.float32)
+            return cv2.resize(n, (W // 2, H // 2), interpolation=cv2.INTER_CUBIC)
+        n = capa(u * .30) * .50 + capa(u * .09) * .30 + capa(u * .022) * .26 + capa(u * .006) * .22 + capa(u * .012, .18) * .16 + capa(u * .004, 9) * .12
+        yy, xx = np.mgrid[0:H // 2, 0:W // 2].astype(np.float32)
+        d = np.sqrt(((xx / (W / 2) - .5) * 1.7) ** 2 + ((yy / (H / 2) - .46) * 1.55) ** 2)
+        t = np.clip(.80 - .62 * d + n * .115, 0, 1.25)[..., None]
+        a, b = np.float32(PE.hex2bgr(key[3])), np.float32(PE.hex2bgr(key[2]))
+        _MURO[key] = cv2.resize(np.clip(a + (b - a) * t, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_CUBIC)
+    z = 1.02 + .02 * i / max(s["dur"], 1)
+    return cv2.warpAffine(_MURO[key], np.float32([[z, 0, W * (1 - z) / 2], [0, z, H * (1 - z) / 2]]), (W, H), borderMode=cv2.BORDER_REFLECT_101)
+
+_PISO = {}
+def tc_piso(frame, p, i, s, R):
+    """La toma se hunde en sombra hacia abajo (o hacia un lado): sirve para bajar el encuadre y dejar sitio a tarjetas y texto.
+    y0 -> y1: dónde empieza y dónde termina (fracción; con "arriba" o "izq" y1 es menor que y0) · color de la sombra · lado "abajo" | "arriba" | "izq" | "der"."""
+    H, W = frame.shape[:2]
+    lado, y0, y1 = p.get("lado", "abajo"), p.get("y0", .6), p.get("y1", .8)
+    key = (W, H, lado, y0, y1)
+    if key not in _PISO:
+        n = H if lado in ("abajo", "arriba") else W
+        u = np.linspace(0, 1, n, dtype=np.float32)
+        t = np.clip((u - y0) / (y1 - y0), 0, 1)
+        m = 1 - t * t * (3 - 2 * t)
+        m = (np.repeat(m[:, None], W, 1) if n == H and lado in ("abajo", "arriba") else np.repeat(m[None, :], H, 0)) * 255
+        _PISO[key] = cv2.merge([m.astype(np.uint8)] * 3)
+    m = _PISO[key]
+    c = np.array(PE.hex2bgr(p.get("color", "#0a0505")), np.float32)
+    out = cv2.multiply(frame, m, scale=1 / 255)
+    return cv2.add(out, cv2.multiply(cv2.bitwise_not(m), np.array([c[0], c[1], c[2], 0], np.float64), scale=1 / 255))
+
+SHOTS = {"tc_rafaga_caras": tc_rafaga_caras, "tc_muro": tc_muro}
 GFX = {"tc_tarjetas": tc_tarjetas, "tc_palabras": tc_palabras, "tc_subtitulo": tc_subtitulo}
 TRANS = {}
-POST = {}
+POST = {"tc_piso": tc_piso}

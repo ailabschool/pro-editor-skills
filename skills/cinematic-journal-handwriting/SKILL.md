@@ -1,31 +1,33 @@
 ---
 name: cinematic-journal-handwriting
-description: "Úsala para editar por código un reel tipo «diario cinematográfico» (9:16 o 16:9): etalonaje monocromo rojo-ámbar, una palabra roja en mayúsculas por golpe, frase en columna, letra manuscrita que se escribe sola, firma sobre negro, macros de hojas, látigos y fallas de color. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala para editar por código un reel tipo «diario cinematográfico» (9:16 o 16:9) con tomas filmadas: etalonaje de un solo color, una palabra roja contenida por idea, frase en columna sobre una silueta, letra manuscrita que se escribe, pluma que encierra, tacha o recorre el perfil de la persona, y tomas de día vueltas noche bajo una lámpara. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Diario cinematográfico con letra manuscrita
 
-Estilo medido cuadro por cuadro en un reel de referencia (Instagram DXFPWGTkXUW: 40.6 s, 1080×1920, 29.97 fps, 37 planos) y reconstruido en 22.9 s (687 cuadros a 30 fps) con los tiempos exactos de 7 tramos. Solo visual. Paridad con HyperFrames: movimiento r 0.66 con desfase 0 (mean_ratio 0.88); look igual (luma 1.14, contraste 1.14, saturación 1.01, `same_look: true`); 19 de 24 cortes detectados a ±1 cuadro (los otros 5 están en el EDL pero son hoja contra hoja o negro de 2 cuadros).
+Estilo medido cuadro por cuadro en un reel de referencia (Instagram DXFPWGTkXUW: 40.6 s, vertical, 37 planos) y puesto en una pieza propia de 25 s: **«Doce en punto»**, sobre no poder dormir. *No te falta sueño. Te sobran cuentas, pendientes, disculpas, miedos. Tu cabeza repite lo que teme olvidar. Así que dáselo al papel.*
 
-**La idea**: planos oscuros de un solo color (rojo, ámbar) sobre el acto de escribir, y encima tres voces de texto que nunca se mezclan: **una palabra roja en mayúsculas** que cambia en cada corte, una **frase blanca en columna** que se arma de arriba abajo y **letra manuscrita blanca** que se escribe sola, siempre precedida por un garabato. Lo manuscrito va «a doses» (cambia cada 2 cuadros), lo que le da el temblor de animación a mano.
+**La idea**: alguien solo, de noche, filmado de cerca. Un color manda en todo el material. Encima hay tres voces de texto que nunca se mezclan: **una palabra roja en mayúsculas** que se queda quieta mientras abajo cortan los planos, una **frase blanca en columna** que se arma de arriba abajo, y **la pluma**: letra blanca que se escribe sola, encierra la hora, recorre el perfil de la persona y tacha la lista.
+
+> **Lo que hace que funcione es la toma, no el efecto.** Consigue 8–12 planos de **la misma persona en el mismo lugar**, con sombra. Sin eso, el resto se ve como plantilla.
 
 ## Antes de usarla: para que te salga igual
 
-Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
+Haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
-1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Trae el material del ejemplo**: el paquete no incluye todos sus clips (la ficha de origen no trae una marca explícita de dominio público, así que no se redistribuyen). Corre `python3 scripts/kit/material.py scripts/examples/diario_escritura`: los baja de archive.org y los corta igual que el original. Sirven para probar; para publicar usa tu propio material (ver `CREDITS.md`).
-3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/diario_escritura`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
-4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
-5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
+1. **Instala lo que usa**: `pip install opencv-contrib-python numpy pillow scikit-image` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice.
+2. **Trae el material del ejemplo**: `python3 scripts/kit/material.py scripts/examples/diario_escritura`. Son 22 cortes de Mixkit con licencia «Free»; se pueden usar dentro de un video pero no redistribuir sueltos, por eso no vienen en el paquete. Tarda unos 8 minutos: varios se cortan de su versión 4K.
+3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/diario_escritura`. Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo.
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia clips, segundos de entrada (`en`), puntos de mirada `(u, v, escala)` y textos. No cambies tamaños de letra ni el orden de las tres voces.
+5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12`. El MP4 completo va al final.
 
 | Si pasa esto | Es por esto | Haz esto |
 |---|---|---|
 | «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
-| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
-| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
-| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
-| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
+| «falta la fuente…» | Copiaste el kit sin `fonts/` | Vuelve a copiar la carpeta `scripts/kit` completa |
+| Todo se ve naranja plano, como filtro | La toma es de día y sin sombra | Usa `jw_bajo_lampara` o cambia la toma: el color no inventa luz |
+| La palabra roja no se lee | Cayó sobre una zona clara (almohada, papel) | Sube o baja `v` del encuadre o usa `FRIO` en ese plano |
+| El trazo de la pluma no cae sobre la persona | Los puntos se midieron en otro encuadre | Mide `PERFIL` en fracción de la **toma** y pásalo por `sobre(plano, puntos)` |
 
 ## Qué hay en la skill
 
@@ -33,91 +35,103 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 |---|---|
 | Motor (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
 | Plugin del estilo | `scripts/kit/fx/jw_diario_escritura.py` |
-| Tipografías manuscritas (OFL) | `scripts/kit/fonts/jw/` (La Belle Aurore, Reenie Beanie, Mrs Saint Delafield) |
-| Reconstrucción (25 planos, 7 tramos) | `scripts/examples/diario_escritura/build_edl.py` (material Prelinger en `src/`, créditos en `CREDITS.md`) |
-| Medición y paridad | `references/analisis.md`; fichas por técnica en `references/escenas.md` |
+| Letra manuscrita (OFL) | `scripts/kit/fonts/jw/`: Nothing You Could Do (`pluma`), La Belle Aurore (`mano`), Reenie Beanie (`rapida`), Mrs Saint Delafield (`firma`) |
+| Ejemplo (36 planos, 25 s, 24 cuadros/s) | `scripts/examples/diario_escritura/build_edl.py`; clips en `material.json`, licencias en `CREDITS.md` |
+| Medición del reel | `references/analisis.md`; fichas por técnica en `references/escenas.md` |
 
 ```bash
-pip install opencv-contrib-python numpy pillow scikit-image   # y ffmpeg en el PATH
-cd <skill>/scripts/examples/diario_escritura
-python3 build_edl.py                 # o: python3 build_edl.py --ailab
-python3 ../../kit/proedit.py edl.json --still 80 prueba.png        # un cuadro
-python3 ../../kit/proedit.py edl.json --range 455:500 tramo.mp4    # un tramo corto
-python3 ../../kit/proedit.py edl.json salida.mp4                   # 3–15 min según la carga de la máquina
+cd scripts/examples/diario_escritura
+python3 build_edl.py                          # vertical  -> edl.json
+python3 build_edl.py --formato 16:9           # horizontal -> edl_169.json  (--ailab: acento naranja)
+python3 ../../kit/proedit.py edl.json --still 312 prueba.png
+python3 ../../kit/proedit.py edl.json salida.mp4
 ```
-El esqueleto de la letra usa `cv2.ximgproc.thinning` (opencv-contrib) y, si no está, `skimage.morphology.skeletonize`.
 
-## Reglas medidas
+## Las escenas del ejemplo
 
-1. **30 fps; medido en vertical (también sale en 16:9).** Todo el montaje se cuenta en cuadros; el original es 29.97.
-2. **Palabra roja**: MAYÚSCULAS, negrita, alto de mayúscula **0.0344 H** (66 px), centrada en (0.5, 0.5), **#f3380b** con halo propio. Una palabra por plano, cambia en el corte (28–56 cuadros por palabra). Dentro de un plano: 6–21 cuadros por palabra. Nunca dos palabras a la vez.
-3. **Columna**: una palabra por renglón, alto 0.0208 H, primer renglón en y 0.084 y **paso 0.1385 H**; 7 renglones llenan el cuadro. Entradas: +33, +39, +45, +52, +62, +73, +79 cuadros; se va en el corte (+100). Plano largo y quieto debajo.
-4. **Subtítulo blanco**: alto 0.024–0.027 H en y 0.666. O se acumula con el borde izquierdo fijo (+0, +10, +18, +25) o es una palabra sola de 8–19 cuadros.
-5. **Manuscrita**: blanca, trazo de 3–4 px, ~20 letras por segundo; antes de cada palabra, 2–4 cuadros de garabato; sale con fundido de 6 cuadros o deshecha en garabatos (5 cuadros). Sobre el cuaderno: 0.63 W de ancho en y 0.34.
-6. **A doses**: manuscrita, firma, garabatos y chispas cambian cada 2 cuadros. La palabra roja y la columna no tiemblan.
-7. **Firma sobre negro texturizado** (#0c0c0c): garabato 4 → fina 15 → ráfaga de variantes de 2 cuadros (gruesa, gruesa con rojo, tenue, gruesa, media, gruesa, gigante) → fina 22 → palabras chicas de 6 cuadros.
-8. **Color**: cada plano es de un solo tono. Rojo (negro → #8a1602 → #cf3a0a), ámbar (p50 #522202, p95 #c07a23), y de vez en cuando un plano natural frío o cálido para respirar. Sombras a negro. Halación rojo-naranja, grano, viñeta.
-9. **Ritmo**: gancho de 4 cortes en 24 cuadros (8, 8, 2 de negro, 6), luego un plano largo (4 s) para la primera frase; ráfagas de hojas en látigo (9, 4, 2, 19 cuadros) entre bloques de texto.
-10. **Transiciones**: corte seco, látigo de hoja, negro de 2–4 cuadros con la palabra ya puesta, tinta residual de 12 cuadros, falla de color de 1–3 cuadros. Sin disolvencias.
+| Seg. | Qué se ve | Texto | Claves |
+|---|---|---|---|
+| 0–0.9 | Gancho: 11:59, ojos, negro, 12:00 (9, 7, 2, 5 cuadros) | — | `fx.zblur`, `jw_garabatos` `gordo` |
+| 1–2.5 | El reloj solo en lo negro; la pluma encierra la hora | *otra vez.* | `jw_trazo` `circulo`, `jw_manuscrita`, POST `jw_vineta` |
+| 2.5–4.4 | La cama desde arriba, casi quieta | NO TE FALTA SUEÑO. | `jw_palabra` `"modo": "acumula"` |
+| 4.4–9.7 | Dos planos por palabra: la palabra no se mueve, abajo se corta | TE SOBRAN · CUENTAS · PENDIENTES · DISCULPAS · MIEDOS | `palabra()` en `build_edl.py` |
+| 9.7–10.4 | Eco: los mismos planos más cerca, 3 cuadros cada uno, y negro | se repiten | `fx.zblur` creciente |
+| 10.4–12.3 | Deja el celular; la lámpara parpadea dos veces y prende; la sala | — | `fx.gain` por tramos |
+| 12.3–15.5 | La pluma recorre el perfil a contraluz y se recoge; entra la columna | TU / CABEZA / REPITE / LO QUE / TEME / OLVIDAR | `jw_trazo` `puntos`, `jw_columna` |
+| 15.5–18.9 | Látigo de cuadernos; la mano escribe bajo la lámpara | ASÍ QUE · DÁSELO · AL PAPEL. | escena `jw_bajo_lampara` |
+| 18.9–21.2 | La lista se anota y se tacha en rojo | *cuentas, pendientes, disculpas, miedos* | `jw_manuscrita` + `jw_trazo` `tacha` |
+| 21.2–22.8 | La misma palabra en varias manos, con dos destellos rojos | *suéltalo* | `jw_firma` con `guion`, POST `jw_tinta` |
+| 22.8–25 | Se le cierran los ojos; funde a negro | *buenas noches.* | `tout.fadeout` |
 
-## Técnicas → función / EDL
+## Reglas
+
+1. **Un solo color, dos temperaturas.** `look(gamma, mix)` es una curva sobre la luz de la toma: negro → rojo quemado → naranja → durazno. Con `mix` 0.86–0.94 queda un resto de piel. Cada tres o cuatro planos entra uno `FRIO` (casi natural) para que el ojo descanse y la palabra roja mande.
+2. **Levanta los medios, no el negro**: `gamma` 0.44–0.6 en tomas muy oscuras; 0.9–1.3 si ya hay lámpara. El negro se queda en 0–10.
+3. **Palabra roja**: MAYÚSCULAS, negrita, alto de mayúscula **0.0344 H**, #f3380b con halo, centrada. Una a la vez. Si la frase es larga, se dice en varias palabras seguidas.
+4. **La palabra se queda y el plano cambia**: dos planos de 10–16 cuadros por palabra. Así se alcanza a leer y a la vez no se detiene.
+5. **Columna**: una palabra por renglón, alto 0.0208 H, renglones muy separados (0.128 H en vertical, 0.152 en horizontal), sobre la parte **oscura** de la silueta.
+6. **Pluma a doses**: letra, trazos y garabatos cambian cada 2 cuadros. `"suelto": 1` dibuja letra por letra, con giro, tamaño y presión apenas distintos: dos «a» seguidas no salen iguales.
+7. **La pluma toca lo filmado**: encierra algo que está en la toma, sigue un contorno, tacha una palabra. Un garabato que flota sin motivo sobra.
+8. **Ritmo**: ráfaga de 4 planos en menos de un segundo, luego el plano más largo; ráfaga de 3 cuadros y un negro antes del giro; al final se calma.
+
+## Técnicas → EDL
 
 | Técnica | En el EDL | Notas |
 |---|---|---|
-| Palabra roja por golpe | GFX `jw_palabra` `{"palabras": [[0, "DUDAS"]]}` | `color`, `cap`, `y`, `halo`; global en la raíz para cruzar cortes |
-| Subtítulo que se acumula | GFX `jw_palabra` `"modo": "acumula"` | `""` en la lista vacía la frase |
-| Columna vertical | GFX `jw_columna` `{"palabras": [...], "entradas": [...]}` | `y0`, `paso`, `cap` |
-| Manuscrita que se escribe | GFX `jw_manuscrita` `{"texto", "fuente", "alto", "vel", "garabato"}` | `modo: "reemplaza"`, `subraya`, `tachar`, `fade_out`, `grosor` |
-| Firma con variantes | GFX `jw_firma` sobre escena `jw_negro` | `guion: [[variante, cuadros], ...]` |
-| Garabatos finos / gordos | GFX `jw_garabatos` | `region`, `n`, `gordo`, `color` |
-| Chispas del cierre | GFX `jw_chispas` | `frames`, `n` |
-| Cuaderno sobre rojo | escena `jw_cuaderno` | `zoom`, `destello`, `fondo` |
-| Macro de hoja + látigo | escena `jw_hojas` | `latigo`, `latigo_ang`, `foco`, `texto`, `papel`, `tinta` |
-| Tinta residual | GFX `jw_residuo` | `hoja`: parámetros del plano anterior |
-| Número digital | escena `jw_velocimetro` | `valor`, `rotulo` |
-| Barrido de barras | escena `jw_barras` | `colores`, `vel` |
-| Viñeta elíptica | POST `jw_vineta` (`pre: true`) | `x`, `y`, `rx`, `ry` |
-| Falla de color | POST `jw_falla` | `sec`: `estirado`, `falso`, `banda`, `rojo` |
-| Halación | POST `jw_halacion` (`pre: true`) | `fuerza` 0.3 |
-| Etalonaje | `look` del plano: dicts `ROJO`, `ROJO_OSC`, `AMBAR`, `FRIO`, `CALIDO` de `build_edl.py` | LUT sobre luminancia |
+| Palabra roja | GFX `jw_palabra` `{"palabras": [[0, "DUDAS"]]}` | `color`, `cap`, `y`, `halo`; `"modo": "acumula"` para la frase blanca |
+| Columna | GFX `jw_columna` `{"palabras", "entradas", "y0", "paso", "x"}` | entradas en cuadros |
+| Letra que se escribe | GFX `jw_manuscrita` `{"texto", "fuente": "pluma", "suelto": 1, "alto", "vel", "garabato"}` | `modo: "reemplaza"`, `subraya`, `tachar`, `fade_out`, `grosor` |
+| **Trazo de pluma** | GFX `jw_trazo` `{"tipo": "circulo"\|"tacha"\|"subraya"\|"flecha"\|"puntos", "x", "y", "w", "h", "frames"}` | `puntos`: camino propio; `borra`: se recoge por donde empezó; `giro`, `grosor`, `color` |
+| **Noche americana** | escena `jw_bajo_lampara` `{"src", "in", "encuadre": {cámara}, "poza": [x, y, rx, ry]}` | la poza de luz va antes del etalonaje; `fuerza` 1.35, `resto` 0.05 |
+| **Destello de color** | POST `jw_tinta` `{"start", "dur": 2, "papel", "tinta"}` | negativo a dos tintas |
+| Firma en varias manos | GFX `jw_firma` `{"guion": [["fina", 12], ["fina", 2, "firma", 1.9], ["roja", 2, "firma", 2.6]]}` | `[variante, cuadros, fuente, escala]` |
+| Garabatos, chispas | GFX `jw_garabatos`, `jw_chispas` | poca opacidad: 0.3–0.4 |
+| Halación, viñeta, falla | POST `jw_halacion`, `jw_vineta`, `jw_falla` | `pre: true` para no teñir el texto |
+| Dibujados por código | escenas `jw_cuaderno`, `jw_hojas`, `jw_velocimetro`, `jw_barras`; GFX `jw_residuo` | siguen en el plugin; úsalos solo si no tienes la toma real |
 
-Desde Python: `escritura(texto, fuente, px)` devuelve la máscara y el mapa de orden; `dibuja_escritura(frame, E, cx, cy, p, color)` revela hasta la fracción `p`.
+Ejemplo de un plano con la pluma sobre la persona:
+
+```json
+{"src": "src/lampara.mp4", "in": 2.2, "dur": 78, "look": {"stops": [[0, "#020000"], [0.16, "#150302"], [0.42, "#5a1c06"], [0.72, "#d2611c"], [1, "#ffd9a0"]], "gamma": 0.92, "mix": 0.82},
+ "gfx": [{"type": "jw_trazo", "tipo": "puntos", "puntos": [[0.47, 0.02], [0.41, 0.14], [0.25, 0.27]], "frames": 13, "dur": 22, "borra": 7},
+         {"type": "jw_columna", "palabras": ["TU", "CABEZA", "REPITE"], "entradas": [17, 24, 32]}]}
+```
 
 ## Receta para un video nuevo
 
-1. Escribe tres listas: 5–7 **palabras rojas** (emociones o conceptos, una por plano), una **frase de 7 palabras** para la columna y 2–4 **frases cortas manuscritas** (3–4 palabras; la última es el cierre).
-2. Consigue 6–8 planos de manos escribiendo, libros, lámparas, teclas o siluetas (dominio público; en blanco y negro sirven: el etalonaje los unifica). Anótalos en `CREDITS.md`.
-3. Copia `build_edl.py`, cambia textos y `src`. Mantén las duraciones por tramo; si alargas, repite el tramo 2 (palabra roja por corte).
-4. Revisa con `--still` un cuadro por técnica; luego tramos con `--range`; el render completo, una sola vez.
+1. Escribe la pieza como **una sola frase larga** partida en: blanco (premisa) → 4 palabras rojas (lo que pesa) → columna (la causa) → 3 palabras rojas (qué hacer) → manuscrita (cierre).
+2. Busca una serie filmada: misma persona, misma casa, de noche. En Mixkit, los números vecinos de una ficha suelen ser del mismo rodaje. **Mira la licencia en cada ficha**: «Free» sirve para uso comercial; «Restricted» (casi siempre los que solo están en 720p) no.
+3. Baja 2160p si vas a sacar vertical de una toma apaisada: el recorte 9:16 usa solo un tercio del ancho.
+4. Por cada plano decide `(u, v, escala)` **por separado** para vertical y horizontal: a qué punto de la toma mira la cámara.
+5. Si una toma es de día, pásala por `jw_bajo_lampara` con la poza sobre la mano.
+6. Hoja de cuadros en los dos formatos, luego el render.
 
-## QA
+## Errores comunes
 
-- La palabra roja mide 66 px de alto de mayúscula a 1920 y cambia en el mismo cuadro del corte.
-- En la columna caben los 7 renglones; el último queda en y ≈ 0.915.
-- Ninguna palabra manuscrita aparece completa de golpe: antes hay garabato y luego avanza de izquierda a derecha.
-- Pausa en dos cuadros seguidos de la firma: deben ser iguales por pares (a doses).
-- El blanco del texto no se tiñe de rojo: la halación va con `pre: true`.
-- Negros en negro: p5 de luminancia por debajo de 12 en los planos rojos.
-- Ningún texto, persona ni marca del reel de referencia.
+- Teñir de rojo una toma plana: se ve a filtro. Primero sombra, luego color.
+- Dos voces de texto al mismo tiempo (palabra roja y manuscrita).
+- Letra manuscrita gorda o con borde: la pluma mide 3–5 px a 1920.
+- Más de cinco palabras rojas seguidas, o una palabra que tapa los ojos.
+- Decir en pantalla algo como si lo dijera la persona filmada: el texto es de quien narra.
 
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos en 16:9; abajo, los mismos en 9:16. El corte y los tiempos son iguales; el encuadre no.
 
-El estilo se midió en vertical 9:16 (1080×1920); el plugin lo rehace en horizontal 16:9 (1920×1080).
+- **Vertical**: cara o mano llenan el cuadro; el reloj queda solo en lo negro con la letra encima; la lista ocupa el ancho.
+- **Horizontal**: la persona a un lado y aire al otro; la lámpara sale entera y sola en el negro; la letra va dentro del reloj; la mano escribe en otra toma (`diario_h`), porque la vertical no cabe.
+- **Tamaños**: en vertical `cap` y `alto` son fracción del alto (1920); en horizontal el plugin los mide contra 1.5 × lado corto. No cambies los valores.
+- En vertical deja la palabra roja en `y` 0.42–0.5 y el texto principal entre `y` 0.13 y 0.76.
 
-- **Cómo pedirlo**: `python3 build_edl.py --formato 16:9` escribe `edl_169.json` (con `--ailab`, `edl_ailab_169.json`); sin argumento escribe el `edl.json` vertical de siempre. En un EDL propio: `"w": 1920, "h": 1080` o `"formato": "16:9"`.
-- **Tamaños**: en vertical `cap`, `alto` y `renglon` son fracción del alto (1920). En horizontal el plugin los mide contra **1.5 × lado corto** (1620 px): la palabra roja (`cap` 0.0344) mide 56 px de mayúscula, la firma (`alto` 0.105) 170 px. No cambies los valores.
-- **`jw_cuaderno`**: conserva su proporción (no se aplasta) y ocupa ~0.45 del alto (`alto_h` 1.8; y 0.28–0.72). La letra que iba encima y debajo del cuaderno se separa: manuscrita en `y` 0.17, subtítulo que se acumula en `y` 0.86, título de marca `size` 0.05 en `y` 0.075.
-- **`jw_hojas`** y **`jw_residuo`**: la hoja apaisada lleva renglones ~3× más largos para que la tinta llene el ancho; el paneo sigue al tamaño de la letra.
-- **`jw_columna`**: los 7 renglones caben igual (y 0.084 + 0.1385 por renglón). **`jw_velocimetro`**: cifra de 486 px con el rótulo 267 px arriba. **`jw_vineta`**: la elipse conserva su proporción 1.32:1 y cubre ~0.8 del alto. **`jw_garabatos`** y **`jw_chispas`**: los trazos conservan su tamaño; la región sigue al cuadro.
-- En vertical deja la palabra roja en `y` 0.5 y el texto principal entre y 0.13 y 0.76 (área segura).
+## Qué cambió en esta versión
+
+Antes el ejemplo usaba película educativa de los 70 en blanco y negro y un cuaderno dibujado. Ahora son 22 tomas filmadas modernas, casi todas del mismo rodaje. Son nuevos `jw_trazo`, `jw_bajo_lampara`, `jw_tinta`, la fuente `pluma`, la letra `suelto` y la firma en varias manos. Los EDL viejos siguen saliendo igual: nada de lo anterior cambió de valor por omisión.
 
 ## Versión AI Lab School
 
-`python3 build_edl.py --ailab` cambia: palabra y etalonaje al naranja **#ff7a1a** (negro y blanco para lo demás), Montserrat en toda la sans, **título en pantalla solo en el gancho** («TU DIARIO DE IA», 80 cuadros sobre el cuaderno), y cierre manuscrito con CTA de **comentar y seguir** («comenta diario / y síguenos...»). Reglas de marca: no repitas el empuje de cámara en planos seguidos (aquí solo el cuaderno lo lleva), una idea por palabra roja, texto en español de México.
+`python3 build_edl.py --formato 16:9 --ailab` escribe `edl_ailab_169.json`: el acento pasa al naranja **#ff7a1a** y los medios se corren al ámbar. El guion es el mismo.
 
 ## Piezas que embonan
 

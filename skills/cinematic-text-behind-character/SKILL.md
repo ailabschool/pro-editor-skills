@@ -1,140 +1,125 @@
 ---
 name: cinematic-text-behind-character
-description: "Úsala para editar por código un «character edit» cinematográfico: frase enorme en serif condensada o sans negrita colocada DETRÁS de la persona (recorte con MediaPipe), que entra parpadeando de blanco a rojo, con subtítulo caligráfico, plano oscuro y cierre en negro con marca; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala para editar por código un «character edit» cinematográfico: frase enorme en serif condensada o sans negrita colocada DETRÁS de una persona filmada, con recorte limpio en movimiento, pegada a la pared mientras la cámara se mueve, que entra parpadeando de blanco a rojo, con subtítulo caligráfico y cierre en negro con marca; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Texto cinematográfico detrás del personaje
 
-Estilo medido cuadro por cuadro en un reel de referencia (11 s, 1888×1080, 60 fps, un solo plano) y rehecho completo con material
-de dominio público. La reconstrucción mide en HyperFrames r = 0.967 con desfase 0 y `same_look: true`. Solo visual: no trae voz ni audio.
+Estilo medido cuadro por cuadro en un reel de referencia (11 s, 60 fps) y llevado a una pieza propia de 21.7 s: un duelo de ajedrez de noche,
+con las mismas dos personas en doce tomas del mismo rodaje. Medido con la misma vara contra el reel:
 
-Lee `references/analisis.md` (mediciones y tabla de paridad) y `references/escenas.md` (una ficha por técnica) antes de cambiar números.
+| | Cambios fuertes por s | Cuadros quietos | Luz media | Contraste | Saturación |
+|---|---|---|---|---|---|
+| Reel | 1.37 | .71 | 28 | 25 | 135 |
+| Ejemplo 16:9 | 1.38 | .71 | 29 | 28 | 118 |
+
+Solo visual: no trae voz ni audio. Lee `references/analisis.md` y `references/escenas.md` (mediciones del reel) antes de cambiar números.
 
 ## Antes de usarla: para que te salga igual
 
-Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
+Haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
-1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Trae el material del ejemplo**: el paquete no incluye todos sus clips (la ficha de origen no trae una marca explícita de dominio público, así que no se redistribuyen). Corre `python3 scripts/kit/material.py scripts/examples/texto_detras`: los baja de archive.org y los corta igual que el original. Sirven para probar; para publicar usa tu propio material (ver `CREDITS.md`).
-3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/texto_detras`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
-4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
-5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (16 MB). Las fuentes vienen en `scripts/kit/fonts`: si falta una, el motor se detiene y te lo dice.
+2. **Trae el material del ejemplo**: `python3 scripts/kit/material.py scripts/examples/texto_detras`. Son 13 cortes de Mixkit: se pueden usar dentro de un video, pero no redistribuir sueltos, por eso no vienen en el paquete.
+3. **Comprueba tu máquina**: `python3 scripts/kit/verificar.py scripts/examples/texto_detras` debe terminar en «Todo listo».
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia clip, segundo de entrada, duración y frase de cada `plano(...)`. No cambies tamaños, estados ni colores: son las medidas del estilo.
+5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 24`. La primera pasada es lenta (calcula y guarda el recorte en `_cache_tb/`); las siguientes, no.
 
 | Si pasa esto | Es por esto | Haz esto |
 |---|---|---|
 | «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
-| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
-| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
-| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
-| La persona no se recorta, o el texto no pasa por detrás | No está MediaPipe o no pudo bajar su modelo | `pip install mediapipe` y corre una vez con internet |
-| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
+| La letra pasa por encima de la cara | No está MediaPipe o no pudo bajar su modelo | `pip install mediapipe` y corre una vez con internet |
+| El borde del pelo queda borroso o con nubes | Pelo negro sobre fondo negro | `zona` más ceñida a la persona, `sombras` .55 y `contorno` .003 (ver abajo) |
+| La letra desaparece junto a la persona | El modelo confundió una silla o una estatua con ella | Un polígono en `quita` |
+| La letra «nada» sobre la pared | La cámara de la toma se mueve | `"ancla": 1.0` en el plano |
+| No se lee la frase | La cabeza tapa más de dos letras | Mueve `plate_cam.x` o cambia la frase: las palabras con hueco al centro aguantan mejor |
 
 ## Qué es el estilo (reglas medidas)
 
-1. **Un solo plano** de una persona en plano medio, oscuro, sin cortes. El ritmo lo dan las frases, no la cámara.
-   No hay empuje, zoom ni sacudida añadidos (escala medida 1.0000).
-2. **Frase enorme en mayúsculas, 2–3 palabras (7–12 caracteres)**: ocupa 77–89 % del ancho, pegada arriba (margen 7–9 %).
-   Didona ultracondensada: altura de mayúscula ≈ 50 % del alto del cuadro, letras 2.5× más altas que anchas.
-   Variante sans negrita extendida: altura 30 % del alto, y .19–.49.
-3. **El texto va DETRÁS de la persona**: cabeza y hombros lo tapan (1–2 letras). El subtítulo también.
-4. **Color puro**: rojo `#ff0000` y blanco `#ffffff` sin grano, sombra ni brillo. El texto se pinta después del etalonaje.
-5. **Entrada con parpadeo** (cuadros a 60 fps): fantasmas desenfocados 4–6 → blanco 1 → color 5–7 → blanco 5–7 → color fijo.
-   Fantasma = blanco con alfa .25–.6 y desenfoque de 0.8–1.2 % del alto. **Salida por corte seco.**
-6. **Subtítulo pequeño** bajo la frase, alineado a su borde izquierdo, 0.6–0.9 s después: caligráfico blanco (línea base 5–6 % bajo
-   el pie de la frase) o sans fina en mayúsculas (6 % del alto). Entra con su propio parpadeo corto.
-7. **Duraciones**: frase corta 0.7 s; frase con subtítulo 1.4–2.6 s; un **hueco sin texto de ≈1 s** a media pieza.
-8. **Etalonaje**: mediana de luma ≈ 20/255, p99 ≈ 140; sombras rojizas, piel desaturada, viñeta suave. Sin letterbox.
-9. **Marca de agua** diminuta (1.2 % del alto, tracking .3) centrada en y .90 durante todo el plano.
-10. **Cierre**: negro puro 2 s con una palabra de marca pequeña (4.8 % del alto) que se escribe letra por letra en ≈0.4 s.
+1. **La persona manda.** Tomas filmadas, oscuras, luz de un solo lado, fondo que cae a negro. Alguien que piensa, voltea, extiende la mano. Una sonrisa a cámara lo arruina.
+2. **Frase enorme en mayúsculas, 2–3 palabras (7–13 letras)**: 85–90 % del ancho, pegada arriba. Didona condensada con mayúsculas de ~50 % del alto, letras 2.5–4 veces más altas que anchas. Variante sans negrita, 30–40 % del alto, para romper.
+3. **Va DETRÁS**: cabeza, hombros y manos la tapan. Máximo dos letras completas ocultas. El renglón chico va delante, para que se lea entero.
+4. **Rojo puro `#ff0000` y blanco**, sin grano ni textura. Lo que la integra es la luz: tiñe apenas la pared y el filo del pelo (`luz`).
+5. **Entra parpadeando** (cuadros a 60 fps): fantasma desenfocado 4–6 → blanco 1 → rojo 5–7 → blanco 5–7 → rojo fijo. **Sale por corte.**
+6. **Subtítulo** 0.6–0.9 s después: caligráfico blanco bajo la frase, o sans fina en mayúsculas.
+7. **Respiro**: al menos un plano cerrado sin texto (aquí, los ojos, 1.5 s) y negro con la marca al final.
+8. **Entre frase y frase, manos y objetos** (0.4–0.8 s): la pieza, el reloj, la mano que barre el tablero. Son el corte que hace avanzar la historia.
+9. **El primer cuadro ya trae la frase** y sirve de portada; el parpadeo llega 9 cuadros después.
 
-## Técnicas → función / EDL
+## La escena, clave por clave
 
-Todo está en `scripts/kit/fx/tb_texto_detras.py` (plugin del motor `scripts/kit/proedit.py`; referencia del EDL en `references/EDL.md`).
+Todo está en `scripts/kit/fx/tb_texto_detras.py`.
 
-| Técnica | Dónde | Clave |
-|---|---|---|
-| Plano + etalonaje + frases detrás + marca | SHOTS `tb_plano` | `src`, `in`, `plate_cam`, `etalonaje`, `mascara`, `frases[]`, `marca` |
-| Frase ajustada a una caja (condensada) | `frases[]` | `texto`, `fuente` (`didona`/`sans`/`black`/ruta .ttf), `caja [x0,y0,x1,y1]`, `ajuste` (`caja` deforma, `ancho` conserva proporción), `tracking`, `grosor` |
-| Parpadeo de entrada | `frases[].estados` | `auto`, `relevo`, `golpe`, `tras_hueco`, `corte` o lista `[[cuadros, "in"/"color"/"off", alfa, blur], ...]` |
-| Cambio de color | `frases[]` | `color` (fijo), `color_in` (estado de entrada) |
-| Subtítulo caligráfico / sans | `frases[].sub` | `texto`, `estilo`, `x`, `y` (línea base), `alto` (altura de mayúscula), `start`, `estados` (`sub`, `sub_suave`), `detras` |
-| Recorte de la persona | `mascara` | `modelo` (`multiclase`/`persona`), `suaviza`, `contrae`, `umbral`, `cache` |
-| Cierre en negro con palabra escrita | SHOTS `tb_cierre` | `lineas[]`: `texto`, `fuente`, `x`, `y`, `alto`, `start`, `cada` (cuadros por letra), `color` |
-| Texto detrás sobre cualquier plano del motor | GFX / POST `tb_texto_detras` | mismas claves que una frase, o `frases[]` |
+```json
+{"scene": "tb_plano", "dur": 204, "src": "src/h_mano.mp4", "in": 0.25,
+ "plate_cam": {"s": [1.10, 1.14], "x": 0.10, "y": 0.05},
+ "etalonaje": {"mix": 0.30, "exposicion": 0.94, "vineta": 0.42},
+ "ancla": 1.0, "luz": {"halo": 0.13, "borde": 0.42, "radio": 0.04},
+ "mascara": {"zona": [0.24, 0, 0.76, 0.92], "sombras": 0.55, "limpia": true, "tiempo": true, "contorno": 0.003, "umbral": 0.56, "rampa": 0.12,
+             "quita": [[[0.585, 0], [0.61, 0.27], [0.73, 0.6], [1, 0.6], [1, 0]]]},
+ "frases": [{"texto": "NADIE PIERDE", "fuente": "didona", "peso": 900, "optico": 11, "tracking": 0.05, "caja": [0.07, 0.085, 0.90, 0.545],
+             "start": 0, "dur": 204, "color": "#ff0000", "estados": "auto",
+             "sub": {"texto": "en la última jugada", "estilo": "caligrafica", "x": 0.072, "y": 0.63, "alto": 0.09, "start": 62, "detras": false}}]}
+```
 
-La máscara se calcula una vez por cuadro de la FUENTE (un clip de 24 fps en un video de 60 fps solo segmenta 24 veces por segundo)
-y se guarda en `<carpeta del EDL>/_cache_tb/`. Las tildes sobre mayúsculas sobresalen de la caja sin encoger la frase.
+| Clave | Qué hace |
+|---|---|
+| `mascara.zona` | Recorta la toma a la persona antes de segmentar: el borde sale 2–3 veces más fino. Que quede casi cuadrada en píxeles |
+| `mascara.sombras` | Levanta las sombras solo para el modelo (la imagen no cambia). .55 en tomas oscuras |
+| `mascara.contorno` + `tiempo` | Rotoscopia: promedia con los cuadros vecinos, suaviza el contorno y corta firme. Sin esto el borde hierve |
+| `mascara.limpia` | Tira las manchas sueltas que no son la persona |
+| `mascara.quita` | Mate de basura: polígonos (fracción de la toma) que nunca son persona. También `{"poli": [...], "de": s, "a": s}` para que valga solo un rato |
+| `ancla` | 0–1. Sigue el movimiento de la cámara en el fondo y pega ahí la letra. `fija` en la frase dice en qué momento la caja cae exacta |
+| `luz` | `halo` en la pared, `borde` en el filo de la persona, `radio` del resplandor |
+| `sombra` | `[y0, y1]`: la toma nace del negro entre esas alturas. Da techo para la frase en vertical |
+| `frases[].estados` | `auto`, `relevo`, `golpe`, `tras_hueco`, `corte` o lista `[[cuadros, "in"/"color"/"off", alfa, desenfoque], ...]` |
+| `frases[].ajuste` | `caja` deforma hasta llenar (didona); `ancho` respeta la proporción |
+| `etalonaje.mix` | .30 conserva el color de la toma; 1 la vira entera (material en blanco y negro) |
+| escena `tb_cierre` | `lineas[]`: `texto`, `fuente`, `x`, `y`, `alto`, `start`, `cada` (cuadros por letra) |
+| gfx o post `tb_texto_detras` | La misma frase sobre cualquier plano del motor |
 
 ## Receta
 
-1. **Material**: una persona en plano medio, fondo oscuro o que aguante oscurecerse, que se mueva poco. Dominio público
-   (Prelinger: conferencias, discursos) o material propio; nunca un personaje de serie con derechos. Guarda la fuente en `CREDITS.md`.
-   La cabeza debe quedar entre y .05 y .45 y la persona hacia un lado: ajusta `plate_cam` (`s`, `x`, `y`).
-2. **Texto**: 3–4 frases de 2–3 palabras que formen una idea; una en sans para romper; subtítulo de 3–5 palabras en 2 de ellas.
-3. Copia `scripts/examples/texto_detras/build_edl.py`, cambia `SRC`, las frases y sus `start`/`dur` (cuadros). Deja un hueco de ≈1 s.
-4. Valida con stills antes de renderizar:
-   ```bash
-   cd scripts/examples/texto_detras
-   python3 build_edl.py
-   python3 ../../kit/proedit.py edl.json --still 200 /tmp/prueba.png      # un cuadro con frase y subtítulo
-   python3 ../../kit/proedit.py edl.json --sheet /tmp/hoja.jpg --range 30:100 --every 1   # el parpadeo cuadro a cuadro
-   nice python3 ../../kit/proedit.py edl.json salida.mp4
-   ```
-5. Necesita `mediapipe`, `opencv-python`, `numpy`, `Pillow` y `ffmpeg`. Modelos: `scripts/models/selfie_segmenter.tflite` viene incluido;
-   si pones `selfie_multiclass_256x256.tflite` (16 MB) en esa carpeta o en `TB_MODELS`, se usa ese (mejor en pelo y hombros).
-   Sin MediaPipe el plugin avisa y pinta el texto DELANTE: no lo entregues así.
-6. `finish` del EDL neutro (`vignette 0, grain 0, bloom 0, soft 0, ca 0, cap 1`): si no, el rojo deja de ser puro.
+1. **Busca un rodaje, no clips sueltos**: la misma persona en 6–12 tomas (abierta, media, cerrada, manos, objeto). Es lo que hace que parezca una pieza.
+2. **Escribe una idea con giro**, una frase por plano. La del ejemplo: «Nadie pierde en la última jugada. Se pierde mucho antes. La prisa juega en tu contra. El que espera también está jugando. Mira. Piensa. Mueve. Tu turno.»
+3. **Elige por plano qué letra tapa la cabeza** antes de fijar la caja. Prueba con `--still`.
+4. **Traza `quita` solo donde haga falta**: sube el brillo de un cuadro, mira qué silla o estatua se coló y dibuja el polígono.
+5. `finish` del EDL neutro (`vignette 0, grain 0, bloom 0, soft 0, ca 0, cap 1`): si no, el rojo deja de ser puro.
 
-## QA
+## Errores comunes
 
-- [ ] La cabeza tapa letras en TODOS los cuadros con texto (revisa 1 de cada 12); ningún cuadro con el texto encima de la cara.
-- [ ] Borde del recorte sin halo claro ni mordidas: sube `suaviza` (.002–.004) o `contrae` (.001–.003).
-- [ ] La frase se lee aunque la persona tape 1–2 letras: si tapa una palabra entera, mueve `plate_cam.x` o cambia la frase.
-- [ ] Rojo medido `#ff0000` ±2 y blanco 255 en el estado blanco.
-- [ ] Hoja cuadro a cuadro de cada entrada: fantasmas → blanco → color → blanco → color; salida por corte.
-- [ ] Mediana de luma del plano sin texto 15–25; el subtítulo no cae sobre una zona clara.
-- [ ] Hay un hueco sin texto y el cierre es negro puro.
-- [ ] Paridad contra una referencia: `npx hyperframes measure energy REF.mp4 TUYO.mp4` (r ≥ 0.9, lag 0) y `measure look REF.mp4 --compare TUYO.mp4`.
-
-## Versión AI Lab School
-
-`python3 build_edl.py ailab` genera `edl_ailab.json` (vertical 1080×1920).
-
-- **Tipografía**: Montserrat Black (`"fuente": "black"`, `"ajuste": "ancho"`, sin deformar) o la didona condensada si la pieza es más editorial.
-- **Color**: naranja `#ff7a1a` fijo, blanco en el estado de entrada, negro de fondo. Nada de rojo.
-- **Título solo en el gancho**: la frase enorme detrás de la persona aparece en los primeros 3–4 s (una o dos frases con `auto` y `relevo`)
-  y no vuelve; el resto del video va con subtítulo normal.
-- **Sin zooms repetidos**: `plate_cam` fijo; el movimiento es el parpadeo del texto.
-- **Cierre**: `tb_cierre` con dos líneas: «COMENTA «IA»» en naranja y «y síguenos: AI Lab School» en blanco.
-- En vertical la persona llena más cuadro: elige un plano donde la cabeza empiece debajo del 12 % del alto y pon la caja de la frase
-  en y .06–.20 para que la cabeza tape solo el pie de las letras; el subtítulo va a un lado libre de la cabeza.
-
-## Límites conocidos
-
-- La didona es Bodoni Moda comprimida por código, no una condensada de fundición: los remates quedan más finos que en la referencia.
-- Great Vibes es más ligera que la caligráfica del original; para más cuerpo usa otra copperplate libre con `"fuente": "ruta.ttf"` en `sub`.
-- El recorte es por cuadro, sin suavizado temporal: con movimiento brusco o pelo suelto puede vibrar el borde.
+- Persona de banco de imágenes, sonriente y bien iluminada: el rojo se ve pegado. Necesita sombra.
+- Frase en cada plano: cansa. Alterna con manos y un respiro.
+- Subtítulo detrás de un brazo que se mueve: se pierde media palabra. Ponlo delante.
+- En vertical, frase a media altura: la cara la tapa toda. Ver la sección de formatos.
 
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
-
-Los dos ejemplos existen en ambos formatos (el EDL lleva `"w"`/`"h"`; `caja`, `x`, `y` y `alto` son fracción del cuadro y `alto` es fracción del ALTO):
-
 | Comando | Salida | Formato |
 |---|---|---|
-| `python3 build_edl.py` | `edl.json` | 16:9 (reconstrucción medida) |
-| `python3 build_edl.py --formato 9:16` | `edl_916.json` | 9:16 |
-| `python3 build_edl.py ailab` | `edl_ailab.json` | 9:16 (AI Lab School) |
+| `python3 build_edl.py` | `edl.json` | 16:9, 21.7 s |
+| `python3 build_edl.py --formato 9:16` | `edl_916.json` | 9:16, 21.7 s |
+| `python3 build_edl.py ailab` | `edl_ailab.json` | 9:16, 11.4 s, naranja `#ff7a1a` y llamado final |
 | `python3 build_edl.py ailab --formato 16:9` | `edl_ailab_169.json` | 16:9 |
 
-- **16:9**: la frase en un renglón dentro de `caja` ≈ [.09, .08, .91, .59] (didona, `ajuste: "caja"`); subtítulo caligráfico `alto` .10, sans .058; marca en y .90.
-- **9:16**: la didona NO se mete en una caja angosta y alta (queda como código de barras). Parte la frase en DOS renglones (dos `frases` con el mismo `start`, `dur` y `estados`), cada uno con caja de ancho .07–.93 y alto .20 (y .135–.335 y .36–.56); una palabra corta («ES») lleva caja más angosta. Sans y Montserrat: `ajuste: "ancho"`. Subtítulo caligráfico `alto` .056, sans .031 (lo mismo en px respecto al lado corto), en y ≤ .64; marca en y .745 y cierre `alto` .027: todo dentro del área segura de Reels (y .13–.76).
-- **AI Lab School 16:9**: palabra Montserrat Black naranja en caja [.19, .09, .81, .40] con `ajuste: "ancho"`, subtítulo `alto` .089, cierre `alto` .053 / .025.
-- Para pasar medidas de un formato al otro: alturas × 1080/1920 (0.5625) al ir a vertical, × 1.78 al ir a horizontal. Si un subtítulo, la marca o el cierre no caben a lo ancho, el plugin los reduce hasta que quepan; sin `caja`, la frase usa una por formato (`caja_defecto`).
-- `plate_cam` cambia con el formato: en vertical el recorte del material es mucho más cerrado; mueve `x` hasta que la cabeza tape parte de la frase sin esconder un renglón entero.
+- **16:9**: frase en `caja` ≈ [.07, .085, .90, .545]; caligráfico `alto` .09, sans fina .05.
+- **9:16**: no recortes el horizontal. Baja la toma (`plate_cam.y` .12–.20), dale techo con `sombra` [.02, .28] y pon la frase en **un** renglón, `caja` [.06, .135, .94, .305]: las letras conservan la proporción del horizontal y la cabeza solo les muerde el pie. Subtítulo centrado en y .70–.73, `alto` .046 (caligráfico) o .024 (sans). Todo queda dentro del área segura (y .13–.76).
+
+## Qué cambió en esta versión
+
+- Ejemplo nuevo, filmado, a color y con historia; antes era un solo plano de archivo de los años cincuenta.
+- Recorte: `zona`, `sombras`, `contorno`, `tiempo`, `limpia` y `quita`. La caché ya distingue si cambias un clip y conservas su nombre.
+- `ancla` pega la letra a la pared cuando la cámara se mueve; `luz` la hace alumbrar; `sombra` da techo en vertical.
+- Didona con `peso` y `optico` propios, sin engrosar los filetes por código.
+
+## Límites conocidos
+
+- El reel usa una didona condensada de fundición; aquí es Bodoni Moda comprimida: los remates son más rectos.
+- Donde el pelo negro se funde con un fondo negro, el contorno es una buena aproximación, no pelo por pelo.
+- Una mano muy rápida puede arrastrar 1–2 cuadros un borde oscuro alrededor.
+- El movimiento de cámara se sigue como desplazamiento, giro y escala: con paralaje fuerte baja `ancla` a .6.
 
 ## Piezas que embonan
 

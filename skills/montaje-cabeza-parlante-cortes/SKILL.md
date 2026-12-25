@@ -1,6 +1,6 @@
 ---
 name: montaje-cabeza-parlante-cortes
-description: Úsala para editar por código un video-ensayo de cabeza parlante con cortes de apoyo cada 1–3 s (grabados, pinturas, mapas, páginas, artículo web, chat, celular), subtítulo de 1–3 palabras que cambia de lugar, palabra roja o cursiva y texto detrás de la persona; en 16:9, 9:16 o el 4:3 de la referencia. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código un video-ensayo de cabeza parlante con cortes de apoyo filmados: una persona a cámara en varios encuadres del mismo rodaje, tomas de 0.25 a 1.4 s que ilustran cada idea, subtítulo de 1–3 palabras que cambia de lugar, una palabra roja, un remate en cursiva y etalonaje que hace que clips de distinto origen parezcan del mismo día; en 16:9, 9:16 o 4:3. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Montaje «cabeza parlante con cortes de apoyo» (video-ensayo)
@@ -8,16 +8,18 @@ description: Úsala para editar por código un video-ensayo de cabeza parlante c
 Referencia medida: Instagram DbDyLzSRqMI (90.6 s, 1440×1080, 24 fps). Mediciones completas en `references/analisis.md`,
 una ficha por técnica en `references/escenas.md`, motor en `references/EDL.md`.
 Motor: `scripts/kit/proedit.py` (EDL JSON → MP4) + plugin `scripts/kit/fx/cc_cabeza_cortes.py`.
-Ejemplo que muestra todas las técnicas: `scripts/examples/cabeza_cortes/` (25.9 s, 23 planos).
+Ejemplo: `scripts/examples/cabeza_cortes/` — «Lo que saben tus manos» (25.1 s, 38 planos, 1.5 cortes por segundo).
+
+![16:9 arriba, 9:16 abajo](formatos.jpg)
 
 ## Antes de usarla: para que te salga igual
 
 Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
-1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Trae el material del ejemplo**: el paquete no incluye todos sus clips (la ficha de origen no trae una marca explícita de dominio público, así que no se redistribuyen). Corre `python3 scripts/kit/material.py scripts/examples/cabeza_cortes`: los baja de archive.org y los corta igual que el original. Sirven para probar; para publicar usa tu propio material (ver `CREDITS.md`).
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). El ejemplo no recorta a nadie; `mediapipe` solo hace falta si usas `cc_cabeza` o texto con `"detras": true` (baja su modelo la primera vez). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
+2. **Trae el material del ejemplo**: corre `python3 scripts/kit/material.py scripts/examples/cabeza_cortes`. Baja 27 clips de Mixkit y los corta al segundo exacto (unos 3 minutos). No vienen en el paquete porque su licencia deja usarlos dentro de un video, también comercial, pero no repartirlos sueltos.
 3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/cabeza_cortes`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
-4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia la lista `GUION` (un renglón por plano) y los clips de `material.json`. No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
 
 | Si pasa esto | Es por esto | Haz esto |
@@ -43,10 +45,37 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 - **Texto detrás de la persona**: solo en palabras laterales que la mano/hombro tapan (`detras: true`).
 - **Etalonaje**: sin bloom ni aberración, grano ≤ 0.02, viñeta 0.18, saturación ×0.74, contraste 1.06.
 
+## Lo que hace que parezca filmado y no armado
+
+1. **Una sola persona en 3 o 4 encuadres del mismo rodaje** (cerca, media, mesa, perfil). Es lo que da continuidad. Si grabas tú: dos tomas del mismo texto, una a medio cuerpo y otra más cerca, con la misma luz.
+2. **Cada idea concreta se corta a una toma real**, no a un gráfico. «Un nudo» es un nudo; «la falla» es un faro que se enciende. Si no encuentras la toma, cambia la frase.
+3. **Las manos o el gesto entran en el momento en que se dicen.** Escoge el segundo de entrada (`in`) por el gesto, no por el inicio del clip.
+4. **Una sola intención de luz.** Todo plano lleva `cc_etalon` (tabla de abajo): negros hondos, luces cálidas, sombras apenas azuladas, menos color en los apoyos que en la cara.
+5. **Se apaga lo que distrae**: `ventanas` baja la luz de un objeto (los vasos blancos del ejemplo) y `cae` deja negra la orilla de una toma pareja (los tornos de barro).
+6. **El texto se quita de la cara y de las manos.** Si la mano importa, el texto va a los lados.
+
+### Etalonaje por plano (`cc_etalon`)
+`"post": [{"type": "cc_etalon", "pre": true, …}]` en el plano:
+
+| Clave | Qué hace | Cómo se usó |
+|---|---|---|
+| `exp` | exposición (1 = igual) | cara 1.57; tomas oscuras 1.3–1.7; tomas claras de día 0.7–0.9 |
+| `temp`, `tinte` | cálido/frío · magenta/verde | cara 0.02; tomas grises 0.14–0.24 |
+| `contraste`, `pivote`, `negro` | contraste alrededor de `pivote`; `negro` hunde las sombras | cara 1.04; talleres 1.25–1.34 con `negro` .03–.045 |
+| `hombro` | dónde se empiezan a doblar las altas luces | cara .62 para no quemar la piel |
+| `sat` | color | cara .96; apoyos .55–.92 |
+| `sombras`, `luces`, `fuerza` | tinte partido | `#16383f`, `#ffc98a`, .22 en todos |
+| `cae` | `[x, y, radio, fuerza]`: caída de luz alrededor de un punto | `[.52, .5, .5, .8]` |
+| `ventanas` | `[[x, y, rx, ry, q], …]`: óvalos que bajan la luz (`q` < 1) | vasos: `q` .38–.55 |
+
+### Encuadre en los dos formatos
+`encuadre(fx, fy, s, cx, cy)` de `build_edl.py` pone el punto (fx, fy) del clip en (cx, cy) del cuadro con zoom `s` y nunca deja orillas vacías. `foco1` acompaña a quien se mueve. En vertical cada plano puede llevar su propio foco: en 9:16 solo entra un tercio del ancho del clip.
+
 ## Técnicas → función / EDL
 | Técnica | EDL |
 |---|---|
-| Cabeza con fondo desenfocado cálido | `{"scene":"cc_cabeza","src":"clip.mp4","in":3.0,"s":1.0,"blur":.010}` (`"color":"natural"` si la fuente ya es a color) |
+| Persona filmada a color (lo que usa el ejemplo) | plano normal `{"src":..,"in":..,"cam":{..},"look":"none","post":[{"type":"cc_etalon","pre":true,..}]}` |
+| Cabeza en blanco y negro o sin fondo desenfocado | `{"scene":"cc_cabeza","src":"clip.mp4","in":3.0,"s":1.0,"blur":.010}` (`"color":"natural"` si la fuente ya es a color) |
 | Empuje seco | plano `cc_cabeza` de 2–3 cuadros con `"s":1.18` + el mismo plano a `s:1.0` (in continuo) |
 | Subtítulo / apilado / rojo / cursiva / vertical / detrás | GFX `cc_texto` con `items:[{t,at,until,x,y,size,kind:"black"|"script",color,anchor,rot,detras}]` |
 | Número relleno de pintura sobre la pintura en negativo | `{"scene":"cc_negativo_numero","img":..,"numero":"1956","at":6,"planeta":..}` |
@@ -54,6 +83,8 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 | Flecha roja a mano | GFX `cc_flecha` `{x,y,size,start}` |
 | Reencuadres secos cada 4 cuadros | capa con `"pasos":[[4,box],[8,box]]` |
 | Mapa rasgado con pines | capa `"borde":"rasgado"` + `"pines":[{x,y,at}]` |
+| Grabado de cerca y luego sobre papel | dos planos normales de 12 cuadros sobre el grabado + `cc_papel` con `"arruga":.35` y la palabra roja al lado |
+| Pregunta que se queda alrededor de la cara | `items` con `at` escalonado y sin `until`; al reencuadre seco se repiten con `at: 0` |
 | Pila de páginas | varias capas con `at` cada 4 cuadros y `sombra:.4` |
 | Libros que vuelan (montón / chorro) | GFX `cc_libros` `modo:"monton"|"chorro"`, `n`, `cada`, `zona`, `vel` |
 | Artículo web con desenfoque de bordes | `{"scene":"cc_articulo","img":..,"dof":.8,"cam_s":[1.12,1.15]}` |
@@ -66,35 +97,36 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 Todo plano lleva `"look":"none"` (si no, el motor aplica `teal`).
 
 ## Receta
-1. Guion → lista de frases de 1–3 palabras con su cuadro. Marca qué palabra va en rojo y cuál es el remate en cursiva.
-2. Por cada idea concreta del guion elige un apoyo (pintura, grabado, mapa, documento, pantalla); deja la cabeza solo para
-   transiciones y remates (~30 %).
-3. Copia `scripts/examples/cabeza_cortes/build_edl.py` y edita la lista `shots` (helpers `head()`, `img()`, `texto()`, `T()`, `sec()`).
-4. `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still N out.png` para revisar; luego
-   `nice python3 ../../kit/proedit.py edl.json out.mp4` (~3 min para 26 s en 2 núcleos).
-5. Material: solo dominio público (Met Open Access API v1.1, archive.org Prelinger/NASA) o dibujado por código. Anota todo en `CREDITS.md`.
-   Pantallas (artículo, chat, celular) siempre dibujadas con textos propios: nunca capturas reales, logos ni noticieros.
+1. Escribe el guion en frases de 1 a 3 palabras. Primera frase: algo que le pasa a quien mira («Tus manos saben algo que tú no puedes explicar»). A la mitad, un giro. Al final, una pregunta.
+2. Marca una palabra para el rojo, una para la cursiva y dos para tamaño grande (0.115–0.135). Nada más.
+3. Por cada frase escoge la toma. Reparte ~40 % persona y ~60 % apoyos; una ráfaga de 6 tomas de 6 cuadros sin texto después del gancho.
+4. Tiempo: cuenta unas 6.3 sílabas por segundo (3.8 cuadros por sílaba) o usa el `palabras.json` de tu voz.
+5. Cambia `GUION` y `material.json`; revisa `--sheet hoja.jpg --every 12` en los dos formatos antes de renderizar.
+6. Render: `python3 scripts/kit/proedit.py edl_169.json salida.mp4` (~1.5 min para 25 s en 2 núcleos).
+
+**Material.** Mixkit tiene dos licencias y hay que mirar la ficha de cada clip: con *Stock Video Free License* puedes usarlo en redes de empresa, YouTube y anuncios; con *Stock Video Restricted License* solo en proyectos personales. Todos los clips del ejemplo son de la primera. Busca series del mismo rodaje: ids seguidos suelen ser la misma persona.
 
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - Cómo pedirlo: `python3 build_edl.py --formato 16:9` → `edl_169.json` (1920×1080); `--formato 9:16` → `edl_916.json` (1080×1920); sin argumento, el 4:3 medido (`edl.json`, 1440×1080). En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`, y **`"adapta": true` en cada gráfico `cc_*`**.
 - `"adapta": true` (lo pone `build_edl.py` en los dos formatos nuevos) hace que `cc_texto`, `cc_libros` y `cc_flecha` midan en vertical fracción de 1.15 × ancho (subtítulo 0.084 → 104 px) y que ningún texto pase de 0.94 del ancho ni se salga del cuadro (se reduce y se recorre solo; `"libre": true` en el elemento lo evita). Sin la clave los gráficos miden fracción del alto, como siempre: los EDL ya calibrados a mano no cambian.
 - `cc_papel`: una caja sin alto (`[cx, cy, w, null]`) mide sobre alto × 4/3 en 16:9 y sobre el ancho en 9:16; con alto conserva la proporción que tenía en 4:3 (el mapa 0.50×0.90 queda de 972×1313 en vertical) y los pines la siguen. A cuadro completo (1×1) recorta en vez de estirar.
 - `cc_articulo` en vertical dibuja la página «móvil»: título en dos renglones, tarjeta con imagen a todo el ancho, un hueco en blanco para el rótulo (`"hueco": 170`) y el texto debajo; la vista se centra sola en la tarjeta o en la frase resaltada (`"vista": [x, y, zoom]`, `"vista_y": 0.40`).
 - `cc_chat` en vertical deja el registro como franja a la izquierda y el chat ocupa el ancho. `cc_alambre` conserva su proporción 4:3 girada. `cc_negativo_numero` reduce el número para caber en el ancho. `cc_telefono` (con `adapta`) no pasa de ~media pantalla de ancho.
-- Composición del 9:16 de ejemplo (`F(nativo, vertical)` en `build_edl.py`): lo que iba lado a lado se apila — retrato arriba (`[.5, .32, .6]`) y las 4 palabras debajo alineadas a la izquierda en x 0.20 (y 0.585–0.75); «100 alumnos» en x 0.22; «2.000.000» girado en x 0.93; «el / Aprendizaje» en dos renglones centrados; todo el texto entre 0.19 y 0.76 del alto (área segura).
-- En 16:9, `build_edl.py` cierra hacia el centro (× 0.75) las x de los planos de papel para conservar la distancia medida entre imagen, texto y flecha; el resto de los planos llena el ancho tal cual.
+- Composición del ejemplo (`F(apaisado, vertical)` en `build_edl.py`): en 16:9 las palabras van a los lados de la cara (x 0.19 y 0.82, y 0.43); en 9:16 no hay lado libre, así que bajan al hombro (y 0.515) o al pecho (y 0.655). El grabado pasa de izquierda + palabra a la derecha, a arriba + palabra abajo. Todo el texto queda entre 0.17 y 0.74 del alto (área segura).
+- El 4:3 de la referencia sigue disponible: `python3 build_edl.py` sin argumento.
 
 ## QA
-- `npx hyperframes measure cuts` del resultado: planos de 0.25–2 s, media ≈ 0.9 s; ningún corte con transición.
-- Stills de 3 planos de cabeza: subtítulo en y ≈ 0.72, 1–3 palabras, letras casi tocándose; nunca dos frases a la vez.
+- Planos de 0.25–1.6 s, media ≈ 0.7 s; ningún corte con transición.
+- Hoja de un cuadro por plano: ¿se entiende la idea sin leer?, ¿algún clip se nota de otro video? Si sí, corrige `exp`, `temp` y `sat` de ese plano, no los de todos.
+- Stills de 3 planos de la persona: subtítulo sin tapar ojos, boca ni manos; letras casi tocándose; nunca dos frases a la vez.
 - Palabra `detras`: comprobar que la máscara solo tapa donde hay cuerpo (si tapa toda la palabra, muévela al lado).
 - Papel: el grabado en `multiplicar` no debe dejar rectángulo blanco; el mapa rasgado lleva sombra.
 - `measure look --compare` contra la referencia: `same_look: true`.
-- Paridad del ejemplo contra el original: energy r 0.883, lag 0, cortes 23/23 (20 a ±1 cuadro), same_look true.
+- Medidas del ejemplo contra el reel (mismo medidor): cortes por segundo 1.5 contra 1.7; movimiento 7.4 contra 6.9; contraste 56 contra 47; luz 72 contra 96 (el estudio del ejemplo es más oscuro que la casa del reel).
 
 ## Versión AI Lab School
 - Tipografía **Montserrat**: en `cc_texto` usa `"kind":"montserrat"` (ExtraBold; `"montserrat-Black"` para el número) en lugar de `"black"`;
@@ -105,8 +137,12 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 - Cierre: cabeza a cámara con CTA de **comentar y seguir** (p. ej. «Comenta AGENTE» en cursiva naranja + «Sígueme para más» en Montserrat).
 
 ## Limitaciones conocidas
-- La cabeza del ejemplo es un conferencista de 1960 en B/N coloreado en cálido (640×480): con material propio a color usa `"color":"natural"`.
-- Libros, celular y manos son ilustración simple por código (CASI en paridad); mapa del ejemplo es mundial a color.
+- En el ejemplo la persona no dice el guion: es material de archivo y sus labios no coinciden con la voz. Por eso los planos de cara duran poco. Con tu propia grabación usa el audio de la toma.
+- En 9:16 el clip apaisado se recorta a un tercio de su ancho y se amplía 1.8×: se ve bien en el teléfono, pero es menos nítido que material grabado en vertical.
+- Libros que vuelan, celular, chat y manos de alambre (`cc_libros`, `cc_telefono`, `cc_chat`, `cc_alambre`) siguen en el plugin, pero son ilustración simple por código: úsalos solo si no consigues la toma.
+
+## Qué cambió
+Ejemplo nuevo: antes era un conferencista de 1960 en blanco y negro con dibujos por código; ahora es una persona filmada en cuatro encuadres y 24 tomas de oficio a color. Nuevos en el plugin: `cc_etalon` (etalonaje por plano con caída de luz y ventanas) y `"arruga"` en `cc_papel`.
 
 ## Piezas que embonan
 

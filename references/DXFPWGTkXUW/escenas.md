@@ -70,3 +70,22 @@ Cifra enorme (0.21 H) que sube 1 por cuadro con fantasma del valor anterior, ró
 ## 13. Barrido de barras y falla de color — `jw_barras`, `jw_falla`
 `jw_barras`: barras verticales desenfocadas que corren `vel` px por cuadro (látigo largo de 22 f).
 `jw_falla`: lista de modos por cuadro: `estirado`, `falso`, `banda`, `rojo`.
+
+## 11. Trazo de pluma sobre la toma — `jw_trazo`
+En el reel, una línea blanca rodea a la persona y recorre el borde del objeto en unos 3 cuadros. Aquí es una línea con presión (engorda y
+adelgaza) que se traza en `frames` cuadros, tiembla cada 2 y puede recogerse por donde empezó (`borra`).
+```json
+{"type": "jw_trazo", "tipo": "circulo", "x": 0.5, "y": 0.5, "w": 0.8, "h": 0.16, "start": 3, "frames": 12, "giro": -6}
+{"type": "jw_trazo", "tipo": "puntos", "puntos": [[0.47, 0.02], [0.41, 0.14]], "frames": 13, "dur": 22, "borra": 7}
+```
+Los puntos de un contorno se miden en fracción de la **toma** y `sobre(plano, puntos)` (en `build_edl.py`) los pasa al encuadre de cada formato.
+
+## 12. Noche bajo la lámpara — escena `jw_bajo_lampara`
+El reel filma con luz roja de verdad. Si tu toma es de día, esta escena deja una poza de luz elíptica sobre la mano y hunde lo demás en
+negro **antes** del etalonaje: la caída pasa por el rojo quemado y no por gris.
+```json
+{"scene": "jw_bajo_lampara", "src": "src/mano.mp4", "in": 0.6, "dur": 46, "encuadre": {"s": [1, 1.08]}, "poza": [0.52, 0.64, 0.85, 0.4], "look": {"stops": [[0, "#020000"], [1, "#ffd9a8"]]}}
+```
+
+## 13. Destello a dos tintas — POST `jw_tinta`
+Dos cuadros de negativo sobre papel rojo mientras la firma cambia de mano. `papel`, `tinta`.

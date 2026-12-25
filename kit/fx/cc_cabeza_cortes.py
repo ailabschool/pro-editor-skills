@@ -12,6 +12,8 @@ Gráficos (GFX):
   cc_libros    libros abiertos que aparecen en montón o suben en chorro
   cc_flecha    flecha roja dibujada a mano
   cc_telefono  celular sostenido que sale por la derecha mostrando un video
+Efectos por plano (POST):
+  cc_etalon    etalonaje del plano (exposición, temperatura, contraste, tinte partido, caída de luz) para igualar clips
 Todo en uint8 + OpenCV. PE lo inyecta el cargador.
 """
 import os, math
@@ -107,8 +109,8 @@ def _alpha_paste(dst, rgba, x0, y0, mask_out=None):
 
 # ----------------------------------------------------------------------------- papel arrugado
 _PAPER = {}
-def papel(W, H, seed=7, color="#d7d4dc"):
-    key = (W, H, seed, color)
+def papel(W, H, seed=7, color="#d7d4dc", arruga=1.0):
+    key = (W, H, seed, color, arruga)
     if key in _PAPER:
         return _PAPER[key]
     rng = np.random.default_rng(seed)
@@ -124,7 +126,7 @@ def papel(W, H, seed=7, color="#d7d4dc"):
     shade = shade / (np.abs(shade).max() + 1e-6)
     shade = cv2.resize(shade, (W, H), interpolation=cv2.INTER_CUBIC)
     base = np.array(PE.hex2bgr(color), np.float32)
-    img = base[None, None, :] + shade[..., None] * 18
+    img = base[None, None, :] + shade[..., None] * 18 * arruga
     fib = rng.normal(0, 2.2, (H, W)).astype(np.float32)
     img += cv2.GaussianBlur(fib, (0, 0), .8)[..., None]
     out = np.clip(img, 0, 255).astype(np.uint8)
@@ -579,7 +581,7 @@ def s_papel(R, s, i, k):
     """Papel arrugado + capas. capas: [{img, crop, box:[cx,cy,w,h|null], rz, at, borde(rect|rasgado), sombra, mezcla,
     pasos:[[cuadro, box],...] (reencuadres secos)}]; pines: [{x,y,at}]; cam_s: [a,b] empuje lento de todo el cuadro."""
     W, H = R.W, R.H
-    f = papel(W, H, s.get("seed_papel", 7), s.get("papel", "#d7d4dc")).copy()
+    f = papel(W, H, s.get("seed_papel", 7), s.get("papel", "#d7d4dc"), s.get("arruga", 1.0)).copy()
     for j, c in enumerate(s.get("capas", [])):
         if i < c.get("at", 0):
             continue
@@ -891,8 +893,59 @@ def s_alambre(R, s, i, k):
     M[0, 2] += (W - cw) / 2; M[1, 2] += (H - ch) / 2
     return cv2.warpAffine(can, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0))
 
+# ----------------------------------------------------------------------------- etalonaje por plano (clips de distinto rodaje)
+_ETLUT = {}
+def _etalon_lut(p):
+    key = str(sorted((k, str(v)) for k, v in p.items() if k not in ("type", "start", "dur", "pre")))
+    if key not in _ETLUT:
+        x = np.arange(256, dtype=np.float32) / 255
+        c = np.stack([x, x, x], 1) * p.get("exp", 1.0)                        # exposición (1 = igual)
+        tp, tn = p.get("temp", 0.0), p.get("tinte", 0.0)                      # + cálido / − frío ; + magenta / − verde
+        c = c * np.array([1 - .30 * tp, 1 - .16 * tn, 1 + .22 * tp], np.float32)
+        c = np.clip(c, 0, 1.6) ** p.get("gamma", 1.0)
+        pv = p.get("pivote", .36)
+        c = pv + (c - pv) * p.get("contraste", 1.0) - p.get("negro", 0.0)     # contraste alrededor del pivote; negro = hunde sombras
+        hombro = p.get("hombro", .82)                                         # las altas luces se doblan en vez de quemarse
+        c = np.where(c > hombro, hombro + (1 - hombro) * np.tanh((c - hombro) / (1 - hombro)), c)
+        c = np.clip(c, 0, 1)
+        l = c.mean(1, keepdims=True)
+        for nom, w in (("sombras", (1 - l) ** 3 * np.clip(l * 9, 0, 1)), ("luces", l ** 2)):     # tinte partido, sin levantar el negro
+            if p.get(nom):
+                col = np.array(PE.hex2bgr(p[nom]), np.float32) / 255
+                c = c + (col - col.mean()) * w * p.get("fuerza", .5)
+        _ETLUT[key] = (np.clip(c, 0, 1) * 255 + .5).astype(np.uint8).reshape(256, 1, 3)
+    return _ETLUT[key]
+
+def p_etalon(frame, p, i, s, R):
+    """Etalonaje del plano para que clips de distinto rodaje parezcan del mismo día. Va con "pre": true (antes del texto).
+    exp, temp (+cálido), tinte (+magenta), gamma, contraste, pivote, negro, sat, sombras "#hex", luces "#hex", fuerza,
+    cae: [x, y, r, fuerza] = caída de luz alrededor de un punto (deja negro lo que no importa); ventanas: [[x, y, rx, ry, q], ...]
+    = óvalos suaves que bajan (q < 1) la luz de un objeto que distrae, en fracción del cuadro."""
+    f = cv2.LUT(frame, _etalon_lut(p))
+    sat = p.get("sat", 1.0)
+    if sat != 1.0:
+        g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+        f = cv2.addWeighted(f, sat, cv2.merge([g, g, g]), 1 - sat, 0)
+    if p.get("cae") or p.get("ventanas"):
+        H, W = f.shape[:2]
+        key = ("cae", W, H, str(p.get("cae")), str(p.get("ventanas")))
+        if key not in _ETLUT:
+            yy, xx = np.mgrid[0:H:8, 0:W:8].astype(np.float32)
+            m = np.ones(xx.shape, np.float32)
+            if p.get("cae"):
+                x, y, r, q = p["cae"]
+                d = np.sqrt(((xx - x * W) / (r * W)) ** 2 + ((yy - y * H) / (r * max(H, W * .62))) ** 2)
+                m = 1 - q * np.clip((d - .55) / .9, 0, 1) ** 1.3
+            for x, y, rx, ry, q in p.get("ventanas", []):
+                d = np.sqrt(((xx - x * W) / (rx * W)) ** 2 + ((yy - y * H) / (ry * H)) ** 2)
+                m = m * (q + (1 - q) * np.clip((d - .7) / .5, 0, 1))
+            m = cv2.resize((m * 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_CUBIC)
+            _ETLUT[key] = cv2.merge([m, m, m])
+        f = cv2.multiply(f, _ETLUT[key], scale=1 / 255)
+    return f
+
 SHOTS = {"cc_cabeza": s_cabeza, "cc_negativo_numero": s_negativo_numero, "cc_papel": s_papel,
          "cc_articulo": s_articulo, "cc_chat": s_chat, "cc_alambre": s_alambre}
 GFX = {"cc_texto": g_texto, "cc_libros": g_libros, "cc_flecha": g_flecha, "cc_telefono": g_telefono}
 TRANS = {}
-POST = {}
+POST = {"cc_etalon": p_etalon}
