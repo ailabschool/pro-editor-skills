@@ -1,0 +1,47 @@
+{
+ "aviso": "Los clips son de Mixkit con «Stock Video Free License»: se pueden usar dentro de un video, también comercial, pero no se redistribuyen sueltos; por eso no vienen en el repo. Licencia comprobada clip por clip en su ficha (enlaces en CREDITS.md).",
+ "archivos": [
+  {
+   "a": "src/cafe_abre.mp4",
+   "url": "https://assets.mixkit.co/videos/817/817-1080.mp4",
+   "ini": 0.2,
+   "dur": 4.6,
+   "fps": 30
+  },
+  {
+   "a": "src/cafe_filtro.mp4",
+   "url": "https://assets.mixkit.co/videos/816/816-1080.mp4",
+   "ini": 2,
+   "dur": 8,
+   "fps": 30
+  },
+  {
+   "a": "src/cafe_maquina.mp4",
+   "url": "https://assets.mixkit.co/videos/41856/41856-1080.mp4",
+   "ini": 0.5,
+   "dur": 6.5,
+   "fps": 30
+  },
+  {
+   "a": "src/cafe_taza.mp4",
+   "url": "https://assets.mixkit.co/videos/41858/41858-1080.mp4",
+   "ini": 1,
+   "dur": 9,
+   "fps": 30
+  },
+  {
+   "a": "src/cafe_latte.mp4",
+   "url": "https://assets.mixkit.co/videos/41859/41859-1080.mp4",
+   "ini": 0.6,
+   "dur": 10,
+   "fps": 30
+  },
+  {
+   "a": "src/cafe_chorro_v.mp4",
+   "url": "https://assets.mixkit.co/videos/41865/41865-1080.mp4",
+   "ini": 1,
+   "dur": 8,
+   "fps": 30
+  }
+ ]
+}

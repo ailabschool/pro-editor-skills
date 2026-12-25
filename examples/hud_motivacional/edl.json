@@ -896,13 +896,13 @@
    "bn_desde": 50,
    "oscuro": 0.8,
    "capas": 5,
-   "borde": 0.035,
+   "borde": 0,
    "cols": 9,
    "filas": 5,
    "paso_x": 0.78,
    "paso_y": 0.9,
    "alto": 0.5,
-   "brillo": 0.85,
+   "brillo": 0.55,
    "gfx": [
     {
      "type": "hm_palabras",
@@ -917,7 +917,8 @@
        "in": 26,
        "out": 50
       }
-     ]
+     ],
+     "color": "#ffffff"
     }
    ]
   },

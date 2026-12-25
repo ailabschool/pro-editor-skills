@@ -1,0 +1,27 @@
+{
+ "idea": "El mar está desde el principio, pero lejos. La ola viaja sola casi sin música; todo se calla medio segundo y la orquesta entra cuando alguien ya la está esperando.",
+ "dur": 13.0,
+ "musica": {
+  "titulo": "Drawing the Sky", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/606/606.mp3",
+  "tramos": [
+   {"de": 0, "a": 8.8, "ini": 5.81, "vel": 1.008, "vol": 5, "sale": 0.08, "que": "la carta náutica"},
+   {"de": 9.0, "a": 13.0, "vol": 0, "entra": 0.004, "sale": 1.0, "que": "33 horas después"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/1200/1200.wav", "vol": -13, "pan": -0.1, "pico": 6.0, "antes": 0.04, "cola": 8.7, "sale": 0.1, "que": "el mar, lejos"},
+  {"s": 1.77, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -8, "pan": 0.2, "pico": 0.35, "antes": 0.2, "cola": 0.3, "que": "los datos de la boya"},
+  {"s": 2.6, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "pan": -0.1, "pico": 0.115, "antes": 0.03, "cola": 0.1, "que": "la línea"},
+  {"s": 3.44, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 0, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "doce metros"},
+  {"s": 3.44, "url": "https://assets.mixkit.co/active_storage/sfx/1202/1202.wav", "vol": -3, "pan": 0.1, "antes": 0.35, "cola": 1.0, "que": "doce metros"},
+  {"s": 4.44, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -10, "pan": -0.3, "vel": 1.05, "pico": 0.35, "antes": 0.15, "cola": 0.3, "que": "y no había nadie"},
+  {"s": 6.02, "url": "https://assets.mixkit.co/active_storage/sfx/2407/2407.wav", "vol": -10, "pan": 0.2, "pico": 4.0, "antes": 0.2, "cola": 0.9, "sale": 0.3, "que": "la tormenta desde arriba"},
+  {"s": 8.72, "url": "https://assets.mixkit.co/active_storage/sfx/1465/1465.wav", "vol": -6, "pan": 0.3, "pico": 1.57, "antes": 1.2, "cola": 0.08, "que": "la ola llega"},
+  {"s": 9.02, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 1, "pico": 0.17, "antes": 0.01, "cola": 1.1, "baja": 2, "que": "33 horas después"},
+  {"s": 10.1, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -13, "pan": 0.3, "pico": 0.16, "antes": 0.12, "cola": 0.3, "que": "alguien"},
+  {"s": 10.94, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": -0.2, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "la tabla"},
+  {"s": 11.94, "url": "https://assets.mixkit.co/active_storage/sfx/1206/1206.wav", "vol": -7, "pan": 0.1, "pico": 20.0, "antes": 0.1, "cola": 1.05, "sale": 0.6, "que": "el mar, ahora cerca"}
+ ],
+ "calla": [[8.84, 8.98]],
+ "sale": 0.7
+}

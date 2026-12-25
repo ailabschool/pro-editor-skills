@@ -1,0 +1,22 @@
+{
+ "idea": "El mar baja hasta casi desaparecer con «de hace dos días» y regresa entero con la palabra que se estuvo guardando: «ola».",
+ "dur": 10.667,
+ "musica": {
+  "titulo": "A New Life", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/543/543.mp3",
+  "tramos": [
+   {"de": 0, "a": 6.708, "ini": 69.88, "vel": 1.02, "vol": 0, "que": "lo que viaja"},
+   {"de": 6.708, "a": 8.917, "vol": -7, "agudos": 700, "que": "de hace dos días"},
+   {"de": 8.917, "a": 10.667, "vol": 1, "sale": 0.6, "que": "ola"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/1200/1200.wav", "vol": -11, "pico": 6.0, "antes": 0.04, "cola": 6.6, "sale": 0.4, "que": "el mar"},
+  {"s": 1.81, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -13, "pan": -0.3, "pico": 0.16, "antes": 0.12, "cola": 0.3, "que": "no es el agua"},
+  {"s": 4.77, "url": "https://assets.mixkit.co/active_storage/sfx/2407/2407.wav", "vol": -10, "pan": 0.3, "pico": 4.0, "antes": 0.2, "cola": 1.8, "sale": 0.5, "que": "lo que llega"},
+  {"s": 6.73, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "pico": 0.015, "antes": 0.01, "cola": 0.7, "que": "de hace dos días"},
+  {"s": 7.85, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -14, "pan": -0.2, "pico": 0.35, "antes": 0.15, "cola": 0.3, "que": "y tú"},
+  {"s": 8.94, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 0, "pico": 0.17, "antes": 0.1, "cola": 1.0, "baja": 2, "que": "ola"},
+  {"s": 8.96, "url": "https://assets.mixkit.co/active_storage/sfx/1202/1202.wav", "vol": 0, "pan": 0.1, "antes": 0.18, "cola": 1.6, "sale": 0.7, "que": "ola"}
+ ],
+ "sale": 0.5
+}

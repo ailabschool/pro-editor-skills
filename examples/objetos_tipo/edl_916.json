@@ -12,177 +12,8 @@
  },
  "shots": [
   {
-   "scene": "vo_celular",
-   "dur": 28,
-   "look": "none",
-   "clean": true,
-   "post": [
-    {
-     "type": "vo_acabado"
-    }
-   ],
-   "acento": "#e9f01a",
-   "textos": [
-    {
-     "text": "Hoy ya\nusaste\nla IA",
-     "size": 0.28,
-     "x": 0.1,
-     "y": 0.055,
-     "font": "intertight:700",
-     "ifont": "intertight-italic:700",
-     "tracking": -0.06,
-     "color": "#a9a9a9",
-     "leading": 0.93,
-     "capa": "detras",
-     "ev": [
-      8,
-      11,
-      13,
-      18,
-      18
-     ]
-    }
-   ],
-   "u": 1.3
-  },
-  {
-   "scene": "vo_luz",
-   "dur": 16,
-   "look": "none",
-   "clean": true,
-   "post": [
-    {
-     "type": "vo_acabado"
-    }
-   ],
-   "u": 1.45
-  },
-  {
-   "scene": "vo_contador",
-   "dur": 14,
-   "look": "none",
-   "clean": true,
-   "post": [
-    {
-     "type": "vo_acabado"
-    }
-   ],
-   "font": "intertight:500",
-   "u": 1.5
-  },
-  {
-   "scene": "vo_titular",
-   "dur": 20,
-   "look": "none",
-   "clean": true,
-   "post": [
-    {
-     "type": "vo_acabado"
-    }
-   ],
-   "bg": "#f0f0f0",
-   "obj": {
-    "tipo": "foco",
-    "h": 0.2,
-    "acento": "#f2c230",
-    "path": [
-     [
-      0,
-      0.57,
-      0.52,
-      -50
-     ],
-     [
-      1,
-      0.67,
-      0.55,
-      -30
-     ],
-     [
-      2,
-      0.77,
-      0.58,
-      -15
-     ],
-     [
-      3,
-      0.86,
-      0.61,
-      -6
-     ],
-     [
-      4,
-      0.88,
-      0.66,
-      0
-     ],
-     [
-      6,
-      0.82,
-      0.775,
-      0
-     ]
-    ]
-   },
-   "textos": [
-    {
-     "text": "casi nunca\nlo piensas\ndos veces.",
-     "size": 0.215,
-     "x": 0.085,
-     "y": 0.085,
-     "font": "intertight:900",
-     "ifont": "intertight-italic:700",
-     "tracking": -0.06999999999999999,
-     "leading": 0.82,
-     "ev": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-     ]
-    }
-   ]
-  },
-  {
-   "scene": "vo_rollo",
-   "dur": 68,
-   "look": "none",
-   "clean": true,
-   "post": [
-    {
-     "type": "vo_acabado"
-    }
-   ],
-   "pausa": 44,
-   "acento": "#e9e032",
-   "etiqueta": "IA  12 EXP",
-   "maquina": {
-    "start": 12,
-    "text": "Imagina que\ncada prompt\ncostara\nalgo",
-    "size": 0.034,
-    "font": "intertight:500"
-   },
-   "mas": {
-    "ev": [
-     23,
-     34
-    ],
-    "text": "+$0.25",
-    "color": "#2f7d32"
-   },
-   "u": 1.3,
-   "desliza": [
-    21,
-    24,
-    0.5,
-    0.72
-   ]
-  },
-  {
    "scene": "vo_mesa",
-   "dur": 27,
+   "dur": 36,
    "look": "none",
    "clean": true,
    "post": [
@@ -190,346 +21,100 @@
      "type": "vo_acabado"
     }
    ],
-   "corte": 11,
+   "lado": 0.56,
+   "corte": 25,
+   "fotos": [
+    {
+     "f": 0,
+     "x": 0.5,
+     "y": 0.44,
+     "rz": -3,
+     "foto": {
+      "src": "src/abuelos.jpg",
+      "x": 0.42,
+      "y": 0.45,
+      "zoom": 1.0
+     }
+    },
+    {
+     "f": 2,
+     "x": 0.12,
+     "y": 0.22,
+     "rz": 11,
+     "foto": {
+      "src": "src/perro.jpg",
+      "x": 0.45,
+      "y": 0.5,
+      "zoom": 1.0
+     },
+     "tono": "bn"
+    },
+    {
+     "f": 4,
+     "x": 0.9,
+     "y": 0.19,
+     "rz": -13,
+     "foto": {
+      "src": "src/pareja.jpg",
+      "x": 0.52,
+      "y": 0.5,
+      "zoom": 1.0
+     }
+    },
+    {
+     "f": 6,
+     "x": 0.88,
+     "y": 0.72,
+     "rz": -8,
+     "foto": {
+      "src": "src/atardecer.jpg",
+      "x": 0.5,
+      "y": 0.55,
+      "zoom": 1.0
+     }
+    },
+    {
+     "f": 8,
+     "x": 0.1,
+     "y": 0.74,
+     "rz": 7,
+     "foto": {
+      "src": "src/vela.jpg",
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.0
+     },
+     "tono": "bn"
+    },
+    {
+     "f": 10,
+     "x": 0.5,
+     "y": 0.93,
+     "rz": 4,
+     "foto": {
+      "src": "src/gato.jpg",
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.0
+     }
+    }
+   ],
    "pie": {
-    "text": "Cada respuesta\nvaldría más.",
-    "size": 0.062,
+    "text": "Aquí falta\nalguien.",
+    "size": 0.08,
     "x": 0,
     "y": 0,
     "font": "intertight:500",
     "ifont": "intertight-italic:700",
     "tracking": -0.06,
-    "leading": 0.9,
+    "leading": 0.88,
     "ev": [
-     0,
-     0,
-     4,
-     7
+     11,
+     13,
+     15
     ],
     "enter": "none"
-   },
-   "lado": 0.5
-  },
-  {
-   "scene": "vo_camara",
-   "dur": 48,
-   "look": "none",
-   "clean": true,
-   "post": [
-    {
-     "type": "vo_acabado"
-    }
-   ],
-   "acento": "#c0392b",
-   "textos": [
-    {
-     "text": "La estética\nimporta, *obvio.*",
-     "size": 0.075,
-     "x": 0.5,
-     "y": 0.42,
-     "font": "intertight:500",
-     "ifont": "intertight-italic:700",
-     "tracking": -0.06,
-     "anchor": "c",
-     "leading": 0.95,
-     "ev": [
-      28,
-      30,
-      32,
-      34
-     ],
-     "out": [
-      44,
-      45,
-      46,
-      99
-     ],
-     "ital_at": 37,
-     "glow": {
-      "r": 0.03,
-      "a": 0.9,
-      "decay": 8,
-      "start": 28,
-      "min": 0.4
-     },
-     "color": "#ffffff"
-    }
-   ],
-   "u": 1.35
-  },
-  {
-   "scene": "vo_titular",
-   "dur": 23,
-   "look": "none",
-   "clean": true,
-   "post": [
-    {
-     "type": "vo_acabado"
-    }
-   ],
-   "bg": {
-    "grad": [
-     "#ededed",
-     "#e4e4e4",
-     "#ededed"
-    ]
-   },
-   "piso": 0.53,
-   "obj": {
-    "tipo": "camara",
-    "h": 0.6,
-    "plana_desde": 2,
-    "path": [
-     [
-      0,
-      0.52,
-      0.6,
-      0
-     ],
-     [
-      1,
-      0.54,
-      0.63,
-      0
-     ],
-     [
-      2,
-      0.55,
-      0.7,
-      0
-     ]
-    ],
-    "flash": [
-     [
-      0,
-      0
-     ],
-     [
-      2,
-      0
-     ],
-     [
-      3,
-      0.9
-     ],
-     [
-      9,
-      0.9
-     ],
-     [
-      10,
-      0
-     ]
-    ]
-   },
-   "textos": [
-    {
-     "text": "También pone\nun *límite* sano.",
-     "size": 0.16,
-     "x": 0.04,
-     "y": 0.04,
-     "font": "intertight:500",
-     "ifont": "intertight-italic:700",
-     "tracking": -0.06,
-     "leading": 1.0,
-     "ev": [
-      2,
-      4,
-      5,
-      6,
-      7
-     ],
-     "ital_at": 10
-    }
-   ],
-   "u": 1.1
-  },
-  {
-   "scene": "vo_titular",
-   "dur": 21,
-   "look": "none",
-   "clean": true,
-   "post": [
-    {
-     "type": "vo_acabado"
-    }
-   ],
-   "bg": "#101010",
-   "tin": {
-    "type": "vo_cortina",
-    "frames": 2
-   },
-   "textos": [
-    {
-     "text": "Ahí nadie\ndispara por disparar",
-     "size": 0.058,
-     "x": 0.5,
-     "y": 0.435,
-     "font": "intertight:400",
-     "ifont": "intertight-italic:700",
-     "tracking": -0.06,
-     "anchor": "c",
-     "leading": 0.9,
-     "ev": [
-      1,
-      2,
-      3,
-      5,
-      7
-     ],
-     "out": [
-      19,
-      21,
-      21,
-      21,
-      21
-     ],
-     "glow": {
-      "r": 0.085,
-      "a": 1.5,
-      "decay": 9,
-      "start": 1
-     },
-     "color": "#ffffff"
-    }
-   ],
-   "u": 1.7
-  },
-  {
-   "scene": "vo_titular",
-   "dur": 23,
-   "look": "none",
-   "clean": true,
-   "post": [
-    {
-     "type": "vo_acabado"
-    }
-   ],
-   "bg": "#101010",
-   "textos": [
-    {
-     "text": "con la IA\nes instantáneo.",
-     "size": 0.066,
-     "x": 0.16,
-     "y": 0.2,
-     "font": "intertight:400",
-     "ifont": "intertight-italic:700",
-     "tracking": -0.06,
-     "leading": 0.92,
-     "ev": [
-      5,
-      5,
-      6,
-      13,
-      17
-     ],
-     "enter": "fade",
-     "aster": true,
-     "color": "#ffffff"
-    }
-   ],
-   "u": 1.6
-  },
-  {
-   "scene": "vo_estela",
-   "dur": 40,
-   "look": "none",
-   "clean": true,
-   "post": [
-    {
-     "type": "vo_acabado"
-    }
-   ],
-   "textos": [
-    {
-     "text": "Algo\npasa y ya\nlo pediste",
-     "size": 0.052,
-     "x": 0.325,
-     "y": 0,
-     "sigue": true,
-     "dy": 0.085,
-     "anchor": "r",
-     "font": "vt323",
-     "tracking": 0,
-     "leading": 0.62,
-     "space": 0.42,
-     "color": "#e6e6e6",
-     "enter": "none",
-     "ev": [
-      2,
-      5,
-      5,
-      11,
-      14,
-      17
-     ]
-    }
-   ],
-   "u": 1.2
-  },
-  {
-   "scene": "vo_brazo",
-   "dur": 52,
-   "look": "none",
-   "clean": true,
-   "post": [
-    {
-     "type": "vo_acabado"
-    }
-   ],
-   "dim": [
-    49,
-    4,
-    0.35
-   ],
-   "textos": [
-    {
-     "text": "Dejaríamos de pedirle\ntodo a la máquina\ncada vez que algo\npasa",
-     "size": 0.05,
-     "x": 0.05,
-     "y": 0.06,
-     "font": "intertight:400",
-     "ifont": "intertight-italic:700",
-     "tracking": -0.08,
-     "leading": 0.9,
-     "ev": [
-      0,
-      0,
-      4,
-      10,
-      10,
-      14,
-      17,
-      22,
-      22,
-      25,
-      25,
-      29
-     ],
-     "enter": "none",
-     "color": "#ffffff"
-    },
-    {
-     "text": "Mejor piensa\ntú primero",
-     "size": 0.115,
-     "x": 0.946,
-     "y": 0.735,
-     "font": "intertight:400",
-     "ifont": "intertight-italic:700",
-     "tracking": -0.06,
-     "anchor": "r",
-     "leading": 0.9,
-     "ev": [
-      19,
-      20,
-      21,
-      23,
-      24
-     ],
-     "color": "#ffffff"
-    }
-   ],
-   "u": 1.25
+   }
   },
   {
    "scene": "vo_titular",
@@ -541,36 +126,446 @@
      "type": "vo_acabado"
     }
    ],
-   "bg": "#101010",
-   "dim": [
-    17,
-    8,
-    0.3
+   "u": 1.12,
+   "bg": "#f0f0f0",
+   "obj": {
+    "tipo": "foto",
+    "foto": "vacia",
+    "h": 0.42,
+    "path": [
+     [
+      0,
+      0.5,
+      0.5,
+      -40
+     ],
+     [
+      1,
+      0.6,
+      0.56,
+      -26
+     ],
+     [
+      2,
+      0.72,
+      0.62,
+      -14
+     ],
+     [
+      3,
+      0.82,
+      0.7,
+      -4
+     ],
+     [
+      4,
+      0.74,
+      0.94,
+      9
+     ],
+     [
+      6,
+      0.72,
+      0.93,
+      6
+     ]
+    ]
+   },
+   "textos": [
+    {
+     "text": "quien\ntomó todas\nlas demás.",
+     "size": 0.185,
+     "x": 0.08,
+     "y": -0.12,
+     "font": "intertight:900",
+     "ifont": "intertight-italic:700",
+     "tracking": -0.07,
+     "leading": 0.84,
+     "ev": [
+      1,
+      3,
+      5,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "vo_camara",
+   "dur": 34,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "u": 1.35,
+   "acento": "#b5452f",
+   "foto": {
+    "src": "src/pareja.jpg",
+    "x": 0.52,
+    "y": 0.5,
+    "zoom": 1.0
+   },
+   "flash": [
+    13,
+    3
+   ],
+   "blur": 16,
+   "textos": [
+    {
+     "text": "Siempre estaba\n*de* *este* *lado.*",
+     "size": 0.08,
+     "x": 0.5,
+     "y": 0.42,
+     "font": "intertight:500",
+     "ifont": "intertight-italic:700",
+     "tracking": -0.06,
+     "anchor": "c",
+     "leading": 0.95,
+     "ev": [
+      18,
+      20,
+      22,
+      23,
+      24
+     ],
+     "out": [
+      32,
+      32,
+      33,
+      33,
+      33
+     ],
+     "ital_at": 27,
+     "glow": {
+      "r": 0.03,
+      "a": 0.9,
+      "decay": 8,
+      "start": 18,
+      "min": 0.4
+     },
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "scene": "vo_rollo",
+   "dur": 42,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "u": 1.3,
+   "pausa": 31,
+   "pausa_limpia": true,
+   "acento": "#d9cf3c",
+   "etiqueta": "24 EXP",
+   "desliza": [
+    13,
+    16,
+    0.5,
+    0.72
+   ],
+   "fotos": [
+    {
+     "src": "src/abuelos.jpg",
+     "x": 0.42,
+     "y": 0.45,
+     "zoom": 1.0
+    },
+    {
+     "src": "src/perro.jpg",
+     "x": 0.45,
+     "y": 0.5,
+     "zoom": 1.0
+    },
+    {
+     "src": "src/gato.jpg",
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    },
+    {
+     "src": "src/pareja.jpg",
+     "x": 0.52,
+     "y": 0.5,
+     "zoom": 1.0
+    },
+    {
+     "src": "src/vela.jpg",
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    },
+    {
+     "src": "src/atardecer.jpg",
+     "x": 0.5,
+     "y": 0.55,
+     "zoom": 1.0
+    }
    ],
    "textos": [
     {
-     "text": "No dejes de *usar*\n*la* *IA,* claro.\nSolo úsala con\nmás *intención.*",
-     "size": 0.062,
+     "text": "Contaba tres\ny aguantaba\nel aire.",
+     "size": 0.098,
+     "x": 0.09,
+     "y": 1.045,
+     "font": "intertight:700",
+     "ifont": "intertight-italic:700",
+     "tracking": -0.06,
+     "leading": 0.9,
+     "ev": [
+      14,
+      16,
+      19,
+      21,
+      24,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "vo_contador",
+   "dur": 12,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "u": 1.5,
+   "font": "intertight:500",
+   "simbolos": [
+    "1",
+    "3",
+    "9",
+    "24",
+    "57",
+    "96",
+    "140",
+    "188",
+    "231",
+    "264",
+    "264",
+    "264"
+   ],
+   "cifra": "",
+   "pelota": null
+  },
+  {
+   "scene": "vo_estela",
+   "dur": 28,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "u": 1.25,
+   "ev": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+   ],
+   "fotos": [
+    {
+     "src": "src/pareja.jpg",
+     "x": 0.52,
+     "y": 0.5,
+     "zoom": 1.0
+    },
+    {
+     "src": "src/perro.jpg",
+     "x": 0.45,
+     "y": 0.5,
+     "zoom": 1.0
+    },
+    {
+     "src": "src/atardecer.jpg",
      "x": 0.5,
-     "y": 0.37,
+     "y": 0.55,
+     "zoom": 1.0
+    },
+    {
+     "src": "src/abuelos.jpg",
+     "x": 0.42,
+     "y": 0.45,
+     "zoom": 1.0
+    },
+    {
+     "src": "src/gato.jpg",
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    },
+    {
+     "src": "src/vela.jpg",
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    }
+   ],
+   "textos": [
+    {
+     "text": "fotos\nde todos\ny ninguna\nsuya",
+     "size": 0.066,
+     "x": 0.325,
+     "y": 0,
+     "sigue": true,
+     "dy": 0.06,
+     "anchor": "r",
+     "font": "vt323",
+     "tracking": 0,
+     "leading": 0.66,
+     "space": 0.42,
+     "color": "#e6e6e6",
+     "enter": "none",
+     "ev": [
+      2,
+      5,
+      7,
+      11,
+      13,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "vo_celular",
+   "dur": 27,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "u": 1.12,
+   "acento": "#e9f01a",
+   "foto": {
+    "src": "src/alberca.jpg",
+    "x": 0.5,
+    "y": 0.42,
+    "zoom": 1.0
+   },
+   "tap": 16,
+   "push": 20,
+   "textos": [
+    {
+     "text": "Pásame\nla\ncámara",
+     "size": 0.28,
+     "x": 0.055,
+     "y": 0.055,
+     "font": "intertight:700",
+     "ifont": "intertight-italic:700",
+     "tracking": -0.06,
+     "color": "#b4b4b4",
+     "leading": 0.93,
+     "capa": "detras",
+     "ev": [
+      7,
+      10,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "vo_luz",
+   "dur": 8,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "u": 1.45
+  },
+  {
+   "scene": "vo_titular",
+   "dur": 30,
+   "look": "none",
+   "clean": true,
+   "post": [
+    {
+     "type": "vo_acabado"
+    }
+   ],
+   "u": 1.5,
+   "bg": "#101010",
+   "dim": [
+    25,
+    5,
+    0.2
+   ],
+   "obj": {
+    "tipo": "foto",
+    "foto": {
+     "src": "src/alberca.jpg",
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.0
+    },
+    "h": 0.4,
+    "revela": [
+     2,
+     9
+    ],
+    "path": [
+     [
+      0,
+      0.5,
+      0.38,
+      -9
+     ],
+     [
+      1,
+      0.5,
+      0.4,
+      -5
+     ],
+     [
+      2,
+      0.5,
+      0.4,
+      -4
+     ]
+    ]
+   },
+   "textos": [
+    {
+     "text": "Hoy sales *tú.*",
+     "size": 0.085,
+     "x": 0.5,
+     "y": 0.75,
      "font": "intertight:400",
      "ifont": "intertight-italic:700",
      "tracking": -0.06,
      "anchor": "c",
-     "leading": 0.97,
+     "leading": 1.0,
      "ev": [
-      0,
-      1,
-      1,
-      2,
-      3,
-      3,
-      4,
-      5,
       6,
-      7,
       8,
-      9
+      13
      ],
      "glow": {
       "r": 0.05,
@@ -580,8 +575,7 @@
      },
      "color": "#ffffff"
     }
-   ],
-   "u": 1.6
+   ]
   }
  ]
 }

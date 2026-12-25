@@ -1,0 +1,47 @@
+{
+ "aviso": "Cuadros fijos de clips de Mixkit (licencia gratuita de Mixkit): se pueden usar dentro de un video, también comercial, pero no redistribuir sueltos. Por eso no vienen en el repo.",
+ "archivos": [
+  {
+   "a": "src/perro.jpg",
+   "url": "https://assets.mixkit.co/videos/1552/1552-1080.mp4",
+   "ini": 0.5,
+   "ancho": 1280
+  },
+  {
+   "a": "src/gato.jpg",
+   "url": "https://assets.mixkit.co/videos/4103/4103-1080.mp4",
+   "ini": 0.5,
+   "ancho": 1280
+  },
+  {
+   "a": "src/abuelos.jpg",
+   "url": "https://assets.mixkit.co/videos/4738/4738-1080.mp4",
+   "ini": 0.5,
+   "ancho": 1280
+  },
+  {
+   "a": "src/atardecer.jpg",
+   "url": "https://assets.mixkit.co/videos/4829/4829-1080.mp4",
+   "ini": 0.5,
+   "ancho": 1280
+  },
+  {
+   "a": "src/vela.jpg",
+   "url": "https://assets.mixkit.co/videos/5102/5102-1080.mp4",
+   "ini": 0.5,
+   "ancho": 1280
+  },
+  {
+   "a": "src/pareja.jpg",
+   "url": "https://assets.mixkit.co/videos/4661/4661-1080.mp4",
+   "ini": 0.5,
+   "ancho": 1280
+  },
+  {
+   "a": "src/alberca.jpg",
+   "url": "https://assets.mixkit.co/videos/1259/1259-1080.mp4",
+   "ini": 0.5,
+   "ancho": 1280
+  }
+ ]
+}

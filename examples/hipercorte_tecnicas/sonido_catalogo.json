@@ -1,0 +1,23 @@
+{
+ "idea": "Las treinta y tres horas pasan rápido; al final queda la playa casi sola y un golpe corto para el rótulo.",
+ "dur": 10.458,
+ "musica": {
+  "titulo": "Mountains", "autor": "Andrew Ev", "url": "https://assets.mixkit.co/music/187/187.mp3",
+  "tramos": [
+   {"de": 0, "a": 7.79, "ini": 190.78, "vel": 1.008, "vol": 0, "que": "pasan las horas"},
+   {"de": 7.79, "a": 10.458, "vol": -5, "agudos": 2500, "sale": 0.6, "que": "la playa"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/1200/1200.wav", "vol": -13, "pico": 6.0, "antes": 0.04, "cola": 2.4, "sale": 0.4, "que": "el mar"},
+  {"s": 1.77, "url": "https://assets.mixkit.co/active_storage/sfx/1474/1474.wav", "vol": -6, "pico": 1.065, "antes": 0.35, "cola": 0.4, "que": "se mete en la foto"},
+  {"s": 3.45, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "treinta y tres"},
+  {"s": 3.7, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -9, "pan": 0.3, "pico": 0.72, "antes": 0.4, "cola": 0.4, "que": "de todas las olas"},
+  {"s": 4.77, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.08, "cola": 0.9, "que": "esta"},
+  {"s": 5.48, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pan": -0.2, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "tenía a alguien"},
+  {"s": 6.73, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": 0.2, "vel": 0.96, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "esperándola"},
+  {"s": 7.81, "url": "https://assets.mixkit.co/active_storage/sfx/1206/1206.wav", "vol": -9, "pan": 0.1, "pico": 20.0, "antes": 0.1, "cola": 2.4, "sale": 0.8, "que": "la playa"},
+  {"s": 8.81, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -2, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "33 horas"}
+ ],
+ "sale": 0.6
+}

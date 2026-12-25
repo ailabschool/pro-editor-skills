@@ -1,0 +1,40 @@
+{
+ "idea": "Un salón del siglo XVIII con un reloj adentro. Los engranes suenan cuando se ven; al apagar la vela y con «no pensaba» se calla todo menos la voz.",
+ "dur": 65.833,
+ "musica": {
+  "titulo": "Tapis", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/615/615.mp3",
+  "tramos": [
+   {"de": 0, "a": 25.75, "ini": 60.0, "vel": 1.0, "vol": -2, "entra": 0.3, "que": "el autómata"},
+   {"de": 25.75, "a": 31.125, "vol": -9, "agudos": 500, "que": "la pregunta"},
+   {"de": 31.125, "a": 57.4, "ini": 72.0, "vol": -2, "entra": 0.4, "sale": 0.3, "que": "el truco"},
+   {"de": 58.4, "a": 65.833, "ini": 104.0, "vol": -1, "entra": 0.5, "sale": 2.2, "que": "cierre"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -6, "pico": 0.17, "antes": 0.04, "cola": 1.0, "que": "mil setecientos setenta"},
+  {"s": 1.69, "url": "https://assets.mixkit.co/active_storage/sfx/1474/1474.wav", "vol": -13, "pan": 0.3, "pico": 1.065, "antes": 0.2, "cola": 0.3, "que": "barrido"},
+  {"s": 4.02, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -8, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "y ganó"},
+  {"s": 7.6, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -13, "pan": -0.2, "pico": 0.61, "antes": 0.03, "cola": 1.6, "sale": 0.2, "que": "engranes"},
+  {"s": 9.35, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -13, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "destello"},
+  {"s": 11.0, "url": "https://assets.mixkit.co/active_storage/sfx/195/195.wav", "vol": -12, "pan": 0.2, "antes": 0.2, "cola": 1.0, "sale": 0.3, "que": "abre las puertas"},
+  {"s": 12.6, "url": "https://assets.mixkit.co/active_storage/sfx/2590/2590.wav", "vol": -12, "pan": -0.2, "pico": 0.145, "antes": 0.04, "cola": 0.7, "que": "la vela"},
+  {"s": 16.6, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -11, "pan": -0.1, "pico": 0.105, "antes": 0.03, "cola": 0.12, "que": "ochenta y cuatro"},
+  {"s": 16.9, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -11, "pan": 0.1, "vel": 1.05, "pico": 0.105, "antes": 0.03, "cola": 0.12, "que": "ochenta y cuatro"},
+  {"s": 20.48, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -7, "pico": 0.17, "antes": 0.08, "cola": 0.9, "que": "Napoleón"},
+  {"s": 21.81, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -14, "pan": 0.3, "pico": 0.72, "antes": 0.3, "cola": 0.4, "que": "Franklin"},
+  {"s": 25.77, "url": "https://assets.mixkit.co/active_storage/sfx/557/557.wav", "vol": -6, "pico": 0.05, "antes": 0.03, "cola": 0.8, "que": "la pregunta"},
+  {"s": 29.6, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -8, "pico": 0.035, "antes": 0.02, "cola": 0.5, "que": "no pensaba"},
+  {"s": 31.15, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -12, "pan": -0.2, "pico": 0.35, "antes": 0.2, "cola": 0.4, "que": "se abre el gabinete"},
+  {"s": 35.23, "url": "https://assets.mixkit.co/active_storage/sfx/1474/1474.wav", "vol": -14, "pan": -0.3, "pico": 1.065, "antes": 0.2, "cola": 0.3, "que": "barrido"},
+  {"s": 39.73, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -11, "pan": -0.1, "pico": 0.105, "antes": 0.03, "cola": 0.12, "que": "la cuenta"},
+  {"s": 40.05, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -11, "pan": 0.1, "vel": 1.05, "pico": 0.105, "antes": 0.03, "cola": 0.12, "que": "la cuenta"},
+  {"s": 41.06, "url": "https://assets.mixkit.co/active_storage/sfx/1346/1346.wav", "vol": -13, "pan": 0.2, "pico": 1.06, "antes": 0.1, "cola": 1.2, "graves": 200, "que": "fuego"},
+  {"s": 44.56, "url": "https://assets.mixkit.co/active_storage/sfx/1441/1441.wav", "vol": -15, "pan": 0.2, "pico": 2.0, "antes": 0.04, "cola": 2.6, "sale": 0.2, "que": "la película"},
+  {"s": 47.31, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -12, "pan": -0.2, "pico": 0.72, "antes": 0.4, "cola": 0.4, "que": "el muro"},
+  {"s": 53.35, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -13, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "destello"},
+  {"s": 55.81, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -8, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "negativo"},
+  {"s": 61.4, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -9, "vel": 0.95, "pico": 0.17, "antes": 0.08, "cola": 1.2, "que": "cierre"}
+ ],
+ "calla": [[57.45, 58.35]],
+ "sale": 1.6
+}

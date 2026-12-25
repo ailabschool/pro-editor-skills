@@ -13,78 +13,321 @@
  "shots": [
   {
    "scene": "bl_anidado",
-   "edl": "../papel_rojo/edl_169.json",
+   "edl": "bloques/gancho_169.json",
    "de": 0,
-   "a": 130,
-   "dur": 104,
+   "a": 68,
+   "dur": 68,
    "clean": true
   },
   {
-   "scene": "bl_lista",
-   "piel": "animacion-papel-rojo-negro",
+   "scene": "bl_dato",
+   "piel": {
+    "como": "zoom-infinito-mosaico",
+    "acento": "#e8b86a",
+    "finish": {
+     "grain": 0.032,
+     "vignette": 0.36,
+     "bloom": 0.22,
+     "soft": 0.35,
+     "ca": 0.001,
+     "cap": 0.98,
+     "contrast": 1.16,
+     "pivot": 88,
+     "saturation": 1.0
+    }
+   },
    "clean": true,
    "acabado": true,
-   "dur": 110,
-   "titulo": "Cómo se *hace*",
-   "puntos": [
-    "Dibuja el problema",
-    "Tacha lo que sobra",
-    "Prueba lo que queda"
-   ]
-  },
-  {
-   "scene": "bl_puente",
-   "dur": 18,
-   "clean": true,
-   "piel": "animacion-papel-rojo-negro",
-   "texto": "entonces"
+   "dur": 76,
+   "valor": 39.8,
+   "decimales": 1,
+   "sufijo": " %",
+   "texto": "de los libros nuevos|*no salió* en seis años",
+   "forma": "pila",
+   "fuente": "Kent y otros, Universidad de Pittsburgh, 1979",
+   "lugar": "izq",
+   "toma": {
+    "src": "src/sala.mp4",
+    "in": 2.0,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#060302"
+      ],
+      [
+       0.25,
+       "#251810"
+      ],
+      [
+       0.53,
+       "#876849"
+      ],
+      [
+       0.8,
+       "#dcc299"
+      ],
+      [
+       1,
+       "#fdf3df"
+      ]
+     ],
+     "gamma": 0.9,
+     "mix": 0.44
+    },
+    "cam": {
+     "s": [
+      1.06,
+      1.12
+     ],
+     "x": [
+      0.02,
+      0.02
+     ],
+     "y": [
+      0,
+      0
+     ]
+    },
+    "luz": 0.8
+   }
   },
   {
    "scene": "bl_anidado",
-   "edl": "../collage_papel/edl_169.json",
+   "edl": "bloques/zoom_169.json",
    "de": 0,
-   "a": 110,
-   "dur": 110,
+   "a": 96,
+   "dur": 77,
    "clean": true
   },
   {
-   "scene": "bl_comparacion",
-   "piel": "montaje-collage-papel",
+   "scene": "bl_pregunta",
+   "piel": {
+    "como": "zoom-infinito-mosaico",
+    "acento": "#e8b86a",
+    "finish": {
+     "grain": 0.032,
+     "vignette": 0.36,
+     "bloom": 0.22,
+     "soft": 0.35,
+     "ca": 0.001,
+     "cap": 0.98,
+     "contrast": 1.16,
+     "pivot": 88,
+     "saturation": 1.0
+    }
+   },
    "clean": true,
    "acabado": true,
-   "dur": 78,
-   "a": {
-    "valor": 90,
-    "texto": "recortes"
-   },
-   "b": {
-    "valor": 12,
-    "texto": "se quedaron"
+   "dur": 56,
+   "texto": "¿y si el tuyo|*sigue ahí*?",
+   "lugar": "der",
+   "toma": {
+    "src": "src/rostro.mp4",
+    "in": 0.4,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#060302"
+      ],
+      [
+       0.25,
+       "#251810"
+      ],
+      [
+       0.53,
+       "#876849"
+      ],
+      [
+       0.8,
+       "#dcc299"
+      ],
+      [
+       1,
+       "#fdf3df"
+      ]
+     ],
+     "gamma": 0.9,
+     "mix": 0.44
+    },
+    "cam": {
+     "s": [
+      1.03,
+      1.09
+     ],
+     "x": [
+      -0.1,
+      -0.1
+     ],
+     "y": [
+      0,
+      0
+     ]
+    },
+    "luz": 0.66
    }
   },
   {
    "scene": "bl_puente",
-   "dur": 14,
+   "dur": 20,
    "clean": true,
-   "piel": "cuaderno-mapa-mental-dibujado"
+   "piel": {
+    "como": "zoom-infinito-mosaico",
+    "acento": "#e8b86a",
+    "finish": {
+     "grain": 0.032,
+     "vignette": 0.36,
+     "bloom": 0.22,
+     "soft": 0.35,
+     "ca": 0.001,
+     "cap": 0.98,
+     "contrast": 1.16,
+     "pivot": 88,
+     "saturation": 1.0
+    }
+   },
+   "forma": "disolver",
+   "texto": "porque"
   },
   {
-   "scene": "bl_anidado",
-   "edl": "../cuaderno_mapa/edl.json",
-   "de": 0,
-   "a": 130,
-   "dur": 104,
-   "clean": true
+   "scene": "bl_cita",
+   "piel": {
+    "como": "montaje-documental-archivo-tipografico",
+    "alinea": "l",
+    "lugar": "izq",
+    "finish": {
+     "grain": 0.032,
+     "vignette": 0.36,
+     "bloom": 0.22,
+     "soft": 0.35,
+     "ca": 0.001,
+     "cap": 0.98,
+     "contrast": 1.16,
+     "pivot": 88,
+     "saturation": 1.0
+    }
+   },
+   "clean": true,
+   "acabado": true,
+   "dur": 100,
+   "texto": "El que lee mucho y anda mucho, *ve mucho* y sabe mucho.",
+   "autor": "Miguel de Cervantes",
+   "cargo": "Don Quijote, II, 25",
+   "lugar": "izq",
+   "toma": {
+    "src": "src/pagina.mp4",
+    "in": 2.6,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#060302"
+      ],
+      [
+       0.25,
+       "#251810"
+      ],
+      [
+       0.53,
+       "#876849"
+      ],
+      [
+       0.8,
+       "#dcc299"
+      ],
+      [
+       1,
+       "#fdf3df"
+      ]
+     ],
+     "gamma": 0.9,
+     "mix": 0.44
+    },
+    "cam": {
+     "s": [
+      1.1,
+      1.18
+     ],
+     "x": [
+      0,
+      0
+     ],
+     "y": [
+      0,
+      0
+     ]
+    },
+    "luz": 0.5
+   }
   },
   {
    "scene": "bl_cierre",
-   "piel": "cuaderno-mapa-mental-dibujado",
+   "piel": {
+    "como": "zoom-infinito-mosaico",
+    "acento": "#e8b86a",
+    "finish": {
+     "grain": 0.032,
+     "vignette": 0.36,
+     "bloom": 0.22,
+     "soft": 0.35,
+     "ca": 0.001,
+     "cap": 0.98,
+     "contrast": 1.16,
+     "pivot": 88,
+     "saturation": 1.0
+    }
+   },
    "clean": true,
    "acabado": true,
-   "dur": 60,
-   "texto": "Hazlo con *papel*",
-   "marca": "AI Lab School",
-   "cuenta": "@ailabschool"
+   "dur": 62,
+   "texto": "ábrelo *tú*.",
+   "lugar": "izq",
+   "toma": {
+    "src": "src/lee.mp4",
+    "in": 0.6,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#060302"
+      ],
+      [
+       0.25,
+       "#251810"
+      ],
+      [
+       0.53,
+       "#876849"
+      ],
+      [
+       0.8,
+       "#dcc299"
+      ],
+      [
+       1,
+       "#fdf3df"
+      ]
+     ],
+     "gamma": 0.9,
+     "mix": 0.44
+    },
+    "cam": {
+     "s": [
+      1.03,
+      1.09
+     ],
+     "x": [
+      0.02,
+      0.02
+     ],
+     "y": [
+      0,
+      0
+     ]
+    },
+    "luz": 0.66
+   }
   }
  ]
 }

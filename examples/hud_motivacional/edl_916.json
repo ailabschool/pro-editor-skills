@@ -180,7 +180,8 @@
        "size": 0.026,
        "in": 12
       }
-     ]
+     ],
+     "color": "#ffffff"
     }
    ]
   },
@@ -863,13 +864,13 @@
    "bn_desde": 50,
    "oscuro": 0.8,
    "capas": 5,
-   "borde": 0.035,
+   "borde": 0,
    "cols": 7,
    "filas": 9,
    "paso_x": 1.0,
    "paso_y": 0.55,
    "alto": 0.28,
-   "brillo": 0.9,
+   "brillo": 0.58,
    "hueco": 0.2,
    "cy": 0.46,
    "gfx": [
@@ -886,7 +887,8 @@
        "in": 26,
        "out": 50
       }
-     ]
+     ],
+     "color": "#ffffff"
     }
    ]
   },

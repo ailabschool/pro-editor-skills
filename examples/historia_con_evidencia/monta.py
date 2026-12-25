@@ -25,14 +25,14 @@ def S(esc,peso=1,t=None,x=None,p=None,tin='corte',cm=None,sub=True,misma=False):
 CUERPO=[dict(l=[[.668,.40]],w=.058),dict(l=[[.665,.45],[.655,.58],[.645,.66]],w=.085),dict(l=[[.65,.47],[.57,.53],[.46,.61],[.52,.45]],w=.03),dict(l=[[.64,.67],[.50,.70],[.36,.64]],w=.055),dict(l=[[.36,.64],[.38,.78],[.425,.94]],w=.042),dict(l=[[.425,.945],[.35,.95]],w=.03)]
 def turco():
     return [
-    [S('mmo_lamina',1.15,[im('fig1.jpg')],['1770'],dict(neg=True,de=[.585,.13,5.2],a=[.585,.13,4.2],de_v=[.6,.13,6],a_v=[.6,.13,5],curva='out',texto=[.24,.5],texto_v=[.5,.7],tam=.3,color='#ff7a1a',ancho=.4),sub=False),S('mmo_lamina',1.6,[im('fig1.jpg')],p=dict(de=[.6,.13,3.2],a=[.47,.42,1.25],de_v=[.6,.13,4.4],a_v=[.5,.4,1.35],curva='out'),tin='latigo')],
+    [S('mmo_lamina',1.15,[im('fig1.jpg')],['1770'],dict(neg=True,de=[.585,.13,5.2],a=[.585,.13,4.2],de_v=[.6,.13,6],a_v=[.6,.13,5],curva='out',texto=[.24,.5],texto_v=[.5,.7],tam=.3,color='#ff7a1a',ancho=.4),sub=False),S('mmo_lamina',1.6,[im('fig1.jpg')],p=dict(de=[.6,.13,3.2],a=[.47,.37,1.06],de_v=[.6,.13,4.4],a_v=[.5,.4,1.35],curva='out'),tin='latigo')],
     [S('mmo_lamina',1,[im('fig1.jpg')],['Y ganó.'],dict(neg=True,de=[.585,.12,4.2],a=[.585,.12,4.8],de_v=[.58,.12,5.4],a_v=[.58,.12,6],texto=[.24,.52],texto_v=[.5,.68],tam=.2,ancho=.4),'neg',sub=False)],
     [S('mmo_lamina',1.2,[im('fig3.jpg')],p=dict(de=[.42,.16,2.4],a=[.40,.30,1.7],de_v=[.42,.18,3.2],a_v=[.4,.3,2.1])),S('mmo_lamina',1.1,[im('fig3.jpg')],p=dict(de=[.32,.55,3.2],a=[.31,.62,5],de_v=[.32,.58,4.6],a_v=[.31,.62,6.5],curva='io'),tin='empuje')],
     [S('mmo_lamina',1,[im('fig3.jpg')],p=dict(sigue='src/fig5.jpg',cuando=.5,de=[.47,.5,1.12],a=[.5,.56,1.35],de_v=[.45,.5,1.5],a_v=[.5,.55,1.75],curva='io'),tin='flash')],
     [S('mmo_lamina',1,[im('fig5.jpg')],p=dict(de=[.48,.6,1.9],a=[.5,.62,2.2],de_v=[.5,.6,2.6],a_v=[.52,.62,2.9],vela=[[.1,.62],[.34,.62]]))],
     [S('mmo_lamina',.9,[im('aic_teatro_4.jpg')],p=dict(neg=True,de=[.62,.3,1.7],a=[.72,.32,1.9],de_v=[.6,.5,3.1],a_v=[.72,.48,3.4]),tin='latigo'),S('mmo_lamina',1.5,[im('fig5.jpg')],['nadie'],dict(de=[.55,.62,2.2],a=[.6,.62,2.5],de_v=[.55,.6,2.9],a_v=[.58,.62,3.2],vela=[[.34,.62],[.66,.6]],texto=[.24,.5],texto_v=[.5,.26],tam=.2),'corte',sub=False,misma=True)],
     [S('mm_odometro',1.1,x=['84'],sub=True),S('mm_metraje',.5,[im('aic_vela_0.jpg',(.5,.5))],tin='flash'),S('mm_metraje',.4,[F_('foto_mapa_1' if 0 else 'foto_mapa_01',CAL)],cm=dict(s=1.4)),S('mm_metraje',.35,[im('aic_vela_1.jpg',(.5,.5))],tin='latigo'),S('mmo_lamina',.6,[im('aic_teatro_2.jpg')],p=dict(de=[.4,.4,1.5],a=[.5,.4,1.8],de_v=[.4,.5,3.1],a_v=[.55,.5,3.3]))],
-    [S('mm_palabra',1,[im('napoleon_0.jpg',(.66,.28))],['NAPOLEÓN'],dict(color='#ffffff'),'neg',sub=False,cm=dict(s=1.14))],
+    [S('mm_palabra',1,[im('napoleon_0.jpg',(.66,.42))],['NAPOLEÓN'],dict(color='#ffffff'),'neg',sub=False,cm=dict(s=1.14))],
     [S('mm_palabra',1,[im('loc_franklin_0.jpg',(.5,.35),look=CAL)],['FRANKLIN'],tin='latigo',sub=False,cm=dict(s=1.14))],
     [S('mm_metraje',.6,[im('aic_ajedrez_0.jpg',(.5,.42))],cm=dict(s=1.1)),S('mm_metraje',.6,[im('loc_ajedrez_3.jpg',(.4,.4))],tin='latigo',cm=dict(s=1.1)),S('mm_metraje',.8,[im('loc_ajedrez_3.jpg',(.75,.75))],cm=dict(s=1.3))],
     [S('mm_tarjeta_negra',1,x=['¿Cómo piensa','una máquina?'],p=dict(color='#ff7a1a'),tin='dip',sub=False)],
@@ -91,11 +91,11 @@ def pixel():
     [S('mm_titulo_cine',1,[F_('retrato_perfil_01',CAL)],['¿Y si','pudieran ver?'],T(fuente='serif'),'dip',sub=False)],
     [S('mm_metraje',.8,[F_('laboratorio_03',CAL)],tin='flash'),S('mm_metraje',.7,[F_('manos_10',CAL)])],
     [S('mm_metraje',1,[F_('oficina_05',CAL)],tin='latigo')],
-    [S('mm_metraje',.5,[F_('fabrica_05',CAL)]),S('mm_metraje',.5,[F_('fabrica_03',CAL)],tin='latigo')],
+    [S('mm_metraje',.5,[F_('fabrica_04',CAL)]),S('mm_metraje',.5,[F_('fabrica_03',CAL)],tin='latigo')],
     [S('mmo_trama',1,[F],p=T(enc=1.25,escaneo=[0,1]),tin='dip')],
     [S('mmo_trama',1,[F],p=T(enc=1.25,zoom=[1,22],cifras=True,punto=[.47,.36]),tin='corte',misma=True)],
     [S('mmo_trama',1,[F],p=T(enc=1.25,zoom=[22,24],cifras=True,punto=[.8,.2]),tin='latigo')],
-    [S('mm_odometro',1,x=['176'])],[S('mm_odometro',1,x=['176'],p=T(fondo='negro'),tin='neg')],
+    [S('mmo_trama',1,[F],p=T(enc=1.25,zoom=[13,8],cifras=True,punto=[.3,.36]),tin='corte')],[S('mmo_trama',1,[F],p=T(enc=1.25,zoom=[5,2.2],punto=[.45,.4]),tin='empuje')],
     [S('mm_odometro',1,x=['30976'],tin='latigo',sub=False)],
     [S('mmo_trama',1,[F],p=T(enc=1.25,zoom=[.25,.22]),tin='flash')],
     [S('mmo_trama',.8,[F],p=T(enc=2.4,n=120,zoom=[1.5,1.8],punto=[.5,.45])),S('mm_palabra',1,[F_('retrato_13',CAL)],['OJOS'],tin='flash',sub=False,cm=dict(s=1.3))],
@@ -125,6 +125,7 @@ def main(k,fm,p=720):
             d=(c0+F-f) if j==len(g)-1 else max(5,round(F*s['peso']/P));tr,ti=TIN[s['tin']];e=dict(scene=s['esc'],dur=d,gi=0,gn=d,j=0,jn=1,esc=n*10+j,tomas=s['t'],textos=s['x'],p=s['p'],cm=s['cm'] or {},tr=tr,son=[])
             if ti and sh:e['tin']={**ti,'frames':min(ti['frames'],max(1,d-2))}
             if s['esc'] in('mm_tarjeta_blanca','mm_odometro','mm_documento','mm_muro') or s['esc']=='mmo_lamina' and not(s['p'].get('neg') or s['p'].get('vela') or s['p'].get('rx')):e['finish']=dict(vignette=.14,grain=.035,bloom=0,soft=.12,ca=.0012,cap=.98)
+            if s['sub'] and s['esc']!='mm_odometro':e['gfx']=[dict(type='mmo_sombra',start=0,dur=d,a=.8 if s['esc']=='mmo_trama' or e.get('finish') else .62,y0=.52 if fm=='16:9' else .46,y1=.86 if fm=='16:9' else .74)]
             sh.append(e);(None if s['sub'] else tapa.append((f,f+d)));f+=d
         lim=c0+F;toks=txt.split()
         for q,(w,t,d) in enumerate(W_):
@@ -134,6 +135,6 @@ def main(k,fm,p=720):
         cap.append(dict(f=lim-1,clear=True))
     for x,y in tapa:cap.append(dict(f=x,clear=True))
     cap.sort(key=lambda c:(c['f'],'w' in c))
-    E=dict(w=W,h=H,fps=FPS,mm=dict(acento='#ff7a1a',fuente='Montserrat',marca='AI LAB SCHOOL',papel='#efece6'),finish=dict(vignette=.36,grain=.045,bloom=.12,soft=.18,ca=.0014,cap=1,contrast=1.06,saturation=1.04),caption_style=dict(size=.058 if fm=='16:9' else .036,weight='Bold',color='#ffffff',tracking=-.04,shadow=.13,x=.5,y=.8 if fm=='16:9' else .735,max_w=.86,auto=True),shots=sh,captions=cap)
+    E=dict(w=W,h=H,fps=FPS,mm=dict(acento='#ff7a1a',fuente='Inter',marca='AI LAB SCHOOL',papel='#efece6'),finish=dict(vignette=.36,grain=.045,bloom=.12,soft=.18,ca=.0014,cap=1,contrast=1.06,saturation=1.04),caption_style=dict(size=.072 if fm=='16:9' else .043,weight='Inter-Medium',color='#ffffff',tracking=-.03,shadow=0,x=.5,y=.875 if fm=='16:9' else .755,max_w=.86,auto=False),shots=sh,captions=cap)
     o=f"{O}edl_{k}{'' if fm=='16:9' else '_916'}.json";json.dump(E,open(o,'w'),ensure_ascii=False);print(o,f,'cuadros',round(f/FPS,1),'s',len(sh),'planos')
 main(sys.argv[1],sys.argv[2],int(sys.argv[3]) if len(sys.argv)>3 else 720)

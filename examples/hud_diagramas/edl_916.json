@@ -1,344 +1,1302 @@
 {
  "w": 1080,
  "h": 1920,
- "fps": 30,
+ "fps": 24,
  "finish": {
-  "vignette": 0.12,
-  "grain": 0.03,
-  "bloom": 0,
-  "soft": 0,
-  "ca": 0,
-  "cap": 1.0
+  "vignette": 0.2,
+  "grain": 0.04,
+  "bloom": 0.14,
+  "soft": 0.18,
+  "ca": 0.0008,
+  "cap": 0.985,
+  "contrast": 1.18,
+  "pivot": 18
  },
  "shots": [
   {
-   "src": "src/acantilado_excursionistas.mp4",
-   "dur": 60,
-   "in": 0.3,
-   "look": "none",
-   "cam": {
-    "s": [
-     1.0,
-     1.05
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   },
-   "gfx": [
-    {
-     "type": "hd_vigilancia",
-     "start": 0,
-     "dur": 60,
-     "puntos": [
-      [
-       0.547,
-       0.38
-      ],
-      [
-       0.71,
-       0.35
-      ],
-      [
-       0.885,
-       0.338
-      ],
-      [
-       0.66,
-       0.485
-      ],
-      [
-       0.7,
-       0.617
-      ],
-      [
-       0.895,
-       0.622
-      ]
+   "src": "src/balon.mp4",
+   "dur": 44,
+   "in": 0.1,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
      ],
-     "caja": 0.155,
-     "sigue": true,
-     "rotulo": "SENDERO NORTE",
-     "alerta": "6 PERSONAS"
-    }
-   ]
-  },
-  {
-   "src": "src/canon_aereo_desert_view.mp4",
-   "dur": 60,
-   "in": 1.0,
-   "look": "none",
-   "cam": {
-    "s": [
-     1.0,
-     1.05
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   },
-   "gfx": [
-    {
-     "type": "hd_rastreo",
-     "start": 0,
-     "dur": 60,
-     "auto": 6,
-     "separa": 0.3,
-     "negativos": [
-      28,
-      50
+     [
+      0.28,
+      "#1a2226"
      ],
-     "acento": "#ff4631"
-    }
-   ]
-  },
-  {
-   "src": "src/mujer.mp4",
-   "dur": 60,
-   "in": 0.2,
-   "look": "none",
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
    "cam": {
     "s": [
      1.0,
      1.04
     ],
     "x": [
-     0.14,
-     0.14
+     0.07901250000000007,
+     0.07901250000000007
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
-    "ease": "linear"
+    "ease": "linear",
+    "auto_blur": false
    },
+   "post": [
+    {
+     "type": "hd_tono",
+     "pre": true,
+     "verde": 0.52,
+     "luz_verde": 0.74,
+     "azul": 0.7
+    }
+   ],
    "gfx": [
     {
-     "type": "hd_diagrama",
+     "type": "hd_vigilancia",
      "start": 0,
-     "dur": 60,
-     "x": 0.47,
-     "y": 0.34,
-     "radio": 0.32,
-     "fondo": "quemado",
-     "acento": "#e0321f",
-     "figuras": [
-      "circulo",
-      "ejes",
-      "triangulo",
-      "angulo",
-      "espiral",
-      "formula"
+     "pistas": [
+      {
+       "claves": [
+        [
+         0,
+         0.475,
+         0.597,
+         0.226,
+         0.515
+        ],
+        [
+         3.3,
+         0.475,
+         0.597,
+         0.226,
+         0.515
+        ]
+       ],
+       "nombre": "BALÓN",
+       "dato": "11.00 m",
+       "entra": -8,
+       "arriba": true
+      }
+     ]
+    },
+    {
+     "type": "hd_frase",
+     "texto": "Once metros. Un penal.",
+     "start": 0,
+     "alto": 0.047,
+     "tiempos": [
+      -3,
+      -3,
+      14,
+      17
      ],
-     "cada": 7
-    }
-   ]
-  },
-  {
-   "src": "src/banquero.mp4",
-   "dur": 60,
-   "in": 1.0,
-   "look": "none",
-   "cam": {
-    "s": [
-     1.0,
-     1.05
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   },
-   "post": [
-    {
-     "type": "hd_umbral",
-     "pre": true
-    }
-   ],
-   "gfx": [
-    {
-     "type": "hd_neon",
-     "start": 0,
-     "dur": 60,
-     "forma": "marco",
-     "ancho": 0.66,
-     "alto": 0.62,
+     "sombra": 0.9,
+     "franja": 0.34,
      "x": 0.5,
-     "y": 0.32,
-     "color": "#4dffa0",
-     "quema": 52
-    },
-    {
-     "type": "hd_neon",
-     "start": 13,
-     "dur": 47,
-     "forma": "texto",
-     "texto": "ojo aquí",
-     "y": 0.66,
-     "ancho": 0.8,
-     "alto": 0.28,
-     "color": "#ffc83d",
-     "quema": 39
+     "y": 0.8,
+     "an": "c",
+     "ancho": 0.82
     }
    ]
   },
   {
-   "src": "src/joven.mp4",
-   "dur": 60,
-   "in": 1.0,
-   "look": "none",
-   "cam": {
-    "s": [
-     1.0,
-     1.05
+   "src": "src/carrera.mp4",
+   "dur": 40,
+   "in": 0.02,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
     ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
+    "mix": 0.3,
+    "gamma": 1.0
    },
-   "post": [
-    {
-     "type": "hd_umbral",
-     "pre": true
-    }
-   ],
-   "gfx": [
-    {
-     "type": "hd_neon",
-     "start": 0,
-     "dur": 60,
-     "forma": "circulo",
-     "ancho": 0.62,
-     "alto": 0.72,
-     "x": 0.47,
-     "y": 0.3,
-     "color": "#ff3d8f"
-    },
-    {
-     "type": "hd_neon",
-     "start": 14,
-     "dur": 46,
-     "forma": "flecha",
-     "ancho": 0.34,
-     "alto": 0.24,
-     "x": 0.25,
-     "y": 0.6,
-     "color": "#ff3d8f"
-    }
-   ]
-  },
-  {
-   "src": "src/rio_rapido_pinos.mp4",
-   "dur": 60,
-   "in": 0.3,
-   "look": "none",
-   "cam": {
-    "s": [
-     1.0,
-     1.05
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   },
-   "gfx": [
-    {
-     "type": "hd_cintillo",
-     "start": 0,
-     "dur": 60,
-     "texto": "El río creció dos metros en una noche y nadie durmió",
-     "fecha": "24 DIC",
-     "seccion": "ÚLTIMA HORA"
-    }
-   ]
-  },
-  {
-   "scene": "hd_titulares",
-   "dur": 36,
-   "sub": "todos dijeron lo mismo",
-   "resalta": [
-    "noche",
-    "agua"
-   ],
-   "fotos": [
-    "src/rio_rapido_pinos.mp4",
-    "src/acantilado_excursionistas.mp4"
-   ],
-   "titulares": [
-    "El río amanece fuera de su cauce",
-    "Vecinos pasan la noche en vela",
-    "Cierran el puente por precaución",
-    "La crecida más alta en veinte años",
-    "Piden no acercarse a la orilla",
-    "Suspenden clases en tres escuelas",
-    "El agua baja, el susto no",
-    "Así se vivió la noche más larga",
-    "Qué sigue después de la crecida",
-    "Nadie esperaba tanta agua",
-    "Las cifras de una noche difícil",
-    "El pueblo que no durmió"
-   ]
-  },
-  {
-   "src": "src/canon_aereo_desert_view.mp4",
-   "dur": 60,
-   "in": 2.0,
-   "look": "none",
    "cam": {
     "s": [
      1.0,
      1.0
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.09481500000000008
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "hd_tono",
+     "pre": true,
+     "verde": 0.52,
+     "luz_verde": 0.74,
+     "azul": 0.7
+    }
+   ],
+   "gfx": [
+    {
+     "type": "hd_rastreo",
+     "start": 0,
+     "auto": 5,
+     "separa": 0.24,
+     "traza": 16,
+     "recortes": 0
+    },
+    {
+     "type": "hd_frase",
+     "texto": "Él ya decidió a dónde.",
+     "start": 0,
+     "alto": 0.047,
+     "cada": 4,
+     "x": 0.5,
+     "y": 0.15,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
+  },
+  {
+   "src": "src/red.mp4",
+   "dur": 19,
+   "in": 0.22,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0.8849400000000001,
+     0.7269149999999999
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "hd_tono",
+     "pre": true,
+     "verde": 0.52,
+     "luz_verde": 0.74,
+     "azul": 0.7
+    }
+   ],
+   "speed": 0.52,
+   "gfx": [
+    {
+     "type": "hd_vigilancia",
+     "start": 0,
+     "pistas": [
+      {
+       "claves": [
+        [
+         0.26,
+         0.146,
+         0.47,
+         0.016,
+         0.03
+        ],
+        [
+         0.3,
+         0.148,
+         0.452,
+         0.018,
+         0.034
+        ],
+        [
+         0.34,
+         0.148,
+         0.426,
+         0.021,
+         0.04
+        ],
+        [
+         0.39,
+         0.153,
+         0.402,
+         0.024,
+         0.046
+        ],
+        [
+         0.43,
+         0.158,
+         0.372,
+         0.028,
+         0.054
+        ],
+        [
+         0.47,
+         0.164,
+         0.336,
+         0.034,
+         0.064
+        ],
+        [
+         0.51,
+         0.173,
+         0.294,
+         0.04,
+         0.076
+        ],
+        [
+         0.55,
+         0.185,
+         0.236,
+         0.048,
+         0.09
+        ],
+        [
+         0.59,
+         0.202,
+         0.16,
+         0.056,
+         0.105
+        ],
+        [
+         0.64,
+         0.222,
+         0.07,
+         0.062,
+         0.115
+        ]
+       ],
+       "nombre": "BALÓN",
+       "estela": 0.5,
+       "principal": true,
+       "entra": 0,
+       "dura": 0.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/red.mp4",
+   "dur": 31,
+   "in": 0.6,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     -0.6953099999999999,
+     -0.6953099999999999
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "hd_tono",
+     "pre": true,
+     "verde": 0.52,
+     "luz_verde": 0.74,
+     "azul": 0.7
+    }
+   ],
+   "speed": 0.4,
+   "gfx": [
+    {
+     "type": "hd_vigilancia",
+     "start": 0,
+     "pistas": [
+      {
+       "claves": [
+        [
+         0,
+         0.752,
+         0.56,
+         0.135,
+         0.52
+        ],
+        [
+         0.25,
+         0.74,
+         0.545,
+         0.165,
+         0.55
+        ],
+        [
+         0.5,
+         0.715,
+         0.535,
+         0.19,
+         0.59
+        ],
+        [
+         0.65,
+         0.715,
+         0.51,
+         0.185,
+         0.65
+        ],
+        [
+         0.8,
+         0.728,
+         0.5,
+         0.175,
+         0.68
+        ],
+        [
+         1.0,
+         0.735,
+         0.505,
+         0.17,
+         0.69
+        ],
+        [
+         1.4,
+         0.74,
+         0.52,
+         0.17,
+         0.7
+        ]
+       ],
+       "nombre": "PORTERO",
+       "dato": "sin moverse",
+       "arriba": true,
+       "principal": false,
+       "entra": 0,
+       "guias": false
+      }
+     ]
+    },
+    {
+     "type": "hd_frase",
+     "texto": "El portero no se lanza.",
+     "start": 0,
+     "alto": 0.047,
+     "cada": 3,
+     "x": 0.5,
+     "y": 0.8,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
+  },
+  {
+   "src": "src/red.mp4",
+   "dur": 16,
+   "in": 1.02,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.06,
+     1.12
+    ],
+    "x": [
+     -0.7427174999999999,
+     -0.7427174999999999
     ],
     "y": [
      0,
      0
     ],
-    "ease": "linear"
+    "ease": "linear",
+    "auto_blur": false
    },
+   "post": [
+    {
+     "type": "hd_umbral",
+     "pre": true,
+     "umbral": 0.26,
+     "luz": 0.92
+    }
+   ],
+   "speed": 0.35,
    "gfx": [
     {
-     "type": "hd_testigo",
+     "type": "hd_neon",
      "start": 0,
-     "dur": 60,
-     "src": "src/rio_rapido_pinos.mp4",
-     "rotulo": "MIENTRAS TANTO",
-     "esquina": "abajo",
-     "ancho": 0.8
+     "forma": "circulo",
+     "x": 0.5,
+     "y": 0.45,
+     "ancho": 0.72,
+     "alto": 1.06,
+     "color": "#ffb27a",
+     "traza": 6
+    },
+    {
+     "type": "hd_neon",
+     "start": 2,
+     "forma": "texto",
+     "texto": "gol",
+     "x": 0.5,
+     "y": 0.79,
+     "ancho": 0.5,
+     "alto": 0.24,
+     "color": "#ffb27a",
+     "traza": 5
     }
    ]
+  },
+  {
+   "scene": "hd_titulares",
+   "dur": 33,
+   "cada": 3,
+   "sub": "¿Por qué no se *lanzó?*",
+   "look": "none",
+   "fotos": [
+    "src/red.mp4",
+    "src/carrera.mp4"
+   ],
+   "medios": [
+    "El Balón",
+    "Tiempo Extra",
+    "La Cancha",
+    "Tercer Tiempo"
+   ],
+   "fecha": "EDICIÓN DEL LUNES",
+   "titulares": [
+    "El portero que miró pasar el balón",
+    "Quieto en el peor momento",
+    "La afición pide explicaciones",
+    "Un penal, cero reacción",
+    "Se quedó parado",
+    "Nadie entiende al guardameta",
+    "El gol que pudo evitar",
+    "¿En qué estaba pensando?",
+    "Ni un paso",
+    "Once metros y una estatua",
+    "La noche del portero inmóvil"
+   ]
+  },
+  {
+   "src": "src/cara.mp4",
+   "dur": 60,
+   "in": 0.02,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.42,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.62,
+     1.68
+    ],
+    "x": [
+     0.12800025000000012,
+     0.1327410000000001
+    ],
+    "y": [
+     0.31,
+     0.31
+    ],
+    "ease": "linear",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "hd_tono",
+     "pre": true,
+     "azul": 0.35,
+     "luz_azul": 0.55,
+     "luz": 0.92
+    }
+   ],
+   "speed": 0.31,
+   "gfx": [
+    {
+     "type": "hd_cintillo",
+     "start": 0,
+     "cifra": 94,
+     "sufijo": " %",
+     "texto": "de las veces, el portero sí se lanza.",
+     "seccion": "286 penales de las mejores ligas y torneos",
+     "fecha": "",
+     "y": 0.672
+    }
+   ]
+  },
+  {
+   "src": "src/balon.mp4",
+   "dur": 68,
+   "in": 0.5,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     0.07901250000000007,
+     0.07901250000000007
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "hd_tono",
+     "pre": true,
+     "verde": 0.52,
+     "luz_verde": 0.74,
+     "azul": 0.7,
+     "luz": 0.55,
+     "entra": 10
+    }
+   ],
+   "gfx": [
+    {
+     "type": "hd_diagrama",
+     "start": 0,
+     "trazos": [
+      {
+       "punto": [
+        0.5,
+        0.6
+       ],
+       "en_cuadro": 0
+      },
+      {
+       "linea": [
+        [
+         0.27049999999999996,
+         0.212
+        ],
+        [
+         0.7295,
+         0.212
+        ]
+       ],
+       "topes": true,
+       "en_cuadro": 5,
+       "dura": 10
+      },
+      {
+       "texto": "7.32 m",
+       "en": [
+        0.5,
+        0.188
+       ],
+       "en_cuadro": 12
+      },
+      {
+       "linea": [
+        [
+         0.5,
+         0.6
+        ],
+        [
+         0.5,
+         0.212
+        ]
+       ],
+       "guiones": true,
+       "tenue": true,
+       "en_cuadro": 12,
+       "dura": 10
+      },
+      {
+       "texto": "11 m",
+       "en": [
+        0.555,
+        0.346
+       ],
+       "en_cuadro": 19
+      },
+      {
+       "linea": [
+        [
+         0.5,
+         0.6
+        ],
+        [
+         0.27049999999999996,
+         0.212
+        ]
+       ],
+       "en_cuadro": 22,
+       "dura": 10
+      },
+      {
+       "linea": [
+        [
+         0.5,
+         0.6
+        ],
+        [
+         0.7295,
+         0.212
+        ]
+       ],
+       "en_cuadro": 22,
+       "dura": 10
+      },
+      {
+       "arco": [
+        0.5,
+        0.6,
+        0.2,
+        -108.4,
+        -71.6
+       ],
+       "acento": true,
+       "cota": "36.8°",
+       "lado": "arriba",
+       "en_cuadro": 32,
+       "dura": 8
+      },
+      {
+       "zona": [
+        [
+         0.5,
+         0.6
+        ],
+        [
+         0.27049999999999996,
+         0.212
+        ],
+        [
+         0.7295,
+         0.212
+        ]
+       ],
+       "acento": true,
+       "luz": 0.13,
+       "en_cuadro": 34
+      }
+     ]
+    },
+    {
+     "type": "hd_frase",
+     "texto": "Tiene que elegir *antes|de ver* a dónde va.",
+     "start": 10,
+     "alto": 0.047,
+     "cada": 4,
+     "x": 0.5,
+     "y": 0.8,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
+  },
+  {
+   "src": "src/carrera.mp4",
+   "dur": 82,
+   "in": 0.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.15,
+     1.2
+    ],
+    "x": [
+     -0.43614899999999995,
+     -0.43614899999999995
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "hd_tono",
+     "pre": true,
+     "verde": 0.4,
+     "desenfoque": 0.022,
+     "luz": 0.6,
+     "entra": 1
+    }
+   ],
+   "speed": 0.3,
+   "gfx": [
+    {
+     "type": "hd_diagrama",
+     "start": 0,
+     "trazos": [
+      {
+       "linea": [
+        [
+         0.085,
+         0.4556
+        ],
+        [
+         0.085,
+         0.3
+        ],
+        [
+         0.915,
+         0.3
+        ],
+        [
+         0.915,
+         0.4556
+        ]
+       ],
+       "en_cuadro": 0,
+       "dura": 14
+      },
+      {
+       "linea": [
+        [
+         0.035,
+         0.4556
+        ],
+        [
+         0.9650000000000001,
+         0.4556
+        ]
+       ],
+       "tenue": true,
+       "en_cuadro": 4,
+       "dura": 12
+      },
+      {
+       "linea": [
+        [
+         0.3616666666666667,
+         0.3
+        ],
+        [
+         0.3616666666666667,
+         0.4556
+        ]
+       ],
+       "guiones": true,
+       "tenue": true,
+       "en_cuadro": 10
+      },
+      {
+       "linea": [
+        [
+         0.6383333333333333,
+         0.3
+        ],
+        [
+         0.6383333333333333,
+         0.4556
+        ]
+       ],
+       "guiones": true,
+       "tenue": true,
+       "en_cuadro": 12
+      },
+      {
+       "texto": "13 %",
+       "en": [
+        0.22333333333333336,
+        0.3778
+       ],
+       "en_cuadro": 18,
+       "alto": 1.7
+      },
+      {
+       "texto": "14 %",
+       "en": [
+        0.7766666666666666,
+        0.3778
+       ],
+       "en_cuadro": 24,
+       "alto": 1.7
+      },
+      {
+       "zona": [
+        [
+         0.3616666666666667,
+         0.3
+        ],
+        [
+         0.6383333333333333,
+         0.3
+        ],
+        [
+         0.6383333333333333,
+         0.4556
+        ],
+        [
+         0.3616666666666667,
+         0.4556
+        ]
+       ],
+       "acento": true,
+       "luz": 0.3,
+       "en_cuadro": 40
+      },
+      {
+       "texto": "33 %",
+       "en": [
+        0.5,
+        0.3778
+       ],
+       "en_cuadro": 42,
+       "alto": 2.5
+      },
+      {
+       "texto": "a su derecha",
+       "en": [
+        0.22333333333333336,
+        0.48160000000000003
+       ],
+       "en_cuadro": 18
+      },
+      {
+       "texto": "a su izquierda",
+       "en": [
+        0.7766666666666666,
+        0.48160000000000003
+       ],
+       "en_cuadro": 24
+      },
+      {
+       "texto": "quieto",
+       "en": [
+        0.5,
+        0.48160000000000003
+       ],
+       "acento": true,
+       "en_cuadro": 42
+      }
+     ],
+     "alto": 0.031
+    },
+    {
+     "type": "hd_frase",
+     "texto": "Si se lanza, ataja uno de cada siete.",
+     "start": 12,
+     "alto": 0.047,
+     "dur": 28,
+     "cada": 2,
+     "x": 0.5,
+     "y": 0.62,
+     "an": "c",
+     "ancho": 0.82
+    },
+    {
+     "type": "hd_frase",
+     "texto": "Si se queda, *uno de cada tres.*",
+     "start": 42,
+     "alto": 0.047,
+     "dur": 40,
+     "cada": 3,
+     "x": 0.5,
+     "y": 0.62,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
+  },
+  {
+   "src": "src/red.mp4",
+   "dur": 50,
+   "in": 0.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     -0.37926,
+     -0.6320999999999999
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "hd_tono",
+     "pre": true,
+     "verde": 0.52,
+     "luz_verde": 0.74,
+     "azul": 0.7
+    }
+   ],
+   "speed": 0.45,
+   "gfx": [
+    {
+     "type": "hd_vigilancia",
+     "start": 0,
+     "pistas": [
+      {
+       "claves": [
+        [
+         0,
+         0.752,
+         0.56,
+         0.135,
+         0.52
+        ],
+        [
+         0.25,
+         0.74,
+         0.545,
+         0.165,
+         0.55
+        ],
+        [
+         0.5,
+         0.715,
+         0.535,
+         0.19,
+         0.59
+        ],
+        [
+         0.65,
+         0.715,
+         0.51,
+         0.185,
+         0.65
+        ],
+        [
+         0.8,
+         0.728,
+         0.5,
+         0.175,
+         0.68
+        ],
+        [
+         1.0,
+         0.735,
+         0.505,
+         0.17,
+         0.69
+        ],
+        [
+         1.4,
+         0.74,
+         0.52,
+         0.17,
+         0.7
+        ]
+       ],
+       "nombre": "",
+       "principal": true,
+       "entra": 0,
+       "guias": false
+      }
+     ]
+    },
+    {
+     "type": "hd_testigo",
+     "start": 5,
+     "src": "src/carrera.mp4",
+     "velocidad": 0.45,
+     "in": 1.55,
+     "foco": [
+      0.55,
+      0.62
+     ],
+     "zoom": 1.15,
+     "x": 0.5,
+     "y": 0.665,
+     "ancho": 0.62,
+     "rotulo": "el mismo tiro, desde el balón",
+     "look": {
+      "stops": [
+       [
+        0,
+        "#040506"
+       ],
+       [
+        0.28,
+        "#1a2226"
+       ],
+       [
+        0.62,
+        "#8b8c80"
+       ],
+       [
+        1,
+        "#f4eddc"
+       ]
+      ],
+      "mix": 0.3,
+      "gamma": 1.0
+     },
+     "tono": {
+      "verde": 0.52,
+      "luz_verde": 0.74
+     }
+    },
+    {
+     "type": "hd_frase",
+     "texto": "Quedarse quieto era lo mejor.",
+     "start": 9,
+     "alto": 0.047,
+     "cada": 3,
+     "x": 0.5,
+     "y": 0.125,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ]
+  },
+  {
+   "src": "src/camina.mp4",
+   "dur": 66,
+   "in": 0.1,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.94815,
+     -0.94815
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear",
+    "auto_blur": false
+   },
+   "post": [
+    {
+     "type": "hd_tono",
+     "pre": true,
+     "verde": 0.52,
+     "luz_verde": 0.74,
+     "azul": 0.7
+    }
+   ],
+   "speed": 0.75,
+   "gfx": [
+    {
+     "type": "hd_frase",
+     "texto": "Pero un gol duele más|*si no te moviste.*",
+     "start": 0,
+     "alto": 0.047,
+     "tiempos": [
+      2,
+      5,
+      8,
+      11,
+      14,
+      24,
+      27,
+      30,
+      33
+     ],
+     "x": 0.5,
+     "y": 0.72,
+     "an": "c",
+     "ancho": 0.82
+    }
+   ],
+   "tout": {
+    "type": "fadeout",
+    "frames": 10
+   }
   }
  ],
  "captions": [],

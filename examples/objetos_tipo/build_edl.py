@@ -1,16 +1,13 @@
-"""Ejemplo «ensayo visual de objetos + tipografía» (estilo del reel DUpVZZSDI-L, 12 fps, 1348x1080).
+"""«La foto que falta» (20.1 s, 241 cuadros a 12 fps): quien toma las fotos nunca sale. Ensayo visual de objetos + tipografía con el estilo del reel DUpVZZSDI-L,
+texto propio y fotos de verdad en las instantáneas, el visor, el rollo y la estela.
 
-Genera:
-  edl.json        reconstrucción con los tiempos EXACTOS del original (13 tramos, 404 cuadros = 33.7 s a 12 fps)
-  edl_ailab.json  misma estructura en versión AI Lab School (Montserrat ExtraBold + serif cursiva, naranja #ff7a1a, CTA)
-Uso:  python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 90 prueba.png
-      python3 build_edl.py --formato 16:9   -> edl_169.json y edl_ailab_169.json (1920x1080)
-      python3 build_edl.py --formato 9:16   -> edl_916.json y edl_ailab_916.json (1080x1920, recompuesto: ver VERTICAL)
-      (sin argumento o --formato nativo: el 1348x1080 del original)
-Todo el material se dibuja por código (kit/fx/vo_objetos_tipo.py): no hay carpeta src/. Textos propios en español.
-Cada tramo anota entre paréntesis los cuadros del original que reproduce (cuadro = segundo × 12).
+  python3 ../../kit/material.py .          # una vez: saca las fotos de los clips de Mixkit
+  python3 build_edl.py                     # edl.json (1348x1080, el tamaño del reel) y edl_ailab.json
+  python3 build_edl.py --formato 16:9      # edl_169.json y edl_ailab_169.json
+  python3 build_edl.py --formato 9:16      # edl_916.json y edl_ailab_916.json (recompuesto: ver «v()»)
+Los objetos (celular, rollo, cámara) se dibujan por código en kit/fx/vo_objetos_tipo.py.
 """
-import json, os, sys, copy
+import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "nativo"
@@ -18,126 +15,62 @@ TAM = {"nativo": (1348, 1080, ""), "16:9": (1920, 1080, "_169"), "9:16": (1080, 
 if FORMATO not in TAM:
     raise SystemExit("--formato nativo | 16:9 | 9:16")
 W, H, SUF = TAM[FORMATO]
-FPS = 12
-
-# 9:16: el plugin mide todo contra el ANCHO (unidad U = ancho / 1.248) y centra la composición en el área segura.
-# Aquí se aprovecha el alto: "u" agranda la unidad del plano (objeto y texto juntos) y algunos bloques se recolocan.
-# Clave = número de plano (0-12). "textos" = cambios por bloque, en orden.
-VERTICAL = {
-    0: {"u": 1.3}, 1: {"u": 1.45}, 2: {"u": 1.5},
-    4: {"u": 1.3, "desliza": [21, 24, .5, .72]},
-    5: {"lado": .5},
-    6: {"u": 1.35}, 7: {"u": 1.1},
-    8: {"u": 1.7}, 9: {"u": 1.6, "textos": [{"x": .16}]},
-    10: {"u": 1.2}, 11: {"u": 1.25},
-    12: {"u": 1.6, "textos": [{"y": .37}]},
-}
-NEGRO = "#101010"
+V = FORMATO == "9:16"
+N54 = FORMATO == "nativo"
+v = lambda h_, v_: v_ if V else h_          # valor apaisado / valor vertical
+NEGRO, SANS, ITAL = "#101010", "intertight:%d", "intertight-italic:700"
+F = lambda n, x=.5, y=.5, zoom=1.0: {"src": f"src/{n}.jpg", "x": x, "y": y, "zoom": zoom}
+ABUELOS, PAREJA, GATO, PERRO = F("abuelos", .42, .45), F("pareja", .52, .5), F("gato"), F("perro", .45)
+ATARDECER, ALBERCA, VELA = F("atardecer", .5, .55), F("alberca", .5, .42), F("vela")
 
 def plano(scene, dur, **kw):
-    s = {"scene": scene, "dur": dur, "look": "none", "clean": True, "post": [{"type": "vo_acabado"}]}
-    s.update(kw)
-    return s
+    return dict({"scene": scene, "dur": dur, "look": "none", "clean": True, "post": [{"type": "vo_acabado"}]}, **kw)
 
-def construir(m):
-    """m = estilo: fuentes, acento y textos."""
-    S, I, A = m["sans"], m["ital"], m["acento"]
-    def T(text, size, x, y, peso=None, **kw):
-        t = {"text": text, "size": size, "x": x, "y": y, "font": S(peso) if callable(S) else S, "ifont": I, "tracking": m["tracking"]}
-        t.update(kw)
-        return t
-    blanco = {"color": "#ffffff"}
+def T(text, size, x, y, peso=500, **kw):
+    return dict({"text": text, "size": size, "x": x, "y": y, "font": SANS % peso, "ifont": ITAL, "tracking": -.06}, **kw)
+
+def construir(acento, cierre, ev_cierre, u_cierre):
+    b = {"color": "#ffffff"}
     shots = [
-        # 1 (ref 8-35) celular que gira, texto gris detrás, anillo, empuje al botón
-        plano("vo_celular", 28, acento=A, textos=[T(m["t1"], .28, .10, .055, 700, color="#a9a9a9", leading=.93, capa="detras", ev=m["ev1"])]),
-        # 2 (ref 36-51) luz de color que barre desde el punto, una receta por cuadro
-        plano("vo_luz", 16, **({"paleta": m["paleta"]} if m.get("paleta") else {})),
-        # 3 (ref 52-65) contador con resplandor + pelota
-        plano("vo_contador", 14, font=S(500), **m.get("contador", {})),
-        # 4 (ref 66-85) titular negro enorme en minúsculas + objeto pequeño que se acomoda abajo a la derecha
-        plano("vo_titular", 20, bg="#f0f0f0",
-              obj={"tipo": "foco", "h": .2, "acento": m.get("foco", "#f2c230"),
-                   "path": [[0, .57, .52, -50], [1, .67, .55, -30], [2, .77, .58, -15], [3, .86, .61, -6], [4, .88, .66, 0], [6, .82, .775, 0]]},
-              textos=[T(m["t4"], .215, .085, .085, 900, leading=.82, tracking=m["tracking"] - .01, ev=[1, 2, 3, 4, 5, 6])]),
-        # 5 (ref 86-129 + 130-153) rollo que cae, texto a máquina, «+0.25», pausa gigante
-        plano("vo_rollo", 68, pausa=44, acento=m.get("rollo", "#e9e032"), etiqueta="IA  12 EXP",
-              maquina={"start": 12, "text": m["t5"], "size": .034, "font": S(500)},
-              mas={"ev": [23, 34], "text": m["mas"], "color": m["mas_color"]}),
-        # 6 (ref 173-199) fotos impresas que caen sobre la mesa + corte al plano inclinado
-        plano("vo_mesa", 27, corte=11,
-              pie=T(m["t6"], .062, 0, 0, 500, leading=.9, ev=[0, 0, 4, 7], enter="none")),
-        # 7 (ref 200-247) cámara instantánea: gira, imprime, flash, desenfoque + texto con brillo
-        plano("vo_camara", 48, acento=m.get("boton", "#c0392b"),
-              textos=[T(m["t7"], .075, .5, .42, 500, anchor="c", leading=.95, ev=[28, 30, 32, 34], out=[44, 45, 46, 99], ital_at=37,
-                        glow={"r": .03, "a": .9, "decay": 8, "start": 28, "min": .4}, **blanco)]),
-        # 8 (ref 248-270) la misma cámara simplificada sobre claro + texto arriba a la izquierda con una palabra en cursiva
-        plano("vo_titular", 23, bg={"grad": ["#ededed", "#e4e4e4", "#ededed"]}, piso=.53,
-              obj={"tipo": "camara", "h": .6, "plana_desde": 2, "path": [[0, .69, .6, 0], [1, .71, .63, 0], [2, .73, .7, 0]],
-                   "flash": [[0, 0], [2, 0], [3, .9], [9, .9], [10, 0]]},
-              textos=[T(m["t8"], .16, .04, .04, 500, leading=1.0, ev=[2, 4, 5, 6, 7], ital_at=10)]),
-        # 9 (ref 271-291) cortina a negro + texto blanco chico centrado con resplandor que se apaga
-        plano("vo_titular", 21, bg=NEGRO, tin={"type": "vo_cortina", "frames": 2},
-              textos=[T(m["t9"], .058, .5, .435, 400, anchor="c", leading=.9, ev=[1, 2, 3, 5, 7], out=[19, 21, 21, 21, 21],
-                        glow={"r": .085, "a": 1.5, "decay": 9, "start": 1}, **blanco)]),
-        # 10 (ref 313-335) negro, asterisco + texto pequeño arriba a la derecha (entra de gris a blanco)
-        plano("vo_titular", 23, bg=NEGRO,
-              textos=[T(m["t10"], .066, .585, .2, 400, leading=.92, ev=m["ev10"], enter="fade", aster=True, **blanco)]),
-        # 11 (ref 336-375) pila de fotos que se duplica en diagonal + texto mono alineado a la derecha
-        plano("vo_estela", 40,
-              textos=[{"text": m["t11"], "size": .052, "x": .325, "y": 0, "sigue": True, "dy": .085, "anchor": "r", "font": "vt323", "tracking": 0,
-                       "leading": .62, "space": .42, "color": "#e6e6e6", "enter": "none", "ev": m["ev11"]}]),
-        # 12 (ref 393-444) brazo en nube de puntos, celular que estalla, texto chico arriba y grande abajo
-        plano("vo_brazo", 52, dim=[49, 4, .35],
-              textos=[T(m["t12a"], .05, .05, .06, 400, leading=.9, tracking=m["tracking"] - .02, ev=m["ev12a"], enter="none", **blanco),
-                      T(m["t12b"], .115, .946, .735, 400, anchor="r", leading=.9, ev=[19, 20, 21, 23, 24], **blanco)]),
-        # 13 (ref 446-469) cierre: dos líneas blancas centradas con cursivas, resplandor al entrar, fundido
-        plano("vo_titular", 24, bg=NEGRO, dim=[17, 8, .3],
-              textos=[T(m["t13"], .062, .5, .44, 400, anchor="c", leading=.97, ev=m["ev13"],
-                        glow={"r": .05, "a": .9, "decay": 6, "start": 0}, **blanco)]),
+        # 1 (0-35) abre la mesa: un cajón de fotos; corte al plano inclinado sobre el pie
+        plano("vo_mesa", 36, lado=v(.46, .56), corte=v(23, 25),
+              fotos=[{"f": 0, "x": .5, "y": v(.47, .44), "rz": -3, "foto": ABUELOS}, {"f": 2, "x": v(.2, .12), "y": v(.34, .22), "rz": 11, "foto": PERRO, "tono": "bn"},
+                     {"f": 4, "x": v(.82, .9), "y": v(.22, .19), "rz": -13, "foto": PAREJA}, {"f": 6, "x": v(.83, .88), "y": v(.86, .72), "rz": -8, "foto": ATARDECER},
+                     {"f": 8, "x": v(.17, .1), "y": v(.92, .74), "rz": 7, "foto": VELA, "tono": "bn"}, {"f": 10, "x": .5, "y": v(1.12, .93), "rz": 4, "foto": GATO}],
+              pie=T("Aquí falta\nalguien.", v(.07, .08), 0, 0, 500, leading=.88, ev=[11, 13, 15], enter="none")),
+        # 2 (36-59) titular negro + la instantánea que nunca se reveló
+        plano("vo_titular", 24, u=v(1, 1.12), bg="#f0f0f0",
+              obj={"tipo": "foto", "foto": "vacia", "h": .27 if N54 else v(.34, .42), "path": [[0, .5, .5, -40], [1, .6, .56, -26], [2, .72, .62, -14], [3, .82, .7, -4], [4, v(.835, .74), v(.75, .94), 9], [6, v(.83, .72), v(.735, .93), 6]]},
+              textos=[T("quien\ntomó todas\nlas demás.", v(.2, .185), v(.075, .08), v(.085, -.12), 900, leading=.84, tracking=-.07, ev=[1, 3, 5, 7, 8])]),
+        # 3 (60-93) la cámara, sola, sobre negro
+        plano("vo_camara", 34, u=v(1, 1.35), acento="#b5452f", foto=PAREJA, flash=[13, 3], blur=16,
+              textos=[T("Siempre estaba\n*de* *este* *lado.*", .08, .5, .42, 500, anchor="c", leading=.95, ev=[18, 20, 22, 23, 24], out=[32, 32, 33, 33, 33], ital_at=27,
+                        glow={"r": .03, "a": .9, "decay": 8, "start": 18, "min": .4}, **b)]),
+        # 4 (94-135) el rollo: midió, contuvo el aire… y la pausa es ese aire
+        plano("vo_rollo", 42, u=v(1, 1.3), pausa=31, pausa_limpia=True, acento="#d9cf3c", etiqueta="24 EXP", desliza=[13, 16, .5, v(.79, .72)],
+              fotos=[ABUELOS, PERRO, GATO, PAREJA, VELA, ATARDECER],
+              textos=[T("Contaba tres\ny aguantaba\nel aire.", v(.112, .098), v(.055, .09), v(.33, 1.045), 700, leading=.9, ev=[14, 16, 19, 21, 24, 25])]),
+        # 5 (136-147) cuántas
+        plano("vo_contador", 12, u=v(1, 1.5), font=SANS % 500, simbolos=["1", "3", "9", "24", "57", "96", "140", "188", "231", "264", "264", "264"], cifra="", pelota=None),
+        # 6 (148-175) una tras otra, y en ninguna
+        plano("vo_estela", 28, u=v(1, 1.25), ev=[0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20], fotos=[PAREJA, PERRO, ATARDECER, ABUELOS, GATO, VELA],
+              textos=[{"text": "fotos\nde todos\ny ninguna\nsuya", "size": .066, "x": .325, "y": 0, "sigue": True, "dy": .06, "anchor": "r", "font": "vt323", "tracking": 0,
+                       "leading": .66, "space": .42, "color": "#e6e6e6", "enter": "none", "ev": [2, 5, 7, 11, 13, 17]}]),
+        # 7 (176-202) el celular cambia de manos; empuje al botón
+        plano("vo_celular", 27, u=v(1, 1.12), acento=acento, foto=ALBERCA, tap=16, push=20,
+              textos=[T("Pásame\nla\ncámara", .28, v(.10, .055), .055, 700, color="#b4b4b4", leading=.93, capa="detras", ev=[7, 10, 12])]),
+        # 8 (203-210) destello de color desde el punto
+        plano("vo_luz", 8, u=v(1, 1.45)),
+        # 9 (211-240) cierre: la instantánea vacía por fin se revela
+        plano("vo_titular", 30, u=u_cierre, bg=NEGRO, dim=[25, 5, .2],
+              obj={"tipo": "foto", "foto": ALBERCA, "h": .4, "revela": [2, 9], "path": [[0, .5, .38, -9], [1, .5, .4, -5], [2, .5, .4, -4]]},
+              textos=[T(cierre, .085, .5, .75, 400, anchor="c", leading=1.0, ev=ev_cierre, glow={"r": .05, "a": .9, "decay": 6, "start": 0}, **b)]),
     ]
-    if FORMATO == "9:16":
-        for n, cambios in VERTICAL.items():
-            for k_, v in dict(cambios, **m.get("vertical", {}).get(n, {})).items():
-                if k_ == "textos":
-                    for t, c in zip(shots[n]["textos"], v):
-                        t.update(c)
-                else:
-                    shots[n][k_] = v
-        shots[7]["obj"]["path"] = [[0, .52, .6, 0], [1, .54, .63, 0], [2, .55, .7, 0]]   # la cámara clara cabe entera
-    return {"w": W, "h": H, "fps": FPS, "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1}, "shots": shots}
-
-REF = {  # tipografía del original: grotesca apretada (Inter Tight, OFL) con cursiva de la MISMA familia
-    "sans": lambda w: f"intertight:{w or 800}", "ital": "intertight-italic:700", "tracking": -0.06, "acento": "#e9f01a",
-    "t1": "Hoy ya\nusaste\nla IA", "ev1": [8, 11, 13, 18, 18],
-    "t4": "casi nunca\nlo piensas\ndos veces.",
-    "t5": "Imagina que\ncada prompt\ncostara\nalgo", "mas": "+$0.25", "mas_color": "#2f7d32",
-    "t6": "Cada respuesta\nvaldría más.",
-    "t7": "La estética\nimporta, *obvio.*",
-    "t8": "También pone\nun *límite* sano.",
-    "t9": "Ahí nadie\ndispara por disparar",
-    "t10": "con la IA\nes instantáneo.", "ev10": [5, 5, 6, 13, 17],
-    "t11": "Algo\npasa y ya\nlo pediste", "ev11": [2, 5, 5, 11, 14, 17],
-    "t12a": "Dejaríamos de pedirle\ntodo a la máquina\ncada vez que algo\npasa", "ev12a": [0, 0, 4, 10, 10, 14, 17, 22, 22, 25, 25, 29],
-    "t12b": "Mejor piensa\ntú primero",
-    "t13": "No dejes de *usar* *la* *IA,* claro.\nSolo úsala con más *intención.*", "ev13": [0, 1, 1, 2, 3, 3, 4, 5, 6, 7, 8, 9],
-}
-
-AILAB = dict(REF)
-AILAB.update({  # Versión AI Lab School: Montserrat ExtraBold apretada + serif cursiva, naranja en luces y contadores, CTA al cierre
-    "sans": lambda w: "montserrat:ExtraBold" if (w or 800) >= 600 else "montserrat:SemiBold", "ital": "instrument-italic", "tracking": -0.07,
-    "vertical": {0: {"u": 1.08}, 7: {"u": 1.0}},      # Montserrat es más ancha: en 9:16 estos dos planos crecen menos
-    "acento": "#ff7a1a", "paleta": ["#ff7a1a", "#ffb060", "#ffffff", "#ff4d00"], "foco": "#ff7a1a", "rollo": "#ff7a1a", "boton": "#ff7a1a",
-    "contador": {"pelota": {"start": 9, "color": "#ff7a1a", "path": [[0, -.02, .80], [1, .03, .75], [2, .10, .69], [3, .2, .61], [4, .33, .58]]},
-                 "simbolos": ["+", "+", "+", "×", "×", "÷", "÷", "−", "−", "+", "$", "$", "$", "$"]},
-    "mas_color": "#ff7a1a",
-    "t13": "Comenta *INTENCIÓN* y te mando la guía.\nSíguenos: *AI* *Lab* *School.*", "ev13": [0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 8, 9],
-})
-
-if FORMATO == "9:16":      # el cierre de dos líneas largas se parte en cuatro (mismas palabras, mismos tiempos)
-    REF["t13"] = "No dejes de *usar*\n*la* *IA,* claro.\nSolo úsala con\nmás *intención.*"
-    AILAB["t13"] = "Comenta *INTENCIÓN*\ny te mando la guía.\nSíguenos:\n*AI* *Lab* *School.*"
+    return {"w": W, "h": H, "fps": 12, "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1}, "shots": shots}
 
 if __name__ == "__main__":
-    for name, m in (("edl%s.json" % SUF, REF), ("edl_ailab%s.json" % SUF, AILAB)):
-        json.dump(construir(m), open(os.path.join(HERE, name), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("listo: edl%s.json, edl_ailab%s.json" % (SUF, SUF))
+    edl = construir("#e9f01a", "Hoy sales *tú.*", [6, 8, 13], v(1.1, 1.5))
+    ai = construir("#e07a2a", "Comenta *FOTOS*\ny te mando la guía.", [1, 3, 7, 8, 9, 10, 11], v(1.0, 1.3))
+    for name, m in (("edl%s.json" % SUF, edl), ("edl_ailab%s.json" % SUF, ai)):
+        json.dump(m, open(os.path.join(HERE, name), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("listo: edl%s.json, edl_ailab%s.json ·" % (SUF, SUF), sum(s["dur"] for s in edl["shots"]), "cuadros")

@@ -3,168 +3,475 @@
  "h": 1080,
  "fps": 30,
  "finish": {
-  "vignette": 0,
-  "grain": 0,
-  "bloom": 0,
-  "soft": 0,
+  "vignette": 0.3,
+  "grain": 0.03,
+  "bloom": 0.1,
+  "soft": 0.15,
   "ca": 0,
   "cap": 1.0
  },
+ "caption_style": {
+  "size": 0.05,
+  "weight": "Inter-Medium",
+  "color": "#f3ece1",
+  "tracking": -0.025,
+  "shadow": 0,
+  "x": 0.5,
+  "y": 0.84,
+  "max_w": 0.8
+ },
  "shots": [
   {
-   "scene": "is_recorrido",
-   "dur": 174,
-   "titulo": "Estudio de anuncios",
-   "encabezado": "Nuevo anuncio",
-   "archivo": "cabaña_río.jpg",
-   "imagen": "src/rio_rapido_pinos.mp4",
-   "campo": "un anuncio para mi cabaña junto al río, con reserva por mensaje",
-   "resultado": "Listo: 3 versiones para elegir",
-   "versiones": [
-    "Duerme junto al río",
-    "Quedan 2 fines de semana",
-    "Aquí no hay señal"
-   ],
-   "clean": true
-  },
-  {
-   "scene": "is_control",
-   "dur": 108,
-   "src": "src/canon_aereo_desert_view.mp4",
-   "in": 0.4,
-   "tin": {
-    "type": "is_scroll",
-    "frames": 9
+   "src": "src/cafe_abre.mp4",
+   "in": 1.0,
+   "dur": 60,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#080605"
+     ],
+     [
+      0.45,
+      "#4a3a2f"
+     ],
+     [
+      1,
+      "#f0e2cf"
+     ]
+    ],
+    "mix": 0.38
    },
-   "clean": true
-  },
-  {
-   "scene": "is_editor",
-   "dur": 144,
-   "src": "src/rio_rapido_pinos.mp4",
-   "textos": [
-    "AGUA",
-    "FRÍA",
-    "TODO",
-    "EL",
-    "AÑO"
-   ],
-   "tin": {
-    "type": "is_latigo",
-    "frames": 9
-   },
-   "pasos": [
-    {
-     "pista": "Video",
-     "aviso": "Pon tu clip"
-    },
-    {
-     "pista": "Voz",
-     "aviso": "Graba la voz"
-    },
-    {
-     "pista": "Texto",
-     "aviso": "Una palabra por golpe"
-    },
-    {
-     "pista": "Música",
-     "aviso": "Baja la música"
-    }
-   ],
-   "clean": true
-  },
-  {
-   "scene": "is_curva",
-   "dur": 84,
-   "src": "src/acantilado_excursionistas.mp4",
-   "tin": {
-    "type": "is_zoom",
-    "frames": 9
-   },
-   "clean": true
-  },
-  {
-   "scene": "is_mascara",
-   "dur": 96,
-   "src": "src/nubes_atardecer.mp4",
-   "in": 1.6,
-   "clean": true
-  },
-  {
-   "scene": "is_ventanas",
-   "dur": 90,
-   "clic": 12,
-   "tin": {
-    "type": "is_clic",
-    "frames": 7
-   },
-   "clean": true
-  },
-  {
-   "scene": "is_diagrama",
-   "dur": 96,
-   "titulo": "cómo responde",
-   "cajas": [
-    "Pregunta",
-    "Busca",
-    "Compara",
-    "Responde"
-   ],
-   "clean": true
-  },
-  {
-   "scene": "is_trama",
-   "dur": 75,
-   "capturas": [
-    "src/sitios/00.jpg",
-    "src/sitios/02.jpg",
-    "src/sitios/04.jpg",
-    "src/sitios/06.jpg",
-    "src/sitios/09.jpg"
-   ],
-   "cada": 15,
-   "palabras": [
-    "MIRA",
-    "ESTO",
-    "SE",
-    "HIZO",
-    "SOLO"
-   ],
-   "clean": true
+   "cam": {
+    "s": [
+     1.02,
+     1.07
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
   },
   {
    "scene": "is_entrar",
    "dur": 72,
-   "src": "src/canon_aereo_desert_view.mp4",
-   "in": 1.0,
-   "clean": true
+   "clean": true,
+   "src": "src/cafe_filtro.mp4",
+   "in": 0.4,
+   "dispositivo": "laptop",
+   "ancho": 0.5,
+   "enciende": 20,
+   "fondo": "#17110e",
+   "metal": "#7d7168"
   },
   {
-   "scene": "is_tutorial",
+   "scene": "is_recorrido",
    "dur": 144,
-   "src": "src/nubes_atardecer.mp4",
-   "proceso": "src/rio_rapido_pinos.mp4",
-   "pregunta": "¿Cómo se graba esto?",
-   "pregunta_cuadros": 48,
-   "pasos": [
-    "Cámara fija",
-    "Hora dorada",
-    "Una sola toma"
+   "clean": true,
+   "tema": "claro",
+   "fondo": "#d9d1c5",
+   "panel": "#faf7f1",
+   "borde": "#ddd4c7",
+   "tinta": "#241a14",
+   "tenue": "#7f7267",
+   "acento": "#c8743c",
+   "titulo": "Ronda",
+   "encabezado": "Anuncio de hoy",
+   "menu": [
+    "Inicio",
+    "Anuncios",
+    "Fotos",
+    "Horario"
    ],
-   "clean": true
+   "archivo": "barra_640am.mp4",
+   "imagen": "src/cafe_latte.mp4",
+   "in": 4.2,
+   "campo": "el primer café del día, sin prisa",
+   "pista_campo": "¿Qué quieres contar hoy?",
+   "boton": "Hacer anuncio",
+   "resultado": "Listo. Elige uno.",
+   "accion": "Usar este",
+   "versiones": [
+    "Hoy, sin prisa",
+    "Ya huele a café",
+    "Abrimos a las 7"
+   ],
+   "tin": {
+    "type": "is_zoom",
+    "frames": 9
+   }
   },
   {
-   "scene": "is_led",
-   "dur": 66,
-   "palabras": [
-    "ESTO",
-    "ES",
-    "TODO"
+   "src": "src/cafe_maquina.mp4",
+   "in": 3.0,
+   "dur": 36,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#080605"
+     ],
+     [
+      0.45,
+      "#4a3a2f"
+     ],
+     [
+      1,
+      "#f0e2cf"
+     ]
+    ],
+    "mix": 0.38
+   },
+   "cam": {
+    "s": [
+     1.03,
+     1.08
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "scene": "is_control",
+   "dur": 84,
+   "clean": true,
+   "tema": "oscuro",
+   "fondo": "#120e0c",
+   "panel": "#1f1916",
+   "borde": "#382e28",
+   "tinta": "#f3ece1",
+   "tenue": "#9c8d80",
+   "acento": "#c8743c",
+   "src": "src/cafe_latte.mp4",
+   "in": 1.0,
+   "titulo": "Luz",
+   "controles": [
+    {
+     "nombre": "Calidez",
+     "clave": "calidez",
+     "de": 0,
+     "a": 0.3
+    },
+    {
+     "nombre": "Contraste",
+     "clave": "contraste",
+     "de": 1,
+     "a": 1.16
+    },
+    {
+     "nombre": "Color",
+     "clave": "sat",
+     "de": 1,
+     "a": 0.86
+    }
    ],
-   "cada": 18,
-   "clean": true
+   "tin": {
+    "type": "is_scroll",
+    "frames": 9
+   }
+  },
+  {
+   "scene": "is_editor",
+   "dur": 87,
+   "clean": true,
+   "tema": "oscuro",
+   "fondo": "#120e0c",
+   "panel": "#1f1916",
+   "borde": "#382e28",
+   "tinta": "#f3ece1",
+   "tenue": "#9c8d80",
+   "acento": "#c8743c",
+   "mano": false,
+   "colores_pistas": {
+    "texto": "#e3c59a",
+    "voz": "#8f9c87"
+   },
+   "src": "src/cafe_taza.mp4",
+   "in": 0.5,
+   "textos": [
+    "Hoy",
+    "sin",
+    "prisa"
+   ],
+   "pasos": [
+    {
+     "pista": "Video",
+     "aviso": "La toma"
+    },
+    {
+     "pista": "Texto",
+     "aviso": "Tres palabras"
+    },
+    {
+     "pista": "Voz",
+     "aviso": "Tu voz"
+    }
+   ],
+   "tin": {
+    "type": "is_latigo",
+    "frames": 8
+   }
+  },
+  {
+   "scene": "is_entrar",
+   "dur": 60,
+   "clean": true,
+   "src": "src/cafe_taza.mp4",
+   "in": 1.2,
+   "dispositivo": "celular",
+   "enciende": 12,
+   "fondo": "#17110e",
+   "metal": "#6f655d"
+  },
+  {
+   "src": "src/cafe_taza.mp4",
+   "in": 3.4,
+   "dur": 48,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#080605"
+     ],
+     [
+      0.45,
+      "#4a3a2f"
+     ],
+     [
+      1,
+      "#f0e2cf"
+     ]
+    ],
+    "mix": 0.38
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "title",
+     "weight": "fonts/InstrumentSerif-Regular.ttf",
+     "shadow": 0,
+     "fade_in": 10,
+     "scale": [
+      1.0,
+      1.02
+     ],
+     "start": 4,
+     "color": "#f3ece1",
+     "tracking": -0.01,
+     "dur": 44,
+     "text": "Hoy, sin prisa.",
+     "size": 0.125,
+     "y": 0.79,
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "src": "src/cafe_abre.mp4",
+   "in": 3.0,
+   "dur": 72,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#080605"
+     ],
+     [
+      0.45,
+      "#4a3a2f"
+     ],
+     [
+      1,
+      "#f0e2cf"
+     ]
+    ],
+    "mix": 0.38
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.16
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "title",
+     "weight": "fonts/InstrumentSerif-Regular.ttf",
+     "shadow": 0,
+     "fade_in": 10,
+     "scale": [
+      1.0,
+      1.02
+     ],
+     "start": 4,
+     "color": "#f3ece1",
+     "tracking": -0.01,
+     "dur": 68,
+     "text": "Ronda",
+     "size": 0.13,
+     "y": 0.45,
+     "x": 0.5
+    }
+   ]
   }
  ],
- "captions": [],
+ "captions": [
+  {
+   "f": 6,
+   "w": "Faltan",
+   "new": true,
+   "y": 0.66
+  },
+  {
+   "f": 11,
+   "w": "veinte",
+   "new": false
+  },
+  {
+   "f": 16,
+   "w": "minutos",
+   "new": false
+  },
+  {
+   "f": 30,
+   "w": "para",
+   "new": true,
+   "y": 0.66
+  },
+  {
+   "f": 35,
+   "w": "abrir.",
+   "new": false
+  },
+  {
+   "f": 58,
+   "clear": true
+  },
+  {
+   "f": 66,
+   "w": "Y",
+   "new": true
+  },
+  {
+   "f": 71,
+   "w": "el",
+   "new": false
+  },
+  {
+   "f": 76,
+   "w": "anuncio",
+   "new": false
+  },
+  {
+   "f": 81,
+   "w": "de",
+   "new": false
+  },
+  {
+   "f": 86,
+   "w": "hoy",
+   "new": false
+  },
+  {
+   "f": 100,
+   "w": "no",
+   "new": true
+  },
+  {
+   "f": 105,
+   "w": "existe.",
+   "new": false
+  },
+  {
+   "f": 130,
+   "clear": true
+  },
+  {
+   "f": 278,
+   "w": "Mientras",
+   "new": true
+  },
+  {
+   "f": 283,
+   "w": "calienta",
+   "new": false
+  },
+  {
+   "f": 297,
+   "w": "la",
+   "new": true
+  },
+  {
+   "f": 302,
+   "w": "máquina…",
+   "new": false
+  },
+  {
+   "f": 311,
+   "clear": true
+  },
+  {
+   "f": 603,
+   "w": "El",
+   "new": true,
+   "y": 0.66
+  },
+  {
+   "f": 608,
+   "w": "anuncio",
+   "new": false
+  },
+  {
+   "f": 613,
+   "w": "sale",
+   "new": false
+  },
+  {
+   "f": 618,
+   "w": "antes",
+   "new": false
+  },
+  {
+   "f": 632,
+   "w": "que",
+   "new": true,
+   "y": 0.66
+  },
+  {
+   "f": 637,
+   "w": "el",
+   "new": false
+  },
+  {
+   "f": 642,
+   "w": "primer",
+   "new": false
+  },
+  {
+   "f": 647,
+   "w": "café.",
+   "new": false
+  },
+  {
+   "f": 662,
+   "clear": true
+  }
+ ],
  "gfx": []
 }

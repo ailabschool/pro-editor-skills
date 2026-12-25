@@ -1,0 +1,417 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.2,
+  "grain": 0.04,
+  "bloom": 0.14,
+  "soft": 0.18,
+  "ca": 0.0008,
+  "cap": 0.985,
+  "contrast": 1.18,
+  "pivot": 18
+ },
+ "shots": [
+  {
+   "src": "src/balon.mp4",
+   "dur": 60,
+   "in": 0.4,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.07901250000000007,
+     0.07901250000000007
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "hd_tono",
+     "pre": true,
+     "verde": 0.52,
+     "luz_verde": 0.74,
+     "azul": 0.7,
+     "luz": 0.5
+    }
+   ],
+   "gfx": [
+    {
+     "type": "hd_diagrama",
+     "start": 0,
+     "x": 0.5,
+     "y": 0.59,
+     "radio": 0.41,
+     "figuras": [
+      "circulo",
+      "ejes",
+      "triangulo",
+      "angulo",
+      "espiral",
+      "formula"
+     ],
+     "formulas": [
+      "Ø = 22 cm",
+      "p = 0.8 bar",
+      "m = 430 g"
+     ],
+     "cada": 5
+    }
+   ]
+  },
+  {
+   "src": "src/carrera.mp4",
+   "dur": 40,
+   "in": 1.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.06321000000000006,
+     0.06321000000000006
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "hd_tono",
+     "pre": true,
+     "verde": 0.52,
+     "luz_verde": 0.74,
+     "azul": 0.7
+    }
+   ],
+   "gfx": [
+    {
+     "type": "hd_vigilancia",
+     "start": 0,
+     "auto": 5,
+     "separa": 0.2,
+     "sigue": true,
+     "caja": 0.085
+    }
+   ],
+   "speed": 0.45
+  },
+  {
+   "src": "src/red.mp4",
+   "dur": 48,
+   "in": 0.9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.7427174999999999,
+     -0.7427174999999999
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "hd_umbral",
+     "pre": true,
+     "trama": "lineas"
+    }
+   ],
+   "gfx": [
+    {
+     "type": "hd_neon",
+     "start": 0,
+     "forma": "marco",
+     "x": 0.5,
+     "y": 0.5,
+     "ancho": 0.66,
+     "alto": 1.3
+    },
+    {
+     "type": "hd_neon",
+     "start": 14,
+     "forma": "flecha",
+     "x": 0.3,
+     "y": 0.2,
+     "ancho": 0.4,
+     "alto": 0.22
+    }
+   ],
+   "speed": 0.3
+  },
+  {
+   "src": "src/cara.mp4",
+   "dur": 48,
+   "in": 0.1,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.9,
+     1.95
+    ],
+    "x": [
+     0.1501237500000001,
+     0.15407437500000012
+    ],
+    "y": [
+     0.45,
+     0.45
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "hd_umbral",
+     "pre": true,
+     "trama": "puntos"
+    }
+   ],
+   "gfx": [
+    {
+     "type": "hd_neon",
+     "start": 0,
+     "forma": "flecha",
+     "x": 0.5,
+     "y": 0.8,
+     "ancho": 0.5,
+     "alto": 0.22,
+     "espejo": true
+    }
+   ],
+   "speed": 0.3
+  },
+  {
+   "src": "src/balon.mp4",
+   "dur": 48,
+   "in": 1.0,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.07901250000000007,
+     0.07901250000000007
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "hd_umbral",
+     "pre": true,
+     "trama": "grano"
+    }
+   ],
+   "gfx": [
+    {
+     "type": "hd_neon",
+     "start": 0,
+     "forma": "corona",
+     "x": 0.5,
+     "y": 0.235,
+     "ancho": 0.4,
+     "alto": 0.2
+    },
+    {
+     "type": "hd_neon",
+     "start": 14,
+     "forma": "subrayado",
+     "x": 0.5,
+     "y": 0.8,
+     "ancho": 0.8
+    }
+   ]
+  },
+  {
+   "src": "src/camina.mp4",
+   "dur": 54,
+   "in": 0.1,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040506"
+     ],
+     [
+      0.28,
+      "#1a2226"
+     ],
+     [
+      0.62,
+      "#8b8c80"
+     ],
+     [
+      1,
+      "#f4eddc"
+     ]
+    ],
+    "mix": 0.3,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.94815,
+     -0.94815
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "hd_tono",
+     "pre": true,
+     "verde": 0.52,
+     "luz_verde": 0.74,
+     "azul": 0.7
+    }
+   ],
+   "gfx": [
+    {
+     "type": "hd_cintillo",
+     "start": 0,
+     "texto": "«Me quedé porque creí que iba al centro».",
+     "seccion": "Lo que no dijo nadie",
+     "y": 0.64
+    }
+   ],
+   "speed": 0.8
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}

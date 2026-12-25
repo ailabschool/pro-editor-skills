@@ -1,0 +1,22 @@
+{
+ "idea": "Un solo mar que no se detiene mientras cambian los colores: la música va arriba y cada color entra con un obturador, no con un golpe.",
+ "dur": 9.833,
+ "musica": {
+  "titulo": "Mountains", "autor": "Andrew Ev", "url": "https://assets.mixkit.co/music/187/187.mp3",
+  "tramos": [
+   {"de": 0, "a": 9.833, "ini": 195.84, "vel": 0.988, "vol": 0, "sale": 0.6, "que": "un solo tramo"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/1195/1195.wav", "vol": -11, "pico": 8.0, "antes": 0.04, "cola": 9.6, "sale": 1.0, "que": "el mar"},
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "el mar no tiene color"},
+  {"s": 1.52, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pan": -0.3, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "tinta"},
+  {"s": 2.64, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -9, "pan": 0.3, "pico": 0.17, "antes": 0.03, "cola": 0.2, "que": "cobre"},
+  {"s": 3.77, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pan": -0.2, "vel": 0.97, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "petróleo"},
+  {"s": 4.85, "url": "https://assets.mixkit.co/active_storage/sfx/1202/1202.wav", "vol": -9, "pan": 0.2, "antes": 0.15, "cola": 0.9, "que": "mediodía"},
+  {"s": 5.9, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -9, "pan": -0.3, "vel": 0.95, "pico": 0.17, "antes": 0.03, "cola": 0.2, "que": "tormenta"},
+  {"s": 6.44, "url": "https://assets.mixkit.co/active_storage/sfx/2407/2407.wav", "vol": -13, "pan": 0.3, "pico": 4.0, "antes": 0.1, "cola": 0.6, "sale": 0.2, "que": "verde"},
+  {"s": 8.35, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -1, "pico": 0.17, "antes": 0.1, "cola": 1.1, "baja": 2, "que": "la luz"}
+ ],
+ "sale": 0.6
+}

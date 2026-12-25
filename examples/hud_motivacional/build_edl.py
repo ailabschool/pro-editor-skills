@@ -17,8 +17,10 @@ def toma(src, dur, ini=0.0, s=(1.0, 1.05), x=0, y=0, **k):
     """Plano filmado a cuadro completo con un empuje leve."""
     return dict({"src": f"src/{src}.mp4", "in": ini, "dur": dur, "look": LOOK, "cam": {"s": list(s), "x": x, "y": y, "ease": "out" if isinstance(x, list) else "linear"}}, **k)
 
-def pal(*ps):
-    return {"type": "hm_palabras", "start": 0, "dur": 400, "palabras": list(ps)}
+def pal(*ps, **k):
+    return dict({"type": "hm_palabras", "start": 0, "dur": 400, "palabras": list(ps)}, **k)
+
+BLANCO = {"color": "#ffffff"}                              # sobre piel, top rojo o silueta encendida el rojo no se lee: ahí la palabra va en blanco
 
 def pieza(v=False):
     F = lambda h, vv: vv if v else h
@@ -32,7 +34,7 @@ def pieza(v=False):
                           [19, 20, "negro"], [20, 21, "blanco"], [21, 24, "color", "#e63026"], [24, 27, "clip", {"src": "src/p_golpe2.mp4", "s": 1.0, "gain": 1.2}],
                           [27, 28, "blanco"], [29, 30, "negro"], [30, 33, "color", "#e63026"], [33, 36, "clip", {"src": "src/p_herida.mp4", "s": F(1.0, 1.1), "in": .2}]],
               "gfx": [pal(F({"t": "lo que la cámara", "x": .185, "y": .60, "size": .036, "fijo": True}, {"t": "lo que la cámara", "x": .5, "y": .655, "size": .026, "fijo": True}),
-                          F({"t": "no graba", "x": .835, "y": .60, "size": .036, "in": 12}, {"t": "no graba", "x": .5, "y": .705, "size": .026, "in": 12}))]})
+                          F({"t": "no graba", "x": .835, "y": .60, "size": .036, "in": 12}, {"t": "no graba", "x": .5, "y": .705, "size": .026, "in": 12}), **F({}, BLANCO))]})
     # 2 · ráfaga: manos, venda, herida, sudor. Cada corte es otra imagen
     S += [toma("p_venda", 10, .15, (1.0, 1.06), F(0, .1)), toma("p_guante", 6, .55, (1.05, 1.08)), toma("p_herida", 10, .25, (1.0, 1.05), F(0, .25)),
           toma("p_sudor", 7, F(.35, 0), (1.0, 1.03)), toma("p_golpe1", 5, .3, (1.05, 1.1)), dict(toma("p_golpe2", 5, .15, (1.02, 1.08)), accent=["white"]),
@@ -65,9 +67,9 @@ def pieza(v=False):
     lento = dict(fr_p, speed=.10, **{"in": .42})
     S.append({"scene": "hm_tunel", "dur": 68, "base": F(dict(fr, speed=.10, **{"in": .42}), None),
               "persona": F(dict(lento, matte="src/p_frente_mate.mp4", cover=True), dict(src="src/p_frente.mp4", matte="src/p_frente_mate.mp4", speed=.10, h=.60, x=.5, y=.70, **{"in": .42})), "persona_look": LOOK,
-              "tarjetas": [f"src/t_{k:02d}.jpg" for k in range(1, 15)], "destello": 1, "arranque": 20, "bn_desde": 50, "oscuro": .80, "capas": 5, "borde": .035,
-              **F(dict(cols=9, filas=5, paso_x=.78, paso_y=.9, alto=.50, brillo=.85), dict(cols=7, filas=9, paso_x=1.0, paso_y=.55, alto=.28, brillo=.9, hueco=.20, cy=.46)),
-              "gfx": [pal(*F([{"t": "mil veces", "x": .5, "y": .86, "size": .040, "in": 26, "out": 50}], [{"t": "mil veces", "x": .5, "y": .75, "size": .028, "in": 26, "out": 50}]))]})
+              "tarjetas": [f"src/t_{k:02d}.jpg" for k in range(1, 15)], "destello": 1, "arranque": 20, "bn_desde": 50, "oscuro": .80, "capas": 5, "borde": 0,
+              **F(dict(cols=9, filas=5, paso_x=.78, paso_y=.9, alto=.50, brillo=.55), dict(cols=7, filas=9, paso_x=1.0, paso_y=.55, alto=.28, brillo=.58, hueco=.20, cy=.46)),
+              "gfx": [pal(*F([{"t": "mil veces", "x": .5, "y": .86, "size": .040, "in": 26, "out": 50}], [{"t": "mil veces", "x": .5, "y": .75, "size": .028, "in": 26, "out": 50}]), **BLANCO)]})
     # 7 · golpes a cámara
     S += [dict(toma("p_golpe3", 7, .1, (1.0, 1.1)), accent=["white"]), toma("p_reja", 9, .3, (1.0, 1.06), F(0, -.1)), toma("p_puno", 7, .35, (1.0, 1.06)),
           dict(toma("p_golpe1", 6, .85, (1.05, 1.12)), accent=["invert"]), toma("p_calienta", 9, 1.55, (1.0, 1.05), F(0, .1)), toma("p_golpe4", 6, .3, (1.05, 1.1))]
@@ -95,7 +97,7 @@ def edl(v=False, ailab=False):
         for p in s:
             for g in p.get("gfx", []):
                 if g["type"] == "hm_palabras":
-                    g.update(color=N, font="black")
+                    g.update(color=g.get("color", N), font="black")
             if p.get("scene") == "hm_hud":
                 p.pop("zoom"); p.update(apaga=9, font="black")
         s.append({"src": "black", "color": "#000000", "dur": 72, "clean": True, "gfx": [

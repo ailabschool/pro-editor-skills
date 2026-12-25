@@ -1,0 +1,25 @@
+{
+ "idea": "Una biblioteca en la noche: hojas, un lomo que sale del estante y un piano que no insiste. La pregunta se queda sola un segundo.",
+ "dur": 19.125,
+ "musica": {
+  "titulo": "Classical 6", "autor": "Jonny S.", "url": "https://assets.mixkit.co/music/713/713.mp3",
+  "tramos": [
+   {"de": 0, "a": 9.208, "ini": 26.06, "vol": 0, "que": "los libros que nadie pidió"},
+   {"de": 9.208, "a": 11.542, "vol": -5, "agudos": 1500, "que": "¿y si el tuyo sigue ahí?"},
+   {"de": 11.542, "a": 16.542, "vol": -1, "que": "la cita"},
+   {"de": 16.542, "a": 19.125, "vol": 1, "sale": 1.4, "que": "ábrelo tú"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.1, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -10, "pan": -0.3, "pico": 0.35, "antes": 0.25, "cola": 0.3, "que": "sale del estante"},
+  {"s": 2.85, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "pico": 0.015, "antes": 0.01, "cola": 0.6, "que": "el dato"},
+  {"s": 6.45, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -9, "pan": 0.2, "pico": 0.2, "antes": 0.1, "cola": 0.25, "que": "alguien lo toma"},
+  {"s": 8.1, "url": "https://assets.mixkit.co/active_storage/sfx/1101/1101.wav", "vol": -7, "pan": -0.1, "antes": 0.3, "cola": 0.8, "sale": 0.3, "que": "lo abre"},
+  {"s": 9.23, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -7, "pico": 0.035, "antes": 0.02, "cola": 0.5, "que": "la pregunta"},
+  {"s": 11.57, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -13, "pan": -0.2, "pico": 0.16, "antes": 0.12, "cola": 0.35, "que": "porque"},
+  {"s": 13.9, "url": "https://assets.mixkit.co/active_storage/sfx/1104/1104.wav", "vol": -9, "pan": 0.2, "pico": 0.14, "antes": 0.08, "cola": 0.25, "que": "pasa la hoja"},
+  {"s": 16.56, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "pico": 0.015, "antes": 0.01, "cola": 0.8, "que": "ábrelo tú"},
+  {"s": 17.0, "url": "https://assets.mixkit.co/active_storage/sfx/1104/1104.wav", "vol": -9, "pan": -0.2, "vel": 0.96, "pico": 0.14, "antes": 0.08, "cola": 0.25, "que": "abre otro"}
+ ],
+ "sale": 1.2
+}

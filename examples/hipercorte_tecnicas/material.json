@@ -79,17 +79,6 @@
    "vel": 0.96
   },
   {
-   "a": "src/espera.mp4",
-   "url": "https://cdn.coverr.co/videos/coverr-serene-surfer-gazing-at-the-sea/1080p.mp4",
-   "ini": 3.0,
-   "dur": 4.4,
-   "tam": [
-    1920,
-    -2
-   ],
-   "vel": 0.96
-  },
-  {
    "a": "src/contraluz.mp4",
    "url": "https://cdn.coverr.co/videos/coverr-surfer-girl-s-silhouette-at-sunset-4101/1080p.mp4",
    "ini": 4.2,

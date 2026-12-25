@@ -1,0 +1,104 @@
+{
+ "aviso": "Clips de Mixkit con licencia «Free»: se pueden usar dentro de un video, también comercial, pero no redistribuir sueltos. Por eso no vienen en el repo: este comando los baja de su fuente y los corta igual.",
+ "archivos": [
+  {
+   "a": "src/dedos.mp4",
+   "url": "https://assets.mixkit.co/videos/50726/50726-1080.mp4",
+   "ini": 0.2,
+   "dur": 4.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/pila.mp4",
+   "url": "https://assets.mixkit.co/videos/50733/50733-1080.mp4",
+   "ini": 1.2,
+   "dur": 4.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/espalda.mp4",
+   "url": "https://assets.mixkit.co/videos/50712/50712-1080.mp4",
+   "ini": 7.6,
+   "dur": 5.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/pasillo.mp4",
+   "url": "https://assets.mixkit.co/videos/50727/50727-1080.mp4",
+   "ini": 0.4,
+   "dur": 9.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/sala.mp4",
+   "url": "https://assets.mixkit.co/videos/50723/50723-1080.mp4",
+   "ini": 9.6,
+   "dur": 7.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/toma_libro.mp4",
+   "url": "https://assets.mixkit.co/videos/50714/50714-1080.mp4",
+   "ini": 3.6,
+   "dur": 10.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/pagina.mp4",
+   "url": "https://assets.mixkit.co/videos/50731/50731-1080.mp4",
+   "ini": 2.0,
+   "dur": 7.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/rostro.mp4",
+   "url": "https://assets.mixkit.co/videos/50719/50719-1080.mp4",
+   "ini": 2.6,
+   "dur": 5.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/lee.mp4",
+   "url": "https://assets.mixkit.co/videos/50724/50724-1080.mp4",
+   "ini": 4.4,
+   "dur": 4.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 30,
+ "finish": {
+  "grain": 0.032,
+  "vignette": 0.36,
+  "bloom": 0.22,
+  "soft": 0.35,
+  "ca": 0.001,
+  "cap": 0.98,
+  "contrast": 1.16,
+  "pivot": 88,
+  "saturation": 1.0
+ },
+ "shots": [
+  {
+   "scene": "zi_zoom_infinito",
+   "dur": 96,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060302"
+     ],
+     [
+      0.25,
+      "#251810"
+     ],
+     [
+      0.53,
+      "#876849"
+     ],
+     [
+      0.8,
+      "#dcc299"
+     ],
+     [
+      1,
+      "#fdf3df"
+     ]
+    ],
+    "gamma": 0.9,
+    "mix": 0.44
+   },
+   "paso_fps": 15,
+   "niveles": [
+    {
+     "src": "../src/pasillo.mp4",
+     "in": 4.4,
+     "cx": 0.5,
+     "cy": 0.5,
+     "zoom": [
+      1.22,
+      1.06
+     ],
+     "zoom_f": [
+      0,
+      15
+     ],
+     "textos": [
+      {
+       "fuente": "Inter-Medium",
+       "tracking": -0.05,
+       "sombra": 0.3,
+       "lineas": [
+        [
+         [
+          "hasta",
+          3
+         ],
+         [
+          "que",
+          7
+         ]
+        ]
+       ],
+       "x": 0.5,
+       "y": 0.5,
+       "ancho": 0.17
+      }
+     ]
+    },
+    {
+     "src": "../src/toma_libro.mp4",
+     "in": 0.2,
+     "cx": 0.5,
+     "cy": 0.5,
+     "f": 18,
+     "caja": [
+      0.225,
+      0.74,
+      0.17
+     ],
+     "queda": false,
+     "textos": [
+      {
+       "fuente": "Inter-Medium",
+       "tracking": -0.05,
+       "sombra": 0.3,
+       "lineas": [
+        [
+         [
+          "alguien",
+          26
+         ]
+        ]
+       ],
+       "x": 0.235,
+       "y": 0.4,
+       "ancho": 0.17
+      }
+     ]
+    },
+    {
+     "src": "../src/toma_libro.mp4",
+     "in": 7.6,
+     "cx": 0.5,
+     "cy": 0.5,
+     "f": 52,
+     "caja": [
+      0.72,
+      0.6,
+      0.17
+     ],
+     "queda": false,
+     "textos": [
+      {
+       "fuente": "InstrumentSerif-Italic.ttf",
+       "tracking": -0.02,
+       "sombra": 0.3,
+       "lineas": [
+        [
+         [
+          "lo",
+          60
+         ],
+         [
+          "abre",
+          64
+         ]
+        ]
+       ],
+       "x": 0.72,
+       "y": 0.2,
+       "ancho": 0.18
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

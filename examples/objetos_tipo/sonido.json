@@ -1,0 +1,40 @@
+{
+ "idea": "Se oyen los objetos y falta la persona. En la pausa la música aguanta el aire junto con el texto; el último sonido es el obturador que por fin le toca a quien tomaba las fotos.",
+ "dur": 20.083,
+ "musica": {
+  "titulo": "Mountains", "autor": "Andrew Ev", "url": "https://assets.mixkit.co/music/187/187.mp3",
+  "tramos": [
+   {"de": 0, "a": 10.4, "ini": 190.44, "vel": 0.988, "vol": 0, "sale": 0.03, "que": "aquí falta alguien"},
+   {"de": 11.333, "a": 16.917, "vol": -1, "entra": 0.02, "que": "doscientas sesenta y cuatro"},
+   {"de": 16.917, "a": 20.083, "vol": 1, "sale": 1.6, "que": "hoy sales tú"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.03, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -8, "pan": -0.4, "vel": 1.1, "pico": 0.2, "antes": 0.03, "cola": 0.14, "que": "cae una foto"},
+  {"s": 0.2, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -8, "pan": 0.3, "vel": 1.06, "pico": 0.2, "antes": 0.03, "cola": 0.14, "que": "cae una foto"},
+  {"s": 0.36, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -8, "pan": -0.1, "vel": 1.02, "pico": 0.2, "antes": 0.03, "cola": 0.14, "que": "cae una foto"},
+  {"s": 0.53, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -8, "pan": 0.4, "vel": 0.98, "pico": 0.2, "antes": 0.03, "cola": 0.14, "que": "cae una foto"},
+  {"s": 0.7, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -8, "pan": -0.3, "vel": 0.94, "pico": 0.2, "antes": 0.03, "cola": 0.14, "que": "cae una foto"},
+  {"s": 0.87, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -8, "pan": 0.1, "vel": 0.9, "pico": 0.2, "antes": 0.03, "cola": 0.14, "que": "cae una foto"},
+  {"s": 2.1, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -13, "pan": 0.2, "pico": 0.16, "antes": 0.12, "cola": 0.3, "que": "más cerca"},
+  {"s": 3.04, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -8, "pan": -0.2, "pico": 0.35, "antes": 0.2, "cola": 0.3, "que": "cae el papel"},
+  {"s": 5.33, "url": "https://assets.mixkit.co/active_storage/sfx/2817/2817.wav", "vol": -8, "pan": 0.1, "vel": 0.95, "antes": 0.05, "cola": 0.7, "sale": 0.1, "que": "la cámara imprime"},
+  {"s": 6.12, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": 0, "antes": 0.04, "cola": 0.3, "que": "flash"},
+  {"s": 6.13, "url": "https://assets.mixkit.co/active_storage/sfx/3109/3109.wav", "vol": -14, "pico": 0.07, "antes": 0.03, "cola": 0.7, "que": "flash"},
+  {"s": 7.86, "url": "https://assets.mixkit.co/active_storage/sfx/2116/2116.wav", "vol": -9, "pan": 0.1, "vel": 1.1, "pico": 1.11, "antes": 0.04, "cola": 0.5, "que": "cae el rollo"},
+  {"s": 11.36, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -10, "pico": 0.61, "antes": 0.03, "cola": 0.9, "sale": 0.06, "que": "cuenta"},
+  {"s": 12.35, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": -5, "pan": -0.5, "vel": 1, "antes": 0.03, "cola": 0.2, "que": "otra copia"},
+  {"s": 12.63, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": -5, "pan": -0.33, "vel": 1.04, "antes": 0.03, "cola": 0.2, "que": "otra copia"},
+  {"s": 12.91, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": -5, "pan": -0.16, "vel": 0.97, "antes": 0.03, "cola": 0.2, "que": "otra copia"},
+  {"s": 13.19, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": -5, "pan": 0.01, "vel": 1, "antes": 0.03, "cola": 0.2, "que": "otra copia"},
+  {"s": 13.47, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": -5, "pan": 0.18, "vel": 1.04, "antes": 0.03, "cola": 0.2, "que": "otra copia"},
+  {"s": 13.75, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": -5, "pan": 0.35, "vel": 0.97, "antes": 0.03, "cola": 0.2, "que": "otra copia"},
+  {"s": 14.03, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": -5, "pan": 0.52, "vel": 1, "antes": 0.03, "cola": 0.2, "que": "otra copia"},
+  {"s": 16.02, "url": "https://assets.mixkit.co/active_storage/sfx/2541/2541.wav", "vol": -2, "pan": 0.1, "pico": 0.13, "antes": 0.03, "cola": 0.15, "que": "toca el botón"},
+  {"s": 16.35, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -9, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "empuja"},
+  {"s": 16.94, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": 1, "antes": 0.03, "cola": 0.3, "que": "hoy sales tú"},
+  {"s": 17.62, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -5, "pico": 0.17, "antes": 0.08, "cola": 1.1, "que": "el revelado"}
+ ],
+ "calla": [[10.44, 11.29]],
+ "sale": 1.4
+}

@@ -20,6 +20,7 @@
 | espacio_03.mp4 | https://images.nasa.gov/details/jsc2025m000148-Hurricane_Erin_Seen_From_International_Space_Station | La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA) |
 | fabrica_03.mp4 | https://archive.org/details/MakingBo1947 | http://creativecommons.org/licenses/publicdomain/ |
 | fabrica_05.mp4 | https://archive.org/details/MakingBo1947 | http://creativecommons.org/licenses/publicdomain/ |
+| fabrica_04.mp4 | https://archive.org/details/MakingBo1947 | http://creativecommons.org/licenses/publicdomain/ |
 | foto_calle_noche_01.jpg | https://images.nasa.gov/details/iss026e016368 | La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA) |
 | foto_computadora_01.jpg | https://images.nasa.gov/details/GRC-1952-C-29212 | La ficha de NASA no declara licencia; obra del gobierno de EE. UU. (guía de uso de medios de NASA: en general sin derechos de autor en EE. UU.; no sugerir respaldo de NASA) |
 | foto_mapa_01.jpg | https://archive.org/details/mapa-urbano-monte-hd | Public Domain Mark 1.0 (creativecommons.org/publicdomain/mark/1.0/) |
