@@ -3,1974 +3,728 @@
  "h": 1920,
  "fps": 30,
  "finish": {
-  "vignette": 0.0,
-  "grain": 0.03,
-  "bloom": 0.12,
-  "soft": 0.25,
-  "ca": 0.0012,
+  "vignette": 0,
+  "grain": 0.035,
+  "bloom": 0.3,
+  "soft": 0.3,
+  "ca": 0.0016,
   "cap": 1.0
  },
  "shots": [
   {
    "scene": "sx_palabra",
+   "dur": 9,
    "look": "none",
-   "text": "LA",
-   "fit": 0.354,
-   "deco": [
-    {
-     "type": "figs",
-     "figs": [
-      {
-       "x": 0.55,
-       "y": 0.55,
-       "h": 0.16,
-       "pose": "flota"
-      },
-      {
-       "x": 0.47,
-       "y": 0.42,
-       "h": 0.1,
-       "pose": "abre",
-       "rot": 20
-      }
-     ],
-     "diff": true
-    }
-   ],
-   "inv": [
-    3,
-    5
-   ],
+   "bg": "#ffffff",
    "font": "mont",
-   "dur": 6
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "IA",
-   "fit": 0.873,
-   "deco": [
-    {
-     "type": "figs",
-     "figs": [
-      {
-       "x": 0.3,
-       "y": 0.35,
-       "h": 0.2,
-       "pose": "flota",
-       "rot": 0,
-       "dx": -0.004,
-       "dy": 0.003,
-       "spin": 3
-      },
-      {
-       "x": 0.39,
-       "y": 0.56,
-       "h": 0.2,
-       "pose": "cae",
-       "rot": 47,
-       "dx": 0.0,
-       "dy": 0.003,
-       "spin": 3
-      },
-      {
-       "x": 0.48,
-       "y": 0.47,
-       "h": 0.2,
-       "pose": "abre",
-       "rot": 94,
-       "dx": 0.004,
-       "dy": 0.003,
-       "spin": 3
-      },
-      {
-       "x": 0.5700000000000001,
-       "y": 0.38,
-       "h": 0.2,
-       "pose": "tumbado",
-       "rot": 141,
-       "dx": -0.004,
-       "dy": 0.003,
-       "spin": 3
-      },
-      {
-       "x": 0.6599999999999999,
-       "y": 0.59,
-       "h": 0.2,
-       "pose": "flota",
-       "rot": 188,
-       "dx": 0.0,
-       "dy": 0.003,
-       "spin": 3
-      },
-      {
-       "x": 0.75,
-       "y": 0.5,
-       "h": 0.2,
-       "pose": "cae",
-       "rot": 235,
-       "dx": 0.004,
-       "dy": 0.003,
-       "spin": 3
-      },
-      {
-       "x": 0.8400000000000001,
-       "y": 0.41,
-       "h": 0.2,
-       "pose": "abre",
-       "rot": 282,
-       "dx": -0.004,
-       "dy": 0.003,
-       "spin": 3
-      }
-     ],
-     "diff": true,
-     "blur": 2
-    }
-   ],
-   "inv": [
-    12,
-    13
-   ],
-   "font": "mont",
-   "dur": 14
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "NO",
-   "fit": 0.826,
-   "y": 0.56,
-   "bg": "#04040a",
-   "deco_back": [
-    {
-     "type": "trazo",
-     "p": [
+   "sil": {
+    "matte": "src/perfil.png",
+    "fino": true,
+    "h": [
+     0.8,
+     0.816
+    ],
+    "x": [
+     0.6,
+     0.6
+    ],
+    "ancla": [
+     0.62,
+     1.0
+    ],
+    "y_bottom": 1.0,
+    "fill": {
+     "type": "foto",
+     "src": "src/cangrejo.jpg",
+     "s": [
       1.0,
-      0.42,
-      0.12,
-      0.98
+      1.1
      ],
-     "w": 0.2,
-     "frames": 5,
-     "seed": 3
+     "contraste": 1.05,
+     "sat": null,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#0a0502"
+       ],
+       [
+        0.35,
+        "#7a2f06"
+       ],
+       [
+        0.68,
+        "#ff7a1a"
+       ],
+       [
+        1,
+        "#fff1e2"
+       ]
+      ]
+     }
     }
-   ],
-   "fg_diff": true,
-   "deco": [
-    {
-     "type": "codigo",
-     "x": 0.8,
-     "y": 0.2
-    }
+   },
+   "finish": {
+    "vignette": 0,
+    "grain": 0.035,
+    "bloom": 0,
+    "soft": 0.3,
+    "ca": 0.0016,
+    "cap": 1.0
+   }
+  },
+  {
+   "scene": "sx_palabra",
+   "dur": 5,
+   "look": "none",
+   "bg": "#000000",
+   "font": "mont",
+   "sil": {
+    "matte": "src/perfil.png",
+    "fino": true,
+    "h": [
+     0.816,
+     0.824
+    ],
+    "x": [
+     0.6,
+     0.6
+    ],
+    "ancla": [
+     0.62,
+     1.0
+    ],
+    "y_bottom": 1.0,
+    "fill": "#ffffff",
+    "glow": "#ffffff",
+    "glow_r": 40
+   }
+  },
+  {
+   "scene": "sx_palabra",
+   "dur": 8,
+   "look": "none",
+   "bg": {
+    "type": "foto",
+    "src": "src/sol_arco.mp4",
+    "s": [
+     1.0,
+     1.06
+    ],
+    "contraste": 1.25,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#0a0502"
+      ],
+      [
+       0.35,
+       "#7a2f06"
+      ],
+      [
+       0.68,
+       "#ff7a1a"
+      ],
+      [
+       1,
+       "#fff1e2"
+      ]
+     ]
+    },
+    "sat": null
+   },
+   "font": "mont",
+   "sil": {
+    "matte": "src/perfil.png",
+    "fino": true,
+    "h": [
+     0.824,
+     0.864
+    ],
+    "x": [
+     0.6,
+     0.6
+    ],
+    "ancla": [
+     0.62,
+     1.0
+    ],
+    "y_bottom": 1.0,
+    "fill": "#050505"
+   }
+  },
+  {
+   "scene": "sx_palabra",
+   "dur": 11,
+   "look": "none",
+   "bg": {
+    "type": "foto",
+    "src": "src/sol_superficie.mp4",
+    "s": [
+     1.05,
+     1.16
+    ],
+    "contraste": 1.2,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#0a0502"
+      ],
+      [
+       0.35,
+       "#7a2f06"
+      ],
+      [
+       0.68,
+       "#ff7a1a"
+      ],
+      [
+       1,
+       "#fff1e2"
+      ]
+     ]
+    },
+    "sat": null
+   },
+   "text": "TU",
+   "fit": 0.72,
+   "maxh": 0.3,
+   "fg_neg": 1.7,
+   "font": "mont",
+   "inv": [
+    9,
+    10
+   ]
+  },
+  {
+   "scene": "sx_palabra",
+   "dur": 20,
+   "look": "none",
+   "bg": {
+    "type": "foto",
+    "src": "src/globulos.jpg",
+    "s": [
+     1.0,
+     1.2
+    ],
+    "contraste": 1.3,
+    "x": [
+     0,
+     0.02
+    ],
+    "look": {
+     "stops": [
+      [
+       0,
+       "#0a0502"
+      ],
+      [
+       0.35,
+       "#7a2f06"
+      ],
+      [
+       0.68,
+       "#ff7a1a"
+      ],
+      [
+       1,
+       "#fff1e2"
+      ]
+     ]
+    },
+    "sat": null
+   },
+   "text": "SANGRE",
+   "fit": 0.92,
+   "maxh": 0.3,
+   "fg_neg": 1.7,
+   "font": "mont",
+   "inv": [
+    9,
+    10
    ],
    "post": [
     {
      "type": "sx_rgb",
-     "start": 2,
-     "dur": 3,
-     "px": 10
-    },
-    {
-     "type": "sx_rgb",
-     "start": 10,
+     "start": 0,
      "dur": 2,
-     "px": 30,
-     "bars": 8
+     "px": 16
     }
-   ],
+   ]
+  },
+  {
+   "scene": "sx_palabra",
+   "dur": 18,
+   "look": "none",
+   "bg": "#000000",
+   "text": "TIENE",
+   "fit": 0.9,
+   "maxh": 0.3,
+   "fg_neg": 1.7,
    "font": "mont",
-   "dur": 12
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "radial",
-    "c0": "#0a0000",
-    "c1": "#ff7a1a",
-    "r": 0.5,
-    "gamma": 0.6
-   },
-   "deco": [
+   "deco_back": [
     {
-     "type": "disco",
-     "r": 0.13,
-     "fill": "#000000"
-    }
-   ],
-   "cam": {
-    "s": [
-     1.3,
-     1.0
-    ]
-   },
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": "#ffffff",
-   "dur": 1
-  },
-  {
-   "scene": "sx_figuras",
-   "look": "none",
-   "mode": "blanca",
-   "bg": {
-    "type": "radial",
-    "c0": "#8a8a8a",
-    "c1": "#161616",
-    "r": 0.7
-   },
-   "figs": [
-    {
-     "x": 0.5,
-     "y": 0.6,
-     "h": 0.2,
-     "pose": "pie"
-    }
-   ],
-   "deco": [
-    {
-     "type": "puntos",
-     "n": 7,
-     "glow": "#ffffff"
-    },
-    {
-     "type": "marco",
-     "fill": "#d0d0d0"
-    },
-    {
-     "type": "codigo",
-     "x": 0.1,
-     "y": 0.22,
-     "fill": "#c8c8c8"
+     "type": "figs",
+     "fill": "#ffffff",
+     "glow": "#ffffff",
+     "glow_r": 34,
+     "blur": 1.2,
+     "figs": [
+      {
+       "mate": "src/brazo.png",
+       "x": 0.17,
+       "y": 0.36,
+       "h": 0.27,
+       "rot": -42,
+       "dx": 0.0035
+      },
+      {
+       "mate": "src/brazo.png",
+       "x": 0.83,
+       "y": 0.66,
+       "h": 0.27,
+       "rot": 138,
+       "dx": -0.0035
+      }
+     ]
     }
    ],
    "inv": [
-    1,
-    7,
-    10,
-    11,
     13,
     14
-   ],
-   "dur": 15
+   ]
   },
   {
    "scene": "sx_palabra",
-   "look": "none",
-   "bg": "#000000",
-   "deco": [
-    {
-     "type": "puntos",
-     "n": 9,
-     "glow": "#ffffff",
-     "seed": 3
-    }
-   ],
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": "#000000",
-   "dur": 3
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": "#ffffff",
-   "dur": 1
-  },
-  {
-   "scene": "sx_cono",
-   "look": "none",
-   "text": "aprende",
-   "type_frames": 10,
-   "inv": [
-    18
-   ],
-   "dur": 19,
-   "fit": 0.873
-  },
-  {
-   "scene": "sx_palabra",
+   "dur": 24,
    "look": "none",
    "bg": {
-    "type": "stripes"
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.8,
-    "x": 0.5,
-    "fill": "#000000"
-   },
-   "dur": 5
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "stripes"
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.8,
-    "x": 0.5,
-    "fill": "#ffd9b8",
-    "glow": "#ffd9b8"
-   },
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "stripes",
-    "c0": "#1a0a02",
-    "c1": "#ff7a1a"
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.8,
-    "x": 0.5,
-    "fill": "#ff7a1a"
-   },
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": [
-    "PIEEENSA",
-    "POR TIII"
-   ],
-   "fit": 0.97,
-   "maxh": 0.27,
-   "gap": 0.1,
-   "bg": "#1a0a02",
-   "fg": "#ebe9f2",
-   "slide": {
-    "from": [
-     -0.55,
-     -1.0
+    "type": "foto",
+    "src": "src/hierro.jpg",
+    "s": [
+     1.1,
+     1.36
     ],
-    "frames": 9,
-    "drift": 0.0012
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.84,
-    "x": 0.47,
-    "fill": {
-     "type": "grad",
+    "contraste": 1.9,
+    "look": {
      "stops": [
       [
        0,
+       "#0a0502"
+      ],
+      [
+       0.35,
+       "#7a2f06"
+      ],
+      [
+       0.68,
        "#ff7a1a"
       ],
       [
        1,
-       "#ff7a1a"
+       "#fff1e2"
       ]
      ]
-    }
+    },
+    "sat": null
    },
-   "deco_back": [
-    {
-     "type": "punteadas",
-     "frames": 10
-    }
-   ],
+   "text": "HIERRO",
+   "fit": 0.92,
+   "maxh": 0.3,
+   "fg_neg": 1.7,
    "font": "mont",
-   "dur": 19
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": [
-    "PIEEENSA",
-    "POR TIII"
-   ],
-   "fit": 0.97,
-   "maxh": 0.27,
-   "gap": 0.1,
-   "bg": {
-    "type": "grad",
-    "stops": [
-     [
-      0,
-      "#ff7a1a"
-     ],
-     [
-      0.6,
-      "#ff7a1a"
-     ],
-     [
-      1,
-      "#ff7a1a"
-     ]
-    ]
-   },
-   "fg": "#ff7a1a",
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.84,
-    "x": 0.47,
-    "fill": {
-     "type": "grad",
-     "stops": [
-      [
-       0,
-       "#ff7a1a"
-      ],
-      [
-       1,
-       "#ff7a1a"
-      ]
-     ]
-    }
-   },
-   "deco": [
-    {
-     "type": "mira",
-     "boxes": [
-      [
-       0.5,
-       0.5,
-       0.78,
-       0.55
-      ]
-     ],
-     "fill": "#ffd9b8",
-     "alpha": 0.7
-    }
-   ],
-   "font": "mont",
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "tex",
-    "kind": "gris",
-    "seed": 4,
-    "zoom": 0.25
-   },
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "tex",
-    "kind": "gris",
-    "seed": 9,
-    "zoom": 0.2
-   },
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "tex",
-    "kind": "gris",
-    "seed": 14,
-    "zoom": 0.3
-   },
-   "dur": 2
-  },
-  {
-   "scene": "sx_figuras",
-   "look": "none",
-   "mode": "tinta",
-   "bg": {
-    "type": "tex",
-    "kind": "gris",
-    "seed": 5,
-    "zoom": 0.5
-   },
-   "figs": [
-    {
-     "x": 0.5,
-     "y": 0.5,
-     "h": 0.1,
-     "pose": "abre"
-    }
-   ],
-   "inv": [],
-   "dur": 1
-  },
-  {
-   "scene": "sx_figuras",
-   "look": "none",
-   "mode": "blanca",
-   "bg": {
-    "type": "tex",
-    "kind": "fuego",
-    "seed": 5,
-    "zoom": 0.5
-   },
-   "figs": [
-    {
-     "x": 0.5,
-     "y": 0.5,
-     "h": 0.1,
-     "pose": "abre"
-    }
-   ],
-   "dur": 3
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "paper",
-    "color": "#e6e2da"
-   },
-   "dur": 1
-  },
-  {
-   "scene": "sx_boceto",
-   "look": "none",
-   "kind": "regla",
-   "style": "plano",
-   "zoom": [
-    1.6,
-    1.7
-   ],
-   "dur": 3
-  },
-  {
-   "scene": "sx_figuras",
-   "look": "none",
-   "mode": "tinta",
-   "figs": [
-    {
-     "x": 0.5,
-     "y": 0.5,
-     "h": 0.34,
-     "pose": "cae",
-     "rot": 150
-    }
-   ],
-   "smear": 150,
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": "#000000",
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "radial",
-    "c0": "#d6d6d6",
-    "c1": "#5a5a5a",
-    "r": 0.7
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 2.0,
-    "h": 1.25,
-    "x": 0.42,
-    "fill": "#141414"
-   },
-   "bars": 0.2,
    "post": [
     {
      "type": "sx_rgb",
-     "px": 5,
-     "bars": 0
+     "start": 11,
+     "dur": 3,
+     "px": 18
     }
-   ],
-   "dur": 6
+   ]
   },
   {
    "scene": "sx_palabra",
+   "dur": 40,
    "look": "none",
-   "bg": {
-    "type": "grad",
-    "stops": [
-     [
-      0,
-      "#ffffff"
-     ],
-     [
-      0.5,
-      "#ffffff"
-     ],
-     [
-      0.53,
-      "#ffd9b8"
-     ],
-     [
-      1,
-      "#ff7a1a"
-     ]
-    ]
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 2.2,
-    "h": 1.25,
-    "x": 0.42,
-    "fill": "#ff7a1a"
-   },
-   "bars": 0.2,
-   "dur": 3
-  },
-  {
-   "scene": "sx_figuras",
-   "look": "none",
-   "mode": "tinta",
-   "bg": {
-    "type": "tex",
-    "kind": "gris",
-    "seed": 3,
-    "stretch": 10
-   },
-   "figs": [
-    {
-     "x": 0.52,
-     "y": 0.5,
-     "h": 0.14,
-     "pose": "tumbado",
-     "rot": 80
-    }
-   ],
-   "deco": [
-    {
-     "type": "bokeh",
-     "dark": true,
-     "alpha": 0.35
-    }
-   ],
-   "dur": 3
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": "#ffffff",
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": "#000000",
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": "#ffffff",
-   "dur": 1
-  },
-  {
-   "scene": "sx_boceto",
-   "look": "none",
-   "kind": "dispositivo",
-   "style": "plano",
-   "zoom": [
-    0.5,
-    0.55
-   ],
-   "rz": -6,
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": "#ffffff",
-   "dur": 1
-  },
-  {
-   "scene": "sx_boceto",
-   "look": "none",
-   "kind": "dispositivo",
-   "style": "plano",
-   "zoom": [
-    1.0,
-    1.25
-   ],
-   "rz": -4,
-   "post": [
-    {
-     "type": "sx_rgb",
-     "px": 4,
-     "bars": 0
-    }
-   ],
-   "dur": 2
-  },
-  {
-   "scene": "sx_cuadricula",
-   "look": "none",
-   "mode": "noche",
-   "post": [
-    {
-     "type": "sx_rgb",
-     "px": 4,
-     "bars": 0
-    }
-   ],
-   "dur": 2
-  },
-  {
-   "scene": "sx_cuadricula",
-   "look": "none",
-   "mode": "dia",
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "TÚ",
-   "bg": "#ff7a1a",
-   "fg": "#ff7a1a",
-   "fit": 0.295,
-   "x": 0.78,
-   "y": 0.3,
-   "deco_back": [
-    {
-     "type": "mira",
-     "boxes": [
-      [
-       0.5,
-       0.5,
-       0.12,
-       0.3
-      ],
-      [
-       0.02,
-       0.5,
-       0.1,
-       0.3
-      ],
-      [
-       0.98,
-       0.5,
-       0.1,
-       0.3
-      ]
-     ],
-     "fill": "#ffd9b8"
-    }
-   ],
-   "font": "mont",
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
+   "bg": "#0b0b0b",
    "text": [
-    "PREGUUUNTAS",
-    "MEJOOOR"
+    "NACIÓ",
+    "DENTRO"
    ],
-   "fit": 0.9,
-   "maxh": 0.25,
-   "gap": 0.08,
-   "bg": {
-    "type": "paper",
-    "color": "#e6e2da"
-   },
-   "fg": "#1c1c1e",
-   "slide": {
-    "from": [
-     0.75,
-     1.25
-    ],
-    "frames": 13
-   },
-   "deco_back": [
-    {
-     "type": "punteadas",
-     "frames": 12,
-     "fill": "#1c1c1e"
-    }
-   ],
-   "font": "mont",
-   "dur": 16
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": "#ff7a1a",
-   "deco_back": [
-    {
-     "type": "mira",
-     "boxes": [
-      [
-       0.5,
-       0.5,
-       0.12,
-       0.3
-      ]
-     ],
-     "fill": "#ffd9b8"
-    }
-   ],
-   "label": {
-    "text": "aprende a usarla",
-    "size": 0.055,
-    "color": "#1a0a02",
-    "box": true,
-    "box_color": "#ffd9b8",
-    "x": 0.52,
-    "y": 0.5
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.42,
-    "x": 0.62,
-    "fill": {
-     "type": "grad_sil",
-     "stops": [
-      [
-       0,
-       "#ffd9b8"
-      ],
-      [
-       0.5,
-       "#ff7a1a"
-      ],
-      [
-       1,
-       "#ff7a1a"
-      ]
-     ]
-    },
-    "glow": "#ff7a1a",
-    "glow_r": 10
-   },
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "paper",
-    "color": "#e6e2da"
-   },
-   "label": {
-    "text": "aprende a usarla",
-    "size": 0.055,
-    "color": "#2a2630",
-    "box": true,
-    "x": 0.5,
-    "y": 0.5,
-    "behind": true
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.62,
-    "x": 0.58,
-    "fill": "#101014",
-    "rise": [
-     0.3,
-     0.0
-    ],
-    "rise_frames": 6
-   },
-   "dur": 6
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "grad",
-    "stops": [
-     [
-      0,
-      "#1c0306"
-     ],
-     [
-      0.6,
-      "#1a0a02"
-     ],
-     [
-      1,
-      "#ff7a1a"
-     ]
-    ]
-   },
-   "label": {
-    "text": "aprende a usarla",
-    "size": 0.055,
-    "color": "#ff7a1a",
-    "x": 0.5,
-    "y": 0.5,
-    "behind": true,
-    "blur": 5,
-    "alpha": 0.7
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.66,
-    "x": 0.53,
-    "fill": {
-     "type": "poster",
-     "hi": "#ff7a1a",
-     "lo": "#ffd9b8",
-     "cut": 0.56
-    },
-    "rise": [
-     0.06,
-     0
-    ],
-    "rise_frames": 17
-   },
-   "dur": 17
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "grad",
-    "stops": [
-     [
-      0,
-      "#1c0306"
-     ],
-     [
-      0.6,
-      "#1a0a02"
-     ],
-     [
-      1,
-      "#ff7a1a"
-     ]
-    ]
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 1.0,
-    "h": 0.72,
-    "x": 0.6,
-    "fill": "#0a0406"
-   },
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "HOOOY",
-   "fit": 1.02,
-   "maxh": 0.36,
-   "y": 0.42,
-   "bg": {
-    "type": "paper",
-    "color": "#e6e2da"
-   },
-   "fg": "#1c1c1e",
-   "outline": 0.007,
-   "slide": {
-    "from": [
-     0.42
-    ],
-    "frames": 15
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 1.2,
-    "h": 0.92,
-    "x": 0.5,
-    "fill": "#0c0c10"
-   },
-   "deco": [
-    {
-     "type": "trazo",
-     "p": [
-      0.16,
-      0.04,
-      0.26,
-      0.2
-     ],
-     "w": 0.014,
-     "frames": 6,
-     "fill": "#141414",
-     "seed": 2
-    },
-    {
-     "type": "trazo",
-     "p": [
-      0.62,
-      0.22,
-      0.74,
-      0.78
-     ],
-     "w": 0.018,
-     "frames": 14,
-     "fill": "#141414",
-     "seed": 7
-    }
-   ],
-   "font": "mont",
-   "dur": 17
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "VEZ",
-   "fit": 0.401,
-   "bg": "#ffd9b8",
-   "fg": "#ffd9b8",
-   "deco": [
-    {
-     "type": "mira",
-     "boxes": [
-      [
-       0.5,
-       0.45,
-       0.14,
-       0.6
-      ]
-     ],
-     "fill": "#ffd9b8"
-    }
-   ],
-   "font": "mont",
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "VEZ",
-   "fit": 0.472,
-   "maxh": 0.5,
-   "bg": "#0c0606",
-   "fonts": [
-    "round",
-    "black",
-    "script",
-    "slab",
-    "slab",
-    "slab"
-   ],
-   "font_hold": 2,
-   "deco": [
-    {
-     "type": "estrellas",
-     "n": 6,
-     "clear": 0.33,
-     "seed": 21
-    }
-   ],
-   "dur": 11
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "tex",
-    "kind": "fuego",
-    "seed": 2
-   },
-   "label": {
-    "text": "clases",
-    "size": 0.036,
-    "x": 0.42,
-    "hl": "#ff7a1a"
-   },
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "tex",
-    "kind": "fuego",
-    "seed": 8
-   },
-   "label": {
-    "text": "clases en",
-    "size": 0.036,
-    "x": 0.45,
-    "hl": "#ffd9b8"
-   },
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "tex",
-    "kind": "fuego",
-    "seed": 5
-   },
-   "label": {
-    "text": "clases en vivo",
-    "size": 0.036
-   },
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "tex",
-    "kind": "fuego",
-    "seed": 12
-   },
-   "label": {
-    "text": "clases en vivo",
-    "size": 0.036
-   },
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "tex",
-    "kind": "fuego",
-    "seed": 2
-   },
-   "label": {
-    "text": "clases en vivo",
-    "size": 0.036,
-    "behind": true
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.5,
-    "x": 0.6,
-    "fill": {
-     "type": "grad_sil",
-     "stops": [
-      [
-       0,
-       "#ffffff"
-      ],
-      [
-       1,
-       "#8a8a8a"
-      ]
-     ]
-    }
-   },
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "tex",
-    "kind": "fuego",
-    "seed": 8
-   },
-   "label": {
-    "text": "clases en vivo",
-    "size": 0.036,
-    "behind": true
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.52,
-    "x": 0.6,
-    "fill": {
-     "type": "grad_sil",
-     "stops": [
-      [
-       0,
-       "#ffffff"
-      ],
-      [
-       1,
-       "#8a8a8a"
-      ]
-     ]
-    }
-   },
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "tex",
-    "kind": "sol",
-    "seed": 3
-   },
-   "label": {
-    "text": "clases en vivo",
-    "size": 0.036,
-    "behind": true,
-    "color": "#ff7a1a"
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.56,
-    "x": 0.58,
-    "fill": {
-     "type": "grad_sil",
-     "stops": [
-      [
-       0,
-       "#9a9a9a"
-      ],
-      [
-       1,
-       "#ff7a1a"
-      ]
-     ]
-    }
-   },
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "tex",
-    "kind": "sol",
-    "seed": 6
-   },
-   "label": {
-    "text": "clases en vivo",
-    "size": 0.036,
-    "behind": true,
-    "color": "#ff7a1a"
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.6,
-    "x": 0.55,
-    "fill": {
-     "type": "grad_sil",
-     "stops": [
-      [
-       0,
-       "#ff7a1a"
-      ],
-      [
-       1,
-       "#ff7a1a"
-      ]
-     ]
-    }
-   },
-   "dur": 4
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "grad",
-    "stops": [
-     [
-      0,
-      "#ffd9b8"
-     ],
-     [
-      1,
-      "#fffde0"
-     ]
-    ]
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 3.0,
-    "h": 0.64,
-    "x": 0.5,
-    "fill": {
-     "type": "grad_sil",
-     "stops": [
-      [
-       0,
-       "#ff7a1a"
-      ],
-      [
-       0.45,
-       "#ff7a1a"
-      ],
-      [
-       1,
-       "#ffd9b8"
-      ]
-     ]
-    }
-   },
-   "dur": 4
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "grad",
-    "stops": [
-     [
-      0,
-      "#ffffff"
-     ],
-     [
-      1,
-      "#c8ccd4"
-     ]
-    ]
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 3.13,
-    "h": 0.64,
-    "x": 0.5,
-    "fill": {
-     "type": "grad_sil",
-     "stops": [
-      [
-       0,
-       "#ff7a1a"
-      ],
-      [
-       0.45,
-       "#ff7a1a"
-      ],
-      [
-       1,
-       "#ffd9b8"
-      ]
-     ]
-    }
-   },
-   "dur": 4
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "grad",
-    "stops": [
-     [
-      0,
-      "#8a8e92"
-     ],
-     [
-      1,
-      "#5a5e62"
-     ]
-    ]
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 3.27,
-    "h": 0.64,
-    "x": 0.5,
-    "fill": {
-     "type": "grad_sil",
-     "stops": [
-      [
-       0,
-       "#ffd9b8"
-      ],
-      [
-       0.5,
-       "#ffd9b8"
-      ],
-      [
-       1,
-       "#c8c8c8"
-      ]
-     ]
-    },
-    "glow": "#ffd9b8",
-    "glow_r": 14
-   },
-   "dur": 3
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "grad",
-    "stops": [
-     [
-      0,
-      "#3a3a3e"
-     ],
-     [
-      1,
-      "#ff7a1a"
-     ]
-    ]
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 3.37,
-    "h": 0.64,
-    "x": 0.5,
-    "fill": {
-     "type": "grad_sil",
-     "stops": [
-      [
-       0,
-       "#ffd9b8"
-      ],
-      [
-       0.5,
-       "#ffd9b8"
-      ],
-      [
-       1,
-       "#c8c8c8"
-      ]
-     ]
-    },
-    "glow": "#ffd9b8",
-    "glow_r": 14
-   },
-   "dur": 3
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": "#ffffff",
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "radial",
-    "c0": "#ff7a1a",
-    "c1": "#020a24",
-    "r": 0.55,
-    "cy": 0.55
-   },
-   "deco_back": [
-    {
-     "type": "disco",
-     "r": 0.06,
-     "y": 0.52,
-     "glow": "#ffffff",
-     "glow_r": 40
-    }
-   ],
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.42,
-    "x": 0.5,
-    "fill": "#000000"
-   },
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "LA",
-   "fit": 0.425,
-   "y": 0.5,
-   "bg": {
-    "type": "grad",
-    "stops": [
-     [
-      0,
-      "#ff7a1a"
-     ],
-     [
-      0.42,
-      "#ff7a1a"
-     ],
-     [
-      0.6,
-      "#2a0e08"
-     ],
-     [
-      1,
-      "#050308"
-     ]
-    ]
-   },
-   "fg": {
-    "type": "grad",
-    "stops": [
-     [
-      0,
-      "#ff7a1a"
-     ],
-     [
-      0.34,
-      "#ff7a1a"
-     ],
-     [
-      0.5,
-      "#ff7a1a"
-     ],
-     [
-      0.68,
-      "#eaf8ff"
-     ],
-     [
-      1,
-      "#ffffff"
-     ]
-    ]
-   },
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 0.4,
-    "h": 0.4,
-    "x": 0.5,
-    "fill": "#0a0608"
-   },
-   "post": [
-    {
-     "type": "sx_smear",
-     "start": 3,
-     "x": 0.6,
-     "pre": true
-    }
-   ],
-   "font": "mont",
-   "dur": 7
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "LA",
-   "fit": 0.425,
-   "bg": {
-    "type": "tex",
-    "kind": "gris",
-    "stretch": 12,
-    "seed": 2
-   },
-   "fg": "#ffffff",
-   "font": "mont",
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "LA",
-   "fit": 0.425,
-   "bg": {
-    "type": "grad",
-    "stops": [
-     [
-      0,
-      "#ffd9b8"
-     ],
-     [
-      0.6,
-      "#ff7a1a"
-     ],
-     [
-      1,
-      "#ff7a1a"
-     ]
-    ]
-   },
-   "fg": "#f6f2ea",
-   "sil": {
-    "matte": "src/silueta_matte.mp4",
-    "in": 4.0,
-    "h": 1.5,
-    "x": 0.45,
-    "fill": "#0a0608",
-    "front": false
-   },
-   "font": "mont",
-   "dur": 4
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "LA",
-   "fit": 0.425,
-   "font": "mont",
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "IA",
-   "fit": 0.354,
-   "bg": "#ffffff",
-   "deco_back": [
-    {
-     "type": "petalos",
-     "fill": "#000000",
-     "grow": [
-      0.0,
-      0.35
-     ],
-     "frames": 5,
-     "n": 9,
-     "seed": 4
-    }
-   ],
-   "fg_diff": true,
-   "font": "mont",
-   "dur": 5
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "IA",
-   "fit": 0.354,
-   "bg": "#000000",
-   "deco_back": [
-    {
-     "type": "petalos",
-     "grow": [
-      0.35,
-      0.8
-     ],
-     "frames": 9,
-     "n": 14,
-     "seed": 8,
-     "fill": "#f4f4f4"
-    }
-   ],
-   "fg_diff": true,
-   "font": "mont",
-   "dur": 9
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "IA",
-   "fit": 0.354,
-   "bg": {
-    "type": "tex",
-    "kind": "gris",
-    "stretch": 14,
-    "seed": 7,
-    "off": 30
-   },
-   "deco_back": [
-    {
-     "type": "disco",
-     "r": 1.2,
-     "fill": "#000000",
-     "alpha": 0.55
-    }
-   ],
-   "font": "mont",
-   "dur": 3
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "IA",
-   "fit": 0.354,
-   "bg": {
-    "type": "grad",
-    "stops": [
-     [
-      0,
-      "#f4f4f4"
-     ],
-     [
-      0.5,
-      "#d0d0d0"
-     ],
-     [
-      1,
-      "#f0f0f0"
-     ]
-    ]
-   },
-   "fg": "#3a3a3e",
-   "font": "mont",
-   "dur": 3
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "AMPLIFICA",
    "fit": 0.95,
-   "maxh": 0.27,
-   "bg": {
-    "type": "video",
-    "src": "src/rio.mp4",
-    "look": {
+   "maxh": 0.2,
+   "font": "mont",
+   "fg": "#f4f1ea",
+   "gap": 0.1,
+   "y": 0.32,
+   "slide": {
+    "from": [
+     0.7,
+     -0.9
+    ],
+    "frames": 13,
+    "drift": 0.0006
+   },
+   "sil": {
+    "matte": "src/perfil.png",
+    "fino": true,
+    "h": [
+     0.576,
+     0.624
+    ],
+    "x": [
+     0.62,
+     0.62
+    ],
+    "ancla": [
+     0.62,
+     1.0
+    ],
+    "y_bottom": 1.0,
+    "fill": {
+     "type": "grad_sil",
      "stops": [
       [
        0,
-       "#020204"
+       "#7a0f12"
       ],
       [
-       0.7,
-       "#141820"
+       0.45,
+       "#ff7a1a"
       ],
       [
        1,
-       "#5a6a80"
+       "#ff9a5a"
       ]
      ]
     }
    },
-   "fg": "#f2eee8",
-   "fg_deco": [
+   "deco": [
     {
-     "type": "tinta",
-     "x": 0.52,
-     "y": 0.5,
-     "r": 0.1,
-     "fill": "#ff7a1a",
-     "seed": 5,
-     "alpha": 0.8
+     "type": "punteadas",
+     "fill": "#ffffff",
+     "ys": [
+      0.13,
+      0.87
+     ]
     }
-   ],
-   "inv": [
-    11
-   ],
-   "font": "mont",
-   "dur": 12
+   ]
   },
   {
    "scene": "sx_palabra",
+   "dur": 8,
    "look": "none",
-   "text": "LO",
-   "fit": 0.354,
    "bg": {
-    "type": "tex",
-    "kind": "gris",
-    "stretch": 14,
-    "seed": 4
-   },
-   "fg": "#d0d0d0",
-   "text_blur": 5,
-   "font": "mont",
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "QUE",
-   "fit": 0.85,
-   "bg": {
-    "type": "tex",
-    "kind": "gris",
-    "stretch": 10,
-    "seed": 3
-   },
-   "fg": {
-    "type": "tex",
-    "kind": "fuego",
-    "seed": 4,
-    "speed": 3
-   },
-   "font": "mont",
-   "dur": 4
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "QUE",
-   "fit": 0.85,
-   "bg": {
-    "type": "radial",
-    "c0": "#ffd9b8",
-    "c1": "#1a0500",
-    "r": 0.62,
-    "gamma": 1.3
-   },
-   "fg": {
-    "type": "tex",
-    "kind": "gris",
-    "stretch": 3,
-    "seed": 6,
-    "speed": 4
-   },
-   "font": "mont",
-   "dur": 7
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "IMAGINAS",
-   "fit": 0.93,
-   "maxh": 0.27,
-   "bg": {
-    "type": "tex",
-    "kind": "fuego",
-    "seed": 9,
-    "stretch": 4
-   },
-   "fg": {
-    "type": "tex",
-    "kind": "gris",
-    "seed": 2,
-    "speed": 3
-   },
-   "font": "mont",
-   "dur": 4
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "IMAGINAS",
-   "fit": 0.93,
-   "maxh": 0.27,
-   "bg": {
-    "type": "tex",
-    "kind": "sol",
-    "seed": 3,
-    "speed": 4
-   },
-   "fg": {
-    "type": "video",
-    "src": "src/nubes.mp4",
+    "type": "foto",
+    "src": "src/anillo.jpg",
+    "s": [
+     1.2,
+     1.4
+    ],
+    "x": 0.1,
+    "y": 0.02,
     "look": {
      "stops": [
       [
        0,
-       "#ff7a1a"
+       "#0a0502"
       ],
       [
-       0.5,
+       0.35,
+       "#7a2f06"
+      ],
+      [
+       0.68,
        "#ff7a1a"
       ],
       [
        1,
-       "#e8fbff"
+       "#fff1e2"
       ]
      ]
     },
-    "speed": 3
+    "sat": null
    },
+   "text": "DE",
+   "fit": 0.7,
+   "maxh": 0.3,
+   "fg_neg": 1.7,
    "font": "mont",
-   "dur": 10
+   "inv": [
+    6,
+    7
+   ]
   },
   {
    "scene": "sx_palabra",
+   "dur": 30,
    "look": "none",
-   "text": "IMAGINAS",
-   "fit": 0.93,
-   "maxh": 0.27,
-   "bg": {
-    "type": "tex",
-    "kind": "fuego",
-    "seed": 2,
-    "speed": 5
-   },
-   "fg": {
-    "type": "tex",
-    "kind": "gris",
-    "seed": 5,
-    "speed": 3
-   },
-   "font": "mont",
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "IMAGINAS",
-   "fit": 0.93,
-   "maxh": 0.27,
-   "deco_back": [
+   "bg": [
     {
-     "type": "sol",
-     "fill": {
-      "type": "tex",
-      "kind": "sol",
-      "speed": 2
-     }
+     "type": "foto",
+     "src": "src/orion.jpg",
+     "s": [
+      1.0,
+      1.08
+     ],
+     "contraste": 0.8,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#0a0502"
+       ],
+       [
+        0.35,
+        "#7a2f06"
+       ],
+       [
+        0.68,
+        "#ff7a1a"
+       ],
+       [
+        1,
+        "#fff1e2"
+       ]
+      ]
+     },
+     "sat": null
+    },
+    {
+     "type": "foto",
+     "src": "src/casiopea.jpg",
+     "s": [
+      1.0,
+      1.08
+     ],
+     "contraste": 1.25,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#0a0502"
+       ],
+       [
+        0.35,
+        "#7a2f06"
+       ],
+       [
+        0.68,
+        "#ff7a1a"
+       ],
+       [
+        1,
+        "#fff1e2"
+       ]
+      ]
+     },
+     "sat": null
+    },
+    {
+     "type": "foto",
+     "src": "src/cangrejo.jpg",
+     "s": [
+      1.1,
+      1.25
+     ],
+     "contraste": 0.62,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#0a0502"
+       ],
+       [
+        0.35,
+        "#7a2f06"
+       ],
+       [
+        0.68,
+        "#ff7a1a"
+       ],
+       [
+        1,
+        "#fff1e2"
+       ]
+      ]
+     },
+     "sat": null
     }
    ],
-   "deco": [
-    {
-     "type": "estrellas",
-     "n": 6,
-     "clear": 0.33,
-     "seed": 31
-    }
+   "text": [
+    "ESTRE",
+    "LLAS"
    ],
-   "font": "mont",
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "ES",
-   "fit": 0.354,
-   "deco_back": [
-    {
-     "type": "sol",
-     "fill": {
-      "type": "tex",
-      "kind": "sol",
-      "speed": 2
-     }
-    }
-   ],
-   "deco": [
-    {
-     "type": "estrellas",
-     "n": 6,
-     "clear": 0.33,
-     "seed": 31
-    }
-   ],
-   "fg_deco": [
-    {
-     "type": "tinta",
-     "x": 0.52,
-     "y": 0.55,
-     "r": 0.05,
-     "fill": "#000000",
-     "seed": 9,
-     "blur": 3
-    }
-   ],
-   "font": "mont",
-   "dur": 5
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "TUYA",
    "fit": 0.9,
+   "maxh": 0.3,
+   "fg_neg": 1.7,
+   "font": "mont",
+   "gap": 0.1,
+   "neg_sat": 0.35,
+   "bg_hold": 11,
+   "inv": [
+    11,
+    22
+   ]
+  },
+  {
+   "scene": "sx_figuras",
+   "dur": 26,
+   "look": "none",
+   "mode": "glow",
+   "figs": [
+    {
+     "mate": "src/astronauta_1.png",
+     "x": 0.5,
+     "y": 0.46,
+     "h": 0.4,
+     "rot": 10,
+     "dy": -0.0006
+    },
+    {
+     "mate": "src/astronauta_2.png",
+     "x": 0.2,
+     "y": 0.25,
+     "h": 0.17,
+     "rot": -38,
+     "spin": 0.35
+    },
+    {
+     "mate": "src/astronauta_1.png",
+     "x": 0.82,
+     "y": 0.22,
+     "h": 0.15,
+     "rot": 60,
+     "spin": -0.4
+    },
+    {
+     "mate": "src/astronauta_1.png",
+     "x": 0.24,
+     "y": 0.72,
+     "h": 0.13,
+     "rot": 120,
+     "spin": 0.3
+    },
+    {
+     "mate": "src/astronauta_2.png",
+     "x": 0.78,
+     "y": 0.7,
+     "h": 0.18,
+     "rot": 24,
+     "spin": -0.25
+    }
+   ],
+   "light": {
+    "x": 0.5,
+    "y": 0.24,
+    "r": 0.6,
+    "c0": "#ff5a10"
+   },
+   "color": "#fff0c0",
+   "glow": "#ff9a28"
+  },
+  {
+   "scene": "sx_figuras",
+   "dur": 9,
+   "look": "none",
+   "mode": "tinta",
+   "figs": [
+    {
+     "mate": "src/astronauta_1.png",
+     "x": 0.5,
+     "y": 0.46,
+     "h": 0.4,
+     "rot": 10,
+     "dy": -0.0006
+    },
+    {
+     "mate": "src/astronauta_2.png",
+     "x": 0.2,
+     "y": 0.25,
+     "h": 0.17,
+     "rot": -38,
+     "spin": 0.35
+    },
+    {
+     "mate": "src/astronauta_1.png",
+     "x": 0.82,
+     "y": 0.22,
+     "h": 0.15,
+     "rot": 60,
+     "spin": -0.4
+    },
+    {
+     "mate": "src/astronauta_1.png",
+     "x": 0.24,
+     "y": 0.72,
+     "h": 0.13,
+     "rot": 120,
+     "spin": 0.3
+    },
+    {
+     "mate": "src/astronauta_2.png",
+     "x": 0.78,
+     "y": 0.7,
+     "h": 0.18,
+     "rot": 24,
+     "spin": -0.25
+    }
+   ],
+   "spot": [
+    0.5,
+    0.24,
+    0.05,
+    0.9
+   ],
+   "finish": {
+    "vignette": 0,
+    "grain": 0.035,
+    "bloom": 0,
+    "soft": 0.3,
+    "ca": 0.0016,
+    "cap": 1.0
+   }
+  },
+  {
+   "scene": "sx_palabra",
+   "dur": 13,
+   "look": "none",
+   "bg": "#000000",
+   "text": [
+    "QUE",
+    "YA"
+   ],
+   "fit": 0.74,
+   "maxh": 0.22,
+   "font": "mont",
+   "gap": 0.12,
+   "fg": "#ffffff",
    "deco_back": [
     {
-     "type": "sol",
-     "fill": {
-      "type": "tex",
-      "kind": "sol",
-      "speed": 2
-     }
-    }
-   ],
-   "deco": [
-    {
-     "type": "estrellas",
-     "n": 6,
-     "clear": 0.45,
-     "seed": 41
-    }
-   ],
-   "fg_deco": [
-    {
-     "type": "tinta",
-     "x": 0.5,
-     "y": 0.52,
-     "r": 0.06,
-     "fill": "#000000",
-     "seed": 4,
-     "blur": 3
+     "type": "figs",
+     "fill": "#ffffff",
+     "glow": "#ffffff",
+     "blur": 1.5,
+     "figs": [
+      {
+       "mate": "src/astronauta_2.png",
+       "x": 0.8,
+       "y": 0.2,
+       "h": 0.26,
+       "rot": 30,
+       "spin": 0.5
+      },
+      {
+       "mate": "src/astronauta_1.png",
+       "x": 0.2,
+       "y": 0.78,
+       "h": 0.24,
+       "rot": -140,
+       "spin": -0.5
+      }
+     ]
     }
    ],
    "inv": [
@@ -1978,575 +732,518 @@
     7,
     8,
     9,
-    10
-   ],
-   "font": "mont",
-   "dur": 16
+    10,
+    11,
+    12
+   ]
   },
   {
    "scene": "sx_palabra",
+   "dur": 2,
    "look": "none",
-   "text": "TUYA",
+   "bg": "#ffffff",
+   "font": "mont",
+   "finish": {
+    "vignette": 0,
+    "grain": 0.035,
+    "bloom": 0,
+    "soft": 0.3,
+    "ca": 0.0016,
+    "cap": 1.0
+   }
+  },
+  {
+   "scene": "sx_palabra",
+   "dur": 44,
+   "look": "none",
+   "bg": {
+    "type": "foto",
+    "src": "src/supernova.mp4",
+    "s": [
+     1.5,
+     2.1
+    ],
+    "contraste": 1.7,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#0a0502"
+      ],
+      [
+       0.35,
+       "#7a2f06"
+      ],
+      [
+       0.68,
+       "#ff7a1a"
+      ],
+      [
+       1,
+       "#fff1e2"
+      ]
+     ]
+    },
+    "sat": null,
+    "in": 0.5,
+    "speed": 2.2
+   },
+   "text": [
+    "MURIE",
+    "RON"
+   ],
    "fit": 0.9,
-   "bg": {
-    "type": "grid",
-    "color": "#c8c8c8",
-    "line": "#4a4a4a",
-    "cell": 0.1
-   },
-   "fg": "#3a3a3a",
+   "maxh": 0.3,
+   "fg_neg": 1.7,
    "font": "mont",
-   "dur": 2
-  },
-  {
-   "scene": "sx_figuras",
-   "look": "none",
-   "mode": "blanca",
-   "figs": [
-    {
-     "x": 0.55,
-     "y": 0.45,
-     "h": 0.2,
-     "pose": "flota",
-     "rot": -15
-    }
-   ],
-   "deco": [
-    {
-     "type": "bokeh",
-     "alpha": 0.08
-    }
-   ],
-   "dur": 3
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "TÚ",
-   "fit": 0.354,
-   "bg": {
-    "type": "tex",
-    "kind": "madera",
-    "stretch": 6
-   },
-   "fg": {
-    "type": "video",
-    "src": "src/nubes.mp4",
-    "speed": 2
-   },
+   "gap": 0.1,
    "inv": [
-    3,
-    4
+    30,
+    31
    ],
-   "font": "mont",
-   "dur": 5
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "LA",
-   "fit": 0.354,
-   "bg": {
-    "type": "tex",
-    "kind": "madera",
-    "stretch": 6
-   },
-   "fg": {
-    "type": "video",
-    "src": "src/nubes.mp4",
-    "speed": 2,
-    "in": 2
-   },
-   "font": "mont",
-   "dur": 4
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "GUÍAS",
-   "fit": 0.9,
-   "bg": "#020202",
-   "deco": [
+   "post": [
     {
-     "type": "trazo",
-     "p": [
-      0,
-      0.0,
-      0.42,
-      0.38
-     ],
-     "w": 0.07,
-     "seed": 1,
-     "frames": 4,
-     "diff": true
-    },
-    {
-     "type": "trazo",
-     "p": [
-      1,
-      0.0,
-      0.6,
-      0.36
-     ],
-     "w": 0.07,
-     "seed": 2,
-     "frames": 4,
-     "diff": true
-    },
-    {
-     "type": "trazo",
-     "p": [
-      0,
-      1,
-      0.4,
-      0.64
-     ],
-     "w": 0.07,
-     "seed": 3,
-     "frames": 4,
-     "diff": true
-    },
-    {
-     "type": "trazo",
-     "p": [
-      1,
-      1,
-      0.62,
-      0.66
-     ],
-     "w": 0.07,
-     "seed": 4,
-     "frames": 4,
-     "diff": true
+     "type": "sx_rgb",
+     "start": 0,
+     "dur": 3,
+     "px": 22
     }
-   ],
-   "inv": [
-    7
-   ],
-   "font": "mont",
-   "dur": 8
+   ]
   },
   {
    "scene": "sx_palabra",
-   "look": "none",
-   "text": "COMO",
-   "fit": 0.85,
-   "bg": "#060406",
-   "deco": [
-    {
-     "type": "trazo",
-     "p": [
-      0,
-      0.5,
-      0.46,
-      0.52
-     ],
-     "w": 0.1,
-     "seed": 5,
-     "frames": 3,
-     "diff": true
-    },
-    {
-     "type": "trazo",
-     "p": [
-      1,
-      0.5,
-      0.56,
-      0.5
-     ],
-     "w": 0.1,
-     "seed": 6,
-     "frames": 3,
-     "diff": true
-    },
-    {
-     "type": "bokeh",
-     "n": 6,
-     "alpha": 0.2
-    }
-   ],
-   "font": "mont",
-   "dur": 13
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "UNA",
-   "fit": 0.708,
-   "bg": "#060406",
-   "deco": [
-    {
-     "type": "trazo",
-     "p": [
-      0,
-      0.5,
-      0.46,
-      0.52
-     ],
-     "w": 0.1,
-     "seed": 5,
-     "frames": 3,
-     "diff": true
-    },
-    {
-     "type": "trazo",
-     "p": [
-      1,
-      0.5,
-      0.56,
-      0.5
-     ],
-     "w": 0.1,
-     "seed": 6,
-     "frames": 3,
-     "diff": true
-    },
-    {
-     "type": "bokeh",
-     "n": 6,
-     "alpha": 0.2
-    }
-   ],
-   "font": "mont",
-   "dur": 4
-  },
-  {
-   "scene": "sx_palabra",
+   "dur": 78,
    "look": "none",
    "bg": {
-    "type": "video",
-    "src": "src/rio.mp4",
-    "look": {
-     "stops": [
-      [
-       0,
-       "#031418"
-      ],
-      [
-       0.5,
-       "#ff7a1a"
-      ],
-      [
-       1,
-       "#ffd9b8"
-      ]
-     ]
-    }
-   },
-   "dur": 3
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "GRAN",
-   "fit": 0.59,
-   "bg": {
-    "type": "video",
-    "src": "src/rio.mp4",
-    "look": {
-     "stops": [
-      [
-       0,
-       "#031418"
-      ],
-      [
-       0.5,
-       "#ff7a1a"
-      ],
-      [
-       1,
-       "#ffd9b8"
-      ]
-     ]
-    }
-   },
-   "fg": "#ffd9b8",
-   "font": "mont",
-   "dur": 2
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "OLA",
-   "fit": 0.826,
-   "bg": {
-    "type": "video",
-    "src": "src/rio.mp4",
-    "look": {
-     "stops": [
-      [
-       0,
-       "#031418"
-      ],
-      [
-       0.5,
-       "#ff7a1a"
-      ],
-      [
-       1,
-       "#ffd9b8"
-      ]
-     ]
-    }
-   },
-   "fg": {
-    "type": "video",
-    "src": "src/rio.mp4",
-    "look": {
-     "stops": [
-      [
-       0,
-       "#ff7a1a"
-      ],
-      [
-       1,
-       "#ffd9b8"
-      ]
-     ]
-    }
-   },
-   "font": "mont",
-   "dur": 1
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "OLA",
-   "fit": 0.9,
-   "maxh": 0.44,
-   "y": 0.52,
-   "bg": {
-    "type": "video",
-    "src": "src/rio.mp4",
-    "look": {
-     "stops": [
-      [
-       0,
-       "#02060a"
-      ],
-      [
-       0.6,
-       "#0c2a30"
-      ],
-      [
-       1,
-       "#ffd9b8"
-      ]
-     ]
-    }
-   },
-   "fg": {
-    "type": "video",
-    "src": "src/rio.mp4",
-    "look": {
-     "stops": [
-      [
-       0,
-       "#3a3a48"
-      ],
-      [
-       0.45,
-       "#d8d4e0"
-      ],
-      [
-       1,
-       "#ffffff"
-      ]
-     ]
-    },
-    "speed": 1.5
-   },
-   "inv": [
-    12,
-    13
-   ],
-   "font": "mont",
-   "dur": 14
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "text": "OLA",
-   "fit": 0.9,
-   "maxh": 0.44,
-   "y": 0.52,
-   "bg": {
-    "type": "video",
-    "src": "src/rio.mp4",
-    "look": {
-     "stops": [
-      [
-       0,
-       "#02060a"
-      ],
-      [
-       0.6,
-       "#0c2a30"
-      ],
-      [
-       1,
-       "#ffd9b8"
-      ]
-     ]
-    }
-   },
-   "fg": {
-    "type": "video",
-    "src": "src/rio.mp4",
-    "look": {
-     "stops": [
-      [
-       0,
-       "#3a3a48"
-      ],
-      [
-       0.45,
-       "#d8d4e0"
-      ],
-      [
-       1,
-       "#ffffff"
-      ]
-     ]
-    },
-    "speed": 1.5
-   },
-   "fg_alpha": [
-    0.8,
-    0.1
-   ],
-   "font": "mont",
-   "dur": 9
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "video",
-    "src": "src/rio.mp4",
-    "look": {
-     "stops": [
-      [
-       0,
-       "#010408"
-      ],
-      [
-       0.7,
-       "#0a1e2a"
-      ],
-      [
-       1,
-       "#ff7a1a"
-      ]
-     ]
-    }
-   },
-   "inv": [
-    14,
-    15
-   ],
-   "dur": 16
-  },
-  {
-   "scene": "sx_palabra",
-   "look": "none",
-   "bg": {
-    "type": "tex",
-    "kind": "fuego",
-    "seed": 6,
-    "speed": 1.5
-   },
-   "cam": {
+    "type": "foto",
+    "src": "src/galaxia.jpg",
     "s": [
      1.0,
+     1.16
+    ],
+    "rz": [
+     0,
+     5
+    ],
+    "contraste": 1.25,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#0a0502"
+      ],
+      [
+       0.35,
+       "#7a2f06"
+      ],
+      [
+       0.68,
+       "#ff7a1a"
+      ],
+      [
+       1,
+       "#fff1e2"
+      ]
+     ]
+    },
+    "sat": null
+   },
+   "font": "mont",
+   "deco": [
+    {
+     "type": "figs",
+     "fill": "#04060c",
+     "glow": "#cfe0ff",
+     "glow_r": 16,
+     "blur": 0.8,
+     "figs": [
+      {
+       "mate": "src/astronauta_1.png",
+       "x": 0.24,
+       "y": 0.36,
+       "h": 0.17,
+       "rot": 0,
+       "dx": 0.0042,
+       "dy": 0.0016,
+       "spin": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "sx_palabra",
+   "dur": 12,
+   "look": "none",
+   "bg": "#ffffff",
+   "text": "HOY",
+   "fit": 0.84,
+   "maxh": 0.3,
+   "font": "mont",
+   "fg": "#0a0a0a",
+   "finish": {
+    "vignette": 0,
+    "grain": 0.035,
+    "bloom": 0,
+    "soft": 0.3,
+    "ca": 0.0016,
+    "cap": 1.0
+   },
+   "sil": {
+    "matte": "src/perfil.png",
+    "fino": true,
+    "h": [
+     0.64,
+     0.672
+    ],
+    "x": [
+     0.62,
+     0.62
+    ],
+    "ancla": [
+     0.62,
+     1.0
+    ],
+    "y_bottom": 1.0,
+    "fill": {
+     "type": "foto",
+     "src": "src/cangrejo.jpg",
+     "s": [
+      1.0,
+      1.1
+     ],
+     "contraste": 1.05,
+     "sat": null,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#0a0502"
+       ],
+       [
+        0.35,
+        "#7a2f06"
+       ],
+       [
+        0.68,
+        "#ff7a1a"
+       ],
+       [
+        1,
+        "#fff1e2"
+       ]
+      ]
+     }
+    },
+    "front": false
+   }
+  },
+  {
+   "scene": "sx_palabra",
+   "dur": 34,
+   "look": "none",
+   "bg": [
+    {
+     "type": "foto",
+     "src": "src/globulos.jpg",
+     "s": [
+      1.1,
+      1.3
+     ],
+     "contraste": 1.35,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#0a0502"
+       ],
+       [
+        0.35,
+        "#7a2f06"
+       ],
+       [
+        0.68,
+        "#ff7a1a"
+       ],
+       [
+        1,
+        "#fff1e2"
+       ]
+      ]
+     },
+     "sat": null
+    },
+    {
+     "type": "foto",
+     "src": "src/sol_destello.mp4",
+     "s": [
+      1.0,
+      1.1
+     ],
+     "contraste": 1.2,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#0a0502"
+       ],
+       [
+        0.35,
+        "#7a2f06"
+       ],
+       [
+        0.68,
+        "#ff7a1a"
+       ],
+       [
+        1,
+        "#fff1e2"
+       ]
+      ]
+     },
+     "sat": null
+    }
+   ],
+   "text": "LATEN",
+   "fit": 0.86,
+   "maxh": 0.3,
+   "fg_neg": 1.7,
+   "font": "mont",
+   "bg_hold": 17,
+   "pulso": [
+    [
+     0,
+     1.0
+    ],
+    [
+     4,
+     1.13
+    ],
+    [
+     9,
+     1.0
+    ],
+    [
+     12,
      1.08
+    ],
+    [
+     17,
+     1.0
+    ],
+    [
+     24,
+     1.0
+    ],
+    [
+     28,
+     1.13
+    ],
+    [
+     33,
+     1.0
     ]
-   },
-   "dur": 36
+   ],
+   "inv": [
+    16,
+    17
+   ]
   },
   {
    "scene": "sx_palabra",
+   "dur": 9,
    "look": "none",
    "bg": {
-    "type": "radial",
-    "c0": "#ff7a1a",
-    "c1": "#020818",
-    "r": 0.5,
-    "cy": 0.42,
-    "gamma": 0.8
-   },
-   "deco": [
-    {
-     "type": "disco",
-     "x": 0.47,
-     "y": 0.44,
-     "r": 0.1,
-     "fill": "#010208",
-     "glow": "#ffd9b8",
-     "glow_r": 30
-    }
-   ],
-   "fx": {
-    "gain": [
-     1.0,
-     0.12
-    ]
-   },
-   "cam": {
+    "type": "foto",
+    "src": "src/eclipse.jpg",
     "s": [
-     1.0,
-     1.05
-    ]
+     1.1,
+     1.2
+    ],
+    "contraste": 1.2,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#0a0502"
+      ],
+      [
+       0.35,
+       "#7a2f06"
+      ],
+      [
+       0.68,
+       "#ff7a1a"
+      ],
+      [
+       1,
+       "#fff1e2"
+      ]
+     ]
+    },
+    "sat": null
    },
-   "dur": 119
+   "text": "EN",
+   "fit": 0.7,
+   "maxh": 0.3,
+   "fg_neg": 1.7,
+   "font": "mont"
+  },
+  {
+   "scene": "sx_palabra",
+   "dur": 13,
+   "look": "none",
+   "bg": {
+    "type": "foto",
+    "src": "src/sol_orilla.mp4",
+    "s": [
+     1.05,
+     1.12
+    ],
+    "contraste": 1.2,
+    "look": {
+     "stops": [
+      [
+       0,
+       "#0a0502"
+      ],
+      [
+       0.35,
+       "#7a2f06"
+      ],
+      [
+       0.68,
+       "#ff7a1a"
+      ],
+      [
+       1,
+       "#fff1e2"
+      ]
+     ]
+    },
+    "sat": null
+   },
+   "text": "TI",
+   "fit": 0.6,
+   "maxh": 0.3,
+   "fg_neg": 1.7,
+   "font": "mont",
+   "inv": [
+    11,
+    12
+   ]
+  },
+  {
+   "scene": "sx_palabra",
+   "dur": 82,
+   "look": "none",
+   "bg": "#000000",
+   "font": "mont",
+   "sil": {
+    "matte": "src/perfil.png",
+    "fino": true,
+    "h": [
+     0.8,
+     0.88
+    ],
+    "x": [
+     0.6,
+     0.6
+    ],
+    "ancla": [
+     0.62,
+     1.0
+    ],
+    "y_bottom": 1.0,
+    "fill": {
+     "type": "foto",
+     "src": "src/orion.jpg",
+     "s": [
+      1.0,
+      1.2
+     ],
+     "contraste": 0.95,
+     "sat": null,
+     "rz": [
+      0,
+      6
+     ],
+     "look": {
+      "stops": [
+       [
+        0,
+        "#0a0502"
+       ],
+       [
+        0.35,
+        "#7a2f06"
+       ],
+       [
+        0.68,
+        "#ff7a1a"
+       ],
+       [
+        1,
+        "#fff1e2"
+       ]
+      ]
+     }
+    },
+    "glow": "#ff8a3a",
+    "glow_r": 60,
+    "glow_k": 0.55,
+    "eco": {
+     "n": 4,
+     "dx": -0.03,
+     "s": 0.05,
+     "alpha": 0.5,
+     "linea": true,
+     "fill": "#ff7a1a"
+    }
+   },
+   "tout": {
+    "type": "fadeout",
+    "frames": 26
+   }
   }
  ],
+ "captions": [],
  "gfx": [
   {
    "type": "sx_hud",
    "start": 0,
-   "dur": 545,
+   "dur": 475,
    "tl": [
     "AI LAB SCHOOL",
     "TIJUANA · 2026"
    ],
    "tr": [
     "APRENDE IA",
-    "SIN CÓDIGO"
+    "HACIENDO"
    ],
    "logo": false,
-   "bc": [
-    "CURSOS EN VIVO DE INTELIGENCIA ARTIFICIAL PARA PROFESIONALES Y NEGOCIOS"
-   ],
-   "bc_size": 0.016
+   "bc": [],
+   "size": 0.024
   },
   {
    "type": "sx_frase",
-   "start": 407,
-   "dur": 56,
-   "text": "comenta IA y te mandamos el temario",
+   "start": 275,
+   "dur": 70,
+   "text": "y todo lo que soltaron cruzó el espacio",
+   "y": 0.7,
+   "size": 0.056,
    "color": "#ff7a1a",
-   "font": "montb",
-   "size": 0.05,
-   "y": 0.7
+   "wipe": 6
   },
   {
    "type": "sx_frase",
-   "start": 463,
-   "dur": 80,
-   "text": "síguenos: @ailabschool",
-   "color": "#ffffff",
-   "font": "montb",
-   "size": 0.05,
-   "y": 0.6
-  },
-  {
-   "type": "sx_fade",
-   "start": 545,
-   "dur": 37,
-   "mode": "mono",
-   "text": "[comenta · sigue · AI Lab School]",
-   "y": 0.6
+   "start": 427,
+   "dur": 48,
+   "text": "llevas el cielo por dentro",
+   "y": 0.74,
+   "size": 0.056,
+   "color": "#ff7a1a",
+   "wipe": 6
   }
  ]
 }
