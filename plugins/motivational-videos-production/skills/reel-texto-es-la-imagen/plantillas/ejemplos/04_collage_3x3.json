@@ -66,13 +66,16 @@
      "alinear": "centro",
      "vertical": "centro",
      "fuente": "sans",
-     "tam": 0.05,
+     "tam": 0.062,
      "aparicion": {
       "tipo": "palabra",
       "modo": "lista",
       "tiempos": [
        0.0
       ]
+     },
+     "horizontal": {
+      "tam": 0.05
      }
     }
    ]

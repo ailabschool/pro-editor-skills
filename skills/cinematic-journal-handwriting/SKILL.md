@@ -67,7 +67,7 @@ python3 ../../kit/proedit.py edl.json salida.mp4
 
 1. **Un solo color, dos temperaturas.** `look(gamma, mix)` es una curva sobre la luz de la toma: negro → rojo quemado → naranja → durazno. Con `mix` 0.86–0.94 queda un resto de piel. Cada tres o cuatro planos entra uno `FRIO` (casi natural) para que el ojo descanse y la palabra roja mande.
 2. **Levanta los medios, no el negro**: `gamma` 0.44–0.6 en tomas muy oscuras; 0.9–1.3 si ya hay lámpara. El negro se queda en 0–10.
-3. **Palabra roja**: MAYÚSCULAS, negrita, alto de mayúscula **0.0344 H**, #f3380b con halo, centrada. Una a la vez. Si la frase es larga, se dice en varias palabras seguidas.
+3. **Palabra roja**: MAYÚSCULAS, SemiBold (`"peso": "SemiBold"`), alto de mayúscula **0.0344 H**, #f3380b casi sin halo (`"halo": 0.06`), centrada. En el reel el trazo mide 0.17 del alto de la letra y no brilla: con Bold y halo se ve de plantilla. Una a la vez. Si la frase es larga, se dice en varias palabras seguidas.
 4. **La palabra se queda y el plano cambia**: dos planos de 10–16 cuadros por palabra. Así se alcanza a leer y a la vez no se detiene.
 5. **Columna**: una palabra por renglón, alto 0.0208 H, renglones muy separados (0.128 H en vertical, 0.152 en horizontal), sobre la parte **oscura** de la silueta.
 6. **Pluma a doses**: letra, trazos y garabatos cambian cada 2 cuadros. `"suelto": 1` dibuja letra por letra, con giro, tamaño y presión apenas distintos: dos «a» seguidas no salen iguales.

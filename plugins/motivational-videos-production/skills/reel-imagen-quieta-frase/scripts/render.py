@@ -2,8 +2,10 @@
 """Render de un reel «imagen casi quieta + frase» desde un proyecto JSON.
 
   python3 render.py proyecto.json [--borrador] [--salida x.mp4] [--sin-audio] [--formato 9:16|16:9]
+  python3 render.py proyecto.json --hoja hoja.jpg [--cada 1.0]     # solo una hoja de cuadros, antes de renderizar
 
 --borrador renderiza a la mitad (540×960 o 960×540) para iterar rápido (mismo encuadre, texto proporcional).
+Cada plano o texto puede traer "vertical": {...} y "horizontal": {...}: lo que diga ahí pisa lo demás en ese formato.
 --formato cambia el lienzo sin tocar el proyecto (9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO); en el JSON es
 "lienzo": "16:9" o "W"/"H". En horizontal la banda llena el cuadro (16:9) o lleva barras a los lados (4:3),
 el marco y el cuadrado se ajustan al alto, las franjas van lado a lado y el texto que en vertical caía en
@@ -73,12 +75,14 @@ def mascara_marco(w, h, radio, borde):
 class Fuente:
     """Una fuente de imagen para un plano: generador, imagen fija o video."""
     def __init__(self, spec, w, h, base, escala_gen=0.5, seed=0):
-        self.w, self.h = w, h; f = spec["fuente"]; self.kind = None
+        self.w, self.h = w, h; f = spec["fuente"]; self.kind = None; self.centro = spec.get("centro", [0.5, 0.5])
         if f.startswith("gen:"):
             g = GENERADORES[f[4:]]; gw, gh = max(32, int(w*escala_gen)), max(32, int(h*escala_gen))
             self.g = g(gw, gh, seed=spec.get("seed", seed), **spec.get("params", {})); self.kind = "gen"
         else:
             path = f if os.path.isabs(f) else os.path.join(base, f)
+            if not os.path.exists(path):
+                raise SystemExit(f"Falta {path}. Si es el ejemplo de la skill, bájalo con: python3 scripts/bajar_material.py")
             ext = os.path.splitext(path)[1].lower()
             if ext in (".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".bmp"):
                 im = cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2RGB).astype(np.float32)/255
@@ -86,20 +90,31 @@ class Fuente:
             else:
                 self.cap = cv2.VideoCapture(path); self.cap.set(cv2.CAP_PROP_POS_MSEC, spec.get("desde", 0)*1000)
                 self.vfps = self.cap.get(cv2.CAP_PROP_FPS) or 30; self.last = None; self.kind = "vid"; self.vt = -1
+        self.viento = spec.get("viento", 0)            # fotos: mece la sombra de las hojas (px a 1080; 5-9)
+        self.vel = spec.get("vel", 1.0)
         m = spec.get("mov", {}); self.z = m.get("zoom", [1.0, 1.0]); self.pan = m.get("pan", [[0, 0], [0, 0]])
         self.dur = spec["dur"]
     def _cover(self, im, extra=1.0):
         H, W = im.shape[:2]; s = max(self.w/W, self.h/H)*extra
         im = cv2.resize(im, (int(W*s+0.5), int(H*s+0.5)), interpolation=cv2.INTER_AREA)
-        y = (im.shape[0]-int(self.h*extra))//2; x = (im.shape[1]-int(self.w*extra))//2
+        y = int((im.shape[0]-int(self.h*extra))*self.centro[1]); x = int((im.shape[1]-int(self.w*extra))*self.centro[0])
         return im[max(0, y):max(0, y)+int(self.h*extra), max(0, x):max(0, x)+int(self.w*extra)]
+    def _mecer(self, im, t):
+        """Viento sobre una foto de sombras: ondas lentas y desfasadas; arriba se mueve más que abajo, como una rama."""
+        h, w = im.shape[:2]
+        if not hasattr(self, "_xy"): self._xy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+        X, Y = self._xy; k = 2*np.pi/min(w, h); a = self.viento*min(w, h)/1080
+        r = 0.55 + 0.45*np.sin(0.31*t*2 + 0.6)                                    # ráfagas
+        dx = a*r*(np.sin(Y*k*0.7 + t*1.1) + 0.5*np.sin(X*k*1.6 + Y*k*0.9 - t*1.9))
+        dy = a*r*0.45*(np.sin(X*k*0.9 - t*1.3) + 0.4*np.sin(Y*k*1.9 + t*2.3))
+        return cv2.remap(im, (X + dx).astype(np.float32), (Y + dy).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     def frame(self, t):
         if self.kind == "gen":
             f = cv2.resize(self.g.frame(t), (self.w, self.h), interpolation=cv2.INTER_CUBIC)
         elif self.kind == "img":
-            f = self.img
+            f = self._mecer(self.img, t) if self.viento else self.img
         else:
-            want = int(t*self.vfps)
+            want = int(t*self.vel*self.vfps + 1e-6)
             while self.vt < want:
                 ok, fr = self.cap.read()
                 if not ok: break
@@ -116,10 +131,17 @@ class Fuente:
             f = cv2.warpAffine(f, M, (self.w, self.h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         return f
 
-def render(p, borrador=False, salida=None, sin_audio=False, formato=None):
+def por_formato(d, clave):
+    d = dict(d); e = d.pop(clave, None); d.pop("vertical" if clave == "horizontal" else "horizontal", None)
+    return merge(d, e) if e else d
+
+def render(p, borrador=False, salida=None, sin_audio=False, formato=None, hoja=None, cada=1.0):
     W, H, fps = p.get("W", 1080), p.get("H", 1920), p.get("fps", 30)
     if formato or p.get("lienzo"): W, H = tam_formato(formato or p["lienzo"])
     if borrador: W, H = W//2, H//2
+    cl = "horizontal" if W > H else "vertical"; p = por_formato(p, cl)
+    p["planos"] = [por_formato(x, cl) for x in p["planos"]]
+    p["texto"] = [por_formato({**x, **({"bloques": [por_formato(y, cl) for y in x["bloques"]]} if "bloques" in x else {})}, cl) for x in p.get("texto", [])]
     fmt = p.get("formato", {"tipo": "vertical"}); ax, ay, aw, ah = area_de(fmt, W, H)
     planos = p["planos"]; dur = p.get("duracion") or sum(pl["dur"] for pl in planos)
     starts = np.cumsum([0] + [pl["dur"] for pl in planos])
@@ -155,11 +177,12 @@ def render(p, borrador=False, salida=None, sin_audio=False, formato=None):
     # registro de cajas de texto para QA de zonas seguras
     out = salida or os.path.join(p["_base"], p.get("salida", "salida.mp4"))
     tmpdir = tempfile.mkdtemp(prefix="rqf_"); vtmp = os.path.join(tmpdir, "v.mp4")
-    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
-                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", vtmp], stdin=subprocess.PIPE)
+    ff = None if hoja else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", str(p.get("crf", 20)), "-pix_fmt", "yuv420p", vtmp], stdin=subprocess.PIPE)
     avisos = []
     N = int(round(dur*fps)); t0 = time.time(); fondo = np.array(p.get("fondo", [0, 0, 0]), np.float32)/255
-    for k in range(N):
+    muestras = []
+    for k in (range(int(fps*cada/2), N, max(1, int(fps*cada))) if hoja else range(N)):
         t = k/fps; i = int(np.searchsorted(starts, t, side="right")-1); i = min(i, len(planos)-1); lt = t - starts[i]
         canvas = np.empty((H, W, 3), np.float32); canvas[:] = fondo
         for j, r in enumerate(rects):
@@ -185,14 +208,22 @@ def render(p, borrador=False, salida=None, sin_audio=False, formato=None):
                 ys, xs = slice(max(0, y0_), max(0, y0_+a_.shape[0])), slice(max(0, x0_), max(0, x0_+a_.shape[1]))
                 al = a_[:canvas[ys, xs].shape[0], :canvas[ys, xs].shape[1], 3] > 0.5
                 if al.any():
-                    bg = canvas[ys, xs][al]; Lb = float(np.percentile(bg @ np.array([0.2126, 0.7152, 0.0722]), 90))
+                    bg = canvas[ys, xs][al]; Lb = float(np.percentile(bg @ np.array([0.2126, 0.7152, 0.0722]), 90)) * (1 - 0.5*est.get("sombra", 0.35))   # la sombra de la letra oscurece lo que tiene detrás
                     col = a_[..., :3][a_[..., 3] > 0.9]; Lt = float(np.median(col @ np.array([0.2126, 0.7152, 0.0722]))) if len(col) else 1.0
                     lin = lambda v: ((v+0.055)/1.055)**2.4
                     cr = (max(lin(Lt), lin(Lb))+0.05)/(min(lin(Lt), lin(Lb))+0.05)
                     if cr < 3.0: avisos.append(f"contraste bajo {cr:.1f}:1 en t={t:.2f}s (fondo claro bajo el texto): mueve el texto o cambia color")
         canvas = txt.aplicar(canvas, t)
+        if hoja:
+            m8 = (np.clip(canvas, 0, 1)*255+0.5).astype(np.uint8)[..., ::-1].copy(); m8 = cv2.resize(m8, (480, round(480*H/W)) if W > H else (300, round(300*H/W)), interpolation=cv2.INTER_AREA)
+            cv2.putText(m8, f"{t:.1f}s", (6, 16), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 255, 255), 1, cv2.LINE_AA); muestras.append(m8); continue
         ff.stdin.write((np.clip(canvas, 0, 1)*255+0.5).astype(np.uint8).tobytes())
         if k % (fps*2) == 0: print(f"  cuadro {k}/{N}  {time.time()-t0:.0f}s", flush=True)
+    if hoja:
+        c = 4 if W > H else 7; muestras += [np.zeros_like(muestras[0])]*(-len(muestras) % c)
+        cv2.imwrite(hoja, np.concatenate([np.concatenate(muestras[i:i+c], 1) for i in range(0, len(muestras), c)], 0), [1, 88])
+        for av in avisos: print("AVISO:", av)
+        print("hoja:", hoja); return hoja
     ff.stdin.close(); ff.wait()
     for av in avisos: print("AVISO:", av)
     json.dump(dict(W=W, H=H, area=[ax, ay, aw, ah], cajas_texto=txt.cajas, avisos=avisos), open(out + ".texto.json", "w"))
@@ -210,5 +241,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("proyecto"); ap.add_argument("--borrador", action="store_true")
     ap.add_argument("--salida"); ap.add_argument("--sin-audio", action="store_true")
     ap.add_argument("--formato", default=None, help="9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO (por defecto el del proyecto: 1080x1920)")
+    ap.add_argument("--hoja", default=None, help="guarda una hoja de cuadros y termina"); ap.add_argument("--cada", type=float, default=1.0)
     a = ap.parse_args()
-    render(cargar(a.proyecto), a.borrador, a.salida, a.sin_audio, a.formato)
+    render(cargar(a.proyecto), a.borrador, a.salida, a.sin_audio, a.formato, a.hoja, a.cada)

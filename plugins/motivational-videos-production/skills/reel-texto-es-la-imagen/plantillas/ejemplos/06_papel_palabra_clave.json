@@ -26,16 +26,16 @@
    "capas": [
     {
      "fuente": "garamond",
-     "tam": 0.115,
+     "tam": 0.185,
      "interlineado": 0.95,
      "color": "#F3D9A6",
      "alinear": "izq",
      "tipo": "texto",
      "texto": "¿Por qué / esto me / *genera* / algo?",
      "caja": [
-      0.12,
-      0.22,
-      0.8,
+      0.09,
+      0.18,
+      0.84,
       0.6
      ],
      "color_por_fondo": [
@@ -60,7 +60,7 @@
        {
         "fuente": "sans_black",
         "mayus": true,
-        "tam": 0.09
+        "tam": 0.13
        },
        {
         "fuente": "garamond_it"
@@ -69,6 +69,37 @@
         "fuente": "mano"
        }
       ]
+     },
+     "horizontal": {
+      "tam": 0.115,
+      "caja": [
+       0.12,
+       0.22,
+       0.8,
+       0.6
+      ],
+      "clave": {
+       "espera": 0.5,
+       "ciclo": 0.28,
+       "vueltas": 1,
+       "parar_en": 0,
+       "variantes": [
+        {
+         "fuente": "garamond"
+        },
+        {
+         "fuente": "sans_black",
+         "mayus": true,
+         "tam": 0.09
+        },
+        {
+         "fuente": "garamond_it"
+        },
+        {
+         "fuente": "mano"
+        }
+       ]
+      }
      }
     }
    ]
@@ -88,36 +119,53 @@
     {
      "tipo": "rect",
      "caja": [
-      0.27,
+      0.12,
       0.2,
-      0.46,
-      0.34
+      0.76,
+      0.42
      ],
      "fondo": {
       "tipo": "textura",
       "clase": "arrugado",
       "color": "#E98A99",
       "semilla": 5
+     },
+     "horizontal": {
+      "caja": [
+       0.27,
+       0.2,
+       0.46,
+       0.34
+      ]
      }
     },
     {
      "fuente": "garamond",
-     "tam": 0.055,
+     "tam": 0.115,
      "interlineado": 0.95,
      "color": "#F6E3A1",
      "alinear": "centro",
      "tipo": "texto",
      "texto": "¿Por qué / esto me / genera / algo?",
      "caja": [
-      0.29,
-      0.22,
-      0.42,
-      0.3
+      0.14,
+      0.21,
+      0.72,
+      0.4
      ],
      "vertical": "centro",
      "aparicion": {
       "tipo": "todo",
       "desde": 0
+     },
+     "horizontal": {
+      "caja": [
+       0.29,
+       0.22,
+       0.42,
+       0.3
+      ],
+      "tam": 0.055
      }
     }
    ]

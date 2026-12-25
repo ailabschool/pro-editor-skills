@@ -1,7 +1,8 @@
 # Fichas por técnica · reel DdwyJtRKnIk
 
 Cuadros a 18 fps. Posiciones en fracción del cuadro (x del ancho, y del alto). Cada ficha dice con qué escena del plugin
-`kit/fx/tp_tinta_particulas.py` se rehace. La reconstrucción (`examples/tinta_particulas`) usa los cuadros 0–205 y 284–400.
+`kit/fx/tp_tinta_particulas.py` se rehace. Los números son los del reel; las claves de cada escena, al día, están en el `SKILL.md` y en
+`examples/tinta_particulas/build_edl.py` (la pieza actual ya no usa `revela`, `a`/`b` ni `tipo`, que eran de la versión anterior).
 
 ## 1 · Enjambre sobre foto de grano duro — `tp_enjambre` (0–41, 42 cuadros)
 - Foto B/N de una figura de espaldas contra el cielo; contraste alto, grano de 2 px muy fuerte, tinte apenas rosado.
@@ -54,11 +55,11 @@ Bloque: escala 1.00 → 1.05, deriva x 0.075 → 0; en A' girado 12° (`bloque.r
 - 175: negro, 2 hojas (0.15 y 0.19 del ancho) a la derecha + `rejilla` de la palabra roja (3 × 5, más viva a la derecha).
 - 176: lo mismo sobre blanco, sin rejilla. 177–178: negro, 1 hoja grande (0.24) + 1 chica. 179–180: negro, 4 hojas encimadas.
 
-## 7 · Garabato de tiza — `tp_garabato` (181–197) y como gráfico `tp_garabato`
+## 7 · Garabato de tiza — `tp_tiza` (181–197) y como gráfico `tp_tiza`
 - Negro; tipo `lazo`; banda 0.03 del alto; se dibuja en 17 cuadros; color `#ae1935`.
 - 198–205: 4 planos de 2 cuadros, foto + tipo `espiral` completa (`frames` 1), 2.6 vueltas, radio 0.26.
 
-## 8 · Forma roja recortada — `tp_cruz` (284–313, 30 cuadros)
+## 8 · Forma roja recortada — `tp_recorte` (284–313, 30 cuadros)
 - Foto oscura con tinte verde-gris; cruz `#c36c60` (barra 0.058 del ancho, 0.21 × 0.50) centrada arriba; salta cada 2 cuadros;
   `frente`: óvalo del sujeto que la tapa. Texto serif blanco 0.034 a máquina (0.8 letras/cuadro) a izquierda y derecha, y 0.50.
 

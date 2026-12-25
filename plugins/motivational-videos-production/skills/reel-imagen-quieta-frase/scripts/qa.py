@@ -20,7 +20,7 @@ dur = float(pr["format"]["duration"]); fps = eval(vs["r_frame_rate"])
 print(f"video   {vs['width']}x{vs['height']} {fps:.2f} fps {vs['codec_name']} {vs.get('pix_fmt')}  dur {dur:.2f}s")
 validas = [tuple(int(x) for x in a.res.lower().split("x"))] if a.res else [(1080, 1920), (1920, 1080)]
 if (vs["width"], vs["height"]) not in validas: fallas.append("resolución distinta de " + " / ".join(f"{w}x{h}" for w, h in validas))
-if abs(fps-30) > 0.01: fallas.append("fps distinto de 30")
+if min(abs(fps-30), abs(fps-24)) > 0.01: fallas.append("fps distinto de 24 o 30")
 if vs.get("pix_fmt") != "yuv420p": fallas.append("pix_fmt no es yuv420p")
 if not (a.dur_min <= dur <= a.dur_max): fallas.append(f"duración fuera de rango {a.dur_min}-{a.dur_max}")
 if not aus: fallas.append("sin pista de audio")

@@ -51,3 +51,10 @@ Cono de luz + figura + `text` tecleado en `type_frames`; `inv`.
 | `pulso` | `sx_palabra` | tamaño de la palabra por cuadro |
 | `sil.fino`, `ancla`, `vaiven`, `eco`, `fill` lista + `cada` | silueta | mate limpio con cámara propia, copias en contorno y relevo de rellenos |
 | `mate` en `figs` y en `sx_cono` | figuras | usa tu propio PNG en lugar de la persona por código |
+| `clave` {`canal` y/r/g/b, `corte`, `gana`, `suave`, `llena`, `quita`} | `sil` y cada figura de `figs` | saca la silueta de la propia toma: lo oscuro (o lo que no es rojo, verde, azul) es la persona |
+| `sigue` "der" / "izq" | `sil` | la espalda que llega cortada a la orilla de la toma sigue bajando, para poder mover a la persona al centro |
+| `in`, `speed`, `caja` | figuras con `mate` | la figura es un video y se toma solo esa parte del cuadro |
+| `contraluz` | `sx_palabra` | la letra queda detrás de todo lo oscuro de la toma, como pintada en la pared de luz |
+| `neg_tono`, `neg_piso`, `inv_sat` | `sx_palabra` | tono del negativo sin color, qué tan oscura puede quedar la letra y destello en negativo sin color |
+| `luz` | `deco`, `deco_back` | otra toma sobre negro que se suma encima (chispas, brasas, polvo); acepta `in`, `speed`, `s`, `x`, `y`, `look`, `alpha` |
+| `x`, `sombra`, `sombra_r` | `sx_frase` | frase fuera del centro y sombra blanda para fondos con detalle |

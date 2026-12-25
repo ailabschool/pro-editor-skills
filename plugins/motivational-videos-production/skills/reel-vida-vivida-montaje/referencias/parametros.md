@@ -7,7 +7,7 @@ Orden de prioridad: valores base → preset → tu JSON (lo tuyo gana). Las ruta
 | Clave | Por defecto | Qué hace |
 |---|---|---|
 | `preset` | `film_your_life` | `film_your_life`, `recap_meses`, `dia_timestamps`, `hopecore_cine`, `notas_celular` |
-| `medios` | `"material/"` | carpeta (recursiva) o lista `[{"ruta","texto","periodo","inicio"}]` |
+| `medios` | `"material/"` | carpeta (recursiva) o lista `[{"ruta","texto","periodo","inicio","pulsos","foco","acercar","alto_pct","h":{},"v":{}}]` |
 | `orden` | `nombre` | `nombre` (orden natural), `fecha` (EXIF/fecha del archivo), `aleatorio` (con `semilla`), `lista` |
 | `musica` | — | cualquier formato que lea ffmpeg (mp3, m4a, wav) |
 | `musica_inicio` | 0 | segundo de la canción donde empieza el reel |
@@ -44,7 +44,7 @@ Orden de prioridad: valores base → preset → tu JSON (lo tuyo gana). Las ruta
 - `textos`: capas fijas `{"texto","fuente","alto_pct","x","y","color","sombra","caja","t0","t1","relativo_area","ocultar_en_chat","ocultar_en_cierre"}`.
   Fuentes: `sans`, `sans_bold`, `sans_light` (Inter), `serif`, `serif_italica` (Crimson Text), `mono` (Anonymous Pro), `mano` (Caveat), o una ruta a .ttf/.otf.
   `caja`: `{"color":[255,255,255],"radio":0.25,"opacidad":1}`.
-- `texto_por_medio.estilo`: `maquina` (etiqueta tecleada; `cps`, `y`, `alto_pct`), `subtitulo` (trozos con `|`; `color`, `y`, `y_en_area`, `fuente`), `grande` (centrado, sans light), `null`.
+- `texto_por_medio.estilo`: `maquina` (etiqueta tecleada; `cps`, `y`, `alto_pct`), `hora` (blanca abajo a la izquierda; `x_h`, `y_h`, `x_v`, `y_v`, `sombra_suave`), `subtitulo` (trozos con `|`; `color`, `y`, `y_en_area`, `fuente`), `grande` (centrado, sans light), `null`.
 - `tablero` (recap): `titulo` [2 líneas], `anio`, `periodos` [...], `alto_pct`.
 - `chat` (notas): `lineas` [{"de":"yo|app","texto"}], `pulsos_por_linea`, `cps`, `alto_pct`, `salto`.
 - `espejo_desde` (notas): fracción del montaje en que el mosaico pasa a caleidoscopio.
@@ -57,4 +57,4 @@ Orden de prioridad: valores base → preset → tu JSON (lo tuyo gana). Las ruta
 - `mezcla`: `{"lufs":-14,"tp":-1.0,"fade_out_s":0.8,"musica_db":0}`.
 
 ## Banderas de línea de comandos
-`--solo-plan`, `--previa` (540×960), `--conservar-mudo`, `--solo-mezcla`.
+`--solo-plan`, `--hoja hoja.jpg`, `--previa` (540×960), `--salida a.mp4`, `--crf 17`, `--conservar-mudo`, `--solo-mezcla`.

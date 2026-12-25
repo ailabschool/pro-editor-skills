@@ -28,7 +28,7 @@ stags = [{k: x for k, x in t.items() if k not in ("language", "handler_name", "v
 firma = b"x264 - core" in open(v, "rb").read()[:4_000_000]
 ok = {
     "resolucion": (vs["width"], vs["height"]) in ([RES] if RES else [(1080, 1920), (1920, 1080)]),
-    "fps_30": abs(fps - 30) < 0.01,
+    "fps_30": min(abs(fps - 30), abs(fps - 24)) < 0.01,
     "h264": vs["codec_name"] == "h264",
     "aac": bool(aus) and aus[0]["codec_name"] == "aac",
     "lufs_-14": I is not None and abs(I + 14) <= 1.0,

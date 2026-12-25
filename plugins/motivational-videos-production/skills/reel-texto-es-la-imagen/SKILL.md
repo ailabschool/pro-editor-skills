@@ -62,18 +62,21 @@ Pieza base de 8–15 s (sin voz) o lo que dure la locución (con voz):
 
 Variantes (presets en `plantillas/ejemplos/`, cada uno renderiza solo):
 
-1. **`01_pared_serif`** — banda 16:9 centrada sobre negro; foto con pared de color (o foto teñida) alternando con papel claro en cada palabra; serif negrita en mayúsculas arriba-izquierda; el color del texto se invierte con el fondo (blanco / carmesí). Segunda frase en sans sobre acuarela. (F2-01, F2-02)
+1. **`01_pared_serif`** — foto con pared de color (o foto teñida) alternando con papel claro en cada palabra; serif negrita en mayúsculas arriba-izquierda; el color del texto se invierte con el fondo (blanco / carmesí). Segunda frase en sans sobre acuarela. (F2-01, F2-02)
 2. **`02_negro_escalonado`** — negro, crema #F3E9D2, renglones escalonados a la derecha mezclando serif fina y grotesca negra; remate con palabra clave que cambia de fuente. (F2-03)
 3. **`03_diptico_libreta`** — papel claro, frase repetida en renglones arriba y abajo, libreta de espiral al centro con dos fotos que cambian cada 4 cuadros alternadas; loop exacto. (F2-04)
 4. **`04_collage_3x3`** — rejilla 3x3, centro negro con la frase base; las 8 celdas se encienden en espiral, una por tiempo musical, con un pie que completa la frase. (F2-05)
 5. **`05_palabra_por_palabra_voz`** — negro, grotesca condensada en mayúsculas justificada; cada palabra entra cuando la voz la dice (lee `words.json`); la frase se corta y la palabra clave aparece sobre una imagen en tarjeta redondeada, ciclando fuentes. (F2-10)
 6. **`06_papel_palabra_clave`** — papeles doblado/arrugado alternando, serif de libro grande, palabra clave con cambio de fuente e inserto «tarjeta sobre foto» al cerrar cada pregunta. (F2-08)
-7. **`07_crawl_cita`** — cita larga que sube por una banda sobre imagen invertida/teñida. (F2-09)
+7. **`07_crawl_cita`** — cita larga que sube sobre imagen invertida/teñida. (F2-09)
 8. **`08_pregunta_cine`** — pregunta de apertura con itálica + serif de cine, halo, grano, viñeta y parpadeo de proyector; luego palabras dispersas alrededor de un objeto. (F2-07)
 9. **`09_tipeo_foto_pila`** — serif pequeña que se escribe con un retrato que salta al lado; después pila de fotos B/N que caen sobre papel con una palabra en itálica. (F2-06)
 
+10. **`10_lo_harias_otra_vez`** — **la muestra de la skill**: una sola idea contada con cinco de estas maquetas a cuadro lleno en los dos formatos (17.7 s, 100 BPM): pared que alterna con pintura, frase sobre un incendio de Turner, collage 3x3 que completa «pero aprendiste…», negro escalonado y papel con palabra clave que cambia de letra y cierra sobre el cielo rojo de Church. **Dos familias en toda la pieza** (Playfair y Archivo Black) y pies con sombra (`velo` 0.8 en la rejilla). Empieza por aquí.
+
 ## Parámetros
 
+- **En vertical, a cuadro lleno.** Una franja de 16:9 en medio de un cuadro negro se ve como video ajeno pegado: en 9:16 el marco es `completo` y la letra crece (serif negrita en mayúsculas 0.11 del ancho, serif de libro 0.18–0.20, condensada 0.20, una palabra sola 0.26). La `banda` queda para horizontal, donde llena el cuadro.
 - **Lienzo**: 1080x1920 (o 1920x1080 con `--formato 16:9`), 30 fps. Marco `completo`, `banda` (alto 0.30–0.42 de la altura, centrada; F2-01/02/07/09) o `caja`.
 - **Duración**: 5–15 s sin voz (loop); con voz, la locución + 0.5–1.5 s de cola.
 - **Ritmo**: una palabra cada corchea: 60/BPM/2 (100 BPM → 0.30 s; 107 BPM → 0.28 s). Con voz: el tiempo de inicio de cada palabra menos 0–0.03 s. Cambio de fuente de la palabra clave: 0.2–0.27 s por variante. Celdas de collage: un tiempo o dos (0.6–1.1 s). Estrobo de libreta: 0.13 s.
@@ -170,7 +173,7 @@ Qué cambia en horizontal:
 
 ## Archivos
 
-- `plantillas/texto_imagen.py` — motor. `plantillas/ejemplos/*.json` — 9 presets + `words_ejemplo.json`.
+- `plantillas/texto_imagen.py` — motor. `plantillas/ejemplos/*.json` — 10 presets + `words_ejemplo.json`.
 - `scripts/` — `words_simulados.py`, `transcribir.py`, `musica.py`, `mezcla.py`, `qa.py`, `bajar_dominio_publico.py`.
 - `assets/fonts/` (OFL) y `assets/ejemplo/` (pinturas de dominio público) con `assets/CREDITOS.md`.
 - `referencias/esquema.md`, `referencias/plantilla-texto.md`, `referencias/mapa-referencias.md`.

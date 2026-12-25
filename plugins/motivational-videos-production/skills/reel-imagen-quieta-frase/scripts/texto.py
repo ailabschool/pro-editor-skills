@@ -3,6 +3,7 @@
 Modos (campo "modo" de cada bloque en proyecto["texto"]):
   fija        una frase toda la duración (o t0–t1). Lo más común de la familia.
   secuencial  bloques que se reemplazan (pregunta partida, definición, cierre).
+  renglones   dos tiempos: el primer renglón ya está en el cuadro 0; el que le da la vuelta entra debajo y se quedan los dos.
   palabra     una sola palabra en pantalla a la vez (voz palabra a palabra).
   cinetico    las palabras se van sumando en su lugar hasta completar la frase.
   subtitulos  frases cortas abajo, opcional caja translúcida (voz/entrevista).
@@ -138,6 +139,14 @@ class Texto:
                     s = {**st, **blk.get("estilo", {})}; s["x"], s["y"] = P(blk.get("x", st["x"]), blk.get("y", st["y"]))
                     a, x0, y0 = capa(blk["texto"], s, W, H)
                     self.items.append((a, x0, y0, blk.get("t0", t0), blk.get("t1", t1), s["fade_in"], s["fade_out"]))
+            elif m == "renglones":
+                lh = st["tam"]*st["interlineado"]*unidad(W, H)
+                x, y = P(st["x"], st["y"]); y_px = y*H
+                for k, rg in enumerate(b["renglones"]):
+                    s = {**st, **rg.get("estilo", {})}; s["x"] = x; s["y"] = (y_px + lh*(k + rg.get("aire", 0)))/H
+                    if rg.get("texto"):
+                        a, x0, y0 = capa(rg["texto"], s, W, H)
+                        r0 = rg.get("t0", t0); self.items.append((a, x0, y0, r0, rg.get("t1", t1), 0.0 if r0 <= t0 and k == 0 else s["fade_in"], s["fade_out"]))
             elif m == "palabra":
                 pals = b["texto"].split()
                 tt = b["tiempos"] if isinstance(b.get("tiempos"), list) else tiempos_auto(pals, t0, t1)

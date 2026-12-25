@@ -1,8 +1,10 @@
 {
+ "_nota": "Todo lo que vuelve es redondo: luna, café, reloj y árbol en el mismo círculo; el último corte aterriza en la etiqueta de un disco, que es el logotipo. Material: python3 scripts/bajar_material.py",
  "salida": {
   "ancho": 1080,
   "alto": 1920,
-  "fps": 30,
+  "fps": 24,
+  "crf": 17,
   "video_mudo": "video_mudo.mp4"
  },
  "ritmo": {
@@ -13,135 +15,706 @@
  },
  "ancla": {
   "cx": 0.5,
-  "cy": 0.46,
-  "tam": 0.62
+  "cy": 0.5,
+  "tam": 0.78
+ },
+ "horizontal": {
+  "ancla": {
+   "cx": 0.5,
+   "cy": 0.5,
+   "tam": 0.72
+  }
  },
  "relleno": "reflejar",
  "look": {
-  "grano": 0.035,
-  "vineta": 0.25,
-  "negros": 0.03,
-  "calidez": 0.02
+  "grano": 0.022,
+  "vineta": 0.32,
+  "negros": 0.012,
+  "calidez": 0.025
  },
  "planos": [
   {
-   "imagen": "material/hilo/hilo_00.png",
-   "dur": "12f",
-   "simbolo": {
-    "metodo": "linea",
-    "color": "#C8141E"
-   }
-  },
-  {
-   "rafaga": [
-    "material/hilo/hilo_0[1-9].png",
-    "material/hilo/hilo_1*.png"
-   ],
-   "dur": "4f",
-   "simbolo": {
-    "metodo": "linea",
-    "color": "#C8141E"
-   }
-  },
-  {
-   "imagen": "material/taza/taza_hilo.png",
-   "dur": "16f",
-   "simbolo": {
-    "metodo": "igual_que",
-    "imagen": "material/taza/taza.png",
-    "simbolo": {
-     "metodo": "circulo",
-     "r_min": 0.2,
-     "r_max": 0.32
-    }
-   }
-  },
-  {
-   "rafaga": [
-    "material/circulos/c_0[02-9].png"
-   ],
-   "dur": "4f",
-   "simbolo": {
-    "metodo": "objeto"
-   }
-  },
-  {
-   "imagen": "material/circulos/c_01.png",
-   "dur": "4f",
+   "video": "material/luna.mp4",
+   "desde": 0,
+   "dur": "40f",
    "simbolo": {
     "metodo": "circulo",
-    "r_min": 0.12,
-    "r_max": 0.4
-   }
-  },
-  {
-   "secuencia": "material/latte/l_*.png",
-   "fps_secuencia": 20,
-   "dur": 4.8,
-   "simbolo": {
-    "metodo": "circulo",
-    "r_min": 0.2,
-    "r_max": 0.32
+    "r_min": 0.14,
+    "r_max": 0.24,
+    "canny": 60,
+    "votos": 22
    },
-   "detectar": "primero"
-  },
-  {
-   "imagen": "material/logo.png",
-   "dur": 4.0,
-   "simbolo": {
-    "metodo": "alfa"
-   },
-   "fondo": "#6E4430",
-   "final": true,
+   "luz": 1.0,
    "zoom": [
-    1.0,
+    1,
+    1.03
+   ]
+  },
+  {
+   "video": "material/cafe.mp4",
+   "desde": 2,
+   "dur": "32f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.23,
+    "r_max": 0.31,
+    "votos": 30
+   },
+   "luz": 0.72,
+   "color": 0.8
+  },
+  {
+   "video": "material/reloj.mp4",
+   "desde": 1,
+   "dur": "32f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.24,
+    "r_max": 0.4,
+    "votos": 30
+   },
+   "luz": 0.9,
+   "vel": 2.2
+  },
+  {
+   "imagen": "material/tronco.jpg",
+   "dur": "32f",
+   "simbolo": {
+    "metodo": "manual",
+    "cx": 0.548,
+    "cy": 0.565,
+    "tam": 0.57
+   },
+   "luz": 0.8,
+   "color": 0.72,
+   "horizontal": {
+    "relleno": "espejo",
+    "imagen": "material/tronco_h.jpg",
+    "simbolo": {
+     "metodo": "manual",
+     "cx": 0.498,
+     "cy": 0.5,
+     "tam": 0.458
+    },
+    "color": 0.8
+   },
+   "zoom": [
+    1,
     1.04
    ]
+  },
+  {
+   "video": "material/luna_roja.mp4",
+   "desde": 0.9,
+   "dur": "8f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.11,
+    "r_max": 0.16,
+    "canny": 50,
+    "votos": 16
+   },
+   "luz": 1.0,
+   "color": 0.85
+  },
+  {
+   "video": "material/lente.mp4",
+   "desde": 1,
+   "dur": "8f",
+   "simbolo": {
+    "claves": [
+     [
+      0,
+      950,
+      375,
+      488
+     ],
+     [
+      11,
+      948,
+      408,
+      479
+     ],
+     [
+      23,
+      940,
+      494,
+      465
+     ],
+     [
+      35,
+      898,
+      546,
+      454
+     ],
+     [
+      47,
+      896,
+      515,
+      452
+     ],
+     [
+      59,
+      896,
+      506,
+      452
+     ],
+     [
+      71,
+      898,
+      477,
+      450
+     ],
+     [
+      83,
+      896,
+      444,
+      452
+     ],
+     [
+      95,
+      910,
+      325,
+      454
+     ],
+     [
+      107,
+      896,
+      317,
+      458
+     ],
+     [
+      119,
+      877,
+      317,
+      454
+     ],
+     [
+      131,
+      848,
+      321,
+      448
+     ]
+    ]
+   },
+   "luz": 0.8,
+   "color": 0.7
+  },
+  {
+   "video": "material/cafe.mp4",
+   "desde": 4,
+   "dur": "6f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.23,
+    "r_max": 0.31,
+    "votos": 30
+   },
+   "luz": 0.72,
+   "color": 0.8
+  },
+  {
+   "video": "material/luna.mp4",
+   "desde": 3,
+   "dur": "6f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.14,
+    "r_max": 0.24,
+    "canny": 60,
+    "votos": 22
+   },
+   "luz": 1.0
+  },
+  {
+   "imagen": "material/tronco.jpg",
+   "dur": "5f",
+   "simbolo": {
+    "metodo": "manual",
+    "cx": 0.548,
+    "cy": 0.565,
+    "tam": 0.57
+   },
+   "luz": 0.8,
+   "color": 0.72,
+   "horizontal": {
+    "relleno": "espejo",
+    "imagen": "material/tronco_h.jpg",
+    "simbolo": {
+     "metodo": "manual",
+     "cx": 0.498,
+     "cy": 0.5,
+     "tam": 0.458
+    },
+    "color": 0.8
+   }
+  },
+  {
+   "video": "material/reloj.mp4",
+   "desde": 5,
+   "dur": "5f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.24,
+    "r_max": 0.4,
+    "votos": 30
+   },
+   "luz": 0.9
+  },
+  {
+   "video": "material/luna_roja.mp4",
+   "desde": 1.2,
+   "dur": "4f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.11,
+    "r_max": 0.16,
+    "canny": 50,
+    "votos": 16
+   },
+   "luz": 1.0,
+   "color": 0.85
+  },
+  {
+   "video": "material/cafe.mp4",
+   "desde": 8,
+   "dur": "4f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.23,
+    "r_max": 0.31,
+    "votos": 30
+   },
+   "luz": 0.72,
+   "color": 0.8
+  },
+  {
+   "video": "material/lente.mp4",
+   "desde": 3,
+   "dur": "4f",
+   "simbolo": {
+    "claves": [
+     [
+      0,
+      950,
+      375,
+      488
+     ],
+     [
+      11,
+      948,
+      408,
+      479
+     ],
+     [
+      23,
+      940,
+      494,
+      465
+     ],
+     [
+      35,
+      898,
+      546,
+      454
+     ],
+     [
+      47,
+      896,
+      515,
+      452
+     ],
+     [
+      59,
+      896,
+      506,
+      452
+     ],
+     [
+      71,
+      898,
+      477,
+      450
+     ],
+     [
+      83,
+      896,
+      444,
+      452
+     ],
+     [
+      95,
+      910,
+      325,
+      454
+     ],
+     [
+      107,
+      896,
+      317,
+      458
+     ],
+     [
+      119,
+      877,
+      317,
+      454
+     ],
+     [
+      131,
+      848,
+      321,
+      448
+     ]
+    ]
+   },
+   "luz": 0.8,
+   "color": 0.7
+  },
+  {
+   "video": "material/luna.mp4",
+   "desde": 4.5,
+   "dur": "4f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.14,
+    "r_max": 0.24,
+    "canny": 60,
+    "votos": 22
+   },
+   "luz": 1.0
+  },
+  {
+   "video": "material/reloj.mp4",
+   "desde": 7,
+   "dur": "4f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.24,
+    "r_max": 0.4,
+    "votos": 30
+   },
+   "luz": 0.9
+  },
+  {
+   "imagen": "material/tronco.jpg",
+   "dur": "4f",
+   "simbolo": {
+    "metodo": "manual",
+    "cx": 0.548,
+    "cy": 0.565,
+    "tam": 0.57
+   },
+   "luz": 0.8,
+   "color": 0.72,
+   "horizontal": {
+    "relleno": "espejo",
+    "imagen": "material/tronco_h.jpg",
+    "simbolo": {
+     "metodo": "manual",
+     "cx": 0.498,
+     "cy": 0.5,
+     "tam": 0.458
+    },
+    "color": 0.8
+   }
+  },
+  {
+   "video": "material/luna_roja.mp4",
+   "desde": 1.7,
+   "dur": "3f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.11,
+    "r_max": 0.16,
+    "canny": 50,
+    "votos": 16
+   },
+   "luz": 1.0,
+   "color": 0.85
+  },
+  {
+   "video": "material/cafe.mp4",
+   "desde": 10,
+   "dur": "3f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.23,
+    "r_max": 0.31,
+    "votos": 30
+   },
+   "luz": 0.72,
+   "color": 0.8
+  },
+  {
+   "video": "material/luna.mp4",
+   "desde": 1,
+   "dur": "3f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.14,
+    "r_max": 0.24,
+    "canny": 60,
+    "votos": 22
+   },
+   "luz": 1.0
+  },
+  {
+   "video": "material/reloj.mp4",
+   "desde": 3,
+   "dur": "3f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.24,
+    "r_max": 0.4,
+    "votos": 30
+   },
+   "luz": 0.9
+  },
+  {
+   "video": "material/lente.mp4",
+   "desde": 4,
+   "dur": "3f",
+   "simbolo": {
+    "claves": [
+     [
+      0,
+      950,
+      375,
+      488
+     ],
+     [
+      11,
+      948,
+      408,
+      479
+     ],
+     [
+      23,
+      940,
+      494,
+      465
+     ],
+     [
+      35,
+      898,
+      546,
+      454
+     ],
+     [
+      47,
+      896,
+      515,
+      452
+     ],
+     [
+      59,
+      896,
+      506,
+      452
+     ],
+     [
+      71,
+      898,
+      477,
+      450
+     ],
+     [
+      83,
+      896,
+      444,
+      452
+     ],
+     [
+      95,
+      910,
+      325,
+      454
+     ],
+     [
+      107,
+      896,
+      317,
+      458
+     ],
+     [
+      119,
+      877,
+      317,
+      454
+     ],
+     [
+      131,
+      848,
+      321,
+      448
+     ]
+    ]
+   },
+   "luz": 0.8,
+   "color": 0.7
+  },
+  {
+   "video": "material/luna_roja.mp4",
+   "desde": 0.6,
+   "dur": "3f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.11,
+    "r_max": 0.16,
+    "canny": 50,
+    "votos": 16
+   },
+   "luz": 1.0,
+   "color": 0.85
+  },
+  {
+   "imagen": "material/disco.jpg",
+   "dur": "118f",
+   "simbolo": {
+    "metodo": "circulo",
+    "r_min": 0.16,
+    "r_max": 0.23,
+    "votos": 30
+   },
+   "final": true,
+   "zoom": [
+    1,
+    1.03
+   ],
+   "luz": 1.0,
+   "etiqueta": {
+    "color": "#A8432C",
+    "tinta": "#F1E4CC",
+    "frena": 2.9,
+    "vueltas": 1.1,
+    "luz": 0.8,
+    "textos": [
+     {
+      "texto": "vuelta",
+      "tam": 0.25,
+      "y": 0.4
+     },
+     {
+      "texto": "DISCOS USADOS",
+      "tam": 0.052,
+      "tracking": 0.3,
+      "y": 0.7,
+      "fuente": "Oswald.ttf"
+     },
+     {
+      "texto": "LADO B",
+      "tam": 0.04,
+      "tracking": 0.3,
+      "y": 0.79,
+      "fuente": "Oswald.ttf"
+     }
+    ]
+   }
   }
  ],
  "textos": [
   {
-   "inicio": 0.1,
-   "fin": "p13+0.45",
-   "texto": "todo está conectado",
-   "mayusculas": true,
-   "tracking": 0.35,
-   "tam": 0.021,
-   "y": 0.2,
-   "fuente": "InstrumentSerif-Regular.ttf",
-   "fundido": 0.15,
-   "sombra": 0.85,
-   "color": "#F4EEE2"
+   "inicio": 0.0,
+   "fin": 1.667,
+   "texto": "cada mes",
+   "tam": 0.05,
+   "velo": 0.35,
+   "y": 0.15,
+   "fuente": "InstrumentSerif-Italic.ttf",
+   "fundido": 0,
+   "sombra": 0.8,
+   "color": "#F4EEE2",
+   "horizontal": {
+    "x": 0.142,
+    "y": 0.5,
+    "tam": 0.046
+   }
   },
   {
-   "inicio": "p24+0.4",
-   "fin": "p25-0.15",
-   "texto": "lo pequeño también cuenta",
-   "tam": 0.036,
-   "y": 0.2,
-   "fuente": "CormorantGaramond-Italic.ttf",
-   "fundido": 0.3
+   "inicio": 1.767,
+   "fin": 3.0,
+   "texto": "cada mañana",
+   "tam": 0.05,
+   "velo": 0.6,
+   "y": 0.15,
+   "fuente": "InstrumentSerif-Italic.ttf",
+   "fundido": 0.18,
+   "sombra": 0.8,
+   "color": "#F4EEE2",
+   "horizontal": {
+    "x": 0.142,
+    "y": 0.5,
+    "tam": 0.046
+   }
   },
   {
-   "inicio": "p25+0.3",
+   "inicio": 3.1,
+   "fin": 4.333,
+   "texto": "cada hora",
+   "tam": 0.05,
+   "velo": 0.35,
+   "y": 0.15,
+   "fuente": "InstrumentSerif-Italic.ttf",
+   "fundido": 0.18,
+   "sombra": 0.8,
+   "color": "#F4EEE2",
+   "horizontal": {
+    "x": 0.142,
+    "y": 0.5,
+    "tam": 0.046
+   }
+  },
+  {
+   "inicio": 4.433,
+   "fin": 5.667,
+   "texto": "cada año",
+   "tam": 0.05,
+   "velo": 0.35,
+   "y": 0.15,
+   "fuente": "InstrumentSerif-Italic.ttf",
+   "fundido": 0.18,
+   "sombra": 0.8,
+   "color": "#F4EEE2",
+   "horizontal": {
+    "x": 0.142,
+    "y": 0.5,
+    "tam": 0.046
+   }
+  },
+  {
+   "inicio": 5.667,
+   "fin": 9.0,
+   "texto": "todo lo que vuelve\nes redondo.",
+   "tam": 0.04,
+   "velo": 0.35,
+   "y": 0.15,
+   "fuente": "InstrumentSerif-Italic.ttf",
+   "fundido": 0.18,
+   "sombra": 0.8,
+   "color": "#F4EEE2",
+   "horizontal": {
+    "x": 0.142,
+    "y": 0.5,
+    "tam": 0.0368
+   }
+  },
+  {
+   "inicio": 10.0,
    "fin": "fin",
-   "texto": "QUIETO",
-   "tracking": 0.45,
-   "tam": 0.034,
-   "y": 0.72,
-   "fuente": "Oswald.ttf",
-   "fundido": 0.3,
-   "sombra": 0
-  },
-  {
-   "inicio": "p25+0.6",
-   "fin": "fin",
-   "texto": "café de barrio",
-   "tam": 0.03,
-   "y": 0.765,
-   "fuente": "CormorantGaramond-Italic.ttf",
-   "fundido": 0.3,
-   "sombra": 0
+   "texto": "hay canciones\nque también.",
+   "tam": 0.04,
+   "velo": 0.35,
+   "y": 0.15,
+   "fuente": "InstrumentSerif-Italic.ttf",
+   "fundido": 0.18,
+   "sombra": 0.8,
+   "color": "#F4EEE2",
+   "horizontal": {
+    "x": 0.142,
+    "y": 0.5,
+    "tam": 0.0368
+   }
   }
  ]
 }

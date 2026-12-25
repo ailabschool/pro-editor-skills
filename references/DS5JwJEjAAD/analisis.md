@@ -35,18 +35,18 @@ Medidas en píxeles del original (720×1280) y en fracción. x = borde izquierdo
 
 | Bloque | Palabra | Voz | x | base | xh | xh/alto |
 |---|---|---|---|---|---|---|
-| 1 | Recuerda | serif | 200 | 599 | 24 | 0.0188 |
-| 1 | siempre | sans negrita | 262 | 649 | 38 | 0.0297 |
-| 1 | ser · un | serif | 378 · 457 | 695 | 31 | 0.0242 |
-| 2 | "debo | sans negrita | 228 | 616 | 29 | 0.0227 |
-| 2 | mejorar · en | serif | 252 · 421 | 653 | 24 | 0.0188 |
-| 2 | eso" | sans negrita | 392 | 693 | 31 | 0.0242 |
-| 3 | en · un | sans negrita | 199 · 262 | 610 | 25 | 0.0195 |
-| 3 | mundo · lleno | serif | 190 · 398 | 655 | 34 | 0.0266 |
-| 3 | de: | sans negrita | 468 | 698 | 28 | 0.0219 |
-| 4 | "así | sans negrita | 298 | 586 | 35 | 0.0273 |
-| 4 | soy | sans negrita | 304 | 638 | 43 | 0.0336 |
-| 4 | yo (1.ª variante) | sans negrita | 299 | 704 | 62 | 0.0484 |
+| 1 | 1 (8 letras) | serif | 200 | 599 | 24 | 0.0188 |
+| 1 | 2 (7 letras) | sans negrita | 262 | 649 | 38 | 0.0297 |
+| 1 | 3 · 4 (cortas) | serif | 378 · 457 | 695 | 31 | 0.0242 |
+| 2 | 1 (4 letras y comilla) | sans negrita | 228 | 616 | 29 | 0.0227 |
+| 2 | 2 · 3 (7 y 2 letras) | serif | 252 · 421 | 653 | 24 | 0.0188 |
+| 2 | 4 (3 letras y comilla) | sans negrita | 392 | 693 | 31 | 0.0242 |
+| 3 | 1 · 2 (cortas) | sans negrita | 199 · 262 | 610 | 25 | 0.0195 |
+| 3 | 3 · 4 (5 letras) | serif | 190 · 398 | 655 | 34 | 0.0266 |
+| 3 | 5 (2 letras y dos puntos) | sans negrita | 468 | 698 | 28 | 0.0219 |
+| 4 | 1 (3 letras y comilla) | sans negrita | 298 | 586 | 35 | 0.0273 |
+| 4 | 2 (3 letras) | sans negrita | 304 | 638 | 43 | 0.0336 |
+| 4 | 3 (2 letras, 1.ª variante) | sans negrita | 299 | 704 | 62 | 0.0484 |
 
 Reglas que salen de la tabla:
 - **Bloque chico y centrado**: ancho 0.19–0.47 del cuadro (135–338 px), alto 0.09–0.15; centro en **x 0.50, y 0.49–0.50**
@@ -84,20 +84,18 @@ Mientras cicla, los dos renglones de arriba y la comilla de cierre **no se mueve
   (0.499) y con el tope de la x en **y 653–657** (0.512). La 1 es el doble de grande y se ancla como palabra normal.
 - Alternan carácter en cada cambio: gruesa ↔ delgada, minúscula ↔ mayúscula, recta ↔ inclinada. No repite ninguna.
 
-## 6. Paridad (reconstrucción `examples/frase_apilada/edl.json`, texto propio en español)
-HyperFrames 0.10.36: `measure energy` **r 0.996, lag 0 s**, peak_ratio 1.01, mean_ratio 0.96 · `measure cuts` 0 cortes en
-ambos · `measure look`: contraste 0.97, saturación 1.0, calidez Δ 0, luma 0.84 (1.9 vs 1.6 sobre 255: el original trae
-el negro en 0–1 por el códec y sus palabras tienen más letras que las del ejemplo). Los 24 cambios de texto caen en los
-mismos 24 cuadros que el original (comprobado restando cuadros consecutivos). Color medido en el MP4: (215, 239, 246)
-contra (216, 240, 247) del original.
+## 6. Paridad (reconstrucción `examples/frase_apilada/edl.json`)
+La frase del ejemplo es propia: otra idea (encontrar tu voz) y otra construcción (primero… luego… y al final…), con los
+mismos 16 golpes en los mismos cuadros. Los 24 cambios de texto caen en los mismos 24 cuadros que el original
+(comprobado restando cuadros consecutivos). Color medido en el MP4: (215, 239, 246) contra (216, 240, 247) del original.
 
 | Técnica | Paridad | Nota |
 |---|---|---|
 | Entrada palabra por palabra en seco, cuadro exacto | IGUAL | 16 palabras en los mismos cuadros |
 | Reemplazo de bloque sin negro intermedio | IGUAL | cuadros 66, 113, 164 |
-| Bloque apilado y escalonado (posiciones y tamaños) | IGUAL | mismas x de arranque, líneas base y altos de x |
+| Bloque apilado y escalonado (posiciones y tamaños) | IGUAL | mismos altos de x, escalera y centro; las x cambian ±20 px porque las palabras son otras |
 | Mezcla serif / sans negrita apretada | CASI | EB Garamond y Arimo (libres) en lugar de Garamond y Helvetica comerciales |
 | Color crema sobre negro, sin grano ni brillo | IGUAL | ±2 niveles |
-| Ciclo de 9 tipografías, 7–9 cuadros cada una | CASI | mismos cuadros, ancho y ancla; las 8 fuentes son sustitutas libres de carácter equivalente |
-| Comilla de cierre fija durante el ciclo | IGUAL | |
+| Ciclo de 9 tipografías, 7–9 cuadros cada una | CASI | mismos cuadros y mismo ancho por letra; anclado en la línea base (hay punto final) en vez del tope de la x; las 8 fuentes son sustitutas libres de carácter equivalente |
+| Signo de cierre fijo durante el ciclo | IGUAL | punto final en lugar de comilla |
 | Suavidad del borde | IGUAL | `soft` 0.45 |

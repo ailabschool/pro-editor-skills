@@ -67,7 +67,11 @@ Original: luma 89.8 · contraste 49.5 · saturación 0.229 · parte B/N 0.33 · 
 Ojo: castaño cálido, piel rosada, blando. Ráfaga: casi todo blanco y negro puros; color solo en 5 motivos
 (rojo, azul, arcoíris del túnel, falso color térmico, azul/naranja de la radiografía).
 
-## Paridad de la reconstrucción (examples/portal_iris)
+## El ejemplo de hoy
+`examples/portal_iris` («Un parpadeo», 315 cuadros) aplica estas medidas a tomas filmadas. La tabla que sigue es de la
+reconstrucción anterior de 175 cuadros, con ojo generado; quedó en el historial del repo.
+
+## Paridad de la reconstrucción anterior (175 cuadros)
 
 HyperFrames 0.10.36, video completo: **energy r = 0.927, lag 0 s, mean_ratio 1.05, peak_ratio 0.99**;
 look: luma ×1.10, contraste ×0.93, saturación ×1.21, parte B/N igual (0.33), `same_look: true`.

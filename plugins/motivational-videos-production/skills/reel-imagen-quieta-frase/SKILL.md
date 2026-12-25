@@ -14,12 +14,23 @@ Si eres un agente, sigue estos pasos en orden y no entregues sin haber revisado 
 3. **Copia la skill completa** (`scripts/`, `plantillas/`, `assets/`, `referencias/`): los scripts se buscan entre sí con rutas relativas.
 4. **Empieza por la plantilla de ejemplo sin tocarla** y saca una previa o unos cuadros sueltos (los comandos están más abajo). Compáralos con `formatos.jpg`: así sabes que tu instalación produce lo mismo antes de meter tu contenido.
 5. **Con tu contenido** cambia textos, clips y música en el JSON; no cambies tamaños, tiempos de la rejilla ni colores del look salvo que la skill lo indique: son las medidas del formato.
-6. **El material lo pones tú**: esta skill no trae videos ni fotos de terceros. Lo que no encuentre lo marca en la salida (no lo inventa); revisa esos avisos antes del render final.
+6. **Baja el material del ejemplo**: `python3 scripts/bajar_material.py`. Son cuatro clips de Coverr y una foto de Unsplash; su licencia deja usarlos dentro de un video (también comercial), pero no repartir los clips sueltos, así que **no vienen en el repo**: el script los baja de su fuente, los corta igual y comprueba con una huella que sean la misma toma (`--ver` solo revisa). Créditos en `assets/CREDITOS.md`.
 
-## Ejemplos visuales
+## El ejemplo: cuatro piezas de una sola imagen
 
-Los ejemplos animados (WebP) y las cuadrículas de control de esta skill están en el repo `ailabschool/pro-editor-skills`, en `skills/reel-imagen-quieta-frase/ejemplos/`. No van dentro del plugin para que pese menos.
+| Imagen | Primer renglón (desde el cuadro 0) | El que le da la vuelta |
+|---|---|---|
+| Sol en el piso y unos pies que no van a ningún lado | «hoy no hice nada.» | «la tarde se hizo sola.» |
+| Lluvia en la ventana, edificios grises | «que llueva.» | «hoy no me espera nadie.» |
+| Un árbol reflejado en el agua al anochecer | «no es que el agua calme.» | «es que no te pide nada.» |
+| Camino de terracería desde el volante, de noche | «antes me dormía en el coche / y despertaba en mi cama.» | «ahora manejo yo.» |
 
+**Lo que hace que funcione, y lo que lo echa a perder:**
+- **La toma hace el trabajo.** Busca una sola fuente de luz, dos tercios del cuadro vacíos y un movimiento que no dependa de la cámara: gotas, reflejo, faros. Un degradado o un paisaje dibujado por código arruina el formato; `gen:` quedó solo para probar tiempos.
+- **Dos tiempos.** El primer renglón solo ya se entiende; el segundo entra a los 1.75–2 s y lo cambia. Modo de texto `renglones`.
+- **Misma letra en todas:** serif, `tam` 0.030 en vertical (58 px: la mayúscula mide 2 % del alto) y 0.029 en horizontal, crema `#F6F0E4`. Más chica no se lee en el celular; más grande ya es letrero. Va en la zona lisa de la toma: si cae entre ramas u orillas, muévela (`x`, `y`) antes que ponerle sombra.
+- **Una sola intención de color** para tomas de distinto origen: look `penumbra` y solo se mueve `gain` por plano.
+- **24 cuadros por segundo** si las tomas son de 24.
 
 La imagen casi no se mueve y una frase corta le da sentido. El espectador se queda por la textura (luz, grano, agua) y comparte por la frase («esto soy yo», «esto es para ti»). Esta skill cubre todas las sub-variantes de la familia F1 con una sola plantilla por código (Python + ffmpeg).
 
@@ -28,7 +39,7 @@ Referencias analizadas: `references/motivacionales/F1-imagen-quieta-frase/` (cad
 ## Cuándo usarla y cuándo no
 
 - **Sí:** frase motivacional, de gratitud, de calma o de identidad sobre 1–8 planos contemplativos; reels de 7–15 s que se ven en loop; piezas de 25–65 s con voz en off y subtítulos sobre paisajes; cuentas «aesthetic», hopecore suave, marcas que quieren calma (café, yoga, pilates, libros, viajes).
-- **Sí:** cuando solo tienes 3–6 tomas lentas (o ninguna: los generadores pintan luz moteada, agua, atardecer, noche, bruma y contraluz).
+- **Sí:** cuando solo tienes 3–6 tomas lentas (con una basta).
 - **No:** montajes de vida con muchas personas y ritmo de canción (familia F5), texto como protagonista editorial sobre color sólido (F2), comerciales deportivos de corte rápido (F8), el efecto «just start» (skill `efecto-just-start`).
 - **Frontera:** el ensayo de 60–80 s con voz y ~1 corte por segundo (referencias `(referencias de la familia)`) se parece pero pertenece a F5; aquí solo se cubre con el preset `podcast-broll` o `palabra-voz` si la imagen sigue casi quieta.
 
@@ -85,7 +96,7 @@ Todas están en `plantillas/presets.json`; un proyecto escoge una con `"preset"`
 
 ## Parámetros
 
-- **Lienzo:** 1080×1920 (o 1920×1080 con `--formato 16:9`), 30 fps (24 fps solo si todo el material es 24 y el look es de película).
+- **Lienzo:** 1080×1920 (o 1920×1080 con `--formato 16:9`), 24 fps con tomas de cine, 30 fps con celular.
 - **Duración:** 8–12 s (frase fija), 10–25 s (contemplativo o sin texto), 25–65 s (voz).
 - **Planos:** toma única, 1.2–3 s (vertical), 3–8 s (banda/voz), 4–8 cuadros (Super 8 relámpago).
 - **Cámara:** quieta o deriva casi imperceptible: zoom 1.00→1.03–1.06 en todo el plano, pan ≤ 1 % del cuadro. Nunca movimientos rápidos salvo una salida en látigo final.
@@ -105,6 +116,7 @@ Todas están en `plantillas/presets.json`; un proyecto escoge una con `"preset"`
 | `limpio` | celular bien expuesto | grano 0.012, viñeta 10 % |
 | `moteado` | luz de hojas en pared (komorebi) | crema en altas, sombras gris azulado, grano fino |
 | `dorado` | luz de tarde, figuras de espaldas | negros +3.5 %, sombras #1F3338, altas #FFDB9E, halación 10 %, grano 0.03 |
+| `penumbra` | noche o una sola luz (el del ejemplo) | negros de verdad, altas tibias, viñeta 34 %, grano 0.022–0.028 |
 | `16mm` | intermedio cinematográfico | grano 0.045 (1.4 px), halación 18 %, weave 0.8 px |
 | `super8` | casero vintage | grano 0.065 (1.8 px), halación roja 28 %, flicker 3.5 %, weave 1.6 px, polvo, desenfoque 0.6 |
 | `sepia` | proyector antiguo | saturación 0.62, viñeta 45 % |
@@ -128,13 +140,15 @@ El grano se aplica más fuerte en medios tonos (como la película), se recicla d
 
 ```
 plantillas/presets.json          sub-variantes (formato, look, estilo de texto, audio)
-plantillas/ejemplo_vertical.json 9:16 · frase fija · placas generadas (prueba 1)
-plantillas/ejemplo_banda.json    banda 4:3 · pregunta partida · voz como marcador (prueba 2)
-plantillas/ejemplo_super8.json   ventanilla Super 8 · montaje relámpago con tus clips
+plantillas/ejemplo_vertical.json las cuatro piezas filmadas, 9:16 y 16:9
+plantillas/material.json         de dónde sale cada toma, qué trozo y su huella
+scripts/bajar_material.py        baja, corta y comprueba ese material
+plantillas/ejemplo_banda.json    banda 4:3 · pregunta partida · foto de una pared con "viento" que mece la sombra
+plantillas/ejemplo_super8.json   ventanilla Super 8 · montaje relámpago con las mismas tomas
 scripts/render.py                proyecto JSON → MP4 final (video + audio −14 LUFS, sin metadatos)
 scripts/look.py                  gradación + grano + halación + flicker + weave + polvo
 scripts/gen.py                   placas por código: moteado, contraluz, agua, atardecer, noche, bruma, negro
-scripts/texto.py                 modos de texto: fija, secuencial, palabra, cinetico, subtitulos, orbita, tecleo
+scripts/texto.py                 modos de texto: fija, renglones, secuencial, palabra, cinetico, subtitulos, orbita, tecleo
 scripts/audio.py                 pad, piano, campanas, ambientes, sfx, ducking, loudnorm 2 pasadas
 scripts/grade_video.py           aplica un look a tus clips reales (cuadro a cuadro o --rapido con ffmpeg)
 scripts/qa.py                    revisa formato, LUFS, pico, metadatos, zonas seguras y saca cuadrícula
@@ -144,7 +158,8 @@ Flujo:
 
 ```bash
 cd mi-proyecto/
-cp <skill>/plantillas/ejemplo_vertical.json proyecto.json     # edita frase, planos, preset
+cp -r <skill>/plantillas/ejemplo_vertical.json proyecto.json   # edita frase, planos, preset (rutas relativas al JSON)
+python3 <skill>/scripts/render.py proyecto.json --borrador --hoja hoja.jpg --cada 2   # hoja de cuadros; repítela con --formato 16:9
 python3 <skill>/scripts/render.py proyecto.json --borrador     # 540×960 para revisar encuadre y tiempos (--formato 16:9 → 960×540)
 python3 <skill>/scripts/render.py proyecto.json                # final 1080×1920 (o --formato 16:9 → 1920×1080)
 python3 <skill>/scripts/qa.py salida.mp4 --cuadricula cuadricula.jpg
@@ -157,16 +172,17 @@ Proyecto mínimo:
  "preset": "vertical-frase-fija",
  "salida": "reel.mp4",
  "planos": [
-  {"fuente": "gen:moteado", "dur": 2.0, "mov": {"zoom": [1.0, 1.03]}},
-  {"fuente": "clips/ventana.mp4", "desde": 1.5, "dur": 1.6},
-  {"fuente": "fotos/mar.jpg", "dur": 3.0, "look": "dorado", "mov": {"zoom": [1.0, 1.05], "pan": [[0,0],[0,-0.01]]}, "transicion": "fundido"}
+  {"fuente": "clips/ventana.mp4", "desde": 1.5, "dur": 5.0, "look": {"base": "penumbra", "gain": 0.8},
+   "mov": {"zoom": [1.0, 1.03]}, "vertical": {"centro": [0.35, 0.5]}}
  ],
- "texto": [{"modo": "fija", "texto": "tu frase aquí", "estilo": {"y": 0.14}}],
+ "texto": [{"modo": "renglones", "t0": 0, "t1": 5, "renglones": [{"texto": "lo que pasa."}, {"texto": "lo que significa.", "t0": 1.8}], "estilo": {"y": 0.2}}],
  "audio": {"musica": {"tipo": "piano"}, "ambiente": {"tipo": "hojas"}}
 }
 ```
 
 - `fuente`: `gen:<generador>` (con `params` y `seed`), imagen (se cubre el área y se mueve con `mov`) o video (`desde` en s).
+- `centro` `[x, y]` (0 a 1): qué parte de la toma se queda al recortar. Ponlo dentro de `"vertical": {…}` u `"horizontal": {…}`: cualquier clave ahí dentro pisa a la general solo en ese formato (también en los textos).
+- `viento` (5–9, solo fotos): mece la imagen con ondas lentas. Sirve para sombras de hojas sobre una pared lisa; con objetos sólidos en cuadro se nota el truco.
 - `transicion`: `corte` (por defecto, la de casi todas las referencias), `fundido` o `negro` (`trans_dur`, 0.35 s).
 - Franjas apiladas: en cada plano pon `"capas": [{"fuente": …}, {"fuente": …}, {"fuente": …}]` (una por franja).
 - Texto palabra-por-palabra con voz real: transcribe con faster-whisper (`word_timestamps=True`) y pasa `"tiempos": [["palabra", ini, fin], …]`.
@@ -185,7 +201,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos en 9:16, con su propio encuadre. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Por defecto el lienzo es 1080×1920. Horizontal 1920×1080: `python3 scripts/render.py proyecto.json --formato 16:9` (también `1:1`, `4:5`, `ANCHOxALTO`), o en el proyecto `"lienzo": "16:9"` o `"W": 1920, "H": 1080`. `--borrador` rinde a la mitad en cualquiera.
 
@@ -214,7 +230,7 @@ Ojo: `"formato": {"tipo": ...}` sigue siendo el **área de la imagen** (vertical
 - [ ] Grano visible a tamaño de teléfono pero sin «hervir» en cielos lisos (baja `grano` si el cielo es >30 % del cuadro).
 - [ ] Último plano empata con el primero (loop) o tiene cola ≥ 1.2 s.
 - [ ] −14 LUFS ±1, pico ≤ −1 dBTP, música sin corte seco.
-- [ ] 1080×1920 (o 1920×1080), 30 fps, yuv420p, H.264 CRF 20, AAC 192 kb/s; sin metadatos (`qa.py` OK).
+- [ ] 1080×1920 (o 1920×1080), 24 o 30 fps, yuv420p, H.264 CRF 20, AAC 192 kb/s; sin metadatos (`qa.py` OK).
 - [ ] Nada de letras de canciones, frases largas de terceros, voces de entrevistas sin licencia ni tomas ajenas.
 
 ## Errores conocidos
@@ -233,7 +249,7 @@ Ojo: `"formato": {"tipo": ...}` sigue siendo el **área de la imagen** (vertical
 
 ## Entrega
 
-- Archivo: `nombre.mp4`, 1080×1920 (o 1920×1080), 30 fps, H.264 yuv420p `-preset veryfast -crf 20`, AAC 192 kb/s 48 kHz.
+- Archivo: `nombre.mp4`, 1080×1920 (o 1920×1080), 24 o 30 fps, H.264 yuv420p `-preset veryfast -crf 20`, AAC 192 kb/s 48 kHz.
 - Sin metadatos: `-map_metadata -1 -map_chapters -1 -fflags +bitexact -flags:v +bitexact -flags:a +bitexact` y sin SEI de x264 (ya en `render.py`).
 - Junto al video: `cuadricula.jpg` (qa.py) y el `proyecto.json` usado, para poder repetir o versionar.
 - El pie de foto lleva la versión larga de la idea (las referencias ponen ahí el poema, la definición o los créditos de tomas ajenas).

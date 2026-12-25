@@ -1,88 +1,64 @@
 {
- "_nota": "Episodio de la serie semanal 'figura de palabras'. Lo fijo de la serie va en serie.json; lo de esta semana (numero, frase, palabra_clave, tarjetas, semilla) cambia. nuevo_episodio.py arma este archivo solo.",
+ "_nota": "Episodio de la serie semanal «figura de palabras» sobre una toma real. Lo fijo va en serie.json; nuevo_episodio.py arma este archivo solo. Material: python3 scripts/bajar_material.py",
  "W": 1080,
  "H": 1920,
- "fps": 30,
- "duracion": 15.0,
+ "fps": 24,
+ "duracion": 13.0,
  "numero": 14,
  "semilla": 14,
- "frase": "lo que miras allá arriba también está aquí dentro",
- "palabra_clave": "aquí dentro",
- "silueta": {
-  "tipo": "perfil",
-  "caja": [
-   0.13,
-   0.2,
-   0.74,
-   0.52
-  ],
-  "giro": -8,
-  "espejo": false
- },
+ "frase": "lo que buscas allá afuera ya se asomó adentro",
+ "palabra_clave": "adentro",
  "figura": {
   "fuente": "AnonymousPro-Bold.ttf",
-  "tam_letra": 0.0128,
-  "interlineado": 1.06,
-  "mayusculas": true,
+  "letras_por_hombros": 25,
+  "interlineado": 1.0,
   "separador": " · ",
-  "luz": [
-   0.75,
-   -0.65
-  ],
-  "color_tinta": null
+  "color_tinta": "#EDE6D6",
+  "desvanece": [
+   0.62,
+   0.79
+  ]
  },
- "nebulosa": {
-  "paleta": {
-   "fondo": "#07061A",
-   "nube1": "#3B2A8C",
-   "nube2": "#B5487F",
-   "filamento": "#5FB3E8"
-  },
-  "estrellas": 900,
-  "deriva_px_s": 6
- },
- "color_halo": "#6B5BD6",
- "color_acento": "#FFD27A",
- "brillo": 1.0,
- "grano": 0.02,
+ "color_acento": "#F2A64B",
+ "brillo": 0.55,
  "fuente_frase": "CrimsonText-SemiBold.ttf",
- "color_frase": "#C9C2FF",
- "y_frase": 0.785,
+ "color_frase": "#F3ECDD",
+ "y_frase": 0.775,
  "tiempos": {
   "condensa": [
-   0.0,
-   2.6
+   -0.7,
+   2.4
   ],
-  "revela": 9.6,
-  "pie": 12.5
+  "revela": 8.6,
+  "pie": 10.8
  },
  "tarjetas": [
   {
-   "texto": "lo que miras\nallá arriba…",
+   "texto": "lo que buscas\nallá afuera…",
    "t0": 1.0,
-   "t1": 5.0,
+   "t1": 4.6,
    "tam": 0.036
   },
   {
-   "texto": "también está",
-   "t0": 5.3,
-   "t1": 9.2,
+   "texto": "ya se asomó",
+   "t0": 4.9,
+   "t1": 8.1,
    "tam": 0.036
   },
   {
-   "texto": "aquí dentro.",
-   "t0": 9.4,
-   "t1": 15.0,
-   "tam": 0.044,
-   "color": "#FFE7A3"
+   "texto": "adentro.",
+   "t0": 8.4,
+   "t1": 13.0,
+   "tam": 0.046,
+   "color": "#F7C07C"
   }
  ],
  "cabecera": {
   "serie": "SEÑAL",
-  "sub": "una frase para esta semana",
   "y": 0.055,
-  "tam": 0.0165,
-  "color": "#E9E4FF"
+  "tam": 0.0185,
+  "color": "#F3ECDD",
+  "velo": 0.72
  },
  "pie": "guárdala para el lunes",
  "audio": {
@@ -108,7 +84,7 @@
    ],
    "t": [
     0.2,
-    9.4
+    8.4
    ],
    "db": -10
   },
@@ -120,10 +96,62 @@
     "db": -18
    },
    {
-    "t": 9.4,
+    "t": 8.4,
     "tipo": "campana",
     "db": -13
    }
   ]
- }
+ },
+ "crf": 17,
+ "grano": 0.018,
+ "toma": {
+  "video": "material/ventana.mp4",
+  "silueta": "silueta_ventana.json",
+  "vel": 0.8,
+  "saturacion": 0.6,
+  "contraste": 1.12,
+  "exposicion": 0.86,
+  "vertical": {
+   "centro_x": 0.405
+  },
+  "horizontal": {
+   "zoom": 1.0
+  },
+  "frena": [
+   6.5,
+   10.5
+  ]
+ },
+ "horizontal": {
+  "x_frase": 0.835,
+  "y_frase": 0.42,
+  "figura": {
+   "fuente": "AnonymousPro-Bold.ttf",
+   "letras_por_hombros": 25,
+   "interlineado": 1.0,
+   "separador": " · ",
+   "color_tinta": "#EDE6D6",
+   "desvanece": [
+    0.86,
+    1.08
+   ]
+  },
+  "x_pie": 0.835,
+  "y_pie": 0.61,
+  "cabecera": {
+   "serie": "SEÑAL",
+   "y": 0.03,
+   "tam": 0.0185,
+   "color": "#F3ECDD",
+   "velo": 0.5
+  },
+  "escala_frase": 1.2,
+  "tam_pie": 0.026,
+  "velo_frase": 0.62
+ },
+ "escala_frase": 1.4,
+ "tam_pie": 0.03,
+ "opacidad_pie": 1.0,
+ "y_pie": 0.875,
+ "color_pie": "#FFFFFF"
 }

@@ -14,12 +14,18 @@ Si eres un agente, sigue estos pasos en orden y no entregues sin haber revisado 
 3. **Copia la skill completa** (`scripts/`, `plantillas/`, `assets/`, `referencias/`): los scripts se buscan entre sí con rutas relativas.
 4. **Empieza por la plantilla de ejemplo sin tocarla** y saca una previa o unos cuadros sueltos (los comandos están más abajo). Compáralos con `formatos.jpg`: así sabes que tu instalación produce lo mismo antes de meter tu contenido.
 5. **Con tu contenido** cambia textos, clips y música en el JSON; no cambies tamaños, tiempos de la rejilla ni colores del look salvo que la skill lo indique: son las medidas del formato.
-6. **El material lo pones tú**: esta skill no trae videos ni fotos de terceros. Lo que no encuentre lo marca en la salida (no lo inventa); revisa esos avisos antes del render final.
+6. **Baja el material del ejemplo**: `python3 scripts/bajar_material.py`. Son cinco clips de Mixkit y tres fotos de Unsplash: se pueden usar dentro de un video (también comercial), pero los clips no se pueden repartir sueltos, por eso **no vienen en el repo**. El script los baja, los corta igual y comprueba con una huella que sean las mismas tomas. Créditos en `assets/CREDITOS.md`.
 
-## Ejemplos visuales
+## El ejemplo: «todo lo que vuelve es redondo»
 
-Los ejemplos animados (WebP) y las cuadrículas de control de esta skill están en el repo `ailabschool/pro-editor-skills`, en `skills/reel-simbolo-match-cut/ejemplos/`. No van dentro del plugin para que pese menos.
+*cada mes* (luna llena) · *cada mañana* (café visto desde arriba) · *cada hora* (reloj) · *cada año* (anillos de un tronco). Luego una ráfaga que se acelera, de 8 a 3 cuadros por plano: «todo lo que vuelve es redondo.» El último corte cae en la etiqueta de un disco que gira y frena derecha: es el logotipo, **vuelta**, discos usados. «hay canciones que también.»
 
+**Lo que hace que funcione, y lo que lo echa a perder:**
+- **El círculo se mide, no se calcula a ojo.** `--medir` vuelve a detectar el símbolo en la toma original y dice cuántos px se aparta; en el ejemplo, 1.6 % del ancho en el peor corte. Arriba de 2 % se nota el brinco.
+- **Tomas vivas.** Una luna que cruza el cuadro o un reloj al que se acerca la cámara quedan clavados porque el motor sigue el círculo y ajusta una curva suave. Si la detección brinca (una cámara en la mano, por ejemplo), escribe `"claves"`: `[[cuadro, cx, cy, diámetro], …]`.
+- **Cada objeto tiene que volver.** La rima de forma sola es un truco; aquí todos los objetos son ciclos y por eso el logotipo significa algo. Encuentra primero qué tienen en común.
+- **Mundos distintos, misma luz.** `luz` y `color` por plano para emparejar la exposición; fondos oscuros, un solo rojo al final.
+- **Planos dibujados por código matan el efecto**: el gusto está en que cosas reales coincidan. `generar_demo.py` queda solo para probar tiempos sin internet.
 
 Formato: un **símbolo** (una línea roja, un círculo, una espiral, una huella, una taza) se queda **en el mismo lugar y tamaño de la pantalla** mientras todo lo demás cambia en cortes muy rápidos. El cerebro lee un solo objeto que viaja por mundos distintos y el último corte **aterriza en el logotipo u objeto final** con la misma forma. La plantilla hace el match **por código**: detecta el símbolo en cada imagen (centroide, tamaño, eje o altura de línea) y la transforma para que caiga exacto en el «ancla».
 
@@ -60,7 +66,7 @@ Se combinan: la prueba de la skill encadena A → B → C → logotipo en 12.5 s
 Variantes: 7–9 s (solo A o B + logotipo); 20–30 s (D, collage, con frase palabra por palabra en tiempos de 0.67 s).
 
 ## Parámetros
-- **Formato:** 1080×1920 o 1920×1080 (`--formato 16:9`), 30 fps (24 fps si el material es cinematográfico). `marco.tipo = "banda"` con `aspecto` 1.5 para el look de las referencias (3:2 con barras negras).
+- **Formato:** 1080×1920 o 1920×1080 (`--formato 16:9`), 24 fps con tomas de cine, 30 con celular. `marco.tipo = "banda"` con `aspecto` 1.5 para el look de las referencias (3:2 con barras negras).
 - **Ancla:** `cx 0.5`, `cy 0.45–0.50`, `tam 0.55–0.65` del ancho (diámetro del símbolo). Línea: altura `cy` y ángulo 0°, grosor 0.6–1.5 % del alto.
 - **Duración de plano:** ráfaga 3–5 cuadros (`"4f"`), bisagra 12–16 cuadros, plano lento 3–5 s, logotipo 3–4 s. Varía 3/4/5 cuadros para que no sea mecánico.
 - **Color:** el símbolo es el único elemento muy saturado (rojo `#C8141E` en el hilo) o el único claro sobre oscuro; el resto con saturación media.
@@ -91,20 +97,26 @@ plantillas/simbolo.py        motor: detección + alineación + ráfagas + secuen
 plantillas/alinear.py        detección del símbolo (objeto, alfa, circulo, color, linea, brillo, manual) + matriz de similitud
 plantillas/generar_demo.py   material de prueba por código: hilos, círculos naturales, taza, logotipo y latte art
                              que se vierte con la silueta del logotipo (--logo mi_figura.png)
-plantillas/proyecto_ejemplo.json   proyecto editable (A → B → C → logotipo)
+plantillas/proyecto_ejemplo.json   el ejemplo filmado: luna, café, reloj, tronco → disco
+plantillas/material.json     de dónde sale cada toma, qué trozo y su huella
+scripts/bajar_material.py    baja, corta y comprueba ese material
 scripts/musica.py, mezcla.sh, qa.py, render.sh
 ```
 Flujo:
 ```bash
-python3 <skill>/plantillas/generar_demo.py material              # o pon tus imágenes en material/
 cp <skill>/plantillas/proyecto_ejemplo.json proyecto.json         # edita planos, ancla, textos
 python3 <skill>/plantillas/alinear.py material/x.png circulo r_min=0.2 r_max=0.32   # prueba un método (escribe x_debug.jpg)
 python3 <skill>/plantillas/simbolo.py proyecto.json --preview 0.5 --hoja             # hoja_alineacion.jpg: detección y resultado por plano
+python3 <skill>/plantillas/simbolo.py proyecto.json --medir                          # desvío del símbolo en px, por corte
+python3 <skill>/plantillas/simbolo.py proyecto.json --preview 0.4 --cuadros 20       # hoja de cuadros compuestos
 bash <skill>/scripts/render.sh proyecto.json pad 50                                  # render + música + mezcla + QA
 ```
 Claves del JSON:
 - `ancla` global y por plano; `marco` (`completo` | `banda` + `aspecto`); `look`; `relleno`.
-- Plano: `imagen` | `secuencia` (glob, con `fps_secuencia`, `bucle`) | `rafaga` (lista de globs que se expande en planos iguales); `dur` (`"4f"`, `"b0.5"`, segundos); `simbolo` (`{"metodo": …, parámetros}`); `rotar` (alinear también el eje); `zoom` `[de, a]`; `transicion` (`corte` | `disolver` | `iris` | `destello`) y `dur_transicion`; `fondo` (para PNG con alfa); `final: true` (evento de match).
+- Plano: `video` (con `desde` y `vel`) | `imagen` | `secuencia` (glob, con `fps_secuencia`, `bucle`) | `rafaga` (lista de globs que se expande en planos iguales); `dur` (`"4f"`, `"b0.5"`, segundos); `simbolo` (`{"metodo": …, parámetros}`); `rotar` (alinear también el eje); `zoom` `[de, a]`; `transicion` (`corte` | `disolver` | `iris` | `destello`) y `dur_transicion`; `fondo` (para PNG con alfa); `final: true` (evento de match).
+- `"vertical": {…}` u `"horizontal": {…}`, en la raíz o dentro de un plano: otra ancla, otra toma u otro encuadre solo en ese formato. `relleno: "espejo"` completa texturas (corteza, granos) sin que se note.
+- `velo` (en un texto, 0–0.6): oscurece un poco la toma detrás de la frase, sin caja; úsalo si cae sobre granos, hojas o telas con mucho dibujo.
+- `etiqueta` (en el plano final): imprime la marca en el círculo; `color`, `tinta`, `textos` (`y`, `tam`, `tracking`, `fuente`), `vueltas`, `frena` (s en que queda derecha). Conserva la luz de la foto.
 - Métodos: `linea` (`color`, `tol_tono`), `circulo` (`r_min`, `r_max`, `elegir` votos|centro|mayor, `concentrico` interior|exterior), `objeto` (`tol`, `medida` diametro|alto|ancho|caja), `alfa` (`rellenar`), `color`, `brillo` (`region` [x,y,w,h], `oscuro`), `manual`, `igual_que` (`imagen`: reutiliza la geometría de otra toma con la misma cámara).
 - Tiempos de texto: segundos, `"p12"` (inicio del plano 12), `"p12+0.3"`, `"fin"`.
 - Corrección a mano: `alineacion.json` junto al proyecto, `{"material/x.png": {"cx": px, "cy": px, "tam": px, "angulo": grados}}`.
@@ -127,7 +139,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos en 9:16, con su propia composición. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Por defecto 1080×1920. Horizontal 1920×1080:
 
@@ -151,7 +163,7 @@ Qué cambia en horizontal:
 - [ ] El match final: misma silueta, mismo centro, mismo tamaño (revisa el cuadro anterior y el siguiente al corte, superpuestos al 50 %).
 - [ ] Ningún borde reflejado visible en planos de más de 6 cuadros (en ráfagas de 4 cuadros se tolera).
 - [ ] Texto fuera del símbolo y legible en el cuadro 0.
-- [ ] Música entra/acentúa en el match; `qa.py` en verde (1080×1920 o 1920×1080, 30 fps, −14 ±1 LUFS, TP ≤ −1, sin metadatos); mira `cuadricula.jpg`.
+- [ ] Música entra/acentúa en el match; `qa.py` en verde (1080×1920 o 1920×1080, 24 o 30 fps, −14 ±1 LUFS, TP ≤ −1, sin metadatos); mira `cuadricula.jpg`.
 
 ## Errores conocidos (y su arreglo)
 - **Hough elige el círculo equivocado** (borde de la taza en vez del café, o uno gigante fantasma): por defecto se toma el de más votos; acota `r_min/r_max` y usa `concentrico`. Si el hilo rodea el borde, la toma se confunde: usa `igual_que` con la toma limpia (pasó en la prueba).

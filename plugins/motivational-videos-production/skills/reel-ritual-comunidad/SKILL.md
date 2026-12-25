@@ -14,12 +14,25 @@ Si eres un agente, sigue estos pasos en orden y no entregues sin haber revisado 
 3. **Copia la skill completa** (`scripts/`, `plantillas/`, `assets/`, `referencias/`): los scripts se buscan entre sí con rutas relativas.
 4. **Empieza por la plantilla de ejemplo sin tocarla** y saca una previa o unos cuadros sueltos (los comandos están más abajo). Compáralos con `formatos.jpg`: así sabes que tu instalación produce lo mismo antes de meter tu contenido.
 5. **Con tu contenido** cambia textos, clips y música en el JSON; no cambies tamaños, tiempos de la rejilla ni colores del look salvo que la skill lo indique: son las medidas del formato.
-6. **El material lo pones tú**: esta skill no trae videos ni fotos de terceros. Lo que no encuentre lo marca en la salida (no lo inventa); revisa esos avisos antes del render final.
+6. **Baja la toma del ejemplo**: `python3 scripts/bajar_material.py`. Es un clip de Coverr: se puede usar dentro de un video (también comercial), pero no repartirse suelto, por eso **no viene en el repo**. El script lo baja, lo corta igual y comprueba con una huella que sea la misma toma. Lo que sí viene es la silueta calcada (`plantillas/silueta_ventana.json`). Crédito en `assets/CREDITOS.md`.
 
 ## Ejemplos visuales
 
 Los ejemplos animados (WebP) y las cuadrículas de control de esta skill están en el repo `ailabschool/pro-editor-skills`, en `skills/reel-ritual-comunidad/ejemplos/`. No van dentro del plugin para que pese menos.
 
+
+## El ejemplo: «lo que buscas allá afuera ya se asomó adentro»
+
+Un hombre de espaldas a la luz, en su ventana. En 2.4 s se llena de las letras de la frase; las letras van **pegadas al cuerpo** (si la cámara se acerca, se acercan con él) y en 8.6 s la palabra «adentro» se enciende en ámbar por todo el pecho. 13 s, 24 fps, una sola toma. La persona no se identifica ni «dice» la frase: es texto del autor sobre su silueta.
+
+Para usar **tu toma**:
+
+1. Graba 10–20 s a contraluz: persona quieta frente a una ventana o el cielo, cámara en tripié o con acercamiento lento. Si se distingue la cara, baja la exposición. Pide permiso a quien sale.
+2. Saca la silueta: `python3 scripts/silueta.py mi_toma.mp4 mi_silueta.json --ver revision.jpg` (usa MediaPipe: `pip install mediapipe`; solo hace falta para este paso) y revisa la imagen: el contorno debe seguir al cuerpo.
+3. Ponla en `serie.json`, en `"toma": {"video", "silueta", "vel", "exposicion", "contraste", "saturacion", "vertical": {"centro_x"}, "horizontal": {"zoom"}}`. Las rutas se leen desde la carpeta de `serie.json`.
+4. Mira la hoja en los dos formatos antes de renderizar: `python3 plantillas/figura_palabras.py episodio.json hoja.jpg --hoja --escala 0.4 --formato 16:9`.
+
+Sin `"toma"` el motor dibuja un perfil sobre una nebulosa; sirve para probar sin internet, pero no es lo que se publica.
 
 Un ritual es una pieza que **se repite igual** en forma y **cambia** en una sola cosa (la frase, la tarjeta, el evento). La comunidad la reconoce en el cuadro 0, la espera, la guarda y la manda. Esta skill define el ritual (qué se repite, qué cambia, cómo se numera) y lo produce por código.
 
@@ -43,8 +56,8 @@ Detalle: `referencias/tecnicas-f4.md`. **Guion:** pasa antes por `guion-reels-mo
 |---|---|---|
 | **Nombre de serie** | 1–2 palabras, en la cabecera de todos los episodios | «SEÑAL», «La tarjeta del lunes» |
 | **Cita fija** | día y hora siempre iguales | domingo 20:00 (la gente planea la semana) |
-| **Lo que se repite** | figura (silueta), paleta, tipografías, cabecera, pie, duración (15 s), tiempos, **motivo sonoro de 4 notas**, posición de la frase | todo lo que está en `plantillas/serie.json` |
-| **Lo que cambia** | la frase (≤ 12 palabras), su palabra clave, la semilla de la nebulosa (= número) | `--frase … --clave …` |
+| **Lo que se repite** | la toma y su silueta, paleta, tipografías, cabecera, pie, duración (13 s), tiempos, **motivo sonoro de 4 notas**, posición de la frase | todo lo que está en `plantillas/serie.json` |
+| **Lo que cambia** | la frase (≤ 12 palabras), su palabra clave, la semilla del vuelo de las letras (= número) | `--frase … --clave …` |
 | **Numeración** | «N.º 014» en la cabecera, 3 dígitos; registro en `serie.csv`; nunca se repite una frase | `nuevo_episodio.py` lo hace solo |
 | **Variación de temporada** | cada mes (o estación) se puede girar el tono de la paleta ±15° o cambiar el acento; la figura no | diciembre: acento dorado; marzo: acento verde agua |
 | **Puente físico** | la misma frase impresa en una tarjetita que se entrega en el lugar (estudio, tienda, aula) | pieza «tarjetita» (variante B) |
@@ -57,35 +70,35 @@ Regla: si alguien ve 3 segundos con el sonido apagado, debe saber que es «la de
 
 | Variante | Qué se ve | Duración | Frecuencia |
 |---|---|---|---|
-| **A · Figura de palabras** (adaptación pedida de F4-01) | silueta fija al centro hecha con las letras de la frase (tipo ASCII), nebulosa y estrellas detrás; la palabra clave se enciende en dorado | 15 s | semanal (pieza principal) |
+| **A · Figura de palabras** (adaptación pedida de F4-01) | persona filmada a contraluz, llena de las letras de la frase; la palabra clave se enciende en ámbar | 13 s | semanal (pieza principal) |
 | **B · Tarjetita del día** (F4-03) | sobre el hombro, manos con la tarjeta impresa; título de serie en dos tipografías | 4–7 s | semanal, el mismo día, en el lugar |
 | **C · Poema de borrado** (F4-02) | frase base y líneas que conservan letras en su columna, serif de libro sobre blanco | 8 s fijo | alterna con A cada 2–4 semanas |
 | **D · POV clase especial** (F4-05) | preparación → llegada → hacer → resultado → foto grupal → cierre con celular | 25–30 s | mensual |
 | **E · Ritual guiado** (F4-04) | vela, cuaderno, 2 voces que enseñan un ritual en N partes con frase plantilla | 60–140 s | de temporada (año nuevo, luna llena) |
 
-## Estructura temporal tipo · variante A (15 s)
+## Estructura temporal tipo · variante A (13 s)
 
 | Tiempo | Imagen | Texto | Sonido |
 |---|---|---|---|
-| 0.0 | letras dispersas en la nebulosa ya volando; cabecera «S E Ñ A L · N.º 014» visible | cabecera | motivo de 4 notas (firma) + destello que sube |
-| 0.0–2.6 | las letras **condensan** en la figura (del centro hacia afuera) | — | pad entra |
-| 1.0–5.0 | figura completa, letras titilan, halo violeta | tarjeta 1 (serif lavanda) | pad + piano escaso |
-| 5.3–9.2 | una ola de luz recorre la figura de abajo arriba | tarjeta 2 | — |
-| 9.4 | **revelación**: todas las apariciones de la palabra clave se encienden en dorado; el resto baja 30 % | **remate** en dorado, 1.2× más grande (entra 0.2 s antes del cambio de luz) | motivo de 4 notas otra vez + campanita |
-| 12.5–15 | figura dorada respirando | pie fijo «guárdala para el lunes» | cola del pad (corta en loop) |
+| 0.0 | la toma ya corre y las letras ya están llegando al cuerpo (`condensa` arranca en −0.7) | cabecera «SEÑAL · N.º 014» | motivo de 4 notas (firma) + destello que sube |
+| 0.0–2.4 | las letras **condensan** hasta llenar la silueta | 1.0 tarjeta 1 | cama entra |
+| 2.4–8.1 | la cámara se acerca despacio; las letras siguen al cuerpo | 4.9 tarjeta 2 | cama + piano escaso |
+| 8.4 | — | **remate** en ámbar, más grande | 0.2 s antes del cambio de luz: motivo otra vez + campanita |
+| 8.6 | **revelación**: la palabra clave se enciende en todo el cuerpo; el resto baja | — | — |
+| 10.8–13 | la figura encendida, quieta | pie fijo «guárdala para el lunes» | cola de la cama |
 
 Variante B: 0 s manos + tarjeta + título de serie → 5 s loop. Variante C: 8 s quieto. Variante D: 50 planos de 0.4–0.7 s, foto grupal 1.5–2 s al 80 %, último plano un celular tomando la foto. Variante E: «son N partes» antes de 12 s, inserto de la plantilla cada vez que se nombra una parte, cierre con objetos y frase de sellado.
 
 ## Parámetros
 
-- **Formato:** 1080×1920 (o 1920×1080 con `--formato 16:9`), 30 fps, sin cortes en A (la figura no se mueve; la cámara tampoco).
-- **Figura:** caja `[0.13, 0.20, 0.74, 0.52]` (centro del cuadro, deja arriba la cabecera y abajo la frase); perfil procedural mirando a la derecha y 8° hacia arriba, o tu PNG (`"silueta": {"tipo":"png","archivo":…}`: alfa o negro sobre blanco).
-- **Tinta de letras:** Anonymous Pro Bold (monoespaciada, OFL), 1.25–1.65 % de la altura (≈ 1 100–1 200 letras), MAYÚSCULAS, separador « · », interlineado 1.06. Brillo por letra = luz de borde (de arriba a la derecha) + luminancia de la nebulosa; titileo ±22 %.
-- **Nebulosa:** fondo `#07061A`, nubes `#3B2A8C` y `#B5487F`, filamentos `#5FB3E8`; 900 estrellas, 7 % con destello en cruz; deriva 6 px/s. La figura oscurece la nebulosa 55 % detrás de las letras y lleva halo `#6B5BD6`.
-- **Acento:** dorado `#FFD27A` (palabra clave) y `#FFE7A3` (remate). Frases de planteamiento en lavanda `#C9C2FF` (color del cielo); el remate cambia al color del acento (técnica de F4-01).
-- **Frase:** Crimson Text SemiBold 3.6 % de alto (remate 4.4 %), centrada en y ≈ 0.785·H con velo oscuro suave detrás; entra y sale por corte seco.
-- **Cabecera:** Poppins Light 1.65 % con tracking abierto + subtítulo en Cormorant itálica; **pie:** Poppins Light 1.6 % a y ≈ 0.935·H.
-- **Variante B (titulo_serie.py):** sans ligera 3.2 % + serif itálica 5.4 % a y ≈ 0.44·H, usuario a 0.865·H, blanco 95 % con sombra 35 %.
+- **Formato:** 1080×1920 (o 1920×1080 con `--formato 16:9`), 24 fps, una sola toma sin cortes.
+- **Letras de la figura:** Anonymous Pro Bold, `letras_por_hombros` 25 (cuántas caben de hombro a hombro: menos = más grandes y más legibles), MAYÚSCULAS, separador « · », tinta `#EDE6D6`; `desvanece` [0.62, 0.79] las apaga hacia abajo para que la frase quede limpia.
+- **Toma:** `exposicion` 0.86, `contraste` 1.12, `saturacion` 0.6, `vel` 0.8, `frena` [6.5, 10.5] (el acercamiento se va deteniendo para que la cabeza no alcance la cabecera). El cuerpo debe quedar casi negro: ahí se leen las letras.
+- **Acento:** ámbar `#F2A64B` (palabra clave) y `#F7C07C` (remate); el resto en crema `#F3ECDD`. Un solo color encendido.
+- **Frase:** Crimson Text SemiBold, 3.6 % del alto × `escala_frase` (1.4 en vertical, 1.2 en horizontal); por debajo de 1.2 no se lee en el celular. Velo suave detrás (`velo_frase`); entra y sale por corte seco.
+- **Cabecera:** Poppins Light 1.85 %, un solo renglón (`cabecera.sub` agrega un subtítulo, solo si detrás hay negro toda la toma); `cabecera.velo` oscurece el cielo detrás para que no se pierda. **Pie:** es el llamado: `tam_pie` 3 %, blanco pleno.
+- **Sin toma (nebulosa):** fondo `#07061A`, nubes `#3B2A8C` y `#B5487F`, 900 estrellas; figura en la caja `[0.13, 0.20, 0.74, 0.52]`, perfil dibujado o tu PNG (`"silueta": {"tipo":"png","archivo":…}`).
+- **Variante B (titulo_serie.py):** sans ligera 3.2 % + serif itálica 5.4 % a y ≈ 0.44·H, usuario a 0.865·H, blanco 95 % con sombra 35 %. El evento se acomoda **solo, debajo del título**, en cualquier formato; si algo se encima, el script se detiene y dice qué mover. `python3 plantillas/titulo_serie.py --probar` lo comprueba en cinco formatos sin necesitar un clip.
 - **Variante C:** serif de libro (Cormorant) negra `#1A1A1A` sobre `#FBFAF7`, lienzo 4:5, interlineado 1.75, firma abajo a la derecha.
 
 ## Plantilla de texto (frase de la semana)
@@ -110,7 +123,10 @@ Prueba de fuego: ¿a quién se la mandaría alguien esta semana? Si no hay nombr
 ## Implementación por código
 
 ```
-plantillas/figura_palabras.py   variante A: silueta + letras-tinta + nebulosa + tarjetas + cabecera/pie
+plantillas/figura_palabras.py   variante A: toma + letras pegadas al cuerpo + tarjetas + cabecera/pie
+plantillas/silueta_ventana.json silueta calcada de la toma del ejemplo
+scripts/silueta.py              saca la silueta de tu toma (MediaPipe)
+scripts/bajar_material.py       baja la toma del ejemplo y comprueba que sea la misma
 plantillas/serie.json           lo FIJO de la serie (no se toca)
 plantillas/nuevo_episodio.py    arma episodio_NNN.json desde serie.json + frase; lleva serie.csv; impide repetir frases
 plantillas/episodio_ejemplo.json episodio armado (el de la prueba)
@@ -139,7 +155,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Por defecto 1080×1920. Horizontal 1920×1080:
 
@@ -153,26 +169,27 @@ python3 plantillas/poema_borrado.py poema.json poema.png --video poema.mp4 --for
 o en el JSON: `"W": 1920, "H": 1080` o `"formato": "16:9"`. Si la serie es horizontal, ponlo en `serie.json` para que todos los episodios salgan iguales.
 
 Qué cambia en horizontal:
-- **Figura de palabras:** pasa de «figura arriba, frase debajo» a **figura a la izquierda y frase a la derecha**: caja `[0.12, 0.13, 0.33, 0.74]`, `x_frase` 0.70, `y_frase` 0.40, velo oscuro detrás de la columna de la frase. La letra de la figura se ajusta para dar las mismas ~38 filas. `"horizontal": {"silueta": {...}, "x_frase": ..., "y_frase": ...}` cambia esos valores.
+- **Figura de palabras:** pasa de «figura arriba, frase debajo» a **figura a la izquierda y frase a la derecha**: con toma, la persona queda donde esté en el clip (`toma.horizontal.zoom`) y la frase en `x_frase` 0.835, `y_frase` 0.42; sin toma, caja `[0.12, 0.13, 0.33, 0.74]` y `x_frase` 0.70. `"horizontal": {"silueta": {...}, "x_frase": ..., "y_frase": ...}` cambia esos valores.
 - **Cabecera, pie y tarjetas:** misma letra que en vertical (se miden contra el lado corto × 16/9); la tarjeta se encoge si no cabe en su columna.
-- **`titulo_serie.py`:** recorta el clip a 1920×1080, título a `y` 0.38 y el evento a 0.60.
+- **`titulo_serie.py`:** recorta el clip a 1920×1080, título a `y` 0.38; el evento se coloca solo debajo.
 - **`poema_borrado.py`:** la lámina 4:5 entra completa y centrada (864×1080) sobre su mismo fondo.
 
-En vertical, lo que deba leerse va entre 13 % y 76 % del alto. La cabecera (`y` 0.06), la frase (`y_frase` 0.785) y el usuario (0.865) del ejemplo siguen a la referencia y quedan bajo la interfaz de Reels: muévelos si hace falta.
+En vertical, lo que deba leerse va entre 13 % y 76 % del alto. La cabecera (`y` 0.055), la frase (`y_frase` 0.775), el pie (0.875) y el usuario (0.865) del ejemplo siguen a la referencia y quedan bajo la interfaz de Reels: muévelos si hace falta.
 
 ## Lista de verificación final
 
 - [ ] Cabecera con nombre de serie y número legible en el cuadro 0; número correcto según `serie.csv`.
-- [ ] La figura se reconoce como silueta a tamaño celular (si no, sube `tam_letra` o la caja).
+- [ ] La figura se reconoce como silueta a tamaño celular (si no, oscurece más el cuerpo o baja `letras_por_hombros`).
 - [ ] La palabra clave aparece completa al menos 6 veces dentro de la figura (si sale cortada, ajusta la frase o el separador).
 - [ ] Remate dorado entra 0.2 s antes de la revelación; las tarjetas no se pisan con la cabecera ni con el pie.
 - [ ] Motivo sonoro idéntico al de los episodios anteriores (mismas notas, mismo volumen).
 - [ ] Frase propia, ≤ 12 palabras, no repetida (lo verifica `nuevo_episodio.py`).
-- [ ] `qa.py` en verde: 1080×1920 (o 1920×1080), 30 fps, H.264 + AAC, −14 ±1 LUFS, pico ≤ −1 dBTP, sin metadatos.
+- [ ] `qa.py` en verde: 1080×1920 (o 1920×1080), 24 fps, H.264 + AAC, −14 ±1 LUFS, pico ≤ −1 dBTP, sin metadatos.
 - [ ] Variantes B/D: permiso de las personas que salen; sin logos ni música de terceros sin licencia.
 
 ## Errores conocidos (vistos en la prueba)
 
+- **Letras que se salen del cuerpo:** la silueta se fugó al marco de la ventana; vuelve a sacarla con `silueta.py` y mira el contorno antes de seguir.
 - **Nebulosa como estática de TV:** la escala del ruido es en píxeles por celda; para nubes usa 380–700 px (a 1080 de ancho), nunca < 50.
 - **Silueta que parece una papa:** con suavizado fuerte (Chaikin ×3) el perfil pierde nariz y barbilla; usa ×2 y exagera nariz/labios/mentón en `PERFIL`.
 - **Letras apagadas que no dibujan la figura:** brillo base ≥ 0.55, tinta casi blanca (65 % blanco + 35 % color de nebulosa) y oscurecer la nebulosa detrás de la figura 50–60 %.

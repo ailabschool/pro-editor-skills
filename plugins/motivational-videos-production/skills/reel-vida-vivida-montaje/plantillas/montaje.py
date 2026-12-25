@@ -5,6 +5,8 @@
     python3 montaje.py proyecto.json --solo-plan   # solo escribe plan.json (EDL) para revisar
     python3 montaje.py proyecto.json --previa      # 540x960 (o 960x540) rapido para iterar
     python3 montaje.py proyecto.json --formato 16:9   # horizontal 1920x1080 (9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO)
+    python3 montaje.py proyecto.json --hoja hoja.jpg    # un cuadro por plano con look y texto (nada de video)
+    python3 montaje.py proyecto.json --salida a.mp4 --crf 17   # otro nombre u otra calidad
     python3 montaje.py proyecto.json --conservar-mudo   # guarda <salida>_mudo.mp4 para remezclar
     python3 montaje.py proyecto.json --solo-mezcla      # rehace solo audio + entrega con el mudo y el plan guardados
 
@@ -209,7 +211,12 @@ def listar_medios(cfg):
                 items.append(it)
     else:
         items = [dict(x, ruta=ruta(cfg, x["ruta"])) for x in m]
+    lado = "v" if cfg["alto"] > cfg["ancho"] else "h"     # "h"/"v": lo que cambia en cada formato (foco, inicio, acercar…)
     for it in items:
+        it.update(it.get(lado, {}))
+        if not os.path.exists(it["ruta"]):
+            sys.exit(f"Falta el material {os.path.relpath(it['ruta'])}\n  Tráelo con: python3 {os.path.relpath(os.path.join(SKILL, 'scripts', 'material.py'))} {os.path.relpath(cfg['_dir'])}\n"
+                     "  o pon ahí un clip o una foto tuya con ese nombre.")
         it["tipo"] = "video" if it["ruta"].lower().endswith(VIDEO_EXT) else "foto"
         it["dur"] = duracion_video(it["ruta"]) if it["tipo"] == "video" else None
     cierre = cfg.get("cierre") or {}
@@ -231,6 +238,12 @@ def listar_medios(cfg):
 # ---------------------------------------------------------------- musica y rejilla
 def analizar_musica(cfg):
     mus = ruta(cfg, cfg["musica"])
+    if not os.path.exists(mus):
+        g = cfg.get("musica_prueba")
+        if not g:
+            sys.exit(f"Falta la canción {mus}. Pon la tuya con ese nombre o cambia \"musica\".")
+        os.makedirs(os.path.dirname(mus), exist_ok=True)
+        subprocess.run([sys.executable, os.path.join(SKILL, "scripts", "musica_prueba.py"), "--salida", mus] + [str(x) for x in g], check=True)
     r = BEATS.analizar(mus, bpm_forzado=cfg.get("bpm"))
     beats = np.array(r["beats"]); downs = np.array(r["downbeats"]); fuerza = np.array(r["fuerza"])
     t0 = float(cfg["musica_inicio"])
@@ -297,7 +310,10 @@ def planear(cfg, medios, rej):
     reserva = int((cierre or {}).get("pulsos", 0))
     prev_txt = None
     for j, m in enumerate(medios):
-        if arranque:
+        fijo = m.get("pulsos")               # duración elegida a mano, en pulsos: no la mueven ni la energía ni el texto
+        if fijo:
+            npul = int(fijo)
+        elif arranque:
             npul = arranque.pop(0)
         else:
             npul = patron[pi % len(patron)]; pi += 1
@@ -308,7 +324,7 @@ def planear(cfg, medios, rej):
                     npul += 1
         # textos: alargar a pulsos enteros para que se alcancen a leer (solo si el texto cambia)
         txt = m.get("texto")
-        if txt and txt != prev_txt and cfg["texto_por_medio"].get("estilo"):
+        if txt and not fijo and txt != prev_txt and cfg["texto_por_medio"].get("estilo"):
             need = lectura(txt, ritmo)
             while npul * P < need:
                 npul += 1
@@ -351,7 +367,7 @@ def planear(cfg, medios, rej):
                  en_compas=bool(np.min(np.abs(rej["compases"] - t0)) < 0.03) if len(rej["compases"]) else False)
         if p["tipo"] == "medio":
             m = medios[p["medio"]]
-            e.update(ruta=m["ruta"], medio_tipo=m["tipo"], texto=m.get("texto"), periodo=m.get("periodo"),
+            e.update(foco=m.get("foco", [0.5, 0.5]), acercar=m.get("acercar", 1.0), alto_pct=m.get("alto_pct"), ruta=m["ruta"], medio_tipo=m["tipo"], texto=m.get("texto"), periodo=m.get("periodo"),
                      sub_inicio=float(m.get("inicio", 0.0)))
         edl.append(e)
     total_f = edl[-1]["f1"] if edl else 0
@@ -382,15 +398,29 @@ def leer_foto(p):
     return np.asarray(im)
 
 
-def leer_clip(p, t0, dur, w, h, fps):
-    vf = f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps={fps}"
-    raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", str(max(0, t0)), "-i", p, "-t", str(dur + 0.2),
-                          "-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
-    fr = np.frombuffer(raw, np.uint8)
-    n = len(fr) // (w * h * 3)
-    if n == 0:
-        return [np.zeros((h, w, 3), np.uint8)]
-    return list(fr[: n * w * h * 3].reshape(n, h, w, 3))
+class Clip:
+    """Lee el clip en orden, cuadro por cuadro: un plano de 3 s ya no ocupa medio giga."""
+
+    def __init__(self, p, t0, dur, w, h, fps, foco=(0.5, 0.5), acercar=1.0):
+        W2, H2 = int(math.ceil(w * acercar / 2) * 2), int(math.ceil(h * acercar / 2) * 2)
+        vf = f"fps={fps},scale={W2}:{H2}:force_original_aspect_ratio=increase:flags=bicubic,format=rgb24,crop={w}:{h}:(iw-{w})*{foco[0]}:(ih-{h})*{foco[1]}"
+        self.t = w * h * 3; self.f = (h, w, 3); self.n = -1; self.im = None
+        self.p = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "fatal", "-threads", "1", "-ss", str(max(0, t0)), "-i", p, "-t", str(dur + 0.2), "-vf", vf,
+                                   "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, bufsize=self.t)
+
+    def cuadro(self, i):
+        while self.n < i:
+            b = self.p.stdout.read(self.t); self.n += 1
+            if len(b) == self.t:
+                self.im = np.frombuffer(b, np.uint8).reshape(self.f)
+            else:
+                break
+        if self.im is None:
+            sys.exit("no pude leer un clip: revisa que no esté dañado (scripts/material.py … --ver)")
+        return self.im
+
+    def cerrar(self):
+        self.p.kill(); self.p.wait()
 
 
 def kenburns(img, w, h, u, zoom, paneo, semilla):
@@ -542,14 +572,14 @@ class Fuente:
             self.img = cubrir(img, w, h, max(1.0, mov["zoom"][1]) * 1.02 * extra)
             self.frames = None
         else:
-            self.frames = leer_clip(plano["ruta"], plano["sub_inicio"], dur, w, h, fps)
+            self.frames = Clip(plano["ruta"], plano["sub_inicio"], dur, w, h, fps, plano.get("foco", (0.5, 0.5)), plano.get("acercar", 1.0))
         self.n = max(1, plano["f1"] - plano["f0"])
 
     def get(self, i):
         u = i / max(1, self.n - 1)
         if self.frames is None:
             return kenburns(self.img, self.w, self.h, u, self.mov["zoom"], self.mov["paneo"], self.sem)
-        return self.frames[min(i, len(self.frames) - 1)]
+        return self.frames.cuadro(i)
 
 
 def geometria_area(cfg, W, H):
@@ -580,7 +610,7 @@ def render(cfg, plan, medios, salida_video, escala=1.0):
     fondo = np.array(cfg["fondo"], np.uint8)
     ff = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                            "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
-                           "-crf", "20", "-pix_fmt", "yuv420p", salida_video], stdin=subprocess.PIPE)
+                           "-crf", str(cfg.get("crf", 20)), "-pix_fmt", "yuv420p", salida_video], stdin=subprocess.PIPE)
     planos = plan["planos"]
     tpm = cfg["texto_por_medio"]
     estado = {"tablero": {}, "mosaico": [], "ultimo_texto": None, "texto_t0": 0}
@@ -600,7 +630,7 @@ def render(cfg, plan, medios, salida_video, escala=1.0):
             c = cfg["cierre"]
             rr = ruta(cfg, c["medio"]) if c.get("medio") else medios[-1]["ruta"]
             fake = {"medio_tipo": "video" if rr.lower().endswith(VIDEO_EXT) else "foto", "ruta": rr,
-                    "sub_inicio": float(c.get("inicio", 0)), "f0": pl["f0"], "f1": pl["f1"]}
+                    "sub_inicio": float(c.get("inicio", 0)), "foco": c.get("foco", (0.5, 0.5)), "f0": pl["f0"], "f1": pl["f1"]}
             src = Fuente(fake, aw, ah, fps, {"zoom": c.get("zoom", [1.0, 1.07]), "paneo": 0.0}, 7)
         txt = pl.get("texto")
         if txt != estado["ultimo_texto"]:
@@ -666,9 +696,13 @@ def render(cfg, plan, medios, salida_video, escala=1.0):
                 c = cfg["cierre"]
                 u = i / max(1, n - 1)
                 if c.get("texto"):
-                    pegar(lienzo, tx.capa(c["texto"], c.get("fuente", "serif_italica"), c.get("alto_pct", 2.6),
-                                          c.get("color", [255, 255, 255]), 0.5, c.get("y", 0.2), sombra=0.4),
-                          min(1, u * 4))
+                    if c.get("x"):       # mismo lugar y letra que las horas
+                        L_ = "v" if H > W else "h"
+                        esquina(lienzo, tx, c["texto"], c.get("fuente", "sans"), (c.get("alto_pct_v") if L_ == "v" else None) or c.get("alto_pct", 2.6), c["x"][L_], c["y"][L_], 0.3, 0.5, min(1, max(0, u * 6 - 1)))
+                    else:
+                        pegar(lienzo, tx.capa(c["texto"], c.get("fuente", "serif_italica"), c.get("alto_pct", 2.6),
+                                              c.get("color", [255, 255, 255]), 0.5, c.get("y", 0.2), sombra=0.4),
+                              min(1, u * 4))
                 if c.get("pregunta") and u > 0.35:
                     a = min(1, (u - 0.35) * 5)
                     pegar(lienzo, tx.capa(c["pregunta"], "sans_bold", c.get("pregunta_alto_pct", 2.1), [20, 20, 20],
@@ -679,8 +713,24 @@ def render(cfg, plan, medios, salida_video, escala=1.0):
                 if fo and rest < fo:
                     lienzo[:] = (lienzo.astype(np.float32) * max(0, rest / fo)).astype(np.uint8)
             ff.stdin.write(lienzo.tobytes())
+        if src is not None and src.frames is not None:
+            src.frames.cerrar()
         src = None
     ff.stdin.close(); ff.wait()
+
+
+_som = {}
+
+
+def esquina(lienzo, tx, txt, fuente_, alto, x, y, sombra, suave, alpha=1.0):
+    """Texto alineado a la izquierda con una sombra ancha y difusa debajo: se lee sobre pasto o cielo sin caja ni contorno."""
+    H, W = lienzo.shape[:2]; k = (W, H, x, y, suave)
+    if suave and k not in _som:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot((xx - W * (x + 0.16)) / (W * 0.62), (yy - H * y) / (H * 0.26))
+        _som[k] = (1 - suave * np.clip(1 - d, 0, 1) ** 1.3)[..., None]
+    if suave:
+        lienzo[:] = (lienzo * (1 - alpha + alpha * _som[k])).astype(np.uint8)
+    pegar(lienzo, tx.capa(txt, fuente_, alto, [255, 255, 255], x, y, ancho_max=0.84, sombra=sombra, alinear="izq"), alpha)
 
 
 def dibujar_texto_medio(lienzo, tpm, txt, k, fps, tx, pl, gi, cfg):
@@ -702,6 +752,10 @@ def dibujar_texto_medio(lienzo, tpm, txt, k, fps, tx, pl, gi, cfg):
             y = (ay + y * ah) / H
         pegar(lienzo, tx.capa(partes[idx], tpm.get("fuente", "sans"), tpm.get("alto_pct", 1.9),
                               tpm.get("color", [255, 225, 70]), 0.5, y, ancho_max=0.8, sombra=0.5))
+    elif est == "hora":                  # hora y frase corta, blancas, abajo a la izquierda; entran de golpe con el corte
+        L_ = "v" if cfg["alto"] > cfg["ancho"] else "h"
+        esquina(lienzo, tx, txt, tpm.get("fuente", "sans"), pl.get("alto_pct") or (tpm.get("alto_pct_v") if L_ == "v" else None) or tpm.get("alto_pct", 2.3), tpm.get("x_" + L_, 0.06), tpm.get("y_" + L_, 0.86),
+                tpm.get("sombra", 0.3), (tpm.get("sombra_suave_v") if L_ == "v" else None) or tpm.get("sombra_suave", 0.5))
     elif est == "grande":
         pegar(lienzo, tx.capa(txt, tpm.get("fuente", "sans_light"), tpm.get("alto_pct", 4.0), [255, 255, 255], 0.5,
                               tpm.get("y", 0.5), sombra=0.45))
@@ -858,6 +912,30 @@ def mezclar(cfg, plan, video_mudo, salida):
     os.remove(tmp)
 
 
+def hoja(cfg, plan, salida):
+    """Un cuadro por plano (a los dos tercios), con look y texto: para revisar encuadres antes de renderizar."""
+    W, H = int(cfg["ancho"] * 0.4) // 2 * 2, int(cfg["alto"] * 0.4) // 2 * 2; ax, ay, aw, ah = geometria_area(cfg, W, H)
+    look = Look(cfg["look"], aw, ah, cfg["fps"]); tx = Texto(W, H); L = []
+    for pl in plan["planos"]:
+        c = cfg.get("cierre") or {}
+        if pl["tipo"] == "cierre":
+            pl = dict(pl, ruta=ruta(cfg, c["medio"]), medio_tipo="video", sub_inicio=c.get("inicio", 0), foco=c.get("foco", (0.5, 0.5)))
+        if "ruta" not in pl:
+            continue
+        n = pl["f1"] - pl["f0"]; u = {"medio_tipo": "video", **pl, "f1": pl["f0"] + 1, "sub_inicio": pl["sub_inicio"] + n * 0.66 / cfg["fps"]}
+        q = np.empty((H, W, 3), np.uint8); q[:] = np.array(cfg["fondo"], np.uint8)
+        q[ay:ay + ah, ax:ax + aw] = look.aplicar(Fuente(u, aw, ah, cfg["fps"], cfg["movimiento"], 1).get(0).copy(), 0)
+        if pl.get("texto") and pl["tipo"] == "medio":
+            dibujar_texto_medio(q, cfg["texto_por_medio"], pl["texto"], 999, cfg["fps"], tx, pl, pl["f0"], cfg)
+        elif pl["tipo"] == "cierre" and c.get("texto"):
+            L_ = "v" if H > W else "h"
+            esquina(q, tx, c["texto"], c.get("fuente", "sans"), (c.get("alto_pct_v") if L_ == "v" else None) or c.get("alto_pct", 2.6), c["x"][L_], c["y"][L_], 0.3, 0.5) if c.get("x") else pegar(q, tx.capa(c["texto"], c.get("fuente", "serif_italica"), c.get("alto_pct", 2.6), c.get("color", [255, 255, 255]), 0.5, c.get("y", 0.2), sombra=0.4))
+        w = 300 if W > H else 170; q = cv2.cvtColor(cv2.resize(q, (w, round(H * w / W)), interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2BGR)
+        cv2.putText(q, f"{pl['inicio']:.1f}", (4, 13), 0, 0.4, (0, 210, 255), 1, cv2.LINE_AA); L.append(q)
+    c = 6 if W > H else 11; L += [np.zeros_like(L[0])] * (-len(L) % c)
+    cv2.imwrite(salida, np.concatenate([np.concatenate(L[i:i + c], 1) for i in range(0, len(L), c)], 0), [1, 88]); print("hoja:", salida)
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -869,7 +947,9 @@ def main():
     medios = listar_medios(cfg)
     rej = analizar_musica(cfg)
     plan = planear(cfg, medios, rej)
-    out = ruta(cfg, cfg["salida"])
+    if "--crf" in sys.argv:
+        cfg["crf"] = int(sys.argv[sys.argv.index("--crf") + 1])
+    out = os.path.abspath(sys.argv[sys.argv.index("--salida") + 1]) if "--salida" in sys.argv else ruta(cfg, cfg["salida"])
     if previa:
         out = out.replace(".mp4", "_previa.mp4")
     json.dump(plan, open(out.replace(".mp4", "_plan.json"), "w"), indent=1, ensure_ascii=False)
@@ -877,6 +957,8 @@ def main():
           f"{len(plan['planos'])} planos | {plan['duracion']:.2f} s | musica desde {plan['inicio_musica']:.2f} s")
     if "--solo-plan" in sys.argv:
         return
+    if "--hoja" in sys.argv:
+        hoja(cfg, plan, sys.argv[sys.argv.index("--hoja") + 1]); return
     mudo = out.replace(".mp4", "_mudo.mp4")
     if "--solo-mezcla" in sys.argv and os.path.exists(mudo):
         plan = json.load(open(out.replace(".mp4", "_plan.json")))

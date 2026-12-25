@@ -8,8 +8,9 @@
   0.19–0.47 del ancho centrado en (0.50, 0.495); 10–17 cuadros entre palabras.
 - **EDL**: un plano por bloque.
   `{"scene":"fa_frase","dur":66,"bg":"#000000","color":"#fcf2db","look":"none","clean":true,"soft":0.45,
-    "words":[{"w":"Procura","font":"serif","f":5,"x":0.2778,"y":0.468,"xh":0.0188}, ...]}`
-- **Trampas**: no agregar fundido ni escala; no centrar los renglones (van escalonados); no separar los renglones (se tocan).
+    "words":[{"w":"Primero","font":"serif","f":5,"x":0.2528,"y":0.4672,"xh":0.0188}, ...]}`
+- **Trampas**: no agregar fundido ni escala; no centrar los renglones (van escalonados); no separarlos de más
+  (van apretados, pero sin que una letra tape a otra).
 
 ## 2. Reemplazo de bloque
 - **Cuándo**: cuadros 66, 113, 164.
@@ -22,12 +23,13 @@
 - **Cuándo**: cuadros 181–252 (72 cuadros, 9 variantes de 7–9 cuadros).
 - **Qué se ve**: la palabra final entra enorme en sans negrita (xh 0.048) y cada ~8 cuadros cambia de tipografía en
   seco: plumón, didona gorda, brocha, mayúsculas finas, Cooper, manuscrita, mayúsculas estrechas, cursiva fina. Todo
-  lo demás (los dos renglones de arriba y la comilla de cierre) queda quieto.
+  lo demás (los dos renglones de arriba y el signo de cierre) queda quieto.
 - **Medidas**: variantes 2–9 ajustadas a 0.11 del ancho, centradas en x 0.499, tope de la x en y 0.512.
 - **EDL**: en la palabra
-  `{"w":"sé","font":"sans","f":17,"x":0.4153,"y":0.55,"xh":0.0484,"first_big":true,
-    "cycle":[{"font":"sans"},{"font":"mano"},{"font":"gorda"},...],"cycle_frames":[9,8,9,8,8,7,9,7,7],
-    "fit_w":0.111,"cx":0.4986,"top":0.5117}` y la comilla aparte: `{"w":"\"","font":"sans","f":17,"x":0.564,"top":0.504,"xh":0.0367}`.
+  `{"w":"voz","font":"sans","f":17,"x":0.3806,"y":0.55,"xh":0.0484,"first_big":true,
+    "cycle":[{"font":"sans"},{"font":"mano","dy":…},{"font":"gorda","dy":…},...],"cycle_frames":[9,8,9,8,8,7,9,7,7],
+    "fit_w":0.1639,"cx":0.5014,"top":0.5172}` y el punto aparte: `{"w":".","font":"sans","f":26,"x":0.593,"y":0.55,"xh":0.0367}`.
+  `misma_base()` en `build_edl.py` calcula los `dy` para que todas compartan línea base y el punto no parezca brincar.
 - **Trampas**: una sola palabra cicla (la última, la que lleva el sentido); que no cambie de ancho ni brinque de lugar
   (por eso `fit_w` + `cx` + `top`); menos de 6 cuadros por variante ya no se lee, más de 10 se siente lento.
 

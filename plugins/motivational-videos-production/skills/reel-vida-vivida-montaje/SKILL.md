@@ -14,12 +14,7 @@ Si eres un agente, sigue estos pasos en orden y no entregues sin haber revisado 
 3. **Copia la skill completa** (`scripts/`, `plantillas/`, `assets/`, `referencias/`): los scripts se buscan entre sí con rutas relativas.
 4. **Empieza por la plantilla de ejemplo sin tocarla** y saca una previa o unos cuadros sueltos (los comandos están más abajo). Compáralos con `formatos.jpg`: así sabes que tu instalación produce lo mismo antes de meter tu contenido.
 5. **Con tu contenido** cambia textos, clips y música en el JSON; no cambies tamaños, tiempos de la rejilla ni colores del look salvo que la skill lo indique: son las medidas del formato.
-6. **El material lo pones tú**: esta skill no trae videos ni fotos de terceros. Lo que no encuentre lo marca en la salida (no lo inventa); revisa esos avisos antes del render final.
-
-## Ejemplos visuales
-
-Los ejemplos animados (WebP) y las cuadrículas de control de esta skill están en el repo `ailabschool/pro-editor-skills`, en `skills/reel-vida-vivida-montaje/ejemplos/`. No van dentro del plugin para que pese menos.
-
+6. **El material del ejemplo se baja con un comando**: `python3 scripts/material.py plantillas/ejemplos`. Son 21 tomas de Mixkit; su licencia deja usarlas dentro de un video, también comercial, pero no repartirlas sueltas, por eso no vienen aquí. El script las corta igual que el original y comprueba tamaño, duración e imagen (`--ver` solo revisa). Si falta una, `montaje.py` se detiene y dice cómo traerla. La pista de ritmo del ejemplo se genera sola.
 
 Convierte una carpeta de fotos y clips del usuario + cualquier canción en un reel 9:16 cuyos cortes caen en los golpes de la pista. Detecta el tempo y los golpes, arma una EDL (plan de planos) sobre esa rejilla, aplica un preset de look y de texto y entrega el MP4 mezclado a −14 LUFS.
 
@@ -30,6 +25,27 @@ Referencias analizadas: `references/motivacionales/F5-vida-vivida/` (F5-01 a F5-
 - **Sí:** recap del año o de un viaje, «un día conmigo», «un outfit para todo el día», montaje UGC de portafolio, «filma tu vida», video de comunidad que cierra con foto grupal, ensayo personal con nota de voz, hopecore con voz y subtítulos.
 - **Sí:** cuando el usuario trae su propio material y una canción y quiere que «corte al ritmo».
 - **No:** comercial deportivo de tensión con cortes de 2–4 cuadros y efectos de sonido (familia F8), animación, texto como imagen principal (F2), un solo plano con frase (F1). Tampoco para material de terceros con derechos (clips de películas, música que no se puede usar en la plataforma).
+
+## El ejemplo: «El mejor día del año» (21 tomas, 120 bpm)
+
+Un solo día, el mismo grupo, la misma casa: de la ventana de la mañana a la fogata. Nadie mira a cámara y nadie posa.
+
+| Segundos | Letra | Tomas |
+|---|---|---|
+| 0–1.5 | el mejor día del año | grupo |
+| 1.5–3 | no lo publicó nadie. | terraza |
+| 3–5.5 | 8:12 · nadie puso alarma | ventana, espejo |
+| 5.5–8.5 | 10:05 · ganó el perro | pasos, perro, miran |
+| 8.5–11 | 12:40 · un balón, cero reglas | balon, mano |
+| 11–14 | 2:30 · brindamos por nada | brindis, copa, platica |
+| 14–16.5 | 5:50 · una vuelta sin rumbo | sol, reflejo |
+| 16.5–19.5 | 8:20 · alguien prendió el fuego | lena, manos, chispa |
+| 19.5–23 | 11:47 · nadie se quería ir | taza, bombon, humo |
+| 23–final | todos se acuerdan. | fuego, con fundido a negro |
+
+**Por qué se sostiene:** abre con una contradicción («el mejor día del año / no lo publicó nadie») y cierra contestándola. Las horas dicen algo que la imagen no dice («nadie puso alarma», no «desayuno»). La luz cuenta el paso del tiempo: blanca, verde, contraluz, fuego.
+
+**Cómo juntar un día así con lo tuyo:** 12 a 21 clips de 2 a 4 s, de las mismas personas y con la misma ropa por bloque; una acción por clip; al menos uno de espaldas, uno de manos y uno abierto; y luz que cambie.
 
 ## Lo que enseñan las referencias (medido, no supuesto)
 
@@ -46,7 +62,11 @@ Referencias analizadas: `references/motivacionales/F5-vida-vivida/` (F5-01 a F5-
 
 ```bash
 cd plantillas
-cp ejemplos/film_your_life.json mi_reel.json      # edita medios, musica, textos
+python3 ../scripts/material.py ejemplos            # trae las tomas del ejemplo y las comprueba
+python3 montaje.py ejemplos/dia_timestamps.json --hoja hoja.jpg   # un cuadro por plano, para revisar encuadres
+python3 montaje.py ejemplos/dia_timestamps.json --formato 16:9    # el ejemplo completo
+
+cp ejemplos/dia_timestamps.json mi_reel.json      # edita medios, musica, textos
 python3 montaje.py mi_reel.json --solo-plan        # revisa mi_reel_plan.json (EDL con tiempos y cuadros)
 python3 montaje.py mi_reel.json --previa           # 540x960 para revisar ritmo y textos (agrega --formato 16:9 para horizontal)
 python3 montaje.py mi_reel.json                    # 1080x1920 final, mezclado y sin metadatos
@@ -69,6 +89,8 @@ Material del usuario: una carpeta con `.jpg/.png/.webp` y `.mp4/.mov/.webm`. Opc
 
 El resultado es `<salida>_plan.json`: tempo, pulso, inicio de la música y, por plano, `inicio`, `fin`, `f0`, `f1`, pulsos, si cae en compás o en golpe fuerte, ruta del medio y texto. Es la EDL editable: puedes corregirla a mano y volver a renderizar.
 
+**Un plano a tu gusto:** cada medio acepta `pulsos` (duración fija en golpes), `inicio`, `foco` `[x, y]` (qué queda en cuadro al recortar), `acercar`, `alto_pct` y `h`/`v` con lo que cambia por formato: `{"ruta": "clips/03.mp4", "pulsos": 2, "texto": "10:05 · ganó el perro", "v": {"foco": [0.52, 0.5]}}`. Los clips se leen en flujo, así que un montaje largo no llena la memoria.
+
 ## Presets (estructura segundo a segundo)
 
 Duraciones a 96–120 bpm; con otro tempo se reescalan solas porque todo está en pulsos.
@@ -88,6 +110,7 @@ Duraciones a 96–120 bpm; con otro tempo se reescalan solas porque todo está e
 ### `dia_timestamps` (F5-03, F5-04)
 - 0–2.5 s: gancho con número tecleado («Un solo outfit para 10 cosas…»).
 - Cada actividad: etiqueta blanca redondeada, texto negro sans 1.45 %, y = 78 %, tecleada a 32 caracteres/s; se mantiene mientras los medios consecutivos tengan el mismo `texto`.
+- Dos estilos de letra en `texto_por_medio.estilo`: `maquina` (la caja blanca de arriba) y `hora` (el del ejemplo: blanca, chica, abajo a la izquierda, con una sombra ancha y difusa; 2.6 en horizontal y 3.3 en vertical; 3.4 y 4.1 para abrir y cerrar).
 - Planos de 2–4 golpes (el texto alarga). Último bloque: recompensa («tiempo para mí») sobre plano quieto.
 
 ### `hopecore_cine` (F5-12, F5-15)
@@ -147,6 +170,7 @@ Reglas: primera palabra legible en el cuadro 0; un rótulo fijo no compite con s
 plantillas/montaje.py          motor: medios -> golpes -> plan (EDL) -> render (numpy/OpenCV/PIL -> ffmpeg) -> mezcla
 plantillas/ejemplos/*.json     un proyecto por preset
 scripts/beats.py               golpes, tempo, compás (numpy puro); CLI: python3 beats.py cancion.mp3 --json golpes.json
+scripts/material.py            baja, corta y comprueba el material del ejemplo
 scripts/qa.py                  resolución, LUFS/pico, cuadrícula, cortes del MP4 contra los golpes del audio final
 scripts/musica_prueba.py       pista de prueba con tempo conocido y verdad de golpes (.golpes.json)
 scripts/mezcla.sh              rehace solo audio y entrega con el mudo guardado
@@ -169,7 +193,7 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Seis momentos de «El mejor día del año»: arriba en 16:9, abajo en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Por defecto 1080×1920. Horizontal 1920×1080: `python3 montaje.py mi_reel.json --formato 16:9` (también `1:1`, `4:5`, `ANCHOxALTO`; combina con `--previa`, que rinde a 960×540), o en el JSON `"formato": "16:9"` o `"ancho": 1920, "alto": 1080`. El plan de cortes no depende del formato.
 

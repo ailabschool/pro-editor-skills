@@ -7,7 +7,7 @@ description: Úsala para poner por código texto cinematográfico tipo neón sob
 
 Reproduce la tipografía del reel de referencia DgNl2dyTFm7 con el motor `proedit` (EDL JSON → MP4) y el plugin `ct_`. La capa de TEXTO está medida; el fondo lo pones tú, y **de él depende la mitad del resultado** (ver «El fondo: imagen con profundidad»). Nunca uses la película, los personajes ni los textos del reel original.
 
-Archivos: `scripts/kit/proedit.py` (motor), `scripts/kit/fx/ct_texto_cinematografico.py` (plugin), `scripts/kit/fonts/ct/` (Barlow Condensed, Barlow Semi Condensed, Fraunces; OFL), `scripts/examples/cinematographic_text/` (ejemplo de 18 s: «La mayor migración animal»), `references/analisis.md` (medidas y paridad), `references/escenas.md` (ficha por técnica), `references/EDL.md` (referencia del motor).
+Archivos: `scripts/kit/proedit.py` (motor), `scripts/kit/fx/ct_texto_cinematografico.py` (plugin), `scripts/kit/fonts/ct/` (Barlow Condensed, Barlow Semi Condensed, Fraunces, Roboto Serif; OFL), `scripts/examples/cinematographic_text/` (ejemplo de 18 s: «La mayor migración animal»), `references/analisis.md` (medidas y paridad), `references/escenas.md` (ficha por técnica), `references/EDL.md` (referencia del motor).
 
 ## Antes de usarla: para que te salga igual
 
@@ -61,7 +61,7 @@ El ayudante `enc(cx, cy, s0, s1, v=(cx, cy, s0, s1))` de `build_edl.py` encuadra
 | frases | 103–174 | calamar que sube, atardecer, cardumen, medusa |
 | Y SI NO LA VISTE | 175–199 | un plano y alternancia de 2 cuadros |
 | es porque *pasa* / *mientras* tú *duermes* | 200–247 | medusa rosa y costa de noche |
-| cortinilla de serie | 248–311 | casete (`pc_objeto3d`) entre dos fugas de luz rosa (`tg_fuga`) |
+| cortinilla de serie | 248–311 | un casete real que flota casi a oscuras (`ct_casete`); solo su subtítulo |
 | subtítulo pequeño | 312–431 | un plano por frase y fundido a negro |
 
 ## Técnicas → EDL
@@ -93,9 +93,9 @@ La referencia no es solo su gancho: dura 133.5 s y cada tramo tiene un trabajo. 
 | Tramo | % de la pieza | Qué hace | Con qué se arma | Ritmo (planos por segundo, medido) |
 |---|---|---|---|---|
 | Gancho | 0–8 % | Texto neón grande sobre material muy cortado | las técnicas de arriba | un plano cada 0.6 s |
-| Cortinilla de serie | 8–10 % | Objeto 3D con el nombre de la serie | `pc_objeto3d` (`portadas-y-cierres`) | 1 plano de 2.4 s |
+| Cortinilla de serie | 8–10 % | Objeto real recortado, con tu nombre en su etiqueta | `ct_casete` | 1 plano de 2.4 s |
 | Promesa | 10–15 % | Un ejemplo por frase | receta `frases` (`recetas-de-ritmo-por-edl`) | un plano cada 0.9 s |
-| Cortinilla del tema | 15–18 % | El mismo objeto con el título del episodio | `pc_objeto3d` | 1 plano de 3.3 s |
+| Cortinilla del tema | 15–18 % | El mismo objeto, otra etiqueta | `ct_casete` | 1 plano de 3.3 s |
 | Sinopsis | 18–46 % | Planos que ilustran cada frase; solo subtítulo chico | subtítulo de esta skill | un plano cada 0.9 s |
 | Anécdota e impacto | 46–76 % | Baja la velocidad; vuelven planos del gancho | receta `rafaga` una vez | un plano cada 1.2–1.3 s |
 | Lo que abrió | 76–86 % | Enumeración | `te_enumera` (`texto-y-escena`) | un plano cada 1 s |
@@ -143,12 +143,15 @@ Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos en 9:16. Si tu mate
 | Un color plano con letras encima | Toma sin sujeto o look con `mix` 1 | Cambia la toma; baja `mix` a 0.2–0.6 |
 | El texto desaparece un momento | Una luz fuerte pasa por la mitad del cuadro | Cambia `cy` (o `y` en `foto_viva`) para mandarla arriba |
 | En vertical el sujeto queda mocho | Se usó el encuadre horizontal | Da `v=(cx, cy, s0, s1)` propio |
-| El subtítulo tapa el título del casete | La cortinilla ya trae su título | `"y"` en esa pieza (0.745 en 9:16) o quita el subtítulo |
+| La cortinilla parece plantilla | Objeto dibujado, título grande, mucha luz | `ct_casete` con una foto recortada, sin título y casi a oscuras |
+| Las letras del subtítulo chico se tocan | Serif de titular (trazos finos) a tamaño chico | `serif_sub` ya usa Roboto Serif condensada, `track` 0.004: no la aprietes |
 
 ## Qué cambió (25 dic 2026)
 
 - Ejemplo nuevo con material moderno del mar profundo (NOAA) y de la noche vista desde la Estación Espacial (NASA). Antes, archivo de los 50 pintado de un solo color.
-- Encuadre propio por formato (`enc`), cortinilla de serie y fuga de luz de la referencia, y el primer cuadro ya trae texto e imagen.
+- Cortinilla con un casete de verdad: escena nueva `ct_casete` (`src` recorte PNG/WebP con transparencia, `luz`, `filo`, `fondo`, `otros`, `giro`, `ladeo`, `ancho`). `hacer_casete.py` recorta el tuyo y le pega la etiqueta. Adiós al título y a las dos fugas rosas.
+- Subtítulo chico en una serif de texto condensada, como el reel; las letras ya no se tocan.
+- Encuadre propio por formato (`enc`) y el primer cuadro ya trae texto e imagen.
 - Medido contra los primeros 25 s del reel: movimiento por cuadro 8.6 (reel 7.7), luz media 52 (63), saturación 204 (139): va más saturado a propósito.
 - **Lo que sigue por debajo del reel**: allá hay personajes con gesto en casi todos los planos; aquí son animales y paisajes, sin rostro humano. En vertical, varias tomas parten de video de 720p y se ven suaves de cerca.
 

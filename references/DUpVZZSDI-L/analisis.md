@@ -63,48 +63,13 @@ Cuatro cuadros después ya solo hay +3 a 0.03 H y a los 10 cuadros es 0. Es deci
 Grano mínimo: σ 0.2 (negro), 0.4 (pausa), 0.7 (claro), 1.6 (degradado gris). Suavizado leve y franja de color de 1 px en bordes de alto contraste (aspecto de video).
 Las luces de color llevan rayas horizontales (filas desplazadas/atenuadas). Sin viñeta.
 
-## Paridad (reconstrucción `examples/objetos_tipo/edl.json`, 404 cuadros = 33.7 s, mismos tramos del original)
+## Paridad del ejemplo `examples/objetos_tipo` («La foto que falta», 241 cuadros)
+Tema y texto propios; fotos de Mixkit.
 
-Tramos comparados (cuadros del original): 8–35, 36–51, 52–65, 66–85, 86–153, 173–199, 200–247, 248–270, 271–291, 313–335, 336–375, 393–444, 446–469.
-
-HyperFrames 0.10.36:
-
-| Medida | Valor | Lectura |
+| Técnica | Estado | Nota |
 |---|---|---|
-| `measure energy` r | **0.928** | misma acción en el mismo momento |
-| lag | **0 s** | sin desfase |
-| peak_ratio / mean_ratio | 1.02 / 0.80 | mismos picos; se mueve 20 % menos en promedio (faltan el dedo, el balanceo curvo de la tira y el hormigueo de video) |
-| `measure look` luma | 85.6 → 79.7 (×0.93) | |
-| contraste | 47.1 → 45.4 (×0.96) | |
-| saturación | 0.042 → 0.026 (×0.62) | diferencia absoluta 0.016: el original tiene franja de color de video en los bordes; con `franja: 1` en `vo_acabado` se acerca |
-| bw_share / calidez | 0.54 → 0.52 / 2.2 → 2.3 | |
-| `measure cuts` | 14 → 16 | coinciden 4.83, 6.5, 10.17, 12.17, 13.08, 14.42, 16.33, 18.33, 20.33, 27.33 s; los míos de más son destellos del estrobo y el corte al plano inclinado |
-
-| Técnica | Paridad | Nota |
-|---|---|---|
-| Cadencia 12 fps con poses por cuadro | IGUAL | |
-| Texto gris enorme detrás del objeto, palabra por palabra | IGUAL | tamaños, tracking y tiempos medidos |
-| Celular que gira + anillo de luz + empuje al botón | CASI | celular dibujado plano (sin render 3D); el dedo es un puntero circular |
-| Luz de color que barre desde un punto (estrobo) | CASI | mismas recetas por cuadro y colores; el borde de las cuñas es más simple que el destello de lente real |
-| Contador con resplandor, símbolo que cicla, pelota | IGUAL | |
-| Titular negro enorme en minúsculas + objeto chico | IGUAL | el objeto es un foco dibujado (original: recorte fotográfico); en el original el bloque entra con leve giro, aquí cae recto |
-| Rollo que cae y rebota + tira | CASI | caída, rebote y deslizamiento iguales; la tira es recta (la original se curva) y el cartucho es genérico |
-| Texto a máquina con bloques amarillos | IGUAL | |
-| «+$0.25» que flota y se repite | IGUAL | |
-| Pausa gigante sobre imagen congelada al 11 % | IGUAL | |
-| Fotos impresas que caen + plano inclinado con desenfoque | CASI | caída y corte iguales; las fotos son abstractas en semitono y la perspectiva es aproximada |
-| Cámara instantánea: giro, impresión, flash | CASI | cámara 2.5D por polígonos (original: render 3D con materiales) |
-| Desenfoque + texto blanco con resplandor y cursiva tardía | IGUAL | |
-| Cámara simplificada sobre claro + texto con palabra en cursiva | IGUAL | |
-| Cortina a negro + texto chico con halo que se apaga | IGUAL | |
-| Asterisco + texto pequeño (gris → blanco) | IGUAL | |
-| Estela de fotos en diagonal + texto mono | CASI | primera estela igual; la segunda estela (arriba‑izq.) y el recogido están como opción `retira`, no en el ejemplo |
-| Brazo en nube de puntos | CASI | brazo dibujado con cápsulas: lee como brazo pero con menos anatomía que la foto original |
-| Chispa → hongo → llama | CASI | fuego procedural con círculos; el original es metraje de fuego |
-| Texto chico arriba‑izq. + grande abajo‑der. + cierre | IGUAL | |
-| Capturas en scroll + caricaturas (292–312) | FALTA | marcas y memes: no se reproduce por regla |
-| Recorte de animal + salida en giro 3D (154–172) | FALTA | meme; el giro 3D de salida no está implementado |
-| Mano real con celular (0–7) | FALTA | persona real |
-
-Nota de color: el ffmpeg del motor (`proedit.py`) convierte BGR→YUV sin `accurate_rnd` y deja un tinte verde de 2–4 niveles en el negro `#101010`
-(sube la saturación medida ×4). La reconstrucción entregada se codificó con `scale=out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int`.
+| Cadencia de 12 fps, texto palabra por palabra, tracking, tamaños | IGUAL | |
+| Texto gris detrás del celular, anillo, empuje, luz de color, contador, pausa | IGUAL | |
+| Instantáneas, mesa inclinada, negativos y estela con fotos reales | IGUAL | |
+| Celular y cámara | CASI | dibujados por código; el reel usa modelos 3D y una mano filmada |
+| Recortes de humor (mono, memes, tienda), brazo y explosión | NO | se quitaron de la pieza; `vo_brazo` sigue en el plugin |

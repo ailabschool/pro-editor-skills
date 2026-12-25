@@ -112,6 +112,8 @@ El plano completo se encoge a 0.47 (cada cuadro recorre 40 % de lo que falta) y 
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/camara-virtual-y-tarjetas.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 Arriba, seis momentos de `edl_camara_169.json`; abajo, los mismos en `edl_camara_916.json`. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Se pide con `"w"`/`"h"` (1920×1080 o 1080×1920) o `"formato"` en el EDL; en los ejemplos, `build_edl.py --formato 9:16` escribe `edl_916.json`.

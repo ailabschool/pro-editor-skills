@@ -27,7 +27,7 @@ def chk(c, msg):
     print(("OK   " if c else "FALLA ") + msg)
     ok &= c
 chk((vs["width"], vs["height"]) in ([RES] if RES else [(1080, 1920), (1920, 1080)]), f"resolución {vs['width']}x{vs['height']}")
-chk(abs(fps - 30) < 0.01, f"fps {fps:.2f}")
+chk(min(abs(fps-30),abs(fps-24)) < 0.01, f"fps {fps:.2f}")
 chk(vs["codec_name"] == "h264", f"video {vs['codec_name']}")
 chk(any(s["codec_type"] == "audio" and s["codec_name"] == "aac" for s in pr["streams"]), "audio AAC")
 chk(abs(I + 14) <= 1.0, f"LUFS integrados {I:.1f}")

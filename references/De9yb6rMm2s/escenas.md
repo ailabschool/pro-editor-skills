@@ -18,11 +18,16 @@ Original: todo el video. Global en la raíz del EDL (`"gfx"`), con `over_finish:
 
 ## pb_titulo_rojo (GFX) · palabra roja gigante
 Original 3.38–4.30 s (22 cuadros). `{"type": "pb_titulo_rojo", "text": "APRENDER", "w": 0.84, "alto": 0.50, "dur": 22}` sobre un plano oscuro (`pb_tinte` `bar`).
-Anton (OFL) estirada al rectángulo `w` × `alto`; `color` #f0121a; `crece` 0.03.
+Anton (OFL) estirada al rectángulo `w` × `alto`; `color` #f0121a; `crece` 0.03; `"plano": true` = rojo parejo, sin sombra ni degradado (así lo usa el reel).
 
 ## pb_tinte (POST) · virados por plano
 `"post": [{"type": "pb_tinte", "modo": "rojo", "pre": true}]` — **siempre con `pre: true`** para que el subtítulo no se tiña.
 Modos: `negativo_cian` (4 cuadros), `rojo`, `verde`, `verde_claro`, `bar`, `azul_noche`. `contraste` opcional. Pon `"look": "none"` en el plano.
+
+## pb_limpia (POST) · empareja tomas antes del revelado
+`{"type": "pb_limpia", "pre": true, "suave": 0.45, "azul": 0.25, "tapa": [[0, 0.61, 0.90, 0.037, 0.046], [12, 0.58, 0.89, 0.037, 0.046]]}`
+`suave` baja la nitidez dura de los planos generales; `azul` calla solo los azules para que mande el rojo; `tapa` desenfoca una marca y la sigue
+(`[cuadro, x, y, radio x, radio y]`). En `build_edl.py` se pide con `suave=` y `marca=[[cuadro, u, v], …]` en coordenadas de la toma.
 
 ## pb_tv (POST) · pantalla de tubo
 Original 64.86–66.07 s. `{"type": "pb_tv", "pre": true, "celda": 7}`: baja resolución, cian, franjas verticales, banda que rueda.
@@ -42,7 +47,8 @@ Original 9.93–11.50 s (13 + 24 cuadros) y 29.9–30.9 s.
  "intro": [{"src": "a.jpg"}, {"src": "b.jpg"}, {"src": "c.jpg", "negro": true}, {"src": "d.jpg", "negro": true}]}
 ```
 `rect` [0.20, 0.22, 0.80, 0.825] · `asienta` 8 · `escala0` 1.18 · `deriva` 0.015 · `intro_dur` 3 · `borde` (marco blanco extra, 0 por defecto) ·
-`tinte` (cualquier modo de `pb_tinte`) · `luz`: `{"arriba": [[x,y],[x,y]], "abajo": [[x,y],[x,y]], "gris": 103}` para mover las cuñas (9:16).
+`tinte` (cualquier modo de `pb_tinte`) · `luz`: `{"arriba": [[x,y],[x,y]], "abajo": [[x,y],[x,y]], "gris": 103}` para mover las cuñas (9:16) ·
+`foco`: `[u, v]`, a qué punto de la toma mira la ficha cuando la cara no está al centro.
 
 ## pb_textura (SHOT) · fotocopia ruidosa
 Original 28.49–29.90 s (34 cuadros). `{"scene": "pb_textura", "dur": 34, "srcs": [...], "clean": true}`.
@@ -73,3 +79,11 @@ Marca propia (tres rombos en escalera). `escala` 0.70 · `texto` + `texto_size` 
 
 ## Cuadro negro con subtítulo
 `{"src": "black", "color": "#000000", "dur": 3–5, "clean": true}` con una entrada de `pb_sub`: el halo hace de foco.
+
+## Las tres ideas que sostienen el ejemplo «El del contrabajo»
+
+1. **La toma que lo descubre** (58 cuadros a 1.55×): la cámara deja a la cantante y termina en él. Es una toma normal de rodaje; el texto la vuelve
+   argumento. En vertical el encuadre acompaña el movimiento (`u` de .56 a .47).
+2. **El apagón** (14 cuadros + 13 de negro): en 16:9 la sombra cae solo del lado donde está él (`tc_piso`, `lado: "der"`, y0 .43, y1 .54, negro) y
+   la palabra ocupa su lugar. En 9:16 el plano ya lo tenía solo a él y se apaga completo.
+3. **El azul significa «sin él»**: `FRIO` aparece en cuatro planos seguidos y en ningún otro lado; el regreso entra con destello, color y sus manos.

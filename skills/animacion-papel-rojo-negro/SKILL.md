@@ -6,6 +6,9 @@ description: "Úsala para animar por código un explicativo dibujado sobre papel
 # Animación «papel rojo y negro»
 
 Referencia medida: Instagram Dgfh5SEx-fc (65.7 s, 1440×1080, 30 fps). Solo lo visual; sin voz ni audio.
+**Qué trae el ejemplo:** «El imprevisto», 25 s. La tinta roja es el plan (líneas, reloj, escalera, la tabla de la semana) y la negra es lo que nadie
+planeó: un gato de papel que pisa la tabla, tira la taza mirando a cámara y termina dormido en la única casilla libre. Historia, textos y personaje propios.
+
 Todo se genera por código con el motor `proedit` y el plugin `scripts/kit/fx/pr_papel_rojo.py` (escena `pr_escena`).
 No se usa material externo. Mediciones completas en `references/analisis.md`; una ficha por técnica en `references/escenas.md`.
 
@@ -33,12 +36,12 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 2. **Tres mesas.** Papel gris-azulado `#9eafac` (la mayoría), rojo pleno `#9e1513`, blanco `#dcdbdc`; negro `#111111` solo para la tiza. El cambio de mesa es siempre por corte seco.
 3. **Luz.** Una sombra suave entra por una esquina (≈ 40 % más oscura) y deriva despacio (3–10 niveles en 1 s). Cambia de ángulo en cada plano (`luz.ang`, `luz.u0`). La tinta recibe la misma sombra: se pinta antes de la luz.
 4. **El trazo corre continuo a 30 fps** (≈ 8 px por cuadro a 1440 de ancho), con punta húmeda oscura y sombra corta del plumón. Una vez dibujada, la línea no hierve: solo se mueven la luz y el grano.
-5. **Grosor de línea:** 0.016 del alto en vista completa, 0.036 en vista media, 0.035–0.04 en macro (escala 2.5–2.7). El grosor respira ±30 % a lo largo del arco.
+5. **Grosor de línea: 1.8 % del alto, a la vista** (el reel mide de 1.6 a 1.9 %). En el EDL es `grosor` 0.0155, porque la orilla de tinta corrida suma lo demás; 0.030 solo en el macro. Más grueso se ve de caricatura: es el error que más delata la copia. La orilla va mordida y con charcos más claros (`rasgo` 1.0) y no hierve.
 6. **La letra a mano va en stop-motion a 12 fps** (pasos de 2.5 cuadros): fragmentos → entera → fragmentos. Una palabra a la vez, 4–5 pasos por palabra (≈ 2.9 palabras por segundo), centrada en (0.5, 0.47), ancho 0.34–0.70.
 7. **Los recortes cambian de pose cada 2 cuadros** (15 fps), con remates de 1 cuadro. Entrada: llena el cuadro → 1 cuadro en negativo → se asienta en 6–7 pasos.
-8. **Columna apilada:** sans negrita en mayúsculas, alineada a la izquierda en x 0.565, primer renglón y 0.115, interlínea 0.145, tamaño 0.157 (mayúscula 0.11 del alto). Un renglón nuevo cada 5–10 cuadros; entra desenfocado 2 cuadros. Máximo 6 renglones de 1–2 palabras cortas.
-9. **Etiquetas chicas:** sans negrita, mayúscula ≈ 0.02 del alto (`size` 0.03), dentro o al lado del diagrama, 3–9 cuadros después del corte.
-10. **Título:** negro rojizo `#1c0608`, a todo lo ancho (0.02–0.98), centro y 0.075, entra palabra por palabra con 5 cuadros de separación.
+8. **Todo el texto va a mano.** Una sans de imprenta junto al plumón se ve a computadora. Plumón grueso (`marcador`, que el plugin endereza y seca) para las palabras del gancho y el título; `mano` para columna, casillas, subtítulos y la frase final.
+9. **Columna apilada:** alineada a la izquierda, un renglón nuevo cada 6–8 cuadros, 4 renglones de 1–2 palabras. **Etiquetas chicas:** `size` 0.034 (0.05 con la letra a mano) dentro o al lado del diagrama, 3–9 cuadros después del corte, sin tocar la línea.
+10. **Título:** negro, nunca café sobre rojo; a todo lo ancho, entra palabra por palabra con 6 cuadros de separación. Ninguna gota de tinta (`salpica`) cae donde va la letra: sobre una A parece acento. Sin marco.
 11. **Ritmo de montaje:** plano mediano 0.77 s (media 1.15 s). Diagramas 0.73–1.07 s cada uno; recorte sobre rojo 0.27 s; nada dura más de 3.2 s salvo un diagrama que se va completando (hasta 6.9 s). Todos los cortes son secos.
 12. **Formato:** medido en 1440×1080 (4:3) a 30 fps; también sale en 16:9 y 9:16 (ver «Formatos: 16:9 y 9:16»).
 
@@ -49,7 +52,7 @@ Unidades: x = fracción del ancho; y y tamaños = fracción del alto; `f0`/`f1` 
 
 | Técnica | Capa (`tipo`) | Claves principales |
 |---|---|---|
-| Línea que se traza sola con borde de pincel | `trazo` | `forma` (`reticula`, `aurea`, `rueda`, `tabla`, `red`, `robot`, `poli` + `pts`), `x`, `y`, `s`, `grosor`, `temblor`, `f0`/`f1`, `previos` (trazos ya hechos), `tiempos` [[t0,t1],…], `modo:"paralelo"`, `punta`, `desenfoque` |
+| Línea que se traza sola con borde de pincel | `trazo` | `forma` (`reticula`, `reloj`, `escalera`, `aurea`, `rueda`, `tabla`, `red`, `robot`, `poli` + `pts`), `x`, `y`, `s`, `grosor`, `temblor`, `f0`/`f1`, `previos` (trazos ya hechos), `tiempos` [[t0,t1],…], `modo:"paralelo"`, `punta`, `desenfoque` |
 | Macro de trazo | `trazo` | `s` 2.5–2.7 y `grosor` 0.034–0.04 |
 | Tiza blanca sobre negro | `trazo` + `"tiza": true` | `brillo` (lista por paso), `tiza_color`; plano con `fondo:"negro"` |
 | Letra a mano en stop-motion | `mano` | `t`, `font` (`marcador` = Permanent Marker, `mano` = Gochi Hand), `ancho`, `f0`/`f1`, `pasos_in`, `pasos_out`, `pedazo`, `engrosa`, `color` |
@@ -58,7 +61,12 @@ Unidades: x = fracción del ancho; y y tamaños = fracción del alto; `f0`/`f1` 
 | Columna apilada | `columna` | `lines` [{"t","f"}], `x`, `y`, `pitch`, `size`, `color` |
 | Etiqueta chica / título a todo lo ancho | `etiqueta` | `t`, `size`, `ancho`, `font`, `tracking`, `anchor`, `muestra` (primeras N letras), `entra` |
 | Palabra sobre tira de papel | `cinta` | `t`, `ancho`, `color`, `papel`, `f0`/`f1` |
-| Recorte negro animado por pasos | `personaje` | `poses` [{`s`,`dx`,`dy`,`rot`,`ojos`,`manos`,`boca`,`estira`}], `paso`, `acento`; ojos: `abiertos`, `linea`, `enojo`, `feliz`, `guino`, `sorpresa` |
+| **El gato** (recorte negro propio) | `gato` | `poses` [{`forma`: `sentado`, `camina`, `duerme`, `cabeza`, `pata`; `ojos`: `abiertos`, `platos`, `desden`, `linea`, `feliz`, `guino`, `dormido`; `mira` [x, y], `cola` −1…1, `cab` [dx, dy, giro], `pata` [x, y] (brazo que empuja), `s`, `rot`, `estira`}], `paso` 2, `acento` |
+| Pata que se apoya detrás del papel | `sombra_pata` | `f0`, `x`, `y`, `s`, `op`, `entra` |
+| Taza que se cae | `taza` | `x`, `y`, `rot` con claves [[cuadro, valor], …] |
+| Huellas que se multiplican | `huellas` | `serie` [[cuadro, columnas], …], `hueco`, `hueco_alto` |
+| Subtítulo que se escribe | `tecleo` | `t`, `f0`, `cada` (cuadros por palabra), `size`, `font` |
+| Otro recorte: gota con antena | `personaje` | `poses` [{`s`,`dx`,`dy`,`rot`,`ojos`,`manos`,`boca`,`estira`}], `paso`, `acento`; ojos: `abiertos`, `linea`, `enojo`, `feliz`, `guino`, `sorpresa` |
 | Sombra de mano tras el papel | `sombra_mano` | `f0`, `x`, `y`, `s`, `op`, `blur`, `entra` |
 | Plumón en macro (sustituto generado) | `plumon` | `x`, `y`, `color` |
 | Patrón de iconos sobre blanco | `patron` | `cols`, `rows`, `s`, `hueco` |
@@ -69,7 +77,7 @@ Unidades: x = fracción del ancho; y y tamaños = fracción del alto; `f0`/`f1` 
 1. Escribe el guion visual: una idea por plano, 0.7–1.1 s por diagrama, una sola palabra de marcador a la vez. Texto propio.
 2. Copia `scripts/examples/papel_rojo/build_edl.py` y cambia textos, formas y tiempos. Cada corte del guion = un `shot(...)`.
 3. Para un dibujo nuevo usa `forma:"poli"` con `pts` en coordenadas locales (1 = `s` del alto, origen en `x`,`y`); ordena los trazos como los dibujaría la mano y da `tiempos` a los que se trazan en vivo; los demás van en `previos`.
-4. Personajes: diseña los tuyos (poses por pasos). No copies los del reel ni personajes con derechos.
+4. Personaje: es lo que se recuerda del video. Dale una sola intención (aquí: arruinar el plan sin culpa), que aparezca antes de verse (la sombra de la pata) y que cierre la idea. El gesto está en los ojos: `platos` al entrar, `desden` al romper. No copies los del reel ni personajes con derechos.
 5. Valida con stills y hojas antes del render: `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 200 out.png` y `--sheet hoja.jpg --every 12`.
 6. Render final una sola vez: `nice python3 ../../kit/proedit.py edl.json salida.mp4` (≈ 6–12 cuadros por segundo en 2 núcleos).
 7. Si necesitas un boceto clásico o una foto, usa dominio público (Met Open Access, Wikimedia Commons) y anótalo en `CREDITS.md`.
@@ -85,17 +93,16 @@ Unidades: x = fracción del ancho; y y tamaños = fracción del alto; `f0`/`f1` 
 
 ## Versión AI Lab School
 
-- `python3 build_edl.py --ailab` genera `edl_ailab.json`: naranja `#ff7a1a` en lugar del rojo (trazos, texto y fondo pleno), negro y blanco iguales, sin filete de marco.
-- Tipografía: Montserrat (ya es la sans del kit) para columna, etiquetas y título; la letra a mano se conserva (Permanent Marker / Gochi Hand).
-- **Título en pantalla solo en el gancho** (primeros 3 s). En el resto no hay título fijo: solo palabras de marcador, columna y etiquetas. El ejemplo quita el título del tramo del personaje.
+- `python3 build_edl.py --ailab` genera `edl_ailab.json`: naranja `#ff7a1a` en lugar del rojo (trazos, texto y fondo pleno), negro y blanco iguales.
+- El título aparece una vez, con el personaje; no hay título fijo.
 - Sin zooms repetidos: usa el macro de trazo una sola vez por video; el resto son planos fijos con la luz en movimiento.
-- Acento del personaje: blanco o negro (`"acento": "#ffffff"`), no dorado, para quedarse en naranja / negro / blanco.
+- Acento del personaje: blanco (`"acento": "#ffffff"`), no dorado, para quedarse en naranja / negro / blanco.
 - Cierre: plano de papel con dos palabras de marcador, «COMENTA» y luego «SÍGUENOS», y debajo una etiqueta naranja con la palabra clave; sin logotipos animados.
 - Español de México, frases de 1–2 palabras por renglón.
 
 ## Límites conocidos
 
-- La mano real y el plumón filmado del reel se sustituyen por siluetas generadas (`sombra_mano`, `plumon`).
+- La mano real y el plumón filmado del reel no están: aquí la mano que dibuja es la línea que se traza (quedan `sombra_mano` y `plumon` como siluetas de apoyo, menos convincentes).
 - No están hechas la ventana de navegador con diagrama de flujo, el boceto a lápiz ni los andamios; `references/escenas.md` §14 dice cómo armarlas con las capas existentes.
 - Los fragmentos de la letra son pedazos por ruido, no trazos parciales reales.
 
@@ -103,13 +110,15 @@ Unidades: x = fracción del ancho; y y tamaños = fracción del alto; `f0`/`f1` 
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/animacion-papel-rojo-negro.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 - `python3 build_edl.py [--ailab] --formato 4:3|16:9|9:16` → `edl.json` (4:3, nativo, sin argumento), `edl_169.json` (1920×1080) o `edl_916.json` (1080×1920); con `--ailab`: `edl_ailab.json`, `edl_ailab_169.json`, `edl_ailab_916.json`. En un EDL propio basta `"w"`/`"h"` o `"formato"`.
 - **Lienzo de diseño.** Cada escena se maqueta siempre en un lienzo 4:3 (x = fracción de su ancho; y y tamaños = fracción de su alto) que el plugin coloca dentro del cuadro: en 16:9 a todo el alto y centrado (1440×1080 dentro de 1920×1080); en 9:16 y 1:1 a todo el ancho y centrado en el área segura (1080×810 con centro en y 0.445). El papel, la luz, el grano, el borde y el patrón llenan el cuadro entero, y lo que se sale del lienzo (macros, líneas a sangre, el recorte que entra desde arriba) se dibuja hasta el borde real.
-- `"lienzo": {"s": 1.1, "x": 0.5, "y": 0.44}` en la escena lo agranda o lo mueve. En 9:16 el ejemplo usa s 1.1 en las palabras de marcador y la proporción áurea, 1.25 en la rueda y 1.06 en la tabla; no pases de 1.1 si hay texto con `ancho` ≥ 0.8 o anclado a x < 0.2.
-- **16:9**: no se cambia nada del EDL 4:3; quedan 240 px de papel libre a cada lado y los títulos con `ancho` 0.96 ocupan 72 % del ancho.
-- **9:16, lo que sí se rehace** (ramas `V` de `build_edl.py`): la retícula se redibuja como `poli` con líneas de −1.1 a +1.35 (llegan arriba y abajo del cuadro) y la columna crece (`size` 0.182, `pitch` 0.172, x 0.475) a la derecha de la línea vertical; el recorte negro sube a `s` 0.8 / 0.66; la frase larga sobre el patrón va en dos renglones (`ancho` 0.86, y 0.44 y 0.56) con `hueco_alto` 0.15; las palabras rojas chicas se meten a x 0.20 y 0.775.
+- `"lienzo": {"s": 1.1, "x": 0.5, "y": 0.44}` en la escena lo agranda o lo mueve. No pases de 1.1 si hay texto con `ancho` ≥ 0.8.
+- **16:9**: la retícula y la mesa se alargan hasta la orilla, el título ocupa el ancho del lienzo y las dos frases de tiras van en renglones.
+- **9:16, lo que sí se rehace** (ramas `V` de `build_edl.py`): retícula con líneas que cruzan de arriba abajo, reloj grande con sus rótulos arriba y abajo, escalera más empinada, tabla casi cuadrada, título en dos renglones sobre el gato, texto de la mesa **debajo** de la mesa, tiras y palabras apiladas en cuatro pisos y la tabla final de 2 × 3.
 - En 9:16 una etiqueta de `size` 0.03 mide 24 px de alto: no bajes de 0.03 (0.038 en tablas).
 
 ## Piezas que embonan

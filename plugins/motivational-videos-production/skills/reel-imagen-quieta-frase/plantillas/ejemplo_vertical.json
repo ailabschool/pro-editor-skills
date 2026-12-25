@@ -1,99 +1,211 @@
 {
+ "_nota": "Cuatro piezas de una sola imagen casi quieta: sol en el piso, lluvia en la ventana, agua, camino de noche. Cada frase tiene dos tiempos: el primer renglón ya está al abrir y el segundo le da la vuelta. Material: python3 scripts/bajar_material.py",
  "preset": "vertical-frase-fija",
- "salida": "prueba.mp4",
+ "salida": "ejemplo.mp4",
+ "fps": 24,
  "seed": 11,
+ "crf": 17,
+ "look": {
+  "base": "penumbra",
+  "grano": 0.022
+ },
  "planos": [
   {
-   "fuente": "gen:moteado",
-   "dur": 1.9,
-   "seed": 3,
-   "params": {
-    "densidad": 0.55
+   "fuente": "material/piso.mp4",
+   "dur": 4.75,
+   "look": {
+    "base": "penumbra",
+    "gain": 0.66,
+    "sat": 0.62,
+    "contraste": 1.2,
+    "grano": 0.022,
+    "gamma": 1.13
    },
    "mov": {
     "zoom": [
      1.0,
      1.03
     ]
-   }
-  },
-  {
-   "fuente": "gen:moteado",
-   "dur": 1.6,
-   "seed": 8,
-   "params": {
-    "densidad": 0.5,
-    "pared": "#E4DCCD",
-    "viento": 1.4
    },
-   "mov": {
-    "zoom": [
-     1.04,
-     1.0
+   "vertical": {
+    "centro": [
+     0.6,
+     0.5
     ]
    }
   },
   {
-   "fuente": "gen:contraluz",
-   "dur": 1.7,
-   "look": "dorado",
+   "fuente": "material/lluvia.mp4",
+   "dur": 4.75,
+   "look": {
+    "base": "penumbra",
+    "gain": 1.15,
+    "grano": 0.022
+   },
    "mov": {
     "zoom": [
      1.0,
-     1.05
+     1.03
     ]
    },
-   "params": {
-    "cielo": "#7FA3C4",
-    "sol": [
-     0.6,
-     0.62
+   "vertical": {
+    "centro": [
+     0.35,
+     0.5
     ]
    }
   },
   {
-   "fuente": "gen:agua",
-   "dur": 1.6,
-   "look": "dorado",
-   "params": {
-    "color": "#4A4F52",
-    "brillo": "#FFE2B0"
+   "fuente": "material/agua.mp4",
+   "dur": 5.25,
+   "look": {
+    "base": "penumbra",
+    "gain": 0.82,
+    "grano": 0.022,
+    "gamma": 1.13
+   },
+   "mov": {
+    "zoom": [
+     1.0,
+     1.03
+    ]
+   },
+   "vertical": {
+    "centro": [
+     0.45,
+     0.5
+    ]
    }
   },
   {
-   "fuente": "gen:atardecer",
-   "dur": 3.2,
-   "look": "dorado",
+   "fuente": "material/camino.mp4",
+   "dur": 8.0,
+   "look": {
+    "base": "penumbra",
+    "gain": 1.9,
+    "vineta": 0.2,
+    "grano": 0.022
+   },
    "mov": {
     "zoom": [
      1.0,
      1.04
-    ],
-    "pan": [
-     [
-      0,
-      0
-     ],
-     [
-      0,
-      -0.01
-     ]
+    ]
+   },
+   "vertical": {
+    "centro": [
+     0.33,
+     0.5
     ]
    }
   }
  ],
  "texto": [
   {
-   "modo": "fija",
-   "texto": "la luz de las cinco ya sabe dónde vivo",
-   "t0": 0,
-   "t1": 10,
+   "modo": "renglones",
+   "t0": 0.0,
+   "t1": 4.75,
+   "renglones": [
+    {
+     "texto": "hoy no hice nada."
+    },
+    {
+     "texto": "la tarde se hizo sola.",
+     "t0": 1.75
+    }
+   ],
    "estilo": {
-    "y": 0.14,
-    "tam": 0.02
+    "y": 0.18
+   },
+   "horizontal": {
+    "estilo": {
+     "tam": 0.029
+    }
+   }
+  },
+  {
+   "modo": "renglones",
+   "t0": 4.75,
+   "t1": 9.5,
+   "renglones": [
+    {
+     "texto": "que llueva."
+    },
+    {
+     "texto": "hoy no me espera nadie.",
+     "t0": 6.5
+    }
+   ],
+   "estilo": {
+    "y": 0.18
+   },
+   "horizontal": {
+    "estilo": {
+     "tam": 0.029
+    }
+   }
+  },
+  {
+   "modo": "renglones",
+   "t0": 9.5,
+   "t1": 14.75,
+   "renglones": [
+    {
+     "texto": "no es que el agua calme."
+    },
+    {
+     "texto": "es que no te pide nada.",
+     "t0": 11.5
+    }
+   ],
+   "estilo": {
+    "x": 0.63,
+    "y": 0.56
+   },
+   "horizontal": {
+    "estilo": {
+     "tam": 0.029,
+     "x": 0.7,
+     "y": 0.42
+    }
+   }
+  },
+  {
+   "modo": "renglones",
+   "t0": 14.75,
+   "t1": 22.75,
+   "renglones": [
+    {
+     "texto": "antes me dormía en el coche"
+    },
+    {
+     "texto": "y despertaba en mi cama.",
+     "t0": 16.5
+    },
+    {
+     "texto": "ahora manejo yo.",
+     "t0": 19.25,
+     "aire": 0.6
+    }
+   ],
+   "estilo": {
+    "y": 0.18
+   },
+   "horizontal": {
+    "estilo": {
+     "tam": 0.029
+    }
    }
   }
  ],
+ "estilo_texto": {
+  "tam": 0.03,
+  "color": "#F6F0E4",
+  "opacidad": 1.0,
+  "fade_in": 0.5,
+  "interlineado": 1.4,
+  "sombra": 0.35
+ },
  "audio": {
   "musica": {
    "tipo": "piano",
@@ -101,9 +213,9 @@
    "nivel_db": -6
   },
   "ambiente": {
-   "tipo": "hojas",
-   "nivel_db": -22
+   "tipo": "agua",
+   "nivel_db": -24
   },
-  "fade_out": 1.5
+  "fade_out": 1.8
  }
 }

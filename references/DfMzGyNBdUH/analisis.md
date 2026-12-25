@@ -61,31 +61,15 @@ Papel blanco puro; contorno negro de grosor medio (≈ 2 px en 422 de ancho); so
 rayitas diagonales tenues y dispersas en el papel vacío; los planos de solo texto llevan filas de guiones/cuadritos
 «texto por definir» arriba y abajo y la palabra en contorno. El boceto es blanco aunque el final sea negro, rojo o azul.
 
-## 5. Paridad de la reconstrucción (`examples/boceto_final`, 320 cuadros)
-
-HyperFrames, original vs reconstrucción completa:
-
-| Medida | Valor |
-|---|---|
-| `measure energy` r | **0.836** (lag 0 s) |
-| peak_ratio / mean_ratio | 1.06 / 0.78 |
-| `measure cuts` | 10 de 10 cortes del original en el mismo cuadro (12, 44, 87, 109, 114, 143, 162, 179, 245, 284) + 203 y 223 (en el original son cambios de encuadre con desenfoque que el detector no cuenta) |
-| `measure look` | luma 60.6 → 67.0 (×1.11) · contraste 82.5 → 88.7 (×1.08) · saturación 0.133 → 0.093 (×0.70) · calidez −0.3 → 6.8 |
+## 5. Paridad del ejemplo `examples/boceto_final` («Primero fue un rayón», 349 cuadros)
+Tema, texto y material propios (banda de metales a contraluz, Mixkit).
 
 | Técnica | Estado | Nota |
 |---|---|---|
-| Posición y tamaño de las dos tarjetas | IGUAL | mismas cajas en píxeles |
-| Etiquetas (fuente, tamaño, color, posición) | IGUAL | misma fuente (Pixelify Sans); texto propio en español |
-| Fondo negro con panel de capas tenue | CASI | panel generado por código con nombres propios; misma opacidad y paso de filas, no es una captura real |
-| Filo de 2 px del final, boceto sin borde | IGUAL | |
-| Entrada: zoom-out de 18 cuadros | IGUAL | tabla de escalas medida |
-| Cortes secos de los pares y desfases del boceto | IGUAL | mismos cuadros |
-| Cadencia 20 fps dentro de 25 | IGUAL | |
-| Gancho de palabra con colores por cuadro | IGUAL | |
-| Estallido de 5 cuadros + imágenes que vuelan | CASI | vuelo en 2.5D (escala, giro, desenfoque), sin perspectiva 3D real ni reflejos |
-| Botón que se oprime | CASI | yema generada (cápsula con degradado), no un dedo filmado |
-| Tres encuadres que se asientan con palabra | CASI | sobre archivo 2D con desenfoque de llegada; el original es una escena 3D con cámara real |
-| Objeto casi quieto sobre degradado | IGUAL | |
-| Cierre con icono de píxeles y remate | IGUAL | icono propio |
-| Boceto a lápiz | CASI | generado por código desde el final (bordes + rayado); los del original están dibujados/generados aparte con más oficio: contorno más limpio y sombreado más fino |
-| Saturación global | CASI | ×0.70: depende del material (el original usa rojos y azules plenos; aquí archivo y pintura) |
+| Tarjetas, etiquetas, filo, panel de capas, entrada de 18 cuadros | IGUAL | mismas cajas y tabla de escalas |
+| Final de color pleno con un solo sujeto | IGUAL | tomas filmadas en lugar de 3D |
+| Tres encuadres que se asientan con palabra, bajo un mismo boceto | IGUAL | |
+| Palabra en serif cursiva con arco punteado | IGUAL | |
+| Ráfaga de color | CASI | un golpe cada 8 cuadros con tres músicos; el reel cambia la paleta de un gráfico cada 1–2 |
+| Bocetos | CASI | generados: silueta rayada con contorno a mano; los del reel son ilustraciones terminadas con ojos, manos y perspectiva |
+| Variedad | CASI | un solo mundo (la banda); el reel salta de una mano a una computadora y a un ajedrez |

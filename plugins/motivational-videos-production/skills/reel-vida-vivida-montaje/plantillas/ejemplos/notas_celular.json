@@ -2,13 +2,8 @@
  "preset": "notas_celular",
  "orden": "aleatorio",
  "semilla": 4,
- "musica": "cancion.mp3",
+ "musica": "material/musica_prueba.wav",
  "salida": "notas.mp4",
- "voz": {
-  "ruta": "nota_de_voz.m4a",
-  "estilo": "nota_celular",
-  "inicio": 0.0
- },
  "chat": {
   "pulsos_por_linea": 2,
   "lineas": [
@@ -30,5 +25,51 @@
    }
   ]
  },
- "medios": "mi_carpeta/"
+ "medios": [
+  {
+   "ruta": "material/grupo.mp4"
+  },
+  {
+   "ruta": "material/perro.mp4"
+  },
+  {
+   "ruta": "material/brindis.mp4"
+  },
+  {
+   "ruta": "material/copa.mp4"
+  },
+  {
+   "ruta": "material/mano.mp4"
+  },
+  {
+   "ruta": "material/balon.mp4"
+  },
+  {
+   "ruta": "material/chispa.mp4"
+  },
+  {
+   "ruta": "material/taza.mp4"
+  },
+  {
+   "ruta": "material/humo.mp4"
+  },
+  {
+   "ruta": "material/manos.mp4"
+  },
+  {
+   "ruta": "material/sol.mp4"
+  },
+  {
+   "ruta": "material/reflejo.mp4"
+  }
+ ],
+ "musica_prueba": [
+  "--bpm",
+  120,
+  "--dur",
+  40,
+  "--intro-compases",
+  1
+ ],
+ "_nota": "Con nota de voz: agrega \"voz\": {\"ruta\": \"nota_de_voz.m4a\", \"estilo\": \"nota_celular\"}"
 }

@@ -23,6 +23,7 @@ e=json.load(open(sys.argv[1])); F={'9:16':(1080,1920),'16:9':(1920,1080),'1:1':(
 f=sys.argv[2] or e.get('formato')
 w,h=(F.get(f) or tuple(int(v) for v in f.lower().split('x'))) if f else (e.get('W',1080),e.get('H',1920))
 print(f'{w}:{h}')" "$ESC" "${FORMATO:-}")
+FPS=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('fps',30))" "$ESC")
 DUR=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['duracion'])" "$ESC")
 echo "[3/4] loudnorm (2 pasadas)…"
 J=$(ffmpeg -hide_banner -i "$AUDIO" -t "$DUR" -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
@@ -35,7 +36,7 @@ echo "[4/4] mux + sin metadatos…"
 ffmpeg -y -hide_banner -loglevel error -i "$TMP/v.mp4" -i "$AUDIO" -t "$DUR" \
   -map 0:v:0 -map 1:a:0 \
   -af "loudnorm=I=-14:TP=-1:LRA=11:measured_I=$MI:measured_TP=$MTP:measured_LRA=$MLRA:measured_thresh=$MTH:offset=$OFF:linear=true,aresample=48000" \
-  -vf "scale=$RES:flags=lanczos,fps=30,format=yuv420p" \
+  -vf "scale=$RES:flags=lanczos,fps=$FPS,format=yuv420p" \
   -c:v libx264 -preset veryfast -crf 20 -c:a aac -b:a 192k -movflags +faststart \
   -map_metadata -1 -map_chapters -1 -fflags +bitexact -flags:v +bitexact -flags:a +bitexact \
   "$OUT"

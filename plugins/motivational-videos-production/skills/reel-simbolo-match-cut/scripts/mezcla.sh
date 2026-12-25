@@ -22,7 +22,7 @@ IM=$(ffmpeg -hide_banner -nostats -i "$TMP/norm.wav" -af ebur128 -f null - 2>&1 
 G=$(python3 -c "print(round(-14-($IM),2))")
 ffmpeg -v error -y -i "$TMP/norm.wav" -af "volume=${G}dB,aresample=192000,alimiter=limit=0.8:attack=2:release=60:level=0,aresample=48000" "$TMP/final.wav"
 ffmpeg -v error -y -i "$V" -i "$TMP/final.wav" -map 0:v:0 -map 1:a:0 \
-  -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -r 30 \
+  -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p \
   -c:a aac -b:a 192k -shortest \
   -map_metadata -1 -map_chapters -1 -fflags +bitexact -flags:v +bitexact -flags:a +bitexact \
   "$TMP/enc.mp4"

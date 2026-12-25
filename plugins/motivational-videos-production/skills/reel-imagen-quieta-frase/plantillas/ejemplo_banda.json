@@ -1,12 +1,19 @@
 {
+ "_nota": "Banda 4:3, pregunta partida en dos planos: la mitad de sombra sobre la sombra, la mitad de luz sobre el agua. La pared es una foto: \"viento\" mece la sombra de las hojas. Material: python3 scripts/bajar_material.py",
  "preset": "banda-horizontal",
- "salida": "prueba_banda.mp4",
+ "salida": "ejemplo_banda.mp4",
  "seed": 21,
- "look": "16mm",
+ "fps": 24,
+ "look": "penumbra",
  "planos": [
   {
-   "fuente": "gen:bruma",
+   "fuente": "material/hojas.jpg",
    "dur": 3.6,
+   "viento": 8,
+   "look": {
+    "base": "penumbra",
+    "gain": 0.72
+   },
    "mov": {
     "zoom": [
      1.0,
@@ -15,13 +22,12 @@
    }
   },
   {
-   "fuente": "gen:atardecer",
+   "fuente": "material/agua.mp4",
    "dur": 6.4,
-   "params": {
-    "silueta": true,
-    "sol_x": 0.62
+   "look": {
+    "base": "penumbra",
+    "gain": 0.82
    },
-   "look": "dorado",
    "mov": {
     "zoom": [
      1.02,
@@ -35,19 +41,20 @@
    "modo": "secuencial",
    "bloques": [
     {
-     "texto": "¿cuentas los días nublados...",
+     "texto": "¿te fijas en la sombra...",
      "t0": 0,
      "t1": 3.6
     },
     {
-     "texto": "...o las veces que salió el sol?",
+     "texto": "...o en que hay algo encendido?",
      "t0": 3.6,
      "t1": 10
     }
    ],
    "estilo": {
+    "fuente": "serif",
     "tam": 0.02,
-    "y": 0.87,
+    "y": 0.9,
     "ancho_max": 0.7
    }
   }
@@ -67,13 +74,6 @@
    "tipo": "viento",
    "nivel_db": -28
   },
-  "sfx": [
-   {
-    "tipo": "susurro_aire",
-    "t": 3.3,
-    "nivel_db": -22
-   }
-  ],
   "voz": {
    "archivo": null
   },

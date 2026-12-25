@@ -636,6 +636,9 @@ def capa_rejilla(lienzo, cfg, t, ini, fin, medios, cache, fuentes, W, H):
             base = lienzo.crop((cx, cy, cx + cw, cy + ch)).convert("RGB")
             img = Image.blend(base, img, a)
         lienzo.paste(img, (cx, cy))
+        if cel.get("pie") and cfg.get("velo", 0):  # sombra suave abajo de la celda para que el pie se lea sobre pinturas claras
+            vl = Image.linear_gradient("L").resize((cw, int(ch * 0.62))).point(lambda v, k=cfg["velo"]: int(v * k * a))
+            lienzo.paste(Image.new("RGB", vl.size, (0, 0, 0)), (cx, cy + ch - vl.size[1]), vl)
         if cel.get("pie"):
             f = fuentes.get(cfg.get("fuente_pie", "sans"), cfg.get("tam_pie", 0.026) * lado_base(W))
             lines = cel["pie"].split("/")

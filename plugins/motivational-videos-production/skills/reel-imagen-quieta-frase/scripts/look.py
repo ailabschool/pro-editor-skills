@@ -27,6 +27,10 @@ LOOKS = {
   "16mm":     dict(sat=0.86, contraste=1.08, lift=0.04, gamma=0.97, gain=1.0, temp=0.05,
                    sombras=(0.14,0.17,0.20), altas=(1.0,0.90,0.74), grano=0.045, grano_px=1.4,
                    halacion=0.18, vineta=0.28, flicker=0.015, weave=0.8, polvo=0.4, desenfoque=0.3),
+  # penumbra: tomas filmadas de noche o con una sola luz; negros de verdad, altas tibias, grano fino
+  "penumbra": dict(sat=0.80, contraste=1.10, lift=0.012, gamma=0.96, gain=1.0, temp=0.03,
+                   sombras=(0.10,0.17,0.19), altas=(1.0,0.87,0.68), grano=0.028, grano_px=1.3,
+                   halacion=0.12, vineta=0.34, flicker=0.0, weave=0.0, polvo=0.0, desenfoque=0.0),
   # sepia/oliva de proyector (F1-07)
   "sepia":    dict(sat=0.62, contraste=1.05, lift=0.06, gamma=0.95, gain=0.96, temp=0.12,
                    sombras=(0.17,0.15,0.08), altas=(0.98,0.88,0.66), grano=0.040, grano_px=1.4,
@@ -50,7 +54,7 @@ def _lum(x): return x[...,0]*0.2126 + x[...,1]*0.7152 + x[...,2]*0.0722
 
 class Look:
     def __init__(self, p, W, H, fps=30, seed=7):
-        base = dict(LOOKS["limpio"]);  base.update(LOOKS.get(p, {}) if isinstance(p, str) else p or {})
+        base = dict(LOOKS["limpio"]);  base.update(LOOKS.get(p, {}) if isinstance(p, str) else {**LOOKS.get((p or {}).get("base"), {}), **(p or {})})
         self.p, self.W, self.H, self.fps = base, W, H, fps
         self.rng = np.random.default_rng(seed)
         # banco de grano: 16 cuadros a media resolución, desenfocados según tamaño

@@ -13,8 +13,11 @@
    "inicio": 0,
    "fin": 11.0,
    "marco": {
-    "tipo": "banda",
-    "alto": 0.32
+    "tipo": "completo",
+    "horizontal": {
+     "tipo": "banda",
+     "alto": 0.32
+    }
    },
    "fondo": {
     "tipo": "imagen",
@@ -40,14 +43,14 @@
      "modo": "crawl",
      "texto": "«El que nunca empieza termina criticando a los que sí lo hacen. No porque el mundo sea cruel, sino porque se traicionó a sí mismo antes de intentarlo.»",
      "caja": [
-      0.12,
-      0.0,
-      0.76,
-      1.0
+      0.09,
+      0,
+      0.82,
+      1
      ],
      "alinear": "centro",
      "fuente": "serif",
-     "tam": 0.045,
+     "tam": 0.082,
      "interlineado": 1.15,
      "color": "#FFFFFF",
      "sombra": {
@@ -55,11 +58,24 @@
       "opacidad": 0.7
      },
      "crawl": {
-      "desde": 0.75,
-      "hasta": -1.1
+      "desde": 0.62,
+      "hasta": -0.35
      },
      "aparicion": {
       "tipo": "todo"
+     },
+     "horizontal": {
+      "tam": 0.045,
+      "caja": [
+       0.12,
+       0.0,
+       0.76,
+       1.0
+      ],
+      "crawl": {
+       "desde": 0.75,
+       "hasta": -1.1
+      }
      }
     }
    ]

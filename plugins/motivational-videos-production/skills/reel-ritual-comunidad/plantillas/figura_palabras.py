@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Figura de palabras en nebulosa: pieza semanal de ritual (reel vertical 9:16 u horizontal 16:9).
+"""Figura de palabras: pieza semanal de ritual (reel vertical 9:16 u horizontal 16:9).
 
-Una silueta fija al centro (perfil humano por defecto, o tu máscara PNG) se rellena con las letras de
-la frase de la semana como si fueran tinta (texto tipo ASCII en rejilla monoespaciada). El brillo de
-cada letra sale de la luz cósmica; detrás, nebulosa procedural con estrellas que titilan.
+Con "toma" (lo recomendado): una persona filmada a contraluz se llena de las letras de la frase de la semana. Las letras
+van pegadas al cuerpo: si la cámara se acerca o la persona se mueve, se mueven con ella, y la luz de la ventana las enciende
+por la orilla. La silueta viene calcada en un JSON (scripts/silueta.py la saca de tu toma).
+Sin "toma": silueta dibujada (perfil o PNG) sobre una nebulosa hecha por código; sirve para probar sin internet.
 
 Uso:
+  python3 figura_palabras.py episodio.json hoja.jpg --hoja [--escala 0.5] [--formato 16:9]
   python3 figura_palabras.py episodio.json salida_video.mp4 [--escala 0.5] [--cuadro T img.jpg] [--formato 16:9]
 
 Formato: "W"/"H" del episodio, o "formato": "16:9", o --formato (9:16 | 16:9 | 1:1 | 4:5 | ANCHOxALTO).
@@ -286,8 +288,105 @@ def bloque_texto(W, H, lineas, f, color, y, inter=1.18, sombra=True, x=0.5, anch
     return np.asarray(m, np.float32) / 255.0
 
 
+class Toma:
+    """Persona filmada a contraluz, llena de palabras."""
+    def __init__(self, ep, base, W, H, horiz):
+        c = ep["toma"]; self.c, self.W, self.H, self.ep = c, W, H, ep
+        ruta = lambda x: x if os.path.isabs(x) else os.path.join(base, x)
+        if not os.path.exists(ruta(c["video"])):
+            raise SystemExit(f"Falta {ruta(c['video'])}. Si es el ejemplo de la skill, bájalo con: python3 scripts/bajar_material.py")
+        self.v = cv2.VideoCapture(ruta(c["video"])); self.fps = self.v.get(5) or 24; self.n = int(self.v.get(7)); self.k = -1; self.buf = {}
+        self.w0, self.h0 = int(self.v.get(3)), int(self.v.get(4))
+        S = json.load(open(ruta(c["silueta"]))); self.cl = S["claves"]; self.K = np.array([q["k"] for q in self.cl], np.float64)
+        e = c.get("horizontal" if horiz else "vertical", {}); self.s = max(W / self.w0, H / self.h0) * e.get("zoom", 1.0)
+        self.x0 = (self.w0 * self.s - W) * e.get("centro_x", 0.5); self.y0 = (self.h0 * self.s - H) * e.get("centro_y", 0.5)
+        # escala y lugar del cuerpo en cada silueta: ancho de hombros, eje y coronilla, con curvas suaves
+        q = []
+        for m in self.cl:
+            P = np.array(m["p"]) * [self.w0, self.h0]; top = P[:, 1].min(); alto = self.h0 - top
+            to = P[(P[:, 1] > top + 0.30 * alto) & (P[:, 1] < top + 0.55 * alto)]; q.append([to[:, 0].max() - to[:, 0].min(), (to[:, 0].max() + to[:, 0].min()) / 2, top])
+        q = np.array(q); kk = self.K / self.n; self.fit = [np.polyfit(kk, q[:, j], 3) for j in range(3)]
+        ok = np.ones(len(kk), bool)                                # coronilla: descarta calcos que se fugaron hacia arriba (marco, poste)
+        for _ in range(5):
+            e = q[:, 2] - np.polyval(np.polyfit(kk[ok], q[ok, 2], 2), kk); ok = e > -max(0.004 * self.h0, np.median(np.abs(e[ok])))
+        self.fit[2] = np.polyfit(kk[ok], q[ok, 2], 2); self.sdf = {}
+        # hoja de letras: rejilla monoespaciada fija, en unidades del ancho de hombros
+        f = ep.get("figura", {}); filas = f.get("filas", 46); self.R = 900      # px de la hoja por ancho de hombros
+        px = int(self.R / f.get("letras_por_hombros", 26) / 0.545); ft = fuente(f.get("fuente", "AnonymousPro-Bold.ttf"), px); cw = ft.getlength("M"); ch = px * f.get("interlineado", 1.0)
+        fr = (ep.get("frase_tinta", ep["frase"]).replace("\n", " ").strip() + f.get("separador", " · ")).upper(); cla = ep.get("palabra_clave", "").upper()
+        en = set(); i = fr.find(cla) if cla else -1
+        while i >= 0:
+            en.update(range(i, i + len(cla))); i = fr.find(cla, i + 1)
+        self.A, self.B = int(self.R * 1.9), int(self.R * 3.3); im = [Image.new("L", (self.A, self.B), 0) for _ in range(2)]; d = [ImageDraw.Draw(x) for x in im]
+        nc, nf = int(self.A / cw), int(self.B / ch); rng = np.random.default_rng(ep.get("semilla", 1))
+        self.fase = rng.random((nf, nc)).astype(np.float32) * 6.28
+        ic = fr.find(cla) if cla else 0; hom = f.get("letras_por_hombros", 26); c0 = int(nc / 2 - hom / 2)
+        for y in range(nf):
+            # cada renglón arranca en otro punto de la frase; en dos de cada tres la palabra clave cae entera dentro del cuerpo
+            q = int(rng.integers(c0 + 3, max(c0 + 4, c0 + hom - len(cla) - 2))) if y % 3 != 1 else int(rng.integers(0, nc)); k = ic - q
+            for x in range(nc):
+                j = (k + x) % len(fr); d[1 if j in en else 0].text((x * cw, y * ch), fr[j], font=ft, fill=255)
+        self.ini = np.clip(0.55 * np.arange(nf)[:, None] / nf + rng.random((nf, nc)) * 0.45, 0, 1).astype(np.float32)   # se escriben de la cabeza hacia abajo
+        self.cel = (cw, ch); self.hojas = [np.asarray(x) for x in im]
+        self.n_letras = nc * nf
+
+    def crudo(self, k):
+        k = max(0, min(self.n - 1, k))
+        while self.k < k:
+            ok, f = self.v.read()
+            if not ok:
+                break
+            self.k += 1; self.buf[self.k] = f
+            for z in [z for z in self.buf if z < self.k - 2]:
+                self.buf.pop(z)
+        if k not in self.buf and k < self.k - 2:
+            self.v.set(cv2.CAP_PROP_POS_FRAMES, k); self.k = k - 1; self.buf = {}; return self.crudo(k)
+        return self.buf.get(k, self.buf[max(self.buf)])
+
+    def distancia(self, i):
+        if i not in self.sdf:
+            h, w = self.H // 2, self.W // 2; P = (np.array(self.cl[i]["p"]) * [self.w0, self.h0] * self.s - [self.x0, self.y0]) / 2
+            m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round(P * 16).astype(np.int32)], 1, cv2.LINE_8, 4)
+            self.sdf[i] = cv2.distanceTransform(m, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - m, cv2.DIST_L2, 5)
+            for z in [z for z in self.sdf if abs(z - i) > 2]:
+                self.sdf.pop(z)
+        return self.sdf[i]
+
+    def cuadro(self, t):
+        fr = self.c.get("frena")                                   # [a, b]: el acercamiento se va frenando entre a y b (s) y casi se detiene
+        if fr and t > fr[0]:
+            a, b = fr; q = min(t, b) - a; t = a + q - 0.45 * q * q / (b - a) + 0.1 * max(0.0, t - b)
+        x = min(self.n - 1.001, t * self.c.get("vel", 1.0) * self.fps); k = int(x); u = x - k
+        a = self.crudo(k); b = self.crudo(k + 1); im = cv2.addWeighted(a, 1 - u, b, u, 0) if u > 0.02 else a
+        im = cv2.warpAffine(im, np.float32([[self.s, 0, -self.x0], [0, self.s, -self.y0]]), (self.W, self.H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        g = cv2.cvtColor(im, cv2.COLOR_BGR2RGB).astype(np.float32) / 255; L = (g @ np.array([.30, .59, .11], np.float32))[..., None]
+        c = self.c; g = L + (g - L) * c.get("saturacion", 0.6); g = np.clip((g - 0.5) * c.get("contraste", 1.1) + 0.5, 0, 1) * c.get("exposicion", 0.7)
+        g = g * (1 - L) * np.array(c.get("tinte_sombras", [0.92, 1.0, 1.08]), np.float32) + g * L * np.array(c.get("tinte_altas", [1.05, 1.0, 0.90]), np.float32)
+        i = int(np.clip(np.searchsorted(self.K, x, side="right") - 1, 0, len(self.K) - 2)); q = float(np.clip((x - self.K[i]) / (self.K[i + 1] - self.K[i]), 0, 1))
+        d = cv2.resize(self.distancia(i) * (1 - q) + self.distancia(i + 1) * q, (self.W, self.H), interpolation=cv2.INTER_LINEAR) * 2
+        return g, d, x / self.n
+
+    def letras(self, t, d, z, T, acento, tinta):
+        ho, cx, top = (np.polyval(f, z) for f in self.fit); s = ho * self.s / self.R
+        M = np.float32([[s, 0, cx * self.s - self.x0 - s * self.A / 2], [0, s, top * self.s - self.y0 - s * self.R * 0.03]])
+        N, C = (cv2.warpAffine(h, M, (self.W, self.H), flags=cv2.INTER_AREA).astype(np.float32) / 255 for h in self.hojas)
+        cw, ch = self.cel; Mc = M @ np.float32([[cw, 0, 0], [0, ch, 0], [0, 0, 1]]); Mc[:, 2] += Mc[:, :2] @ np.float32([0.5, 0.5]) - 0
+        ini = cv2.warpAffine(self.ini, Mc, (self.W, self.H), flags=cv2.INTER_NEAREST); fa = cv2.warpAffine(self.fase, Mc, (self.W, self.H), flags=cv2.INTER_NEAREST)
+        c0, c1 = T.get("condensa", [0.0, 2.6]); sale = np.clip(((t - c0) / max(1e-3, c1 - c0) + 0.12 - ini * 0.9) / 0.16, 0, 1)
+        U = min(self.W, self.H); dentro = np.clip(d / (U * 0.004), 0, 1)
+        orilla = np.exp(-np.maximum(d, 0) / (U * 0.035)); y = np.arange(self.H, dtype=np.float32)[:, None] / self.H; f = self.ep.get("figura", {})
+        dentro = dentro * np.clip((y * self.H - (top * self.s - self.y0) - U * 0.010) / (U * 0.006), 0, 1)
+        y0, y1 = f.get("desvanece", [0.80, 1.02]); baja = np.clip((y1 - y) / (y1 - y0), 0, 1)
+        ola = np.exp(-((y - (1.15 - ((t - c1) * 0.16) % 1.5)) / 0.07) ** 2) if t > c1 else 0
+        luz = (f.get("luz_base", 0.50) + 0.50 * orilla + 0.35 * ola) * (0.86 + 0.14 * np.sin(t * 1.7 + fa))
+        kr = ease((t - T.get("revela", 1e9)) / 0.7); a = dentro * sale * baja
+        aN = np.clip(N * luz * (1 - f.get("baja_al_revelar", 0.62) * kr), 0, 1) * a; aC = np.clip(C * (luz * (1 - kr) + 1.0 * kr), 0, 1) * a
+        al = np.maximum(aN, aC); col = tinta * (1 - kr) + acento * kr
+        return (aN[..., None] * tinta + aC[..., None] * col) / np.maximum(aN + aC, 1e-4)[..., None], al
+
+
 class Motor:
-    def __init__(self, ep, escala=1.0):
+    def __init__(self, ep, escala=1.0, base="."):
         self.ep = ep
         if ep.get("formato"):  # "formato": "16:9" manda sobre W/H
             ep["W"], ep["H"] = tam_formato(ep["formato"])
@@ -296,23 +395,32 @@ class Motor:
         self.horiz = self.W > self.H * 1.2
         extra = ep.pop("horizontal", {})
         if self.horiz:  # figura a la izquierda, frase a la derecha
-            ep["silueta"] = dict(ep.get("silueta", {}), caja=[0.12, 0.13, 0.33, 0.74])
+            if ep.get("silueta"):
+                ep["silueta"] = dict(ep["silueta"], caja=[0.12, 0.13, 0.33, 0.74])
             ep["x_frase"], ep["y_frase"] = 0.70, 0.40
             ep.update(extra)
         self.fps = ep.get("fps", 30)
         self.dur = ep["duracion"]
         sem = ep.get("semilla", 1)
-        self.neb = Nebulosa(ep.get("nebulosa", {}), self.W, self.H, sem)
+        self.toma = Toma(ep, base, self.W, self.H, self.horiz) if ep.get("toma") else None
+        self.neb = None if self.toma else Nebulosa(ep.get("nebulosa", {}), self.W, self.H, sem)
+        if not self.toma:
+            self._figura_dibujada(ep, escala)
+        self._textos(ep)
+
+    def _figura_dibujada(self, ep, escala):
         self.masc = mascara_silueta(ep.get("silueta", {}), self.W, self.H)
         self.letras = Letras(ep, self.masc, self.neb, self.W, self.H, escala)
         print(f"letras en la figura: {self.letras.n}", file=sys.stderr)
         self.halo = cv2.GaussianBlur(self.masc, (0, 0), min(self.W, self.H) * 0.06)  # halo de la figura (fijo)
+
+    def _textos(self, ep):
         self.acento = hexrgb(ep.get("color_acento", "#FFD27A"))
         S = unidad(self.W, self.H)  # = alto en vertical
         xf = ep.get("x_frase", 0.5)
         self.tarjetas = []
         for tj in ep.get("tarjetas", []):
-            f = fuente(tj.get("fuente", ep.get("fuente_frase", "CrimsonText-SemiBold.ttf")), tj.get("tam", 0.034) * S)
+            f = fuente(tj.get("fuente", ep.get("fuente_frase", "CrimsonText-SemiBold.ttf")), tj.get("tam", 0.034) * ep.get("escala_frase", 1) * S)
             m = bloque_texto(self.W, self.H, tj["texto"].split("\n"), f, None, tj.get("y", ep.get("y_frase", 0.79)), x=xf, ancho=0.92 if not self.horiz else 2 * min(xf, 1 - xf) - 0.06)
             self.tarjetas.append((tj, m))
         cab = ep.get("cabecera", {})
@@ -328,23 +436,31 @@ class Motor:
         pie = ep.get("pie")
         self.pie = None
         if pie:
-            f3 = fuente("Poppins-Light.ttf", 0.016 * S)
-            self.pie = bloque_texto(self.W, self.H, [pie], f3, None, 0.935)
+            f3 = fuente("Poppins-Light.ttf", ep.get("tam_pie", 0.016) * S)
+            self.pie = bloque_texto(self.W, self.H, [pie], f3, None, ep.get("y_pie", 0.935), x=ep.get("x_pie", 0.5))
         y = np.linspace(0, 1, self.H, dtype=np.float32)[:, None]
         yf = ep.get("y_frase", 0.79)
         self.velo = (np.exp(-((y - (yf + 0.03)) / 0.10) ** 2) * 0.45)  # oscurece detrás de la frase
         if self.horiz:  # en apaisado el velo es una mancha detrás de la columna de la frase, no una franja
             x = np.linspace(0, 1, self.W, dtype=np.float32)[None, :]
-            self.velo = np.exp(-((y - (yf + 0.07)) / 0.20) ** 2) * np.exp(-((x - xf) / 0.24) ** 2) * 0.45
+            self.velo = np.exp(-((y - (yf + 0.07)) / 0.20) ** 2) * np.exp(-((x - xf) / 0.24) ** 2) * ep.get("velo_frase", 0.45)
+        self.velo_cab = np.exp(-(y / (cab.get("y", 0.06) + 0.06)) ** 2) * cab.get("velo", 0) if cab else None  # cielo claro detrás de la cabecera
 
     def cuadro(self, i):
         t = i / self.fps
         T = self.ep.get("tiempos", {})
+        if self.toma:
+            img, d, z = self.toma.cuadro(t)
+            rgb, al = self.toma.letras(t, d, z, T, self.acento, hexrgb(self.ep.get("figura", {}).get("color_tinta") or "#EDE6D6"))
+            return self._componer(img, rgb, al, t, i, T)
         img, _ = self.neb.cuadro(t)
         halo = self.halo
         k_cond = ease((t - T.get("condensa", [0, 2.6])[0]) / 2.0)
         img = img * (1 - self.ep.get("oscurecer_figura", 0.55) * self.masc[..., None] * k_cond) + halo[..., None] * hexrgb(self.ep.get("color_halo", "#6B5BD6")) * 0.35 * k_cond
         rgb, al = self.letras.capa(t, T, self.acento, self.ep.get("figura", {}).get("color_tinta"))
+        return self._componer(img, rgb, al, t, i, T)
+
+    def _componer(self, img, rgb, al, t, i, T):
         # brillo de las letras (glow aditivo a media resolución)
         sm = cv2.resize(al, (self.W // 2, self.H // 2), interpolation=cv2.INTER_AREA)
         smc = cv2.resize(rgb * al[..., None], (self.W // 2, self.H // 2), interpolation=cv2.INTER_AREA)
@@ -356,6 +472,8 @@ class Motor:
         # velo para la frase + tarjetas con corte seco
         if self.tarjetas:
             img = img * (1 - self.velo[..., None])
+        if self.velo_cab is not None:
+            img = img * (1 - self.velo_cab[..., None])
         for tj, m in self.tarjetas:
             if tj["t0"] <= t < tj["t1"]:
                 col = hexrgb(tj.get("color", self.ep.get("color_frase", "#C9C2FF")))
@@ -366,8 +484,10 @@ class Motor:
             k = ease(t / 0.25) * op  # la serie se reconoce desde el cuadro 0
             img = img * (1 - m[..., None] * k) + col * m[..., None] * k
         if self.pie is not None:
-            k = 0.7 * ease((t - T.get("pie", 0)) / 0.5)
-            img = img * (1 - self.pie[..., None] * k) + self.pie[..., None] * k * hexrgb("#E9E4FF")
+            k = self.ep.get("opacidad_pie", 0.7) * ease((t - T.get("pie", 0)) / 0.5)
+            if k > 0:
+                img = img * (1 - 0.6 * k * cv2.GaussianBlur(self.pie, (0, 0), min(self.W, self.H) * 0.006)[..., None])
+            img = img * (1 - self.pie[..., None] * k) + self.pie[..., None] * k * hexrgb(self.ep.get("color_pie", "#E9E4FF"))
         g = self.ep.get("grano", 0.02)
         if g:
             r = np.random.default_rng(i)
@@ -382,13 +502,19 @@ def main():
     if "--formato" in a:
         ep["formato"] = a[a.index("--formato") + 1]
     esc = float(a[a.index("--escala") + 1]) if "--escala" in a else 1.0
-    mot = Motor(ep, esc)
+    mot = Motor(ep, esc, os.path.dirname(os.path.abspath(a[0])))
+    if "--hoja" in a:
+        L = []
+        for t in np.arange(0.1, mot.dur, mot.dur / 12):
+            q = (mot.cuadro(int(t * mot.fps))[..., ::-1] * 255).astype(np.uint8); w = 480 if mot.horiz else 300; q = cv2.resize(q, (w, round(w * mot.H / mot.W)), interpolation=cv2.INTER_AREA)
+            cv2.putText(q, f"{t:.1f}s", (6, 16), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 255, 255), 1, cv2.LINE_AA); L.append(q)
+        c = 4 if mot.horiz else 6; cv2.imwrite(a[1], np.vstack([np.hstack(L[k:k + c]) for k in range(0, 12, c)]), [1, 88]); return
     if "--cuadro" in a:
         T = float(a[a.index("--cuadro") + 1])
         Image.fromarray((mot.cuadro(int(T * mot.fps)) * 255).astype(np.uint8)).save(a[1])
         return
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{mot.W}x{mot.H}",
-           "-r", str(mot.fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", a[1]]
+           "-r", str(mot.fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(ep.get("crf", 18)), "-pix_fmt", "yuv420p", a[1]]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(int(mot.dur * mot.fps)):
         pr.stdin.write((mot.cuadro(i) * 255).astype(np.uint8).tobytes())

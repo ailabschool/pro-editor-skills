@@ -20,10 +20,10 @@
      "modo": "justificado",
      "texto": "QUIEN SABE CAER SABE QUE ANTES",
      "caja": [
-      0.04,
       0.06,
-      0.92,
-      0.6
+      0.13,
+      0.88,
+      0.7
      ],
      "horizontal": {
       "caja": [
@@ -31,10 +31,11 @@
        0.1,
        0.52,
        0.8
-      ]
+      ],
+      "tam": 0.15
      },
      "fuente": "condensada",
-     "tam": 0.15,
+     "tam": 0.205,
      "espacio": 0.22,
      "aparicion": {
       "tipo": "palabra",
@@ -56,18 +57,27 @@
      "tipo": "imagen",
      "src": "../../assets/ejemplo/manos.jpg",
      "caja": [
-      0.1,
-      0.25,
-      0.8,
-      0.5
+      0.0,
+      0.0,
+      1.0,
+      1.0
      ],
-     "radio": 0.04,
+     "radio": 0.0,
      "kenburns": [
       1.0,
       1.05
      ],
      "filtro": {
       "bn": true
+     },
+     "horizontal": {
+      "caja": [
+       0.1,
+       0.25,
+       0.8,
+       0.5
+      ],
+      "radio": 0.04
      }
     },
     {
@@ -82,7 +92,7 @@
      "alinear": "centro",
      "vertical": "centro",
      "fuente": "serif_bold",
-     "tam": 0.13,
+     "tam": 0.26,
      "sombra": {
       "blur": 8,
       "opacidad": 0.6
@@ -108,9 +118,32 @@
        {
         "fuente": "mano",
         "mayus": false,
-        "tam": 0.15
+        "tam": 0.3
        }
       ]
+     },
+     "horizontal": {
+      "tam": 0.13,
+      "clave": {
+       "ciclo": 0.2,
+       "vueltas": 2,
+       "parar_en": 1,
+       "variantes": [
+        {
+         "fuente": "gotica",
+         "mayus": false
+        },
+        {
+         "fuente": "serif_bold",
+         "mayus": true
+        },
+        {
+         "fuente": "mano",
+         "mayus": false,
+         "tam": 0.15
+        }
+       ]
+      }
      }
     }
    ]

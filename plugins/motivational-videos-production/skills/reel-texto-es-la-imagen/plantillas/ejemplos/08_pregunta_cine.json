@@ -15,8 +15,11 @@
    "inicio": 0,
    "fin": 4.2,
    "marco": {
-    "tipo": "banda",
-    "alto": 0.42
+    "tipo": "completo",
+    "horizontal": {
+     "tipo": "banda",
+     "alto": 0.42
+    }
    },
    "fondo": {
     "tipo": "color",
@@ -25,17 +28,17 @@
    "capas": [
     {
      "tipo": "texto",
-     "texto": "{it}¿Cuándo fue / la última vez que / conociste a alguien?",
+     "texto": "{it}¿Cuándo fue / la última / vez que / conociste / a alguien?",
      "caja": [
-      0.08,
+      0.06,
       0.25,
-      0.84,
-      0.5
+      0.88,
+      0.42
      ],
      "alinear": "centro",
      "vertical": "centro",
      "fuente": "display",
-     "tam": 0.07,
+     "tam": 0.118,
      "interlineado": 1.15,
      "color": "#C9D3DA",
      "halo": 6,
@@ -46,6 +49,16 @@
      },
      "aparicion": {
       "tipo": "todo"
+     },
+     "horizontal": {
+      "tam": 0.07,
+      "caja": [
+       0.08,
+       0.25,
+       0.84,
+       0.5
+      ],
+      "texto": "{it}¿Cuándo fue / la última vez que / conociste a alguien?"
      }
     }
    ]
@@ -54,8 +67,11 @@
    "inicio": 4.2,
    "fin": 9.0,
    "marco": {
-    "tipo": "banda",
-    "alto": 0.42
+    "tipo": "completo",
+    "horizontal": {
+     "tipo": "banda",
+     "alto": 0.42
+    }
    },
    "fondo": {
     "tipo": "color",
@@ -65,16 +81,24 @@
     {
      "tipo": "rect",
      "caja": [
-      0.4,
-      0.3,
-      0.2,
-      0.4
+      0.33,
+      0.33,
+      0.34,
+      0.26
      ],
      "radio": 0.008,
      "fondo": {
       "tipo": "textura",
       "clase": "papel",
       "color": "#DDE3E6"
+     },
+     "horizontal": {
+      "caja": [
+       0.4,
+       0.3,
+       0.2,
+       0.4
+      ]
      }
     },
     {
@@ -82,20 +106,64 @@
      "modo": "disperso",
      "texto": "si te quedaran 24h de vida ¿qué harías?",
      "caja": [
-      0.1,
-      0.05,
-      0.8,
-      0.9
+      0.12,
+      0.14,
+      0.76,
+      0.62
      ],
      "fuente": "sans",
-     "tam": 0.04,
+     "tam": 0.07,
      "color": "#F4E87A",
      "aparicion": {
       "tipo": "palabra",
       "modo": "uniforme",
       "intervalo": 0.35,
       "desde": 0.3
-     }
+     },
+     "horizontal": {
+      "caja": [
+       0.1,
+       0.05,
+       0.8,
+       0.9
+      ],
+      "tam": 0.04,
+      "posiciones": null
+     },
+     "posiciones": [
+      [
+       0.1,
+       0.26
+      ],
+      [
+       0.3,
+       0.1
+      ],
+      [
+       0.66,
+       0.12
+      ],
+      [
+       0.93,
+       0.3
+      ],
+      [
+       0.94,
+       0.62
+      ],
+      [
+       0.76,
+       0.86
+      ],
+      [
+       0.34,
+       0.88
+      ],
+      [
+       0.08,
+       0.64
+      ]
+     ]
     }
    ]
   }

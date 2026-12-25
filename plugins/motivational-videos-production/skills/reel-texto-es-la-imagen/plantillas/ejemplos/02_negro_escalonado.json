@@ -22,10 +22,10 @@
      "modo": "escalonado",
      "texto": "{g}Nunca / {s}digas / {g}«así / {g}soy",
      "caja": [
-      0.15,
-      0.36,
-      0.7,
-      0.3
+      0.07,
+      0.25,
+      0.86,
+      0.45
      ],
      "vertical": "centro",
      "paso_escalon": 0.06,
@@ -34,11 +34,11 @@
      "estilos": {
       "g": {
        "fuente": "garamond",
-       "tam": 0.085
+       "tam": 0.149
       },
       "s": {
        "fuente": "sans_black",
-       "tam": 0.1
+       "tam": 0.175
       }
      },
      "aparicion": {
@@ -47,6 +47,24 @@
       "bpm": 100,
       "subdivision": 2,
       "desde": 0.0
+     },
+     "horizontal": {
+      "estilos": {
+       "g": {
+        "fuente": "garamond",
+        "tam": 0.085
+       },
+       "s": {
+        "fuente": "sans_black",
+        "tam": 0.1
+       }
+      },
+      "caja": [
+       0.15,
+       0.36,
+       0.7,
+       0.3
+      ]
      }
     }
    ]
@@ -64,10 +82,10 @@
      "modo": "escalonado",
      "texto": "{s}así / {s}soy / {s}*yo»*",
      "caja": [
+      0.07,
       0.25,
-      0.38,
-      0.5,
-      0.3
+      0.86,
+      0.45
      ],
      "vertical": "centro",
      "paso_escalon": 0.02,
@@ -76,7 +94,7 @@
      "estilos": {
       "s": {
        "fuente": "sans_black",
-       "tam": 0.11
+       "tam": 0.209
       }
      },
      "aparicion": {
@@ -94,7 +112,7 @@
       "variantes": [
        {
         "fuente": "sans_black",
-        "tam": 0.16
+        "tam": 0.256
        },
        {
         "fuente": "sans_black",
@@ -102,14 +120,53 @@
        },
        {
         "fuente": "sans",
-        "tam": 0.12,
+        "tam": 0.192,
         "mayus": true
        },
        {
         "fuente": "garamond_it",
-        "tam": 0.15
+        "tam": 0.24
        }
       ]
+     },
+     "horizontal": {
+      "estilos": {
+       "s": {
+        "fuente": "sans_black",
+        "tam": 0.11
+       }
+      },
+      "caja": [
+       0.25,
+       0.38,
+       0.5,
+       0.3
+      ],
+      "clave": {
+       "espera": 0.3,
+       "ciclo": 0.27,
+       "vueltas": 1,
+       "parar_en": 3,
+       "variantes": [
+        {
+         "fuente": "sans_black",
+         "tam": 0.16
+        },
+        {
+         "fuente": "sans_black",
+         "hueco": true
+        },
+        {
+         "fuente": "sans",
+         "tam": 0.12,
+         "mayus": true
+        },
+        {
+         "fuente": "garamond_it",
+         "tam": 0.15
+        }
+       ]
+      }
      }
     }
    ]

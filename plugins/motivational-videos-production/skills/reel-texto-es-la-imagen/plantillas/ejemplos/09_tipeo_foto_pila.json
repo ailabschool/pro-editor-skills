@@ -10,8 +10,11 @@
    "inicio": 0,
    "fin": 4.0,
    "marco": {
-    "tipo": "banda",
-    "alto": 0.32
+    "tipo": "completo",
+    "horizontal": {
+     "tipo": "banda",
+     "alto": 0.32
+    }
    },
    "fondo": {
     "tipo": "color",
@@ -20,17 +23,17 @@
    "capas": [
     {
      "tipo": "texto",
-     "texto": "Nada cambia mirando el futuro {it}llegar.",
+     "texto": "Nada cambia / mirando / el futuro / {it}llegar.",
      "caja": [
-      0.06,
-      0.4,
-      0.88,
-      0.2
+      0.09,
+      0.3,
+      0.82,
+      0.36
      ],
      "alinear": "centro",
      "vertical": "centro",
      "fuente": "garamond",
-     "tam": 0.04,
+     "tam": 0.1,
      "estilos": {
       "it": {
        "fuente": "garamond_it"
@@ -40,6 +43,16 @@
       "tipo": "palabra",
       "modo": "uniforme",
       "intervalo": 0.3
+     },
+     "horizontal": {
+      "tam": 0.04,
+      "caja": [
+       0.06,
+       0.4,
+       0.88,
+       0.2
+      ],
+      "texto": "Nada cambia mirando el futuro {it}llegar."
      }
     },
     {
@@ -51,10 +64,10 @@
      ],
      "intervalo": 0.25,
      "caja": [
-      0.62,
-      0.3,
-      0.1,
-      0.25
+      0.56,
+      0.17,
+      0.34,
+      0.2
      ],
      "filtro": {
       "bn": true
@@ -62,7 +75,15 @@
      "visible": [
       0,
       1.2
-     ]
+     ],
+     "horizontal": {
+      "caja": [
+       0.62,
+       0.3,
+       0.1,
+       0.25
+      ]
+     }
     }
    ]
   },
@@ -70,8 +91,11 @@
    "inicio": 4.0,
    "fin": 8.0,
    "marco": {
-    "tipo": "banda",
-    "alto": 0.32
+    "tipo": "completo",
+    "horizontal": {
+     "tipo": "banda",
+     "alto": 0.32
+    }
    },
    "fondo": {
     "tipo": "textura",
@@ -82,10 +106,10 @@
     {
      "tipo": "pila",
      "caja": [
-      0.55,
-      0.22,
-      0.24,
-      0.6
+      0.14,
+      0.2,
+      0.72,
+      0.46
      ],
      "intervalo": 0.35,
      "fotos": [
@@ -95,21 +119,29 @@
      ],
      "filtro": {
       "bn": true
+     },
+     "horizontal": {
+      "caja": [
+       0.55,
+       0.22,
+       0.24,
+       0.6
+      ]
      }
     },
     {
      "tipo": "texto",
      "texto": "{it}constrúyelo.",
      "caja": [
-      0.5,
-      0.45,
-      0.34,
-      0.15
+      0.1,
+      0.38,
+      0.8,
+      0.12
      ],
      "alinear": "centro",
      "vertical": "centro",
      "fuente": "serif",
-     "tam": 0.04,
+     "tam": 0.125,
      "color": "#FFFFFF",
      "estilos": {
       "it": {
@@ -123,6 +155,15 @@
      "aparicion": {
       "tipo": "todo",
       "desde": 1.1
+     },
+     "horizontal": {
+      "caja": [
+       0.5,
+       0.45,
+       0.34,
+       0.15
+      ],
+      "tam": 0.04
      }
     }
    ]

@@ -32,7 +32,7 @@ Haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni en
 | El borde del pelo queda borroso o con nubes | Pelo negro sobre fondo negro | `zona` más ceñida a la persona, `sombras` .55 y `contorno` .003 (ver abajo) |
 | La letra desaparece junto a la persona | El modelo confundió una silla o una estatua con ella | Un polígono en `quita` |
 | La letra «nada» sobre la pared | La cámara de la toma se mueve | `"ancla": 1.0` en el plano |
-| No se lee la frase | La cabeza tapa más de dos letras | Mueve `plate_cam.x` o cambia la frase: las palabras con hueco al centro aguantan mejor |
+| No se lee la frase | La cabeza tapa más de dos letras | Parte la frase en dos `frases` con la misma escala de letra y deja la cabeza en el hueco («NADIE ▮ PIERDE»). Si no cabe, corre la toma con `plate_cam.x` y apaga el lado que queda vacío con `sombra_x` |
 
 ## Qué es el estilo (reglas medidas)
 
@@ -53,7 +53,7 @@ Todo está en `scripts/kit/fx/tb_texto_detras.py`.
 ```json
 {"scene": "tb_plano", "dur": 204, "src": "src/h_mano.mp4", "in": 0.25,
  "plate_cam": {"s": [1.10, 1.14], "x": 0.10, "y": 0.05},
- "etalonaje": {"mix": 0.30, "exposicion": 0.94, "vineta": 0.42},
+ "etalonaje": {"mix": 0.30, "exposicion": 1.03, "vineta": 0.42},
  "ancla": 1.0, "luz": {"halo": 0.13, "borde": 0.42, "radio": 0.04},
  "mascara": {"zona": [0.24, 0, 0.76, 0.92], "sombras": 0.55, "limpia": true, "tiempo": true, "contorno": 0.003, "umbral": 0.56, "rampa": 0.12,
              "quita": [[[0.585, 0], [0.61, 0.27], [0.73, 0.6], [1, 0.6], [1, 0]]]},
@@ -72,6 +72,7 @@ Todo está en `scripts/kit/fx/tb_texto_detras.py`.
 | `ancla` | 0–1. Sigue el movimiento de la cámara en el fondo y pega ahí la letra. `fija` en la frase dice en qué momento la caja cae exacta |
 | `luz` | `halo` en la pared, `borde` en el filo de la persona, `radio` del resplandor |
 | `sombra` | `[y0, y1]`: la toma nace del negro entre esas alturas. Da techo para la frase en vertical |
+| `sombra_x` | `[x0, x1]`: la toma se apaga de x0 a x1. Deja correr a la persona a un lado y da pared negra a la frase |
 | `frases[].estados` | `auto`, `relevo`, `golpe`, `tras_hueco`, `corte` o lista `[[cuadros, "in"/"color"/"off", alfa, desenfoque], ...]` |
 | `frases[].ajuste` | `caja` deforma hasta llenar (didona); `ancho` respeta la proporción |
 | `etalonaje.mix` | .30 conserva el color de la toma; 1 la vira entera (material en blanco y negro) |
@@ -113,7 +114,8 @@ Todo está en `scripts/kit/fx/tb_texto_detras.py`.
 
 - Ejemplo nuevo, filmado, a color y con historia; antes era un solo plano de archivo de los años cincuenta.
 - Recorte: `zona`, `sombras`, `contorno`, `tiempo`, `limpia` y `quita`. La caché ya distingue si cambias un clip y conservas su nombre.
-- `ancla` pega la letra a la pared cuando la cámara se mueve; `luz` la hace alumbrar; `sombra` da techo en vertical.
+- `ancla` pega la letra a la pared cuando la cámara se mueve; `luz` la hace alumbrar; `sombra` da techo en vertical; `sombra_x` da pared negra a un lado.
+- En 16:9 la cabeza cae entre las palabras: antes tapaba tres letras de «NADIE PIERDE» y «SE PIERDE», y «LA PRISA» se leía «la risa». Las caras suben un 9 % de luz.
 - Didona con `peso` y `optico` propios, sin engrosar los filetes por código.
 
 ## Límites conocidos
