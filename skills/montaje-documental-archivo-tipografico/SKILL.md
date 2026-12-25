@@ -1,133 +1,113 @@
 ---
 name: montaje-documental-archivo-tipografico
-description: Úsala para editar por código un mini-documental de archivo (foto y película de los 50–60) con virado por plano (rojo, sepia, menta, crema), una palabra que cambia con la voz en tipografías mezcladas, número serif que se completa, frase cursiva detrás del sujeto, letrero, TV CRT y documento; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código un mini-documental que mezcla archivo nítido con macros modernos: virado por plano (oro, rojo, menta, sepia, crema), una palabra por golpe de voz en tipografías mezcladas, palabra gigante detrás de la persona recortada, foto fija separada en capas, número que se completa y frase cursiva sobre crema; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy; MediaPipe solo para recortar material nuevo) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Montaje «documental de archivo tipográfico»
 
-Referencias medidas: Instagram `DfhzVs8q9NH` (73.7 s) y `DgLsl-oOTR_` (92.9 s), ambos 1916×1078 a 29.97 fps.
-Mediciones en `references/analisis.md`, una ficha por técnica en `references/escenas.md`, motor en `references/EDL.md`.
-Motor: `scripts/kit/proedit.py` (EDL JSON → MP4) + plugin `scripts/kit/fx/da_archivo_tipografico.py`.
-Ejemplo con todas las técnicas: `scripts/examples/archivo_tipografico/` (`edl.json` 18.3 s, `edl_tv.json` 11.4 s, `edl_ailab.json`).
-Solo cubre lo visual. La voz y el sonido van con otra skill.
+Una historia contada con archivo y una palabra por golpe de voz. Arranca con macros modernos en oro, suelta la palabra gigante detrás de la persona sobre rojo y luego va plano por plano, cada uno con su color.
 
-## Antes de usarla: para que te salga igual
-
-Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
-
-1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Trae el material del ejemplo**: el paquete no incluye todos sus clips (la ficha de origen no trae una marca explícita de dominio público, así que no se redistribuyen). Corre `python3 scripts/kit/material.py scripts/examples/archivo_tipografico`: los baja de archive.org y los corta igual que el original. Sirven para probar; para publicar usa tu propio material (ver `CREDITS.md`).
-3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/archivo_tipografico`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
-4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
-5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
-
-| Si pasa esto | Es por esto | Haz esto |
-|---|---|---|
-| «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
-| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
-| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
-| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
-| La persona no se recorta, o el texto no pasa por detrás | No está MediaPipe o no pudo bajar su modelo | `pip install mediapipe` y corre una vez con internet |
-| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
-
-## Reglas medidas
-
-1. **30 fps. Plano mediano de 20 cuadros (0.67 s)**; la mitad dura entre 15 y 26. Máximo 73. Unos 100 planos por minuto y medio.
-2. **Un virado por plano**, construido como LUT sobre la luma (el negro también se tiñe), nunca como filtro encima.
-   Rojo `#1c0506 → #e20508`, oro `#19110c → #e9b85d`, menta, rosa, frío, b/n crema, gris lavado. Alterna: no repitas virado en planos seguidos.
-3. **Nada llega a blanco puro.** Blanco = crema `#fbece0`, negro = `#1b1718`. El texto «blanco» es crema `#fcede2`.
-4. **Una palabra por golpe de voz**: 3.1 palabras/s, 9 cuadros de mediana por palabra (3–20). La palabra cruza los cortes; no cambia con el plano.
-5. **80 % de las palabras al centro exacto** (x .50, y .50). El resto: fila que se suma, arriba, o a un lado.
-6. **Tipografía mezclada por función**, no al azar: conector = sans fina pequeña (.034–.04 del alto); énfasis = sans negrita cursiva (.058);
-   palabra clave = la misma en rojo `#f83e21` (.062); nombre, lugar o remate = serif (.10); objeto = serif cursiva (.11–.17).
-   Máximo una palabra roja cada 4–6 palabras.
-7. **Entradas:** corte en el 90 %. Fundido de 3 cuadros solo en serif roja. Desenfoque → nítido en 5 cuadros en palabras de más de .15 del alto.
-8. **Todo blando:** desenfoque 1–2 px, viñeta .42, grano .045, halación .3, aberración cromática de 3–4 px en los bordes.
-9. **Empuje lento** 3–6 % por plano. Un solo golpe de acercamiento (×1.55 en 3 cuadros con desenfoque) por minuto, en el momento del título.
-10. **Destello crema** de 2–5 cuadros entre bloques, no en cada corte (13 en 73 s).
-
-## Técnicas → función
-
-| Técnica | Función | Claves del EDL |
-|---|---|---|
-| Archivo con virado | escena `da_plano` | `src`, `in`, `virado` (nombre, stops o rampa `[[3,"bn"],[22,"rojo"]]`), `sat`, `zoom [a,b]`, `x`, `y`, `desenfoque`, `barrido`, `destello [cuadro, largo]`, `alto_contraste` |
-| Palabra con estilo y posición | gráfico global `da_palabras` | `items: [{f, t, e, size, x, y, ent, mas, color, brillo, partes}]`, `{f, fin: true}` |
-| Número que se completa | gráfico `da_numero` | `text`, `inicial` 2, `pasos [0,12,17]`, `size` .215 |
-| Recorte sobre color con texto detrás | escena `da_recorte` | `fondo` (rojo, crema, blanco, hex), `virado`, `alto`, `cx`, `cy`, `desenfoque` (claves `[[cuadro, valor]]`), `grano_sujeto`, `textos [{..., detras: true, start, ent}]` |
-| Frase cursiva compuesta | `da_recorte` con `fondo: "crema"` | piezas de `textos` con tamaños .034 y .17, unas `detras` y otras delante |
-| Letrero de archivo | escena `da_letrero` | `lineas [grande, mediana]`, `sub`, `zoom`, `desenfoque` |
-| Televisor CRT | escena `da_tv` | `src`, `escala`, `cx`, `cy`, `encendido`, `virado: "tv_calido"`, `pila` |
-| Documento con resaltado | escena `da_documento` | `sobre`, `titulo`, `parrafos`, `entrada` 12, `corte` 40, `resalta [38,73]` |
-| Etiquetas de esquina | gráfico `da_esquinas` | `textos [4]`, `size` .027 |
-| Palabra en lugar de logotipo | gráfico `da_logo` | `text`, `size` .13, `linea`, `ent` |
-| Destello entre bloques | plano del motor | `{"src":"black","color":"#f6e7db","dur":2-5,"look":"none","clean":true}` |
-
-Estilos de `e`: `sans`, `sans_negra`, `sans_cursiva`, `roja`, `roja_fina`, `serif`, `serif_cursiva`, `serif_negra`, `serif_titulo`,
-`serif_roja`, `versalitas`, `espaciada`, `etiqueta`, `logo`. Virados: `bn`, `rojo`, `oro`, `menta`, `rosa`, `frio`, `gris_lavado`,
-`sepia`, `tv_calido`, `naranja`, `sujeto_rojo`, `color`.
-
-Acabado del EDL: `{"vignette": .42, "grain": .045, "bloom": .3, "soft": 1.0, "ca": .0028, "cap": 1.0}` y `"look": "none"` en cada plano
-(el virado lo hace el plugin).
-
-## Receta
-
-1. **Guion a palabras.** Parte la voz en palabras con su cuadro (transcripción con tiempos × 30). Agrupa conectores de 2–3 palabras cortas.
-2. **Marca función por palabra**: conector, énfasis, clave (roja), nombre o remate (serif), objeto (serif cursiva). Aplica la tabla de tamaños.
-3. **Elige 3–4 momentos grandes por minuto**: un número (`da_numero`), una palabra gigante detrás del sujeto (`da_recorte` rojo),
-   una frase compuesta sobre crema, un letrero o documento. Lo demás es palabra pequeña al centro.
-4. **Material.** Dominio público con la skill `public-domain-footage-sourcing` (Prelinger: laboratorios, oficinas, computadoras; NASA).
-   Un plano por cada 0.5–0.9 s de voz. Anota cada fuente en `CREDITS.md`.
-5. **Planos.** Copia `scripts/examples/archivo_tipografico/build_edl.py`, cambia `shots` y `palabras`. Asigna virado alternando;
-   rojo para el conflicto, crema o b/n para lo neutro, color lavado para paisaje y número.
-6. **Marcas y personas.** Letreros, logotipos y páginas se dibujan por código con texto genérico. Personas: archivo de dominio público, sin nombrar a nadie real con el rostro de otro.
-7. **Valida con stills**: `python3 ../../kit/proedit.py edl.json --still N out.png`, uno por plano y uno por palabra grande.
-8. **Un render final**: `nice python3 ../../kit/proedit.py edl.json salida.mp4` (≈1 s por cuadro en 2 núcleos).
-
-```bash
-cd scripts/examples/archivo_tipografico
-python3 build_edl.py
-python3 ../../kit/proedit.py edl.json --still 160 /tmp/prueba.png
-```
-
-`da_recorte` usa MediaPipe con `scripts/models/selfie_segmenter.tflite` (o la variable `DA_MODELS`). Sin MediaPipe avisa y usa un óvalo.
-
-## QA
-
-- Ninguna palabra dura menos de 3 cuadros ni más de 20, salvo el número y las gigantes.
-- La palabra chica se lee sobre su fondo: si el plano es claro, baja `alto_contraste` o usa rojo.
-- No hay dos planos seguidos con el mismo virado, salvo el par b/n → rojo de la rampa.
-- El texto `detras` queda tapado por la cabeza entre 20 y 40 %, no más: se tiene que leer.
-- En el recorte no se ve el fondo original (halo gris alrededor del pelo = máscara mala: cambia `in` o de clip).
-- Blancos en crema: mide un still, el máximo debe rondar `#fbece0`.
-- Cero logotipos, marcas o textos del reel de referencia.
-
-## Formatos: 16:9 y 9:16
+Referencias medidas: Instagram `DfhzVs8q9NH` (73.7 s) y `DgLsl-oOTR_` (92.9 s), 16:9 a 29.97 fps. Mediciones en `references/analisis.md`, una ficha por técnica en `references/escenas.md`, motor en `references/EDL.md`. Solo cubre lo visual; la voz y el sonido van con otra skill.
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+## Antes de usarla: para que te salga igual
 
-El estilo se midió en 16:9 (1920×1080) y también sale en vertical 9:16 (1080×1920) con la misma composición rehecha.
+Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
-- **Cómo pedirlo**: `python3 build_edl.py --formato 9:16` escribe `edl_916.json`, `edl_tv_916.json` y `edl_ailab_916.json` (sin argumento escribe los 16:9 de siempre). En un EDL propio: `"w": 1080, "h": 1920` o `"formato": "9:16"`.
-- **Tamaños**: en 16:9 `size` es fracción del alto; en vertical el plugin lo mide contra el **lado corto** (1080), así que el mismo `size` da los mismos píxeles. Para celular sube la letra chica ×1.55 (palabra de 0.038 → 0.059; rojo cursivo 0.062 → 0.096) y el número a `size` 0.30. Ningún texto pasa del 94 % del ancho: si no cabe, se reduce solo.
-- **Filas que se suman (`"mas"`)**: si en vertical las palabras se enciman, el plugin las reparte solo en renglones centrados; mejor dales `x`/`y` en dos renglones (TV: 0.665 y 0.705, sobre el mueble, debajo del televisor).
-- **`da_recorte`**: el sujeto se mide contra 0.62 del alto (`alto_v`, 0.75 para el recorte rojo) y se ancla abajo. La frase que cruzaba el cuadro («todo eso · viene · de una · sola · idea») pasa a **columna centrada** en y 0.165–0.45, encima y detrás de la cabeza; la palabra gigante se ajusta al ancho. El texto que iba al lado del perfil sube a y 0.24.
-- **`da_letrero`**: el muro se dibuja de pie; cada línea se ajusta al 84 % del ancho y el pie se parte en dos renglones por el « · ».
-- **`da_tv`**: el televisor ocupa 0.62 del ancho (0.40 en 16:9); con `escala` 1.5 casi lo llena. **`da_documento`**: la hoja ocupa 0.92 del ancho y el título resaltado cabe completo.
-- **`da_esquinas`** y **`da_logo`**: las etiquetas se meten al área segura (6 %–90 % del alto) y la palabra-logo se limita al 88 % del ancho.
-- Deja la palabra por golpe en y 0.5 (dentro del área segura 13 %–76 %); no pongas texto debajo de y 0.76.
+1. **Instala lo que usa**: `pip install opencv-contrib-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). `pip install mediapipe` solo hace falta para recortar a personas de tu propio material. Las fuentes vienen en `scripts/kit/fonts`: no las cambies; si falta una, el motor se detiene y lo dice.
+2. **Material del ejemplo**: viene completo dentro del paquete (NASA, dominio público, ver `CREDITS.md`); no hay nada que bajar.
+3. **Comprueba tu máquina**: `python3 scripts/kit/verificar.py scripts/examples/archivo_tipografico`. Debe terminar en «Todo listo». Si marca FALLA, el mensaje dice cómo corregirlo; no sigas hasta que pase.
+4. **Con tu contenido**: copia `build_edl.py` y cambia fotos, textos y cuadros. Los tamaños, colores y duraciones son la receta: moverlos es la causa más común de que «no se parezca».
+5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` y compárala con `formatos.jpg`.
 
-## Versión AI Lab School
+| Si pasa esto | Es por esto | Haz esto |
+|---|---|---|
+| Se ve viejo y borroso, sin fuerza | Archivo de 480 px o copia de copia | Busca la foto original (ver «De dónde sacar archivo nítido»): 1500 px o más de lado |
+| «Falta el archivo de material…» | El EDL nombra una foto o clip que no está | Pon tu archivo con ese nombre o corrige la ruta (relativa al EDL) |
+| «falta la fuente…» | Copiaste el kit sin `fonts/` | Vuelve a copiar la carpeta `scripts/kit` completa |
+| Halo gris o pedazos del cuarto alrededor de la persona | Mate con errores | Corrígelo con trazos: `mate_foto.py … --mas "x,y x,y" --menos "x,y x,y" --ver revision.jpg` |
+| No se lee la palabra gigante | La persona tapa más de dos letras | Sube la palabra o recorre a la persona: deben quedar visibles al menos 6 de cada 10 letras |
+| El texto queda chico o cortado en vertical | Cambiaste `w`/`h` a mano | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
 
-- `python3 build_edl.py` ya escribe `edl_ailab.json`: clave raíz `"da_estilo": {"acento": "#ff7a1a", "sans": "Montserrat"}`.
-  La sans pasa a Montserrat (Medium y Bold; la cursiva se inclina por código) y todo rojo de texto pasa a naranja `#ff7a1a`.
-- Serif cursiva (Instrument Serif Italic) solo para la palabra-objeto y la frase compuesta. Número en Playfair Display.
-- Fondo liso del recorte en naranja `#ff7a1a` con sujeto en virado `[[0,"#2a1204"],[.5,"#b84a08"],[1,"#ffb060"]]`; rampa b/n → `naranja`.
-  Resto de planos en b/n crema o negro; blanco para el texto.
-- Título en pantalla solo en el gancho (primeros 3 s, la palabra `sans_negra` de .135). Después, palabra pequeña.
-- Sin zooms repetidos: un solo golpe de acercamiento en todo el video; los demás planos con empuje de 3 % o fijos.
-- Cierre: dos palabras al centro, «comenta» en naranja y «síguenos» en blanco, sobre negro, 45 cuadros cada una. Sin logotipos de terceros.
+## Cómo se arma (19.5 s, 21 planos)
+
+| Cuadros | Bloque | Qué hace |
+|---|---|---|
+| 0–62 | Cinco macros modernos en oro, 9–16 cuadros cada uno | Título grande de entrada y la frase que baja de tamaño: «Computadora · no era · una máquina» |
+| 63–142 | Persona recortada sobre rojo | Entra chica desde abajo; en el cuadro 20 hay golpe de acercamiento con desenfoque y la palabra gigante aparece detrás |
+| 146–262 | Archivo con virado, 20–27 cuadros por plano | Verbos y objetos, una palabra por golpe; un plano se tiñe de b/n a rojo mientras corre |
+| 266–327 | Número que se completa | Dato con su unidad debajo: «35 · mujeres · en una sola · oficina» |
+| 328–401 | Foto de grupo con palabra detrás de las cabezas | Frase de tres niveles: chica, cursiva, gigante roja |
+| 402–471 | Tres planos que aceleran hacia el rojo | La vuelta de la historia |
+| 474–535 | Recorte sobre crema con frase cursiva | Respiro y conclusión |
+| 536–583 | Vuelta al presente | Remate en letra gigante |
+
+## Reglas
+
+1. **30 fps y planos de 15 a 27 cuadros**; el gancho, de 9 a 16. Solo se sostienen (60–80 cuadros) la palabra gigante, el número, el grupo y la frase sobre crema.
+2. **Un virado por plano**, hecho sobre la luminosidad (el negro también se tiñe). No repitas virado en planos seguidos, salvo la rampa b/n → rojo.
+3. **Nada llega a blanco puro**: el blanco es crema `#fbece0` y el negro `#1b1718`.
+4. **Una palabra por golpe de voz**, 9 cuadros de mediana. La palabra cruza los cortes; no cambia con el plano.
+5. **Letra por función**: conector = `sans` .06 del alto; énfasis = `sans_cursiva` .10; nombre, lugar u objeto = `romana` .15–.20 con el artículo chico montado encima; clave = `roja`; remate = `romana` de .5 en adelante.
+6. **Palabra gigante detrás de la persona** una vez en el gancho y otra a la mitad. Entra desenfocada y queda nítida en 5 cuadros.
+7. **Una foto fija nunca se queda quieta**: paralaje de 4 a 7 %, empuje de 4 a 9 %, vaivén de película y, en macros, una franja de luz que cruza.
+8. **Destello crema** de 2–3 cuadros entre bloques, no en cada corte.
+
+## Técnicas y claves del EDL
+
+| Técnica | Función | Claves |
+|---|---|---|
+| Archivo o macro con virado | escena `da_plano` | `src`, `in`, `virado` (nombre, stops o rampa `[[4,"bn"],[18,"rojo"]]`), `sat`, `alto_contraste` con `pivote`, `zoom [a,b]`, `x`, `y`, `desenfoque`, `barrido`, `destello` |
+| Foto en capas | `da_plano` con `mate` | `mate` (PNG blanco = lo que va adelante), `paralaje [0,.07]`, `fondo_borroso`, `ancla`, `respira`, `textos [{…, "detras": true}]` |
+| Franja de luz | `luz` dentro de `da_plano` | `x [de, a]`, `ancho`, `ang`, `fuerza` .3, `color` |
+| Persona recortada con texto detrás | escena `da_recorte` | `src`, `mate`, `fondo` (`rojo`, `crema`, `blanco`, `negro`, hex), `virado`, `contraste`, `alto`, `cx`, `cy`, `giro`, `desenfoque`, `textos` |
+| Palabra por golpe | gráfico global `da_palabras` | `items [{f, t, e, size, x, y, ent, mas, color, brillo, sombra, partes}]`, `{f, fin: true}` |
+| Número que se completa | gráfico `da_numero` | `text`, `inicial`, `pasos [0, 9]`, `e`, `size` .62 |
+| Televisor · hoja con resaltado · letrero | escenas `da_tv`, `da_documento`, `da_letrero` | ver `edl_tv.json`: `escala`, `encendido` · `titulo`, `parrafos`, `corte`, `resalta` · `lineas`, `sub` |
+| Etiquetas de esquina · palabra-logo | gráficos `da_esquinas`, `da_logo` | `textos [4]` · `text`, `size`, `linea` |
+
+Estilos de `e`: `sans`, `sans_negra`, `sans_cursiva`, `roja`, `roja_fina`, `roja_gigante`, `romana`, `romana_roja`, `serif`, `serif_cursiva`, `serif_negra`, `serif_titulo`, `serif_roja`, `versalitas`, `espaciada`, `etiqueta`, `logo`. Virados: `bn`, `rojo`, `oro`, `menta`, `rosa`, `frio`, `gris_lavado`, `sepia`, `tv_calido`, `naranja`, `sujeto_rojo`, `color`. Entradas (`ent`): `corte`, `fundido` (3 cuadros), `desenfoque` (5 cuadros).
+
+```json
+{"scene": "da_plano", "src": "src/grupo.jpg", "mate": "src/grupo_mate.png", "dur": 74, "look": "none", "virado": "bn",
+ "alto_contraste": 1.6, "pivote": 128, "zoom": [1.0, 1.05], "paralaje": [0, 0.045], "fondo_borroso": 2.2,
+ "textos": [{"t": "computadoras", "e": "roja_gigante", "size": 0.275, "x": 0.5, "y": 0.31, "start": 26, "ent": "fundido", "detras": true}]}
+```
+
+## De dónde sacar archivo nítido
+- **images.nasa.gov** (`https://images-api.nasa.gov/search?q=…&media_type=image`): laboratorios, talleres, oficinas y aviones desde los años 40, en 2000–8000 px. Pide la versión `~orig.jpg` o `~large.jpg`. Lee la ficha: de ahí salen los datos que puedes afirmar.
+- **Wikimedia Commons** y **loc.gov**: filtra dominio público o CC0 y baja el original, no la miniatura.
+- Busca **miradas a cámara, gestos y manos ocupadas**; la foto que manda es la que trae un objeto que puede cruzar las letras.
+- Mezcla con 4 o 5 tomas **modernas** del mismo tema: el contraste es la mitad del estilo.
+
+## Receta con tu tema
+1. Escribe la vuelta en una frase: «X no era Y: era Z». Z es la palabra gigante.
+2. Reparte la voz en palabras con su cuadro (`voz-a-palabras-json`) y dales estilo según la regla 5.
+3. Recorta a tu persona: `python3 scripts/kit/mate_foto.py foto.jpg src/foto_mate.png --ver revision.jpg`. Corrige con `--mas` y `--menos`; `--poli` mete una mesa o el piso adelante.
+4. Copia `build_edl.py`, cambia `escenas` y `palabras`. Cada valor `h(a, b)` es horizontal y vertical.
+5. Revisa una hoja por formato y luego renderiza una vez: `python3 scripts/kit/proedit.py edl.json salida.mp4`.
+
+**Antes de entregar**: cero logotipos o rótulos de marca a la vista; ningún nombre junto a un rostro; cada dato con su fuente en `CREDITS.md`; ninguna palabra chica sobre una cara.
+
+## Formatos: 16:9 y 9:16
+`python3 build_edl.py --formato 16:9` o `--formato 9:16` (sin la opción, los dos): `edl.json` y `edl_916.json`, más `edl_tv*` y `edl_ailab*`.
+
+- En 16:9 el tamaño del texto es fracción del alto; en vertical se mide contra el **lado corto** y la letra chica sube 35 %.
+- La palabra gigante baja a `size` .345 y queda justo detrás de las manos; la persona sube y ocupa casi todo el ancho.
+- La frase sobre crema pasa de una línea que cruza el cuadro a dos renglones escalonados encima de la cabeza.
+- Todo el texto queda entre 13 % y 76 % del alto, libre de los botones de la app.
+
+## Versión con tu marca
+`marca(edl, acento="#ff7a1a")` en `build_edl.py` cambia el rojo por tu color (fondo, rampas y letra) y la sans por Montserrat; `edl_ailab.json` es el resultado. En tu EDL basta la clave raíz `"da_estilo": {"acento": "#ff7a1a", "sans": "Montserrat"}` más el fondo del recorte.
+
+## Qué cambió en esta versión
+- Ejemplo nuevo, de principio a fin: archivo de la NACA a 1900 px y tomas modernas en lugar de película de 480 px, con una historia real y sus fuentes.
+- `da_plano` acepta fotos en capas (`mate`, `paralaje`, `textos` detrás), franja de luz y vaivén de película; `da_recorte` acepta un mate propio y ya no depende de MediaPipe.
+- Letra más grande, romana ancha tipo revista en las palabras gigantes y sombra blanda detrás de cada palabra para que se lea sobre fondos cargados.
+- Herramienta nueva para cualquier skill: `scripts/kit/mate_foto.py`.
+
+**Nivel de paridad**: comparada a ojo, cuadro contra cuadro, con el primer reel. Lo que sigue por debajo: la referencia usa película en movimiento en casi todos sus planos de archivo y aquí la mayoría son fotos animadas en capas; además tiene más destellos de transición por minuto.
 
 ## Piezas que embonan
 

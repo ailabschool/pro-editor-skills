@@ -13,7 +13,7 @@ montaje.json:
   {"piel": "montaje-biografia-texto-grande",          piel por defecto de las piezas
    "fps": 24,
    "bloques": [
-     {"edl": "../biografia_texto/edl.json", "de": 0, "a": 96, "skill": "montaje-biografia-texto-grande"},
+     {"edl": "../biografia_texto/edl.json", "de": 0, "a": 124, "skill": "montaje-biografia-texto-grande"},
      {"pieza": "dato", "dur": 60, "valor": 40, "sufijo": "%", "texto": "menos *tiempo*"},
      {"puente": "pero", "dur": 18},
      {"pieza": "cita", "dur": 84, "texto": "...", "autor": "..."} ]}

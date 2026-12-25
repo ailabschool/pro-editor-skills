@@ -58,3 +58,12 @@ de mayúscula en fracción del alto; x en fracción del ancho.
 ## 14. Arranque y cierre (`disc`, `parens`, `brand`)
 - Destello de 1 cuadro: tarjeta `dur` 1 con `disc`. Paréntesis: `{"type":"parens","at":0,"x0":0.115,"x1":0.885,"y":0.5,"h":0.065}`.
 - Cierre: `{"type":"brand","at":0,"x":0.5,"y":0.53,"name":"TU MARCA","tag":"#APRENDE HACIENDO","fade":10}` sobre negro liso, sin empuje ni grano.
+
+## Piezas agregadas después (medidas a ojo en el tramo 29.3–36.1 s)
+
+| Pieza | Dónde está en el reel | Cómo se reproduce |
+|---|---|---|
+| Media pantalla + panel con rayos | 29.3–30.7 s | `toma` (x0–x1) y `panel` con `"modo": "rayos"`; palabras apiladas al centro del panel, una cada 3–6 cuadros |
+| Iris de color | 30.7–30.9 s | `"tin": {"type": "re_iris", "frames": 6, "color": …}` |
+| Diagonal con objeto que cambia de variante | 32.7–33.8 s | `panel` con `diag` + `cutout` con `srcs`, `cambia` y el nombre de cada variante con `hasta` |
+| Tachón | no está en el reel | `tacha`, para desmentir una palabra |

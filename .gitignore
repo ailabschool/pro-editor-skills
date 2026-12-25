@@ -7,14 +7,6 @@ _cache_*/
 /models/
 
 # clips que cada quien trae con kit/material.py (su ficha no trae marca explícita de dominio público)
-/examples/archivo_tipografico/src/conferencista.mp4
-/examples/biografia_texto/src/alumna_clase.mp4
-/examples/biografia_texto/src/maestro_calculadora.mp4
-/examples/biografia_texto/src/calculadora.mp4
-/examples/biografia_texto/src/mano_escribe.mp4
-/examples/biografia_texto/src/teclas.mp4
-/examples/biografia_texto/src/pizarron.mp4
-/examples/biografia_texto/src/entrevista_conferencista.mp4
 /examples/cabeza_cortes/src/conferencista_grand_design.mp4
 /examples/diario_escritura/src/mano_escribe.mp4
 /examples/diario_escritura/src/alumna_clase.mp4
@@ -22,8 +14,6 @@ _cache_*/
 /examples/diario_escritura/src/teclas.mp4
 /examples/siluetas_contraste/src/conferencista.mp4
 /examples/siluetas_contraste/src/conferencista_matte.mp4
-/examples/siluetas_tipo/src/_persona.mp4
-/examples/siluetas_tipo/src/silueta_matte.mp4
 /examples/texto_detras/src/conferencista_grand_design_1720.mp4
 /examples/tipografia_cinetica/src/conferencista.mp4
 /examples/tipografia_cinetica/src/conferencista_matte.mp4

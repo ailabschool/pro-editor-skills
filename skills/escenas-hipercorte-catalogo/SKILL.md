@@ -66,6 +66,8 @@ Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se 
 
 (Los tramos 14.2–16.1, 27.6–31.6 y 35–39.4 son planos de archivo, entrevistas y rellenos: los resuelve el motor sin plugin. Ver los `escenas/*.md`.)
 
+**Con tu propio material**: `ap_tarjeta`, `ap_zambullida` y `muro_tarjetas` aceptan `src` / `srcs`, y el plugin `fv_foto_viva` agrega `foto_viva`, `rastreo_puntos`, `panal`, `ocular_propio` y `tarjetas_tunel`. Están armadas juntas en `examples/demo-hipercorte/build_edl.py`; las claves, en `kit/EDL.md`.
+
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)

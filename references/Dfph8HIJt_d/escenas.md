@@ -40,3 +40,14 @@ Cono de luz + figura + `text` tecleado en `type_frames`; `inv`.
 
 ## POST
 `sx_rgb {px, bars, seed}` · `sx_smear {x, side}` (usa `"pre": true` para que no arrastre el HUD).
+
+## Claves agregadas después
+
+| Clave | Dónde | Qué hace |
+|---|---|---|
+| `fg_neg`, `neg_sat`, `neg_blur` | `sx_palabra` | letra = negativo del fondo con luz y color reforzados (WHOLE, UNIVERSE, ALL y YOU del reel) |
+| `bg` tipo `foto` | fondos y rellenos | foto o video con `s`, `x`, `y`, `rz` en rampa, `flip`, `contraste`, `pivote`, `sat`, `look` |
+| `bg` lista + `bg_hold` | `sx_palabra` | releva fondos debajo de la misma palabra |
+| `pulso` | `sx_palabra` | tamaño de la palabra por cuadro |
+| `sil.fino`, `ancla`, `vaiven`, `eco`, `fill` lista + `cada` | silueta | mate limpio con cámara propia, copias en contorno y relevo de rellenos |
+| `mate` en `figs` y en `sx_cono` | figuras | usa tu propio PNG en lugar de la persona por código |

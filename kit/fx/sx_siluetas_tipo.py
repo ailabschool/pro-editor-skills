@@ -1,8 +1,9 @@
 """sx_ · Siluetas + tipografía experimental (referencias Instagram Dfph8HIJt_d y DXB-_QLCAEs).
 
 Escenas (SHOTS):
-  sx_palabra    fondo + palabra GIGANTE (color, degradado, video/textura dentro de las letras, contorno, diferencia) + silueta
-                delante/detrás + decoración (tinta, estrellas, sol, figuras, líneas punteadas) + etiqueta pequeña tecleada.
+  sx_palabra    fondo (foto o video con cámara) + palabra GIGANTE (color, negativo del fondo `fg_neg`, video/textura dentro de
+                las letras, contorno, diferencia) + silueta delante/detrás (`eco`, `rayos`) + decoración (tinta, estrellas, sol,
+                figuras o mates propios, líneas punteadas) + etiqueta pequeña tecleada.
   sx_figuras    personas dibujadas por código: luminosas sobre negro o de tinta sobre blanco con viñeta.
   sx_boceto     boceto técnico por código (péndulo, calculadora, dispositivo, regla) a lápiz, plano luminoso o rosa.
   sx_cuadricula escalera de losetas con hueco central y luz de farol.
@@ -25,6 +26,7 @@ FONTS = {
     "mono": ("sx/IBMPlexMono-Medium.ttf", None), "mano": ("sx/ShadowsIntoLight.ttf", None),
 }
 _C = {}
+_AHORA = {"R": None, "n": 30}                  # render y duración del plano en curso (los fija cada escena)
 
 
 def _font(name, px):
@@ -229,6 +231,46 @@ def _paper(W, H, color="#e6e2da", seed=3):
     return _C[k]
 
 
+def _val(v, p):
+    return v[0] + (v[1] - v[0]) * p if isinstance(v, (list, tuple)) else v
+
+
+def _toma(R, b, i, W, H):
+    """Foto o video con cámara: s (escala, número o [a, b]), x, y (corrimiento en fracción del cuadro), rz (grados), flip,
+    contraste (con `pivote` 0–255), sat, look (el del motor), curva 'sale' (frena) o 'lineal'."""
+    im = R.source(b["src"]).frame(b.get("in", 0) + i / R.fps * b.get("speed", 1.0))
+    p = min(i / max(b.get("dur", _AHORA["n"]) - 1.0, 1), 1.3)
+    if b.get("curva") == "sale":
+        p = 1 - (1 - min(p, 1)) ** 2.4
+    sh, sw = im.shape[:2]
+    s = max(W / sw, H / sh) * _val(b.get("s", [1.04, 1.12]), p)
+    M = cv2.getRotationMatrix2D((sw / 2, sh / 2), _val(b.get("rz", 0), p), s)
+    if b.get("flip"):
+        M = M @ np.array([[-1, 0, sw], [0, 1, 0], [0, 0, 1]], np.float64)
+    M[0, 2] += W / 2 - sw / 2 + _val(b.get("x", 0), p) * W
+    M[1, 2] += H / 2 - sh / 2 + _val(b.get("y", 0), p) * H
+    f = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_AREA if s < .8 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+    if b.get("contraste"):
+        f = cv2.convertScaleAbs(f, alpha=b["contraste"], beta=0) if not b.get("pivote") else \
+            cv2.add(cv2.convertScaleAbs(cv2.subtract(f, (b["pivote"],) * 3 + (0,)), alpha=b["contraste"]), (b.get("base", 0),) * 3 + (0,))
+    if b.get("sat") is not None:
+        g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+        f = cv2.addWeighted(f, b["sat"], cv2.merge([g, g, g]), 1 - b["sat"], 0)
+    if b.get("look"):
+        f = PE.grade(f, b["look"])
+    return f
+
+
+def _negativo(f, k, sat=1.0):
+    """Relleno de letra: el negativo del fondo, con contraste y color subidos para que la palabra se lea de lejos.
+    k = 1 (negativo simple) a 2.2 (muy marcado). sat < 1 apaga el color: úsalo cuando el fondo tiene muchos tonos."""
+    g = cv2.bitwise_not(f).astype(np.float32) / 255
+    l = g.max(2, keepdims=True)
+    c = np.clip(g * (1 / np.clip(l, .25, 1)) ** (.55 * k), 0, 1)          # luz hacia arriba sin perder el tono
+    m = c.mean(2, keepdims=True)
+    return (np.clip(m + (c - m) * (1 + .35 * k) * sat, 0, 1) * 255).astype(np.uint8)
+
+
 def _bg(R, b, i, W, H):
     """Fondo: '#hex' o dict {type: grad|radial|paper|vin|stripes|tex|video|grid, ...}."""
     if b is None:
@@ -257,6 +299,10 @@ def _bg(R, b, i, W, H):
         if b.get("zoom"):
             f = PE.zoom_blur(f, b["zoom"])
         return f
+    if t == "video" and (isinstance(b.get("s"), list) or "x" in b or "y" in b or "rz" in b or "contraste" in b or "flip" in b):
+        return _toma(R, b, i, W, H)
+    if t == "foto":
+        return _toma(R, b, i, W, H)
     if t == "video":
         src = R.source(b["src"]).frame(b.get("in", 0) + i / R.fps * b.get("speed", 1.0))
         sh, sw = src.shape[:2]; s = max(W / sw, H / sh) * b.get("s", 1.0)
@@ -291,6 +337,14 @@ def _sil(R, sp, i, W, H):
     g = src[..., 1] if src.ndim == 3 else src
     if sp.get("flip"):
         g = cv2.flip(g, 1)
+    if sp.get("fino"):                         # mate ya limpio (PNG con pelo): cámara propia, sin endurecer el borde
+        p = i / max(sp.get("dur", _AHORA["n"]) - 1.0, 1)
+        s = _val(sp.get("h", .8), p) * _S(W, H) / g.shape[0]
+        ax, ay = sp.get("ancla", [.5, 1.0])    # punto del mate que se queda quieto en (x, y_bottom)
+        M = cv2.getRotationMatrix2D((g.shape[1] * ax, g.shape[0] * ay), _val(sp.get("rz", 0), p) + sp.get("vaiven", .4) * math.sin(i * .17), s)
+        M[0, 2] += _val(sp.get("x", .5), p) * W - g.shape[1] * ax
+        M[1, 2] += _val(sp.get("y_bottom", 1.0), p) * H - g.shape[0] * ay
+        return cv2.warpAffine(g, M, (W, H), flags=cv2.INTER_AREA if s < .7 else cv2.INTER_LINEAR)
     hh = sp.get("h", .8) * _S(W, H); s = hh / g.shape[0]
     g = cv2.resize(g, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR)
     g = cv2.GaussianBlur(g, (0, 0), 2.2)
@@ -308,6 +362,18 @@ def _sil(R, sp, i, W, H):
 
 def _sil_draw(R, f, m, sp, i, W, H):
     fl = sp.get("fill", "#000000")
+    if isinstance(fl, list):                   # lista de rellenos que se relevan cada `cada` cuadros
+        fl = fl[min(i // sp.get("cada", 4), len(fl) - 1)]
+    ec = sp.get("eco")                         # copias que se alejan detrás: {"n": 4, "dx": .05, "s": .06, "fill": "#fff", "alpha": .8}
+    if ec:
+        for n in range(ec.get("n", 4), 0, -1):
+            k = 1 + ec.get("s", .05) * n
+            cx, cy = sp.get("x", .5) if not isinstance(sp.get("x"), list) else sp["x"][0], 1.0
+            Me = np.float32([[k, 0, cx * W * (1 - k) + ec.get("dx", .04) * n * W], [0, k, cy * H * (1 - k) + ec.get("dy", 0) * n * H]])
+            me = cv2.warpAffine(m, Me, (W, H))
+            if ec.get("linea"):
+                me = cv2.subtract(cv2.dilate(me, np.ones((3, 3), np.uint8)), cv2.erode(me, np.ones((3, 3), np.uint8)))
+            f = _over(f, _fill(R, ec.get("fill", "#ffffff"), i, W, H), cv2.convertScaleAbs(me, alpha=ec.get("alpha", .8) * (1 - (n - 1) / (ec.get("n", 4) + 1.0))))
     if sp.get("glow"):
         f = _glow(f, m, PE.hex2bgr(sp["glow"]), sp.get("glow_r", 40), sp.get("glow_k", 1.0))
     if isinstance(fl, dict) and fl.get("type") == "poster":      # cabeza de un color, camisa de otro (corte por altura)
@@ -367,9 +433,32 @@ def _fig(pose, hpx, rot=0.0):
     return _C[k]
 
 
+def _mate_fig(g, i, W, H):
+    """Mate propio girado y a tamaño: h (alto en fracción), rot, spin (grados por cuadro), flip, crece (por cuadro)."""
+    src = _AHORA["R"].source(g["mate"]).frame(0)
+    a = src[..., 1] if src.ndim == 3 else src
+    k = g.get("h", .3) * _S(W, H) / a.shape[0] * (1 + g.get("crece", 0) * i)
+    if g.get("flip"):
+        a = cv2.flip(a, 1)
+    a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_LINEAR)
+    ang = g.get("rot", 0) + g.get("spin", 0) * i
+    if ang:
+        h, w = a.shape
+        c, s_ = abs(math.cos(math.radians(ang))), abs(math.sin(math.radians(ang)))
+        W2, H2 = int(w * c + h * s_) + 2, int(w * s_ + h * c) + 2
+        M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, 1)
+        M[0, 2] += (W2 - w) / 2; M[1, 2] += (H2 - h) / 2
+        a = cv2.warpAffine(a, M, (W2, H2))
+    return a
+
+
 def _figs_mask(figs, i, W, H, smear=0):
     m = np.zeros((H, W), np.uint8)
     for n, g in enumerate(figs):
+        if g.get("mate"):                      # silueta propia (PNG blanco sobre negro) en lugar de la persona por código
+            fm = _mate_fig(g, i, W, H)
+            _paste(m, fm, (g["x"] + g.get("dx", 0) * i + .002 * math.sin(i * .21 + n)) * W, (g["y"] + g.get("dy", 0) * i + .004 * math.sin(i * .13 + n * 2)) * H)
+            continue
         fm = _fig(g.get("pose", "flota"), g.get("h", .2) * _S(W, H), g.get("rot", 0) + g.get("spin", 0) * i)
         x = g["x"] + g.get("dx", 0) * i + .002 * math.sin(i * .21 + n)
         y = g["y"] + g.get("dy", 0) * i + .004 * math.sin(i * .13 + n * 2)
@@ -384,6 +473,7 @@ def sx_figuras(R, s, i, k):
     """Personas por código. mode: 'glow' (luminosas sobre negro con luz cálida) | 'tinta' (negras sobre blanco con viñeta) |
     'blanca' (resplandor blanco sobre negro). figs: [{x,y,h,pose,rot,dx,dy,spin}]. smear: px de corrido. inv: [cuadros]."""
     W, H = R.W, R.H
+    _AHORA.update(R=R, n=s["dur"])
     mode = s.get("mode", "glow")
     m = _figs_mask(s.get("figs", []), i, W, H, s.get("smear", 0))
     if mode == "tinta":
@@ -541,6 +631,8 @@ def _word_mask(s, i, W, H):
     if fonts:
         name = fonts[min(i // s.get("font_hold", 2), len(fonts) - 1)]
     px = _fit_px(lines, name, W, H, s.get("fit", .74), s.get("maxh", .42), tr)
+    if s.get("pulso"):
+        px = int(px * np.interp(i, [q[0] for q in s["pulso"]], [q[1] for q in s["pulso"]]))
     lg = s.get("gap", .06) * px
     ms = [_tmask(l, name, px, tr) for l in lines]
     tot = sum(m.shape[0] for m in ms) + lg * (len(ms) - 1)
@@ -612,11 +704,16 @@ def _label(f, lb, i, W, H):
 def sx_palabra(R, s, i, k):
     """Cuadro compuesto por capas: bg → deco_back → [palabra si la silueta va delante] → silueta → [palabra] → deco → inv.
     text (str | lista de líneas), font | fonts+font_hold, fit, maxh, y, tracking, gap, slide, outline,
-    fg ('#hex' | fondo _bg para video/textura/degradado dentro de las letras), fg_diff (palabra por diferencia),
+    fg ('#hex' | fondo _bg para video/textura/degradado dentro de las letras), fg_neg (1–2.2: negativo reforzado del fondo) con neg_sat,
+    fg_diff (palabra por diferencia), pulso [[cuadro, escala], ...] (la palabra late), bg lista + bg_hold (fondos que se relevan),
     sil {matte, h, x, fill, glow, front (true = delante de la palabra)}, label {...}, deco_back [...], deco [...],
     inv [cuadros locales en negativo], inv_all."""
     W, H = R.W, R.H
-    f = _bg(R, s.get("bg"), i, W, H)
+    _AHORA.update(R=R, n=s["dur"])
+    fondo = s.get("bg")
+    if isinstance(fondo, list):                # fondos que se relevan cada `bg_hold` cuadros debajo de la misma palabra
+        fondo = fondo[min(i // s.get("bg_hold", 5), len(fondo) - 1)]
+    f = _bg(R, fondo, i, W, H)
     for d in s.get("deco_back", []):
         f = _deco(R, f, d, i, W, H)
     wm = _word_mask(s, i, W, H)
@@ -627,6 +724,8 @@ def sx_palabra(R, s, i, k):
             return f
         if s.get("fg_glow"):
             f = _glow(f, wm, PE.hex2bgr(s["fg_glow"]), 30, .8)
+        if s.get("fg_neg"):                    # letras = negativo del fondo, reforzado
+            return _over(f, _negativo(cv2.GaussianBlur(f, (0, 0), s.get("neg_blur", 1.2)), float(s["fg_neg"]), s.get("neg_sat", 1.0)), wm)
         if s.get("fg_diff"):
             return cv2.absdiff(f, cv2.merge([wm, wm, wm]))
         src = _fill(R, s.get("fg", "#ffffff"), i, W, H)
@@ -851,8 +950,10 @@ def sx_cuadricula(R, s, i, k):
 
 
 def sx_cono(R, s, i, k):
-    """Cono de luz crema sobre negro con una figura que baila y una palabra tecleada letra por letra; bokeh encima."""
+    """Cono de luz crema sobre negro con una figura (por código, o `mate` propio con `h`, `rot`, `spin`) y una palabra tecleada
+    letra por letra; bokeh encima."""
     W, H = R.W, R.H
+    _AHORA.update(R=R, n=s["dur"])
     f = np.full((H, W, 3), (6, 6, 6), np.uint8)
     cx = s.get("x", .52) * W
     S = _S(W, H); WS = W if _nat(W, H) else min(S * 16 / 9., W * 2.3)      # anchos del cono: en vertical se abre casi a todo el ancho
@@ -862,8 +963,11 @@ def sx_cono(R, s, i, k):
     f = _over(f, PE.hex2bgr(s.get("color", "#efe6c8")), cv2.GaussianBlur(m, (0, 0), 3))
     fm = np.zeros((H, W), np.uint8)
     pose = ["baila", "abre", "corre", "baila"][(i // 5) % 4]
-    _paste(fm, _fig(pose, S * .36, 6 * math.sin(i * .5)), cx + W * .004 * math.sin(i * .7), H * .76)
-    for dx in (-.035, .0, .04):                                   # hilos
+    if s.get("mate"):
+        _paste(fm, _mate_fig({"mate": s["mate"], "h": s.get("h", .4), "rot": s.get("rot", 0), "spin": s.get("spin", 0)}, i, W, H), cx, H * (.77 + .008 * math.sin(i * .12)))
+    else:
+        _paste(fm, _fig(pose, S * .36, 6 * math.sin(i * .5)), cx + W * .004 * math.sin(i * .7), H * .76)
+    for dx in () if s.get("mate") else (-.035, .0, .04):                                   # hilos
         cv2.line(f, (int(cx + dx * WS * .5), int(H * .3)), (int(cx + dx * WS), int(H * .6)), (120, 120, 110), 1, cv2.LINE_AA)
     hand = np.zeros((H, W), np.uint8); cv2.ellipse(hand, (int(cx), int(H * .25)), (int(WS * .06), int(S * .07)), 0, 0, 360, 255, -1)
     f = _over(f, (10, 10, 10), cv2.GaussianBlur(hand, (0, 0), 6))

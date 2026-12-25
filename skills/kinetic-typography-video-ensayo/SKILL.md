@@ -8,21 +8,23 @@ description: Úsala para editar por código un video-ensayo de noticias con tipo
 Estilo medido cuadro a cuadro en el reel de Instagram DgrNN8aPHGM (61.2 s, 1920×1080, 24 fps): un ensayo de noticias donde **cada frase de la voz se vuelve una composición tipográfica distinta**. Solo cubre lo visual (sin voz ni audio).
 Todo se hace con el motor `proedit` (EDL JSON → MP4) y el plugin `scripts/kit/fx/kt_tipografia_cinetica.py`.
 
-Material: nunca uses metraje de juegos, películas, marcas ni logotipos ajenos. Usa archivo de dominio público (ver la skill `public-domain-footage-sourcing`) y gráficos por código. Cifras de ejemplo: márcalas como ejemplo.
+El ejemplo, **«Dieciséis amaneceres»** (30 s), cuenta con datos de la NASA y la ESA por qué en la Estación Espacial amanece 16 veces al día. Todo su material es de la NASA, a color y de dominio público, y viene en el paquete.
+
+Material: nunca uses metraje de juegos, películas, marcas ni logotipos ajenos. Busca tomas **modernas, a color y de 1080p** (images.nasa.gov, NOAA, Wikimedia Commons) y gráficos por código: con archivo de los 50 este estilo se ve viejo. Toda cifra lleva su fuente en `CREDITS.md`.
 
 ## Antes de usarla: para que te salga igual
 
 Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
-1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Trae el material del ejemplo**: el paquete no incluye todos sus clips (la ficha de origen no trae una marca explícita de dominio público, así que no se redistribuyen). Corre `python3 scripts/kit/material.py scripts/examples/tipografia_cinetica`: los baja de archive.org y los corta igual que el original. Sirven para probar; para publicar usa tu propio material (ver `CREDITS.md`).
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe solo hace falta para recortar a **tu** persona en video (`hacer_matte.py`); la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
+2. **El material ya viene**: `scripts/examples/tipografia_cinetica/src` trae los 10 clips, las 16 fotos y los recortes. No hay que bajar nada.
 3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/tipografia_cinetica`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
 4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
 
 | Si pasa esto | Es por esto | Haz esto |
 |---|---|---|
-| «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
+| «Falta el archivo de material…» | El EDL nombra un clip que no está | Copia la carpeta `src` completa, o pon tu clip con ese nombre |
 | «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
 | `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
 | El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
@@ -55,19 +57,22 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 
 | Técnica | En el EDL | Claves principales |
 |---|---|---|
-| Palabra por golpe / fila de palabras | gfx `kt_fila` | `words:[{w,f,big,font,color,dim,caja}]`, `modo: cuartos｜justificado｜centro`, `y`, `size`, `gap`, `sombra` |
+| Palabra por golpe / fila de palabras | gfx `kt_fila` | `words:[{w,f,big,font,color,dim,caja}]`, `modo: cuartos｜justificado｜centro`, `y`, `size`, `gap`, `sombra`, `halo` (resplandor del cierre), `interlinea` (vertical) |
 | Cifra gigante | gfx `kt_cifra` | `parts:[{t,f,font,stretch}]`, `cap`, `ancho`, `arriba`, `abajo`, `zoom:[cuadro, escala, cuadros]` |
 | Palabras chicas bajo la cifra | gfx `kt_bajo` | `words:[{w,x,f}]`, `y`, `size` |
 | Frase de periódico resaltada | escena `kt_resalte` | `variantes:[{antes,clave,despues,linea2,font,papel}]`, `cada`, `caja_f`, `caja_vel`, `etiqueta` |
-| Texto detrás de la persona | escena `kt_detras` | `src`, `matte`, `fondo: bn｜trama｜color｜negro`, `textos:[{t,f,x,y,cap}]`, `borde`, `caja:[[cuadro,x0,y0,x1,y1]]`, `sujeto_f`, `sujeto_look` |
+| Texto detrás de la persona | escena `kt_detras` | `src`, `matte` (video o imagen), `fondo: bn｜trama｜color｜negro`, `textos:[{t,f,x,y,cap,halo}]`, `borde`, `caja:[[cuadro,x0,y0,x1,y1]]`, `sujeto_f`, `sujeto_look` |
+| **Tres planos con paralaje** | la misma, con otra toma al fondo | `fondo_src`, `fondo_in`, `cam_fondo` (su cámara), `cam_sujeto` (cámara solo del recorte: admite `s` menor que 1) |
+| **Cifra que sale del horizonte** | la misma, con el horizonte como `matte` | en el texto `sube:[fracción del alto, cuadros]`; `f` negativo para que el primer cuadro ya la muestre |
 | Video dentro de las letras | escena `kt_texto_video` | `t`, `src`, `font`, `ancho`, `alto`, `pixel`, opcional `matte` + `borde` |
 | Texto circular | escena `kt_circular` | `anillos:[{t,r,size,ang,font,color}]`, `vel`, `rx`, `ry`, `escala`, `blur` |
 | Titular en perspectiva (con palabra en caja) | escena `kt_titular` | `lineas` (texto o partes con `caja`), `kicker`, `pie`, `src`, `cam_k:[[cuadro,s,x,y,rz,ry,rx]]` |
 | Texto de terminal | gfx `kt_codigo` | `words:[{w,f,color}]`, `cursor:[ini,fin]`, `esquinas` |
 | Falla digital | post `kt_glitch` | `start`, `dur`, `fuerza`, `barras`, `bloques`, `inv:[cuadros]` |
-| Gráfica de línea | gfx `kt_grafica` | `pts`, `frames`, `caida`, `color`, `color2` |
-| Cuadrícula de iconos | gfx `kt_iconos` | `cols`, `rows`, `box`, `paso`, `dispersa`, `abre`, `fuera` |
-| Sprite con estela | gfx `kt_estela` | `xk`, `estela_f`, `dx`, `colores`, `modo`, `borde` |
+| Gráfica de línea | gfx `kt_grafica` | `pts`, `frames`, `caida`, `color`, `color2`, `tramos:[[punto, "#color"]]` para cambiar de color varias veces |
+| Cuadrícula de **fotos propias** o iconos | gfx `kt_iconos` | `srcs:[…]` (fotos o clips; sin esa clave, iconos dibujados), `cols`, `rows`, `box`, `paso`, `dispersa`, `abre`, `fuera` |
+| Sprite con estela | gfx `kt_estela` | `figura: robot｜sol`, `xk`, `estela_f`, `dx`, `colores`, `modo`, `borde` |
+| **Línea que se descifra** | gfx `kt_descifra` | `t` (con `\|` donde puede partirse en vertical), `frames`, `cola`, `cursor`, `size`, `sep` |
 | Paneles con HUD | escena `kt_paneles` | `paneles:[{src,in,f,bn,look,etq_izq,etq_der,ins}]` |
 | Barra de progreso | gfx `kt_barra` | `frames`, `w`, `h`, `color`, `color2` |
 | Logotipo que se arma | gfx `kt_logo` | `t`, `sub`, `cap`, `crece`, `datos` |
@@ -79,8 +84,8 @@ Detalle de cada técnica con sus tiempos: `references/escenas.md`. Mediciones y 
 ## Receta
 
 1. **Guion a golpes.** Parte la voz en frases de 3–4 palabras y anota el cuadro de cada palabra (24 fps). Marca qué frases llevan cifra, nombre, fecha o cita: esas reciben una composición grande; el resto va en fila.
-2. **Asigna una técnica por frase** y no repitas la misma dos veces seguidas. Orden que funciona: resalte de periódico → fila sobre negro → texto detrás de la persona → cifra gigante → iconos/gráfica → terminal/sprite → fila sobre metraje → paneles → circular → titular → video en letras.
-3. **Material.** Clips de dominio público de 3–8 s (640 px de ancho bastan dentro de paneles). Para el texto detrás necesitas una persona y su mate: `python3 hacer_matte.py src/persona.mp4 src/persona_matte.mp4 modelo.tflite` (MediaPipe selfie_segmenter).
+2. **Asigna una técnica por frase** y no repitas la misma dos veces seguidas. Orden que funciona (el del ejemplo): cifra que sale del horizonte → resalte de periódico → fila sobre negro → texto detrás de la persona → cifra gigante → cuadrícula de fotos y gráfica → terminal, sprites y línea descifrada → fila sobre metraje → fecha detrás de un objeto → siglas → paneles → circular → titular → fila en cajas → video en letras → cierre con halo.
+3. **Material.** Clips modernos de 3–5 s a 1080p. Para el texto detrás, tres caminos: persona en video (`python3 hacer_matte.py src/persona.mp4 src/persona_matte.mp4 modelo.tflite`), foto con contorno guía (GrabCut) u objeto sobre negro (basta la luz); los dos últimos están en `hacer_recortes.py`.
 4. **Escribe `build_edl.py`** copiando `scripts/examples/tipografia_cinetica/build_edl.py`: cada tramo es un plano con `"clean": true` (este estilo no lleva grano) y sus gráficos. Las cifras que cruzan cortes van en `gfx` de la raíz con `start` absoluto.
 5. **Prueba con stills** antes de renderizar: `python3 ../../kit/proedit.py edl.json --still 120 out.png`. Revisa uno por técnica.
 6. **Render**: `python3 ../../kit/proedit.py edl.json salida.mp4` (≈0.3–0.6 s por cuadro en 2 núcleos).
@@ -89,7 +94,10 @@ Detalle de cada técnica con sus tiempos: `references/escenas.md`. Mediciones y 
 
 - Negro del fondo `#07080b` plano; ningún plano con grano o viñeta salvo papel y azul noche.
 - Ninguna palabra chica sobre metraje claro sin `sombra` o sin oscurecer el plano con `look`.
-- La palabra gigante detrás de la persona se lee aunque la cabeza la tape: deja visibles la primera y la última letra.
+- La palabra gigante detrás de la persona se lee aunque la cabeza la tape: deja visibles la primera y la última letra, y que solo un borde quede oculto.
+- El primer cuadro sirve de miniatura: cifra y tema ya legibles (`f` negativo en el gancho).
+- Sobre metraje claro, palabras con `caja` negra en vez de sombra. En vertical, no pongas la cifra de color sobre un clip blanco: cambia ese clip.
+- `cam` en una escena la aplica el motor a **todo** el cuadro, letras incluidas: con `s` menor que 1 se ven espejos en las orillas. Para alejar solo a la persona usa `cam_sujeto`.
 - En la fila justificada, primera y última palabra tocan los márgenes 0.033 / 0.967.
 - La cifra no pasa de x 0.032–0.964 antes del empuje final.
 - Un solo negativo por plano, de 1 cuadro (4 como máximo).
@@ -100,7 +108,7 @@ Detalle de cada técnica con sus tiempos: `references/escenas.md`. Mediciones y 
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos en 9:16: en vertical la persona baja y las palabras se escalonan arriba, los paneles se apilan y las fotos pasan a celdas altas. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 El estilo se midió en 16:9 (1920×1080); el plugin rehace cada composición en vertical 9:16 (1080×1920).
 
@@ -108,7 +116,7 @@ El estilo se midió en 16:9 (1920×1080); el plugin rehace cada composición en 
 - **Tamaños**: en 16:9 `size` y `cap` son fracción del alto; en vertical se miden contra el **lado corto** (1080): mismos píxeles. Para celular sube las filas sueltas ×1.3 (0.062 → 0.08) y el logotipo ×1.4.
 - **`kt_fila`**: la fila que no cabe a lo ancho se reparte sola en renglones parejos (paso 1.28 × letra), centrados en `y` (hacia arriba si `y` > 0.7). **`kt_cifra`** se ajusta a `ancho` y sus palabras chicas se pegan a la cifra ya reducida. **`kt_bajo`**: da `x` nuevas; si se enciman la letra baja hasta 0.6. **`kt_codigo`** cabe en 0.88 del ancho.
 - **`kt_paneles`**: los paneles se **apilan** a todo el ancho (x 0.045–0.955, y 0.10–0.68; claves `y0_v`, `y1_v`) y el que entra sube desde abajo. La fila inferior va en `y` 0.745; la cifra, centrada en su panel (`x` 0.5).
-- **`kt_iconos`**: retícula 6×3 → 4×5 (`cols`, `rows`, `celda` 1.25 = alto/ancho de celda); ocupa 0.8 del ancho y al dispersarse llega igual de lejos. **`kt_grafica`**: comprime `y` a la franja central (0.2 + y × 0.42) y baja la palabra a `y` 0.69.
+- **`kt_iconos`**: misma retícula 4×4 con celda más alta (`celda` 1.28 = alto/ancho), o 6×3 → 4×5; ocupa 0.8 del ancho y al dispersarse llega igual de lejos. **`kt_grafica`**: comprime `y` a la franja central (0.2 + y × 0.42) y baja la palabra a `y` 0.69.
 - **`kt_detras`**: las palabras gigantes se reducen para caber desde su `x` hasta el 96 %; ponlas una arriba y otra debajo (y 0.27 y 0.42), no lado a lado, y rehaz las claves de `caja`.
 - **`kt_resalte`**: la palabra clave se ajusta al 84 % del ancho y la etiqueta pasa encima de ella. **`kt_texto_video`**: las letras llenan el ancho y se estiran a lo alto como mucho 2× (`estira_v`).
 - **`kt_titular`**: la tarjeta conserva su proporción y se ajusta por ancho; usa escalas 0.56 (lejos) a 1.0–1.1 (cerca) con `escala_v` 1, o deja las de 16:9 (el plugin las multiplica por 0.5). **`kt_circular`**: `escala` 1.7 → 1.2.
@@ -123,14 +131,21 @@ El estilo se midió en 16:9 (1920×1080); el plugin rehace cada composición en 
 - **Naranja `#ff7a1a`** solo en cifras, palabra resaltada, palabra entre corchetes e icono central; lo demás blanco `#f6f5f0` sobre negro `#07080b`.
 - **Título en pantalla solo en el gancho** (primeros 3 s: el resalte de periódico o la cifra). Después, solo filas y cifras.
 - **Sin zooms repetidos**: deja un solo empuje (el de la cifra o el del titular), no ambos seguidos.
-- **Cierre con CTA** (60 cuadros): monograma «AI · LAB SCHOOL» que se arma, barra naranja y fila «Comenta AGENTE y síguenos» (palabra clave en naranja). Cambia la palabra clave por la del video.
-- Texto en español de México; cifras reales con su fuente, o marcadas como ejemplo.
+- **Cierre con CTA** (60 cuadros): monograma «AI · LAB SCHOOL» que se arma, barra naranja y fila «Comenta ÓRBITA y síguenos» (palabra clave en naranja). Cambia la palabra clave por la del video.
+- Texto en español de México; cifras reales con su fuente. Montserrat Black es más ancha: las palabras gigantes detrás van con `cap` 0.19 y 0.43 en vez de 0.225 y 0.50.
 
 ## Archivos
 
 - `scripts/kit/proedit.py`, `scripts/kit/fonts/` (incluye `kt/` con Archivo e IBM Plex Mono y sus licencias OFL), `scripts/kit/fx/kt_tipografia_cinetica.py`, `scripts/kit/fx/_ejemplo.py`.
-- `scripts/examples/tipografia_cinetica/`: `build_edl.py`, `hacer_matte.py`, `CREDITS.md`, `src/` (dominio público).
+- `scripts/examples/tipografia_cinetica/`: `build_edl.py`, `hacer_recortes.py` (fotos recortadas), `hacer_matte.py` (persona en video), `CREDITS.md`, `src/` (NASA, dominio público).
 - `references/analisis.md`, `references/escenas.md`, `references/EDL.md`.
+
+## Qué cambió en esta versión
+
+- **Ejemplo nuevo** con material moderno a color; se fue el de archivo de los 50 (y con él, el clip que había que bajar aparte y las cifras inventadas).
+- **Piezas nuevas**: paralaje de tres planos y texto que sale del horizonte en `kt_detras`, `kt_descifra`, fotos propias en `kt_iconos`, sol de puntos en `kt_estela`, `tramos` en `kt_grafica`, `halo` en `kt_fila`.
+- **Corregido en vertical**: una fila con palabras de tamaños distintos podía salirse por la izquierda, y los datos del logotipo quedaban a distinta altura.
+- Los EDL hechos con la versión anterior siguen funcionando: todas las claves nuevas son opcionales.
 
 ## Piezas que embonan
 

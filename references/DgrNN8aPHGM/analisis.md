@@ -62,6 +62,10 @@ Inter Tight daría un ajuste algo más apretado que Inter con tracking negativo;
 
 ## Qué se reconstruyó
 
+> Esta sección y la de paridad describen la **primera** reconstrucción (archivo de los 50, mismos cuadros del reel). El ejemplo actual, «Dieciséis amaneceres»
+> (723 cuadros, 30.1 s, material moderno de la NASA a color), usa las mismas composiciones y medidas pero otros tiempos. Medido a 160 px de ancho en 723 cuadros:
+> cambio medio por cuadro 14.7 (reel: 19.5 en su primera mitad, 10.7 en la segunda), luz media 70 (64), saturación media 80 (72), saltos fuertes 91 (128 y 96).
+
 `examples/tipografia_cinetica/build_edl.py` → 556 cuadros (23.2 s) con 13 tramos que respetan los tiempos del original:
 ref 39–120, 121–179, 226–285, 286–365, 392–441, 680–699, 974–1045, 1164–1199, 1260–1281, 1282–1322, 1326–1343, 1344–1359.
 Texto propio en español sobre una noticia de IA; **cifras inventadas, solo de ejemplo**.

@@ -300,9 +300,18 @@ def _sprite(text, seed):
     return _cache[k]
 
 
-def field_items():
-    """Ítems del campo en coordenadas de mundo (X, Y, Z0). Z en unidades de distancia focal; la cámara avanza."""
+def field_items(textos=None):
+    """Ítems del campo en coordenadas de mundo (X, Y, Z0). Z en unidades de distancia focal; la cámara avanza.
+    textos: lista propia de fórmulas, cifras o palabras (sin ella, las del ejemplo medido)."""
     global _FIELD
+    if textos:
+        kc = ("campo", tuple(textos))
+        if kc not in _cache:
+            guardado, _FIELD = _FIELD, None
+            items, dust = field_items()
+            _cache[kc] = ([dict(it, t=textos[j % len(textos)]) for j, it in enumerate(items)], dust)
+            _FIELD = guardado
+        return _cache[kc]
     if _FIELD is None:
         rng = np.random.default_rng(7)
         items = []
@@ -324,11 +333,11 @@ ZF, VZ, ZMAX, ZNEAR = 2.6, 0.055, 10.0, 0.42   # foco, avance por cuadro, lejan�
 FOC = 980.0                                     # distancia focal en px
 
 
-def draw_field(f, g, W, H):
+def draw_field(f, g, W, H, textos=None, brillo=1.0):
     """Fórmulas y polvo en 3D que vienen hacia la cámara (avance VZ por cuadro, reaparecen al fondo).
     Escala = FOC/Z; desenfoque gaussiano ∝ |1/Z − 1/ZF| (profundidad de campo); brillo y opacidad por distancia:
     lejos #3A5A6A al 30 %, cerca cian #9CCFE0 con halo. Así se ven 2–3 capas con paralaje como en el original."""
-    items, dust = field_items()
+    items, dust = field_items(textos)
     cx, cy = W / 2, H / 2
     # polvo / bokeh
     zd = (dust[:, 2] - VZ * g - ZNEAR) % (ZMAX - ZNEAR) + ZNEAR
@@ -374,6 +383,8 @@ def draw_field(f, g, W, H):
         lay[ya:yb, xa:xb] += col * mm
     glow = cv2.GaussianBlur(cv2.resize(lay, (W // 4, H // 4)), (0, 0), 4)
     lay += cv2.resize(glow, (W, H)) * .8
+    if brillo != 1.0:
+        lay *= brillo
     np.add(f, lay, out=lay)
     f[:] = lay.clip(0, 255).astype(np.uint8)
 
@@ -442,11 +453,11 @@ def crt_content(g):
     return img
 
 
-def draw_card(f, M, s, g, rot_extra=None):
+def draw_card(f, M, s, g, rot_extra=None, content=None):
     """Compone la tarjeta (esquinas redondeadas ~6 px, sin borde) con halo blanco suave de 30–50 px alrededor,
     altas casi blancas (#F6F6F5) y separación R/B de 2–3 px."""
     H, W = f.shape[:2]
-    content = crt_content(g)
+    content = crt_content(g) if content is None else content
     card = cv2.warpAffine(content, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
     mask = cv2.warpAffine(np.full((CH, CW), 255, np.uint8), M, (W, H), flags=cv2.INTER_LINEAR)
     m = mask.astype(np.float32)[..., None] / 255
@@ -464,22 +475,22 @@ def draw_card(f, M, s, g, rot_extra=None):
 
 
 # ----------------------------------------------------------------------------- tipografía
-def title_layers(W, H):
+def title_layers(W, H, titulo=("El", "Teorema", "Imposible"), escala=1.0):
     """Título de 3 piezas alineado a la izquierda (borde x≈100/1916): pieza chica arriba ("El", altura de mayúscula
     ~45 px), palabra grande (altura de mayúscula ~104–110 px = 9.6 % H, línea base y≈662–684, interletrado −3 %),
     pieza chica abajo alineada al borde derecho de la grande y montada sobre ella. Blanco puro."""
-    k = ("title", W, H)
+    k = ("title", W, H, tuple(titulo), escala)
     if k in _cache:
         return _cache[k]
     sc = H / 1078
     vert = PE.fmt(W, H) != "h"
     if vert:                                    # vertical: mismo bloque 1.25x, bajo la tarjeta y dentro del área segura
         sc = W / 1078 * 1.25
-    big_f = _font("title", int(152 * sc))
-    sm_f = _font("small", int(62 * sc))
-    big, basc = _text_mask("Teorema", big_f, -0.035, pad=12)
-    t1, a1 = _text_mask("El", sm_f, -0.02, pad=8)
-    t3, a3 = _text_mask("Imposible", sm_f, -0.02, pad=8)
+    big_f = _font("title", int(152 * sc * escala))
+    sm_f = _font("small", int(62 * sc * (1 + (escala - 1) * .6)))
+    big, basc = _text_mask(titulo[1], big_f, -0.035, pad=12)
+    t1, a1 = _text_mask(titulo[0], sm_f, -0.02, pad=8)
+    t3, a3 = _text_mask(titulo[2], sm_f, -0.02, pad=8)
     x_big = 92 * sc
     base_big = 680 * sc
     if vert:
@@ -618,6 +629,8 @@ def ap_tarjeta(R, s, i, k):
     """Escena 1 (0.000–1.958 s, 48 f). Tarjeta CRT con retrato que crece 383→1264 px de ancho (tabla _CARD_W)
     sobre el campo 3D de fórmulas; título f2/f4/f14 → fuera en f36; subtítulo apilado f36/f44; glitch de cara."""
     W, H = R.W, R.H
+    if s.get("src"):
+        return _tarjeta_propia(R, s, i)
     g = s["_start"] + i
     f = dark_bg(W, H, g).clip(0, 255).astype(np.uint8)
     draw_field(f, g, W, H)
@@ -654,6 +667,8 @@ def ap_zambullida(R, s, i, k):
     ampliación pasa de 2.5x y zoom infinito en bucle (factor 3.2) desde f61. Partículas teal-amarillas desde f60.
     Contador en perspectiva desde f58 (2.42 s). Subtítulo apilado visible hasta f52."""
     W, H = R.W, R.H
+    if s.get("src"):
+        return _zambullida_propia(R, s, i)
     g = s["_start"] + i
     j = i
     M47, s47 = card_M(47, W, H)
@@ -858,5 +873,152 @@ def ap_reticula(R, s, i, k):
     return f
 
 
+# ----------------------------------------------------------------------------- las mismas escenas con TU material
+def _contenido(R, s, i):
+    """Tu clip o foto recortado a la tarjeta 3:2 (2400x1600), con luz de pantalla. "foco" [x, y] centra el recorte."""
+    im = R.source(s["src"]).frame(s.get("in", 0) + i / R.fps * s.get("speed", 1.0))
+    h, w = im.shape[:2]
+    z = s.get("zoom", 1.0)
+    cw = min(w, h * CW / CH) / z
+    ch = cw * CH / CW
+    fx, fy = s.get("foco", [.5, .5])
+    x0, y0 = float(np.clip(fx * w - cw / 2, 0, w - cw)), float(np.clip(fy * h - ch / 2, 0, h - ch))
+    k = CW / cw
+    im = cv2.warpAffine(im, np.float32([[k, 0, -x0 * k], [0, k, -y0 * k]]), (CW, CH), flags=cv2.INTER_LINEAR)
+    return PE.grade(im, s.get("dentro", "none")) if s.get("dentro") else im
+
+
+def _fondo_campo(R, s, g, W, H):
+    f = dark_bg(W, H, g).clip(0, 255).astype(np.uint8)
+    if s.get("detras"):                          # tu imagen, desenfocada y oscura, detrás del campo de fórmulas
+        kc = ("detras", s["detras"], W, H)
+        if kc not in _cache:
+            d = R.source(s["detras"]).frame(0)
+            q = PE.quad(d.shape[1], d.shape[0], W, H, 1.15)
+            d = cv2.GaussianBlur(cv2.resize(PE.warp(d, q, W, H), (W // 4, H // 4)), (0, 0), 7)
+            _cache[kc] = cv2.convertScaleAbs(cv2.resize(d, (W, H), interpolation=cv2.INTER_CUBIC), alpha=s.get("detras_luz", .42))
+        z = 1 + .0016 * g
+        f = cv2.add(f, cv2.warpAffine(_cache[kc], np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H)))
+    draw_field(f, g, W, H, s.get("campo"), s.get("campo_luz", 1.0))
+    return f
+
+
+def _tarjeta_propia(R, s, i):
+    """ap_tarjeta con "src": misma curva de ancho, campo y título; el contenido es tu clip.
+    "desde": cuadro de la curva en que arranca (12 = la tarjeta ya se lee en el primer cuadro)."""
+    W, H = R.W, R.H
+    g = min(i + s.get("desde", 0), 47)
+    f = _fondo_campo(R, s, i + s.get("desde", 0), W, H)
+    M, sc = card_M(g, W, H)
+    M[0, 2] += s.get("corre", 0) * W              # tarjeta más a la derecha, para que el título no caiga sobre lo claro
+    draw_card(f, M, sc, g, content=_contenido(R, s, i))
+    f = _cap(f, s.get("tope", .94))
+    if s.get("titulo") and i < s.get("titulo_hasta", s["dur"]):
+        ent = s.get("titulo_en", [0, 0, 8])
+        for n, (rgba, x, y, _) in enumerate(sorted(title_layers(W, H, s["titulo"], s.get("titulo_escala", 1.0)), key=lambda c: c[3])):
+            if i >= ent[[1, 0, 2][n] if ent[0] == ent[1] else n]:
+                _over(f, rgba, x, y)
+    return f
+
+
+def _zambullida_propia(R, s, i):
+    """ap_zambullida con "src": sigue donde quedó ap_tarjeta (usa el mismo src/foco y un "in" que continúe) y cae hacia
+    "punto" [x, y] de la tarjeta con la escala y el giro medidos; el clip se vuelve a mostrar en bucle x2.2 para que
+    nunca se vea pixelado. Encima salen partículas; el contador va aparte (gfx contador_relieve)."""
+    W, H = R.W, R.H
+    j = i
+    M47, s47 = card_M(47, W, H)
+    M47[0, 2] += s.get("corre", 0) * W
+    pt = np.float32(s.get("punto", [.5, .5])) * [CW, CH]
+    e47 = M47[:, :2] @ pt + M47[:, 2]
+    cum = _cum_scale(j)
+    sc = s47 * cum
+    u = 1 - (1 - min(1.0, (j + 1) / 8.0)) ** 3
+    es = (np.float32([W / 2, H / 2]) + 1.14 * (e47 - np.float32([W / 2, H / 2]))) * (1 - u) + np.float32([W * .5, H * .48]) * u
+    th = math.radians(_ang(j) * s.get("giro", 1.0))
+    Rm = np.float32([[math.cos(th), math.sin(th)], [-math.sin(th), math.cos(th)]])
+
+    def M_for(scale):
+        A = Rm * scale
+        return np.hstack([A, (es - A @ pt)[:, None]]).astype(np.float32)
+
+    con = _contenido(R, s, i)
+    if sc * CW < 2.6 * W and sc * CH < 2.6 * H:
+        f = _fondo_campo(R, s, 47 + i, W, H)
+        draw_card(f, M_for(sc), sc, 0, content=con)
+    else:
+        F = 2.2
+        base = 1.02 * max(W / CW, H / CH) * 1.5
+        fr = math.log(max(sc / base, 1.0)) / math.log(F)
+        fr -= math.floor(fr)
+        a = cv2.warpAffine(con, M_for(base * F ** fr), (W, H), borderMode=cv2.BORDER_REFLECT_101)
+        b = cv2.warpAffine(con, M_for(base * F ** (fr + 1)), (W, H), borderMode=cv2.BORDER_REFLECT_101)
+        f = cv2.addWeighted(a, fr, b, 1 - fr, 6)
+    ratio = _cum_scale(j) / _cum_scale(j - 1) if j > 0 else 1.0
+    f = PE.zoom_blur(f, min((ratio - 1) * .45, .2), n=9, cx=es[0] / W, cy=es[1] / H)
+    w_deg = (min(max(j - 1, 0), 8) + max(j - 9, 0) * .4) * abs(s.get("giro", 1.0))
+    if w_deg > 1:
+        f = PE.rot_blur(f, -w_deg * .45, n=8)
+    if j >= 5:                                    # vetas radiales de luz y túnel oscuro: la caída se siente, no solo se desenfoca
+        kv = ("vetas", W, H)
+        if kv not in _cache:
+            yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32)
+            dx, dy = xx - W / 8, yy - H * .48 / 4
+            r = np.sqrt(dx * dx + dy * dy) / (min(W, H) / 8) + 1e-3
+            n = np.random.default_rng(2).random((1, 720)).astype(np.float32)
+            n = cv2.GaussianBlur(np.concatenate([n, n], 1), (0, 0), 1.6)[:, 360:1080]
+            n = np.clip((n - n.mean()) * 5 + .5, 0, 1)
+            v = cv2.remap(n, ((np.arctan2(dy, dx) / (2 * np.pi) + .5) * 719).astype(np.float32), np.zeros_like(r), cv2.INTER_LINEAR)
+            _cache[kv] = (v, r)
+        v, r = _cache[kv]
+        q = min((j - 4) / 8, 1)
+        luz = (.55 + .75 * v) * (1 - .55 * np.clip((r - .5) / 1.5, 0, 1)) + 1.1 * np.exp(-(r / .38) ** 2)
+        m = cv2.resize(1 + (luz - 1) * q, (W, H), interpolation=cv2.INTER_LINEAR)
+        f = np.clip(f * m[..., None] + (np.exp(-(cv2.resize(r, (W, H)) / .42) ** 2) * 46 * q)[..., None] * np.float32([.75, .9, 1]), 0, 255).astype(np.uint8)
+    if j >= 6:
+        rng = np.random.default_rng(5)
+        lay = np.zeros_like(f)
+        cols = [PE.hex2bgr(c) for c in s.get("chispas", ["#78c8aa", "#eb963c"])]
+        for p in range(260):
+            a0, born, r0 = rng.uniform(0, 2 * math.pi), rng.uniform(5, 23), rng.uniform(30, 300)
+            if j < born:
+                continue
+            r0 *= 1.35 ** (j - born)
+            c_, s_ = math.cos(a0), math.sin(a0)
+            cv2.line(lay, (int(es[0] + r0 * c_), int(es[1] + r0 * s_)), (int(es[0] + r0 * 1.05 * c_), int(es[1] + r0 * 1.05 * s_)),
+                     cols[p % len(cols)], 2, cv2.LINE_AA)
+        f = cv2.add(f, lay)
+    return _cap(f, s.get("tope", .94))
+
+
+def contador_relieve(frame, g, lf, W, H, seed, R):
+    """GFX global: contador gigante en relieve que cruza cortes. de, a, cuadros (lo que tarda en llegar), sufijo, sufijo_en,
+    persp: N = los primeros N cuadros va girado con la zambullida y se endereza. alto: fracción del lado corto."""
+    n = max(g.get("cuadros", 20), 1)
+    q = PE.clamp(lf / n)
+    v = g.get("de", 0) + (g["a"] - g.get("de", 0)) * (q if g.get("lineal") else 1 - (1 - q) ** 2)
+    txt = g.get("formato", "{:.0f}").format(v)
+    U = PE.corto(W, H)
+    rgba, asc = emboss_number(txt, int(g.get("alto", .3) * U))
+    if rgba.shape[1] > W * .98:
+        rgba = PE.fit_w(rgba, W * .98)
+    cx, cy = g.get("x", .47 if PE.fmt(W, H) == "h" else .44) * W, g.get("y", .48) * H
+    hh, ww = rgba.shape[:2]
+    pn = g.get("persp", 0)
+    if lf < pn:
+        z = 1 - lf / pn
+        q_ = PE.quad(ww, hh, W, H, .92 + .08 * (1 - z), (cx - W / 2) / W, (cy - H / 2) / H, -16 * z, 12 * z, -18 * z, "contain", box=(ww, hh))
+        M = cv2.getPerspectiveTransform(np.float32([[0, 0], [ww, 0], [ww, hh], [0, hh]]), q_)
+        _over(frame, cv2.warpPerspective(rgba, M, (W, H), flags=cv2.INTER_LINEAR), 0, 0)
+    else:
+        _over(frame, rgba, cx - ww / 2, cy - hh / 2)
+    if g.get("sufijo") and lf >= g.get("sufijo_en", n):
+        m, a_ = _text_mask(g["sufijo"], _font("title", int(.062 * U * (1 if PE.fmt(W, H) == "h" else 1.1))), -0.02, pad=6)
+        x = min(cx + ww / 2 - 34, W * .95 - m.shape[1])
+        som = cv2.GaussianBlur(cv2.copyMakeBorder(m, 14, 14, 14, 14, cv2.BORDER_CONSTANT), (0, 0), 7)
+        _over(frame, _rgba(np.clip(som * 1.1, 0, 1), (6, 4, 2)), x - 14, cy - a_ * .6 - 14)
+        _over(frame, _rgba(m, (250, 245, 236)), x, cy - a_ * .6)
+
+
 SHOTS = {"ap_tarjeta": ap_tarjeta, "ap_zambullida": ap_zambullida, "ap_reticula": ap_reticula}
-GFX, TRANS, POST = {}, {}, {}
+GFX, TRANS, POST = {"contador_relieve": contador_relieve}, {}, {}

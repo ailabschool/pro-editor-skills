@@ -69,3 +69,13 @@ Todos los planos llevan `"look": "none", "finish": LIMPIO, "clean": true` (acaba
 Laptop que se abre con la foto dentro (2.2–4.4 s), ojos macro, juego y BASIC antiguos a pantalla, pasillo en ventana 4:3,
 planos nocturnos con rótulo pequeño centrado, multitudes y edificios: son planos de material con corte seco y, a lo más, un
 rótulo pequeño (em 0.06) que se hace con `bt_bloque` o con `title` del motor.
+
+## 13. Recortes que entran uno por palabra (`bt_recorte`) — variante propia
+- **Se ve:** plano técnico azul a pantalla; cuatro palabras enormes a la izquierda y cuatro recortes de una misma foto; cada palabra
+  trae el suyo, que sube 0.10 del alto en 5 cuadros. No está en el reel: junta su plano azul (ficha 1) con su texto detrás del sujeto (ficha 4).
+- **Números del ejemplo:** palabras y recortes en los cuadros 4, 13, 22 y 31; em 0.27 en 16:9 y 0.228 en 9:16; `vela` 0.62 baja el contraste del plano.
+- **EDL:** `{"scene":"bt_recorte","src":"src/partes.jpg","mates":[{"mate":"src/partes_1.png","f":4}, …],"foto_caja":[0.28,0.105,0.70],"lineas":[{"f":4,"texto":"cada","x":0.045,"y":0.245}, …]}`
+- **Cuidado:** corta la foto donde termina el mate limpio (aquí, a la rodilla); deja un respiro entre la palabra más larga y el primer recorte.
+
+## 14. Foto en azul dentro de las tiras (`bt_palabra_gigante` con `foto`) — variante propia
+- La misma tira que salta, pero deja ver a la protagonista en dos tintas (#0d37f6 y blanco). `"plano": true` en un estado regresa al plano por código.

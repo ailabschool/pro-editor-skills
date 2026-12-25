@@ -1788,7 +1788,7 @@
      "edl": "../biografia_texto/edl.json",
      "skill": "montaje-biografia-texto-grande",
      "de": 0,
-     "a": 96
+     "a": 124
     },
     {
      "pieza": "dato",
@@ -1833,8 +1833,8 @@
     {
      "edl": "../biografia_texto/edl.json",
      "skill": "montaje-biografia-texto-grande",
-     "de": 300,
-     "a": 420
+     "de": 298,
+     "a": 408
     },
     {
      "pieza": "cierre",
@@ -1854,7 +1854,7 @@
      "edl": "../tipografia_cinetica/edl.json",
      "skill": "kinetic-typography-video-ensayo",
      "de": 0,
-     "a": 110
+     "a": 89
     },
     {
      "pieza": "dato",
@@ -2076,7 +2076,7 @@
      "edl": "../archivo_tipografico/edl.json",
      "skill": "montaje-documental-archivo-tipografico",
      "de": 0,
-     "a": 150
+     "a": 143
     },
     {
      "pieza": "linea",

@@ -5,9 +5,9 @@ description: Úsala para poner por código texto cinematográfico tipo neón sob
 
 # Texto cinematográfico (neón) por código
 
-Reproduce la tipografía del reel de referencia DgNl2dyTFm7 con el motor `proedit` (EDL JSON → MP4) y el plugin `ct_`. Solo es la capa de TEXTO: el fondo es cualquier montaje (material propio, dominio público o `ct_fondo`). Nunca uses la película, los personajes ni los textos del reel original.
+Reproduce la tipografía del reel de referencia DgNl2dyTFm7 con el motor `proedit` (EDL JSON → MP4) y el plugin `ct_`. La capa de TEXTO está medida; el fondo lo pones tú, y **de él depende la mitad del resultado** (ver «El fondo: imagen con profundidad»). Nunca uses la película, los personajes ni los textos del reel original.
 
-Archivos: `scripts/kit/proedit.py` (motor), `scripts/kit/fx/ct_texto_cinematografico.py` (plugin), `scripts/kit/fonts/ct/` (Barlow Condensed, Barlow Semi Condensed, Fraunces; OFL), `scripts/examples/cinematographic_text/` (ejemplo de 15 s), `references/analisis.md` (medidas y paridad), `references/escenas.md` (ficha por técnica), `references/EDL.md` (referencia del motor).
+Archivos: `scripts/kit/proedit.py` (motor), `scripts/kit/fx/ct_texto_cinematografico.py` (plugin), `scripts/kit/fonts/ct/` (Barlow Condensed, Barlow Semi Condensed, Fraunces; OFL), `scripts/examples/cinematographic_text/` (ejemplo de 18 s: «La mayor migración animal»), `references/analisis.md` (medidas y paridad), `references/escenas.md` (ficha por técnica), `references/EDL.md` (referencia del motor).
 
 ## Antes de usarla: para que te salga igual
 
@@ -41,6 +41,29 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 6. **Resplandor**: mezcla normal (no aditiva) hacia el color, alfa `0.42·e^(−d/14 px)` desde el borde de la letra (se apaga a ~60 px); debajo, sombra negra suave de 10–18 %. Núcleo plano, sin contorno. Sin oscurecer el resto del cuadro.
 7. 5 cuadros sin texto antes de un remate (respiro) y nunca dos piezas del gancho a la vez (el sub pequeño sí puede entrar 4 cuadros antes de que salga la última frase).
 
+## El fondo: imagen con profundidad
+
+En la referencia cada plano es una ilustración con un sujeto, un color y luz propia. Un tinte plano de un solo color debajo de este texto se ve pobre, aunque la letra esté perfecta. Lo que se pide a cada plano:
+
+1. **Un sujeto grande y claro**, cortado por la orilla si hace falta. En 9:16, entre medio cuadro y cuadro completo.
+2. **Color de la toma, no pintado encima.** Los mapas del ejemplo (`PROF`, `VERDE`, `ROSA`, `BRASA`) van con `mix` de 0.16 a 0.62: hunden sombras y empujan un tono. Con `mix` 1 vuelves al tinte plano.
+3. **Vecinos que contrastan**: rojo → azul → verde → violeta. Nunca dos planos seguidos del mismo color.
+4. **Sombra detrás del texto.** El amarillo y el blanco van a la mitad del cuadro: encuadra para que ahí quede la parte media u oscura. Si hay un sol o una luz fuerte, mándala arriba o a un lado.
+5. **Una foto también sirve** si se mueve con `foto_viva` (cámara 2.5D, `kit/fx/fv_foto_viva.py`): en el ejemplo lo son la aurora, el atardecer, la costa de noche y el amanecer.
+
+El ayudante `enc(cx, cy, s0, s1, v=(cx, cy, s0, s1))` de `build_edl.py` encuadra por formato: dices qué punto de la toma va al centro (fracción 0–1) y con qué escala; `v` es el encuadre vertical, elegido aparte. No deja que la toma se salga del cuadro.
+
+| Plano del ejemplo | Cuadros (9:16 y 16:9) | Qué lleva |
+|---|---|---|
+| ESTA / ES | 0–19 | medusa roja que llena el cuadro; corte al calamar |
+| la *mayor* MIGRACIÓN ANIMAL del *planeta entero* | 20–86 | 3 planos de 12–18 cuadros y luego 7 de 3 cuadros bajo el bloque quieto |
+| CADA NOCHE | 87–102 | aurora desde la Estación Espacial, foto viva |
+| frases | 103–174 | calamar que sube, atardecer, cardumen, medusa |
+| Y SI NO LA VISTE | 175–199 | un plano y alternancia de 2 cuadros |
+| es porque *pasa* / *mientras* tú *duermes* | 200–247 | medusa rosa y costa de noche |
+| cortinilla de serie | 248–311 | casete (`pc_objeto3d`) entre dos fugas de luz rosa (`tg_fuga`) |
+| subtítulo pequeño | 312–431 | un plano por frase y fundido a negro |
+
 ## Técnicas → EDL
 
 Un solo gráfico global: `{"type":"ct_texto","start":0,"dur":N,"piezas":[...],"over_finish":true}`. Los cuadros de cada palabra son relativos a `start`.
@@ -59,9 +82,9 @@ Opciones de `ct_texto`: `estilos` (sobrescribe por estilo: `fuente`, `acento`, `
 
 1. Parte del guion (o de la voz ya alineada: cuadro = segundo × 24). Divide: gancho → golpes + un bloque + 1–3 frases; resto → subs de 3–5 palabras.
 2. Asigna a cada palabra su cuadro. Sin voz, usa los del original: golpes 2–14 c, bloque 4–14 c entre palabras, frase 2–9 c.
-3. Copia `scripts/examples/cinematographic_text/build_edl.py`, cambia `PIEZAS`, `SUBS` y `SHOTS` (haz que cada pieza empiece en un corte del fondo).
+3. Copia `scripts/examples/cinematographic_text/build_edl.py`, cambia `PIEZAS`, `SUBS` y la lista de `planos()` (haz que cada pieza empiece en un corte del fondo).
 4. `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 80 still.png`; revisa 1 still por pieza y luego `python3 ../../kit/proedit.py edl.json out.mp4` una sola vez (≈7 cuadros/s).
-5. El fondo debe ser oscuro o saturado bajo el texto; sobre fondos claros el amarillo sigue leyendo por la sombra, el blanco no.
+5. El fondo debe ser oscuro o saturado bajo el texto. Sobre blanco puro (un sol, un cielo quemado) no lee ni el amarillo: mueve el encuadre.
 
 ## Pieza completa: episodio de serie (2 min y más)
 
@@ -86,6 +109,7 @@ Entre tramos, una sola transición: `tg_fuga` de 10–12 cuadros (`transiciones-
 - Renglones de 2–4 palabras; nada pasa de 0.67 del ancho; bloque dentro de 0.39–0.61 H.
 - Acentos en cursiva solo en palabras con carga, máximo 2 por renglón.
 - El resplandor no tapa caras ni se corta en el borde de la caja (si la pieza es muy ancha, baja `alto`).
+- Mira la hoja sin leer el texto: ¿cada plano se entiende solo y tiene un color distinto al anterior?
 - Ortografía con acentos y signos de apertura (¿ ¡). Zona segura de reels: nada importante debajo de y 0.80.
 
 ## Versión AI Lab School
@@ -93,22 +117,38 @@ Entre tramos, una sola transición: `tg_fuga` de 10–12 cuadros (`transiciones-
 `python3 build_edl.py --ailab` genera `edl_ailab.json` con `estilos` de marca:
 - Golpes y palabras grandes en **Montserrat Black**; golpes naranja `#ff7a1a` con resplandor naranja, palabras grandes blancas con resplandor cálido.
 - Renglones chicos en Montserrat SemiBold blanco; acentos en **serif cursiva** (Fraunces Italic) naranja `#ff7a1a`.
-- Fondo negro o material oscuro; blanco para el texto corrido.
+- Fondo negro o material oscuro; blanco para el texto corrido. El naranja no lee sobre rojo: la versión de marca del ejemplo cambia el primer plano por uno azul (`planos(ailab=True)`).
 - **Título solo en el gancho** (golpes + bloque); después solo el sub pequeño blanco con sombra. Sin zooms repetidos en el fondo (`cam.s` casi fijo).
-- Cierre: último sub con el CTA de comentar y seguir (p. ej. «Comenta AGENTE y síguenos»).
+- Cierre: último sub con el CTA de comentar y seguir (en el ejemplo, «Comenta MAR y síguenos»).
 
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 - Nativo 9:16 (`"w": 1080, "h": 1920`): `python3 build_edl.py [--ailab]` → `edl.json` / `edl_ailab.json`, tal como se midió.
 - Horizontal 16:9: `python3 build_edl.py --formato 16:9 [--ailab]` → `edl_169.json` / `edl_ailab_169.json` (`"w": 1920, "h": 1080`). En un EDL propio basta cambiar `w`/`h` (o `"formato": "16:9"`); las piezas no se tocan.
 - Todas las alturas de `ESTILOS`, los huecos, el resplandor y la sombra se miden contra un alto de referencia: en vertical es el alto del cuadro; en 16:9 y 1:1 es lado corto × 16/9. Así la letra mide lo mismo respecto al lado corto: golpe 130 px de mayúscula, grande 117 px, serif 56 px, sub 35 px, tanto en 1080×1920 como en 1920×1080.
 - Composición: golpes, bloque y frase siguen centrados (y ≈ 0.50). El subtítulo pequeño va a y = 0.681 en 9:16 (libra el pie de Reels), a 0.855 en 16:9 y a 0.79 en 1:1. Se cambia con `"centros": {"sub": 0.8}` en el gráfico o `"y"` en la pieza.
 - Si la línea más ancha de una pieza no cabe (94 % del ancho en 9:16, área segura en los demás), la pieza entera se reduce sola; aun así parte las frases en renglones de 2–4 palabras en vertical.
-- El fondo `ct_fondo` y los planos de material se adaptan solos (recorte `cover`). Verifica con `--still` un golpe, el bloque completo, la frase más larga y un subtítulo en cada formato.
+- El fondo `ct_fondo` y los planos de material se adaptan solos (recorte `cover`). Como cada plano tiene su encuadre por formato, revisa la hoja de los dos. Verifica con `--still` un golpe, el bloque completo, la frase más larga y un subtítulo en cada formato.
+
+## Errores comunes
+
+| Se ve así | Es por esto | Corrígelo así |
+|---|---|---|
+| Un color plano con letras encima | Toma sin sujeto o look con `mix` 1 | Cambia la toma; baja `mix` a 0.2–0.6 |
+| El texto desaparece un momento | Una luz fuerte pasa por la mitad del cuadro | Cambia `cy` (o `y` en `foto_viva`) para mandarla arriba |
+| En vertical el sujeto queda mocho | Se usó el encuadre horizontal | Da `v=(cx, cy, s0, s1)` propio |
+| El subtítulo tapa el título del casete | La cortinilla ya trae su título | `"y"` en esa pieza (0.745 en 9:16) o quita el subtítulo |
+
+## Qué cambió (25 dic 2026)
+
+- Ejemplo nuevo con material moderno del mar profundo (NOAA) y de la noche vista desde la Estación Espacial (NASA). Antes, archivo de los 50 pintado de un solo color.
+- Encuadre propio por formato (`enc`), cortinilla de serie y fuga de luz de la referencia, y el primer cuadro ya trae texto e imagen.
+- Medido contra los primeros 25 s del reel: movimiento por cuadro 8.6 (reel 7.7), luz media 52 (63), saturación 204 (139): va más saturado a propósito.
+- **Lo que sigue por debajo del reel**: allá hay personajes con gesto en casi todos los planos; aquí son animales y paisajes, sin rostro humano. En vertical, varias tomas parten de video de 720p y se ven suaves de cerca.
 
 ## Piezas que embonan
 

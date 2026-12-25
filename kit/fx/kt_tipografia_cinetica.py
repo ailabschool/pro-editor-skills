@@ -13,10 +13,12 @@ GFX (se dibujan sobre cualquier plano):
   kt_barra     barra de progreso con degradado y brillo
   kt_logo      logotipo genérico que se arma (punto -> giro y escala) con datos a los lados
   kt_bajo      palabras chicas alineadas bajo una cifra (una por glifo)
+  kt_descifra  línea espaciada que se descifra de izquierda a derecha con cursor de bloque
 ESCENAS (plano completo, "scene"):
   kt_negro     fondo liso (negro #07080b por defecto) para colgar gráficos
   kt_resalte   frase de periódico desenfocada con una palabra resaltada en caja (alterna papel blanco / negro)
-  kt_detras    texto enorme detrás de la persona (mate) + contorno pixelado + caja de imagen con marcas
+  kt_detras    texto enorme detrás de la persona (mate) + contorno pixelado + caja de imagen con marcas; con "fondo_src"
+               el fondo es otra toma con su propia cámara (paralaje) y con "sube" el texto sale por detrás (de un horizonte)
   kt_texto_video  palabra gigante con el video dentro de las letras sobre negro
   kt_circular  anillos de texto que giran alrededor de un punto, inclinados y con desenfoque
   kt_paneles   paneles de video con esquinas redondas que entran deslizándose, etiquetas HUD
@@ -177,7 +179,23 @@ def kt_fila(frame, g, lf, W, H, seed=0, R=None):
             sh = cv2.GaussianBlur(im, (0, 0), sH * .12)
             sh[..., :3] = 0
             PE.blit(frame, sh, c, y + sH * .03, al * g["sombra"])
+        if g.get("halo"):                # resplandor blanco suave (cierre): 0.3–1
+            _halo(frame, im, c, y, sH * g.get("halo_r", .42), al * g["halo"])
         PE.blit(frame, im2, c, y, al)
+
+def _halo(frame, im, cx, cy, radio, fuerza):
+    """Suma el resplandor de un texto BGRA (a 1/4 de tamaño, para que no cueste)."""
+    H, W = frame.shape[:2]
+    m = int(radio * 3)
+    a = cv2.copyMakeBorder(im, m, m, m, m, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
+    q = cv2.resize(a, (max(a.shape[1] // 4, 1), max(a.shape[0] // 4, 1)), interpolation=cv2.INTER_AREA).astype(np.float32)
+    lz = q[..., :3] * (q[..., 3:] / 255.)
+    lz = cv2.GaussianBlur(lz, (0, 0), radio / 4) * 1.5 + cv2.GaussianBlur(lz, (0, 0), radio / 14) * .5
+    lz = cv2.resize(np.clip(lz * fuerza, 0, 255).astype(np.uint8), (a.shape[1], a.shape[0]))
+    x0, y0 = int(cx - a.shape[1] / 2), int(cy - a.shape[0] / 2)
+    xa, ya, xb, yb = max(x0, 0), max(y0, 0), min(x0 + a.shape[1], W), min(y0 + a.shape[0], H)
+    if xb > xa and yb > ya:
+        frame[ya:yb, xa:xb] = cv2.add(frame[ya:yb, xa:xb], lz[ya - y0:yb - y0, xa - x0:xb - x0])
 
 def _fila_v(g, ws, modo, m, px, W, H):
     """Reparto de una fila fuera de 16:9 -> (centros x, centros y). Mismo modo dentro de cada renglón; los renglones se
@@ -196,9 +214,10 @@ def _fila_v(g, ws, modo, m, px, W, H):
             if r2[-1] and sum(ws[j] for j in r2[-1]) + gap * len(r2[-1]) + ws[k] > tope and len(r2) < len(rows):
                 r2.append([])
             r2[-1].append(k)
-        rows = r2
+        if all(sum(ws[j] for j in q) + gap * (len(q) - 1) <= util for q in r2):      # si un renglón ya no cabe, se queda el primer reparto
+            rows = r2
     cx, cy = [0.0] * n, [0.0] * n
-    y, paso = g.get("y", .5) * H, px * 1.28
+    y, paso = g.get("y", .5) * H, px * g.get("interlinea", 1.28)
     y0 = y - (len(rows) - 1) * paso * (1.0 if g.get("y", .5) > .7 else (0.0 if g.get("y", .5) < .3 else .5))
     for r, row in enumerate(rows):
         tot = sum(ws[j] for j in row)
@@ -321,6 +340,42 @@ def kt_codigo(frame, g, lf, W, H, seed=0, R=None):
         for (cx, cy) in ((xa, ya), (xb, ya), (xa, yb), (xb, yb)):
             cv2.rectangle(frame, (cx - t, cy - t), (cx + t, cy + t), c, -1)
 
+# ----------------------------------------------------------------------------- GFX: línea que se descifra
+_CIF = "ABCDEFGHKLMNPRSTUXYZ0123456789#/+"
+def kt_descifra(frame, g, lf, W, H, seed=0, R=None):
+    """"t" en mayúsculas muy espaciadas: cada letra pasa por signos al azar (con semilla) y se fija de izquierda a derecha en
+    "frames" cuadros; un cursor de bloque va delante y al llegar al final adelgaza hasta irse."""
+    t = g["t"]
+    px, sep = g.get("size", .05) * _U(W, H), g.get("sep", .95)
+    font = g.get("font", "Plex")
+    filas = t.split("|")                 # "|" parte la línea solo fuera de 16:9 (en 16:9 es un espacio)
+    if _nat(W, H):
+        filas = [" ".join(filas)]
+    n = max(len(q) for q in filas)
+    paso = min(px * sep, (.9 * W) / max(n, 1))
+    px = paso / sep
+    N = sum(len(q) for q in filas)
+    fr = g.get("frames", 16)
+    fijas = int(N * PE.clamp((lf + 1) / fr))
+    rng = np.random.default_rng(seed * 31 + 7 + lf // 2)
+    azar = rng.integers(0, len(_CIF), N + 1)
+    k, y0 = 0, g.get("y", .5) * H - (len(filas) - 1) * px * .85
+    for fi, q in enumerate(filas):
+        x = g.get("x", .5) * W - (len(q) - 1) * paso / 2
+        y = y0 + fi * px * 1.7
+        for ch in q:
+            if k < fijas or (k < fijas + g.get("cola", 5) and lf < fr):
+                c = ch if k < fijas or ch == " " else _CIF[azar[k]]
+                if c != " ":
+                    im, _, _ = _txt(c, px, font, g.get("color", BLANCO) if k < fijas else g.get("color_cif", "#8d9096"), 0)
+                    PE.blit(frame, im, x, y)
+            if k == min(fijas, N - 1) and lf < fr + 6:
+                an = paso * .62 * (1 if lf < fr else max(1 - (lf - fr + 1) / 6., .06))
+                xc = x + (paso * .9 if fijas >= N else 0)
+                cv2.rectangle(frame, (int(xc - an / 2), int(y - px * .5)), (int(xc + an / 2), int(y + px * .5)), PE.hex2bgr(g.get("cursor", "#ffb21a")), -1)
+            x += paso
+            k += 1
+
 # ----------------------------------------------------------------------------- GFX: gráfica de línea
 def kt_grafica(frame, g, lf, W, H, seed=0, R=None):
     pts = np.array(g["pts"], np.float32) * [W, H]
@@ -337,6 +392,9 @@ def kt_grafica(frame, g, lf, W, H, seed=0, R=None):
         t = min(1.0, (L - acc) / max(s_, 1e-3))
         a, b = pts[j], pts[j] + (pts[j + 1] - pts[j]) * t
         col = PE.hex2bgr(g.get("color2", "#ff2a2a") if j + 1 >= caida else g.get("color", "#19e34a"))
+        for q, c_ in g.get("tramos", []):   # [[índice de punto, "#color"], ...]: la línea cambia de color varias veces
+            if j >= q:
+                col = PE.hex2bgr(c_)
         cv2.line(lay, tuple(int(v) for v in a), tuple(int(v) for v in b), col, th, cv2.LINE_AA)
         acc += s_
     sm = cv2.resize(lay, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
@@ -403,6 +461,21 @@ def _icono(kind, size, color=None, mono=False):
     _ic[key] = im
     return im
 
+_fo = {}
+def _foto(R, src, w, h, mono=False):
+    """Foto o cuadro de un clip recortado al tamaño de la tarjeta (se guarda: cada tarjeta se calcula una vez)."""
+    key = (R.base, src, w, h, mono)
+    if key not in _fo:
+        im = R.source(src).frame(0)
+        k = max(w / im.shape[1], h / im.shape[0])
+        im = cv2.resize(im, (max(int(im.shape[1] * k + .5), w), max(int(im.shape[0] * k + .5), h)), interpolation=cv2.INTER_AREA)
+        y, x = (im.shape[0] - h) // 2, (im.shape[1] - w) // 2
+        im = im[y:y + h, x:x + w].copy()
+        if mono:
+            im = cv2.addWeighted(im, .45, cv2.merge([cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)] * 3), .55, 0)
+        _fo[key] = im
+    return _fo[key]
+
 def kt_iconos(frame, g, lf, W, H, seed=0, R=None):
     cols, rows = g.get("cols", 6), g.get("rows", 3)
     x0, y0, x1, y1 = g.get("box", [.36, .12, .64, .9])
@@ -440,6 +513,10 @@ def kt_iconos(frame, g, lf, W, H, seed=0, R=None):
         tw, th_ = max(int(cw * .95 * sc), 8), max(int(ch * .95 * sc), 8)      # tarjeta vertical que llena su celda
         if a < 2:                        # 2 cuadros de tarjeta blanca, la primera a media anchura (giro)
             im = np.full((th_, max(int(tw * (.55 if a == 0 else 1)), 4), 3), PE.hex2bgr(BLANCO), np.uint8)
+        elif g.get("srcs"):              # tarjetas con fotos propias en vez de iconos
+            im = _foto(R, g["srcs"][j % len(g["srcs"])], int(cw * .95), int(ch * .95), mono=pd > .5)
+            if im.shape[:2] != (th_, tw):
+                im = cv2.resize(im, (tw, th_), interpolation=cv2.INTER_AREA)
         else:
             im = cv2.resize(_icono(j + g.get("desfase", 0), side, mono=pd > .5), (tw, th_), interpolation=cv2.INTER_AREA)
         hh, ww = im.shape[:2]
@@ -452,9 +529,13 @@ def kt_iconos(frame, g, lf, W, H, seed=0, R=None):
 # ----------------------------------------------------------------------------- sprite de puntos + estela
 _SPR = ["....######....", "...########...", "..##.####.##..", "..##.####.##..", "..##########..", "...###..###...", "...########...",
         ".....####.....", "..##########..", ".####.##.####.", ".###.####.###.", ".##.######.##.", "....##..##....", "....##..##....", "...###..###..."]
+_SOL = ["......##......", "..#...##...#..", "...#......#...", "......##......", "....######....", "#..########..#", "..##########..",
+        ".############.", ".############.", "..............", "..##########..", "..............", "....######....", "..............", "......##......"]
+FIGURAS = {"robot": _SPR, "sol": _SOL}   # filas de 14 celdas: # = punto encendido
 _sp = {}
-def _sprite(px, modo="puntos", dens=1.0, seed=0, color="#f6f5f0"):
-    key = (px, modo, round(dens, 2), seed, color)
+def _sprite(px, modo="puntos", dens=1.0, seed=0, color="#f6f5f0", figura="robot"):
+    _SPR = FIGURAS[figura]
+    key = (px, modo, round(dens, 2), seed, color, figura)
     if key in _sp:
         return _sp[key]
     hh, ww = len(_SPR), len(_SPR[0])
@@ -494,16 +575,17 @@ def kt_estela(frame, g, lf, W, H, seed=0, R=None):
     modo = g.get("modo", "puntos")
     vis = 1 if lf < f0 else min(n, 1 + (lf - f0) // g.get("estela_paso", 1) + 1)
     sent = g.get("sentido", 1)          # 1: la estela crece a la derecha; -1: queda detrás a la derecha del sprite
+    fig = g.get("figura", "robot")      # "robot" | "sol" (o la que agregues a FIGURAS)
     for j in range(vis - 1, -1, -1):     # las copias primero, el sprite principal encima
-        spr = _sprite(px, modo if (j == 0 or modo == "puntos") else "solido", dens if j == 0 else 1.0, seed + lf // 2, cols[j])
+        spr = _sprite(px, modo if (j == 0 or modo == "puntos") else "solido", dens if j == 0 else 1.0, seed + lf // 2, cols[j], fig)
         PE.blit(frame, spr, x + sent * j * dx, y)
     if g.get("borde"):                   # contorno de color alrededor del sprite principal (estilo recorte)
-        spr = _sprite(px, "solido", 1.0, 0, g["borde"])
+        spr = _sprite(px, "solido", 1.0, 0, g["borde"], fig)
         a = spr[..., 3]
         ring = cv2.dilate(a, np.ones((9, 9), np.uint8)) - a
         r2 = spr.copy(); r2[..., 3] = ring
         PE.blit(frame, r2, x, y)
-        PE.blit(frame, _sprite(px, modo, 1.0, 0, cols[0]), x, y)
+        PE.blit(frame, _sprite(px, modo, 1.0, 0, cols[0], fig), x, y)
 
 # ----------------------------------------------------------------------------- barra de progreso
 def kt_barra(frame, g, lf, W, H, seed=0, R=None):
@@ -545,6 +627,11 @@ def kt_logo(frame, g, lf, W, H, seed=0, R=None):
         lay = cv2.warpAffine(lay, M, (lay.shape[1], lay.shape[0]))
     cx, cy = g.get("x", .5) * W, g.get("y", .5) * H
     PE.blit(frame, lay, cx, cy)
+    def lado(d, ancho):                  # ¿cabe el dato junto a las siglas? (si uno no cabe, bajan los dos)
+        q = cx + d.get("lado", 1) * (w_ / 2 + .075 * UW * grow)
+        return .04 * W + ancho / 2 < q < .96 * W - ancho / 2
+    baja = not _nat(W, H) and any(not lado(d, max(_txt(d["k"], .026 * U * grow, "Inter-Regular", "#8a8a8a", -0.04)[1],
+                                                  _txt(d["v"], .046 * U * grow, "Inter-SemiBold", d.get("color", col), -0.05)[1])) for d in g.get("datos", []))
     for d in g.get("datos", []):
         a = lf - d.get("f", 8)
         if a < 0:
@@ -554,7 +641,7 @@ def kt_logo(frame, g, lf, W, H, seed=0, R=None):
         v1, _, _ = _txt(d["v"], .046 * U * grow, "Inter-SemiBold", d.get("color", col), -0.05)
         k2, al = _entrada(k1, a)
         ky = cy
-        if not _nat(W, H) and not (.04 * W + v1.shape[1] / 2 < kx < .96 * W - v1.shape[1] / 2):
+        if baja:
             kx = cx + d.get("lado", 1) * .22 * W             # no caben a los lados: van debajo del logotipo, en dos columnas
             ky = cy + lay.shape[0] * .5 + .075 * U * grow
         PE.blit(frame, k2, kx, ky - .03 * U * grow, al)
@@ -663,7 +750,7 @@ def kt_resalte(R, s, i, k):
 
 # ----------------------------------------------------------------------------- ESCENA: texto detrás de la persona
 def _mate(R, s, i, dur):
-    sp = {"src": s["matte"], "in": s.get("in", 0), "speed": s.get("speed", 1.0), "cam": s.get("cam", {"s": [1, 1]}), "fit": s.get("fit", "cover"), "flip": s.get("flip")}
+    sp = {"src": s["matte"], "in": s.get("in", 0), "speed": s.get("speed", 1.0), "cam": s.get("cam_sujeto") or s.get("cam", {"s": [1, 1]}), "fit": s.get("fit", "cover"), "flip": s.get("flip")}
     m = R.plate(sp, i, dur)
     return m[..., 1]
 
@@ -671,11 +758,16 @@ def kt_detras(R, s, i, k):
     W, H = R.W, R.H
     dur = s["dur"]
     s.setdefault("cam", {"s": [1, 1]})
-    pl = R.plate(s, i, dur)
+    # "cam_sujeto": cámara solo de la persona (la de "cam" la aplica además el motor a todo el cuadro, letras incluidas)
+    pl = R.plate(dict(s, cam=s["cam_sujeto"]) if s.get("cam_sujeto") else s, i, dur)
     pl = PE.grade(pl, s.get("plate_look", "none"))
     m = _mate(R, s, i, dur)
     fondo = s.get("fondo", "bn")
-    g = cv2.cvtColor(pl, cv2.COLOR_BGR2GRAY)
+    pb = pl
+    if s.get("fondo_src"):               # el fondo es otra toma, con su propia cámara (paralaje entre fondo, texto y persona)
+        pb = R.plate({"src": s["fondo_src"], "in": s.get("fondo_in", 0), "speed": s.get("fondo_speed", 1.0), "cam": s.get("cam_fondo", {"s": [1.12, 1.0]})}, i, dur)
+        pb = PE.grade(pb, s.get("fondo_look", "none"))
+    g = cv2.cvtColor(pb, cv2.COLOR_BGR2GRAY)
     if fondo == "trama":                 # blanco y negro con trama de puntos
         key = ("tr", W, H)
         if key not in _ic:
@@ -686,7 +778,7 @@ def kt_detras(R, s, i, k):
     elif fondo == "bn":
         bg = cv2.merge([g] * 3)
     elif fondo == "color":
-        bg = pl.copy()
+        bg = pb.copy()
     else:
         bg = np.full_like(pl, PE.hex2bgr(NEGRO))
     f = bg
@@ -712,7 +804,12 @@ def kt_detras(R, s, i, k):
             sm = cv2.resize(im, (max(im.shape[1] // q, 1), max(im.shape[0] // q, 1)), interpolation=cv2.INTER_AREA)
             sm[..., 3] = np.where(sm[..., 3] > 100, 255, 0)
             im = cv2.resize(sm, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
-        PE.blit(f, im, tx.get("x", .04) * W - pad, tx.get("y", .2) * H, anchor="l")
+        dy = 0
+        if tx.get("sube"):               # [fracción del alto, cuadros]: nace más abajo y sube (sale de detrás del sujeto)
+            dy = tx["sube"][0] * H * (1 - _ease("out", (a + tx.get("sube_f", 0)) / tx["sube"][1]))
+        if tx.get("halo"):
+            _halo(f, im, tx.get("x", .04) * W - pad + im.shape[1] / 2, tx.get("y", .2) * H + dy, tx.get("cap", .2) * _U(W, H) * .22, tx["halo"])
+        PE.blit(f, im, tx.get("x", .04) * W - pad, tx.get("y", .2) * H + dy, anchor="l")
     vis = PE.clamp((i - s.get("sujeto_f", 0) + 1) / 3) if i >= s.get("sujeto_f", 0) else 0
     if vis > 0:
         if s.get("borde"):               # contorno pixelado (bloques de 1/160 del ancho)
@@ -1042,7 +1139,7 @@ def kt_titular(R, s, i, k):
 
 SHOTS = {"kt_negro": kt_negro, "kt_resalte": kt_resalte, "kt_detras": kt_detras, "kt_texto_video": kt_texto_video,
          "kt_circular": kt_circular, "kt_paneles": kt_paneles, "kt_titular": kt_titular}
-GFX = {"kt_fila": kt_fila, "kt_cifra": kt_cifra, "kt_bajo": kt_bajo, "kt_codigo": kt_codigo, "kt_grafica": kt_grafica,
+GFX = {"kt_fila": kt_fila, "kt_cifra": kt_cifra, "kt_bajo": kt_bajo, "kt_codigo": kt_codigo, "kt_descifra": kt_descifra, "kt_grafica": kt_grafica,
        "kt_iconos": kt_iconos, "kt_estela": kt_estela, "kt_barra": kt_barra, "kt_logo": kt_logo}
 TRANS = {}
 POST = {"kt_glitch": kt_glitch}

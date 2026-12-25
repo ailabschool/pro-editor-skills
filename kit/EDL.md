@@ -89,6 +89,20 @@ Toda escena debe componer en 16:9 y en 9:16. Helpers de formato: `PE.fmt(W, H)` 
 En el plano de una escena no uses claves llamadas `hold` ni `step` para tus parámetros. Plantilla: `kit/fx/_ejemplo.py`.
 Catálogo de escenas existentes: `skills/escenas-hipercorte-catalogo`.
 
+## Escenas que se llenan con tu material (`fv_foto_viva`, `a_apertura`)
+
+| Pieza | Claves |
+|---|---|
+| escena `foto_viva` | `src`, `prof` (por omisión `<foto>_prof.jpg`), `s`, `x`, `y`, `mov`, `amp`, `ease`, `flujo` {`dir`, `amp`, `vel`, `desde`, `hasta`, `zona`, `lejos`}, `chispas` {`n`, `color`, `sube`, `viento`}, `respira`, `foco` + `desenfoque` |
+| escena `rastreo_puntos` | `src`, `in`, `cam`, `n`, `llena`, `etiquetas` (número o lista), `look_toma`, `fondo`, `color`, `acento` |
+| escena `panal` | `src`, `luz`, `reticula`, `color`, `chispas` |
+| escena `ocular_propio` | `discos` [{`src`, `in`, `c`, `r`, `look`}], `diam`, `giro`, `cada` |
+| escena `tarjetas_tunel` | `srcs` [{`src`, `in`, `look`, `foco`, `zoom`}], `empuja`, `llega`, `colores` |
+| escenas `ap_tarjeta`, `ap_zambullida` con `src` | `foco`, `zoom`, `dentro`, `detras`, `campo`, `titulo`, `titulo_escala`, `corre`, `desde` · `punto`, `giro` |
+| escena `muro_tarjetas` con `srcs` | lista de rutas o de [ruta, segundo, look] |
+| gfx `contador_relieve` | `de`, `a`, `cuadros`, `persp`, `sufijo`, `sufijo_en`, `alto`, `x`, `y`, `formato` |
+| post `termico` | `sube`, `base`, `mezcla` |
+
 ## Opciones añadidas tras la prueba de paridad
 
 | Opción | Dónde | Qué hace |

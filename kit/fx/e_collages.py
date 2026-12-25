@@ -142,6 +142,26 @@ def _card_img(n, seed):
     return _cache[key]
 
 
+def _card_propia(R, srcs, n, seed):
+    """Tarjeta del muro con TU material: srcs = lista de rutas o de [ruta, segundo, look]; conserva el color de cada imagen."""
+    c = srcs[n % len(srcs)]
+    ruta, t, look = (c + [0, "none"])[:3] if isinstance(c, list) and len(c) < 3 else (c if isinstance(c, list) else [c, 0, "none"])
+    vuelta = n // len(srcs)                       # si se repite, otro momento y otro recorte
+    key = ("propia", ruta, t, n, seed)
+    if key not in _cache:
+        im = R.source(ruta).frame(t + .6 * vuelta)
+        rnd = random.Random(seed * 31 + n)
+        ar = {0: 1.5, 1: 1.5}.get(n, rnd.choice([.75, .8, 1.0, 1.33, 1.5, 1.78]))
+        h, w = im.shape[:2]
+        cw, ch = (h * ar, h) if w / h > ar else (w, w / ar)
+        z = 1 + .35 * (vuelta % 3)
+        cw, ch = int(cw / z), int(ch / z)
+        x, y = rnd.randint(0, w - cw), rnd.randint(0, h - ch)
+        im = cv2.resize(im[y:y + ch, x:x + cw], (int(640 * min(ar, 1.5)), int(640 * min(ar, 1.5) / ar)), interpolation=cv2.INTER_AREA)
+        _cache[key] = PE.grade(im, look) if look != "none" else im
+    return _cache[key]
+
+
 def _wall_layout(seed, n, vert=False, asp=.5625):
     """Tarjetas en espacio de mundo (unidades = ancho de cuadro a escala 1). d = profundidad relativa (1 = plano principal).
     vert: rejilla más angosta y más alta (el retroceso vertical termina en 0.4, no en 0.22)."""
@@ -176,7 +196,7 @@ def muro_tarjetas(R, s, i, k):
     Medido: tarjeta principal 826 px -> ~180 px (1 -> 0.22), 8 f casi quietos y el resto en ~8 f, asentado en f18.
     Huecos #0B0A0C; ~25 tarjetas visibles al final, alineadas a los ejes, sin borde ni sombra; 3+ profundidades
     (d 0.42–1.6) con paralaje; las cercanas desenfocadas (DOF) y desenfoque radial de hasta ~40 px en el tirón.
-    Parámetros: seed, curve (lista de escalas por cuadro)."""
+    Parámetros: seed, curve (lista de escalas por cuadro), srcs (tus imágenes o clips; ver _card_propia)."""
     W, H = R.W, R.H
     curve = s.get("curve", WALL_CURVE)
     z = curve[min(i, len(curve) - 1)]
@@ -196,7 +216,7 @@ def muro_tarjetas(R, s, i, k):
         cw = int(c["w"] * W * sc)
         if cw < 6:
             continue
-        im = _card_img(c["n"], s.get("seed", 7))
+        im = _card_propia(R, s["srcs"], c["n"], s.get("seed", 7)) if s.get("srcs") else _card_img(c["n"], s.get("seed", 7))
         ch = int(cw * im.shape[0] / im.shape[1])
         if cw > 4 * W or ch > 4 * H:
             continue

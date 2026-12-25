@@ -1,6 +1,6 @@
 ---
 name: montaje-biografia-texto-grande
-description: "Úsala para editar por código una mini-biografía (16:9 o 9:16) con texto sans negrita enorme y apretado: palabras gigantes sobre plano azul, texto detrás del sujeto, fotos en marco sobre negro, flecha con nombre, bloques gris→blanco, barra de carga retro, sitio web antiguo, cursor y cierre negro. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala para editar por código una mini-biografía (16:9 o 9:16) con texto sans negrita enorme y apretado: palabras gigantes con tu foto en azul, recortes que entran uno por palabra, texto detrás del sujeto, fotos en marco sobre negro, flecha con nombre, bloques gris→blanco, barra de carga retro, sitio web antiguo, cursor y cierre negro. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Montaje «biografía con texto grande»
@@ -8,31 +8,34 @@ description: "Úsala para editar por código una mini-biografía (16:9 o 9:16) c
 Referencia medida: Instagram DfnpMzdP3nC (54.1 s, 16:9, 24 fps). Mediciones en `references/analisis.md`, una ficha por técnica
 en `references/escenas.md`, motor en `references/EDL.md`.
 Motor: `scripts/kit/proedit.py` (EDL JSON → MP4) + plugin `scripts/kit/fx/bt_biografia_texto.py`.
-Ejemplo con todas las técnicas: `scripts/examples/biografia_texto/` (24.6 s, 16 planos; `--ailab` para la versión AI Lab School).
+Ejemplo con todas las técnicas: `scripts/examples/biografia_texto/` (22 s, 528 cuadros, 16 planos; `--ailab` para la versión AI Lab School):
+la vida de la computadora, desde que nació con 27 toneladas hasta que cabe en tu mano. Todo su material viene incluido y se puede redistribuir.
 
 ## Antes de usarla: para que te salga igual
 
 Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Trae el material del ejemplo**: el paquete no incluye todos sus clips (la ficha de origen no trae una marca explícita de dominio público, así que no se redistribuyen). Corre `python3 scripts/kit/material.py scripts/examples/biografia_texto`: los baja de archive.org y los corta igual que el original. Sirven para probar; para publicar usa tu propio material (ver `CREDITS.md`).
+2. **El material ya viene**: fotos de dominio público (NASA y Ejército de EE. UU.) y una con CC BY-SA, en `src/`, con su crédito en `CREDITS.md`. No hay que bajar nada aparte.
 3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/biografia_texto`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
 4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
 
 | Si pasa esto | Es por esto | Haz esto |
 |---|---|---|
-| «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
+| «Falta el archivo de material…» | El EDL nombra un archivo que no está | Copia la carpeta `src/` completa o pon el tuyo con ese nombre |
 | «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
 | `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
 | El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
-| La persona no se recorta, o el texto no pasa por detrás | No está MediaPipe o no pudo bajar su modelo | `pip install mediapipe` y corre una vez con internet |
+| La persona no se recorta, o el texto no pasa por detrás | Con `mascara: "persona"`, falta MediaPipe o su modelo; con un PNG, el mate no es de esa foto | `pip install mediapipe` y corre una vez con internet; o haz el mate con `kit/mate_foto.py` |
+| El texto blanco se pierde sobre una zona clara | La foto manda más que la letra | `"velo": {"lado": "abajo", "hasta": 0.55, "fuerza": 0.7}` en `bt_foto` |
+| El brazo o el objeto recortado termina en un corte recto | La foto original acababa ahí | Gíralo o bájalo hasta que ese corte quede fuera del cuadro |
 | Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
 
 ## Reglas medidas (no improvisar)
 - **Todo entra por corte seco.** Sin disolvencias ni destellos. Lo único que se mueve entre planos es un marco que se desliza.
 - **Ritmo:** planos de 0.5–3 s (media ≈ 0.9 s); el gancho son 9 cuadros de destellos de 1–3 cuadros y luego una palabra gigante
-  por golpe cada 2–10 cuadros.
+  por golpe cada 2–10 cuadros. El ejemplo abre directo con la primera palabra sobre la foto en azul: ese cuadro es la miniatura.
 - **Tipografía:** una sola familia grotesca negrita, tracking muy negativo (las letras casi se tocan), interlínea 0.75–0.89 em.
   Inter Bold con tracking −0.075 (gigantes) y −0.06 (bloques). Blanco puro sobre imagen o negro; negro #0b0b0b sobre blanco.
 - **Tamaños (fracción del alto):** palabra gigante 0.48 de alto de mayúscula, cifra 0.55 → 0.667 (hasta 0.85 del ancho);
@@ -45,24 +48,28 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 - **Flecha:** blanca, grosor 0.02, curva de un cuarto de arco, punta abierta; aparece en 1–2 cuadros con su etiqueta (em 0.092).
 - **Texto detrás del sujeto:** 3 palabras (una por renglón) que entran en los cuadros 4, 8 y 16; el sujeto a la derecha.
 - **Barra de carga:** +10.8 % cada 2 cuadros, 18 cuadros en total; corta antes de llegar a 100.
+- **Un color que regresa:** el azul #0d37f6 del gancho vuelve en el tramo de recortes y en el botón; lo demás es archivo cálido, noche azul, negro o blanco.
 - **Acabado limpio:** sin grano, viñeta ni aberración. Archivo cálido; entrevistas oscuras con dominante violeta; pantallas azul noche.
 
 ## Técnicas → función / EDL
 | Técnica | EDL |
 |---|---|
-| Destellos de planos + palabra gigante + tiras azules | `{"scene":"bt_palabra_gigante","destellos":[{f,estilo}],"estados":[{f,texto,alto,x,y,tiras:[[x,ancho]],lleno}]}` |
-| Palabras enormes detrás del sujeto (MediaPipe) | `{"scene":"bt_detras","src":..,"caja":[.081,0,.917,1],"size":.368,"paso":.275,"x":.135,"y0":.354,"lineas":[{f,texto}]}` |
+| Palabra gigante + tu foto en azul en las tiras y al fondo | `{"scene":"bt_palabra_gigante","foto":"src/..","foco":[x,y],"estados":[{f,texto,alto,x,y,tiras:[[x,ancho(,y,alto)]],lleno}]}`; por estado `"plano":true` usa el plano por código |
+| Destellos de planos técnicos antes de la palabra | `bt_palabra_gigante` + `"destellos":[{f,estilo:"blanco"|"sepia"|"cian"|"negro"}]` |
+| Recortes que entran uno por palabra, texto detrás, plano azul | `{"scene":"bt_recorte","src":..,"mates":[{"mate":"src/a.png","f":4},..],"foto_caja":[x,y,ancho],"size":.27,"lineas":[{f,texto,x,y}]}` |
+| Palabras enormes detrás del sujeto (MediaPipe, o `"mascara":"src/mate.png"`) | `{"scene":"bt_detras","src":..,"caja":[.081,0,.917,1],"size":.368,"paso":.275,"x":.135,"y0":.354,"lineas":[{f,texto}]}` |
 | Foto/video en marco sobre negro | `{"scene":"bt_foto","src":..,"caja":[x,y,w,h],"rz":-0.5}` |
 | Marco que entra deslizando | `bt_foto` + `"entra":{"tipo":"desliza","dx":-0.692,"cuadros":24,"curva":"linear"}` (o `"tipo":"escala"`) |
 | Foto a pantalla con lados desenfocados | `bt_foto` + `"pantalla":true,"foco":{"x":.5,"w":.22,"blur":12}` |
+| Sombra en degradado para que se lea el texto | `bt_foto` + `"velo":{"lado":"abajo"|"arriba"|"izq"|"der","hasta":.55,"fuerza":.7}` |
 | Flecha a mano + nombre / número en círculo | GFX `{"type":"bt_flecha","de":[x,y],"a":[x,y],"etiqueta":"..","et_x":..,"et_y":..,"trazo":2,"circulo":false}` |
 | Bloque gris → blanco (fundido medido) | GFX `{"type":"bt_bloque","modo":"fade","cuadros":16,"lineas":[..],"x":.081,"y":.612,"size":.112,"paso":.10}` |
 | Bloque palabra por palabra | GFX `bt_bloque` `"modo":"palabras","cuadros_palabra":[3,8,15,..]` (o `"ritmo":6`; `"ritmo":0` = todo con el corte) |
 | Karaoke real gris → blanco por palabra (variante) | GFX `bt_bloque` `"modo":"karaoke","ritmo":6,"sube":3,"gris":.45` |
 | Palabra clave de color | cualquier `bt_bloque` + `"resalta":{"palabra":"#ff7a1a"}` |
 | Barra de carga retro | `{"scene":"bt_carga","dur":18,"texto":"CARGANDO"}` |
-| Sitio web antiguo a pantalla / en ventana | `{"scene":"bt_sitio","estilo":"tienda"|"portal"|"panel","titulo":..}` (+ `"caja"` para ventana, `"src"` captura propia) |
-| Logotipo genérico + cifra que se completa | `{"scene":"bt_logo","color":..,"forma":"chispa"|"nodo"}` + `bt_bloque` negro en modo `palabras` |
+| Sitio web antiguo a pantalla / en ventana | `{"scene":"bt_sitio","estilo":"tienda"|"portal"|"panel","titulo":..,"secciones":[{titulo,renglones,nota}],"fotos":[..],"zoom_pagina":1.25}` (+ `"caja"` para ventana, `"src"` captura propia; `panel` usa `campos`) |
+| Objeto recortado o logotipo sobre blanco + remate | `{"scene":"bt_logo","src":"src/objeto.png"}` (PNG con alfa) o `"forma":"chispa"|"nodo"` + `bt_bloque` negro en modo `palabras` |
 | Botón + cursor con clic | `{"scene":"bt_boton","texto":..,"cursor":{"puntos":[[f,x,y],..],"mano_desde":2,"clic":10}}`; GFX `bt_cursor` sobre cualquier plano |
 | Cierre negro | `{"scene":"bt_cierre","textos":[{f,texto,color}]}` |
 
@@ -70,60 +77,70 @@ Todo plano lleva `"look":"none"` y `"finish":LIMPIO` (si no, el motor aplica `te
 `"gfx"` de la raíz con `start` en cuadros del video.
 
 ## Receta
-1. Guion → 10–14 golpes de biografía: año/dato gigante, quién es (flecha + nombre), de dónde viene (2 fotos en marco), frase de
-   3 palabras detrás del sujeto, espera (barra de carga), cita (entrevista + bloque), giro (marco deslizando + número), lo que
-   hizo (sitios web), decisión (palabra por palabra), resultado (logotipo + cifra), acción (botón + cursor), cierre.
+1. Guion → 10–14 golpes de biografía: dato gigante, quién es (flecha + nombre y edad), de dónde viene (2 fotos en marco), frase de
+   4 palabras con recortes, espera (barra de carga), giro (marco deslizando + edad), logro (bloque + palabras detrás del sujeto), su época
+   (sitios web), cambio (palabra por palabra en dos planos), hoy (objeto sobre blanco), acción (botón), cierre con pregunta.
+   Un truco que funciona: el objeto del final trae adentro la foto del principio.
 2. Por golpe escribe el texto en 1–4 renglones de 1–3 palabras; marca la palabra clave.
 3. Copia `scripts/examples/biografia_texto/build_edl.py` y cambia fuentes, textos y cuadros (los tiempos del ejemplo son los medidos).
 4. `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still N out.png` por cada técnica; luego
-   `nice python3 ../../kit/proedit.py edl.json out.mp4` (≈ 0.7 s por cuadro en 2 núcleos: 25 s de video ≈ 7 min).
+   `nice python3 ../../kit/proedit.py edl.json out.mp4`.
 5. Material: dominio público con licencia explícita (archive.org Prelinger con `licenseurl`, NASA, Met Open Access) o dibujado
    por código. Anota todo en `CREDITS.md`. Sitios, logotipos y botones siempre propios o genéricos: nunca capturas con marca.
-6. `bt_detras` necesita `selfie_segmenter.tflite` (lo busca en `PROEDIT_MODELS`, `scripts/models/` o lo descarga) y `pip install mediapipe`.
+6. Mates: `python3 scripts/kit/mate_foto.py foto.jpg src/mate.png --ver revision.jpg` y corrige con `--mas`, `--menos` y `--poli`. Para `bt_recorte`
+   guarda un PNG por persona u objeto, todos del tamaño de la misma foto. Con `"mascara": "persona"`, `bt_detras` recorta solo con MediaPipe
+   (`selfie_segmenter.tflite`: lo busca en `PROEDIT_MODELS`, `scripts/models/` o lo descarga).
 
 ## QA
 - Stills de cada bloque: letras casi tocándose, alineado a la izquierda, ninguna línea fuera del marco de la foto.
-- Palabra gigante: una sola palabra visible; la cifra final entre x 0.075 y 0.925; tira azul distinta en cada estado.
+- Palabra gigante: una sola palabra visible, entre x 0.07 y 0.93; tira azul distinta en cada estado.
+- `bt_recorte`: cada palabra llega en el mismo cuadro que su recorte; el último recorte cabe completo en el cuadro.
 - `bt_detras`: se leen las tres palabras aunque el sujeto las tape en parte (mínimo la mitad de cada una visible).
 - Marco deslizando: avanza lo mismo en cada cuadro y no rebota; la flecha aparece antes de que se detenga.
 - Bloque `fade`: en el cuadro 4 se ve gris translúcido, en el 16 blanco pleno.
 - `npx hyperframes measure cuts` del resultado: ningún fundido entre planos; `measure look --compare` contra la referencia.
 - Nada de personas reales reconocibles, marcas ni capturas de sitios ajenos.
-- Paridad del ejemplo contra el original: energy r 0.968, lag 0, 15/15 cortes de plano en el mismo cuadro; look distinto solo en
-  saturación (×0.73) por usar archivo B/N teñido.
+- Datos: cada cifra con su fuente en `CREDITS.md`. Personas reales sin nombre ni palabras inventadas en su boca.
 
 ## Versión AI Lab School
 - `python3 build_edl.py --ailab`: **Montserrat ExtraBold apretada** (tracking −0.06 en gigantes, −0.045 en bloques, cuerpo 10 % menor
   porque es más ancha), blanco / negro y **naranja #ff7a1a** solo en etiquetas (nombre, número) y en la palabra clave
-  (`"resalta"`), logotipo y botón naranjas, barra de carga naranja.
+  (`"resalta"`), botón y barra de carga naranjas.
 - **Título en pantalla solo en el gancho** (la palabra/cifra gigante); después, solo bloques y etiquetas.
-- **Sin zooms repetidos:** el empuje lento queda solo en el logotipo; fotos y marcos estáticos, cortes secos.
+- **Sin zooms de golpe:** solo un empuje lento dentro de cada foto; cortes secos.
 - En vertical 9:16: `python3 build_edl.py --ailab --formato 9:16` (ver «Formatos: 16:9 y 9:16»).
-- **Cierre:** `bt_cierre` con «¿Quieres aprender IA desde cero?» y, por corte, «Comenta APRENDER y síguenos» en naranja.
+- **Cierre:** `bt_cierre` con la pregunta y, por corte, «Comenta APRENDER y síguenos» en naranja.
 
 ## Limitaciones conocidas
 - El original usa una grotesca comercial más estrecha; con Inter/Montserrat el plugin condensa la cifra gigante para que quepa.
-- El archivo del ejemplo es B/N teñido en cálido (640×480); con fotos a color pon `look_foto` en `none`.
-- Sitios, cielo y logotipo son ilustración por código (CASI en paridad con las capturas reales del original).
+- Las fotos de archivo son en blanco y negro (teñidas en cálido); el reel usa fotos familiares a color. Con las tuyas a color pon `look_foto` en `none`.
+- Solo un plano del ejemplo es video; el reel intercala entrevista y tomas nocturnas en movimiento. Un plano normal `{"src":"tu.mp4"}` con `bt_bloque` encima hace ese tramo.
+- Sitios y cielo son ilustración por código, menos ricos que las capturas reales del original.
 - La flecha del original aparece casi de golpe; `trazo` mayor que 2 es una variante, no lo medido.
 
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos del ejemplo en 16:9; abajo, seis en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 - `python3 build_edl.py [--ailab]` → `edl.json` / `edl_ailab.json` (1920×1080, lo medido). `python3 build_edl.py [--ailab] --formato 9:16` → `edl_916.json` / `edl_ailab_916.json` (1080×1920). En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`.
 - **Los tamaños no se cambian.** `size`, `alto`, `paso`, grosores y radios son fracción del alto en 16:9 y del LADO CORTO en 9:16 y 1:1: un bloque `size` 0.092 mide 99 px de em en los dos. Las posiciones (`x`, `y`, `caja`, `de`, `a`) siguen siendo fracción del cuadro y sí se rehacen.
 - Fuera de 16:9 el plugin protege solo: la palabra gigante se reduce entera (no se condensa) hasta 0.85 del ancho (≈ 0.20 del alto para una cifra de 4 dígitos) y nunca sale del área segura; bloques, texto detrás del sujeto, cierre y botón se reducen si un renglón no cabe (borde derecho en x 0.93).
 - **Composición 9:16 del ejemplo** (función `F(horizontal, vertical)` de `build_edl.py`):
-  - fotos en marco apaisado arriba, `caja` [0.08, 0.15, 0.84, 0.42]; el bloque va DEBAJO del marco (x 0.08, y 0.635), no encima; la foto que desliza entra con `dx` −0.95;
-  - texto detrás del sujeto con `caja` a pantalla [0, 0, 1, 1], x 0.07, y0 0.30 (tres renglones de ≈ 270 px de em);
-  - flecha + nombre: `de` [0.30, 0.50] → `a` [0.45, 0.40]; flecha + número bajo el marco: `de` [0.30, 0.665] → `a` [0.47, 0.545], número en (0.25, 0.725);
+  - fotos en marco apaisado arriba, `caja` [0.06, 0.15, 0.88, 0.36]; el bloque va DEBAJO del marco (x 0.06, y 0.60), no encima; la foto que desliza entra con `dx` −0.95;
+  - recortes en una ventana a todo el ancho, `caja` [0, 0.12, 1, 0.80], con las palabras arriba en tres renglones y el grupo pisando el último;
+  - texto detrás del astronauta: se encuadra a la persona en la mitad DERECHA y la frase queda arriba a la izquierda (x 0.07, y0 0.215);
+  - flecha + nombre: `de` [0.36, 0.68] → `a` [0.50, 0.50]; flecha + edad bajo el marco: `de` [0.30, 0.655] → `a` [0.50, 0.52];
   - barra de carga de 0.10 a 0.90 del ancho centrada en y 0.45 (`"y"` la mueve), misma celda de 24 px;
-  - sitios en ventana: [0.12, 0.16, 0.76, 0.56] y [0.06, 0.20, 0.88, 0.44]; bloques sobre plano oscuro en x 0.08, y 0.36 / 0.60;
-  - logotipo `alto` 0.72 en y 0.54 con la cifra ARRIBA (y 0.185), ya no encima del logotipo; botón apaisado [0.09, 0.385, 0.91, 0.512] con el cursor llegando a (0.50, 0.455).
+  - sitio a pantalla con `zoom_pagina` 2.0 (una columna, sin menú); ventanas [0.06, 0.15, 0.88, 0.42] con la frase debajo (y 0.675);
+  - objeto sobre blanco: texto arriba (y 0.20) y la mano entra por abajo, `alto` 1.08 en (0.31, 0.706); botón apaisado con el cursor llegando a (0.80, 0.435).
 - Todo el texto queda entre y 0.13 y 0.76 (área segura de Reels); la palabra gigante va centrada en y 0.50.
+
+## Qué cambió (diciembre de 2026)
+- Ejemplo nuevo completo: antes era un personaje inventado con película escolar de 640×480 que no se podía redistribuir; ahora es una historia con datos y fuentes, y todo el material viene incluido.
+- Plugin: `bt_recorte` (recortes por palabra), `foto` en `bt_palabra_gigante`, `velo` en `bt_foto`, y páginas web con tu texto y tus fotos que se acomodan al ancho (`zoom_pagina` ahora sí agranda la letra).
+- Arreglo: el mate propio de `bt_detras` seguía el tamaño de la ventana pero no el encuadre ni el empuje de la foto; ahora se mueve con ella.
 
 ## Piezas que embonan
 

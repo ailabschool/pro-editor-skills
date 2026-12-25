@@ -16,6 +16,9 @@ Todo lo que brilla va en UNA capa GFX global (`sl_capa`) que se alimenta del pal
   imagen     tarjeta redondeada con video/foto, borde luminoso que se dibuja, rayado y fundido inferior
   logo       placa gris translúcida con logotipo genérico dibujado por código + nombre
 
+  fichas     cuadros con icono, inclinados y apagados, detrás de la palabra clave
+
+SHOTS  sl_estudio   estudio armado por capas recortadas (personas, mesa, micrófono) con luz, piso, sombra y paralaje propios
 SHOTS  sl_plato     plano general de "estudio oscuro": el material (4:3) pequeño abajo-centro sobre fondo gris
                     oscuro con piso iluminado; deja el tercio superior libre para los gráficos
 POST   sl_etalon    etalonaje del fondo (pre): desaturado, gris oscuro, viñeta lateral y caída a negro abajo
@@ -33,8 +36,8 @@ _FD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 FUENTES = {
     "sans":      ("Inter-var.ttf", {"Optical size": 32, "Weight": 600}),          # subtítulo (≈ sans grotesca semibold)
     "sans_med":  ("Inter-var.ttf", {"Optical size": 32, "Weight": 500}),
-    "serif_it":  ("sl/Fraunces-Italic-var.ttf", {"Optical Size": 72, "Weight": 800, "Softness": 0, "Wonky": 1}),
-    "clave":     ("sl/Fraunces-Italic-var.ttf", {"Optical Size": 144, "Weight": 900, "Softness": 0, "Wonky": 1}),
+    "serif_it":  ("sl/Fraunces-Italic-var.ttf", {"Optical Size": 72, "Weight": 800, "Softness": 0, "Wonky": 0}),
+    "clave":     ("sl/Fraunces-Italic-var.ttf", {"Optical Size": 144, "Weight": 900, "Softness": 0, "Wonky": 0}),
     "mono":      ("sl/IBMPlexMono-Medium.ttf", None),
     "mont_semi": ("Montserrat-SemiBold.ttf", None),
     "mont_bold": ("Montserrat-Bold.ttf", None),
@@ -284,7 +287,7 @@ def _frases(g, pal, H, W, e):
         if fin is None:
             fin = specs[j + 1]["_f"] if False else None
         out.append({"piezas": piezas, "base": cy, "f0": piezas[0]["f"], "fin": fin, "mundo": sp.get("mundo", False),
-                    "salida": sp.get("salida", 0)})
+                    "salida": sp.get("salida", 0), "crece": sp.get("crece"), "cx": cx})
     for j in range(len(out)):
         if out[j]["fin"] is None:
             out[j]["fin"] = out[j + 1]["f0"] if j + 1 < len(out) else pal[out[j]["piezas"][-1]["i"]]["fe"] + 12
@@ -314,6 +317,10 @@ def _dibuja_sub(f, g, fr, W, H, e, zinfo):
                     spr = (cv2.GaussianBlur(C, (0, 0), sg), cv2.GaussianBlur(A, (0, 0), sg))
             op = _ease_io(min(t, 1.0)) * op_ph
             x, y = pz["x"] - pz["ox"], ph["base"] - pz["base"]
+            if ph["crece"]:                           # remate: la frase entera crece despacio desde su centro
+                q = ph["crece"][0] + (ph["crece"][1] - ph["crece"][0]) * _ease_out((fr - ph["f0"]) / max(ph["fin"] - ph["f0"] - 1, 1))
+                spr = _scale_spr(spr, q)
+                x, y = ph["cx"] + (x - ph["cx"]) * q, ph["base"] - pz["base"] * q
             if ph["mundo"]:
                 h_, w_ = spr[1].shape
                 spr, x, y = _place(spr, x + w_ / 2, y + h_ / 2, zinfo, W, H)
@@ -801,7 +808,7 @@ R_ = [None]
 # Los tamaños se midieron en fracción del ALTO de un cuadro 9:16. En horizontal esa unidad queda a la mitad, así
 # que la capa se dibuja con una unidad de tamaño H·k ("escala") y las posiciones verticales se dejan en fracción
 # del alto real. Vertical: k = 1 y nada de esto corre (camino nativo intacto).
-_YDEF = {"clave": {"y": 0.42}, "pastel": {"y": 0.30}, "resaltado": {"y": 0.423}, "documento": {"y": 0.129},
+_YDEF = {"fichas": {"y": 0.33}, "clave": {"y": 0.42}, "pastel": {"y": 0.30}, "resaltado": {"y": 0.423}, "documento": {"y": 0.129},
          "imagen": {"y": 0.125}, "logo": {"y": 0.305}}
 _WH = {"documento": (0.474, 0.36), "imagen": (0.6, 0.33), "logo": (0.40, 0.068)}
 
@@ -882,8 +889,67 @@ def sl_capa(frame, g, lf, W, H, seed, R):
             _imagen(frame, el, fr, W, H, e, zinfo, R)
         elif tp == "logo":
             _logo(frame, el, fr, W, H, e, zinfo)
+        elif tp == "fichas":
+            _fichas(frame, el, fr, W, H, e, zinfo)
     if g.get("palabras") is not None:
         _dibuja_sub(frame, g, fr, W, H, e, zinfo)
+
+# ----------------------------------------------------------------------------- fichas de iconos
+def _icono(d, n, t, S):
+    """Icono de línea dibujado en un lienzo S×S (t = grosor)."""
+    P = lambda *q: [(x * S, y * S) for x, y in q]
+    L = lambda *q: d.line(P(*q), fill=255, width=t, joint="curve")
+    if n == "lapiz":
+        L((.30, .72), (.34, .56), (.66, .24), (.78, .36), (.46, .68), (.30, .72)); L((.58, .32), (.70, .44))
+    elif n == "play":
+        d.polygon(P((.36, .28), (.74, .50), (.36, .72)), fill=255)
+    elif n == "chat":
+        d.rounded_rectangle(P((.24, .28), (.76, .62)), radius=S * .08, outline=255, width=t); L((.38, .62), (.34, .76), (.52, .62))
+    elif n == "codigo":
+        L((.38, .34), (.22, .50), (.38, .66)); L((.62, .34), (.78, .50), (.62, .66)); L((.55, .28), (.45, .72))
+    elif n == "duda":
+        L((.36, .38), (.40, .28), (.52, .24), (.64, .32), (.62, .44), (.50, .54), (.50, .62)); d.ellipse(P((.455, .70), (.545, .79)), fill=255)
+    elif n == "lista":
+        for y in (.32, .50, .68):
+            L((.42, y), (.76, y)); d.ellipse(P((.24, y - .04), (.32, y + .04)), fill=255)
+    elif n == "palomita":
+        L((.26, .52), (.44, .70), (.76, .32))
+    else:                                                      # cualquier otra cosa: 1–2 letras
+        f = _font("sans", int(S * .42)); d.text((S / 2, S / 2), n[:2], font=f, fill=255, anchor="mm")
+
+def _fichas(f, el, fr, W, H, e, zinfo):
+    """Fichas cuadradas con icono, inclinadas y apagadas, DETRÁS de la palabra clave (usa "z": -1). lista: ["duda", "lista"] o
+    [["duda", "#colorfondo"], ...]; x, y centro del grupo; alto de cada ficha; separa (del ancho); inclina grados; f0, f1."""
+    f0, f1 = el["f0"], el.get("f1", el["f0"] + 60)
+    if not (f0 <= fr < f1):
+        return
+    lado = int(el.get("alto", .105) * H)
+    L = el["lista"]
+    sal = el.get("salida", 3)
+    for n, it in enumerate(L):
+        ic, col = it if isinstance(it, list) else (it, ["#3b1030", "#23164a", "#4a1414"][n % 3])
+        t0 = f0 + n * el.get("cada", 2)
+        if fr < t0:
+            continue
+        ang = (n - (len(L) - 1) / 2) * -2 * el.get("inclina", 11) / max(len(L) - 1, 1)
+        key = ("ficha", ic, col, lado, round(ang, 1))
+        if key not in _sp:
+            pad = int(lado * .42); S = lado + 2 * pad
+            m = Image.new("L", (S * 2, S * 2), 0)
+            ImageDraw.Draw(m).rounded_rectangle((pad * 2, pad * 2, (pad + lado) * 2, (pad + lado) * 2), radius=lado * .44, fill=255)
+            ic_ = Image.new("L", (lado * 2, lado * 2), 0); _icono(ImageDraw.Draw(ic_), ic, int(lado * .13), lado * 2)
+            g = Image.new("L", (S * 2, S * 2), 0); g.paste(ic_, (pad * 2, pad * 2))
+            q = lambda im: np.asarray(im.rotate(ang, resample=Image.BICUBIC).resize((S, S), Image.LANCZOS), np.float32) / 255
+            mk, gi = q(m), q(g)
+            yy = np.linspace(1.25, .75, S, dtype=np.float32)[:, None, None]
+            fill = _bgr(col)[None, None] * yy * (1 - gi[..., None]) + _bgr(el.get("tinta", "#b9a9c9"))[None, None] * gi[..., None]
+            _sp[key] = _sprite(mk, col, [[.35, .012], [.25, .035]], H, fill=fill)
+        t = _ease_out((fr - t0 + 1) / 6)
+        op = el.get("opacidad", .85) * min(t * 1.2, 1) * (1.0 if fr < f1 - sal else (f1 - fr) / max(sal, 1))
+        cx = (el.get("x", .5) + (n - (len(L) - 1) / 2) * el.get("separa", .26)) * W
+        cy = el.get("y", .33) * H + (1 - t) * lado * .35 + math.sin(fr * .07 + n * 2) * lado * .018
+        s2, x, y = _place(_sp[key], cx, cy, zinfo, W, H)
+        _over(f, s2, x, y, op)
 
 # ----------------------------------------------------------------------------- fondo y etalonaje
 _mk = {}
@@ -977,7 +1043,9 @@ def sl_destello(f, p, i, s, R):
     if key not in _mk:
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
         d = np.sqrt(((xx - p.get("cx", 0.35) * W) / W) ** 2 + ((yy - p.get("cy", 0.3) * H) / H) ** 2)
-        _mk[key] = np.clip(1.25 - d * 0.8, 0.8, 1.0).astype(np.float32)
+        rng = np.random.default_rng(6)                # manchas de película quemada: la orilla cae a naranja y rojo
+        n = cv2.resize(rng.random((9, 6)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC) - 0.5
+        _mk[key] = np.clip(1.22 - d * 0.95 + n * 0.42, 0.42, 1.0).astype(np.float32)
     sp = _mk[key]
     r = np.clip(q * 2.6 * sp, 0, 1)
     gch = np.clip((q * sp - 0.18) / 0.62, 0, 1) ** 1.2
@@ -986,7 +1054,114 @@ def sl_destello(f, p, i, s, R):
     # trama "screen": 255 - (255-f)(255-L)/255
     return cv2.bitwise_not(cv2.multiply(cv2.bitwise_not(f), cv2.bitwise_not(L), scale=1 / 255))
 
-SHOTS = {"sl_plato": sl_plato}
+# ============================================================================= estudio por capas (sl_estudio)
+_EST = {}
+
+def _capa(R, ruta):
+    p = ruta if os.path.isabs(ruta) else os.path.join(R.base, ruta)
+    if p not in _EST:
+        im = cv2.imread(p, cv2.IMREAD_UNCHANGED)
+        if im is None:
+            raise SystemExit(f"Falta la capa del estudio: {p} (viene en src/; hacer_estudio.py la vuelve a armar)")
+        if im.shape[2] == 3:
+            im = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])
+        a = im[..., 3:].astype(np.float32) / 255
+        _EST[p] = np.dstack([im[..., :3] * a, im[..., 3]]).astype(np.uint8)         # premultiplicada: se escala sin orillas claras
+    return _EST[p]
+
+def _fondo_general(W, H, piso, luz):
+    """Ciclorama gris: resplandor detrás de la mesa, orilla de piso encendida y caída a negro."""
+    k = ("gen", W, H, piso, luz)
+    if k not in _EST:
+        w, h = W // 4, H // 4
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        u = min(w, h)
+        x, y = (xx - w / 2) / u, (yy - piso * h) / u
+        pared = np.exp(-((x / .72) ** 2 + ((y + .20) / .46) ** 2)) * 78 + np.exp(-((x / 1.5) ** 2 + ((y + .1) / .9) ** 2)) * 20 + 5
+        borde = np.exp(-np.abs(y) / .012) * np.exp(-(x / .62) ** 2) * 70
+        suelo = np.exp(-np.maximum(y, 0) / .13) * np.exp(-(x / .66) ** 2) * 92 + 2
+        m = np.clip(y / .006 + .5, 0, 1)
+        g = pared * (1 - m) + suelo * m + borde * .5
+        g = cv2.resize(g * luz, (W, H), interpolation=cv2.INTER_CUBIC)
+        g += np.random.default_rng(4).normal(0, .9, (H, W)).astype(np.float32)          # sin bandas en el degradado
+        _EST[k] = np.clip(np.stack([g * 1.03, g, g * .985], -1), 0, 255).astype(np.uint8)
+    return _EST[k]
+
+def _fondo_medio(W, H, luz, lado):
+    k = ("med", W, H, luz, lado)
+    if k not in _EST:
+        w, h = W // 4, H // 4
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        x, y = xx / w - lado, yy / h - .22
+        g = 92 * np.exp(-((x * w / max(w, h) / .62) ** 2 + (y / .62) ** 2)) + 26
+        g = cv2.resize(g * luz, (W, H), interpolation=cv2.INTER_CUBIC) + np.random.default_rng(5).normal(0, .9, (H, W)).astype(np.float32)
+        _EST[k] = np.clip(np.stack([g * 1.09, g * 1.01, g * .93], -1), 0, 255).astype(np.uint8)
+    return _EST[k]
+
+def _pega(f, im, x, y, alto, ang, luz, blur):
+    """Capa premultiplicada con su punto (0.5, 1.0) —o el centro si "alto" manda— en (x, y) px."""
+    H, W = f.shape[:2]
+    h, w = im.shape[:2]
+    s = alto / h
+    M = cv2.getRotationMatrix2D((w / 2, h), ang, s)
+    M[0, 2] += x - w / 2; M[1, 2] += y - h
+    c = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_AREA if s < .7 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    if blur > .6:
+        c = cv2.GaussianBlur(c, (0, 0), blur)
+    a = cv2.cvtColor(c[..., 3], cv2.COLOR_GRAY2BGR)
+    b = c[..., :3] if luz == 1 else cv2.convertScaleAbs(c[..., :3], alpha=luz)
+    return cv2.add(cv2.multiply(f, 255 - a, scale=1 / 255), b), c[..., 3]
+
+def sl_estudio(R, s, i, k):
+    """Estudio armado por capas recortadas (ver hacer_estudio.py). plano: "general" (mesa y dos personas) | "medio" (una persona).
+    capas: [{"src", "x", "y" (dónde se apoya la base), "alto" (del cuadro), "z" (0 fondo … 1 frente: paralaje), "vaiven" grados,
+    "luz", "blur" px, "refleja"}]. zoom [a, b] con ease (se dibuja nítido: no uses "cam"); cx, cy = centro del zoom; deriva [dx, dy]."""
+    W, H = R.W, R.H
+    dur = max(s["dur"] - 1, 1)
+    e = PE.EASE[s.get("ease", "out")](PE.clamp(i / dur))
+    z0, z1 = s.get("zoom", [1.0, 1.0])
+    zz = z0 + (z1 - z0) * e
+    dx, dy = s.get("deriva", [0, 0])
+    cx, cy = s.get("cx", .5) * W, s.get("cy", .5) * H
+    med = s.get("plano", "general") == "medio"
+    piso = s.get("piso", .605)
+    late = 1 + .012 * math.sin(i * .37) + .008 * math.sin(i * .91 + 1)                   # la luz nunca está clavada
+    fondo = _fondo_medio(W, H, s.get("luz", 1.0), s.get("lado", .3)) if med else _fondo_general(W, H, piso, s.get("luz", 1.0))
+    zf = zz if not med else 1 + (zz - 1) * .4
+    if abs(zf - 1) > 1e-3:
+        fondo = cv2.warpAffine(fondo, np.float32([[zf, 0, cx * (1 - zf)], [0, zf, cy * (1 - zf)]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
+    f = cv2.convertScaleAbs(fondo, alpha=late)
+    t = i + s.get("fase", 0)
+    for n, c in enumerate(s["capas"]):
+        im = _capa(R, c["src"])
+        zc = 1 + (zz - 1) * (1 + (c.get("z", .5) - .5) * .5)
+        x = cx + (c["x"] * W - cx) * zc + dx * W * (e - .5) * (.4 + c.get("z", .5) * 1.6)
+        y = cy + (c["y"] * H - cy) * zc + dy * H * (e - .5) * (.4 + c.get("z", .5) * 1.6)
+        al = c["alto"] * H * zc * (1 + c.get("respira", 0) * math.sin(t * .105 + n * 1.7))
+        ang = c.get("vaiven", 0) * (math.sin(t * .061 + n * 2.1) + .5 * math.sin(t * .139 + n))
+        if c.get("refleja"):                              # sombra y reflejo en el piso
+            r = cv2.flip(im, 0)
+            sh = np.zeros_like(f)
+            h_, w_ = im.shape[:2]
+            q = al * .55 / h_
+            M = np.float32([[al / h_, 0, x - w_ / 2 * al / h_], [0, q, y]])
+            cc = cv2.GaussianBlur(cv2.warpAffine(r, M, (W, H), flags=cv2.INTER_AREA)[..., 3], (0, 0), H * .004)
+            cae = np.clip(1 - (np.arange(H, dtype=np.float32) - y) / max(al * .5, 1), 0, 1)[:, None]
+            f = cv2.multiply(f, cv2.cvtColor(255 - (cc * cae * c["refleja"]).astype(np.uint8), cv2.COLOR_GRAY2BGR), scale=1 / 255)
+        f, _ = _pega(f, im, x, y, al, ang, c.get("luz", 1), c.get("blur", 0) * min(W, H) / 1080)
+    if s.get("polvo", 1):
+        rng = np.random.default_rng(3)
+        lay = np.zeros((H // 2, W // 2), np.uint8)
+        for q in range(46):
+            px, py, d, v = rng.random(), rng.random(), rng.uniform(.3, 1), rng.uniform(.4, 1.3)
+            X, Y = (px + math.sin(i * .02 * v + q) * .012) % 1, (py - i * .0009 * v * d) % 1
+            cv2.circle(lay, (int(X * W / 2), int(Y * H / 2)), 1 if d < .8 else 2, int(70 * d * (.6 + .4 * math.sin(i * .11 + q))), -1, cv2.LINE_AA)
+        lay = cv2.resize(cv2.GaussianBlur(lay, (0, 0), .8), (W, H))
+        f = cv2.add(f, cv2.cvtColor(cv2.convertScaleAbs(lay, alpha=.55 * s.get("polvo", 1)), cv2.COLOR_GRAY2BGR))
+    return f
+
+
+SHOTS = {"sl_plato": sl_plato, "sl_estudio": sl_estudio}
 GFX = {"sl_capa": sl_capa}
 TRANS = {}
 POST = {"sl_etalon": sl_etalon, "sl_destello": sl_destello}

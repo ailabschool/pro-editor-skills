@@ -2,6 +2,7 @@
 
 Registros:
   SHOTS  bt_palabra_gigante  destellos de planos técnicos + palabras gigantes a pantalla sobre negro con tiras de plano azul
+         bt_recorte          personas u objetos recortados que entran uno por palabra, con el texto enorme DETRÁS y plano azul de fondo
          bt_detras           foto/video en ventana sobre negro con 2–3 palabras enormes apiladas DETRÁS del sujeto (MediaPipe)
          bt_foto             foto o video flotando en marco sobre negro (corte seco o deslizando), o a pantalla con lados desenfocados
          bt_carga            barra de carga pixelada retro sobre un cielo (por código o con src)
@@ -16,8 +17,9 @@ Registros:
 
 Números medidos en references/DfnpMzdP3nC/analisis.md. Todo uint8 + OpenCV.
 """
-import os, math, random
+import os, math, random, json
 import numpy as np, cv2
+from PIL import Image, ImageDraw
 PE = globals().get("PE")
 
 _KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -222,22 +224,46 @@ def plano(W, H, seed=1, estilo="azul"):
     _PLANO[key] = im
     return im
 
-def _recorte_plano(W, H, seed, estilo, zoom):
+def _recorte_plano(W, H, seed, estilo, zoom, gira=True):
     """Recorte ampliado (zoom) del plano, distinto por seed: en el reel cada tira muestra otra parte, ampliada."""
     base = plano(W, H, 1 + seed % 3, estilo)
     rnd = random.Random(seed * 13 + 5)
     cw, ch = int(W / zoom), int(H / zoom)
     x0, y0 = rnd.randint(0, W - cw), rnd.randint(0, H - ch)
     out = cv2.resize(base[y0:y0 + ch, x0:x0 + cw], (W, H), interpolation=cv2.INTER_LINEAR)
-    if rnd.random() < .5:
+    if gira and rnd.random() < .5:
         out = cv2.rotate(out, cv2.ROTATE_180)
     return out
+
+def _duotono(im, oscuro=AZUL, claro="#ffffff", gamma=1.0):
+    """Foto en dos tintas (sombras → oscuro, luces → claro) para que comparta color con el plano azul."""
+    g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+    a, b = np.array(PE.hex2bgr(oscuro), np.float32), np.array(PE.hex2bgr(claro), np.float32)
+    t = (np.arange(256, dtype=np.float32) / 255.0) ** gamma
+    lut = (a[None] * (1 - t[:, None]) + b[None] * t[:, None]).clip(0, 255).astype(np.uint8)
+    return cv2.merge([cv2.LUT(g, lut[:, c]) for c in range(3)])
+
+_TIRA = {}
+def _tira(R, s, est, W, H, seed, zoom, foto):
+    """Relleno de una tira o del cuadro lleno: el plano azul por código o, si `foto`, tu foto en azul y blanco."""
+    fs = est.get("foto", s.get("foto"))
+    if not (foto and fs):
+        return _recorte_plano(W, H, seed, "azul", zoom)
+    c = est.get("foco", s.get("foco", [0.5, 0.5]))
+    key = (_path(R, fs), W, H, tuple(c), zoom, s.get("foto_gamma", 1.0))
+    if key not in _TIRA:
+        if len(_TIRA) > 12:
+            _TIRA.clear()
+        _TIRA[key] = _duotono(_cover(_fuente_cuadro(R, fs), W, H, c[0], c[1], zoom), gamma=s.get("foto_gamma", 1.0))
+    return _TIRA[key]
 
 # ----------------------------------------------------------------------------- SHOT: palabra gigante
 def bt_palabra_gigante(R, s, i, k):
     """Palabras gigantes una por golpe sobre negro con tiras de plano azul que saltan de lugar.
     estados: [{"f": cuadro, "texto": "2023", "x": borde izq. de la tinta (frac. ancho), "y": centro vertical de la tinta (frac. alto),
                "alto": alto de mayúscula/cifra (frac. alto, medido 0.667), "tiras": [[x, ancho(, y, alto)], ...], "lleno": true}]
+ foto: tu foto; se tiñe de azul y llena las tiras y el cuadro "lleno" (sin foto: plano por código). Por estado: foto, foco [x, y],
+    zoom, "plano": true (fuerza el plano por código).
     destellos: [{"f": 0, "estilo": "blanco" | "sepia" | "cian" | "negro", "zoom": 1.5}] antes de la primera palabra."""
     W, H = R.W, R.H
     f = np.full((H, W, 3), PE.hex2bgr(s.get("fondo", NEGRO)), np.uint8)
@@ -255,11 +281,11 @@ def bt_palabra_gigante(R, s, i, k):
         return f
     n_est = s["estados"].index(est)
     if est.get("lleno"):
-        f = _recorte_plano(W, H, 40 + n_est, "azul", est.get("zoom", 2.2)).copy()
+        f = _tira(R, s, est, W, H, 40 + n_est, est.get("zoom", 2.2 if not s.get("foto") else 1.0), not est.get("plano")).copy()
     for n, t in enumerate(est.get("tiras", [])):
         x0, w = int(t[0] * W), int(t[1] * W)
         y0, h = (int(t[2] * H), int(t[3] * H)) if len(t) > 2 else (0, H)
-        src = _recorte_plano(W, H, n_est * 7 + n, "azul", est.get("zoom", 2.2))
+        src = _tira(R, s, est, W, H, n_est * 7 + n, est.get("zoom", 2.2 if not s.get("foto") else 1.0), not est.get("plano"))
         x0 = max(x0, 0); y0 = max(y0, 0)
         f[y0:y0 + h, x0:x0 + w] = src[y0:y0 + h, x0:x0 + w]
     tx = est.get("texto")
@@ -301,6 +327,82 @@ def bt_palabra_gigante(R, s, i, k):
         _pon(f, im, xi - x0, base_y - asc - 4)
     return f
 
+_GRIS = {}
+def _gris(p, forma=None):
+    """Mate en gris (cacheado), al tamaño de su foto."""
+    key = (p, None if forma is None else forma[:2])
+    if key not in _GRIS:
+        m = cv2.imread(p, cv2.IMREAD_GRAYSCALE)
+        if m is None:
+            raise SystemExit(f"bt: no pude abrir el mate {p}")
+        if forma is not None and m.shape != tuple(forma[:2]):
+            m = cv2.resize(m, (forma[1], forma[0]), interpolation=cv2.INTER_LINEAR)
+        _GRIS[key] = m
+    return _GRIS[key]
+
+# ----------------------------------------------------------------------------- SHOT: recortes que entran con cada palabra
+_REC = {}
+def bt_recorte(R, s, i, k):
+    """Fondo de plano azul, palabras enormes y, delante, recortes de una misma foto que entran uno por palabra.
+    src · mates [{"mate": "src/a.png", "f": 0}, ...] (uno por persona u objeto, hechos con kit/mate_foto.py)
+    · foto_caja [x, y, ancho] (fracciones de la ventana: esquina superior izquierda y ancho de la foto; el alto sale solo)
+    · lineas [{"f", "texto", "x", "y" (línea base, frac. del alto de la ventana), "size"}] · size (em, frac. del lado corto)
+    · caja [x0, y0, x1, y1] ventana sobre negro (por defecto a pantalla) · fondo "plano" | "#rrggbb" · deriva (del plano, frac. ancho)
+    · entra {"dy": 0.10, "cuadros": 5} · empuje [1.0, 1.04] · sombra 0–1 · look_foto."""
+    W, H = R.W, R.H
+    c = s.get("caja", [0, 0, 1, 1])
+    X0, Y0, X1, Y1 = int(c[0] * W), int(c[1] * H), int(c[2] * W), int(c[3] * H)
+    w, h = X1 - X0, Y1 - Y0
+    U = _U(W, H)
+    p = i / max(s["dur"] - 1, 1)
+    em = s.get("empuje", [1.0, 1.04]); z = em[0] + (em[1] - em[0]) * p
+    fo = s.get("fondo", "plano")
+    if fo == "plano":
+        key = ("fondo", w, h, s.get("seed", 2))
+        if key not in _REC:
+            _REC[key] = _recorte_plano(int(w * 1.12), int(h * 1.12), s.get("seed", 2), "azul", s.get("zoom_plano", 1.7), False)
+        b = _REC[key]; d = int(s.get("deriva", 0.03) * w * p)
+        im = b[int(h * .05):int(h * .05) + h, d:d + w].copy()
+        v = s.get("vela", 0.45)                  # baja el contraste de las líneas para que mande la palabra
+        im = cv2.addWeighted(im, 1 - v, np.full_like(im, PE.hex2bgr(AZUL)), v, 0)
+    else:
+        im = np.full((h, w, 3), PE.hex2bgr(fo), np.uint8)
+    for l in s.get("lineas", []):
+        if l["f"] <= i:
+            px = l.get("size", s.get("size", 0.25)) * U
+            _renglones(im, [l["texto"]], l["x"] * w, l["y"] * h, px, 0, s.get("peso"), l.get("color", s.get("color", "#ffffff")),
+                       s.get("tracking", TRACK), suave=s.get("suave", 0.8) * U / 1080)
+    fx, fy, fw = s.get("foto_caja", [0.1, 0.1, 0.8])
+    key = (_path(R, s["src"]), w, fw, str(s.get("look_foto")), tuple(m["mate"] for m in s["mates"]))
+    if key not in _REC:
+        src = _fuente_cuadro(R, s["src"]); an = int(fw * w * 1.05); al = int(an * src.shape[0] / src.shape[1])
+        it = cv2.INTER_AREA if an < src.shape[1] else cv2.INTER_CUBIC
+        _REC[key] = (_look(cv2.resize(src, (an, al), interpolation=it), s.get("look_foto")),
+                     [cv2.resize(_gris(_path(R, m["mate"])), (an, al), interpolation=it) for m in s["mates"]])
+    foto, mates = _REC[key]
+    en = s.get("entra", {"dy": 0.10, "cuadros": 5})
+    esc = fw * w / foto.shape[1] * z
+    ox, oy = (fx + fw / 2) * w - foto.shape[1] / 2 * esc, fy * h - (z - 1) * h * .25
+    for m, mt in zip(s["mates"], mates):
+        lf = i - m["f"]
+        if lf < 0:
+            continue
+        q = _ease("out", (lf + 1) / max(en.get("cuadros", 5), 1))
+        M = np.float32([[esc, 0, ox], [0, esc, oy + en.get("dy", 0.10) * h * (1 - q)]])
+        f1 = cv2.warpAffine(foto, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        m1 = cv2.warpAffine(mt, M, (w, h), flags=cv2.INTER_LINEAR)
+        so = s.get("sombra", 0.55)
+        if so:                                   # sombra difusa a 1/4: despega el recorte del plano y de la palabra
+            sh = cv2.GaussianBlur(cv2.resize(m1, (w // 4, h // 4), interpolation=cv2.INTER_AREA), (0, 0), 7 * U / 1080)
+            sh = cv2.warpAffine(sh, np.float32([[1, 0, 4 * U / 1080], [0, 1, 5 * U / 1080]]), (w // 4, h // 4))
+            im = _mix(np.full_like(im, PE.hex2bgr("#04103f")), im, cv2.convertScaleAbs(cv2.resize(sh, (w, h)), alpha=so))
+        im = _mix(f1, im, m1)
+    if (w, h) == (W, H):
+        return im
+    f = np.full((H, W, 3), PE.hex2bgr(NEGRO), np.uint8)
+    f[Y0:Y1, X0:X1] = im
+    return f
+
 # ----------------------------------------------------------------------------- SHOT: texto detrás del sujeto
 def bt_detras(R, s, i, k):
     """Foto/video en ventana sobre negro; palabras enormes apiladas que entran en seco y quedan DETRÁS de la persona.
@@ -333,10 +435,29 @@ def bt_detras(R, s, i, k):
             m = cv2.erode(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (s["encoge"] * 2 + 1,) * 2))
         capa = _mix(img, capa, m)
     elif modo != "ninguna":
-        m = cv2.resize(cv2.imread(_path(R, modo), cv2.IMREAD_GRAYSCALE), (w, h))
+        m = _cover(_gris(_path(R, modo), src.shape), w, h, rc[0], rc[1], rc[2] * (em[0] + (em[1] - em[0]) * p))   # mismo encuadre que la foto
         capa = _mix(img, capa, m)
     f[y0:y1, x0:x1] = capa
     return f
+
+_VELO = {}
+def _velo(im, v):
+    """Sombra en degradado que nace en un lado de la foto, para que el texto blanco se lea sobre zonas claras.
+    velo {"lado": "abajo" | "arriba" | "izq" | "der", "hasta": 0.5 (frac. que cubre), "fuerza": 0.7}"""
+    if not v:
+        return im
+    h, w = im.shape[:2]
+    lado, hasta, fz = v.get("lado", "abajo"), v.get("hasta", 0.5), v.get("fuerza", 0.7)
+    key = (w, h, lado, hasta, fz)
+    if key not in _VELO:
+        n = h if lado in ("abajo", "arriba") else w
+        t = np.clip(1 - np.linspace(0, 1, n) / max(hasta, .01), 0, 1)
+        t = t * t * (3 - 2 * t)
+        if lado in ("abajo", "der"):
+            t = t[::-1]
+        g = (255 * (1 - fz * t)).astype(np.uint8)
+        _VELO[key] = cv2.merge([np.repeat(g[:, None], w, 1) if n == h and lado in ("abajo", "arriba") else np.repeat(g[None], h, 0)] * 3)
+    return cv2.multiply(im, _VELO[key], scale=1 / 255.0)
 
 # ----------------------------------------------------------------------------- SHOT: foto flotante
 def bt_foto(R, s, i, k):
@@ -345,6 +466,7 @@ def bt_foto(R, s, i, k):
     · entra {"tipo": "desliza", "dx": −0.59 (desde dónde, frac. ancho), "cuadros": 24, "curva": "linear"} (medido: 55 px/cuadro, lineal)
       o {"tipo": "escala", "s0": 0.9, "cuadros": 6, "curva": "out"}; sin "entra" = corte seco (lo normal en el reel)
     · pantalla true = a cuadro completo; foco {"x": 0.5, "w": 0.2, "blur": 14} desenfoca los lados (deja nítido al sujeto)
+    · velo {"lado": "abajo", "hasta": 0.5, "fuerza": 0.7}: sombra en degradado bajo el texto
     · borde: tono cálido del canto de la foto · sombra 0–1."""
     W, H = R.W, R.H
     f = np.full((H, W, 3), PE.hex2bgr(s.get("fondo", NEGRO)), np.uint8)
@@ -364,11 +486,12 @@ def bt_foto(R, s, i, k):
             m[:, max(xa, 0):xb] = 255
             m = cv2.GaussianBlur(m, (0, 0), fo.get("pluma", 60) * _U(W, H) / 1080)
             img = _mix(img, bl, m)
-        return img
+        return _velo(img, s.get("velo"))
     # marco por defecto: el medido en 16:9; en 9:16 uno apaisado arriba (deja sitio al bloque debajo); en 1:1 centrado
     bx, by, bw, bh = s.get("caja") or {"h": [0.183, 0.126, 0.629, 0.748], "v": [0.08, 0.15, 0.84, 0.42]}.get(PE.fmt(W, H), [0.14, 0.1, 0.72, 0.6])
     w, h = int(bw * W), int(bh * H)
     img = _look(_cover(src, w, h, rc[0], rc[1], z), s.get("look_foto")).copy()
+    img = _velo(img, s.get("velo"))
     u = _U(W, H) / 1080
     if s.get("borde", True):                   # canto cálido tenue de foto impresa + viñeta interior
         cv2.rectangle(img, (0, 0), (w - 1, h - 1), PE.hex2bgr(s.get("borde_color", "#e9d9c2")), max(int(3 * u), 1))
@@ -515,82 +638,124 @@ def bt_carga(R, s, i, k):
 
 # ----------------------------------------------------------------------------- SHOT: sitio web antiguo
 _PAG = {}
-def pagina(w, h, seed=1, estilo="tienda", titulo="mi primera página", acento="#1f4fa8"):
-    """Página web de principios de los 2000 dibujada por código (sin marcas): cabecera con degradado, menú lateral
-    de enlaces azules, fichas con imagen, texto y precio. estilos: tienda | portal | panel."""
-    key = (w, h, seed, estilo, titulo, acento)
+_PALABRAS = ["modelos", "datos", "curso", "taller", "nivel", "guía", "práctica", "notas", "clase", "fotos", "enlaces", "avisos", "libros", "ideas"]
+def pagina(w, h, seed=1, estilo="tienda", titulo="mi primera página", acento="#1f4fa8", secciones=None, fotos=None, zoom=1.0):
+    """Página web de los noventa dibujada por código (sin marcas): cabecera con degradado, menú de enlaces azules subrayados,
+    fichas con foto, texto y precio o fecha. estilos: tienda | portal | panel.
+    secciones: [{"titulo", "renglones": [...], "nota"}] con tu propio texto (sin ellas: palabras de relleno)
+    · fotos: lista de imágenes BGR para las fichas (sin ellas: formas de color)
+    · zoom: letra y fotos más grandes; el acomodo se ajusta al ancho que queda (sin menú y a una columna si no cabe)."""
+    key = (w, h, seed, estilo, titulo, acento, json.dumps(secciones, ensure_ascii=False), len(fotos or []), zoom)
     if key in _PAG:
         return _PAG[key]
     rnd = random.Random(seed)
-    im = np.full((h, w, 3), 252, np.uint8)
-    u = w / 1920
-    ac = PE.hex2bgr(acento); F = cv2.FONT_HERSHEY_SIMPLEX
-    def t(txt, x, y, sc=.8, col=(60, 40, 20), th=1):
-        cv2.putText(im, txt, (int(x), int(y)), F, sc * u, col, max(int(th * u), 1), cv2.LINE_AA)
-    # cabecera
-    hh = int(110 * u)
-    grad = np.linspace(0, 1, w, dtype=np.float32)[None, :]
-    for c_ in range(3):
-        im[:hh, :, c_] = (ac[c_] * (1 - grad) + 235 * grad).astype(np.uint8)
-    cv2.ellipse(im, (int(210 * u), hh // 2), (int(190 * u), int(42 * u)), 0, 0, 360, (255, 255, 255), -1, cv2.LINE_AA)
-    cv2.ellipse(im, (int(210 * u), hh // 2), (int(190 * u), int(42 * u)), 0, 0, 360, ac, max(int(3 * u), 1), cv2.LINE_AA)
-    cv2.putText(im, titulo, (int(60 * u), hh // 2 + int(12 * u)), cv2.FONT_HERSHEY_TRIPLEX, 1.0 * u, ac, max(int(2 * u), 1), cv2.LINE_AA)
-    cv2.line(im, (0, hh), (w, hh), ac, max(int(4 * u), 1))
-    palabras = ["modelos", "datos", "curso", "prompt", "agente", "red", "taller", "nivel", "guia", "practica", "notas", "clase"]
+    A = 1920 / zoom                              # ancho de la página en unidades de diseño
+    u = w / A
+    ac = tuple(PE.hex2bgr(acento)[::-1])
+    gr = np.linspace(0, 1, w, dtype=np.float32)[None, :, None]
+    base = np.full((h, w, 3), 252, np.uint8)
+    hh = int(150 * u)
+    base[:hh] = (np.array(ac, np.float32)[None, None] * (1 - gr) + 236 * gr).astype(np.uint8)
+    im = Image.fromarray(base); d = ImageDraw.Draw(im)
+    AZ, GR, NG = (20, 40, 190), (96, 96, 96), (30, 30, 30)
+    def t(txt, x, y, px, col=NG, f="fonts/sis/DejaVuSans.ttf", sub=False):
+        ft = PE.font(f, max(int(px * u), 6))
+        d.text((int(x * u), int(y * u)), txt, font=ft, fill=col)
+        if sub:
+            b_ = d.textbbox((int(x * u), int(y * u)), txt, font=ft)
+            d.line([(b_[0], b_[3] + int(3 * u)), (b_[2], b_[3] + int(3 * u))], fill=col, width=max(int(2 * u), 1))
+    def rect(x, y, x1, y1, col, borde=None, g=1):
+        d.rectangle([int(x * u), int(y * u), int(x1 * u), int(y1 * u)], fill=col, outline=borde, width=max(int(g * u), 1))
+    def foto(n, x, y, an, al):
+        if fotos:
+            f = _cover(fotos[n % len(fotos)], int(an * u), int(al * u), .5, .4)
+            im.paste(Image.fromarray(f[..., ::-1]), (int(x * u), int(y * u)))
+        else:
+            rect(x, y, x + an, y + al, rnd.choice([(190, 40, 40), (30, 70, 150), (40, 120, 40), (205, 140, 30)]))
+        rect(x, y, x + an, y + al, None, (120, 120, 120), 3)
     def frase(n):
-        return " ".join(rnd.choice(palabras) for _ in range(n))
+        return " ".join(rnd.choice(_PALABRAS) for _ in range(n)).capitalize()
+    sec = list(secciones or [])
+    def dato(n, reng=4, largo=4):
+        if n < len(sec):
+            q = sec[n]; return q.get("titulo", ""), q.get("renglones", []), q.get("nota", "")
+        return frase(2), [frase(rnd.randint(largo - 1, largo + 1)) for _ in range(reng)], f"{rnd.choice([12, 48, 99, 149])} visitas"
+    alto = h / u
+    t(titulo, 60, 34, 66, (255, 255, 255), "fonts/sis/LiberationSerif-Regular.ttf")
+    rect(0, 150, A, 158, ac)
     if estilo == "portal":
-        cols = 3; cw = (w - int(80 * u)) // cols
-        y = hh + int(50 * u)
-        while y < h - 40:
+        cols = max(int(round(A / 600)), 1); an = (A - 40) / cols
+        y, n = 190, 0
+        while y < alto:
             for c_ in range(cols):
-                x = int(40 * u) + c_ * cw
-                bh = rnd.randint(int(140 * u), int(300 * u))
-                cv2.rectangle(im, (x, y), (x + cw - int(16 * u), y + int(30 * u)), rnd.choice([(250, 220, 190), (210, 240, 215), (245, 215, 235), (200, 235, 250)]), -1)
-                t(frase(2).title(), x + 8 * u, y + 22 * u, .62, ac, 2)
-                for r in range(int(bh / (26 * u))):
-                    t("- " + frase(rnd.randint(2, 4)), x + 8 * u, y + (58 + r * 26) * u, .5, (160, 60, 20))
-            y += int(330 * u)
+                x = 30 + c_ * an
+                tt, rr, nota = dato(n)
+                rect(x, y, x + an - 20, y + 62, rnd.choice([(190, 220, 250), (215, 240, 210), (250, 225, 190), (240, 214, 240)]), (150, 150, 150), 2)
+                t(tt, x + 16, y + 12, 32, ac)
+                foto(n, x, y + 80, 230, 190)
+                for r, ln in enumerate(rr[:4]):
+                    t(ln, x + 250, y + 84 + r * 46, 27, AZ, sub=True)
+                t(nota, x, y + 284, 26, (190, 30, 30))
+                n += 1
+            y += 360
     elif estilo == "panel":
-        cv2.rectangle(im, (0, hh), (int(250 * u), h), (70, 45, 40), -1)
-        for r in range(14):
-            t(frase(1).title(), 30 * u, hh + (50 + r * 46) * u, .6, (235, 235, 235))
-        y = hh + int(40 * u)
-        while y < h - 40:
-            cv2.rectangle(im, (int(290 * u), y), (w - int(40 * u), y + int(200 * u)), (242, 238, 232), -1)
-            cv2.rectangle(im, (int(290 * u), y), (w - int(40 * u), y + int(34 * u)), ac, -1)
-            t(frase(2).title(), 304 * u, y + 25 * u, .6, (255, 255, 255), 2)
-            for r in range(4):
-                t(frase(6), 310 * u, y + (72 + r * 32) * u, .55)
-                cv2.rectangle(im, (w - int(330 * u), y + int((52 + r * 32) * u)), (w - int(80 * u), y + int((76 + r * 32) * u)), (255, 255, 255), -1)
-                cv2.rectangle(im, (w - int(330 * u), y + int((52 + r * 32) * u)), (w - int(80 * u), y + int((76 + r * 32) * u)), (170, 170, 170), 1)
-            y += int(236 * u)
-    else:   # tienda
-        for r in range(10):
-            t(frase(1).title(), 100 * u, hh + (120 + r * 42) * u, .55, (200, 150, 110))
-        cv2.line(im, (int(440 * u), hh + int(60 * u)), (int(440 * u), h), (225, 225, 225), 2)
-        t("Inicio  >  " + frase(1).title(), 500 * u, hh + 90 * u, .7, ac, 2)
-        y = hh + int(140 * u)
-        while y < h - 60:
-            t(frase(2).title(), 500 * u, y + 30 * u, .7, ac, 2)
-            cv2.line(im, (int(500 * u), y + int(46 * u)), (int(1650 * u), y + int(46 * u)), (200, 200, 200), 1)
-            for j in range(2):                 # "producto": tarjeta alargada de color
-                cc = rnd.choice([(40, 40, 190), (30, 30, 30), (150, 70, 30), (40, 120, 40)])
-                x_ = int((540 + j * 150) * u)
-                cv2.ellipse(im, (x_ + int(45 * u), y + int(300 * u)), (int(45 * u), int(210 * u)), 0, 0, 360, cc, -1, cv2.LINE_AA)
-            for r in range(6):
-                t(frase(rnd.randint(4, 6)), 880 * u, y + (150 + r * 40) * u, .58)
-            t(f"${rnd.choice([99, 149, 199, 399])}.00", 1330 * u, y + 180 * u, .95, (40, 20, 200), 3)
-            t("Leer mas...", 880 * u, y + 420 * u, .62, ac, 2)
-            y += int(560 * u)
-    _PAG[key] = im
-    return im
+        x0 = 440 if A > 1500 else 40
+        if x0 > 100:
+            rect(0, 158, 400, alto, (44, 52, 78))
+            for r in range(12):
+                t(frase(1), 44, 200 + r * 78, 34, (225, 230, 240))
+        xc = x0 + (A - 40 - x0) * .42
+        y, n = 200, 0
+        while y < alto:
+            tt, rr, nota = dato(n)
+            rect(x0, y, A - 40, y + 330, (238, 241, 246), (170, 176, 188), 2)
+            rect(x0, y, A - 40, y + 60, ac)
+            t(tt, x0 + 22, y + 10, 34, (255, 255, 255))
+            for r, ln in enumerate(rr[:3]):
+                t(ln, x0 + 30, y + 92 + r * 74, 32)
+                rect(xc, y + 84 + r * 74, A - 80, y + 138 + r * 74, (255, 255, 255), (130, 130, 130), 3)
+                if n < len(sec) and r < len(sec[n].get("campos", [])):
+                    t(sec[n]["campos"][r], xc + 16, y + 92 + r * 74, 32, GR)
+            y += 366; n += 1
+    else:
+        x0 = 450 if A > 1400 else 50
+        if x0 > 100:
+            for r in range(9):
+                t(frase(1), 70, 230 + r * 74, 34, AZ, sub=True)
+            d.line([(int(400 * u), int(200 * u)), (int(400 * u), h)], fill=(205, 205, 205), width=max(int(3 * u), 1))
+        junto = A - x0 > 1000                    # texto junto a la foto; si no cabe, debajo
+        y, n = 200, 0
+        while y < alto:
+            tt, rr, nota = dato(n)
+            t(tt, x0, y, 46, ac, "fonts/sis/LiberationSerif-Regular.ttf")
+            d.line([(int(x0 * u), int((y + 64) * u)), (int((A - 60) * u), int((y + 64) * u))], fill=(190, 190, 190), width=max(int(2 * u), 1))
+            fa, fh = (560, 400) if junto else (A - x0 - 60, (A - x0 - 60) * .62)
+            foto(n, x0, y + 92, fa, fh)
+            tx, ty = (x0 + 600, y + 100) if junto else (x0, y + 112 + fh)
+            for r, ln in enumerate(rr[:5]):
+                t(ln, tx, ty + r * 56, 34)
+            t(nota, tx, ty + 12 + min(len(rr), 5) * 56, 40, (200, 24, 40))
+            if junto:
+                t("Leer más...", tx, y + 440, 32, AZ, sub=True)
+            y += 560 if junto else 230 + fh + min(len(rr), 5) * 56
+            n += 1
+    out = np.array(im)[..., ::-1].copy()
+    _PAG[key] = out
+    return out
 
 def bt_sitio(R, s, i, k):
     """Sitio web antiguo. Sin "caja": a pantalla con desplazamiento lento (medido ≈ 0.0011 del alto por cuadro hacia arriba,
     empuje 1.0 → 1.02) y borde izquierdo desenfocado. Con caja [x, y, w, h]: ventana estática sobre negro (corte seco).
-    src: captura propia (opcional; si no, página por código con estilo/titulo/acento/seed) · scroll · alto_pagina (en pantallas)
-    · zoom_pagina (1.7 a pantalla, 1.0 en ventana)."""
+    src: captura propia (opcional; si no, página por código con estilo/titulo/acento/seed y tu contenido en `secciones` y `fotos`:
+    ["src/a.jpg", {"src", "foco": [x, y], "zoom"}]) · scroll · alto_pagina (en pantallas)
+    · zoom_pagina (1.25 a pantalla, 1.7 en ventana; 1.9 a pantalla en 9:16)."""
+    def _fotos():
+        o = []
+        for q in s.get("fotos", []):
+            q = {"src": q} if isinstance(q, str) else q
+            c = q.get("foco", [.5, .5])
+            o.append(_look(_cover(_fuente_cuadro(R, q["src"]), 640, 460, c[0], c[1], q.get("zoom", 1.0)), q.get("look")))
+        return o
     W, H = R.W, R.H
     p = i / max(s["dur"] - 1, 1)
     caja = s.get("caja")
@@ -601,11 +766,11 @@ def bt_sitio(R, s, i, k):
         if pg.shape[0] < h:
             pg = cv2.copyMakeBorder(pg, 0, h - pg.shape[0], 0, 0, cv2.BORDER_CONSTANT, value=(252, 252, 252))
     else:
-        zp = s.get("zoom_pagina", 1.0 if caja else 1.7)      # a pantalla el reel muestra la captura ampliada (texto grande y blando)
-        key = ("pg", w, h, zp, s.get("seed", 1), s.get("estilo", "tienda"), s.get("titulo"), s.get("acento"))
+        zp = s.get("zoom_pagina", 1.7 if caja else 1.25)      # letra más grande sin perder nitidez; el acomodo se ajusta
+        key = ("pg", w, h, zp, s.get("seed", 1), s.get("estilo", "tienda"), s.get("titulo"), s.get("acento"), str(s.get("secciones")), str(s.get("fotos")))
         if key not in _PAG:
-            pq = pagina(int(w / zp), int(h * s.get("alto_pagina", 1.6) / zp), s.get("seed", 1), s.get("estilo", "tienda"), s.get("titulo", "mi primera página"), s.get("acento", "#1f4fa8"))
-            _PAG[key] = pq if zp == 1.0 else cv2.resize(pq, (w, int(pq.shape[0] * w / pq.shape[1])), interpolation=cv2.INTER_CUBIC)
+            _PAG[key] = pagina(w, int(h * s.get("alto_pagina", 1.6)), s.get("seed", 1), s.get("estilo", "tienda"), s.get("titulo", "mi primera página"),
+                               s.get("acento", "#1f4fa8"), s.get("secciones"), _fotos(), zp)
         pg = _PAG[key]
     y = int(min(max(s.get("y_ini", 0.0) * h + s.get("scroll", 0.0011) * h * i, 0), pg.shape[0] - h))
     vis = pg[y:y + h]
@@ -893,7 +1058,7 @@ def bt_flecha(frame, g, lf, W, H, seed, R):
         return
     frame[:] = _mix(np.full_like(frame, col), frame, capa)
 
-SHOTS = {"bt_palabra_gigante": bt_palabra_gigante, "bt_detras": bt_detras, "bt_foto": bt_foto, "bt_carga": bt_carga,
+SHOTS = {"bt_palabra_gigante": bt_palabra_gigante, "bt_recorte": bt_recorte, "bt_detras": bt_detras, "bt_foto": bt_foto, "bt_carga": bt_carga,
          "bt_sitio": bt_sitio, "bt_logo": bt_logo, "bt_boton": bt_boton, "bt_cierre": bt_cierre}
 GFX = {"bt_bloque": bt_bloque, "bt_flecha": bt_flecha, "bt_cursor": bt_cursor}
 TRANS = {}

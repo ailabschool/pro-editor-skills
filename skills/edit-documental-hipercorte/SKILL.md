@@ -16,7 +16,7 @@ Carga también, según haga falta: `subtitulo-acumulativo-centrado`, `transicion
 Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se usa desde el repo o desde el paquete de `montaje-documental-hipercorte`. Si eres un agente, no te saltes estos pasos.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH. Las fuentes vienen en `kit/fonts`; si falta una, el motor se detiene y lo dice.
-2. **Comprueba tu máquina**: `python3 kit/verificar.py examples/demo-hipercorte` debe terminar en «Todo listo» (su material viene en el repo).
+2. **Comprueba tu máquina**: `python3 kit/verificar.py examples/demo-hipercorte` debe terminar en «Todo listo» («El espejo de oro»: material moderno a color, viene en el repo).
 3. **Con tu contenido** cambia textos, clips y tiempos; no cambies tamaños, curvas ni colores de las reglas: son las medidas del video de referencia.
 4. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
 
@@ -34,6 +34,25 @@ Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se 
 10. **Las capturas de pantalla van inclinadas**, con foco selectivo, y la cámara empuja hacia la que importa.
 11. **Una sola línea de énfasis** por video: crece 1 → 1.62× sobre negro y se suelta con blanco + negativo.
 12. **Cierre**: plano largo (40 cuadros) con la llamada a la acción, baja de luz, la marca entra cruzando un corte y todo funde a negro.
+
+## Escenas que se llenan con tu material
+
+El ejemplo «El espejo de oro» (24.5 s, 29 planos, 16:9 y 9:16) está hecho solo con clips y fotos modernas a color. Estas son las piezas; cópialas de `examples/demo-hipercorte/build_edl.py` y cambia `src`, textos e `in`:
+
+| Escena | Qué hace | Claves que vas a tocar |
+|---|---|---|
+| `ap_tarjeta` + `src` | Gancho: tu clip en una tarjeta luminosa que crece sobre un campo 3D de cifras. `desde: 13` hace que el primer cuadro ya sirva de miniatura | `src`, `in`, `foco` [x, y], `zoom`, `dentro` (look), `titulo` [chica, grande, chica], `titulo_escala`, `corre` (tarjeta a la derecha), `campo` (tus cifras), `detras` (imagen borrosa de fondo) |
+| `ap_zambullida` + `src` | Sigue la tarjeta y cae hacia un punto con giro, vetas de luz y partículas | las mismas y `punto` [x, y]; `in` = donde quedó la tarjeta |
+| gfx `contador_relieve` | Cifra gigante que nace girada y cruza el corte | `de`, `a`, `cuadros`, `persp`, `sufijo`, `alto`, `x`, `y` |
+| `panal` | Retícula de hexágonos de luz que converge sobre tu imagen | `src`, `luz`, `reticula`, `color` |
+| `tarjetas_tunel` | Tres clips inclinados sobre un túnel; la cámara empuja hacia el último | `srcs` [{`src`, `in`, `look`, `foco`, `zoom`}], `empuja`, `colores` |
+| `foto_viva` | Una foto fija que parece toma: cámara 2.5D por capas, humo o gas que fluye, chispas | `src`, `s`, `x`, `y`, `amp`, `mov`, `flujo`, `chispas`, `respira`; usa `<foto>_prof.jpg` |
+| `rastreo_puntos` | N puntos de rastreo reales, pegados a lo que se mueve en la toma | `src`, `n`, `llena`, `etiquetas`, `look_toma`, `fondo` |
+| `ocular_propio` | Match cut de círculos: una imagen por cuadro en la misma apertura | `discos` [{`src`, `c` [x, y], `r`, `in`}], `diam`, `giro` |
+| `muro_tarjetas` + `srcs` | Muro de imágenes con retroceso 1 → 0.22, cada una con su color | `srcs` (ruta o [ruta, segundo, look]), `seed` |
+| post `termico` | Paleta de cámara térmica sobre el plano | `sube`, `mezcla` |
+
+**Mapa de profundidad para `foto_viva`**: imagen gris del mismo encuadre (claro = cerca), 420–480 px de lado. Sale de cualquier modelo de profundidad (los del ejemplo, con MiDaS small) o la pintas a mano con tres grises: fondo, medio, frente. Sin mapa usa una rampa vertical, que sirve para paisajes.
 
 ## Curva de ritmo (plantilla de 60–75 s)
 
@@ -55,7 +74,7 @@ Para piezas de 20–30 s usa gancho, aceleración, una pieza grande, énfasis y 
 1. **Guion a frases**: parte el texto en frases de 1–4 palabras. Marca la frase clave (énfasis) y la llamada a la acción.
 2. **Tiempos**: con voz, alinea palabras y pásalas a cuadros. Sin voz, 5–8 cuadros por palabra y 2–4 de aire entre frases.
 3. **Lista de planos**: una fila por idea — material literal, duración, look, cámara, recurso de entrada. Revisa contra las reglas 1, 5 y 8.
-4. **Material**: stock o archivo con licencia clara (ver `public-domain-footage-sourcing`, `material-real-video`). Mínimo 720p; lo de archivo a 480p solo en planos cortos o en tarjetas.
+4. **Material**: stock o archivo con licencia clara (ver `public-domain-footage-sourcing`, `material-real-video`). A color y a 1080p; una foto grande con `foto_viva` rinde más que un clip viejo. Lo de archivo a 480p, solo en planos de menos de 8 cuadros o en tarjetas.
 5. **EDL**: escribe un `build_edl.py` como el de `examples/demo-hipercorte` (los subtítulos se anclan al plano donde arrancan). Referencia en `kit/EDL.md`.
 6. **Revisión rápida**: `--sheet` cada 4 cuadros y `--still` de 8 cuadros clave. Corrige antes de renderizar.
 7. **Render**: `python3 kit/proedit.py edl.json salida.mp4`. Monta el audio aparte con ffmpeg.
@@ -78,14 +97,14 @@ Para piezas de 20–30 s usa gancho, aceleración, una pieza grande, énfasis y 
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 El estilo se midió en 16:9, pero el kit lo compone igual en vertical para Reels, TikTok y Shorts.
 
 - **Cómo pedirlo:** `"w": 1920, "h": 1080` (o `"formato": "16:9"`) y `"w": 1080, "h": 1920` (o `"formato": "9:16"`). La demo: `python3 build_edl.py --formato 9:16` → `edl_916.json`.
 - **Tamaños:** subtítulo y `title` son fracción del alto; en 9:16 van a `size` 0.036 y títulos a la mitad (0.2 → 0.1, 0.135 → 0.09). Contador, tablero de fechas, marca con puntos y cierre se miden sobre el lado corto y no hay que tocarlos.
 - **Composición que cambia sola:** losetas 4×8, pantalla partida en dos filas, tablero de fechas apilado, ventana 4:3 al 94 % del ancho.
-- **Composición que cambias tú en el EDL:** tarjetas más anchas (`w` 0.46 → 0.66) y repartidas a lo alto; título de apertura bajo la tarjeta; barras del tablero en x 0.12–0.6 con base en y 0.76; cierre con `sting` en x 0.17 y nombre en x 0.28.
+- **Composición que cambias tú en el EDL:** el encuadre de cada foto (`x`, `y`, `s` de `foto_viva`), la altura del subtítulo cuando hay contador (0.56) y el tamaño del título de una palabra (0.235 → 0.098). `ap_tarjeta`, `tarjetas_tunel` y `muro_tarjetas` se acomodan solas a lo alto.
 - **Área segura vertical:** texto entre x 0.07–0.93 e y 0.13–0.76; `caption_style.max_w` 0.86.
 - El material 16:9 se recorta al centro: elige planos con el sujeto centrado o mueve `cam.x` (×3.16 respecto al valor horizontal).
 
@@ -96,6 +115,13 @@ El estilo se midió en 16:9, pero el kit lo compone igual en vertical para Reels
 - Llamada a la acción: comentar y seguir la cuenta.
 - Sin golpes de zoom repetidos: el empuje exponencial se usa 1–2 veces por video.
 - Noticias y tendencias: material real de la noticia en las tarjetas inclinadas y cifras como contador o barras.
+
+## Qué cambió (25 dic 2026)
+
+- El ejemplo es otro: antes, archivo en blanco y negro de los 50, oscuro y con poco en cuadro; ahora, material moderno a color de la NASA y ESA/Webb. Medido contra el reel en los primeros 25 s: movimiento por cuadro 14.2 (reel 13.7), saturación 124 (123), luz media 59 (67).
+- Escenas nuevas o abiertas a tu material: la tabla de arriba.
+- El archivo viejo (`clip_*`, `still_*` y `extra/` en `examples/demo-hipercorte/src`) queda solo para la reconstrucción medida; el ejemplo ya no lo usa.
+- **Lo que sigue por debajo del reel**: el reel tiene rostros en primer plano y tomas propias filmadas; aquí no hay rostros a propósito (nadie identificable) y la luz media queda un poco más baja.
 
 ## Lo que no se copia
 

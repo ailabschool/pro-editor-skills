@@ -3,8 +3,9 @@
 Escenas (SHOTS):
   da_plano      material de archivo con virado por plano (LUT sobre luma, con rampa entre virados), desenfoque,
                 barrido, empuje y niveles crema (blanco #fbece0, negro #1b1718)
-  da_recorte    persona recortada (MediaPipe) sobre color liso (rojo / crema / blanco) que sube desde abajo, con golpe de
-                acercamiento y textos gigantes DETRÁS del sujeto (frase cursiva compuesta, palabra serif gigante)
+                Con "mate" (PNG del sujeto) la foto fija se separa en capas: paralaje 2.5D y textos DETRÁS de la gente
+  da_recorte    persona recortada (con "mate" propio o MediaPipe) sobre color liso (rojo / crema / blanco) que sube desde
+                abajo, con golpe de acercamiento y textos gigantes DETRÁS del sujeto (frase cursiva, palabra serif gigante)
   da_letrero    tarjeta de título de archivo: muro de ladrillo + letras metálicas con relieve, dibujado por código
   da_tv         persona dentro de un televisor CRT sobre mueble oscuro (vidrio curvo, reflejo, líneas, encendido)
   da_documento  página de ensayo escaneada a pantalla completa con título que se resalta en rojo
@@ -131,6 +132,9 @@ ESTILOS = {
     "serif_roja":    ("InstrumentSerif-Regular.ttf", None, -0.03, False, ROJO_TXT),
     "versalitas":    ("InstrumentSerif-Regular.ttf", None, 0.10, True, CREMA),
     "espaciada":     ("Inter-var.ttf", {"wght": 600}, 0.32, True, CREMA),
+    "romana":        ("sis/LiberationSerif-Regular.ttf", None, -0.055, False, CREMA),
+    "romana_roja":   ("sis/LiberationSerif-Regular.ttf", None, -0.055, False, ROJO_TXT),
+    "roja_gigante":  ("Inter-var.ttf", {"wght": 660}, -0.06, False, ROJO_TXT),
     "etiqueta":      ("Inter-var.ttf", {"wght": 700}, -0.01, True, CREMA),
     "logo":          ("Inter-var.ttf", {"wght": 800}, 0.16, True, "#ffffff"),
 }
@@ -200,6 +204,17 @@ def texto(t, px, est="sans", color=None, brillo=.5, R=None, tracking=None, cursi
     _TC[key] = out
     return out
 
+_SC = {}
+def _sombra(rgba, px):
+    """Mancha oscura y blanda del mismo texto: lo separa de un fondo claro o cargado sin que se note como sombra."""
+    if id(rgba) not in _SC:
+        a = cv2.GaussianBlur(cv2.dilate((rgba[..., 3] > 200).astype(np.uint8) * 255, np.ones((3, 3), np.uint8)), (0, 0), max(px * .16, 2))
+        out = np.zeros_like(rgba)
+        out[..., :3] = (10, 8, 12)
+        out[..., 3] = cv2.convertScaleAbs(a, alpha=1.5)
+        _SC[id(rgba)] = (out, rgba)                      # se guarda también el original: su id no se puede reciclar
+    return _SC[id(rgba)][0]
+
 def pegar(dst, rgba, cx, cy, alpha=1.0, blur=0.0, anchor="c"):
     """Pega BGRA centrado (o anclado a la izquierda). blur>0 desenfoca el alfa (entrada por desenfoque)."""
     if alpha <= 0:
@@ -243,7 +258,10 @@ def _dibuja_item(f, it, lf, W, H, R, pos=None):
     for p in partes:
         size = p.get("size", it.get("size", .04))
         px = int(size * U)
-        im = texto(p["t"], px, p.get("e", it.get("e", "sans")), p.get("color", it.get("color")), p.get("brillo", it.get("brillo", .5)), R)
+        bri = p.get("brillo", it.get("brillo", .5))
+        im = texto(p["t"], px, p.get("e", it.get("e", "sans")), p.get("color", it.get("color")), bri, R)
+        som = it.get("sombra", .6 if bri > 0 and not it.get("detras") else 0)
+        base = im
         if nat:
             x = (it.get("x", .5) + p.get("dx", 0)) * W if p is not it else it.get("x", .5) * W
             y = (it.get("y", .5) + p.get("dy", 0)) * H if p is not it else it.get("y", .5) * H
@@ -251,6 +269,8 @@ def _dibuja_item(f, it, lf, W, H, R, pos=None):
             x = x0 + (p.get("dx", 0) * U * 16 / 9. if p is not it else 0)
             y = y0 + (p.get("dy", 0) * U if p is not it else 0)
             im, x = _cabe(im, x, px, W, p.get("anchor", it.get("anchor", "c")))
+        if som and im is base:
+            pegar(f, _sombra(im, px), x, y + px * .03, a * som, b * px, p.get("anchor", it.get("anchor", "c")))
         pegar(f, im, x, y, a, b * px, p.get("anchor", it.get("anchor", "c")))
 
 def _filas(g, items, W, H, R):
@@ -356,6 +376,7 @@ def da_esquinas(frame, g, lf, W, H, seed, R):
         pad = int(px * .5) + 6
         x = mx - pad + w / 2 if k % 2 == 0 else W - mx + pad - w / 2
         y = my if k < 2 else yb
+        pegar(frame, _sombra(im, px), x, y, .7)
         pegar(frame, im, x, y, g.get("alpha", .95))
 
 def da_logo(frame, g, lf, W, H, seed, R):
@@ -381,16 +402,93 @@ def da_logo(frame, g, lf, W, H, seed, R):
         cv2.addWeighted(ov, a, frame, 1 - a, 0, frame)
 
 # ----------------------------------------------------------------------------- planos
-def da_plano(R, s, i, k):
-    """Archivo con virado. Claves: src, in, speed, zoom [a,b], x, y, virado (nombre | rampa), sat, desenfoque [a,b] (px),
-    barrido [[cuadro, px]...] (desenfoque horizontal), destello [cuadro, largo], alto_contraste, grano, niveles false."""
-    W, H, n = R.W, R.H, s["dur"]
-    im = _frame(R, s, i)
-    f = _cover(im, W, H, _kf(s.get("zoom", [1.0, 1.04]), i, n), _kf(s.get("x", 0), i, n), _kf(s.get("y", 0), i, n))
+_CAPA = {}
+def _capas(R, s, im):
+    """Foto + mate -> (fondo con el hueco del sujeto rellenado, mate). Se calcula una vez por foto."""
+    key = (s["src"], s["mate"])
+    if key not in _CAPA:
+        m = R.source(s["mate"]).frame(0)
+        m = m[..., 0] if m.ndim == 3 else m
+        if m.shape[:2] != im.shape[:2]:
+            m = cv2.resize(m, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_AREA)
+        h, w = im.shape[:2]
+        k = 360.0 / max(h, w)                            # el relleno va chico y borroso: solo asoma unos pixeles en la orilla
+        si = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+        sm = cv2.dilate(cv2.resize(m, (si.shape[1], si.shape[0]), interpolation=cv2.INTER_AREA), np.ones((7, 7), np.uint8))
+        rel = cv2.inpaint(si, (sm > 24).astype(np.uint8) * 255, 5, cv2.INPAINT_TELEA)
+        rel = cv2.resize(cv2.GaussianBlur(rel, (0, 0), 1.6), (w, h), interpolation=cv2.INTER_CUBIC)
+        md = cv2.GaussianBlur(cv2.dilate(m, np.ones((9, 9), np.uint8)), (0, 0), 3)
+        a = cv2.merge([md, md, md])
+        fondo = cv2.add(cv2.multiply(rel, a, scale=1 / 255), cv2.multiply(im, cv2.bitwise_not(a), scale=1 / 255))
+        if len(_CAPA) > 8:
+            _CAPA.clear()
+        _CAPA[key] = (fondo, m)
+    return _CAPA[key]
+
+def _mezcla(a, b, m):
+    """a donde m es blanco, b donde es negro."""
+    q = cv2.merge([m, m, m])
+    return cv2.add(cv2.multiply(a, q, scale=1 / 255), cv2.multiply(b, cv2.bitwise_not(q), scale=1 / 255))
+
+def _luz(f, i, n, l):
+    """Franja de luz que cruza el plano (una foto fija deja de verse quieta). {"x": [-.2, 1.2], "ancho": .22, "ang": 24,
+    "fuerza": .5, "color": "#ffd9a0"}: solo aclara, y pega más en lo que ya brilla."""
+    H, W = f.shape[:2]
+    h, w = max(H // 8, 1), max(W // 8, 1)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    t = np.tan(np.radians(l.get("ang", 24)))
+    d = (xx / w - _kf(l.get("x", [-.2, 1.2]), i, n)) + (yy / h - .5) * t * H / W
+    b = np.exp(-(d / (l.get("ancho", .22) / 2)) ** 2 * .7) * l.get("fuerza", .5)
+    b = cv2.resize((b * 255).clip(0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_LINEAR)
+    col = np.array(PE.hex2bgr(l.get("color", "#ffd9a0")), np.float32) / 255
+    g = cv2.multiply(f, cv2.merge([cv2.convertScaleAbs(b, alpha=float(c)) for c in col]), scale=1 / 110)
+    return cv2.add(f, g)
+
+def _tono(f, s, i):
     hc = s.get("alto_contraste")
     if hc:                                   # foto de archivo quemada: blancos reventados
-        f = cv2.convertScaleAbs(f, alpha=hc, beta=-(hc - 1) * 70)
-    f = virar(f, "color", s.get("sat", .8)) if s.get("virado") == "color" else virado_rampa(f, s.get("virado", "bn"), i)
+        f = cv2.convertScaleAbs(f, alpha=hc, beta=-(hc - 1) * s.get("pivote", 70))
+    return virar(f, "color", s.get("sat", .8)) if s.get("virado") == "color" else virado_rampa(f, s.get("virado", "bn"), i)
+
+def _textos(f, s, i, R, detras):
+    for t in s.get("textos", []):
+        lf = i - t.get("start", 0)
+        if bool(t.get("detras")) == detras and lf >= 0 and i < t.get("end", 10 ** 6):
+            _dibuja_item(f, t, lf, R.W, R.H, R)
+
+def da_plano(R, s, i, k):
+    """Archivo con virado. Claves: src, in, speed, zoom [a,b], x, y, virado (nombre | rampa), sat, desenfoque [a,b] (px),
+    barrido [[cuadro, px]...] (desenfoque horizontal), destello [cuadro, largo], alto_contraste, pivote, grano, niveles false.
+    Foto fija: mate (PNG del sujeto), paralaje [a,b] (cuánto más crece el sujeto que el fondo), textos [{..., "detras": true}],
+    luz {x, ancho, ang, fuerza, color}, respira (px de vaivén de la película; 1.6 en fotos, 0 en video)."""
+    W, H, n = R.W, R.H, s["dur"]
+    im = _frame(R, s, i)
+    z, ox, oy = _kf(s.get("zoom", [1.0, 1.04]), i, n), _kf(s.get("x", 0), i, n), _kf(s.get("y", 0), i, n)
+    foto = str(s.get("src", "")).lower().endswith((".jpg", ".jpeg", ".png"))
+    resp = s.get("respira", 1.6 if foto else 0)
+    if resp:                                 # la película baila un poco en la ventanilla: dos senos que no se repiten
+        ox += resp / 1920. * (math.sin(i * .83 + k) + .5 * math.sin(i * 2.7))
+        oy += resp / 1080. * (math.sin(i * 1.13 + 2 * k) + .5 * math.sin(i * 3.1))
+        z = max(z, 1.0) + .004
+    if s.get("mate"):
+        fondo, m = _capas(R, s, im)
+        p = _kf(s.get("paralaje", [0, .05]), i, n)
+        f = _tono(_cover(fondo, W, H, z, ox, oy), s, i)
+        bf = _kf(s.get("fondo_borroso", 0), i, n)
+        if bf > .3:
+            f = cv2.GaussianBlur(f, (0, 0), bf)
+        _textos(f, s, i, R, True)
+        z2 = z * (1 + p)
+        px, py = s.get("ancla", [.5, 1.0])   # el sujeto crece desde sus pies: no flota
+        ox2, oy2 = ox - (px - .5) * p, oy - (py - .5) * p
+        f = _mezcla(_tono(_cover(im, W, H, z2, ox2, oy2), s, i), f, _cover(m, W, H, z2, ox2, oy2))
+    else:
+        f = _tono(_cover(im, W, H, z, ox, oy), s, i)
+        _textos(f, s, i, R, True)
+    if s.get("luz"):
+        f = _luz(f, i, n, s["luz"])
+    if resp:                                 # parpadeo de exposición del proyector (±2 %)
+        f = cv2.convertScaleAbs(f, alpha=1 + .02 * math.sin(i * 2.3 + k) + .012 * math.sin(i * 5.1))
     bl = _kf(s.get("desenfoque", 0), i, n)
     if bl > .3:
         f = cv2.GaussianBlur(f, (0, 0), bl)
@@ -401,6 +499,7 @@ def da_plano(R, s, i, k):
     if d and d[0] <= i < d[0] + d[1]:
         t = 1 - abs((i - d[0]) / max(d[1] - 1, 1) * 2 - .6) / 1.4
         f = cv2.addWeighted(f, 1, np.full_like(f, PE.hex2bgr(CREMA)), max(t, 0) * .85, 0)
+    _textos(f, s, i, R, False)
     f = _grano(f, i + k * 7, s.get("grano", .06))
     return niveles(f) if s.get("niveles", True) else f
 
@@ -438,12 +537,13 @@ def _mascara(R, s, i, im):
 FONDOS = {"rojo": "#ea070c", "crema": CREMA, "blanco": "#fdf9f1", "negro": "#0a0708"}
 def da_recorte(R, s, i, k):
     """Persona recortada sobre color liso, con textos delante y DETRÁS.
-    Claves: src, in, fondo (rojo|crema|blanco|hex), virado del sujeto, alto (fracción del alto que ocupa la fuente) kf,
+    Claves: src, in, mate (PNG propio; sin él lo calcula MediaPipe), fondo (rojo|crema|blanco|negro|hex), virado del sujeto,
+    contraste (del sujeto), giro (grados) kf, alto (fracción del alto que ocupa la fuente) kf,
     cx, cy (centro de la fuente, fracción) kf, recorte [x0,y0,x1,y1] de la fuente, desenfoque kf, grano_sujeto,
     textos: [{"t","e","size","x","y","start","ent","detras":true,"color","end"}]."""
     W, H, n = R.W, R.H, s["dur"]
     im = _frame(R, s, i)
-    m = _mascara(R, s, i, im)
+    m = _capas(R, s, im)[1] if s.get("mate") else _mascara(R, s, i, im)
     c = s.get("recorte")
     if c:
         h0, w0 = im.shape[:2]
@@ -451,13 +551,9 @@ def da_recorte(R, s, i, k):
         im, m = im[sl], m[sl]
     fondo = PE.hex2bgr(FONDOS.get(s.get("fondo", "rojo"), s.get("fondo", "rojo")))
     f = np.full((H, W, 3), fondo, np.uint8)
-    def textos(detras):
-        for t in s.get("textos", []):
-            lf = i - t.get("start", 0)
-            if bool(t.get("detras")) != detras or lf < 0 or i >= t.get("end", 10 ** 6):
-                continue
-            _dibuja_item(f, t, lf, W, H, R)
-    textos(True)
+    _textos(f, s, i, R, True)
+    if s.get("contraste"):
+        im = cv2.convertScaleAbs(im, alpha=s["contraste"], beta=-(s["contraste"] - 1) * s.get("pivote", 90))
     suj = virar(im, s.get("virado", "bn"))
     suj = _grano(suj, i, s.get("grano_sujeto", 0), 1)
     h, w = suj.shape[:2]
@@ -469,6 +565,10 @@ def da_recorte(R, s, i, k):
         kk = al * F / h
         cy = H + (_kf(s.get("cy", .5), i, n) + al / 2 - 1) * F - al * F / 2
     M = np.float32([[kk, 0, cx - kk * w / 2], [0, kk, cy - kk * h / 2]])
+    gi = _kf(s.get("giro", 0), i, n)
+    if gi:                                   # leve balanceo sobre los pies
+        G = np.vstack([cv2.getRotationMatrix2D((cx, H), gi, 1.0), [0, 0, 1]])
+        M = (G @ np.vstack([M, [0, 0, 1]]))[:2].astype(np.float32)
     sw = cv2.warpAffine(suj, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     mw = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
     bl = _kf(s.get("desenfoque", 0), i, n)
@@ -476,7 +576,7 @@ def da_recorte(R, s, i, k):
         sw, mw = cv2.GaussianBlur(sw, (0, 0), bl), cv2.GaussianBlur(mw, (0, 0), bl)
     a = cv2.merge([mw, mw, mw])
     f = cv2.add(cv2.multiply(sw, a, scale=1 / 255), cv2.multiply(f, cv2.bitwise_not(a), scale=1 / 255))
-    textos(False)
+    _textos(f, s, i, R, False)
     f = _grano(f, i, s.get("grano", .05))
     return niveles(f, s.get("blanco", CREMA), s.get("negro", "#120a0a")) if s.get("niveles", True) else f
 

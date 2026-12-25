@@ -12,15 +12,9 @@ Consecuencia práctica: **el ejemplo sirve para comprobar que la skill funciona,
 
 **A · a la altura de la referencia** (técnica y aspecto general): `animacion-papel-rojo-negro`, `comic-edit`, `comparativa-boceto-final`, `cuaderno-mapa-mental-dibujado`, `documental-filosofia-grabado`, `montaje-relleno-fractal`, `portal-iris-zoom`, `frase-apilada-tipografias`, `ensayo-visual-objetos-tipografia`, `zoom-infinito-mosaico`, `siluetas-alto-contraste`, `glitch-onirico-terminal`, `montaje-tipografia-gigante`, `recomendacion-dia-n-cartel`, `ojo-pez-texto-curvo`, `transicion-rectangulos-revelado`, `edit-motivacional-hud-palabras`, `montaje-palabra-centrada-viaje`, `cinematic-text-behind-character` (16:9).
 
-**B · técnica correcta, el material del ejemplo la baja**: `montaje-cabeza-parlante-cortes`, `cabeza-parlante-texto-lateral-tv`, `kinetic-typography-video-ensayo`, `montaje-biografia-texto-grande`, `montaje-tarjetas-apiladas`, `video-ensayo-perfil-biografico`, `ensayo-cinematico-titular-gotico`, `edit-motivacional-palabra-gotica`, `cinematic-journal-handwriting`, `subtitulo-palabra-detras`, `tinta-particulas-tipografia`, `subtitulo-repartido-en-pantalla`, `subtitulo-palabra-cambia-tipografia`, `montaje-collage-papel`.
+**B · técnica correcta, el material del ejemplo la baja**: `montaje-cabeza-parlante-cortes`, `cabeza-parlante-texto-lateral-tv`, `montaje-tarjetas-apiladas`, `video-ensayo-perfil-biografico`, `ensayo-cinematico-titular-gotico`, `edit-motivacional-palabra-gotica`, `cinematic-journal-handwriting`, `subtitulo-palabra-detras`, `tinta-particulas-tipografia`, `subtitulo-repartido-en-pantalla`, `subtitulo-palabra-cambia-tipografia`, `montaje-collage-papel`.
 
-**C · por debajo de la referencia también en ejecución**:
-- `montaje-documental-hipercorte` / `edit-documental-hipercorte`: el ejemplo queda oscuro y con poco en cuadro; la referencia es luminosa y densa.
-- `subtitulado-luminoso`: la referencia parte de una toma nítida de estudio; el inserto del ejemplo es chico y borroso.
-- `cinematographic-text`: los planos del ejemplo son tintes planos; la referencia tiene imagen con profundidad.
-- `montaje-documental-archivo-tipografico`: el arranque (círculo quemado con texto mínimo) no tiene la fuerza del título de la referencia.
-- `motion-tipografia-retro-editorial`: tipografía más chica y cuadros más vacíos que la referencia.
-- `siluetas-tipografia-experimental`: los primeros planos son débiles frente a los de la referencia.
+**C · por debajo de la referencia también en ejecución**: ninguna. Las que estaban aquí se rehicieron el 25 de diciembre (abajo).
 
 ## Corregido en esta revisión
 
@@ -31,3 +25,18 @@ Consecuencia práctica: **el ejemplo sirve para comprobar que la skill funciona,
 ## Lo que falta
 
 Subir las de la lista C y rehacer los ejemplos de la lista B con material moderno (propio o generado), que es lo único que cierra la distancia con las referencias.
+
+## Rehechas el 25 de diciembre de 2026
+
+Ocho skills con ejemplo nuevo: material moderno y nítido que ya viene en el repo, composición propia para cada formato y escenas nuevas en el motor. Se revisaron a ojo contra su reel; esto es lo que todavía las separa.
+
+| Skill | Ejemplo nuevo | Lo que la referencia tiene y aquí falta |
+|---|---|---|
+| `montaje-documental-hipercorte` · `edit-documental-hipercorte` | «El espejo de oro»: el telescopio Webb | Rostros en primer plano |
+| `cinematographic-text` | «La mayor migración animal»: tomas de NOAA y NASA | Un gesto humano; las tomas de 720p se ven suaves en vertical |
+| `subtitulado-luminoso` | «Taller abierto»: estudio por capas | Una persona hablando a cámara; aquí es foto |
+| `kinetic-typography-video-ensayo` | «Dieciséis amaneceres»: la Estación Espacial | Más saltos de escala en la primera mitad |
+| `montaje-documental-archivo-tipografico` | Cuando «computadora» era una persona: archivo NACA | Película en movimiento; aquí casi todo es foto animada |
+| `motion-tipografia-retro-editorial` | El café, de la fruta a la taza | Video en las medias pantallas |
+| `siluetas-tipografia-experimental` | El hierro de tu sangre nació en una estrella | Una persona filmada que gira; tiene destellos fuertes |
+| `montaje-biografia-texto-grande` | La computadora, de 27 toneladas a tu mano | Más planos en movimiento |
