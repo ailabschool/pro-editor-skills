@@ -2,8 +2,8 @@
 """¿Qué skill no enseña su resultado? Revisa que cada una muestre una imagen en su SKILL.md y en docs/FORMATOS.md, y que ninguna
 imagen ni enlace de la documentación esté roto.
 
-En README.md y docs/ las imágenes van con la dirección RAW de abajo y no con ruta relativa: con muchas a la vez, GitHub rechaza
-algunas de las relativas y la página sale con huecos.
+En README.md y docs/ las imágenes van con la dirección RAW de abajo y no con ruta relativa: ahorra un salto por imagen en páginas
+que cargan muchas.
 
   python3 kit/ejemplos.py        # termina en «Todas muestran su ejemplo» o lista lo que falta (sale con error)"""
 import os, re, sys

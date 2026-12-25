@@ -405,7 +405,7 @@ Material: `/examples/demo-hipercorte/CREDITS.md` y `examples/paridad/a_apertura/
 
 - Una skill por técnica o por estilo completo; el estilo completo solo orquesta a las de técnica.
 - **Ninguna skill sin ejemplo a la vista:** su `SKILL.md` enseña una imagen de su salida y aparece en [docs/FORMATOS.md](docs/FORMATOS.md). `python3 kit/ejemplos.py` dice cuáles faltan.
-- Las imágenes de este README y de `docs/` llevan la dirección completa de `raw.githubusercontent.com`: con ruta relativa y tantas a la vez, GitHub deja huecos.
+- Las imágenes de este README y de `docs/` llevan la dirección completa de `raw.githubusercontent.com`, que ahorra un salto por imagen. Si ves huecos, recarga: a veces GitHub tarda en servirlas.
 - Todo número de una skill sale de una medición guardada en `references/`.
 - Los videos de referencia no se guardan ni se copian sus textos, personas, marcas o logotipos: se copia la gramática.
 - Toda skill funciona en 16:9 y en 9:16: su ejemplo trae el EDL de ambos formatos y su `SKILL.md` la sección «Formatos».
