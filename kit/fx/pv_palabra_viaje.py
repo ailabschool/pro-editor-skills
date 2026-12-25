@@ -31,9 +31,15 @@ FONTS = {
     "pixel":     ("pv/VT323-Regular.ttf", None, 0.0),       # mono de píxel (estado 3)
     "mono":      ("pv/IBMPlexMono-Bold.ttf", None, 0.0),    # monoespaciada de máquina
     "dingbat":   ("pv/DejaVuSans.ttf", None, 0.0),          # símbolos (estado 4)
+    "simbolos":  ("pv/DejaVuSans.ttf", None, 0.0),          # símbolos que tú escribes, sin sustituir letras
     "slab":      ("pv/AlfaSlabOne-Regular.ttf", None, 0.0), # serif de losa (estado 5)
     "italic":    ("pv/AlfaSlabOne-Regular.ttf", None, 0.28),# itálica gruesa (estado 6, inclinación sintética)
     "serif":     ("PTSerif-Bold.ttf", None, 0.0),
+    # equivalentes libres más cercanos a los seis estados del ciclo de «music» (los usa sr_subtitulo por defecto)
+    "fina":      ("pv/ElsieSwashCaps-Regular.ttf", None, 0.0),  # estado 2: serif de trazo finísimo con remates
+    "consola":   ("pv/PressStart2P-Regular.ttf", None, 0.0),    # estado 3: píxel ancho de consola
+    "blanda":    ("pv/YoungSerif-Regular.ttf", None, 0.0),      # estado 5: serif blanda
+    "rotulo":    ("pv/OleoScript-Bold.ttf", None, 0.0),         # estado 6: manuscrita gruesa de rótulo
 }
 # orden medido del ciclo de «music» en DdNV (cuadros 30-79): 2 cuadros por estado, periodo 12
 CYCLE = ["sans", "display", "pixel", "dingbat", "slab", "italic"]
@@ -58,7 +64,7 @@ def _xratio(key):
     """alto de x / px de la fuente (para dimensionar por alto de x, que es lo que se mide en el reel)."""
     if key not in _xr:
         f = _font(key, 200)
-        ch = "x" if key != "dingbat" else "✕"
+        ch = "x" if key not in ("dingbat", "simbolos") else "✕"
         bb = f.getbbox(ch)
         _xr[key] = max((bb[3] - bb[1]) / 200.0, 0.2)
     return _xr[key]
@@ -249,12 +255,60 @@ def _tone_lut(p):
         _lut[key] = np.clip(tone, 0, 255).astype(np.uint8).reshape(256, 1, 3)
     return _lut[key]
 
+def _giros(f, p):
+    """Giros de color de película, antes de la curva y solo donde manda ese color (0 = sin cambio):
+    "azules" 0–1 lleva el azul de cielo a turquesa; "verdes" 0–1 lleva el verde de follaje a oliva dorado."""
+    az, ve = p.get("azules", 0), p.get("verdes", 0)
+    if not az and not ve:
+        return f
+    b, g, r = cv2.split(f)
+    if az:
+        d = cv2.subtract(b, cv2.max(r, g))
+        g = cv2.add(g, cv2.convertScaleAbs(d, alpha=0.8 * az))
+        r = cv2.subtract(r, cv2.convertScaleAbs(d, alpha=0.3 * az))
+    if ve:
+        d = cv2.subtract(g, cv2.max(r, b))
+        r = cv2.add(r, cv2.convertScaleAbs(d, alpha=0.9 * ve))
+        b = cv2.subtract(b, cv2.convertScaleAbs(d, alpha=0.4 * ve))
+    return cv2.merge([b, g, r])
+
+def _tapa(f, p, i, s, W, H, R):
+    """Difumina marcas o rótulos que trae la toma. "tapa": [[u, v, ancho, alto], ...] en fracción de la TOMA (0–1), así
+    cae en su lugar en cualquier formato y encuadre. Si la marca se mueve: {"camino": [[cuadro, u, v], ...], "tam": [ancho,
+    alto]} la sigue por esos puntos; "fuerza" (0.9) es el desenfoque: en marcas grandes usa 0.25–0.4 para que no se note."""
+    sh, sw = R.source(s["src"]).frame(s.get("in", 0) + i / R.fps * s.get("speed", 1.0)).shape[:2]
+    q = min(1.0, i / max(1.0, s.get("dur", 1) - 1.0))
+    cam = s.get("cam", {})
+    e = PE.EASE[cam.get("ease", "linear")](q)
+    c = PE.quad(sw, sh, W, H, PE.kf(cam.get("s", 1.0), e), PE.kf(cam.get("x", 0), e), PE.kf(cam.get("y", 0), e))
+    (x0, y0), bw, bh = c[0], c[1][0] - c[0][0], c[3][1] - c[0][1]
+    for t in p["tapa"]:
+        fz = 0.9
+        if isinstance(t, dict):
+            fz = t.get("fuerza", 0.9)
+            c_ = np.array(t["camino"], np.float64)
+            t = [np.interp(i, c_[:, 0], c_[:, 1]), np.interp(i, c_[:, 0], c_[:, 2])] + list(t["tam"])
+        u, v = t[:2]
+        cx, cy, a, b = x0 + u * bw, y0 + v * bh, max(2.0, t[2] * bw / 2), max(2.0, t[3] * bh / 2)
+        m = int(max(a, b) * 0.6) + 4
+        X0, Y0, X1, Y1 = int(max(0, cx - a - m)), int(max(0, cy - b - m)), int(min(W, cx + a + m)), int(min(H, cy + b + m))
+        if X1 - X0 < 3 or Y1 - Y0 < 3:
+            continue
+        roi = f[Y0:Y1, X0:X1]
+        bl = cv2.GaussianBlur(roi, (0, 0), max(1.5, min(a, b) * fz))
+        ma = np.zeros(roi.shape[:2], np.float32)
+        cv2.ellipse(ma, (int(cx - X0), int(cy - Y0)), (int(a * 1.15), int(b * 1.25)), 0, 0, 360, 1.0, -1)
+        ma = cv2.GaussianBlur(ma, (0, 0), max(1.2, min(a, b) * 0.35))[..., None]
+        f[Y0:Y1, X0:X1] = (roi * (1 - ma) + bl * ma).astype(np.uint8)
+    return f
+
 def _match_lut(p, s, R):
     """LUT BGR (256,1,3): p2/p50/p98 de cada canal del plano (cuadro central de la fuente) -> sombras/medios/altas."""
-    key = ("m", str(s.get("src")), s.get("in", 0), s.get("dur"), p.get("shadows"), p.get("mids"), p.get("highs"), p.get("pct", (2, 50, 98)))
+    key = ("m", str(s.get("src")), s.get("in", 0), s.get("dur"), p.get("shadows"), p.get("mids"), p.get("highs"), str(p.get("pct", (2, 50, 98))),
+           p.get("azules", 0), p.get("verdes", 0))
     if key not in _lut:
         src = R.source(s["src"]).frame(s.get("in", 0) + s.get("dur", 24) / 2 / R.fps * s.get("speed", 1.0))
-        sm = cv2.resize(src, (256, 256), interpolation=cv2.INTER_AREA)
+        sm = _giros(cv2.resize(src, (256, 256), interpolation=cv2.INTER_AREA), p)
         tgt = [_hex(p.get("shadows", "#16302a")), _hex(p.get("mids", "#7f7b4c")), _hex(p.get("highs", "#e6d69c"))]
         xs = np.arange(256, dtype=np.float32)
         ch = []
@@ -291,11 +345,15 @@ def _shake(i, amp, seed):
 def post_pelicula(f, p, i, s, R):
     """{"type":"pv_pelicula", "shadows":"#16302a","mids":"#7f7b4c","highs":"#e6d69c" (colores medidos del
         original en p2/p50/p98), "match":true (curva por canal; false = mapa de degradado con "mix"),
+        "azules":0–1 (cielo a turquesa),"verdes":0–1 (follaje a oliva),"tapa":[[u,v,ancho,alto]] (difumina marcas de la toma),
+        "tono":0–0.5 (virado parcial a sombras-medios-altas: une los tonos sueltos),
         "sat":1.0,"blacks":0,"whites":1,"gamma":1.0 (niveles extra opcionales),"soft":1.1,"halation":0.18,"bloom":0.12,
         "grain":0.035,"vignette":0.28, "shake":0 (px a 1080; 6-14 = en mano), "mblur":0,
         "leak":{"start":0,"dur":20,"color":"#ff9a3c","x":0.85,"y":0.15,"amt":0.6}}"""
     H, W = f.shape[:2]
     k = H / 1080.0
+    if p.get("tapa"):
+        f = _tapa(np.ascontiguousarray(f), p, i, s, W, H, R)
     # cámara en mano (antes del etalonaje, como en el material original)
     amp = p.get("shake", 0) * k
     if amp > 0:
@@ -314,6 +372,7 @@ def post_pelicula(f, p, i, s, R):
         f = cv2.GaussianBlur(f, (0, 0), p.get("soft", 1.1) * k)
     # tono. "match" (por defecto): curva de 3 puntos por canal que lleva el p2/p50/p98 de cada canal del plano
     # a los colores medidos de sombras/medios/altas del original. Si no, mapa de degradado mezclado ("mix").
+    f = _giros(f, p)
     if p.get("match", True):
         f = cv2.LUT(f, _match_lut(p, s, R))
     else:
@@ -322,6 +381,10 @@ def post_pelicula(f, p, i, s, R):
         tone = cv2.LUT(cv2.merge([gray, gray, gray]), lut)
         mix = p.get("mix", 0.42)
         f = cv2.addWeighted(f, 1 - mix, tone, mix, 0)
+    tn = p.get("tono", 0)
+    if tn > 0:      # virado parcial: junta los tonos sueltos de la toma en la gama sombras-medios-altas del plano
+        gray = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+        f = cv2.addWeighted(f, 1 - tn, cv2.LUT(cv2.merge([gray, gray, gray]), _tone_lut(p)), tn, 0)
     sat = p.get("sat", 1.25)
     if sat != 1:
         hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)

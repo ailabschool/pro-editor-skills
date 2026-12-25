@@ -6,9 +6,12 @@ para el subtítulo pequeño). Aquí solo está lo nuevo:
 Escenas (SHOTS):
   tl_estudio   persona recortada (MediaPipe o matte ya hecho) sobre pared de estudio oscura #1a1b20, con la mesa
                del material apenas visible; deja el espacio libre para el texto lateral
+  tl_set       toma filmada en un set, corrida hacia un lado y fundida a pared oscura: abre el espacio libre para el
+               texto aunque la toma original venga llena (sin recortar a la persona)
   tl_tv        cuarto oscuro dibujado por código con televisores CRT; la pantalla principal muestra clips o
                imágenes que cambian por corte (a 12 fps, opcional paleta de cartel), halo, empuje lento del
-               cuarto y la persona recortada fija en primer plano
+               cuarto y la persona recortada fija en primer plano. Con "set": {img, pantalla} el cuarto es una foto o
+               un cuadro filmado con una tele de verdad; {"apaga": true} en `pantallas` la apaga como un tubo
 Gráficos (GFX):
   tl_lateral   palabras GRANDES gris azulado translúcido que se reemplazan en el mismo lugar; «cola» de 1 cuadro
                sobre el plano siguiente; elemento «marca» (rótulo dibujado por código en lugar de una palabra);
@@ -84,7 +87,7 @@ def matte_persona(frame, key=None):
     c = np.squeeze(res.confidence_masks[0].numpy_view()).astype(np.float32)
     m = cv2.resize((np.clip((c - .4) / .3, 0, 1) * 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_LINEAR)
     if key is not None:
-        if len(_MASKC) > 600:
+        if len(_MASKC) > 60:           # cada máscara pesa ~2 MB: con 600 un render largo se quedaba sin memoria
             _MASKC.clear()
         _MASKC[key] = m
     return m
@@ -106,6 +109,9 @@ def _capa_persona(R, p, i, W, H):
             m = cv2.resize(m, (src.shape[1], src.shape[0]))
     else:
         m = matte_persona(src, key)
+    if p.get("recorte_pluma"):                        # funde la orilla izquierda del recorte (una mano que entra a medias)
+        n_ = max(int(p["recorte_pluma"] * m.shape[1]), 2); m = m.copy()
+        m[:, :n_] = (m[:, :n_].astype(np.float32) * np.linspace(0, 1, n_, dtype=np.float32)[None] ** 1.5).astype(np.uint8)
     if p.get("flip"):
         src = cv2.flip(src, 1); m = cv2.flip(m, 1)
     sh, sw = src.shape[:2]
@@ -181,6 +187,41 @@ def s_estudio(R, s, i, k):
         bg = _mezcla(mesa, bg, a)
     return _mezcla(P, bg, M)
 
+# ----------------------------------------------------------------------------- escena: toma filmada con pared abierta
+_FUNDE = {}
+def s_set(R, s, i, k):
+    """Toma filmada colocada en box [cx, cy, alto] (centro y alto del clip en fracción del cuadro) sobre pared oscura; las orillas
+    que quedan dentro del cuadro se funden: funde {izq, der, arr, aba} = tramo de fundido en fracción del cuadro (hueco = cuánto
+    se come antes de empezar a fundir por la izquierda). Claves: src, in,
+    speed, flip, pared, luz, empuje [1, 1.03] (con pivote en la caja), post para etalonar."""
+    W, H = R.W, R.H
+    src = R.source(s["src"]).frame(s.get("in", 0) + i / R.fps * s.get("speed", 1.0))
+    if s.get("flip"):
+        src = cv2.flip(src, 1)
+    sh, sw = src.shape[:2]
+    cx, cy, al = s.get("box", [.5, .60, .80] if _v(W, H) else [.64, .5, 1.0])
+    e = _kf(s.get("empuje", [1.0, 1.0]), i / max(s["dur"] - 1, 1))
+    px, py = s.get("pivote", [cx, cy])
+    z = al * H / sh * e
+    ox = (px + (cx - px) * e) * W - z * sw / 2; oy = (py + (cy - py) * e) * H - z * sh / 2
+    f = cv2.warpAffine(src, np.float32([[z, 0, ox], [0, z, oy]]), (W, H), flags=cv2.INTER_AREA if z < .8 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    bg = _pared(W, H, s.get("pared", PARED), s.get("luz", .25), cx, cy)
+    x0, y0, x1, y1 = ox / W, oy / H, (ox + z * sw) / W, (oy + z * sh) / H
+    fd = s.get("funde", {})
+    key = (W, H, round(x0, 3), round(y0, 3), round(x1, 3), round(y1, 3), str(fd))
+    if key not in _FUNDE:
+        if len(_FUNDE) > 8:
+            _FUNDE.clear()
+        xx = np.linspace(0, 1, W, dtype=np.float32); yy = np.linspace(0, 1, H, dtype=np.float32)
+        sua = lambda v: (lambda q: q * q * (3 - 2 * q))(np.clip(v, 0, 1))
+        mx = np.ones(W, np.float32); my = np.ones(H, np.float32)
+        if x0 > .001: mx *= sua((xx - x0 - fd.get("hueco", 0)) / max(fd.get("izq", .28), .01))
+        if x1 < .999: mx *= sua((x1 - xx) / max(fd.get("der", .28), .01))
+        if y0 > .001: my *= sua((yy - y0) / max(fd.get("arr", .12), .01))
+        if y1 < .999: my *= sua((y1 - yy) / max(fd.get("aba", .12), .01))
+        _FUNDE[key] = (np.outer(my, mx) * 255).astype(np.uint8)
+    return _mezcla(f, bg, _FUNDE[key])
+
 # ----------------------------------------------------------------------------- escena: cuarto con televisores
 def _superelipse(w, h, n=5.5):
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -202,9 +243,41 @@ def _tele(d, x0, y0, x1, y1, panel=.24, cuerpo=(30, 31, 36), z=1.0, lado="der"):
     d.rectangle([px0 + pw * .22, y0 + mg * 1.4 + 2.6 * r, px0 + pw * .78, y1 - mg * 1.3], fill=(21, 22, 26))
 
 _ROOM = {}
+def _cuarto_set(W, H, s, tv):
+    """Cuarto a partir de una imagen con una tele de verdad. set: {img, pantalla: [x0, y0, x1, y1] (fracción de la imagen),
+    luz: 1 (exposición), pared: "#…" (con qué se rellena lo que la imagen no alcanza)}. La imagen se escala para que su pantalla
+    caiga en `tv`; las orillas se funden a la pared."""
+    st = s["set"]; Z = s.get("zmax", 1.12)
+    path = PE.media(st["img"]); path = path if os.path.isabs(path) else os.path.join(s.get("_base", "."), path)
+    key = ("set", W, H, tuple(tv), str(st), Z, path)
+    if key not in _ROOM:
+        im = cv2.imread(path, cv2.IMREAD_COLOR)
+        if im is None:
+            raise SystemExit(PE._falta(path))
+        ih, iw = im.shape[:2]
+        x0, y0, x1, y1 = [a * b for a, b in zip(st["pantalla"], (iw, ih, iw, ih))]
+        W0, H0 = int(W * Z), int(H * Z)
+        z = tv[2] * W0 / (x1 - x0)
+        ox, oy = tv[0] * W0 - z * (x0 + x1) / 2, tv[1] * H0 - z * (y0 + y1) / 2
+        f = cv2.warpAffine(im, np.float32([[z, 0, ox], [0, z, oy]]), (W0, H0), flags=cv2.INTER_AREA if z < .8 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        if st.get("luz", 1.0) != 1.0:
+            f = cv2.convertScaleAbs(f, alpha=st["luz"])
+        xx = np.arange(W0, dtype=np.float32); yy = np.arange(H0, dtype=np.float32); m = np.ones((H0, W0), np.float32)
+        ft = .10 * H0
+        if ox > 0: m *= np.clip((xx - ox) / ft, 0, 1)[None]
+        if ox + z * iw < W0: m *= np.clip((ox + z * iw - xx) / ft, 0, 1)[None]
+        if oy > 0: m *= np.clip((yy - oy) / ft, 0, 1)[:, None]
+        if oy + z * ih < H0: m *= np.clip((oy + z * ih - yy) / ft, 0, 1)[:, None]
+        base = np.full_like(f, PE.hex2bgr(st.get("pared", "#0a0a0e")))
+        f = _mezcla(f, base, (m * 255).astype(np.uint8))
+        _ROOM[key] = (f, (int(tv[0] * W0 - z * (x1 - x0) / 2), int(tv[1] * H0 - z * (y1 - y0) / 2), int(z * (x1 - x0)), int(z * (y1 - y0))), Z)
+    return _ROOM[key]
+
 def _cuarto(W, H, s):
     """Cuarto dibujado una vez a Z× del cuadro. Devuelve (imagen, caja de la pantalla principal en px del cuarto, Z)."""
     tv = s.get("tv", [.5, .36, .44] if _v(W, H) else [.415, .60, .187])
+    if s.get("set"):
+        return _cuarto_set(W, H, s, tv)
     key = (W, H, tuple(tv), s.get("pared", "#1f2029"), s.get("zmax", 1.3), s.get("mesa_y", .30))
     if key in _ROOM:
         return _ROOM[key]
@@ -314,14 +387,32 @@ def s_tv(R, s, i, k):
     crop, texto}] (cada una entra por corte en `at`); cadencia 2 (12 fps); halo .5; curva 0 (abombado de barril, opcional);
     scan 0 (líneas; el original no las muestra); persona {src, in, box, flip, tono...} fija en primer plano."""
     W, H = R.W, R.H
+    s["_base"] = R.base
     room, (bx, by, bw, bh), Z = _cuarto(W, H, s)
     f = room.copy()
     its = [it for it in s.get("pantallas", []) if it.get("at", 0) <= i]
     msk = _superelipse(bw, bh, s.get("esquinas", 5.5))
-    if its:
+    luz_tele = None
+    apagada = its and its[-1].get("apaga") and i - its[-1].get("at", 0) >= 9
+    vidrio = f[by:by + bh, bx:bx + bw].copy() if s.get("set") else None      # el reflejo del vidrio real se conserva encima
+    if vidrio is not None and (not its or apagada):                          # tele apagada: vidrio oscuro con su reflejo
+        f[by:by + bh, bx:bx + bw] = _mezcla(cv2.convertScaleAbs(vidrio, alpha=s["set"].get("apagada", .42)), vidrio, msk)
+    if its and not apagada:
         it = its[-1]
         lf = i - it.get("at", 0)
-        scr = _pantalla_fuente(R, it, lf, bw, bh, s.get("cadencia", 2))
+        if it.get("apaga"):                                                  # tubo que se apaga: raya, punto y nada
+            ant = its[-2] if len(its) > 1 else {"color": "#ffffff"}
+            base_ = _pantalla_fuente(R, ant, lf + it.get("at", 0) - ant.get("at", 0), bw, bh, s.get("cadencia", 2))
+            ex, ey = [(1, .55), (1, .16), (1, .03), (.72, .014), (.30, .014), (.10, .02), (.05, .03), (.03, .03), (.02, .02)][lf]
+            ww_, hh_ = max(int(bw * ex), 3), max(int(bh * ey), 3)
+            b_ = cv2.addWeighted(cv2.resize(base_, (ww_, hh_), interpolation=cv2.INTER_AREA), max(0, 1 - lf * .4), np.full((hh_, ww_, 3), 255, np.uint8), min(1, lf * .4), 0)
+            scr = np.full((bh, bw, 3), (14, 12, 12), np.uint8)
+            scr[(bh - hh_) // 2:(bh - hh_) // 2 + hh_, (bw - ww_) // 2:(bw - ww_) // 2 + ww_] = b_
+            scr = cv2.max(scr, cv2.convertScaleAbs(cv2.GaussianBlur(scr, (0, 0), bw * .03), alpha=1.3))
+        else:
+            scr = _pantalla_fuente(R, it, lf, bw, bh, s.get("cadencia", 2))
+        if it.get("look"):
+            scr = PE.grade(scr, it["look"])
         cv_ = s.get("curva", 0)
         if cv_:
             scr = PE.barrel(scr, cv_)
@@ -334,6 +425,9 @@ def s_tv(R, s, i, k):
             ln = np.ones((bh, 1, 1), np.float32); ln[::max(int(3 * Z * H / 1080), 2)] = 1 - sc_
             scr = (scr * ln).astype(np.uint8)
         scr = cv2.convertScaleAbs(scr, alpha=s.get("brillo", 1.12), beta=10)
+        luz_tele = scr.reshape(-1, 3).mean(0)
+        if vidrio is not None:
+            scr = cv2.addWeighted(scr, 1, vidrio, s["set"].get("reflejo", .16), 0)
         # halo alrededor de la pantalla (blanco azulado, ~0.12 del ancho de la pantalla)
         halo = s.get("halo", .5)
         if halo > 0:
@@ -341,7 +435,7 @@ def s_tv(R, s, i, k):
             hm = np.zeros((bh + 2 * pad, bw + 2 * pad), np.uint8)
             hm[pad:pad + bh, pad:pad + bw] = msk
             hm = cv2.GaussianBlur(hm, (0, 0), bw * .085)
-            mean = scr.reshape(-1, 3).mean(0) * .35 + np.array([255, 250, 245]) * .65
+            mean = scr.reshape(-1, 3).mean(0) * .35 + np.array([255, 250, 245]) * .65 if vidrio is None else luz_tele * 1.15
             y0, x0 = by - pad, bx - pad
             ys0, xs0 = max(0, -y0), max(0, -x0)
             y1, x1 = min(f.shape[0], y0 + hm.shape[0]), min(f.shape[1], x0 + hm.shape[1])
@@ -359,6 +453,16 @@ def s_tv(R, s, i, k):
     if per:
         P, Mk, _, _ = _capa_persona(R, per, i, W, H)
         R._tl_mask = Mk
+        if per.get("luz_tele", 0) and luz_tele is not None:      # la tele le pega en la cara: luz del color de la pantalla desde su lado
+            tx, ty = (bx + bw / 2) / (W * Z), (by + bh / 2) / (H * Z)
+            key = ("luz", W, H, round(tx, 2), round(ty, 2))
+            if key not in _PARED:
+                yy, xx = np.mgrid[0:H:8, 0:W:8].astype(np.float32)
+                d_ = np.sqrt(((xx / W - tx) * W / max(W, H)) ** 2 + ((yy / H - ty) * H / max(W, H)) ** 2)
+                _PARED[key] = cv2.resize(np.clip(1 - d_ / .55, 0, 1) ** 1.5, (W, H))
+            g_ = cv2.cvtColor(P, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+            add = (_PARED[key] * g_ ** .8 * per["luz_tele"])[..., None] * luz_tele[None, None].astype(np.float32)
+            P = np.clip(P.astype(np.float32) + add, 0, 255).astype(np.uint8)
         out = _mezcla(P, out, Mk)
     return out
 
@@ -529,7 +633,7 @@ def p_destello(frame, p, i, s, R):
         return cv2.convertScaleAbs(frame, alpha=1.07)
     return frame
 
-SHOTS = {"tl_estudio": s_estudio, "tl_tv": s_tv}
+SHOTS = {"tl_estudio": s_estudio, "tl_set": s_set, "tl_tv": s_tv}
 GFX = {"tl_lateral": g_lateral, "tl_bloque": g_bloque}
 TRANS = {}
 POST = {"tl_destello": p_destello}

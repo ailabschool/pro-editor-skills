@@ -72,11 +72,13 @@ def huella(png):
     return cv2.resize(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (32, 32), interpolation=cv2.INTER_AREA).flatten().tolist()
 
 
-def cuadro(base, edl, g, png):
-    r = subprocess.run([sys.executable, os.path.join(KIT, "proedit.py"), edl, "--still", str(g), png], cwd=base,
-                       capture_output=True, text=True)
+def cuadros(base, edl, gs, tmp):
+    """Renderiza varios cuadros de un EDL en un solo proceso -> ({cuadro: png}, mensaje de error)."""
+    pngs = {g: os.path.join(tmp, f"{edl[:-5]}_{g}.png") for g in gs}
+    args = [x for g, p in pngs.items() for x in ("--still", str(g), p)]
+    r = subprocess.run([sys.executable, os.path.join(KIT, "proedit.py"), edl] + args, cwd=base, capture_output=True, text=True)
     err = [l for l in (r.stderr + r.stdout).splitlines() if l.strip() and not l.startswith(("W0000", "INFO", "WARNING"))]
-    return r.returncode, "\n         ".join(err[-4:])
+    return pngs, "\n         ".join(err[-4:])
 
 
 def ejemplo(base, proedit, rapido, crear):
@@ -114,10 +116,10 @@ def ejemplo(base, proedit, rapido, crear):
             j = json.load(open(e, encoding="utf-8"))
             tot = int(sum(s.get("dur", 0) for s in j.get("shots", [])))
             esp[n] = [{"cuadro": g} for g in sorted({max(0, int(tot * q)) for q in (0.3, 0.7)})]
+        pngs, err = cuadros(base, n, [c["cuadro"] for c in esp[n]], tmp) if esp.get(n) else ({}, "")
         for c in esp.get(n, []):
-            png = os.path.join(tmp, "c.png")
-            rc, err = cuadro(base, n, c["cuadro"], png)
-            if rc:
+            png = pngs[c["cuadro"]]
+            if not os.path.exists(png):
                 mal(f"{n} cuadro {c['cuadro']} no renderiza", err or "error sin mensaje")
                 continue
             h = huella(png)

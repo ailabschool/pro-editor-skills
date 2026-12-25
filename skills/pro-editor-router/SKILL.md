@@ -57,10 +57,6 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | un ensayo documental de hipercorte **completo**, con la edición medida de un video entero (30 partituras: cortes, transiciones, color, sonido), con otro tema y en 16:9 o 9:16 | `hipercorte-editorial-partituras` |
 | una historia real de ciencia, tecnología o IA contada con documentos y archivo, estilo propio | `historia-con-evidencia` |
 | efectos y música original que siguen cada transición del EDL, con voz a −14 LUFS | `diseno-sonoro-partitura` |
-| explicativo o noticia con voz en off donde cada palabra entra justo cuando se dice, en racimo junto al sujeto, con ventanas, una palabra enorme y una idea dibujada por frase (escenas como funciones de Python, sin EDL) | `montaje-racimo-palabra-exacta` |
-| música original generada en la computadora (ACE-Step), medirla contra referencias, poner la caída en la palabra clave | `musica-original-ace-step` |
-| una sigla o marca que la voz sintética dice raro o con una sílaba repetida, o revisar una voz antes de publicar | `revision-pronunciacion-voz` |
-| un render que tarda, se corta o hay que rehacer solo en parte; llevarlo a otra computadora | `granja-render-por-tramos` |
 | siluetas, ojos, manos o caminantes rellenos de texturas fractales que cambian cada cuadro (estilo «relleno fractal», ref. DdRkI5hMu64) | `montaje-relleno-fractal` |
 | collage sobre papel crema: fotos y video en marcos que cambian por corte, letra a mano, garabatos, recortes rasgados, personajes de papel (ref. DfsWa0dpXb5) | `montaje-collage-papel` |
 | «como el reel de la carrera de la IA», documental de corte rápido con archivo, texto mínimo al centro, 16:9 o 9:16 | `edit-documental-hipercorte` |

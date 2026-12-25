@@ -1,6 +1,7 @@
 # Fichas de técnica — De6cEBiI2rx
 
-Todo se hace con la escena `rr_revelado` (plugin `kit/fx/rr_rectangulos_revelado.py`). Coordenadas en fracción de la franja.
+Todo se hace con la escena `rr_revelado` (plugin `kit/fx/rr_rectangulos_revelado.py`). Coordenadas en fracción de la franja (del cuadro, si
+no hay franja). Los fragmentos de EDL son los de la reconstrucción del reel; en `build_edl.py` está cada patrón puesto sobre tomas filmadas.
 
 ## 1. Ventana que salta («salta»)
 - Qué se ve: un solo rectángulo de B que cambia de sitio y de formato (vertical, medio cuadro, tira) cada 4–6 cuadros.

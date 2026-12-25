@@ -1,23 +1,29 @@
-"""ig_insertos: insertos generados, sin material (skill general `insertos-generados`).
+"""ig_insertos: insertos generados (skill general `insertos-generados`).
 
-14 técnicas para cuando la voz dice algo abstracto y no hay imagen que lo ilustre: se dibujan por código. Las que
-necesitan un plano tuyo (`src`) lo dicen. Tamaños en fracción del lado corto: 16:9, 9:16 y 1:1.
+Planos de 1 a 3 s para cuando la voz dice algo que no se puede filmar: un olor, un recuerdo, un nervio, los años. Se hacen por
+código para que parezcan filmados (luz de un solo lado, foco corto, grano, cámara que se mueve poco) y varios parten de una toma tuya.
+Tamaños en fracción del lado corto: 16:9, 9:16 y 1:1. Una fuente de video es "src/x.mp4" o ["src/x.mp4", segundo]; `foco` [x, y]
+dice qué parte de la toma queda en el encuadre.
 
-SHOTS ig_simbolico     "modo": "trazos" (ramas que crecen), "ojos" (miradas que se encienden) o "dibujo" (línea que se llena de color y se quema)
-      ig_pelicula      interludio de película rayada, cinta y papel roto, 3 cuadros cada textura, con subtítulo fijo
-      ig_rostro        retrato (src) a alto contraste que alterna positivo y negativo, líneas que lo cruzan y franjas repetidas de los ojos
-      ig_materia       ráfaga de papel rasgado, brochazos, fuego y tinta, 4 cuadros cada uno
-      ig_grano         campo de trazos cortos orientados que fluye: respiro o fondo de texto
-      ig_doble         doble exposición: la silueta de una persona (src) rellena de otra textura, sobre un paisaje lavado
-      ig_aro           aro de luz con filo irisado, fijo a través de destellos y cambios de fondo
-      ig_metamorfosis  una misma mancha de luz se deforma entre destellos mientras cambia el fondo
-      ig_pintura       manchas de pintura simétricas que invaden el plano, se vuelven una forma de luz y colapsan a un icono
-      ig_fichas        palabra · icono · palabra; luego el icono se multiplica 4 → 16 → 64 mientras se completa la frase
-      ig_punta         cámara pegada a la punta de un plumón: baja, dobla, subraya la frase y se aleja
+SHOTS ig_humo          hilos de humo que suben de `focos`, se tuercen y se deshacen; con `src`, salen de las mechas de tu toma
+      ig_simbolico     "modo": "ramas" (señales que hacen fila y una que entra directo y enciende la red), "dibujo" (crayón sobre
+                       papel, a la luz de una vela) u "ojos" (franjas de miradas filmadas que se abren en lo negro)
+      ig_pelicula      con `src`, la toma como si saliera de un proyector de casa; sin `src`, película rayada, cinta y papel roto
+      ig_doble         doble exposición: en la sombra de una persona (src) se revela otra toma (relleno), desde `origen`
+      ig_aro           un aro de luz se queda quieto alrededor de lo importante mientras las tomas (srcs) cambian debajo
+      ig_punta         la cámara va pegada a la punta de un lápiz que subraya una palabra impresa y luego se aleja
+      ig_rostro        retrato (src) a alto contraste que alterna positivo y negativo, y franjas repetidas de los ojos
+      ig_materia       ráfaga de papel rasgado, brochazos, fuego y tinta
+      ig_grano         campo de trazos cortos que fluye: respiro o fondo de una frase
+      ig_metamorfosis  una mancha de luz se va volviendo llama mientras cambia la toma de atrás
+      ig_pintura       pintura simétrica que invade el plano, se vuelve luz y colapsa a una forma chica
+      ig_fichas        palabra · ícono · palabra; luego el ícono se multiplica 4 → 16 → 64 mientras se completa la frase
+GFX   ig_frase         frase chica en el hueco de la toma, palabra por palabra; *palabra* va en cursiva y «|» corta renglón
+TRANS ig_quema (el plano que sale es papel y se quema hasta descubrir el que entra) · ig_adelantado (la persona del plano nuevo entra
+      antes que su fondo) · ig_motas · ig_astillas · ig_remolino
 POST  ig_estrobo       normal / quemado / negro / franja invertida sobre el plano, como remate
-TRANS ig_astillas (el plano se barre en astillas) · ig_remolino · ig_motas (el nuevo se arma desde puntos) · ig_adelantado (el sujeto del plano nuevo entra antes que su fondo)
 
-Subtítulo en cualquier escena: "sub": "texto", "sub_estilo": "negrita" (predeterminado) o "maquina" (máquina de escribir amarilla).
+Subtítulo en cualquier escena: "sub": "texto", "sub_estilo": "frase" (predeterminado) o "maquina" (máquina de escribir amarilla).
 """
 import os, math
 import numpy as np, cv2
@@ -205,35 +211,6 @@ def _luz(f, lay, col, u, halo=1.0, nucleo=235):
     return cv2.add(f, cv2.merge([n, n, n]))
 
 
-def _sub(f, s, W, H, i=99):
-    if not s.get("sub"):
-        return f
-    u = PE.corto(W, H)
-    x0, y0, x1, y1 = _seg(W, H)
-    maq = s.get("sub_estilo") == "maquina"
-    px = s.get("sub_alto", .052 if maq else .056) * u
-    ws, lin, cur = s["sub"].split(), [], ""
-    fu, tr = (MAQ, 0) if maq else ("ExtraBold", -0.02)
-    col = s.get("sub_color", "#f0dc82" if maq else "#ffffff")
-    for w in ws:
-        if cur and _txt(cur + " " + w, px, fu, col, tr).shape[1] > (x1 - x0) * .92:
-            lin.append(cur)
-            cur = w
-        else:
-            cur = (cur + " " + w).strip()
-    lin.append(cur)
-    base = y1 - .02 * u - (len(lin) - 1) * px * 1.12
-    a = PE.clamp((i + 1) / 3.0)
-    for q, l in enumerate(lin):
-        im = PE.text_rgba(l, int(px), fu, col, tr, 0.0, 0.0)
-        cy = base + q * px * 1.12
-        pad = int(.03 * u)
-        v = cv2.GaussianBlur(cv2.copyMakeBorder(im[..., 3], pad, pad, pad, pad, cv2.BORDER_CONSTANT), (0, 0), .010 * u)
-        PE.blit(f, np.dstack([np.zeros(v.shape + (3,), np.uint8), cv2.convertScaleAbs(v, alpha=3.2 if maq else 1.8)]), W / 2, cy, (.80 if maq else .72) * a)
-        PE.blit(f, im, W / 2, cy, a)
-    return f
-
-
 def _curva(pts, n=16, cerrada=False):
     """Curva suave (Catmull-Rom) por los puntos."""
     p = np.asarray(pts, np.float32)
@@ -334,6 +311,12 @@ def _figuras():
 
 
 def ig_simbolico(R, s, i, k):
+    if s.get("modo", "ramas") in ("ramas", "trazos"):
+        return _nervios(R, s, i, k)
+    if s.get("modo") == "dibujo":
+        return _papel_crayon(R, s, i, k)
+    if s.get("modo") == "ojos" and s.get("src"):
+        return _miradas(R, s, i, k)
     W, H = R.W, R.H
     u = PE.corto(W, H)
     modo = s.get("modo", "trazos")
@@ -528,6 +511,8 @@ def _textura(W, H, u, r, base, tipo):
 
 
 def ig_pelicula(R, s, i, k):
+    if s.get("src"):
+        return _proyector(R, s, i, k)
     W, H = R.W, R.H
     u = PE.corto(W, H)
     n = i // s.get("cada", 3)
@@ -553,7 +538,7 @@ def _quema(img, u, duro=1.0):
 
 
 def _tono(g):
-    lo, hi = _col("#0a1318"), _col("#dcdccb")
+    lo, hi = _col("#0b0807"), _col("#dfd0b4")
     lut = (lo + (hi - lo) * (np.arange(256) / 255.0)[:, None]).astype(np.uint8)
     return cv2.merge([cv2.LUT(g, lut[:, c]) for c in range(3)])
 
@@ -588,7 +573,7 @@ def ig_rostro(R, s, i, k):
         r = _rng("tubos", k)
         cla, osc = "#e8e6d6", "#070d10"
         lay = np.zeros((H, W), np.uint8)
-        nt = 5
+        nt = s.get("lineas", 3)
         for q in range(nt):                                    # líneas gruesas que cruzan la cara de lado a lado
             e = PE.EASE["out"](PE.clamp((i - 2 - q * 2) / 7.0))
             if e <= 0:
@@ -600,12 +585,12 @@ def ig_rostro(R, s, i, k):
             ys = yb + np.sin(xs / W * fr + ph) * .055 * fw + (r.uniform(-.1, .1) * fw) * (xs / W - .5) + np.interp(xs, np.linspace(0, W, 8), jj) * .008 * u
             P = np.stack([xs, ys], 1)
             P = P if q % 2 else P[::-1]
-            cv2.polylines(lay, [np.int32(P[:max(2, int(60 * e))] * 8)], False, 255, max(3, int(r.uniform(.012, .024) * u)), cv2.LINE_AA, 3)
+            cv2.polylines(lay, [np.int32(P[:max(2, int(60 * e))] * 8)], False, 255, max(1, int(r.uniform(.0025, .0075) * u)), cv2.LINE_AA, 3)
         sh = cv2.GaussianBlur(cv2.resize(lay, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), .01 * u / 4)
         f = _color(f, cv2.resize(sh, (W, H)), osc if neg else cla, .55)
         f = _color(f, lay, cla if neg else osc)
         fin = np.zeros((H, W), np.uint8)
-        for q in range(s.get("trazos", 9)):                    # tiza fina que baja de los ojos y rodea la cara
+        for q in range(s.get("trazos", 0)):                    # tiza fina que baja de los ojos y rodea la cara
             t0 = 5 + q * 1.6
             if i < t0:
                 continue
@@ -618,7 +603,7 @@ def ig_rostro(R, s, i, k):
             C = _curva(P, 10)
             C = C + np.interp(np.arange(len(C)), np.linspace(0, len(C), 12), _rng("tz", k, q, i // 3).uniform(-1, 1, 12))[:, None] * .004 * u
             _trazo(fin, C[:max(2, int(len(C) * e))], .0045 * u, 235, .3)
-        for lado in (-1, 1):                                   # garabato sobre cada ojo
+        for lado in ((-1, 1) if s.get("trazos", 0) else ()):   # garabato sobre cada ojo
             e = PE.clamp((i - 6) / 8.0)
             if e > 0:
                 a = np.linspace(0, 6 * math.pi, 70)[:max(2, int(70 * e))]
@@ -637,6 +622,8 @@ def ig_rostro(R, s, i, k):
         hb, wb = max(8, int(fw * (.23 if hor else .30))), int(min(W, fw * (1.30 if hor else 1.12)))
         ya, xa = int(np.clip(ey - hb / 2, 0, H - hb)), int(np.clip(ex - wb / 2, 0, W - wb))
         ojo = g[ya:ya + hb, xa:xa + wb]
+        lo_, hi_ = np.percentile(ojo, (4, 96))                 # las franjas se nivelan solas: una vela en el cuadro ya no las apaga
+        ojo = np.clip((ojo.astype(np.float32) - lo_) * 255 / max(12.0, hi_ - lo_), 0, 255).astype(np.uint8)
         out = np.zeros((H, W), np.uint8)
         y, q = -int(r.uniform(0, .08) * H), 0
         n_vis = 2 + loc * 2                                        # se van sumando, muy rápido
@@ -676,7 +663,7 @@ def _rampa(x, pal):
 def _materia(W, H, u, r, tipo, pal):
     a, b, c = [pal[q] for q in r.permutation(len(pal))[:3]]
     if tipo == 0:                                              # papel de color rasgado sobre otro papel, con renglones de tinta
-        f = _papel(W, H, "#f3efe6", 51)
+        f = _papel(W, H, "#cdbfa5", 51)
         for q in range(int(H / (.052 * u)) + 1):
             y, x = (q + .5) * .052 * u + r.uniform(-.004, .004) * u, .05 * W
             while x < W * .96:
@@ -691,12 +678,12 @@ def _materia(W, H, u, r, tipo, pal):
         d += (_ruido(W, H, .12 * u, 52) - .5) * .10 + (_ruido(W, H, .02 * u + 6, 53, 2) - .5) * .022
         som = np.exp(-np.clip(d, 0, 9) / .028) * (d > 0) * .5
         f = _color(f, (som * 255).astype(np.uint8), "#1a1410")
-        f = _color(f, (np.clip((.010 - d) / .003, 0, 1) * 255).astype(np.uint8), "#fbf9f3")
+        f = _color(f, (np.clip((.010 - d) / .003, 0, 1) * 255).astype(np.uint8), "#e6dac2")
         return _mezcla(f, _papel(W, H, a, 54), (np.clip((-.004 - d) / .003, 0, 1) * 255).astype(np.uint8))
     if tipo == 1:                                              # brochazos cruzados
         f = _papel(W, H, a, 55)
         for q in range(7):
-            col = [b, c, "#f3efe6", b][q % 4]
+            col = [b, c, "#cdbfa5", b][q % 4]
             if q % 2 == 0:
                 y = r.uniform(.05, .95) * H
                 P = np.stack([np.linspace(-.05 * W, W * r.uniform(.7, 1.1), 60), y + np.sin(np.linspace(0, 2.5, 60) + r.uniform(0, 6)) * .03 * u + np.linspace(0, r.uniform(-.1, .1) * H, 60)], 1)
@@ -720,7 +707,7 @@ def _materia(W, H, u, r, tipo, pal):
         q4 = cv2.resize(q4, (W, H), interpolation=cv2.INTER_CUBIC)
         return np.clip(_rampa(q4 / 2.1, ["#120705", "#5c1206", "#c8420c", "#f79a1e", "#ffe08a", "#fff8dc"]), 0, 255).astype(np.uint8)
     if tipo == 3:                                              # un solo brochazo enorme sobre papel
-        f = _papel(W, H, "#f3efe6", 56)
+        f = _papel(W, H, "#cdbfa5", 56)
         C = _curva([[-.05 * W, H * r.uniform(.3, .7)], [.3 * W, H * r.uniform(.2, .8)], [.65 * W, H * r.uniform(.25, .75)], [1.02 * W, H * r.uniform(.3, .7)]], 40)
         _brocha(f, C, .34 * u, a, r, .8)
         for q in range(26):
@@ -728,7 +715,7 @@ def _materia(W, H, u, r, tipo, pal):
             x, y = C[j] + r.normal(0, .16 * u, 2)
             cv2.circle(f, (int(x), int(y)), max(1, int(abs(r.normal(0, .006)) * u) + 1), _bgr(a), -1, cv2.LINE_AA)
         return f
-    f = _papel(W, H, a, 57)                                    # mancha de tinta con salpicaduras y escurridos
+    f = _papel(W, H, "#cdbfa5", 57)                                    # mancha de tinta con salpicaduras y escurridos
     n = _ruido(W, H, .1 * u, 58, 4)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     cx, cy = W * r.uniform(.35, .65), H * r.uniform(.35, .6)
@@ -750,7 +737,7 @@ def ig_materia(R, s, i, k):
     cada = s.get("cada", 4)
     n = i // cada
     r = _rng("mat", k, n)
-    pal = s.get("paleta", ["#d9432b", "#1f4e8c", "#f0a81e", "#e87fa8", "#26705a"])
+    pal = s.get("paleta", ["#7c2a20", "#b98a4a", "#2b211c", "#a5532f", "#46423a"])
     tipo = s.get("orden", [0, 1, 2, 3, 4, 2, 1, 0, 3])[n % len(s.get("orden", [0] * 9))]
     f = _memo(("mat", W, H, k, n, tuple(pal)), lambda: _materia(W, H, u, r, tipo, pal), 30)
     z = 1.05 + .035 * (i % cada) / float(cada)                 # cada lámina empuja un poco
@@ -765,7 +752,7 @@ def ig_materia(R, s, i, k):
 def ig_grano(R, s, i, k):
     W, H = R.W, R.H
     u = PE.corto(W, H)
-    f = np.full((H, W, 3), _bgr(s.get("fondo", "#0d0e10")), np.uint8)
+    f = np.full((H, W, 3), _bgr(s.get("fondo", "#0a0807")), np.uint8)
     n = int(s.get("cuantos", 2600) * W * H / (1920.0 * 1080))
     r = _rng("gra", k)
     px, py, lar = r.rand(n) * W, r.rand(n) * H, r.rand(n)
@@ -774,7 +761,7 @@ def ig_grano(R, s, i, k):
     ang = campo[np.clip(py.astype(int), 0, H - 1), np.clip(px.astype(int), 0, W - 1)] * math.pi * 4 + t * 2 + np.sin(px / W * 3 + t) * .6
     L = (.010 + .026 * lar) * u
     ox, oy = np.cos(ang + 1.3) * t * 40, np.sin(ang + 1.3) * t * 40
-    cols = s.get("colores", ["#efe8d6", "#7d786c", "#d9a441"])
+    cols = s.get("colores", ["#e8d9bb", "#6d5f4e", "#c98a3c"])
     idx = r.choice(len(cols), n, p=np.array([.38, .42, .20]) if len(cols) == 3 else None)
     dist = np.hypot((px - W / 2) / W, (py - H / 2) / H)
     apaga = np.clip((dist - .10) / .25, .18, 1) if s.get("texto") else np.ones(n)          # alrededor del texto el campo baja de luz
@@ -784,11 +771,11 @@ def ig_grano(R, s, i, k):
         for nivel in (.25, .55, 1.0):
             sel = (idx == c) & (np.abs(apaga - nivel) <= .2 + .05 * (nivel == 1.0))
             if sel.any():
-                cc = _col(cols[c]) * nivel + _col(s.get("fondo", "#0d0e10")) * (1 - nivel)
+                cc = _col(cols[c]) * nivel + _col(s.get("fondo", "#0a0807")) * (1 - nivel)
                 cv2.polylines(f, list(np.int32(np.stack([a[sel], b[sel]], 1) * 8)), False, tuple(float(v) for v in cc), max(1, int(.0024 * u)), cv2.LINE_AA, 3)
     if s.get("texto"):
         x0, y0, x1, y1 = _seg(W, H)
-        tm = _txt(s["texto"], s.get("alto", .17) * u, "Black", s.get("tinta", "#ffffff"), -0.04, (x1 - x0) * .9)
+        tm = _txt(s["texto"], _px_cap(_ft(s.get("fuente"), "serif"), s.get("alto", .070) * u), _ft(s.get("fuente"), "serif"), s.get("tinta", "#f3e7cf"), 0, (x1 - x0) * .9)
         pad = int(.1 * u)
         v = cv2.GaussianBlur(cv2.copyMakeBorder(tm[..., 3], pad, pad, pad, pad, cv2.BORDER_CONSTANT), (0, 0), .035 * u)
         e = PE.EASE["out"](PE.clamp((i + 1) / 10.0))
@@ -797,54 +784,20 @@ def ig_grano(R, s, i, k):
     return _sub(_grano(f, i, .08), s, W, H, i)
 
 
-# ----------------------------------------------------------------------------- doble exposición
-def ig_doble(R, s, i, k):
-    W, H = R.W, R.H
-    u = PE.corto(W, H)
-    t = i / float(R.fps)
-    p = i / float(max(1, s["dur"] - 1))
-    suj = _clip(R, s["src"], s.get("in", 0) + t * .5, W, H, s.get("foco", (.5, .5)), 1.0 + .04 * p)
-    g = cv2.GaussianBlur(cv2.cvtColor(suj, cv2.COLOR_BGR2GRAY), (0, 0), .002 * u)
-    m = _persona(suj) if s.get("silueta", "persona") == "persona" else None
-    if m is None:
-        x = np.clip((g.astype(np.float32) / 255.0 - s.get("umbral", .42)) / .12, 0, 1)
-        m = cv2.GaussianBlur(((x if s.get("silueta") == "clara" else 1 - x) * 255).astype(np.uint8), (0, 0), .003 * u)
-    claro = _col(s.get("papel", "#efe6d6"))
-    fon = _clip(R, s["fondo"], s.get("in_fondo", 0) + t, W, H, (.5, .5), 1.08 - .06 * p)
-    fg = cv2.cvtColor(cv2.GaussianBlur(fon, (0, 0), .003 * u), cv2.COLOR_BGR2GRAY)
-    fon = cv2.addWeighted(fon, .35, cv2.cvtColor(fg, cv2.COLOR_GRAY2BGR), .65, 0)
-    cl = np.empty_like(fon)
-    cl[:] = claro
-    lav = s.get("lava", .72)
-    fon = cv2.addWeighted(fon, 1 - lav, cl, lav, 18)          # el paisaje queda lavado, casi papel
-    tex = _clip(R, s["relleno"], s.get("in_relleno", 0) + t, W, H, (.5, .5), 1.05 + .18 * p)
-    tex = cv2.convertScaleAbs(tex, alpha=1.15, beta=-12)
-    lo, hi = np.percentile(g[m > 128], (6, 96)) if (m > 128).any() else (20, 220)
-    sj = np.clip((g.astype(np.float32) - lo) / max(1.0, hi - lo), 0, 1) ** 1.35 * .82        # la persona, en grises oscuros
-    sj3 = np.clip(sj[..., None] * claro, 0, 255).astype(np.uint8)
-    den = cv2.bitwise_not(cv2.multiply(cv2.bitwise_not(tex), cv2.bitwise_not(sj3), scale=1 / 255.0))      # «pantalla»: en sus sombras vive la textura
-    e = PE.EASE["inout"](PE.clamp((i + 1) / float(s.get("funde", 14))))
-    f = _mezcla(fon, den, cv2.convertScaleAbs(m, alpha=e))
-    bor = cv2.subtract(cv2.GaussianBlur(cv2.resize(m, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), .02 * u / 4), cv2.resize(m, (W // 4, H // 4), interpolation=cv2.INTER_AREA))
-    f = cv2.add(f, np.clip(cv2.resize(bor, (W, H))[..., None].astype(np.float32) / 255 * _col(s.get("halo", "#ffe2b0")) * .55 * e, 0, 255).astype(np.uint8))
-    return _sub(_grano(f, i, .09), s, W, H, i)
-
-
-# ----------------------------------------------------------------------------- aro de luz y metamorfosis
 def _irisado(ang, i):
-    """Color de película de jabón: tonos claros que giran con el ángulo."""
-    base = np.stack([.5 + .5 * np.cos(ang * 2 + i * .05 + f) for f in (0.0, 2.1, 4.2)], -1)
-    return 120 + 135 * base.astype(np.float32)
+    """Luz de vela alrededor de un contorno: del crema al ámbar, y va girando."""
+    b = .5 + .5 * np.cos(ang * 2 + i * .05)
+    return np.stack([60 + 100 * b, 140 + 70 * b, np.full_like(b, 245)], -1).astype(np.float32)
 
 
 def _fondo_luz(R, s, n, i, W, H, u):
     """Fondo para las escenas de luz: un plano oscurecido y frío, o un degradado con motas desenfocadas."""
     if s.get("srcs"):
-        f = _clip(R, s["srcs"][n % len(s["srcs"])], s.get("in", .4) + i / float(R.fps), W, H, (.5, .5), 1.04 + .002 * (i % 30))
+        src, t0 = _fuente(s["srcs"][n % len(s["srcs"])], s.get("in", .2)); f = _clip(R, src, t0 + (i % s.get("cada", 9)) / float(R.fps), W, H, (.5, .5), 1.04 + .002 * (i % 30))
         g = cv2.cvtColor(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
         f = cv2.addWeighted(f, .5, g, .5, 0)
         return cv2.convertScaleAbs(f, alpha=s.get("oscurece", .42))
-    pal = s.get("fondos", ["#101a33", "#2a1030", "#0e2a26", "#2e1c0e"])
+    pal = s.get("fondos", ["#2a140b", "#1d0f0c", "#33190c", "#170d0b"])
 
     def gen():
         w, h = W // 4, H // 4
@@ -862,35 +815,6 @@ def _fondo_luz(R, s, n, i, W, H, u):
     return _memo(("fl", W, H, n % len(pal), tuple(pal)), gen).copy()
 
 
-def ig_aro(R, s, i, k):
-    W, H = R.W, R.H
-    u = PE.corto(W, H)
-    cada = s.get("cada", 10)
-    f = _fondo_luz(R, s, i // cada, i, W, H, u)
-    cx, cy = s.get("x", .5) * W, s.get("y", .46) * H
-    rad = s.get("radio", .27) * u * (1 + .012 * math.sin(i * .15)) * PE.EASE["out"](PE.clamp((i + 2) / 8.0))
-    gro = s.get("grosor", .016) * u
-    yy, xx = np.mgrid[0:H // 2, 0:W // 2].astype(np.float32)
-    dx, dy = xx - cx / 2, yy - cy / 2
-    d, ang = np.hypot(dx, dy) * 2, np.arctan2(dy, dx)
-    viv = .62 + .38 * np.cos(ang - i * .06)                    # una zona del aro brilla más y va girando
-    x = (d - rad) / gro
-    filo = np.exp(-(x * 3.2) ** 2) * (.6 + .6 * viv)
-    fuera = np.where(x > 0, np.exp(-x * .55), np.exp(x * 1.6)) * viv
-    luz = _irisado(ang + d / u * 6, i) * fuera[..., None] * .85 + filo[..., None] * 255
-    luz += np.exp(-np.abs(d - rad) / (.16 * u))[..., None] * _col(s.get("color", "#a9c4ff")) * .28
-    if s.get("disco", False):
-        luz += _suave(rad, rad - gro * 2, d)[..., None] * 225.0
-    raya = np.exp(-(dy * 2 / (.0035 * u)) ** 2) * np.exp(-(np.abs(np.abs(dx * 2) - rad) / (.30 * u)))       # destello anamórfico
-    luz += raya[..., None] * _col("#bcd4ff") * .75
-    f = cv2.add(f, cv2.resize(np.clip(luz, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_LINEAR))
-    loc = i % cada
-    if i >= cada and loc < s.get("destello", 3):               # destello en cada cambio de fondo; el aro no se mueve
-        q = 1 - loc / float(s.get("destello", 3))
-        f = cv2.convertScaleAbs(f, alpha=1 + 1.3 * q, beta=70 * q)
-    return _sub(_grano(f, i, .09), s, W, H, i)
-
-
 def ig_metamorfosis(R, s, i, k):
     W, H = R.W, R.H
     u = PE.corto(W, H)
@@ -903,9 +827,13 @@ def ig_metamorfosis(R, s, i, k):
     r = _rng("meta", k)
     irr = sum(r.uniform(.4, 1) * np.sin(a * q + r.uniform(0, 6) + n * .9) for q in (2, 3, 5, 7)) * .085 * (1 - t) ** .8
     lob = s.get("lobulos", 5)
-    rr = s.get("radio", .23) * u * (1 + irr + t * s.get("fuerza", .42) * np.cos(a * lob)) * (1 + .02 * math.sin(i * .3))
+    es_llama = s.get("forma", "llama") == "llama"
+    rr = s.get("radio", .16) * u * (1 + irr * (.8 if es_llama else 1) + (0 if es_llama else t * s.get("fuerza", .42) * np.cos(a * lob))) * (1 + .02 * math.sin(i * .3))
     cx, cy = W / 2, H * (.45 if s.get("sub") else .5)
-    P = np.stack([cx + np.cos(a - math.pi / 2) * rr, cy + np.sin(a - math.pi / 2) * rr], 1) / 2
+    P = np.stack([np.cos(a - math.pi / 2) * rr, np.sin(a - math.pi / 2) * rr], 1)
+    if es_llama:                                              # de mancha a llama: el mismo contorno, punto por punto
+        P = P * (1 - t) + _llama(a, i * .35) * s.get("radio", .16) * u * 1.12 * t
+    P = (P + (cx, cy)) / 2
     m = np.zeros((H // 2, W // 2), np.uint8)
     cv2.fillPoly(m, [np.int32(P * 8)], 255, cv2.LINE_AA, 3)
     di = cv2.distanceTransform(m, cv2.DIST_L2, 5) * 2 / u
@@ -918,9 +846,9 @@ def ig_metamorfosis(R, s, i, k):
     luz = dentro[..., None] * _col(s.get("color", "#fff1d6")) + _irisado(ang + di * 26 + tex * 3, i) * (np.exp(-di / .035) * (m / 255.0) * .62)[..., None]
     luz += filo[..., None] * 255 + (np.exp(-do / .06) * (1 - m / 255.0))[..., None] * _irisado(ang, i) * .34 + np.exp(-do / .22)[..., None] * _col(s.get("color", "#fff1d6")) * .18
     f = cv2.add(f, cv2.resize(np.clip(luz, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_LINEAR))
-    if n and loc < s.get("destello", 3):
-        q = 1 - loc / float(s.get("destello", 3))
-        f = cv2.convertScaleAbs(f, alpha=1 + 1.0 * q, beta=70 * q)
+    if n and loc < s.get("destello", 2):
+        q = 1 - loc / float(s.get("destello", 2))
+        f = cv2.convertScaleAbs(f, alpha=1 + .35 * q, beta=16 * q)
     return _sub(_grano(f, i, .09), s, W, H, i)
 
 
@@ -928,6 +856,9 @@ def ig_metamorfosis(R, s, i, k):
 def _poli(forma, n=60):
     if forma == "estrella":
         return [[math.sin(q * math.pi / 5) * (1 if q % 2 == 0 else .42), -math.cos(q * math.pi / 5) * (1 if q % 2 == 0 else .42)] for q in range(10)]
+    if forma == "gota":
+        a = np.linspace(0, 2 * math.pi, 90, endpoint=False)
+        return (_llama(a) * .82).tolist()
     if forma == "corazon":
         a = np.linspace(0, 2 * math.pi, n, endpoint=False)
         return np.stack([np.sin(a) ** 3, -(13 * np.cos(a) - 5 * np.cos(2 * a) - 2 * np.cos(3 * a) - np.cos(4 * a)) / 16], 1).tolist()
@@ -943,14 +874,14 @@ def ig_pintura(R, s, i, k):
     u = PE.corto(W, H)
     dur = float(s["dur"])
     ini_forma, fin_forma = int(dur * s.get("forma_en", .5)), int(dur * s.get("colapsa_en", .78))
-    osc = s.get("fondo_fin", "#1a1f29")
+    osc = s.get("fondo_fin", "#0a0706")
     if i < ini_forma:                                          # 1) manchas simétricas que invaden, con otra paleta cada pocos cuadros
         base = _clip(R, s["src"], s.get("in", 0) + i / float(R.fps), W, H) if s.get("src") else _papel(W, H, s.get("fondo", "#14171d"), 33)
         paso = i // 2
         e = (paso * 2 + 2) / float(ini_forma)
         cb = s.get("cambia_cada", max(6, ini_forma // 4))
         q = i // cb
-        pals = s.get("paletas", [["#2b1a2f", "#c65a7c", "#f6b8a6", "#fff3e4"], ["#2a1204", "#b4470f", "#f59b23", "#ffe9a8"], ["#101c0a", "#4d6b12", "#b7c22a", "#f5f0b0"], ["#1b0b34", "#7b2a8f", "#ff6a3d", "#ffd28a"]])
+        pals = s.get("paletas", [["#120805", "#6b2413", "#c0662c", "#f1d3a0"], ["#0d0a08", "#4a3423", "#a5814f", "#ead9b6"], ["#170706", "#7c2a20", "#d08a3e", "#f6e2b8"]])
         q4w, q4h = W // 2, H // 2
         n1, n2, n3 = [cv2.resize(_ruido(W, H, z * u, sd, 3), (q4w, q4h)) for z, sd in ((.6, 91), (.42, 92 + q % 3), (.30, 95))]
         yy, xx = np.mgrid[0:q4h, 0:q4w].astype(np.float32)
@@ -970,7 +901,7 @@ def ig_pintura(R, s, i, k):
         f = _color(base, (som * 255).astype(np.uint8), "#000000")
         f = _mezcla(f, pin, (m * 255).astype(np.uint8))
         if i % cb == 0 and i:
-            f = cv2.convertScaleAbs(f, alpha=1.35, beta=18)
+            f = cv2.convertScaleAbs(f, alpha=1.12, beta=6)
         return _sub(_grano(f, i, .10), s, W, H, i)
     # 2) la forma de luz: degradado por distancia al contorno; 3) colapsa a un icono chico y se queda
     e = PE.EASE["inout"](PE.clamp((i - ini_forma) / float(max(1, fin_forma - ini_forma))))
@@ -980,25 +911,25 @@ def ig_pintura(R, s, i, k):
     qw, qh = W // 2, H // 2
     m = np.zeros((qh, qw), np.uint8)
     giro = (1 - e) * .5
-    P = np.array(_poli(s.get("forma", "estrella")), np.float32) @ np.array([[math.cos(giro), -math.sin(giro)], [math.sin(giro), math.cos(giro)]], np.float32).T
+    P = np.array(_poli(s.get("forma", "gota")), np.float32) @ np.array([[math.cos(giro), -math.sin(giro)], [math.sin(giro), math.cos(giro)]], np.float32).T
     cv2.fillPoly(m, [np.int32((P * rad + (W / 2, H * (.45 if s.get("sub") else .5))) / 2 * 8)], 255, cv2.LINE_AA, 3)
     di = cv2.distanceTransform(m, cv2.DIST_L2, 5) * 2 / rad
     do = cv2.distanceTransform(255 - m, cv2.DIST_L2, 5) * 2 / rad
     v = np.where(m > 127, .52 - di * 1.0, .52 + do * .75)
-    col = _rampa(np.clip(v, 0, 1), s.get("paleta_forma", ["#3d2a6b", "#a33fb5", "#ff7ab0", "#ffd9a0", "#ff8a3d", "#8f2d6d", "#2b1b45"]))
+    col = _rampa(np.clip(v, 0, 1), s.get("paleta_forma", ["#1a0a06", "#6b2413", "#c0662c", "#ffd9a0", "#d9762f", "#5a1d10", "#0f0706"]))
     fin = np.empty_like(col)
     fin[:] = _col(osc)
     a = PE.clamp((e - .55) / .35)                              # al hacerse chica se vuelve blanca sobre el fondo liso
-    ic = fin * (1 - m[..., None] / 255.0) + 250.0 * (m[..., None] / 255.0) + (np.exp(-do * .9) * (1 - m / 255.0))[..., None] * _col("#ff9ac0") * .30 * (1 - a * .7)
+    ic = fin * (1 - m[..., None] / 255.0) + 250.0 * (m[..., None] / 255.0) + (np.exp(-do * .9) * (1 - m / 255.0))[..., None] * _col("#ff9a45") * .30 * (1 - a * .7)
     f = cv2.resize(np.clip(col * (1 - a) + ic * a, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_CUBIC)
     if i > fin_forma - 1:                                      # nítido en reposo
         f = np.empty_like(f)
         f[:] = _bgr(osc)
         lay = np.zeros((H, W), np.uint8)
         cv2.fillPoly(lay, [np.int32((P * rad + (W / 2, H * (.45 if s.get("sub") else .5))) * 8)], 255, cv2.LINE_AA, 3)
-        f = _luz(f, lay, "#ff9ac0", u, .35, 250)
+        f = _luz(f, lay, "#ff9a45", u, .45, 250)
     if i - ini_forma < 3:
-        f = cv2.convertScaleAbs(f, alpha=1.7 - .2 * (i - ini_forma), beta=60 - 20 * (i - ini_forma))
+        f = cv2.convertScaleAbs(f, alpha=1.3 - .1 * (i - ini_forma), beta=18 - 6 * (i - ini_forma))
     return _sub(_grano(f, i, .08), s, W, H, i)
 
 
@@ -1012,7 +943,13 @@ def _icono(nombre, lado, tinta="#141210", acento="#d7402b", papel="#efeae2"):
     P = lambda pts, c=T: cv2.fillPoly(im, [np.int32(np.array(pts) * n)], c, cv2.LINE_AA)
     Ln = lambda pts, c=T, g=.045: cv2.polylines(im, [np.int32(np.array(pts) * n)], False, c, max(1, int(g * n)), cv2.LINE_AA)
     Ci = lambda x, y, r, c=T, g=-1: cv2.circle(im, (int(x * n), int(y * n)), int(r * n), c, g if g < 0 else max(1, int(g * n)), cv2.LINE_AA)
-    if nombre == "bandeja":
+    if nombre == "vela":
+        P([[.36, .40], [.63, .38], [.65, .96], [.34, .97]]); P([[.41, .45], [.585, .435], [.60, .915], [.395, .925]], B)
+        for q in range(3):
+            Ln([[.395, .60 + q * .13], [.60, .52 + q * .13]], A, .045)
+        Ln([[.495, .40], [.50, .30]], T, .030)
+        P([[.50, .02], [.585, .16], [.57, .25], [.50, .295], [.43, .25], [.415, .16]], A); P([[.502, .12], [.54, .19], [.50, .255], [.462, .19]], B)
+    elif nombre == "bandeja":
         P([[.17, .32], [.8, .3], [.95, .6], [.94, .86], [.07, .88], [.06, .6]])
         P([[.25, .4], [.73, .38], [.82, .58], [.64, .59], [.6, .7], [.4, .71], [.36, .6], [.17, .61]], B)
         Ci(.83, .24, .15, A)
@@ -1051,19 +988,19 @@ def ig_fichas(R, s, i, k):
     u = PE.corto(W, H)
     v = PE.fmt(W, H) == "v"
     x0, y0, x1, y1 = _seg(W, H)
-    pasos = s.get("fichas") or [{"a": s.get("a", "REVISAR"), "icono": s.get("icono", "bandeja"), "b": s.get("b", "MENSAJES")}]
-    pap, acc, tin = s.get("papel", "#e8e4e2"), s.get("acento", "#c2261f"), s.get("tinta", "#141210")
+    pasos = s.get("fichas") or [{"a": s.get("a", "una"), "icono": s.get("icono", "vela"), "b": s.get("b", "vela")}]
+    pap, acc, tin = s.get("papel", "#cdbfa5"), s.get("acento", "#8a2f20"), s.get("tinta", "#17120f")
     cada, cmul = s.get("cada", 16), s.get("cada_mult", 11)
     n1 = len(pasos) * cada
-    px = s.get("alto", .074) * u
+    px = _px_cap(_ft("sans_negrita"), s.get("alto", .036 if not v else .046) * u)
     if i < n1:                                                 # palabra · icono · palabra
         q, loc = i // cada, i % cada
         rojo = q % 2 == 1
-        f = _papel(W, H, acc if rojo else pap, 61 + q % 2)
+        f = cv2.multiply(_papel(W, H, pap, 61 + q % 2), _luz_vela(W, H, .30, .12, .30, 1.5), scale=1.25 / 255.0)
         d = pasos[q]
         lado = int(s.get("icono_tam", .36) * u)
-        ic = _icono(d.get("icono", "rayo"), lado, tin, pap if rojo else acc, acc if rojo else pap)
-        ta, tb = _txt(d.get("a", ""), px, "ExtraBold", tin, -0.02, (x1 - x0) * .8), _txt(d.get("b", ""), px, "ExtraBold", tin, -0.02, (x1 - x0) * .8)
+        ic = _icono(d.get("icono", "rayo"), lado, tin, acc, pap)
+        ta, tb = _txt(d.get("a", ""), px, _ft(s.get("fuente"), "sans_negrita"), tin, 0, (x1 - x0) * .8), _txt(d.get("b", ""), px, _ft(s.get("fuente"), "sans_negrita"), tin, 0, (x1 - x0) * .8)
         e = PE.EASE["out"](PE.clamp((loc - 2) / 4.0))
         gi = _rng("fg", k, i // 4).uniform(-3, 3)              # el recorte se mueve cada 4 cuadros, como stop-motion
         M = cv2.getRotationMatrix2D((lado / 2, lado / 2), gi, .92)
@@ -1086,16 +1023,16 @@ def ig_fichas(R, s, i, k):
     m = min(s.get("niveles", 3) - 1, (i - n1) // cmul)         # multiplicación: 4 → 16 → 64
     loc = i - n1 - m * cmul
     rojo = (len(pasos) + m) % 2 == 1
-    f = _papel(W, H, acc if rojo else pap, 61 + (len(pasos) + m) % 2)
+    f = cv2.multiply(_papel(W, H, pap, 61 + (len(pasos) + m) % 2), _luz_vela(W, H, .30, .12, .30, 1.5), scale=1.25 / 255.0)
     g = 2 ** (m + 1)
-    frase = s.get("remate", "DEMASIADO PARA UNA SOLA PERSONA").split()
-    una = _txt(" ".join(frase), px, "ExtraBold", tin, -0.02).shape[1]
+    frase = s.get("remate", "y luego ya no caben en el pastel").split()
+    una = _txt(" ".join(frase), px, _ft(s.get("fuente"), "sans_negrita"), tin, 0).shape[1]
     if una > (x1 - x0) * .94 and una * .72 < (x1 - x0) * .94:   # si cabe en un renglón con un poco menos de cuerpo, un renglón
         px *= (x1 - x0) * .93 / una
     nv = max(1, int(math.ceil(len(frase) * (m + 1) / float(s.get("niveles", 3)))))
     lin, cur = [], ""                                          # la frase completa define el espacio; se va llenando
     for w in frase:
-        if cur and _txt(cur + " " + w, px, "ExtraBold", tin, -0.02).shape[1] > (x1 - x0) * .94:
+        if cur and _txt(cur + " " + w, px, _ft(s.get("fuente"), "sans_negrita"), tin, 0).shape[1] > (x1 - x0) * .94:
             lin.append(cur)
             cur = w
         else:
@@ -1105,7 +1042,7 @@ def ig_fichas(R, s, i, k):
     alto = ((y1 - y0) - fr) / 2.0
     cw, chh = (x1 - x0) / g, alto / (g / 2)
     lado = int(min(cw, chh) * (.78 if g > 2 else .74))
-    ic = _icono(pasos[m % len(pasos)].get("icono", "rayo"), max(12, lado), tin, pap if rojo else acc, acc if rojo else pap)
+    ic = _icono(pasos[m % len(pasos)].get("icono", "rayo"), max(12, lado), tin, acc, pap)
     for r_ in range(g):
         for c_ in range(g):
             t0 = _rng("fm", k, m, r_, c_).uniform(0, 3.5)
@@ -1121,93 +1058,14 @@ def ig_fichas(R, s, i, k):
         ws = l.split()
         vis = max(0, min(len(ws), nv - puesto))
         puesto += len(ws)
-        ful = _txt(l, px, "ExtraBold", tin, -0.02, x1 - x0)
+        ful = _txt(l, px, _ft(s.get("fuente"), "sans_negrita"), tin, 0, x1 - x0)
         if vis:
-            par = _txt(" ".join(ws[:vis]), px, "ExtraBold", tin, -0.02)
-            z = ful.shape[1] / float(_txt(l, px, "ExtraBold", tin, -0.02).shape[1])
+            par = _txt(" ".join(ws[:vis]), px, _ft(s.get("fuente"), "sans_negrita"), tin, 0)
+            z = ful.shape[1] / float(_txt(l, px, _ft(s.get("fuente"), "sans_negrita"), tin, 0).shape[1])
             xa = W / 2 - ful.shape[1] / 2 if v else x0
             PE.blit(f, par, xa + par.shape[1] * z / 2, cy, 1.0, z)
         cy += px * 1.25
     return _sub(_grano(f, i, .07), s, W, H, i)
-
-
-# ----------------------------------------------------------------------------- seguir la punta del trazo
-def ig_punta(R, s, i, k):
-    W, H = R.W, R.H
-    u = PE.corto(W, H)
-    x0, y0, x1, y1 = _seg(W, H)
-    dur = s["dur"]
-    frase = s.get("texto", "más fácil así")
-    tin = s.get("tinta", "#0e0f12")
-
-    def letrero():                                             # en vertical, si hay tres palabras o más, va en dos renglones
-        ws = frase.split()
-        if PE.fmt(W, H) != "v" or len(ws) < 3:
-            return _tinta(PE.text_rgba(frase, int(.36 * u), MANO, tin, 0.01))
-        c = min(range(1, len(ws)), key=lambda q: abs(len(" ".join(ws[:q])) - len(" ".join(ws[q:]))))
-        a_, b_ = [_tinta(PE.text_rgba(" ".join(l), int(.36 * u), MANO, tin, 0.01)) for l in (ws[:c], ws[c:])]
-        gap = int(.05 * u)
-        out = np.zeros((a_.shape[0] + gap + b_.shape[0], max(a_.shape[1], b_.shape[1]), 4), np.uint8)
-        out[..., :3] = _bgr(tin)
-        out[:a_.shape[0], :a_.shape[1], 3] = a_[..., 3]
-        out[a_.shape[0] + gap:, :b_.shape[1], 3] = b_[..., 3]
-        return out
-    tm = _memo(("pt", frase, W, H, tin), letrero)
-    tw, th = tm.shape[1], tm.shape[0]
-    gro = .034 * u
-    # lienzo a escala 1: el trazo baja, dobla y corre bajo la frase
-    ex, ey = 0.0, 0.0                                          # esquina del trazo
-    sub_y = 0.0
-    caida = 1.25 * u
-    esq = .16 * u
-    a = np.linspace(0, math.pi / 2, 22)
-    P = np.concatenate([np.stack([np.zeros(50) + np.sin(np.linspace(0, 5, 50)) * .006 * u, np.linspace(-caida, -esq, 50)], 1),
-                        np.stack([esq - np.cos(a) * esq, -esq + np.sin(a) * esq], 1)[1:],
-                        np.stack([np.linspace(esq, tw + esq * .8, 90), np.sin(np.linspace(0, 7, 90)) * .010 * u + np.linspace(0, -.012 * u, 90)], 1)[1:]])
-    seg = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
-    tz = s.get("traza", .74)
-    x = PE.clamp((i + 1) / float(dur * tz))
-    e = .55 * x + .45 * PE.EASE["inout"](x)                    # la mano arranca de inmediato y frena al final
-    L = seg[-1] * (.10 + .90 * e)
-    m = int(np.searchsorted(seg, L))
-    q = P[:max(2, m)]
-    px, py = np.interp(L, seg, P[:, 0]), np.interp(L, seg, P[:, 1])
-    q = np.concatenate([q, [[px, py]]])
-    zf = min(1.0, (x1 - x0) * .9 / (tw + esq * 1.8))           # encuadre final: la frase completa
-    af = PE.EASE["inout"](PE.clamp((i - dur * (tz - .10)) / float(dur * .24)))
-    z = PE.lerp(s.get("zoom", 1.0), zf, af)
-    fx, fy = tw / 2 + esq * .4, -(th + .05 * u) / 2
-    cx, cy = PE.lerp(px + .10 * u, fx, af), PE.lerp(py - (.16 * u if px > esq else 0), fy, af)
-    cy = cy if af > 0 else cy
-    T = lambda p: (np.asarray(p, np.float32) - (cx, cy)) * z + (W / 2, H / 2)
-    pap = _papel(W, H, s.get("fondo", "#9fb0b5"), 71)
-    M = np.float32([[max(z, .75), 0, (-cx * z) % (2 * W)], [0, max(z, .75), (-cy * z) % (2 * H)]])
-    f = cv2.warpAffine(pap, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    ox, oy = T((esq * .7, -(th + .07 * u)))                     # la frase, ya escrita sobre el papel
-    Mt = np.float32([[z, 0, ox], [0, z, oy]])
-    lt = cv2.warpAffine(tm[..., 3], Mt, (W, H), flags=cv2.INTER_AREA if z < .7 else cv2.INTER_LINEAR)
-    Q = T(q)
-    lay = np.zeros((H, W), np.uint8)
-    g0 = max(2, int(gro * z))
-    r = _rng("pun", k)
-    anc = 1 + .16 * np.interp(np.arange(len(Q)), np.linspace(0, len(P), 40), r.uniform(-1, 1, 40))       # el plumón aprieta y afloja
-    for j in range(len(Q) - 1):
-        if max(abs(Q[j][0] - W / 2), abs(Q[j + 1][0] - W / 2)) < W and max(abs(Q[j][1] - H / 2), abs(Q[j + 1][1] - H / 2)) < H:
-            cv2.line(lay, tuple(int(v * 8) for v in Q[j]), tuple(int(v * 8) for v in Q[j + 1]), 255, max(2, int(g0 * anc[j])), cv2.LINE_AA, 3)
-    tin_m = cv2.max(lay, lt)
-    seco = _memo(("seco", W, H), lambda: (np.clip((_ruido(W, H, .02 * u + 8, 77, 2) - .16) / .1, 0, 1) * 60 + 195).astype(np.uint8))
-    f = _color(f, cv2.multiply(tin_m, seco, scale=1 / 255.0), tin)
-    tx, ty = T((px, py))                                        # sombra desenfocada de la mano y el plumón, junto a la punta
-    som = np.zeros((H // 8, W // 8), np.float32)
-    cv2.fillPoly(som, [np.int32([[tx / 8, ty / 8], [(tx + .42 * u) / 8, (ty + .9 * u) / 8], [(tx + 1.0 * u) / 8, (ty + .9 * u) / 8]])], 1.0)
-    som = cv2.GaussianBlur(som, (0, 0), .075 * u / 8) * (1 - PE.clamp((i - dur * tz) / 6.0))
-    f = _color(f, (cv2.resize(som, (W, H), interpolation=cv2.INTER_CUBIC).clip(0, 1) * 105).astype(np.uint8), "#1c2529")
-    if af < 1:                                                  # de cerca, la lente separa un poco el color en las orillas
-        b, g_, rr = cv2.split(f)
-        d = .0035 * (1 - af)
-        esc = lambda c, zz: cv2.warpAffine(c, np.float32([[zz, 0, W / 2 * (1 - zz)], [0, zz, H / 2 * (1 - zz)]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
-        f = cv2.merge([esc(b, 1 + d), g_, esc(rr, 1 - d)])
-    return _sub(_grano(f, i, .10), s, W, H, i)
 
 
 # ----------------------------------------------------------------------------- POST: estrobo de exposición
@@ -1218,7 +1076,7 @@ def ig_estrobo(frame, p, i, s, R):
         return frame
     if fase == 1:                                              # quemado: las luces se comen el cuadro
         g = cv2.GaussianBlur(cv2.resize(frame, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), (0, 0), 6)
-        return cv2.add(cv2.convertScaleAbs(frame, alpha=2.3, beta=30), cv2.resize(g, frame.shape[1::-1]))
+        return cv2.add(cv2.convertScaleAbs(frame, alpha=p.get("quema", 1.55), beta=6), cv2.convertScaleAbs(cv2.resize(g, frame.shape[1::-1]), alpha=.35))
     if fase == 2:
         return cv2.convertScaleAbs(frame, alpha=.05)
     H = frame.shape[0]
@@ -1293,7 +1151,7 @@ def ig_adelantado(A, B, i, n, p, seed):
     corte = p.get("fondo_en", .62)
     if e >= corte:                                             # …y luego llega su fondo con un destello
         q = 1 - (e - corte) / (1 - corte)
-        return cv2.convertScaleAbs(B, alpha=1 + q * 1.0, beta=q * 45)
+        return cv2.convertScaleAbs(B, alpha=1 + q * .30, beta=q * 8)
     m = _persona(B) if p.get("mascara", "persona") == "persona" else None
     if m is None or m.mean() < 4:
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -1306,12 +1164,1073 @@ def ig_adelantado(A, B, i, n, p, seed):
     mm = cv2.warpAffine(m, M, (W, H))
     bor = cv2.dilate(mm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(.012 * min(W, H))) | 1,) * 2))
     f = _color(cv2.convertScaleAbs(A, alpha=1 - .25 * k), cv2.warpAffine(cv2.GaussianBlur(cv2.resize(bor, (W // 4, H // 4)), (0, 0), 5), np.float32([[4, 0, .012 * W], [0, 4, .012 * W]]), (W, H)), "#000000", .5)
-    f = _color(f, bor, p.get("contorno", "#f6f2e8"))           # contorno de recorte
+    if p.get("contorno"):                                     # contorno de recorte, solo si lo pides
+        f = _color(f, bor, p["contorno"])
     return _mezcla(f, cv2.warpAffine(B, M, (W, H), borderMode=cv2.BORDER_REPLICATE), mm)
 
 
-SHOTS = {"ig_simbolico": ig_simbolico, "ig_pelicula": ig_pelicula, "ig_rostro": ig_rostro, "ig_materia": ig_materia, "ig_grano": ig_grano,
+# ----------------------------------------------------------------------------- letra chica, palabra por palabra
+LETRAS = {"bodoni": "BodoniModa-var.ttf", "cursiva": "InstrumentSerif-Italic.ttf", "serif": "InstrumentSerif-Regular.ttf", "lectura": "PTSerif-Regular.ttf", "lectura_negra": "PTSerif-Bold.ttf",
+          "maquina": "eg/CourierPrime-Bold.ttf", "mano": "PermanentMarker-Regular.ttf"}
+LETRAS_KIT = {"sans": "Inter-Medium", "sans_regular": "Inter-Regular", "sans_negrita": "Inter-SemiBold"}
+
+
+def _ft(v, d="sans"):
+    """Nombre corto → fuente: "sans", "cursiva", "serif", "bodoni", "lectura", "maquina"… También acepta un peso del motor o la ruta de un .ttf."""
+    v = v or d
+    return os.path.join(FD, LETRAS[v]) if v in LETRAS else LETRAS_KIT.get(v, v)
+
+
+def _cap(w, px):
+    """Altura de la mayúscula y línea base dentro de PE.text_rgba, en px."""
+    def hace():
+        b = PE.font(w, int(px)).getbbox("H")
+        return b[3] - b[1], b[3]
+    return _memo(("cap", w, int(px)), hace, 400)
+
+
+def _px_cap(w, alto):
+    return max(8, alto * 200.0 / max(1, _cap(w, 200)[0]))
+
+
+def _anc(t, px, w, tr=0.0):
+    f = PE.font(w, int(round(px)))
+    return f.getlength(t) + tr * px * max(0, len(t) - 1)
+
+
+def _pal(t, px, w, tr=0.0):
+    """Máscara uint8 de una palabra: (máscara, margen, y de la línea base)."""
+    def hace():
+        return PE.text_rgba(str(t), int(round(px)), w, "#ffffff", tr)[..., 3]
+    m = _memo(("pal", str(t), int(round(px)), w, tr), hace, 400)
+    return m, 4, 4 + _cap(w, int(round(px)))[1]
+
+
+def _pon8(im, x, y, m8, col, a=1.0):
+    """Pega un color plano con máscara uint8 en (x, y)."""
+    H, W = im.shape[:2]
+    x, y = int(round(x)), int(round(y))
+    h, w = m8.shape[:2]
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    if a <= 0 or x1 <= x0 or y1 <= y0:
+        return
+    m = m8[y0 - y:y1 - y, x0 - x:x1 - x]
+    m = cv2.convertScaleAbs(m, alpha=a) if a < 1 else m
+    z = im[y0:y1, x0:x1]
+    c = np.empty_like(z); c[:] = _bgr(col)
+    im[y0:y1, x0:x1] = _mezcla(z, c, m)
+
+
+def _apaga8(im, x, y, m8, a=1.0):
+    H, W = im.shape[:2]
+    x, y = int(round(x)), int(round(y))
+    h, w = m8.shape[:2]
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    if a <= 0 or x1 <= x0 or y1 <= y0:
+        return
+    m = 255 - cv2.convertScaleAbs(m8[y0 - y:y1 - y, x0 - x:x1 - x], alpha=a)
+    im[y0:y1, x0:x1] = cv2.multiply(im[y0:y1, x0:x1], cv2.merge([m, m, m]), scale=1 / 255.0)
+
+
+def _halo8(clave, m8, sig):
+    """Copia muy difusa de una máscara: sirve de sombra para leer sobre la toma sin poner caja."""
+    p = int(sig * 2.6)
+
+    def hace():
+        g = cv2.copyMakeBorder(m8, p, p, p, p, cv2.BORDER_CONSTANT, value=0)
+        q = max(1, int(sig / 3))
+        z = cv2.GaussianBlur(cv2.resize(g, (max(1, g.shape[1] // q), max(1, g.shape[0] // q)), interpolation=cv2.INTER_AREA), (0, 0), sig / q)
+        z = cv2.convertScaleAbs(z, alpha=min(3.0, 255.0 / max(1, int(z.max()))))
+        return cv2.resize(z, (g.shape[1], g.shape[0]), interpolation=cv2.INTER_LINEAR)
+    return _memo(("h8",) + clave + (int(sig),), hace, 400), p
+
+
+def _maqueta(t, px, w, maxw, tr, wc=None, kc=1.0):
+    """Renglones parejos. «|» fuerza renglón y *palabra* pide la fuente de énfasis. → [[(texto, x, fuente, px), …], …], anchos."""
+    esp, out = PE.font(w, int(round(px))).getlength(" ") + tr * px, []
+    for r in str(t).split("|"):
+        ps, enf = [], False
+        for p in r.split():                                   # *una* o *varias palabras* en la fuente de énfasis
+            enf = enf or (p[:1] == "*" and len(p) > 1)
+            cie = enf and p[1 if p[:1] == "*" else 0:].rstrip(".,;:!?…»)")[-1:] == "*"
+            ps.append((p.replace("*", ""), wc if enf and wc else w, px * kc if enf and wc else px))
+            enf = enf and not cie
+        an = lambda p: _anc(p[0], p[2], p[1], tr)
+        tot = sum(an(p) for p in ps) + esp * max(0, len(ps) - 1)
+        n = max(1, int(math.ceil(tot / max(1.0, maxw))))
+        obj, l, x = tot / n, [], 0.0
+        for p in ps:
+            a = an(p)
+            if l and (x + a > maxw or (n > 1 and x + a * .5 > obj * 1.06)):
+                out.append(l); l, x = [], 0.0
+            l.append((p[0], x, p[1], p[2])); x += a + esp
+        out.append(l)
+    return out, [l[-1][1] + _anc(l[-1][0], l[-1][3], l[-1][2], tr) if l else 0 for l in out]
+
+
+def _frase(f, t, lf, W, H, x, y, alto, w, col, maxw, an="l", tr=-.012, wc=None, kc=1.24, tiempos=None, cada=3, entra=3, sombra=.55, a=1.0, lh=1.62):
+    """Frase chica en el hueco de la toma, palabra por palabra. (x, y) = ancla y centro del bloque en px; alto = altura de la mayúscula en px."""
+    px = _px_cap(w, alto)
+    ls, anc = _maqueta(t, px, w, maxw, tr, wc, kc)
+    n, y0 = 0, y - (len(ls) - 1) * alto * lh / 2.0 + alto / 2.0
+    for r, l in enumerate(ls):
+        xb, yb = x - {"l": 0, "c": anc[r] / 2.0, "r": anc[r]}[an], y0 + r * alto * lh
+        for p, dx, wf, pf in l:
+            t0 = tiempos[min(n, len(tiempos) - 1)] if tiempos else n * cada
+            n += 1
+            q = PE.clamp((lf - t0 + 1) / float(max(1, entra))) * a
+            if q <= 0:
+                continue
+            m, pad, base = _pal(p, pf, wf, tr)
+            if sombra > 0:
+                h8, mg = _halo8(("fr", p, int(pf), wf, tr), m, alto * .62)
+                _apaga8(f, xb + dx - pad - mg, yb - base - mg, h8, sombra * q)
+            _pon8(f, xb + dx - pad, yb - base, m, col, q)
+    return len(ls) * alto * lh
+
+
+def ig_frase(f, g, lf, W, H, seed, R):
+    """GFX: frase corta en el hueco de la toma. *palabra* pasa a cursiva; «|» corta renglón."""
+    u, v = PE.corto(W, H), PE.fmt(W, H) != "h"
+    al, sale = g.get("alto", .034 if not v else .043) * u, g.get("sale", 0)
+    a = PE.clamp((g.get("dur", 10 ** 6) - lf) / float(sale)) if sale else 1.0
+    _frase(f, g.get("texto", ""), lf, W, H, g.get("x", .07 if not v else .5) * W, g.get("y", .5 if not v else .68) * H, al, _ft(g.get("fuente"), "sans"), g.get("color", "#f3ecdf"),
+           g.get("ancho", .40 if not v else .82) * W, g.get("an", "l" if not v else "c"), g.get("tr", -.012), _ft(g.get("fuente_clave"), "cursiva"), g.get("escala_clave", 1.24),
+           g.get("tiempos"), g.get("cada", 3), g.get("entra", 3), g.get("sombra", .55), a, g.get("interlinea", 1.62))
+
+
+def _sub(f, s, W, H, i=99):
+    """Subtítulo de la escena: letra chica abajo ("sub_estilo": "frase") o máquina de escribir amarilla ("maquina")."""
+    if s.get("sub"):
+        u, v = PE.corto(W, H), PE.fmt(W, H) != "h"
+        maq = s.get("sub_estilo") == "maquina"
+        _frase(f, s["sub"], i - s.get("sub_en", 0), W, H, W * s.get("sub_x", .5), H * s.get("sub_y", .84 if not v else .72), s.get("sub_alto", (.024 if maq else .032) if not v else (.030 if maq else .041)) * u,
+               _ft("maquina" if maq else s.get("fuente"), "sans"), s.get("sub_color", "#e9d98f" if maq else "#f3ecdf"), W * (.6 if not v else .82), "c", 0 if maq else -.012, _ft("cursiva"), cada=s.get("sub_cada", 2), sombra=.75)
+    return f
+
+
+# ----------------------------------------------------------------------------- toma con encuadre propio
+def _toma(R, src, t, w, h, z=1.0, foco=(.5, .5), giro=0.0):
+    """Recorte de la toma al tamaño pedido, centrado en `foco` (fracción de la fuente) y con aumento z."""
+    im = R.source(src).frame(t)
+    w, h = int(w), int(h)
+    H0, W0 = im.shape[:2]
+    k = max(w / float(W0), h / float(H0)) * max(1.0, z)
+    if giro:
+        k *= 1 + abs(math.sin(math.radians(giro))) * max(w, h) / float(min(w, h)) * .5
+    cx = float(np.clip(foco[0] * W0, w / (2 * k), max(w / (2 * k), W0 - w / (2 * k))))
+    cy = float(np.clip(foco[1] * H0, h / (2 * k), max(h / (2 * k), H0 - h / (2 * k))))
+    a = math.radians(giro)
+    M = np.float32([[k * math.cos(a), -k * math.sin(a), 0], [k * math.sin(a), k * math.cos(a), 0]])
+    M[0, 2] = w / 2.0 - M[0, 0] * cx - M[0, 1] * cy
+    M[1, 2] = h / 2.0 - M[1, 0] * cx - M[1, 1] * cy
+    if k < .6:                                                # reducción fuerte: primero a la mitad, para que no brinque
+        im = cv2.resize(im, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); M[:, :2] *= 2
+    return cv2.warpAffine(im, M, (w, h), flags=cv2.INTER_LINEAR if k < 1.6 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
+
+
+def _a_punto(R, src, t, W, H, punto, destino, z=1.0):
+    """La toma a cuadro lleno con `punto` (fracción de la fuente) puesto en `destino` (px). Aumenta lo justo para no enseñar la orilla."""
+    im = R.source(src).frame(t)
+    H0, W0 = im.shape[:2]
+    px, py, (dx, dy) = punto[0] * W0, punto[1] * H0, destino
+    k = max(W / float(W0), H / float(H0), dx / max(1.0, px), (W - dx) / max(1.0, W0 - px), dy / max(1.0, py), (H - dy) / max(1.0, H0 - py)) * max(1.0, z)
+    return cv2.warpAffine(im, np.float32([[k, 0, dx - k * px], [0, k, dy - k * py]]), (W, H), flags=cv2.INTER_LINEAR if k < 1.6 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
+
+
+def _fuente(q, base=0.0):
+    """"src/x.mp4" o ["src/x.mp4", segundo] → (ruta, segundo)."""
+    return (q[0], base + (q[1] if len(q) > 1 else 0)) if isinstance(q, (list, tuple)) else (q, base)
+
+
+def _amp(lay, W, H, sig, q=4):
+    """Desenfoque grande y barato: se calcula en chico y se amplía."""
+    s = cv2.resize(lay, (max(1, W // q), max(1, H // q)), interpolation=cv2.INTER_AREA)
+    return cv2.resize(cv2.GaussianBlur(s, (0, 0), max(.5, sig / q)), (W, H), interpolation=cv2.INTER_LINEAR)
+
+
+# ----------------------------------------------------------------------------- humo
+def _humo(W, H, t, focos, u, semilla=1, sube=.50, abre=1.0, dura=2.2, viento=0.0, ganancia=1.0):
+    """Densidad de humo 0..1 (float32, media resolución). Cada mecha suelta una lámina de filamentos que se tuerce; donde se juntan, brilla."""
+    w, h, tau = W // 2, H // 2, 2 * math.pi
+    q = u / 2.0
+    N, P = 72, 640
+    a = np.linspace(-1, 1, N, dtype=np.float32)[:, None]
+    capas = [np.zeros(w * h, np.float32) for _ in range(3)]
+    for j, (fx, fy) in enumerate(focos):
+        ph = _rng("hum", semilla, j).uniform(0, tau, 9)
+        sm = max(.02, min(t, 2.8))
+        s = (np.linspace(0, 1, P, dtype=np.float32) ** 1.12)[None, :] * sm      # edad de cada punto
+        e = t - s                                             # cuándo salió de la mecha: el dibujo sube con el aire
+        sube_ = sube * H / 2 * s ** .94 * (1 + .05 * np.sin(1.9 * e + ph[0]))
+        A = (.0022 + .085 * np.maximum(0, s - .12) ** 1.35) * abre * q
+        x = A * (np.sin(tau * (.46 * e + .16 * s) + ph[1]) + .58 * np.sin(tau * (1.02 * e - .20 * s) + ph[2]) + .30 * np.sin(tau * (2.1 * e + .33 * s) + ph[3]))
+        th = tau * (.38 * e + .27 * s) + ph[4] + .9 * np.sin(tau * .62 * e + ph[5])
+        an = (.0014 + .044 * s ** 1.30) * abre * q
+        dx = an * (a * np.cos(th) + .42 * a * a * np.sin(1.7 * th + ph[6]))
+        dy = an * .62 * a * np.sin(th)
+        B = .075 * np.maximum(0, s - .42) ** 1.3 * abre * q   # al enfriarse, se enrosca
+        ps = tau * .74 * e + ph[7] + a * 1.7
+        X = fx * w + x + dx + B * np.cos(ps) + viento * q * s ** 1.6
+        Y = fy * h - sube_ + dy + B * np.sin(ps)
+        pes = np.exp(-s / 1.15) * np.exp(-(np.maximum(0, e) / dura) ** 2) * (.45 + .55 * np.sin(tau * .9 * e + ph[8]) ** 2) * np.clip((sm - s) / (.12 * sm + .01), 0, 1)
+        pes = (pes * .135 * (u / 1080.0) ** 2 * ganancia * np.exp(-(a * 1.15) ** 4)).astype(np.float32)
+        X, Y, pes = [np.broadcast_to(z, (N, P)) for z in (X, Y, pes)]
+        for c, (s0, s1) in enumerate(((0, .42), (.42, 1.1), (1.1, 9))):
+            m = (s[0] >= s0) & (s[0] < s1)
+            if not m.any():
+                continue
+            xx, yy, pp = X[:, m].ravel(), Y[:, m].ravel(), pes[:, m].ravel()
+            ok = (xx > 0) & (xx < w - 2) & (yy > 0) & (yy < h - 2)
+            xx, yy, pp = xx[ok], yy[ok], pp[ok]
+            ix, iy = xx.astype(np.int32), yy.astype(np.int32)
+            fx_, fy_ = xx - ix, yy - iy
+            b = iy * w + ix
+            for d, k in ((0, (1 - fx_) * (1 - fy_)), (1, fx_ * (1 - fy_)), (w, (1 - fx_) * fy_), (w + 1, fx_ * fy_)):
+                capas[c] += np.bincount(b + d, k * pp, w * h).astype(np.float32)
+    D = np.zeros((h, w), np.float32)
+    for c, sg in enumerate((.0011, .0022, .0052)):
+        D += cv2.GaussianBlur(capas[c].reshape(h, w), (0, 0), max(.45, sg * q))
+    return 1 - np.exp(-D)
+
+
+def _pon_humo(f, D, col, k=1.0, lado=None):
+    """Suma el humo como luz dispersa. lado (x 0..1): de dónde viene la luz."""
+    H, W = f.shape[:2]
+    d = cv2.resize(D, (W, H), interpolation=cv2.INTER_LINEAR)
+    if lado is not None:
+        d = d * (.42 + .72 * np.exp(-((np.arange(W, dtype=np.float32) / W - lado) / .42) ** 2))[None, :]
+    m = np.clip(d * 255 * k, 0, 255).astype(np.uint8)
+    c = _bgr(col)
+    return cv2.add(cv2.multiply(f, cv2.merge([255 - cv2.convertScaleAbs(m, alpha=.35)] * 3), scale=1 / 255.0), cv2.merge([cv2.convertScaleAbs(m, alpha=v / 255.0) for v in c]))
+
+
+def ig_humo(R, s, i, k):
+    """La vela se apaga y queda el humo: sube de cada mecha, se tuerce y se deshace. `focos` = mechas, en fracción de la toma (con `src`) o del cuadro."""
+    W, H = R.W, R.H
+    u, t = PE.corto(W, H), i / float(R.fps)
+    fo = s.get("focos", [[.5, .78]])
+    if s.get("src"):                                          # la misma toma, ya a oscuras: el humo sale justo de donde estaba la llama
+        z, fc = s.get("zoom", 1.0), s.get("foco", [.5, .5])
+        im = R.source(s["src"]).frame(s.get("in", 0) + t)
+        H0, W0 = im.shape[:2]
+        kk = max(W / float(W0), H / float(H0)) * max(1.0, z)
+        cx = float(np.clip(fc[0] * W0, W / (2 * kk), max(W / (2 * kk), W0 - W / (2 * kk)))); cy = float(np.clip(fc[1] * H0, H / (2 * kk), max(H / (2 * kk), H0 - H / (2 * kk))))
+        f = cv2.convertScaleAbs(_toma(R, s["src"], s.get("in", 0) + t, W, H, z, fc), alpha=s.get("toma_luz", 1.0))
+        fo = [[(p[0] * W0 - cx) * kk / W + .5, (p[1] * H0 - cy) * kk / H + .5] for p in fo]
+    else:
+        f = np.full((H, W, 3), _bgr(s.get("fondo", "#050404")), np.uint8)
+    dy = s.get("sigue", .34) * PE.EASE["inout"](PE.clamp(i / float(s["dur"] * .8)))      # la cámara sube con el humo: las mechas bajan en el cuadro
+    if dy > 0:
+        f = cv2.warpAffine(f, np.float32([[1, 0, 0], [0, 1, dy * H]]), (W, H), borderMode=cv2.BORDER_CONSTANT, borderValue=_bgr(s.get("fondo", "#050404")))
+        fo = [[p[0], p[1] + dy] for p in fo]
+    t2 = t + s.get("adelanta", .10)
+    D = _humo(W, H, t2, fo, u, s.get("semilla", 1), s.get("sube", .50), s.get("abre", 1.0), s.get("dura", 2.2), s.get("viento", 0.0), s.get("ganancia", 1.0))
+    f = _pon_humo(f, D, s.get("color", "#c4bcb2"), s.get("luz", .92), s.get("lado", .30))
+    if s.get("brasa", True):                                  # la mecha todavía roja, que se va
+        lay = np.zeros((H, W), np.uint8)
+        for q, p in enumerate(fo):
+            b = math.exp(-t2 / .75) * (.86 + .14 * math.sin(i * 1.7 + q * 2))
+            cv2.circle(lay, (int(p[0] * W * 16), int(p[1] * H * 16)), int(.0030 * u * 16), int(255 * b), -1, cv2.LINE_AA, 4)
+        g = _amp(lay, W, H, .010 * u, 3)
+        f = cv2.add(f, cv2.merge([cv2.convertScaleAbs(cv2.add(lay, cv2.convertScaleAbs(g, alpha=2.6)), alpha=v / 255.0) for v in _bgr(s.get("color_brasa", "#ff6a22"))]))
+        f = cv2.add(f, cv2.merge([cv2.convertScaleAbs(lay, alpha=v) for v in (.25, .55, .9)]))
+    return _sub(f, s, W, H, i)
+
+
+# ----------------------------------------------------------------------------- película vieja
+def _proyector(R, s, i, k):
+    """La toma como si saliera de un proyector de casa: menos cuadros, ventanilla redondeada que tiembla, rayas, pelusa, parpadeo y una fuga de luz."""
+    W, H = R.W, R.H
+    u, fps = PE.corto(W, H), float(R.fps)
+    paso = float(s.get("cuadros_s", 16))
+    n = int(i / fps * paso)                                   # se repiten cuadros: el paso de la película se nota
+    r = _rng("pro", k, n)
+    m, dano = s.get("margen", .030) * u, s.get("dano", 1.0)
+    im = _toma(R, s["src"], s.get("in", 0) + n / paso * s.get("velocidad", 1.0), W, H, s.get("zoom", 1.0) * (1.04 + .03 * i / float(s["dur"])), s.get("foco", [.5, .5]))
+
+    def tabla():                                              # emulsión: sombras cafés que no llegan a negro, luces cremosas
+        x = np.arange(256, dtype=np.float32) / 255
+        return np.stack([np.clip(c, 0, 1) * 255 for c in (.030 + .74 * x ** 1.10, .032 + .88 * x, .050 + .97 * x ** .88)], -1).astype(np.uint8)[None]
+    f = cv2.LUT(im, _memo("lpro", tabla))
+    salto = 0
+    for e in s.get("empalmes", [0]):                          # empalme: el cuadro cae y se vuelve a enganchar
+        if 0 <= i - e < 4:
+            salto = int((.46, .16, -.04, .012)[i - e] * H)
+    M = np.float32([[1, 0, r.normal(0, .0011) * W], [0, 1, r.normal(0, .0017) * H + salto]])
+    f = cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_WRAP if salto else cv2.BORDER_REFLECT_101)
+    if abs(salto) > 6:                                        # la barra negra entre cuadro y cuadro
+        y = salto % H
+        cv2.rectangle(f, (0, int(y - .012 * H)), (W, int(y + .012 * H)), (8, 9, 12), -1)
+    cla, osc = np.zeros((H, W), np.uint8), np.zeros((H, W), np.uint8)
+    for q in range(int(4 * dano)):                            # rayas largas que viven todo el plano y se van corriendo
+        p = _rng("ray", k, q)
+        if math.sin(n * p.uniform(.10, .32) + p.uniform(0, 6)) < p.uniform(-.7, .3):
+            continue
+        xb = p.uniform(.08, .92) * W + math.sin(n * .11 + q * 2) * .010 * W
+        P = np.stack([xb + np.cumsum(_rng("rw", k, q, n).normal(0, .0006, 14)) * W, np.linspace(-10, H + 10, 14)], 1)
+        cv2.polylines(cla if q % 3 else osc, [np.int32(P * 16)], False, int(p.uniform(60, 135)), max(1, int(round(p.uniform(.0008, .0020) * u))), cv2.LINE_AA, 4)
+    for q in range(int(r.poisson(9 * dano))):                 # mugre: un solo cuadro
+        x, y, a, b = r.uniform(0, W), r.uniform(0, H), abs(r.normal(0, .0034)) * u + 1, r.uniform(.4, 1)
+        cv2.ellipse(osc if r.rand() < .6 else cla, (int(x), int(y)), (max(1, int(a)), max(1, int(a * b))), r.uniform(0, 180), 0, 360, int(r.uniform(110, 220)), -1, cv2.LINE_AA)
+    pe = _rng("pelo", k, n // 5)
+    if pe.rand() < .7 * dano:                                 # un pelo atorado en la ventanilla
+        C, an = [np.array([pe.uniform(.1, .9) * W, pe.uniform(.1, .9) * H])], pe.uniform(0, 6.28)
+        for z in range(26):
+            an += pe.normal(0, .28)
+            C.append(C[-1] + np.array([math.cos(an), math.sin(an)]) * .0055 * u)
+        cv2.polylines(osc, [np.int32(np.array(C) * 16)], False, 190, max(1, int(round(.0014 * u))), cv2.LINE_AA, 4)
+    f = _color(f, cv2.GaussianBlur(cla, (0, 0), max(.4, .0005 * u)), "#e9dcc0", .75)
+    f = _color(f, osc, "#120c0a", .85)
+    fu, fx = s.get("fuga", .55) * (.35 + .65 * max(0.0, math.sin(i * .11 + 1.2 + k))), s.get("fuga_x", 1.02)
+    if fu > 0:                                                # luz que se cuela por un lado
+        g = _memo(("fug", W, H, fx), lambda: (np.exp(-((np.arange(W) / W - fx) / .26) ** 2)[None, :] * (.55 + .45 * _ruido(W, H, .7 * u, 77, 2)) * 255).astype(np.uint8))
+        f = cv2.add(f, cv2.merge([cv2.convertScaleAbs(g, alpha=fu * c / 255.0) for c in _bgr(s.get("color_fuga", "#d8561c"))]))
+    f = cv2.convertScaleAbs(f, alpha=1 + r.uniform(-.055, .055) + .03 * math.sin(n * 1.9))
+
+    def ventana():                                            # orilla redondeada y blanda; afuera, negro
+        z, rr = np.zeros((H, W), np.uint8), int(.055 * u)
+        a, b, c, d = int(m), int(m), int(W - m), int(H - m)
+        cv2.rectangle(z, (a + rr, b), (c - rr, d), 255, -1); cv2.rectangle(z, (a, b + rr), (c, d - rr), 255, -1)
+        for p in ((a + rr, b + rr), (c - rr, b + rr), (a + rr, d - rr), (c - rr, d - rr)):
+            cv2.circle(z, p, rr, 255, -1, cv2.LINE_AA)
+        return cv2.GaussianBlur(z, (0, 0), .0032 * u)
+    v = _memo(("ven", W, H, int(m)), ventana)
+    f = cv2.multiply(f, cv2.merge([v] * 3), scale=1 / 255.0)
+    return _sub(_grano(f, n, .15 * dano), s, W, H, i)
+
+
+# ----------------------------------------------------------------------------- aro de luz
+def ig_aro(R, s, i, k):
+    """Un aro fino de luz se queda quieto alrededor de lo importante mientras las tomas cambian debajo. Dentro, la imagen se acerca como en una lupa.
+    srcs: ["src/a.mp4", ["src/b.mp4", 2.0], {"src":…, "in":…, "foco":[x, y] del punto que va dentro del aro, "zoom":…}]"""
+    W, H = R.W, R.H
+    u, v, fps = PE.corto(W, H), PE.fmt(W, H) != "h", float(R.fps)
+    cada, ns = s.get("cada", 12), len(s["srcs"])
+    n = i // cada if s.get("repite") else min(i // cada, ns - 1)
+    loc, q = i - n * cada, s["srcs"][n % ns]
+    q = q if isinstance(q, dict) else {"src": _fuente(q)[0], "in": _fuente(q)[1]}
+    cx, cy, rad = s.get("x", .5) * W, s.get("y", .47 if not v else .43) * H, s.get("radio", .205 if not v else .255) * u
+    im = _a_punto(R, q["src"], q.get("in", 0) + loc / fps * q.get("velocidad", 1.0), W, H, q.get("foco", [.5, .5]), (cx, cy), q.get("zoom", 1.0) * (1 + .0015 * loc))
+    if q.get("luz", 1.0) != 1.0:
+        im = cv2.convertScaleAbs(im, alpha=q["luz"])
+    f = cv2.convertScaleAbs(cv2.GaussianBlur(im, (0, 0), max(.5, .0022 * u)), alpha=s.get("oscurece", .46))
+    r0 = int(rad * 1.02) + 2
+    x0, y0 = int(cx) - r0, int(cy) - r0
+
+    def lupa():                                               # al centro aumenta; en la orilla empata con lo de afuera
+        yy, xx = np.mgrid[0:2 * r0, 0:2 * r0].astype(np.float32)
+        dx, dy = xx + x0 - cx, yy + y0 - cy
+        d = np.hypot(dx, dy) / rad
+        g = 1 - s.get("aumento", .17) * (1 - np.clip(d, 0, 1) ** 5)
+        return [(cx + dx * g).astype(np.float32), (cy + dy * g).astype(np.float32), (np.clip((1 - d) * rad / 1.3 + .5, 0, 1) * 255).astype(np.uint8)]
+    mx, my, md = _memo(("lup", W, H, int(cx), int(cy), int(rad)), lupa)
+    den = cv2.convertScaleAbs(cv2.remap(im, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101), alpha=s.get("dentro", 1.06))
+    ya, xa, yb, xb = max(0, y0), max(0, x0), min(H, y0 + 2 * r0), min(W, x0 + 2 * r0)
+    z = (slice(ya - y0, yb - y0), slice(xa - x0, xb - x0))
+    f[ya:yb, xa:xb] = _mezcla(f[ya:yb, xa:xb], den[z], md[z])
+    # --- el aro: se traza una vez y después solo respira; en cada corte da un pulso
+    tz = PE.EASE["inout"](PE.clamp((i + 1) / float(s.get("traza", 11))))
+    pul = 1 + s.get("pulso", .8) * max(0.0, 1 - loc / 5.0) * (n > 0)
+    rm = int(rad + .15 * u)
+
+    def campo():
+        yy, xx = np.mgrid[-rm:rm:2, -rm:rm:2].astype(np.float32)
+        d = np.hypot(xx, yy) - rad
+        return [np.where(d > 0, np.exp(-d / (.030 * u)), np.exp(d / (.050 * u))) * .30 + np.exp(-(d / (.012 * u)) ** 2) * .40, (np.arctan2(yy, xx) + 2.5 * math.pi) % (2 * math.pi)]
+    ha, an = _memo(("car", int(rad), int(rm)), campo)
+    hay = 1.0 if tz >= 1 else np.clip((tz * 2 * math.pi - an) * 9, 0, 1)
+    viv = (.70 + .30 * np.cos(an - i * .07) + .10 * np.cos(3 * an + i * .11)) * hay * pul
+    luz = np.clip((ha * viv)[..., None] * _col(s.get("color", "#ffb56b")) * .85, 0, 255).astype(np.uint8)
+    luz = cv2.resize(luz, (2 * rm, 2 * rm), interpolation=cv2.INTER_LINEAR)
+    lin = np.zeros((2 * rm, 2 * rm), np.uint8)
+    cv2.ellipse(lin, (rm * 16, rm * 16), (int(rad * 16), int(rad * 16)), -90, 0, 360 * tz, 255, max(1, int(round(s.get("grosor", .0030) * u))), cv2.LINE_AA, 4)
+    luz = cv2.add(luz, cv2.merge([cv2.convertScaleAbs(lin, alpha=min(1.0, .82 * pul) * g) for g in (.78, .93, 1.0)]))
+    if tz < 1:                                                # la cabeza que lo dibuja
+        a = -math.pi / 2 + 2 * math.pi * tz
+        cv2.circle(luz, (int(rm + math.cos(a) * rad), int(rm + math.sin(a) * rad)), int(.0065 * u), (225, 245, 255), -1, cv2.LINE_AA)
+    x1, y1 = int(cx) - rm, int(cy) - rm
+    ya, xa, yb, xb = max(0, y1), max(0, x1), min(H, y1 + 2 * rm), min(W, x1 + 2 * rm)
+    f[ya:yb, xa:xb] = cv2.add(f[ya:yb, xa:xb], luz[ya - y1:yb - y1, xa - x1:xb - x1])
+    return _sub(f, s, W, H, i)
+
+
+# ----------------------------------------------------------------------------- doble exposición
+def ig_doble(R, s, i, k):
+    """Doble exposición de laboratorio: la persona queda en sombra y en su sombra se revela otra toma. Entra desde `origen` y nunca tapa: se suma como luz."""
+    W, H = R.W, R.H
+    u, fps = PE.corto(W, H), float(R.fps)
+    p = i / float(max(1, s["dur"] - 1))
+    suj = _toma(R, s["src"], s.get("in", 0) + i / fps * s.get("velocidad", .6), W, H, s.get("zoom", 1.0) * (1.0 + .045 * p), s.get("foco", [.5, .5]))
+    m = _persona(suj) if s.get("silueta", "persona") == "persona" else None
+    if m is None:                                             # sin recorte de persona: vale la zona oscura (o clara) de la toma
+        x = np.clip((cv2.GaussianBlur(cv2.cvtColor(suj, cv2.COLOR_BGR2GRAY), (0, 0), .002 * u).astype(np.float32) / 255.0 - s.get("umbral", .30)) / .10, 0, 1)
+        m = ((x if s.get("silueta") == "clara" else 1 - x) * 255).astype(np.uint8)
+    m = cv2.GaussianBlur(m, (0, 0), s.get("suave", .0035) * u)
+    fon = cv2.convertScaleAbs(suj, alpha=s.get("fondo_luz", .34))
+    gf = cv2.cvtColor(cv2.cvtColor(fon, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+    fon = cv2.addWeighted(fon, s.get("fondo_color", .62), gf, 1 - s.get("fondo_color", .62), 0)
+    per = cv2.convertScaleAbs(suj, alpha=s.get("persona_luz", .80), beta=-6)
+    src2, t2 = _fuente(s["relleno"], s.get("in_relleno", 0))
+    tex, zr = R.source(src2).frame(t2 + i / fps * s.get("velocidad_relleno", 1.0)), s.get("zoom_relleno", 1.0) * (1.06 - .05 * p)
+    k_ = max(W / float(tex.shape[1]), H / float(tex.shape[0])) * zr      # `relleno_en`: dónde cae el centro del recuerdo; lo que falte queda negro (negro no suma)
+    rx, ry = s.get("relleno_en", [.5, .5])
+    tex = cv2.warpAffine(tex, np.float32([[k_, 0, rx * W - k_ * tex.shape[1] / 2], [0, k_, ry * H - k_ * tex.shape[0] / 2]]), (W, H), flags=cv2.INTER_LINEAR if k_ > .6 else cv2.INTER_AREA)
+    tex = cv2.subtract(cv2.convertScaleAbs(tex, alpha=s.get("relleno_luz", 1.22)), (s.get("negro", 16),) * 3 + (0,))
+    ew, eh = k_ * R.source(src2).frame(t2).shape[1] / 2, k_ * R.source(src2).frame(t2).shape[0] / 2
+    gx = np.clip((ew - np.abs(np.arange(W) - rx * W)) / (.09 * u), 0, 1)[None, :] * np.clip((eh - np.abs(np.arange(H) - ry * H)) / (.09 * u), 0, 1)[:, None]
+    if s.get("relleno_hasta"):                                # el recuerdo se deshace hacia abajo, nunca se corta
+        gx = gx * np.clip((s["relleno_hasta"] - np.arange(H) / float(H)) / s.get("deshace", .10), 0, 1)[:, None] ** 1.3
+    tex = cv2.multiply(tex, cv2.merge([(gx * 255).astype(np.uint8)] * 3), scale=1 / 255.0)
+    # --- por dónde entra: una mancha irregular que crece desde el origen
+    ox, oy = s.get("origen", [.5, .5])
+
+    def camino():
+        yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32)
+        n = cv2.resize(_ruido(W, H, .34 * u, 91, 3), (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+        return np.hypot((xx * 4 - ox * W) / u, (yy * 4 - oy * H) / u) + (n - .5) * .46
+    d = _memo(("dcm", W, H, ox, oy), camino)
+    e = PE.EASE["inout"](PE.clamp((i - s.get("entra_en", 0) + 1) / float(s.get("entra", 30))))
+    a = np.clip((e * 1.55 - .18 - d) / .30, 0, 1)
+    a = cv2.resize((a * a * (3 - 2 * a) * 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_LINEAR)
+    ma = cv2.multiply(m, a, scale=1 / 255.0)
+    tx = cv2.multiply(tex, cv2.merge([ma] * 3), scale=1 / 255.0)
+    if s.get("afuera", .10) > 0:                              # un eco muy tenue del recuerdo se cuela también al cuarto
+        tx = cv2.add(tx, cv2.multiply(tex, cv2.merge([cv2.convertScaleAbs(a, alpha=s.get("afuera", .10))] * 3), scale=1 / 255.0))
+    f = cv2.bitwise_not(cv2.multiply(cv2.bitwise_not(_mezcla(fon, per, m)), cv2.bitwise_not(tx), scale=1 / 255.0))        # «pantalla»: luz sobre luz
+    if s.get("hilo"):                                         # hilo de humo que llega hasta el origen
+        x0, y0 = s["hilo"]
+        D = _hilo(W, H, u, i / fps, (x0 * W, y0 * H), (ox * W, oy * H), PE.EASE["out"](PE.clamp((i + 4) / 16.0)), 1 - PE.clamp((i - s.get("entra", 30)) / 20.0))
+        f = _pon_humo(f, D, s.get("color_hilo", "#d9c4ad"), .95)
+    return _sub(f, s, W, H, i)
+
+
+def _hilo(W, H, u, t, a, b, e, vida):
+    """Un listón de humo que viaja de `a` a `b` (px)."""
+    w, h, tau = W // 2, H // 2, 2 * math.pi
+    N, P = 46, 520
+    v = np.linspace(-1, 1, N, dtype=np.float32)[:, None]
+    s = np.linspace(0, 1, P, dtype=np.float32)[None, :]
+    d = np.array(b, np.float32) - np.array(a, np.float32)
+    L = float(np.hypot(*d)); nx, ny = -d[1] / L, d[0] / L
+    A = np.sin(math.pi * np.clip(s, 0, 1) ** .8) * .055 * u
+    o = A * (np.sin(tau * (1.15 * s - .42 * t) + 1.0) + .45 * np.sin(tau * (2.3 * s - .77 * t) + 2.2))
+    th = tau * (1.3 * s - .5 * t) + .7
+    an = (.0016 + .030 * s * (1 - s) * 2.6) * u
+    o = o + an * (v * np.cos(th) + .4 * v * v * np.sin(1.7 * th))
+    X = (a[0] + d[0] * s + nx * o + an * .5 * v * np.sin(th) * d[0] / L) / 2
+    Y = (a[1] + d[1] * s + ny * o + an * .5 * v * np.sin(th) * d[1] / L) / 2
+    pes = np.clip((e - s) / .10, 0, 1) * (.35 + .65 * s) * vida * .088 * (u / 1080.0) ** 2 * np.exp(-(v * 1.15) ** 4)
+    X, Y, pes = [np.broadcast_to(z, (N, P)).ravel() for z in (X, Y, pes)]
+    ok = (X > 0) & (X < w - 2) & (Y > 0) & (Y < h - 2)
+    X, Y, pes = X[ok], Y[ok], pes[ok]
+    ix, iy = X.astype(np.int32), Y.astype(np.int32)
+    fx, fy = X - ix, Y - iy
+    D, q = np.zeros(w * h, np.float32), iy * w + ix
+    for z, k in ((0, (1 - fx) * (1 - fy)), (1, fx * (1 - fy)), (w, (1 - fx) * fy), (w + 1, fx * fy)):
+        D += np.bincount(q + z, k * pes, w * h).astype(np.float32)
+    return 1 - np.exp(-cv2.GaussianBlur(D.reshape(h, w), (0, 0), max(.5, .0009 * u)))
+
+
+# ----------------------------------------------------------------------------- dibujo de crayón
+def _tiembla(p, amp, r, paso=5):
+    """Pulso de mano chica: corrimientos suaves a lo largo del trazo."""
+    p = np.float32(p)
+    n = max(3, len(p) // paso + 2)
+    q = r.normal(0, amp, (n, 2)).astype(np.float32)
+    x = np.linspace(0, n - 1, len(p))
+    return p + np.stack([np.interp(x, np.arange(n), q[:, c]) for c in (0, 1)], 1)
+
+
+def _densa(p, d):
+    """Repone puntos cada d px."""
+    p = np.float32(p)
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]
+    t = np.linspace(0, s[-1], max(2, int(s[-1] / max(.5, d)) + 1))
+    return np.stack([np.interp(t, s, p[:, c]) for c in (0, 1)], 1)
+
+
+def _rayado(poly, sep, ang, r):
+    """Vaivén de crayón que llena un polígono."""
+    p = np.float32(poly); c = p.mean(0)
+    a = math.radians(ang); M = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]], np.float32)
+    q = (p - c) @ M
+    x0, x1, y0, y1 = q[:, 0].min(), q[:, 0].max(), q[:, 1].min(), q[:, 1].max()
+    o, y, k = [], y0, 0
+    while y < y1:
+        e = r.uniform(-.8, 1.4, 2) * sep
+        o += [[x0 - e[0], y + r.uniform(-.25, .25) * sep], [x1 + e[1], y + r.uniform(.1, .6) * sep]][::1 if k % 2 == 0 else -1]
+        y += sep * r.uniform(.8, 1.15); k += 1
+    return (np.float32(o) @ M.T) + c
+
+
+def _casita(W, H, u, v):
+    """El dibujo del ejemplo: casa, árbol, sol y dos personas de la mano. Devuelve trazos [(puntos, color o None, polígono, t0, t1, grueso)] con t de 0 a 1."""
+    r = _rng("casita")
+    T = []
+    lin = lambda p, t0, t1, g=1.0, c=None: T.append((_tiembla(_densa(p, .012 * u), .0016 * u, r), c, None, t0, t1, .0062 * u * g))
+    lle = lambda p, c, t0, t1, ang, g=1.0: T.append((_tiembla(_densa(_rayado(p, .0125 * u * g, ang, r), .02 * u), .0016 * u, r), c, np.float32(p), t0, t1, .0150 * u * g))
+    aro = lambda x, y, q, n=26, a=-1.6: np.stack([x + q * np.cos(np.linspace(a, a + 6.5, n)), y + q * np.sin(np.linspace(a, a + 6.5, n))], 1)
+    k = 1.0 if not v else 1.36
+    cx, gy = (.560 * W, .800 * H) if not v else (.565 * W, .655 * H)
+    a, b, t = .200 * u * k, .265 * u * k, .165 * u * k         # medio ancho, alto de pared y alto de techo
+    P = lambda x, y: [cx + x * a, gy - y * b]
+    lle([[0, gy], [W, gy - .008 * u], [W, gy + .075 * u], [0, gy + .085 * u]], "#6f7f3f", .40, .62, -78, 1.15)
+    lle([P(-1, .02), P(-.98, 1), P(1, .98), P(1.02, 0)], "#cf9a3c", .34, .58, 62)
+    lle([P(-1.22, .97), [cx - .02 * a, gy - b - t], P(1.2, .98)], "#a23c26", .44, .72, -52)
+    lle([P(-.22, 0), P(-.2, .60), P(.2, .60), P(.22, 0)], "#5a3322", .62, .74, 84)
+    for s_ in (-1, 1):
+        lle([P(s_ * .62 - .17, .42), P(s_ * .62 - .17, .74), P(s_ * .62 + .17, .74), P(s_ * .62 + .17, .42)], "#7fa3a6", .66, .78, 40)
+    lin([P(-1, 0), P(-.98, 1.0), P(1, .98), P(1.02, .01), P(-1.02, 0)], .0, .14, 1.15)
+    lin([P(-1.24, .96), [cx - .02 * a, gy - b - t * 1.02], P(1.22, .97), P(-1.2, .97)], .06, .20, 1.15)
+    lin([P(-.22, 0), P(-.2, .60), P(.2, .61), P(.22, 0)], .18, .25)
+    lin(aro(cx + .11 * a, gy - .28 * b, .006 * u, 10), .25, .27)
+    for s_ in (-1, 1):
+        x = s_ * .62
+        lin([P(x - .17, .42), P(x - .17, .75), P(x + .17, .74), P(x + .18, .42), P(x - .18, .42)], .20, .28)
+        lin([P(x, .42), P(x, .74)], .27, .29); lin([P(x - .17, .58), P(x + .17, .58)], .28, .30)
+    ch = [cx + .62 * a, gy - b - .46 * t]
+    lin([[ch[0] - .045 * u * k, ch[1] + .02 * u], [ch[0] - .043 * u * k, ch[1] - .085 * u * k], [ch[0] + .018 * u * k, ch[1] - .083 * u * k], [ch[0] + .020 * u * k, ch[1] + .055 * u * k]], .18, .24)
+    e = np.linspace(0, 1, 60)                                 # el humo de la chimenea: un resorte
+    lin(np.stack([ch[0] - .010 * u + e * .085 * u * k + np.sin(e * 19) * .017 * u * k * (.4 + e), ch[1] - .095 * u * k - e * .150 * u * k + np.cos(e * 19) * .013 * u * k], 1), .26, .42, .8)
+    tx, tr = (cx + a + .195 * u, .105 * u) if not v else (cx + a + .115 * u, .100 * u)
+    lle([[tx - .016 * u, gy], [tx - .012 * u, gy - .15 * u * k], [tx + .014 * u, gy - .15 * u * k], [tx + .020 * u, gy]], "#5a3a24", .56, .62, 88, .8)
+    e = np.linspace(0, 1, 260)                                # copa: garabato en espiral
+    T.append((_tiembla(np.stack([tx + np.cos(e * 62) * tr * (.25 + .75 * e), gy - (.15 * k + .068) * u + np.sin(e * 62) * tr * .92 * (.25 + .75 * e)], 1), .003 * u, r), "#66803c", None, .48, .74, .0135 * u))
+    sx, sy, sr = (.205 * W, .255 * H, .058 * u) if not v else (.215 * W, .225 * H, .075 * u)
+    e = np.linspace(0, 1, 150)
+    T.append((np.stack([sx + np.cos(e * 44) * sr * e, sy + np.sin(e * 44) * sr * e], 1), "#e0a02c", None, .60, .78, .0140 * u))
+    for q in range(11):
+        z = q * 6.283 / 11 + .2
+        lin([[sx + math.cos(z) * sr * 1.35, sy + math.sin(z) * sr * 1.35], [sx + math.cos(z) * sr * (1.95 + .25 * (q % 2)), sy + math.sin(z) * sr * (1.95 + .25 * (q % 2))]], .70 + q * .012, .72 + q * .012, 1.25, "#e0a02c")
+    # dos personas de palitos, de la mano
+    f1, f2, q = (.292 * W, .345 * W, 1.0) if not v else (.115 * W, .222 * W, 1.22)
+    for x, al, falda, t0 in ((f1, .185 * u * q, True, .28), (f2, .118 * u * q, False, .36)):
+        c = al * .15
+        lin(aro(x, gy - al + c, c, 22), t0, t0 + .04)
+        lin([[x, gy - al + 2 * c], [x + .002 * u, gy - al * .36]], t0 + .03, t0 + .05)
+        if falda:
+            lin([[x, gy - al * .60], [x - al * .20, gy - al * .24], [x + al * .20, gy - al * .24], [x, gy - al * .60]], t0 + .05, t0 + .08)
+            lle([[x, gy - al * .60], [x - al * .19, gy - al * .25], [x + al * .19, gy - al * .25]], "#a23c26", .74, .80, 70, .7)
+            lin(aro(x + c * .2, gy - al - c * .35, c * .42, 14), t0 + .06, t0 + .08)      # el chongo
+        lin([[x, gy - al * (.24 if falda else .36)], [x - al * .11, gy]], t0 + .06, t0 + .08); lin([[x, gy - al * (.24 if falda else .36)], [x + al * .12, gy]], t0 + .07, t0 + .09)
+        lin([[x, gy - al * .58], [x - al * .24, gy - al * .44]], t0 + .08, t0 + .10)
+    m = [(f1 + f2) / 2 + .004 * u, gy - .070 * u * q]
+    lin([[f1, gy - .185 * u * q * .58], m], .44, .46); lin([[f2, gy - .118 * u * q * .60], m], .45, .47)
+    for q in range(7):                                        # florecitas
+        x = (.06 + .145 * q + (.03 if q % 2 else 0)) * W
+        if abs(x - cx) < a * .4:
+            continue
+        lin([[x, gy + .055 * u], [x + .003 * u, gy + .018 * u]], .76, .79, .8, "#54682e")
+        lin(aro(x + .003 * u, gy + .010 * u, .0075 * u, 12), .79, .83, 1.3, ["#a23c26", "#e0a02c"][q % 2])
+    return T
+
+
+def _una_figura(W, H, u, v, nombre):
+    """Una de las figuras simples (montana, corazon, llave, foco) con el mismo crayón."""
+    r, fig = _rng("fig", nombre), _figuras()[nombre]
+    lado = (.66 if not v else .74) * u
+    A = lambda p: np.float32(p) * lado + (W * .5 - lado / 2, H * (.47 if not v else .44) - lado / 2)
+    T, n = [], len(fig["lineas"])
+    for q, (pol, c) in enumerate(fig["rellenos"]):
+        p = A(pol)
+        T.append((_tiembla(_densa(_rayado(p, .0125 * u, 40 + 55 * q, r), .02 * u), .0016 * u, r), ["#a23c26", "#cf9a3c"][c], p, .40 + .10 * q, .78 + .04 * q, .0150 * u))
+    for q, l in enumerate(fig["lineas"]):
+        T.append((_tiembla(_densa(A(l), .012 * u), .0016 * u, r), None, None, .44 * q / n, .44 * (q + 1) / n, .0070 * u))
+    return T
+
+
+def _luz_vela(W, H, x, y, piso=.10, r=1.0):
+    """Mapa de luz de una vela que está fuera de cuadro: cálida cerca, casi nada lejos."""
+    def hace():
+        u = PE.corto(W, H)
+        yy, xx = np.mgrid[0:H // 8 + 1, 0:W // 8 + 1].astype(np.float32)
+        d = np.hypot(xx * 8 - x * W, yy * 8 - y * H) / u
+        l = piso + (.90 - piso) * np.exp(-(d / (1.10 * r)) ** 1.5)
+        c = np.stack([l * (.36 + .30 * l), l * (.68 + .14 * l), l], -1)
+        return np.clip(cv2.resize(c, (W, H), interpolation=cv2.INTER_CUBIC) * 255, 0, 255).astype(np.uint8)
+    return _memo(("vel", W, H, x, y, piso, r), hace)
+
+
+def _flama(i):
+    """Parpadeo de vela: casi quieto, con un tropiezo de vez en cuando."""
+    return 1 + .030 * math.sin(i * .9) + .022 * math.sin(i * 2.1 + 1) - .07 * max(0.0, math.sin(i * .37 + 2)) ** 12
+
+
+def _papel_crayon(R, s, i, k):
+    """Un dibujo de niño hecho con crayón sobre papel, a la luz de una vela: primero la línea, luego el color. La sombra de la mano va siguiendo el trazo."""
+    W, H = R.W, R.H
+    u, v = PE.corto(W, H), PE.fmt(W, H) != "h"
+    e = 1.18                                                  # el papel se dibuja más grande que el cuadro para poder inclinarlo
+    Cw, Ch = int(W * e), int(H * e)
+    fi = s.get("figura", "casa")
+    T = _memo(("cas", Cw, Ch, fi), lambda: _una_figura(Cw, Ch, u * e, v, fi) if fi != "casa" and fi in _figuras() else _casita(Cw, Ch, u * e, v))
+    p = PE.clamp((i + s.get("adelanta", 4)) / float(s.get("dibuja", s["dur"] * .86)))
+    C, L, pig = np.zeros((Ch, Cw), np.uint8), np.zeros((Ch, Cw), np.uint8), np.zeros((Ch, Cw, 3), np.uint8)
+    tip = None
+    for q, (pts, col, poly, t0, t1, g) in enumerate(T):
+        a = PE.clamp((p - t0) / max(1e-6, t1 - t0))
+        if a <= 0:
+            continue
+        n = max(2, int(len(pts) * a))
+        z = [np.int32(np.round(pts[:n] * 8))]
+        if a < 1:
+            tip = pts[n - 1]
+        if col is None:
+            cv2.polylines(L, z, False, 255, max(1, int(round(g))), cv2.LINE_AA, 3)
+            continue
+        ref = poly if poly is not None else pts
+        x0, y0 = np.maximum(0, ref.min(0) - .02 * u).astype(int); x1, y1 = np.minimum([Cw, Ch], ref.max(0) + .02 * u).astype(int)
+        tm = np.zeros((y1 - y0, x1 - x0), np.uint8)
+        cv2.polylines(tm, [z[0] - np.int32([x0 * 8, y0 * 8])], False, 255, max(1, int(round(g))), cv2.LINE_AA, 3)
+        if poly is not None:                                  # se sale poquito de la raya, como debe ser
+            mp = np.zeros_like(tm); cv2.fillPoly(mp, [np.int32(np.round((poly - (x0, y0)) * 8))], 255, cv2.LINE_AA, 3)
+            tm = cv2.bitwise_and(tm, cv2.dilate(mp, np.ones((max(1, int(.009 * u)),) * 2, np.uint8)))
+        zc = pig[y0:y1, x0:x1]; zc[tm > 30] = _bgr(col)
+        C[y0:y1, x0:x1] = cv2.max(C[y0:y1, x0:x1], tm)
+
+    def diente():                                             # grano del papel: ahí el crayón no agarra
+        n = _rng("die").normal(0, 1, (Ch, Cw)).astype(np.float32)
+        n = cv2.GaussianBlur(n, (0, 0), max(.6, .0009 * u)) * 2.2 + cv2.GaussianBlur(n, (0, 0), max(1, .0024 * u)) * 3.2
+        return np.clip(118 + n * 62, 0, 255).astype(np.uint8)
+    d = _memo(("die", Cw, Ch), diente)
+    f = _papel(Cw, Ch, s.get("papel", "#d9cdb2"), 31, 1.1)
+    f = _mezcla(f, pig, cv2.convertScaleAbs(cv2.subtract(cv2.convertScaleAbs(C, alpha=1.0), cv2.convertScaleAbs(d, alpha=.62)), alpha=1.18))
+    f = _color(f, cv2.convertScaleAbs(cv2.subtract(L, cv2.convertScaleAbs(d, alpha=.40)), alpha=1.25), s.get("linea", "#2a1f1a"), .92)
+    # --- mesa, papel en perspectiva y luz
+    z = 1 + .035 * i / float(s["dur"])
+    Q = np.float32([[.035, -.16], [.985, -.05], [1.13, 1.17], [-.13, 1.08]] if not v else [[.02, -.05], [1.05, -.03], [1.16, 1.06], [-.13, 1.03]])
+    Q = ((Q - .5) * z + .5) * np.float32([W, H])
+    M = cv2.getPerspectiveTransform(np.float32([[0, 0], [Cw, 0], [Cw, Ch], [0, Ch]]), Q)
+    hoja = cv2.warpPerspective(f, M, (W, H), flags=cv2.INTER_LINEAR)
+    m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.int32(np.round(Q * 16))], 255, cv2.LINE_AA, 4)
+    mesa = np.empty_like(hoja); mesa[:] = _bgr(s.get("mesa", "#2a1710"))
+    so = _amp(m, W, H, .020 * u, 6)
+    mesa = cv2.multiply(mesa, cv2.merge([255 - cv2.convertScaleAbs(so, alpha=.85)] * 3), scale=1 / 255.0)
+    o = _mezcla(mesa, hoja, m)
+    if tip is not None:                                       # sombra de la mano
+        x, y = cv2.perspectiveTransform(np.float32([[tip]]), M)[0, 0]
+        q8 = np.zeros((H // 8, W // 8), np.uint8)
+        k8 = u / 8.0
+        cv2.ellipse(q8, (int(x / 8 + .115 * k8), int(y / 8 + .105 * k8)), (int(.125 * k8), int(.070 * k8)), 38, 0, 360, 255, -1)
+        cv2.line(q8, (int(x / 8 + .004 * k8), int(y / 8 + .004 * k8)), (int(x / 8 + .10 * k8), int(y / 8 + .09 * k8)), 255, max(1, int(.020 * k8)))
+        cv2.line(q8, (int(x / 8 + .16 * k8), int(y / 8 + .15 * k8)), (int(x / 8 + .75 * k8), int(y / 8 + .80 * k8)), 255, max(1, int(.13 * k8)))
+        q8 = cv2.GaussianBlur(q8, (0, 0), max(.8, .016 * k8))
+        o = cv2.multiply(o, cv2.merge([255 - cv2.convertScaleAbs(cv2.resize(q8, (W, H), interpolation=cv2.INTER_CUBIC), alpha=.46)] * 3), scale=1 / 255.0)
+    lx, ly = s.get("vela", [.98, .16] if not v else [.92, .10])
+    o = cv2.multiply(o, _luz_vela(W, H, lx, ly, s.get("piso", .20), s.get("alcance", 1.45 if not v else 1.55)), scale=_flama(i) * s.get("luz", 1.12) / 255.0)
+    o = PE.tilt_dof(o, s.get("foco_corto", .8), "y", .60, .50)
+    return _sub(o, s, W, H, i)
+
+
+# ----------------------------------------------------------------------------- nervios
+def _brota(lay, arr, p, t0, u, r, nivel, g, largo, curva=.16):
+    """Ramas hijas a lo largo de un trazo; cada punto guarda en `arr` a qué distancia (en u) llega la señal."""
+    n = len(p)
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))] / u
+    for q in range(r.randint(2, 5) if nivel > 1 else r.randint(1, 4)):
+        j = r.randint(int(n * .15), n - 2)
+        t = p[min(n - 1, j + 2)] - p[j]
+        a = math.atan2(t[1], t[0]) + r.choice([-1, 1]) * r.uniform(.45, 1.15)
+        L = largo * r.uniform(.45, 1.0)
+        z, x = [p[j].copy()], p[j].copy()
+        for _ in range(max(4, int(L / .012))):
+            a += r.normal(0, curva); x = x + np.array([math.cos(a), math.sin(a)]) * .012 * u; z.append(x)
+        z = np.float32(z)
+        _nervio(lay, arr, z, t0 + d[j], u, g * .66)
+        if nivel > 1:
+            _brota(lay, arr, z, t0 + d[j], u, r, nivel - 1, g * .66, largo * .62)
+
+
+def _nervio(lay, arr, p, t0, u, g, punta=.45):
+    n = len(p)
+    d = t0 + np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))] / u
+    P = np.int32(np.round(p * 16))
+    for j in range(n - 1):
+        w = max(1, int(round(g * (1 - (1 - punta) * j / float(n)))))
+        cv2.line(lay, tuple(P[j].tolist()), tuple(P[j + 1].tolist()), int(255 * (1 - .35 * j / n)), w, cv2.LINE_AA, 4)
+        cv2.line(arr, (int(p[j][0]), int(p[j][1])), (int(p[j + 1][0]), int(p[j + 1][1])), float(d[j]), w + 4)
+
+
+def _nervios(R, s, i, k):
+    """Cuatro señales hacen fila frente a una puerta y una quinta entra directo: al llegar, enciende toda la red. Tejido visto de cerca, con fondo y primer plano fuera de foco."""
+    W, H = R.W, R.H
+    u, v = PE.corto(W, H), PE.fmt(W, H) != "h"
+    G, C = [np.float32(p) * (W, H) for p in ((s.get("puerta", [.490, .455]), s.get("centro", [.665, .470])) if not v else (s.get("puerta", [.50, .335]), s.get("centro", [.50, .500])))]
+
+    def red():
+        r = _rng("red", s.get("semilla", 3))
+        l1, a1 = np.zeros((H, W), np.uint8), np.full((H, W), 99, np.float32)
+        l2, a2 = np.zeros((H, W), np.uint8), np.full((H, W), 99, np.float32)
+        cola = []
+        for q in range(4):
+            if not v:
+                p = [[-.03 * W, (.180 + .172 * q) * H], [.16 * W, (.188 + .168 * q) * H], [.32 * W, (.325 + .088 * q) * H], G + [-.030 * u, (q - 1.5) * .034 * u]]
+            else:
+                p = [[(.14 + .24 * q) * W, -.02 * H], [(.15 + .235 * q) * W, .115 * H], [(.30 + .135 * q) * W, .225 * H], G + [(q - 1.5) * .040 * u, -.030 * u]]
+            c = _curva([np.float32(z) for z in p], 26)
+            c = _densa(c + np.interp(np.arange(len(c)), np.linspace(0, len(c), 9), r.normal(0, 1, 9))[:, None] * np.float32([.2, 1] if not v else [1, .2]) * .010 * u * np.sin(np.linspace(0, math.pi, len(c)))[:, None], .010 * u)
+            cola.append(c)
+            _nervio(l1, a1, c, 0, u, .0052 * u, .8)
+            _brota(l1, a1, c[:int(len(c) * .8)], 0, u, r, 2, .0040 * u, .13)
+        di = [[.86 * W, 1.03 * H], [.80 * W, .86 * H], [.735 * W, .66 * H], C] if not v else [[.80 * W, 1.02 * H], [.74 * W, .86 * H], [.60 * W, .66 * H], C]
+        di = _densa(_curva([np.float32(z) for z in di], 30), .010 * u)
+        Ld = float(np.hypot(*np.diff(di, axis=0).T).sum() / u)
+        for q in range(s.get("dendritas", 17)):               # la red que se enciende desde el centro
+            a = q * 2 * math.pi / 17 + r.uniform(-.16, .16)
+            L = r.uniform(.34, .80) * (1 + .55 * abs(math.cos(a)) if not v else 1 + .55 * abs(math.sin(a)))
+            z, x = [C + np.float32([math.cos(a), math.sin(a)]) * .020 * u], C.copy()
+            x = z[0]
+            for _ in range(int(L / .013)):
+                a += r.normal(0, .105); x = x + np.float32([math.cos(a), math.sin(a)]) * .013 * u; z.append(x)
+            z = np.float32(z)
+            _nervio(l2, a2, z, .02, u, .0060 * u, .25)
+            _brota(l2, a2, z, .02, u, r, 3, .0044 * u, .20)
+        _nervio(l2, a2, di, -Ld, u, .0066 * u, 1.0)
+        fo, x = [np.zeros((H, W), np.uint8), np.zeros((H, W), np.uint8)], np.full((H, W), 0, np.float32)
+        for q in range(11):                                   # tejido de atrás y dos o tres ramas gruesas pegadas al lente
+            a = r.uniform(0, 6.28); z = [np.float32([r.uniform(0, 1) * W, r.uniform(0, 1) * H])]
+            for _ in range(60):
+                a += r.normal(0, .12); z.append(z[-1] + np.float32([math.cos(a), math.sin(a)]) * .016 * u)
+            _nervio(fo[0], x, np.float32(z), 0, u, .0070 * u, .5); _brota(fo[0], x, np.float32(z), 0, u, r, 2, .005 * u, .2)
+        for q in range(3):
+            y = [.05, .93, .50][q]; z = _curva([np.float32([-.1 * W, y * H]), np.float32([.25 * W, (y + r.uniform(-.1, .1)) * H]), np.float32([.6 * W, (y + r.uniform(-.2, .2)) * H]), np.float32([1.1 * W, (y + r.uniform(-.3, .3)) * H])], 20)
+            _nervio(fo[1], x, _densa(z, .02 * u), 0, u, r.uniform(.020, .045) * u, .9)
+        return [l1, a1, l2, a2, _amp(fo[0], W, H, .0060 * u, 3), _amp(fo[1], W, H, .024 * u, 6), di] + cola
+    l1, a1, l2, a2, atras, frente, di, *cola = _memo(("red", W, H, s.get("semilla", 3), tuple(G), tuple(C)), red)
+    dur = float(s["dur"])
+    ti = s.get("enciende_en", int(dur * .62))                 # cuadro en que la señal directa llega al centro
+    viaje = s.get("viaje", 9)
+    z = 1 + .075 * PE.EASE["inout"](i / dur)
+    cam = lambda im, e: cv2.warpAffine(im, np.float32([[e, 0, C[0] * (1 - e)], [0, e, C[1] * (1 - e)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+    c1, c2 = _col(s.get("color_fila", "#8f6a55")), _col(s.get("color", "#ffab5e"))
+    T = (i - ti) * s.get("avance", .070)                      # qué tan lejos va la señal desde el centro (en u)
+    Ld = float(np.hypot(*np.diff(di, axis=0).T).sum() / u)
+    Td = -Ld + Ld * PE.clamp((i - ti + viaje) / float(viaje)) if i < ti else 0
+    b1 = .30 + .42 * np.exp(-((((i * .022) % .50) + .02 - (a1 % .50)) / .035) ** 2) * (a1 < 90)
+    b2 = np.where(a2 < T, .34 + .80 * np.exp(-np.clip(T - a2, 0, 9) / .20), .13)
+    if i >= ti - viaje:
+        b2 = np.where(a2 < 0, .18 + 1.1 * np.exp(-np.abs(Td - a2) / .055) + .35 * (a2 < Td), b2)
+    m1, m2 = np.clip(l1 * b1, 0, 255).astype(np.uint8), np.clip(l2 * b2, 0, 255).astype(np.uint8)
+    on = PE.clamp((i - ti + 1) / 5.0) * (1 - .30 * PE.clamp((i - ti - 5) / 14.0))
+    f = np.empty((H, W, 3), np.uint8); f[:] = _bgr(s.get("fondo", "#0a0607"))
+    if on > 0:
+        g = _memo(("nuc", W, H, tuple(C)), lambda: (np.exp(-np.hypot((np.arange(W) - C[0])[None, :], (np.arange(H) - C[1])[:, None]) / (.42 * u)) * 255).astype(np.uint8))
+        f = cv2.add(f, cv2.merge([cv2.convertScaleAbs(g, alpha=on * .50 * q / 255.0) for q in _bgr("#a2401a")]))
+    f = cv2.add(f, cv2.merge([cv2.convertScaleAbs(cam(atras, 1 + (z - 1) * .45), alpha=(.20 + .25 * on) * q / 255.0) for q in _bgr("#8a4a34")]))
+    capa = np.zeros((H, W, 3), np.uint8)
+    for m, c, h1, h2 in ((m1, c1, .55, .35), (m2, c2, .95, .80)):
+        g = cv2.addWeighted(_amp(m, W, H, .0055 * u, 3), h1 * 1.6, _amp(m, W, H, .030 * u, 6), h2 * 2.0, 0)
+        capa = cv2.add(capa, cv2.merge([cv2.convertScaleAbs(g, alpha=q / 255.0) for q in c]))
+        capa = cv2.add(capa, cv2.merge([cv2.convertScaleAbs(m, alpha=min(1.0, (q * .6 + 255 * .4) / 255.0)) for q in c]))
+    f = cv2.add(f, cam(capa, z))
+    # --- cuentas de luz: las de la fila se forman y se impacientan; la otra ni voltea
+    pun, ca = np.zeros((H, W), np.uint8), lambda p: C + (p - C) * z
+    for q, c in enumerate(cola):
+        for j in range(s.get("fila", 5)):
+            meta = 1 - (.030 + .060 * j) * (.62 * W if not v else .48 * H) / max(1.0, np.hypot(*(c[-1] - c[0])))
+            x = min(meta, -.05 + (i + 30 - j * 7 - q * 3) * .034)
+            if x <= 0:
+                continue
+            x += .0035 * math.sin(i * .8 + j * 1.9 + q) * (x >= meta - 1e-6)
+            a = ca(c[int(np.clip(x, 0, 1) * (len(c) - 1))])
+            cv2.circle(pun, (int(a[0] * 16), int(a[1] * 16)), int(.0052 * u * 16), int(200 + 40 * math.sin(i * .5 + j)), -1, cv2.LINE_AA, 4)
+    if ti - viaje <= i <= ti:
+        a = ca(di[int(PE.clamp((i - ti + viaje) / float(viaje)) * (len(di) - 1))])
+        cv2.circle(pun, (int(a[0] * 16), int(a[1] * 16)), int(.0095 * u * 16), 255, -1, cv2.LINE_AA, 4)
+    a = ca(C)
+    cv2.circle(pun, (int(a[0] * 16), int(a[1] * 16)), int((.0060 + .0085 * on) * u * 16), int(90 + 165 * on), -1, cv2.LINE_AA, 4)
+    g = cv2.addWeighted(_amp(pun, W, H, .007 * u, 3), 1.9, _amp(pun, W, H, .034 * u, 6), 2.6 + 3 * on, 0)
+    f = cv2.add(f, cv2.merge([cv2.convertScaleAbs(g, alpha=q / 255.0) for q in _bgr("#ffa04e")]))
+    f = cv2.add(f, cv2.merge([cv2.convertScaleAbs(pun, alpha=q) for q in (.70, .90, 1.0)]))
+    pg = ca(G)                                                # la puerta: dos arcos delgados que laten despacio
+    lay = np.zeros((H, W), np.uint8)
+    for q, (rx, ry) in enumerate(((.020, .098), (.031, .118))):
+        ej = (int(rx * u * 16), int(ry * u * 16)) if not v else (int(ry * u * 16), int(rx * u * 16))
+        cv2.ellipse(lay, (int(pg[0] * 16), int(pg[1] * 16)), ej, 0, 0, 360, int((150 if q == 0 else 80) * (.85 + .15 * math.sin(i * .25))), max(1, int(round(.0016 * u))), cv2.LINE_AA, 4)
+    f = cv2.add(f, cv2.merge([cv2.convertScaleAbs(cv2.add(lay, cv2.convertScaleAbs(_amp(lay, W, H, .010 * u, 3), alpha=1.4)), alpha=q / 255.0) for q in _bgr("#d9b08c")]))
+    w2, al, tin = _ft(s.get("fuente"), "sans"), s.get("alto", .0260 if not v else .0330) * u, s.get("tinta", "#e6d8c4")
+    for q, t in enumerate(s.get("rotulos", [])[:4]):
+        c = cola[q]
+        if not v:
+            _frase(f, t, i + 6 - q * 2, W, H, .070 * W, c[int(len(c) * .16)][1] - .034 * u, al, w2, tin, .3 * W, "l", 0, sombra=.6)
+        else:
+            _frase(f, t, i + 6 - q * 2, W, H, (.14 + .24 * q) * W, .088 * H, al, w2, tin, .3 * W, "c", 0, sombra=.6)
+    if s.get("rotulo_directo"):
+        _frase(f, s["rotulo_directo"], i - ti + viaje + 4, W, H, (.875 if not v else .800) * W, (.800 if not v else .770) * H, al * 1.15, _ft("cursiva"), "#ffd9a8", .3 * W, "l" if not v else "c", 0, sombra=.6)
+    n8 = cam(frente, 1 + (z - 1) * 2.4)
+    f = cv2.multiply(f, cv2.merge([255 - cv2.convertScaleAbs(n8, alpha=.75)] * 3), scale=1 / 255.0)       # lo pegado al lente tapa, no brilla
+    f = cv2.add(f, cv2.merge([cv2.convertScaleAbs(n8, alpha=(.05 + .10 * on) * q / 255.0) for q in _bgr("#b05a30")]))
+    return _sub(f, s, W, H, i)
+
+
+# ----------------------------------------------------------------------------- subrayado sobre papel
+DICCIONARIO = [
+    ("eclipse", "m.", "Momento en que algo pequeño tapa algo enorme."), ("eco", "m.", "Respuesta de quien solo sabe repetir lo último que oyó."),
+    ("edad", "f.", "Cuenta que los demás llevan mejor que uno."), ("efectismo", "m.", "Afán de impresionar antes que de decir."),
+    ("efectivo, va", "adj.", "Que sí funciona. 2. m. Dinero que se puede doblar."), ("efecto", "m.", "Lo que queda después de una causa."),
+    ("efecto dominó", "m.", "Una cosa tira a la siguiente, y esa a la otra."), ("efecto mariposa", "m.", "Cambio mínimo que, con el tiempo, lo mueve todo."),
+    ("efecto Proust", "m.", "Regreso súbito y vívido a un momento del pasado, provocado por un olor. Suele llevar a los primeros diez años de vida."),
+    ("efectuar", "tr.", "Hacer, dicho con corbata."), ("efeméride", "f.", "Fecha que se recuerda porque alguien la anotó."),
+    ("efervescente", "adj.", "Que no se está quieto por dentro."), ("eficaz", "adj.", "Que logra lo que promete."),
+    ("efigie", "f.", "Retrato que mira de lado, casi siempre en monedas."), ("efímero, ra", "adj.", "Que dura lo que el humo de una vela."),
+    ("égloga", "f.", "Poema con ovejas."), ("eje", "m.", "Línea que nadie ve y alrededor de la cual gira todo."), ("ejemplo", "m.", "Caso que se cuenta para no dar explicaciones."),
+    ("elipsis", "f.", "Lo que se deja fuera porque ya se entendió."), ("embeleso", "m.", "Quedarse viendo sin darse cuenta."), ("ember", "", ""),
+    ("emoción", "f.", "Lo que llega antes que las palabras."), ("enagua", "f.", "Prenda que las abuelas guardaban con jabón de olor."), ("encender", "tr.", "Hacer que algo empiece a gastarse."),
+    ("enigma", "m.", "Pregunta que se ve mejor sin respuesta."), ("ensayo", "m.", "Intento que se queda escrito."), ("entonces", "adv.", "En aquel tiempo; casi siempre, en la infancia."),
+    ("época", "f.", "Rato largo que solo se nota cuando termina."), ("esencia", "f.", "Lo que cabe en un frasco."), ("espera", "f.", "Tiempo que se mide con los pies."),
+    ("estela", "f.", "Rastro de lo que ya pasó."), ("evocar", "tr.", "Llamar a alguien que no va a venir."), ("extrañar", "tr.", "Notar un hueco con forma de alguien.")]
+
+
+def _pagina_dic(K, clave, entradas, papel, tinta, cw=1640):
+    """Página de diccionario a dos columnas, grande. Devuelve la imagen y la caja (x0, línea base, x1, altura de mayúscula) de la palabra que se va a subrayar."""
+    px, mg, cw, gt = 76 * K, 170 * K, cw * K, 150 * K
+    Lw, Lh = int(2 * mg + 2 * cw + gt), int(4100 * K)
+    g = np.zeros((Lh, Lw), np.uint8)
+    wn, wr, wi = _ft("lectura_negra"), _ft("lectura"), _ft("cursiva")
+    lh, caja = px * 1.46, None
+
+    def pon(t, x, y, w, p):
+        m, pad, base = _pal(t, p, w)
+        x, y = int(round(x - pad)), int(round(y - base))
+        a, b, c, d = max(0, y), min(Lh, y + m.shape[0]), max(0, x), min(Lw, x + m.shape[1])
+        if b > a and d > c:
+            g[a:b, c:d] = cv2.max(g[a:b, c:d], m[a - y:b - y, c - x:d - x])
+        return _anc(t, p, w)
+    ent = [e for e in entradas if e[2]]
+    ic = next((q for q, e in enumerate(ent) if e[0].lower() == clave.lower()), 0)
+
+    def compone(ent, x0, y, alto):
+        nonlocal caja
+        for tit, gra, tex in ent:
+            if y > alto:
+                break
+            es = tit.lower() == clave.lower()
+            x = x0
+            a = pon(tit, x, y, wn, px)
+            if es:
+                caja = (x, y, x + a, _cap(wn, int(px))[0])
+            x += a + px * .30
+            if gra:
+                x += pon(gra, x, y, wi, px * 1.08) + px * .28
+            ws, lin, xi = tex.split(), [], x
+            for w in ws + [None]:
+                an = sum(_anc(p, px, wr) for p in lin) + (len(lin)) * px * .26 + (_anc(w, px, wr) if w else 0)
+                if w is None or xi + an > x0 + cw:
+                    hu = px * .26
+                    if w is not None and len(lin) > 1:        # justificada
+                        hu = (x0 + cw - xi - sum(_anc(p, px, wr) for p in lin)) / (len(lin) - 1)
+                    for p in lin:
+                        xi += pon(p, xi, y, wr, px) + hu
+                    if w is None:
+                        break
+                    y += lh; xi = x0 + px * .62; lin = []
+                lin.append(w)
+            y += lh * 1.22
+        return y
+    yc = Lh * .47                                             # la palabra clave cae a media página
+    alto = lambda e: (1 + (_anc(e[0], px, wn) + _anc(e[2], px, wr) + px * 1.6) // (cw * .97)) * lh + lh * .22
+    y = yc - sum(alto(e) for e in ent[:ic])
+    compone(ent, mg, y, Lh)
+    compone(ent[-14:] + ent[:8], mg + cw + gt, y - lh * .4, Lh)
+    cv2.line(g, (int(mg + cw + gt / 2), 0), (int(mg + cw + gt / 2), Lh), 120, max(1, int(3 * K)))
+    p = _papel(Lw, Lh, papel, 41, .8)
+    n = cv2.resize(_rng("tin").normal(0, 1, (Lh // 3, Lw // 3)).astype(np.float32), (Lw, Lh), interpolation=cv2.INTER_LINEAR)
+    g = np.clip(cv2.GaussianBlur(g, (0, 0), max(.5, .9 * K)).astype(np.float32) * (.90 + .07 * n), 0, 255).astype(np.uint8)       # tinta que no cargó parejo
+    return [_color(p, g, tinta), np.float32(caja)]
+
+
+def ig_punta(R, s, i, k):
+    """La cámara va pegada a la punta de un lápiz que subraya una palabra impresa; al terminar se aleja y se alcanza a leer lo demás.
+    texto: la palabra o frase que se subraya. entradas: [[palabra, abreviatura, definición], …] para la página; sin ellas usa la del kit."""
+    W, H = R.W, R.H
+    u, v = PE.corto(W, H), PE.fmt(W, H) != "h"
+    K = u / 1080.0
+    ent, col = [tuple(e) for e in s.get("entradas", DICCIONARIO)], s.get("columna", 1640 if not v else 1230)
+    cl = s.get("texto", "efecto Proust")
+    if cl.lower() not in [e[0].lower() for e in ent]:
+        ent = ent[:8] + [(cl, s.get("abrev", ""), s.get("definicion", " "))] + ent[9:]
+    pag, (x0, yb, x1, cap) = _memo(("dic", round(K, 4), col, cl, str(ent), s.get("papel"), s.get("tinta")), lambda: _pagina_dic(K, cl, ent, s.get("papel", "#d6c9ad"), s.get("tinta", "#211a16"), col))
+    dur, ini, fin = float(s["dur"]), s.get("inicio", 3), s.get("acaba", int(s["dur"] * .52))
+    e = PE.clamp((i - ini + 1) / float(max(1, fin - ini)))
+    e = PE.EASE["inout"](e) * .7 + e * .3
+    xa, xb, yl = x0 - cap * .12, x1 + cap * .20, yb + cap * .42
+    q = np.linspace(0, 1, 80)
+    r = _rng("sub", cl)
+    ln = np.stack([xa + (xb - xa) * q, yl + np.interp(q, np.linspace(0, 1, 7), r.normal(0, .035, 7)) * cap - (xb - xa) * .010 * q], 1)
+    n = max(2, int(80 * e))
+    tip = ln[n - 1]
+    # --- el trazo se dibuja en la página (y se quita después: la página se guarda entre cuadros)
+    a, b = np.maximum(0, ln.min(0) - cap * .5).astype(int), np.minimum([pag.shape[1], pag.shape[0]], ln.max(0) + cap * .5).astype(int)
+    roi = pag[a[1]:b[1], a[0]:b[0]]
+    guarda = roi.copy()
+    if i >= ini:
+        m = np.zeros(roi.shape[:2], np.uint8)
+        cv2.polylines(m, [np.int32(np.round((ln[:n] - a) * 16))], False, 255, max(1, int(cap * s.get("grueso", .13))), cv2.LINE_AA, 4)
+        di = _memo(("dl", roi.shape[:2]), lambda: np.clip(105 + cv2.GaussianBlur(_rng("dl").normal(0, 1, roi.shape[:2]).astype(np.float32), (0, 0), max(.6, 1.4 * K)) * 190, 0, 255).astype(np.uint8))
+        m = cv2.convertScaleAbs(cv2.subtract(m, cv2.convertScaleAbs(di, alpha=.55)), alpha=1.5)
+        c = np.empty_like(roi); c[:] = _bgr(s.get("color", "#8f2f1d"))
+        roi[:] = cv2.addWeighted(_mezcla(roi, cv2.multiply(roi, c, scale=1 / 215.0), m), .55, _mezcla(roi, c, m), .45, 0)
+    # --- cámara
+    al = PE.EASE["inout"](PE.clamp((i - fin + 3) / (dur - fin + 1)))
+    z = PE.lerp(s.get("cerca", 1.16), s.get("lejos", .80), al)
+    cen = np.float32([x0 + (col * .5 if v else 900) * K, yb + 76 * K * 1.33])
+    foc = np.float32([PE.lerp(tip[0], (x0 + x1) / 2, .35), yl - cap * .6]) * (1 - al) + cen * al
+    g = math.radians(PE.lerp(-4.2, -1.6, al))
+    A = np.float32([[z * math.cos(g), -z * math.sin(g), 0], [z * math.sin(g), z * math.cos(g), 0], [0, 0, 1]])
+    A[:2, 2] = -A[:2, :2] @ foc
+    pe = s.get("inclina", .00023) / K
+    B = np.float32([[1, 0, 0], [0, 1, 0], [0, -pe, 1]])       # lo de arriba queda más lejos
+    D = np.float32([[1, 0, W * (.5 if not v else .5)], [0, 1, H * (.47 if not v else .45)], [0, 0, 1]])
+    M = D @ B @ A
+    f = cv2.warpPerspective(pag, M, (W, H), flags=cv2.INTER_AREA if z < .7 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    if z < .8:
+        f = cv2.addWeighted(f, .5, cv2.GaussianBlur(f, (0, 0), .55), .5, 0)
+    roi[:] = guarda
+    f = PE.tilt_dof(f, s.get("foco_corto", 1.0) * PE.lerp(1.25, .75, al), "y", .47 if not v else .45, .42 if not v else .30)
+    # --- lápiz: punta en foco, cuerpo cada vez más borroso; al terminar se levanta y sale
+    x, y = cv2.perspectiveTransform(np.float32([[tip]]), M)[0, 0]
+    sal = PE.EASE["in"](PE.clamp((i - fin) / 9.0))
+    if sal < 1 and s.get("lapiz", True):
+        x, y = x + sal * .75 * u, y + sal * .70 * u
+        an = math.radians(s.get("angulo", 41)) + .02 * math.sin(i * .5)
+        d, nn = np.array([math.cos(an), math.sin(an)]), np.array([-math.sin(an), math.cos(an)])
+        gr = .034 * u * z / 1.16 * 1.05
+        tr = lambda l0, w0, l1, w1, o0=-1, o1=1: np.int32(np.round((np.float32([d * l0 + nn * w0 * o0, d * l1 + nn * w1 * o0, d * l1 + nn * w1 * o1, d * l0 + nn * w0 * o1]) + (x, y)) * 16))
+        capa, ma = np.zeros((H, W, 3), np.uint8), np.zeros((H, W), np.uint8)
+        lm, lc = gr * .9, gr * 3.6
+        for col, l0, w0, l1, w1 in ((s.get("color", "#8f2f1d"), 0, gr * .06, lm, gr * .26), ("#b98a5c", lm, gr * .26, lc, gr), (s.get("color_lapiz", "#5a1d14"), lc, gr, 2.2 * u, gr)):
+            for o0, o1, lz in ((-1, -.45, .50), (-.45, .15, 1.0), (.15, .55, .72), (.55, 1, .38)):
+                cv2.fillPoly(capa, [tr(l0, w0, l1, w1, o0, o1)], tuple(int(c * lz) for c in _bgr(col)), cv2.LINE_AA, 4)
+            cv2.fillPoly(ma, [tr(l0, w0, l1, w1)], 255, cv2.LINE_AA, 4)
+        so = np.zeros((H // 6, W // 6), np.uint8)
+        cv2.fillPoly(so, [np.int32((tr(0, gr * .2, 2.2 * u, gr * 1.5) / 16.0 + np.float32([.018 * u + sal * .05 * u, .060 * u + sal * .10 * u]) * np.float32([[.15], [1], [1], [.15]])) / 6)], 255)
+        so = cv2.resize(cv2.GaussianBlur(so, (0, 0), max(.8, .018 * u / 6)), (W, H), interpolation=cv2.INTER_CUBIC)
+        f = cv2.multiply(f, cv2.merge([255 - cv2.convertScaleAbs(so, alpha=.55 * (1 - sal))] * 3), scale=1 / 255.0)
+        yy, xx = np.arange(H, dtype=np.float32)[:, None], np.arange(W, dtype=np.float32)[None, :]
+        le = np.clip(((xx - x) * d[0] + (yy - y) * d[1]) / (.55 * u), 0, 1)
+        o0 = _mezcla(f, cv2.GaussianBlur(capa, (0, 0), max(.5, (.0010 + .012 * sal) * u)), cv2.GaussianBlur(ma, (0, 0), max(.5, (.0010 + .012 * sal) * u)))
+        b2, m2 = [_amp(z_, W, H, .016 * u, 4) for z_ in (capa, ma)]
+        f = _mezcla(o0, cv2.add(cv2.multiply(f, cv2.merge([255 - m2] * 3), scale=1 / 255.0), b2), (le * 255).astype(np.uint8))
+    lx, ly = s.get("vela", [.90, -.10] if not v else [.88, .04])
+    f = cv2.multiply(f, _luz_vela(W, H, lx, ly, s.get("piso", .20), s.get("alcance", 1.40 if not v else 1.60)), scale=_flama(i) * s.get("luz", 1.14) / 255.0)
+    return _sub(f, s, W, H, i)
+
+
+# ----------------------------------------------------------------------------- el plano se quema
+def ig_quema(A, B, i, n, p, seed):
+    """TRANS: el plano que sale es papel y se quema desde `origen`; la brasa come la orilla y por el hueco se ve el plano que entra."""
+    H, W = A.shape[:2]
+    u = PE.corto(W, H)
+    ox, oy = p.get("origen", [.62, .60])
+    q = 2
+
+    def campo():
+        yy, xx = np.mgrid[0:H // q, 0:W // q].astype(np.float32)
+        r = np.hypot((xx * q - ox * W) / u, (yy * q - oy * H) / u)
+        n_ = lambda e, s, o: cv2.resize(_ruido(W, H, e * u, s, o), (W // q, H // q), interpolation=cv2.INTER_AREA) - .5
+        d = r + n_(.40, 121 + seed, 3) * .62 + n_(.060, 122 + seed, 3) * .085
+        for x, y, f in p.get("otros", [[.16, .30, .34]]):     # otros puntos donde prende un poco después
+            d = np.minimum(d, np.hypot((xx * q - x * W) / u, (yy * q - y * H) / u) + f + n_(.30, 123 + seed, 3) * .50 + n_(.055, 124 + seed, 3) * .085)
+        return [d - d.min(), n_(.030, 125, 2) + .5]
+    d, chis = _memo(("qmz", W, H, ox, oy, seed), campo)
+    t = (i + 1) / float(n)
+    h = PE.lerp(-.10, float(d.max()) + .12, PE.EASE["in"](t) * .45 + t * t * .55)
+    e = d - h                                                 # <0 hueco · 0 brasa · luego carbón · luego tostado
+    up = lambda m: cv2.resize(np.clip(m * 255, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_LINEAR)
+    tos = up(np.clip(1 - (e - .02) / .26, 0, 1) ** 1.6)
+    car = up(np.clip(1 - (e - .010) / .046, 0, 1) ** 1.2)
+    hue = up(np.clip(.5 - e / .0045, 0, 1))
+    par = .72 + .28 * math.sin(i * 1.3) + (chis - .5) * 1.1
+    bra = np.exp(-(np.clip(e - .003, 0, 9) / .0075) ** 1.2) * (e > -.004) * np.clip(par, .15, 1.5)
+    f = cv2.multiply(A, cv2.merge([255 - cv2.convertScaleAbs(tos, alpha=k) for k in (.86, .66, .44)]), scale=1 / 255.0)       # tostado: se va el azul, luego el verde
+    f = _color(f, car, p.get("carbon", "#0c0806"), .97)
+    f = _mezcla(f, B, hue)
+    b8 = up(bra)
+    g = cv2.addWeighted(_amp(b8, W, H, .010 * u, 3), 1.5, _amp(b8, W, H, .055 * u, 6), 1.9, 0)
+    f = cv2.add(f, cv2.merge([cv2.convertScaleAbs(g, alpha=c / 255.0) for c in _bgr(p.get("color", "#ff6a1c"))]))
+    f = cv2.add(f, cv2.merge([cv2.convertScaleAbs(b8, alpha=c) for c in (.32, .70, 1.0)]))
+    lay = np.zeros((H, W), np.uint8)                          # pavesas que se sueltan de la orilla y suben
+    ys, xs = np.where(np.abs(e) < .006)
+    r = _rng("pav", seed)
+    for j in range(p.get("chispas", 26)):
+        t0 = r.uniform(0, n * .85)
+        if i < t0 or not len(xs):
+            continue
+        z = _rng("pv", seed, j)
+        w = (i - t0) / 24.0
+        if w > .9:
+            continue
+        c = z.randint(len(xs))
+        x = xs[c] * q + (z.uniform(-.1, .1) * w + .02 * math.sin(i * .5 + j)) * u
+        y = ys[c] * q - z.uniform(.25, .60) * w * u
+        cv2.circle(lay, (int(x * 16), int(y * 16)), int(z.uniform(.0010, .0026) * u * 16), int(235 * (1 - w / .9)), -1, cv2.LINE_AA, 4)
+    f = cv2.add(f, cv2.merge([cv2.convertScaleAbs(cv2.add(lay, cv2.convertScaleAbs(_amp(lay, W, H, .006 * u, 3), alpha=1.6)), alpha=c / 255.0) for c in _bgr("#ff9a45")]))
+    return f
+
+
+# ----------------------------------------------------------------------------- miradas en lo oscuro
+def _miradas(R, s, i, k):
+    """Franjas de ojos filmados que se abren una por una en lo negro. `ojos` = [x0, y0, x1, y1] de la zona de los ojos en la toma (si falta, se busca la cara)."""
+    W, H = R.W, R.H
+    u, v, fps = PE.corto(W, H), PE.fmt(W, H) != "h", float(R.fps)
+    im0 = R.source(s["src"]).frame(s.get("in", 0))
+    caja = s.get("ojos")
+    if not caja:
+        c = _memo(("mic", s["src"], s.get("in", 0)), lambda: _cara(im0)) or (.5, .40, .30)
+        al = c[2] * im0.shape[1] / float(im0.shape[0]) * .30
+        caja = [c[0] - c[2] * .52, c[1] - al * .5, c[0] + c[2] * .52, c[1] + al * .5]
+    r, n = _rng("mir", s.get("semilla", 2)), s.get("cuantas", 9)
+    f = np.empty((H, W, 3), np.uint8); f[:] = _bgr(s.get("fondo", "#060404"))
+    asp = (caja[2] - caja[0]) * im0.shape[1] / ((caja[3] - caja[1]) * im0.shape[0])
+    puestas, q = [], 0
+    while len(puestas) < n and q < 900:                       # se acomodan sin encimarse; la primera, grande y casi al centro
+        q += 1
+        an = (.46 if not puestas else r.uniform(.14, .30)) * (W if not v else W * 1.55)
+        h = an / asp
+        x, y = (W * .5, H * .46) if not puestas else (r.uniform(.04, .96) * W, r.uniform(.06, .80 if not v else .84) * H)
+        if all(abs(x - a) > (an + b) * .53 or abs(y - c) > (h + d) * .80 for a, c, b, d in puestas):
+            puestas.append((x, y, an, h))
+    for j, (x, y, an, h) in enumerate(puestas):
+        lo = i - s.get("inicio", 2) - j * s.get("cada", 4)
+        if lo < 0:
+            continue
+        z = _rng("mz", j)
+        ab = PE.EASE["out"](PE.clamp((lo + 1) / 6.0))
+        pa = (lo + z.randint(0, 20)) % z.randint(30, 46)      # parpadean cada quien a su tiempo
+        ab *= 1 - (.92 * math.sin(math.pi * pa / 5.0) if lo > 10 and pa < 5 else 0)
+        im = R.source(s["src"]).frame(s.get("in", 0) + ((i + j * 5) % s.get("vuelta", 24)) / fps)
+        H0, W0 = im.shape[:2]
+        w, h2 = max(8, int(an)), max(6, int(h))
+        rec = im[int(caja[1] * H0):int(caja[3] * H0), int(caja[0] * W0):int(caja[2] * W0)]
+        rec = cv2.resize(cv2.flip(rec, 1) if j % 3 == 1 else rec, (w, h2), interpolation=cv2.INTER_AREA if w < rec.shape[1] else cv2.INTER_CUBIC)
+
+        def orilla():                                         # franja de luz: orillas largas y blandas
+            a, b = np.linspace(-1, 1, w)[None, :], np.linspace(-1, 1, h2)[:, None]
+            return [(np.abs(a) ** 2.6).astype(np.float32), np.abs(b).astype(np.float32)]
+        ex, by = _memo(("mio", w, h2), orilla)
+        m = np.clip((1 - ex - (by / max(.04, ab)) ** 2) / .55, 0, 1)
+        luz = s.get("luz", 1.5) * (1.0 if j == 0 else .78) * (.9 + .1 * math.sin(i * .6 + j))
+        g = cv2.cvtColor(rec, cv2.COLOR_BGR2GRAY).astype(np.float32)[..., None]
+        lo_, hi_ = np.percentile(g, (4, 93))
+        rec = np.clip((np.clip((g - lo_) / max(8.0, hi_ - lo_), 0, 1) ** 1.25 * 205 * .72 + rec * .42) * luz * .82 * m[..., None], 0, 255).astype(np.uint8)
+        x0, y0 = int(x - w / 2), int(y - h2 / 2)
+        a, b, c, d = max(0, y0), max(0, x0), min(H, y0 + h2), min(W, x0 + w)
+        if c > a and d > b:
+            f[a:c, b:d] = cv2.max(f[a:c, b:d], rec[a - y0:c - y0, b - x0:d - x0])
+    return _sub(f, s, W, H, i)
+
+
+def _llama(a, fase=0.0):
+    """Contorno de una llama (a = 0 en la punta), centrada y de radio cercano a 1: gota que se inclina un poco."""
+    a = np.asarray(a, np.float32)
+    x, y = .60 * np.sin(a) * np.abs(np.sin(a / 2)) ** 1.35, .10 - 1.02 * np.cos(a) - .16 * np.cos(a / 2) ** 8
+    q = np.clip((.6 - y) / 1.8, 0, 1) ** 2
+    return np.stack([x + q * .13 * math.sin(fase), y], 1)
+
+
+SHOTS = {"ig_humo": ig_humo, "ig_simbolico": ig_simbolico, "ig_pelicula": ig_pelicula, "ig_rostro": ig_rostro, "ig_materia": ig_materia, "ig_grano": ig_grano,
          "ig_doble": ig_doble, "ig_aro": ig_aro, "ig_metamorfosis": ig_metamorfosis, "ig_pintura": ig_pintura, "ig_fichas": ig_fichas, "ig_punta": ig_punta}
-GFX = {}
-TRANS = {"ig_astillas": ig_astillas, "ig_remolino": ig_remolino, "ig_motas": ig_motas, "ig_adelantado": ig_adelantado}
+GFX = {"ig_frase": ig_frase}
+TRANS = {"ig_quema": ig_quema, "ig_astillas": ig_astillas, "ig_remolino": ig_remolino, "ig_motas": ig_motas, "ig_adelantado": ig_adelantado}
 POST = {"ig_estrobo": ig_estrobo}

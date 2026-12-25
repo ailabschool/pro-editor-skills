@@ -25,7 +25,8 @@ SHOT te_barrido    un recorte se desliza y descubre (o empuja) una frase sobre b
 Tiempo de las palabras: `cada` (cuadros por palabra, desde `inicio`) o `tiempos` (lista de cuadros locales).
 Máscara (`mascara`): "persona" (MediaPipe, opcional), "oscuro", "claro", "cielo" (todo lo que no es cielo queda delante),
 "abajo:0.62" (horizonte) o la ruta de un mate.
-Comunes a todos: `velo` (0–1, oscurece suave detrás del texto), `sombra` (0–1) y `fade_out` (cuadros de salida).
+Comunes a todos: `velo` (0–1, oscurece suave detrás del texto), `sombra` (0–1), `fade_out` (cuadros de salida) e `integra`
+(0–1: el detalle fino de la toma —gotas en el vidrio, reja, humo— muerde la letra y parece que está del otro lado).
 Fuentes (`fuente`): sans, negrita, media, condensada, slab, serif, cursiva, caslon, bodoni, abril, mano, redonda, mono,
 montserrat, o cualquier peso/ruta que acepte el motor.
 """
@@ -39,7 +40,8 @@ F = {"sans": "Inter-Black", "negrita": "Inter-Bold", "media": "Inter-Medium", "m
      "slab": _fd("pv", "AlfaSlabOne-Regular.ttf"), "abril": _fd("fa", "AbrilFatface-Regular.ttf"), "bodoni": _fd("BodoniModa-var.ttf"),
      "chango": _fd("fa", "Chango-Regular.ttf"), "bebas": _fd("eg", "BebasNeue-Regular.ttf"), "mono": _fd("gt", "IBMPlexMono-Medium.ttf"),
      "serif": _fd("InstrumentSerif-Regular.ttf"), "cursiva": _fd("InstrumentSerif-Italic.ttf"), "caslon": _fd("PTSerif-Bold.ttf"),
-     "mano": _fd("PermanentMarker-Regular.ttf"), "redonda": _fd("Fredoka.ttf")}
+     "mano": _fd("PermanentMarker-Regular.ttf"), "redonda": _fd("Fredoka.ttf"),
+     "geometrica": "SemiBold", "geometrica-fina": "Medium", "geometrica-ligera": "Regular"}
 _KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _MH = os.path.join(os.path.dirname(_KIT), "models")
 MODELS = os.environ.get("PROEDIT_MODELS") or next((p for p in (_MH, os.path.join(_KIT, "models")) if os.path.exists(os.path.join(p, "selfie_segmenter.tflite"))), _MH)
@@ -422,11 +424,20 @@ def mascara(frame, g, R=None, lf=None):
     if m == "cielo":
         return 255 - _cielo(frame, g.get("brillo_min", 55), (id(g),), lf)
     if m in ("oscuro", "claro"):
-        gr = cv2.GaussianBlur(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), (0, 0), .004 * min(W, H))
-        u = int(g.get("umbral", .38 if m == "oscuro" else .62) * 255)
-        lo, hi = (u - 18, u + 18)
-        a = np.clip((gr.astype(np.float32) - lo) / (hi - lo), 0, 1)
-        return ((1 - a if m == "oscuro" else a) * 255).astype(np.uint8)
+        gr = cv2.GaussianBlur(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), (0, 0), g.get("afina", .004) * min(W, H)).astype(np.float32)
+        u, b = g.get("umbral", .38 if m == "oscuro" else .62) * 255, max(1.0, g.get("suave", .07) * 255)      # suave: ancho de la orilla
+        a = np.clip((gr - u + b) / (2 * b), 0, 1)
+        a = ((1 - a if m == "oscuro" else a) * 255).astype(np.uint8)
+        if g.get("piso"):                                      # solo las figuras que tocan la orilla de abajo (siluetas), sin motas del fondo
+            w, h = W // 4, H // 4
+            c = (cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA) > 110).astype(np.uint8)
+            c = cv2.morphologyEx(cv2.morphologyEx(c, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+            c = cv2.copyMakeBorder(c, 0, 2, 0, 0, cv2.BORDER_REPLICATE)
+            nl, lb, st, _ = cv2.connectedComponentsWithStats(c)
+            ok = [q for q in range(1, nl) if st[q][1] + st[q][3] >= h and st[q][4] > g.get("minimo", .012) * w * h]
+            q = cv2.dilate(np.isin(lb[:h], ok).astype(np.uint8) * 255, np.ones((5, 5), np.uint8))
+            a = cv2.min(a, cv2.resize(cv2.GaussianBlur(q, (0, 0), 1.2), (W, H), interpolation=cv2.INTER_LINEAR))
+        return a
     if m.startswith("abajo:"):
         y = float(m.split(":")[1]) * H
         k = np.clip((np.arange(H, dtype=np.float32) - y) / max(1.0, .004 * min(W, H)) + .5, 0, 1)
@@ -466,7 +477,7 @@ def te_hueca(frame, g, lf, W, H, seed, R):
     u = PE.corto(W, H)
     x0, y0, x1, y1 = _seguro(W, H)
     fu, tr, col = g.get("fuente", "condensada"), g.get("tracking", -0.01), g.get("color", "#ffffff")
-    a, px = _bloque(g["texto"], g.get("alto", .46) * u, fu, tr, (x1 - x0) * 1.04, (y1 - y0) * .8)
+    a, px = _bloque(g["texto"], g.get("alto", .34) * u, fu, tr, min((x1 - x0) * 1.04, g.get("ancho", 1.0) * W), (y1 - y0) * .8)
     cx, cy = g.get("x", .5) * W, g.get("y", .5) * H
     dur = float(max(1, g.get("dur", 48)))
     n = g.get("entra", 6)
@@ -475,11 +486,11 @@ def te_hueca(frame, g, lf, W, H, seed, R):
     lleno = frame.copy()
     p = _Pila(W, H)
     p.pon(a, PE.hex2bgr(col), cx, cy, PE.clamp((lf + 1) / 3.0), esc)
-    tinta = p.dibuja(lleno, g.get("sombra", .45), g.get("halo", .1), PE.hex2bgr(col), .03)
+    tinta = p.dibuja(lleno, g.get("sombra", .3), g.get("halo", .1), PE.hex2bgr(col), .03)
     if tinta is not None:
         _sombra_sujeto(lleno, tinta, m, u, .38)
     # contorno: filo hacia dentro de la letra, a doble tamaño para que salga limpio
-    gro = max(2.0, g.get("grosor", .0045) * u)
+    gro = max(1.2, g.get("grosor", .0020) * u)
     key = ("borde", g["texto"], int(px), fu, tr, round(gro, 1))
     if key not in _PZ:
         b = cv2.resize(cv2.copyMakeBorder(a, 4, 4, 4, 4, cv2.BORDER_CONSTANT), None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
@@ -490,11 +501,30 @@ def te_hueca(frame, g, lf, W, H, seed, R):
     p2 = _Pila(W, H)
     lin = _entra(lf - 2, 7)
     aa = cv2.copyMakeBorder(a, 4, 4, 4, 4, cv2.BORDER_CONSTANT)
-    p2.pon(aa, PE.hex2bgr(col), cx, cy, g.get("tenue", .1) * lin, esc)
+    p2.pon(aa, PE.hex2bgr(col), cx, cy, g.get("tenue", .04) * lin, esc)
     p2.pon(_PZ[key], PE.hex2bgr(col), cx, cy, lin, esc)
     p2.dibuja(hueco, .0)
     m3 = cv2.merge([m, m, m])
     frame[:] = cv2.add(cv2.multiply(hueco, m3, scale=1 / 255.0), cv2.multiply(lleno, 255 - m3, scale=1 / 255.0))
+    _antes(frame, g, lf, W, H, cx - a.shape[1] / 2.0, cy - a.shape[0] / 2.0, col)
+
+
+def _antes(frame, g, lf, W, H, x, y, col):
+    """Renglón chico que abre la frase ("antes"; "|" lo parte en dos), a plomo con la orilla izquierda de la palabra grande."""
+    if not g.get("antes"):
+        return
+    u = PE.corto(W, H)
+    fu, px = g.get("fuente_antes", "media"), g.get("alto_antes", .046) * u
+    ls = [l.split() for l in g["antes"].split("|")]
+    p, q, cada = _Pila(W, H), 0, g.get("cada_antes", 3)       # cada_antes 0 = el renglón completo desde el primer cuadro
+    for r, l in enumerate(ls):
+        w_ = x
+        for w in l:
+            v = lf - q * cada
+            w_ += _pluma(p, w + " ", px, fu, PE.hex2bgr(col), w_, y - .032 * u - (len(ls) - 1 - r) * px * 1.22, -0.02,
+                         1.0 if not cada else PE.clamp((v + 1) / 4.0) if v >= 0 else 0, 1 + 1e-4)
+            q += 1
+    p.dibuja(frame, .4)
 
 
 def te_detras(frame, g, lf, W, H, seed, R):
@@ -518,6 +548,7 @@ def te_detras(frame, g, lf, W, H, seed, R):
     if tinta is not None:
         _sombra_sujeto(t, tinta, m, u, g.get("sombra_sujeto", .55))
     _delante(frame, t, m)
+    _antes(frame, g, lf, W, H, g.get("x", .5) * W - a.shape[1] / 2.0, g.get("y", .5) * H - a.shape[0] / 2.0, col)
 
 
 def _granulado(w, h, seed):
@@ -551,7 +582,7 @@ def te_rellena(frame, g, lf, W, H, seed, R):
     h, w = a.shape[:2]
     dur = float(max(1, g.get("dur", 24)))
     cx, cy = g.get("x", .5) * W, g.get("y", .5) * H
-    rel = g.get("relleno", ["#ff3d2e", "#ffb400"])
+    rel = g.get("relleno", "plano")
     if isinstance(rel, list):                                # degradado entre colores, inclinado, con grano y un brillo que cruza
         cols = np.array([PE.hex2bgr(c) for c in (rel if len(rel) > 1 else rel * 2)], np.float32)
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -591,14 +622,14 @@ def te_rellena(frame, g, lf, W, H, seed, R):
     key = ("filo", g["texto"], int(px), fu, tr)
     if key not in _PZ:
         d = cv2.distanceTransform((a > 127).astype(np.uint8), cv2.DIST_L2, 5)
-        _PZ[key] = (np.clip(1 - np.abs(d - .0012 * u) / (.0014 * u), 0, 1) * 255 * g.get("filo", .55)).astype(np.uint8)
+        _PZ[key] = (np.clip(1 - np.abs(d - .0012 * u) / (.0014 * u), 0, 1) * 255 * g.get("filo", .18)).astype(np.uint8)
     fi = _PZ[key]
     tex = cv2.add(tex, cv2.merge([fi, fi, fi]))
     n = g.get("entra", 7)
     esc = (1.12 - .12 * _entra(lf, n)) * (1 + .035 * lf / dur)
     p = _Pila(W, H)
     p.pon(a, tex, cx, cy, PE.clamp((lf + 1) / 3.0), esc)
-    p.dibuja(frame, g.get("sombra", .6), g.get("halo", 0.0), None, .035, .012)
+    p.dibuja(frame, g.get("sombra", .3), g.get("halo", 0.0), None, .035, .008)
 
 
 # ----------------------------------------------------------------------------- frases
@@ -606,13 +637,86 @@ def _clave(w, g):
     return w.strip(".,;:¡!¿?…").lower() in [c.lower() for c in g.get("claves", [])]
 
 
+def _sitio(g, lf):
+    """(x, y) en fracción; "sigue": [[cuadro, x, y], …] acompaña a la persona cuando se mueve."""
+    k = g.get("sigue")
+    if not k:
+        return g.get("x", .5), g.get("y", .46)
+    f = [q[0] for q in k]
+    return float(np.interp(lf, f, [q[1] for q in k])), float(np.interp(lf, f, [q[2] for q in k]))
+
+
+def _anillo(frame, g, lf, W, H, R):
+    """La frase, escrita en una cinta que rodea a la persona: lo de atrás lo tapa ella, lo de adelante pasa sobre ella."""
+    u = PE.corto(W, H)
+    fu, tr, px = g.get("fuente", "media"), g.get("tracking", 0.0), int(g.get("alto", .042) * u)
+    ra, inc, per = g.get("radio", .24) * u, g.get("inclina", .26), g.get("fondo", .20)
+    x, y = _sitio(g, lf)
+    cx, cy, L = x * W, y * H, int(round(2 * math.pi * ra))
+    frs = g["texto"].split("|") if isinstance(g["texto"], str) else g["texto"]
+    key = ("cinta", tuple(frs), px, fu, tr, L)
+    if key not in _PZ:                                        # cinta a doble tamaño con la frase repetida las veces que quepa exacta
+        ss = 2
+        gs = [_glifo(f.strip(), px * ss, fu, tr) for f in frs]
+        un, aire = sum(z[3] for z in gs), 1.1 * px * ss
+        n = max(1, int(round(L * ss / (un + aire * len(gs)))))
+        gap = (L * ss / float(n) - un) / len(gs)
+        al = int(px * ss * 1.9)
+        cin = np.zeros((al, L * ss + 8), np.uint8)
+        xx, base = 0.0, int(al * .62)
+        for _ in range(n):
+            for z in gs:
+                a, ox, oy, av = z
+                xi, yi = int(xx + gap / 2 + ox), base + oy
+                w = min(a.shape[1], cin.shape[1] - xi)
+                if w > 0:
+                    cin[yi:yi + a.shape[0], xi:xi + w] = np.maximum(cin[yi:yi + a.shape[0], xi:xi + w], a[:, :w])
+                xx += av + gap
+        cin[:, -8:] = cin[:, :8]
+        _PZ[key] = cin
+    cin = _PZ[key]
+    ss, al = 2.0, cin.shape[0]
+    m2 = int(px * 1.6 + inc * ra)
+    X0, X1, Y0, Y1 = max(0, int(cx - ra - 4)), min(W, int(cx + ra + 4)), max(0, int(cy - m2 - .25 * ra)), min(H, int(cy + m2 + .25 * ra))
+    if X1 <= X0 or Y1 <= Y0:
+        return
+    yy, xx = np.mgrid[Y0:Y1, X0:X1].astype(np.float32)
+    rz = math.radians(g.get("ladea", -6))
+    dx, dy = xx - cx, yy - cy
+    a_, b_ = dx * math.cos(rz) + dy * math.sin(rz), -dx * math.sin(rz) + dy * math.cos(rz)
+    t = np.clip(a_ / ra, -1, 1)
+    fi, co = np.arcsin(t), np.sqrt(np.maximum(0, 1 - t * t))
+    off = math.radians(g.get("gira", 40.0) * lf / float(R.fps) + g.get("desde", 0)) * ra
+    dentro = (np.abs(a_) < ra).astype(np.float32)
+    ent = _entra(lf - g.get("inicio", 0), g.get("entra", 14)) if lf >= g.get("inicio", 0) else 0.0
+    def cara(phi, signo):
+        e = 1 + signo * per * co
+        v = (b_ - signo * inc * ra * co) / e * ss + al * .5
+        uu = np.mod(phi * ra - off, L) * ss
+        a = cv2.remap(cin, uu.astype(np.float32), v.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        borde = np.clip((co - .10) / .30, 0, 1) * dentro
+        barre = np.clip((ent * 1.15 * math.pi - np.abs(phi)) / .25, 0, 1) if ent < 1 else 1.0      # nace al frente y se cierra por atrás
+        return a.astype(np.float32) / 255.0 * borde * barre
+    col = np.array(PE.hex2bgr(g.get("color", "#ffffff")), np.float32)
+    roi = frame[Y0:Y1, X0:X1].astype(np.float32)
+    ms = mascara(frame, g, R, lf)[Y0:Y1, X0:X1].astype(np.float32) / 255.0 if g.get("mascara") else np.zeros_like(co)
+    at = cara(math.pi - fi, -1) * (1 - ms) * g.get("atras", .42)
+    ad = cara(fi, 1) * g.get("opacidad", 1.0)
+    roi += (col - roi) * at[..., None]
+    roi += (col - roi) * ad[..., None]
+    frame[Y0:Y1, X0:X1] = np.clip(roi + .5, 0, 255).astype(np.uint8)
+
+
 def te_orbita(frame, g, lf, W, H, seed, R):
+    if g.get("modo") == "anillo":
+        return _anillo(frame, g, lf, W, H, R)
     u = PE.corto(W, H)
     ws = g["texto"].split()
     if not ws:
         return
     n = _n(g, lf, len(ws))
-    cx, cy = g.get("x", .5) * W, g.get("y", .46) * H
+    cx, cy = _sitio(g, lf)
+    cx, cy = cx * W, cy * H
     x0, y0, x1, y1 = _seguro(W, H)
     fm = PE.fmt(W, H)
     fu, fk, tr = g.get("fuente", "negrita"), g.get("fuente_clave", "cursiva"), -0.045
@@ -624,8 +728,8 @@ def te_orbita(frame, g, lf, W, H, seed, R):
             bl.append(cur); cur = []
     if len(bl) > 2 and len(ws[bl[-1][0]]) <= 3 and len(bl[-1]) == 1 and len(ws) > 6:
         bl[-2] += bl.pop()
-    px = g.get("alto", .078 if fm == "h" else .088) * u
-    rad = g.get("radio", .36) * u
+    px = g.get("alto", .054 if fm == "h" else .058) * u
+    rad = g.get("radio", .30) * u
     esp = lambda p_: p_ * .24
     for _ in range(24):                                       # reparte por longitud de arco: huecos iguales entre bloques
         med = []
@@ -653,7 +757,7 @@ def te_orbita(frame, g, lf, W, H, seed, R):
         if hueco > .42 * px or px < .04 * u:
             break
         px *= .94
-    _velo(frame, cx, cy, rx * 1.45, ry * 1.4, g.get("velo", .4))
+    _velo(frame, cx, cy, rx * 1.45, ry * 1.4, g.get("velo", .22))
     p = _Pila(W, H)
     dur = float(max(1, g.get("dur", 48)))
     t = frame.copy()
@@ -669,10 +773,10 @@ def te_orbita(frame, g, lf, W, H, seed, R):
                 e = _entra(v, 7)
                 k = _clave(ws[q], g)
                 sx, sy = (1 - e) * -math.cos(a) * .035 * u, (1 - e) * -math.sin(a) * .035 * u
-                _pluma(p, ws[q], px * (1.28 if k else 1), fk if k else fu, PE.hex2bgr(g.get("acento", "#ffd23f") if k else g.get("color", "#ffffff")),
+                _pluma(p, ws[q], px * (1.28 if k else 1), fk if k else fu, PE.hex2bgr(g.get("acento", g.get("color", "#ffffff")) if k else g.get("color", "#ffffff")),
                        x + sx, base + sy, -0.02 if k else tr, PE.clamp((v + 1) / 4.0), .82 + .18 * e + 1e-4)
             x += av + esp(px)
-    p.dibuja(t, g.get("sombra", .6))
+    p.dibuja(t, g.get("sombra", .35))
     if g.get("mascara"):
         _delante(frame, t, mascara(frame, g, R, lf))
     else:
@@ -698,7 +802,7 @@ def _renglon_vivo(frame, g, lf, W, H, texto, px, cy, fuente, tr, col, vistos, so
             av = _glifo(w, pw, fw, tw)[3]
             v = vistos(q)
             q += 1
-            fila.append((w, pw, fw, tw, g.get("acento", "#ffd23f") if k else col, wv, v))
+            fila.append((w, pw, fw, tw, g.get("acento", col) if k else col, wv, v))
             if v >= 0:
                 wv += (av + esp) * _entra(v, 6)
         filas.append((fila, wv))
@@ -720,7 +824,7 @@ def _renglon_vivo(frame, g, lf, W, H, texto, px, cy, fuente, tr, col, vistos, so
 def te_cruza(frame, g, lf, W, H, seed, R):
     u = PE.corto(W, H)
     h = PE.fmt(W, H) == "h"
-    px = g.get("alto", .118 if h else .122) * u
+    px = g.get("alto", .098 if h else .108) * u
     fu, tr, col = g.get("fuente", "serif"), g.get("tracking", -0.02), g.get("color", "#ffffff")
     cy = g.get("y", .5) * H
     x0, y0, x1, y1 = _seguro(W, H)
@@ -730,10 +834,10 @@ def te_cruza(frame, g, lf, W, H, seed, R):
         n = _n(g, lf, len(fr))
         if n:
             v = _visto(g, lf, n - 1)
-            _renglon_vivo(frame, g, lf, W, H, fr[n - 1], px, cy, fu, tr, col, lambda q: v + 2, g.get("sombra", .6), g.get("velo", .45), 1.06, maxw)
+            _renglon_vivo(frame, g, lf, W, H, fr[n - 1], px, cy, fu, tr, col, lambda q: v + 2, g.get("sombra", .35), g.get("velo", .28), 1.06, maxw)
         return
     if _n(g, lf, len(g["texto"].split())):                    # el renglón crece y se recentra con cada palabra
-        _renglon_vivo(frame, g, lf, W, H, g["texto"], px, cy, fu, tr, col, lambda q: _visto(g, lf, q), g.get("sombra", .6), g.get("velo", .45), 1.06, maxw)
+        _renglon_vivo(frame, g, lf, W, H, g["texto"], px, cy, fu, tr, col, lambda q: _visto(g, lf, q), g.get("sombra", .35), g.get("velo", .28), 1.06, maxw)
 
 
 def te_escalera(frame, g, lf, W, H, seed, R):
@@ -743,10 +847,10 @@ def te_escalera(frame, g, lf, W, H, seed, R):
     v_ = PE.fmt(W, H) != "h"
     m = len(niv)
     _r = lambda l: [l[min(q, max(0, len(l) - 2))] if q < m - 1 else l[-1] for q in range(m)]   # el último nivel siempre es el gigante
-    tam = _r(g.get("tamanos", [.084, .115, .5] if not v_ else [.086, .12, .46]))
-    fu = _r(g.get("fuentes", ["negrita", "cursiva", "condensada"]))
-    col = [g.get("color", "#ffffff")] * (m - 1) + [g.get("acento", "#ff3d2e")]
-    trs = [-0.01 if f in ("condensada", "cursiva") else -0.045 for f in fu]
+    tam = _r(g.get("tamanos", [.056, .10, .40] if not v_ else [.062, .11, .38]))
+    fu = _r(g.get("fuentes", ["media", "cursiva", "serif"]))
+    col = [g.get("color", "#ffffff")] * (m - 1) + [g.get("acento", g.get("color", "#ffffff"))]
+    trs = [-0.01 if f in ("condensada", "cursiva", "serif") else -0.03 for f in fu]
     total = sum(len(l.split()) for l in niv)
     n = _n(g, lf, total)
     cx = g.get("x", .5) * W
@@ -761,7 +865,7 @@ def te_escalera(frame, g, lf, W, H, seed, R):
         y += a.shape[0] + (g.get("aire", .034) * u if k < m - 1 else 0)
     top = g["y"] * H if g.get("y") is not None else y0 + .06 * H
     top = max(y0 * .9, min(top, y1 - y))
-    _velo(frame, cx, top + y / 2, max(f[2] for f in filas) * .68, y * .85, g.get("velo", .38) * _entra(lf - g.get("inicio", 0), 8))
+    _velo(frame, cx, top + y / 2, max(f[2] for f in filas) * .68, y * .85, g.get("velo", .22) * _entra(lf - g.get("inicio", 0), 8))
     t = frame.copy()
     p = _Pila(W, H)
     c = 0
@@ -780,7 +884,7 @@ def te_escalera(frame, g, lf, W, H, seed, R):
             x += _glifo(w + " ", px, fu[k], trs[k])[3]
             c += 1
         top += a0[0].shape[0] + g.get("aire", .034) * u
-    tinta = p.dibuja(t, g.get("sombra", .55), g.get("halo", 0.0), PE.hex2bgr(col[-1]), .028)
+    tinta = p.dibuja(t, g.get("sombra", .32), g.get("halo", 0.0), PE.hex2bgr(col[-1]), .028)
     if g.get("mascara"):
         ms = mascara(frame, g, R, lf)
         if tinta is not None:
@@ -798,21 +902,28 @@ def te_lista(frame, g, lf, W, H, seed, R):
     if not n:
         return
     h = PE.fmt(W, H) == "h"
-    fu, tr = g.get("fuente", "negrita"), -0.045
-    paso_x = g.get("escalon", .03 if h else .035) * u
+    fu, tr = g.get("fuente", "negrita"), g.get("tracking", -0.035)
+    centro = g.get("centro") is not None                      # "centro": x (0–1): renglones centrados y movidos un poco, como dichos de corrido
+    paso_x = 0 if centro else g.get("escalon", .03 if h else .035) * u
     xi = x0 + g.get("x", 0.0) * W
-    maxw = (x1 - xi) * (g.get("ancho", .62) if h else 1.0) - paso_x * (len(it) - 1) - .035 * u
-    px = min(_cabe(l, g.get("alto", .082) * u, fu, tr, maxw) for l in it)
+    cx = g.get("centro", .5) * W if centro else 0
+    maxw = 2 * min(cx - x0, x1 - cx) * .94 if centro else (x1 - xi) * (g.get("ancho", .62) if h else 1.0) - paso_x * (len(it) - 1) - .035 * u
+    px = min(_cabe(l, g.get("alto", .050 if h else .054) * u, fu, tr, maxw) for l in it)
     paso = min(px * g.get("interlinea", 1.34), (y1 - y0) / max(1.0, len(it) + .3))
     cap = _cap(px, fu)
     alto = cap + paso * (len(it) - 1)
     top = min(max(g.get("y", .3) * H, y0), y1 - alto)
-    ac = PE.hex2bgr(g.get("acento", "#ffd23f"))
+    ac = PE.hex2bgr(g.get("acento", g.get("color", "#ffffff")))
     e0 = _entra(_visto(g, lf, 0), 8)
-    _velo(frame, xi + maxw * .3, top + alto / 2, maxw * .8, alto * .5 + px * 1.3, g.get("velo", .55) * e0)
+    if g.get("velo", .35) > 0:
+        _velo(frame, cx if centro else xi + maxw * .3, top + alto / 2, maxw * (.5 if centro else .8), alto * .5 + px * 1.3, g.get("velo", .35) * e0)
     v = _visto(g, lf, n - 1)
     e = _entra(v, 7)
     p = _Pila(W, H)
+    marca = g.get("marca", False)
+    sang = .035 * u if marca else 0
+    baja = g.get("atenua", .55)                               # cuánto se quedan prendidos los renglones anteriores
+    t = frame.copy() if g.get("mascara") else frame
     for q in range(n):
         vq = _visto(g, lf, q)
         eq = _entra(vq, 8)
@@ -821,15 +932,22 @@ def te_lista(frame, g, lf, W, H, seed, R):
             act = 1 - e                                       # la anterior cede el acento, no se apaga de golpe
         blanco = np.array(PE.hex2bgr(g.get("color", "#ffffff")), np.float32)
         col = tuple(blanco * (1 - act) + np.array(ac, np.float32) * act)
-        _pluma(p, it[q], px, fu, col, xi + .035 * u + q * paso_x - (1 - eq) * .06 * u, top + cap + q * paso, tr, PE.clamp((vq + 1) / 5.0) * (.72 + .28 * act), 1 + 1e-4)
-    if g.get("marca", True):                                  # una sola marca de acento que baja de línea en línea
+        al = PE.clamp((vq + 1) / 5.0) * (baja + (1 - baja) * act)
+        if centro:
+            corre = (0, -.42, .30, -.18, .38, -.30)[q % 6] * px
+            _pluma(p, it[q], px, fu, col, cx - _glifo(it[q], px, fu, tr)[3] / 2.0 + corre, top + cap + q * paso, tr, al, 1 + 1e-4, (1 - eq) * .35 * px)
+        else:
+            _pluma(p, it[q], px, fu, col, xi + sang + q * paso_x - (1 - eq) * .06 * u, top + cap + q * paso, tr, al, 1 + 1e-4)
+    if marca:                                                 # una sola marca de acento que baja de línea en línea
         j = (n - 1) if n == 1 else (n - 2 + e)
         hm = int(cap * 1.12)
-        wm = max(3, int(.008 * u))
+        wm = max(2, int(.004 * u))
         b = np.zeros((hm + 4, wm + 4), np.uint8)
         b[2:-2, 2:-2] = 255
         p.pon(b, ac, xi + wm / 2.0 + j * paso_x, top + cap / 2.0 + j * paso, 1.0, (1 if n > 1 else e0) + 1e-4)
-    p.dibuja(frame, g.get("sombra", .6))
+    p.dibuja(t, g.get("sombra", .35))
+    if g.get("mascara"):
+        _delante(frame, t, mascara(frame, g, R, lf))
 
 
 def te_enumera(frame, g, lf, W, H, seed, R):
@@ -840,8 +958,8 @@ def te_enumera(frame, g, lf, W, H, seed, R):
     if not n:
         return
     v = _visto(g, lf, n - 1)
-    fu, tr, ac = g.get("fuente", "sans"), g.get("tracking", -0.055), g.get("acento", "#ffd23f")
-    pxm = g.get("alto", .19 if PE.fmt(W, H) == "h" else .2) * u
+    fu, tr, ac = g.get("fuente", "serif"), g.get("tracking", -0.02), g.get("acento", g.get("color", "#ffffff"))
+    pxm = g.get("alto", .24 if PE.fmt(W, H) == "h" else .25) * u
     px = min(_cabe(t, pxm, fu, tr, x1 - x0) for t in it) if g.get("parejo", True) else _cabe(it[n - 1], pxm, fu, tr, x1 - x0)
     cy = g.get("y", .5) * H
     if px < .1 * u and " " in it[n - 1]:                      # nombre largo: se apila en vez de hacerse chico
@@ -852,11 +970,11 @@ def te_enumera(frame, g, lf, W, H, seed, R):
         a, ox, oy, av = _glifo(it[n - 1], px, fu, tr)
         cap = _cap(px, fu)
     base = cy + cap / 2.0
-    _velo(frame, W / 2.0, cy + .03 * u, max(.26 * W, a.shape[1] * .7), cap * .7 + .16 * u, g.get("velo", .42))
+    _velo(frame, W / 2.0, cy + .03 * u, max(.26 * W, a.shape[1] * .7), cap * .7 + .16 * u, g.get("velo", .25))
     p = _Pila(W, H)
     e = _rebote((v + 2) / 6.0, 1.4)
     p.pon(a, PE.hex2bgr(ac), W / 2.0, base + oy + a.shape[0] / 2.0, PE.clamp((v + 2) / 3.0), 1.2 - .2 * e + .0008 * v + 1e-4)
-    if g.get("contador", True):                               # cifra + una raya por nombre, pegadas a la palabra
+    if g.get("contador", False):                               # cifra + una raya por nombre, pegadas a la palabra
         pc = max(.036, g.get("alto_contador", .044)) * u
         yb = base + max(0, oy + a.shape[0]) + .05 * u
         k = len(it)
@@ -880,15 +998,16 @@ def te_enumera(frame, g, lf, W, H, seed, R):
                 p.pon(b[:, :ll], PE.hex2bgr(ac), x + ll / 2.0, yb + cm / 2.0, 1.0)
             x += lw + ga
         _pluma(p, "%02d" % k, pc, "mono", blanco, x - ga + .022 * u, yb + cm, 0, .7)
-    p.dibuja(frame, g.get("sombra", .6), g.get("halo", 0.0), PE.hex2bgr(ac), .028)
+    p.dibuja(frame, g.get("sombra", .32), g.get("halo", 0.0), PE.hex2bgr(ac), .028)
 
 
 def te_tachado(frame, g, lf, W, H, seed, R):
     u = PE.corto(W, H)
     x0, y0, x1, y1 = _seguro(W, H)
     h = PE.fmt(W, H) == "h"
-    fu, tr = g.get("fuente", "negrita"), -0.045
-    lin, px = _parte(g["texto"], g.get("alto", .1 if h else .102) * u, fu, tr, (x1 - x0) * (.86 if h else .96), (y1 - y0) * .8, 1.2)
+    fu, tr = g.get("fuente", "media"), g.get("tracking", -0.03)
+    cx = g.get("x", .5) * W
+    lin, px = _parte(g["texto"], g.get("alto", .07 if h else .078) * u, fu, tr, min((x1 - x0) * (.86 if h else .96), 2 * min(cx - x0, x1 - cx)), (y1 - y0) * .8, 1.2)
     total = sum(len(l) for l in lin)
     n = _n(g, lf, total)
     if not n:
@@ -896,19 +1015,24 @@ def te_tachado(frame, g, lf, W, H, seed, R):
     cap, paso = _cap(px, fu), px * 1.2
     alto = cap + paso * (len(lin) - 1)
     top = min(max(g.get("y", .7 if h else .6) * H - alto / 2.0, y0), y1 - alto - .02 * u)
-    dur, sale = g.get("dur", 60), max(6, g.get("sale", 14))
-    s = PE.clamp((lf - (dur - sale) + 1) / float(sale))       # 0→.55 la barra cruza; .55→1 se retrae y borra la frase
-    raya, borra = PE.EASE["inout"](PE.clamp(s / .55)), PE.EASE["in"](PE.clamp((s - .6) / .4))
+    dur, sale = g.get("dur", 60), max(4, g.get("sale", 14))
+    if g.get("borra", True):
+        s = PE.clamp((lf - (dur - sale) + 1) / float(sale))   # 0→.55 la raya cruza; .55→1 se retrae y borra la frase
+        raya, borra = PE.EASE["inout"](PE.clamp(s / .55)), PE.EASE["in"](PE.clamp((s - .6) / .4))
+    else:                                                     # "borra": false: la raya cruza en `raya` + 6 cuadros y se queda
+        s = PE.clamp((lf - g.get("raya", dur - sale) + 1) / 6.0)
+        raya, borra = PE.EASE["out"](s), 0.0
     av = [[_glifo(w + (" " if j < len(l) - 1 else ""), px, fu, tr)[3] for j, w in enumerate(l)] for l in lin]
-    _velo(frame, W / 2.0, top + alto / 2, max(sum(a) for a in av) * .66, alto * .5 + px * 1.2, g.get("velo", .5) * _entra(_visto(g, lf, 0), 8) * (1 - borra))
+    _velo(frame, cx, top + alto / 2, max(sum(a) for a in av) * .66, alto * .5 + px * 1.2, g.get("velo", .3) * _entra(_visto(g, lf, 0), 8) * (1 - borra))
     p = _Pila(W, H)
     gris, blanco = np.array(PE.hex2bgr(g.get("gris", "#9a9a9a")), np.float32), np.array(PE.hex2bgr(g.get("color", "#ffffff")), np.float32)
+    apaga = 1 - (1 - g.get("tachada", .55)) * raya if not g.get("borra", True) else 1.0      # ya tachada, la frase baja de luz
     q = 0
     ent = _visto(g, lf, total - 1)                            # la última palabra se queda gris un momento y al final prende
     barras = []
     for r, l in enumerate(lin):
         wl = sum(av[r])
-        xl = W / 2.0 - wl / 2.0
+        xl = cx - wl / 2.0
         base = top + cap + r * paso
         x = xl
         for j, w in enumerate(l):
@@ -916,36 +1040,47 @@ def te_tachado(frame, g, lf, W, H, seed, R):
             if q < n and v >= 0:
                 sig = _visto(g, lf, q + 1) if q < total - 1 else ent - g.get("prende", 8)
                 k = PE.clamp((sig + 1) / 4.0)
-                _pluma(p, w, px, fu, tuple(gris * (1 - k) + blanco * k), x, base, tr, PE.clamp((v + 1) / 4.0), 1 + 1e-4, (1 - _entra(v, 6)) * .25 * px)
+                _pluma(p, w, px, fu, tuple(gris * (1 - k) + blanco * k), x, base, tr, PE.clamp((v + 1) / 4.0) * apaga, 1 + 1e-4, (1 - _entra(v, 6)) * .25 * px)
             x += av[r][j]; q += 1
         if q - len(l) < n:                                    # renglones que no alcanzaron a salir no se tachan
-            barras.append((xl - .02 * u, xl + wl + .02 * u, base - _glifo("x", px, fu, tr)[0].shape[0] * .52))
-    if s <= 0:
-        p.dibuja(frame, g.get("sombra", .6))
-        return
-    limpio = frame.copy()
-    p.dibuja(frame, g.get("sombra", .6))
-    ac = PE.hex2bgr(g.get("acento", "#ff3d2e"))
-    gro = g.get("grosor", .16) * px
+            barras.append((xl - .02 * u, xl + wl + .02 * u, base - _glifo("x", px, fu, tr)[0].shape[0] * .5))
+    orig = frame.copy() if g.get("mascara") else None
+    som = g.get("sombra", .35)
+    if s > 0:
+        limpio = frame.copy()
+        p.dibuja(frame, som)
+        _raya(frame, limpio, barras, raya, borra, px, u, W, H, PE.hex2bgr(g.get("acento", g.get("color", "#ffffff"))), g.get("grosor", .055) * px)
+    else:
+        p.dibuja(frame, som)
+    if orig is not None:
+        t = frame.copy()
+        frame[:] = orig
+        _delante(frame, t, mascara(orig, g, R, lf))
+    if borra < .3:
+        _antes(frame, g, lf, W, H, cx - max(sum(a) for a in av) / 2.0, top, g.get("color", "#ffffff"))
+
+
+def _raya(frame, limpio, barras, raya, borra, px, u, W, H, ac, gro):
+    """Raya de pluma que cruza cada renglón (y, si borra > 0, se lleva la frase)."""
     m = len(barras)
     for r, (xa, xb, yb) in enumerate(barras):
         rr = PE.clamp(raya * (1 + .25 * (m - 1)) - .25 * r)
         br = PE.clamp(borra * (1 + .25 * (m - 1)) - .25 * r)
         a, b = xa + (xb - xa) * br, xa + (xb - xa) * rr
-        if br > 0:                                            # lo que la barra ya soltó, desaparece con ella
+        if br > 0:                                            # lo que la raya ya soltó, desaparece con ella
             ya, yc = int(max(0, yb - px * 1.1)), int(min(H, yb + px * .95))
             xi = int(PE.clamp(a, 0, W))
             frame[ya:yc, :xi] = limpio[ya:yc, :xi]
             if rr >= 1 and br >= 1:
                 frame[ya:yc] = limpio[ya:yc]
         if b - a > 2:
-            t = np.linspace(0, 1, 24)
+            t = np.linspace(0, 1, 40)
             xs = xa + (xb - xa) * t
             on = (xs >= a) & (xs <= b)
             xs = np.concatenate([[a], xs[on], [b]])
             tt = (xs - xa) / (xb - xa)
-            ondul = np.sin(tt * 3.1 + r) * .05 * px - (tt - .5) * .05 * px
-            gg = gro * (.5 + .34 * np.sin(np.clip(tt * 1.06, 0, 1) * math.pi) ** .4 + .1 * np.sin(tt * 11 + r * 2)) * .8
+            ondul = np.sin(tt * 3.1 + r) * .035 * px - (tt - .5) * .07 * px       # a pulso: sube un poco hacia la derecha
+            gg = gro * (.62 + .38 * np.sin(np.clip(tt * 1.04, 0, 1) * math.pi) ** .5 + .08 * np.sin(tt * 11 + r * 2)) * .5
             poly = np.concatenate([np.stack([xs, yb + ondul - gg], 1), np.stack([xs, yb + ondul + gg], 1)[::-1]])
             cv2.fillPoly(frame, [np.int32(np.round(poly * 8))], ac, cv2.LINE_AA, 3)
 
@@ -953,7 +1088,60 @@ def te_tachado(frame, g, lf, W, H, seed, R):
 ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&/"
 
 
+def _cifra(frame, g, lf, W, H, seed, R):
+    """Una palabra ya en su tipografía: cada lugar cambia de letra cada `cambia` cuadros y se resuelve desde `desde`
+    (nunca, si no lo pones). Con `mascara` queda detrás de la persona."""
+    u = PE.corto(W, H)
+    x0, y0, x1, y1 = _seguro(W, H)
+    t, fu, tr = g["texto"], g["fuente"], g.get("tracking", 0.0)
+    lo = lf - g.get("inicio", 0)
+    if lo < 0 or not t.strip():
+        return
+    px = _cabe(t, g.get("alto", .24 if PE.fmt(W, H) == "h" else .26) * u, fu, tr, min((x1 - x0) * 1.04, g.get("ancho", .8 if PE.fmt(W, H) == "h" else .92) * W))
+    x, y = _sitio(g, lf)
+    tot = _glifo(t, px, fu, tr)[3]
+    esc = 1 + g.get("crece", .03) * lf / float(max(1, g.get("dur", 24)))
+    base = y * H + _glifo("x" if t == t.lower() else "H", px, fu, 0)[0].shape[0] / 2.0
+    abc = g.get("abc") or ("abcdeghkmnopqrsuvxyz" if t == t.lower() else ABC)
+    col = PE.hex2bgr(g.get("color", "#ffffff"))
+    desde, res, cada = g.get("desde"), float(max(1, g.get("resuelve", 14))), max(1, g.get("cambia", 3))
+    orden = list(_rng("orden", g.get("semilla", 5)).permutation(len(t)))
+    anc = {z: _glifo(z, 100, fu, tr)[3] for z in abc}         # en cada lugar solo letras de ancho parecido: no se enciman ni dejan huecos
+    entra = float(max(1, g.get("entra", 4)))
+    p, av, brillo = _Pila(W, H), 0.0, 0.0
+    for q, ch in enumerate(t):
+        cel = _glifo(ch, px, fu, tr)[3]
+        c = x * W + (av + cel / 2.0 - tot / 2.0) * esc
+        av += cel
+        if ch == " ":
+            continue
+        tq = desde + res * orden[q] / max(1.0, len(t) - 1.0) if desde is not None else 1e9
+        r = _rng("cif", g.get("semilla", 5), q, (lo + q) // cada)
+        if lo >= tq:
+            z, al, e = ch, 1.0, 1 + .05 * (1 - _entra(lo - tq, 8))
+            brillo = max(brillo, 1 - _entra(lo - tq, 10))
+        else:
+            w = _glifo(ch, 100, fu, tr)[3]
+            op = sorted((z for z in abc if z != ch), key=lambda z: abs(anc[z] - w))[:8]
+            z = op[r.randint(len(op))]
+            al, e = (.66 + .34 * r.rand()) * g.get("opacidad", 1.0), 1.0
+        a, ox, oy, _ = _glifo(z, px, fu, 0)
+        p.pon(a, col, c, base + (oy + a.shape[0] / 2.0) * esc, al * PE.clamp((lo + 1 - q * g.get("escalona", 0)) / entra), esc * e + 1e-4)
+    f = frame.copy()
+    if g.get("velo", .2) > 0:
+        _velo(f, x * W, y * H, tot * .62, px * .8, g.get("velo", .2) * _entra(lo, 6))
+    p.dibuja(f, g.get("sombra", .25), g.get("halo", .16) * (1 + 1.6 * brillo), col, .03)
+    if g.get("mascara"):
+        _delante(frame, f, mascara(frame, g, R, lf))
+    else:
+        frame[:] = f
+    alt = max(-_glifo(z, px, fu, 0)[2] for z in abc + (t.replace(" ", "") if desde is not None else ""))      # la letra más alta que puede salir
+    _antes(frame, g, lo, W, H, x * W - tot / 2.0 * esc, base - alt * esc, g.get("color", "#ffffff"))
+
+
 def te_descifra(frame, g, lf, W, H, seed, R):
+    if g.get("fuente"):
+        return _cifra(frame, g, lf, W, H, seed, R)
     u = PE.corto(W, H)
     x0, y0, x1, y1 = _seguro(W, H)
     t = g["texto"]
@@ -976,7 +1164,7 @@ def te_descifra(frame, g, lf, W, H, seed, R):
     cel = []                                                  # centro de cada letra, renglón por renglón
     for r_, l in enumerate(ls):
         cel += [(W / 2.0 + celda * (q - (len(l) - 1) / 2.0), cy + (r_ - (len(ls) - 1) / 2.0) * sal) for q in range(len(l) + 1)]
-    _velo(frame, W / 2.0, cy, ancho * .66, cap * 1.9 + sal * (len(ls) - 1) * .5, g.get("velo", .42) * _entra(lo, 6))
+    _velo(frame, W / 2.0, cy, ancho * .66, cap * 1.9 + sal * (len(ls) - 1) * .5, g.get("velo", .28) * _entra(lo, 6))
     p = _Pila(W, H)
     blanco, ac = PE.hex2bgr(g.get("color", "#ffffff")), PE.hex2bgr(g.get("acento", g.get("color", "#ffffff")))
     if k < L:
@@ -994,7 +1182,7 @@ def te_descifra(frame, g, lf, W, H, seed, R):
             b = np.full((int(cap * 1.3), max(3, int(celda * .8))), 255, np.uint8)
             p.pon(b, PE.hex2bgr(g.get("cursor", g.get("acento", "#ffffff"))), x, yc, .9)
     else:
-        fu = g.get("fuentes", ["mono", "sans", "cursiva", "slab", "condensada"])
+        fu = g.get("fuentes", ["mono", "media", "cursiva", "serif"])
         j = min(len(fu) - 1, max(0, lo - res) // max(1, g.get("cambia", 4)))
         v = max(0, lo - res) - j * max(1, g.get("cambia", 4))
         f = fu[j]
@@ -1010,7 +1198,7 @@ def te_descifra(frame, g, lf, W, H, seed, R):
                 a = _bloque("|".join(ls), px * 1.9, f, tr, maxw, (y1 - y0) * .7)[0]
                 e = _entra(v, 5)
                 p.pon(a, ac if ult else blanco, W / 2.0, cy, 1.0, (1.07 - .07 * e if ult else 1.02) + .0007 * v)
-                p.dibuja(frame, g.get("sombra", .55), g.get("halo", 0.0), ac, .026)
+                p.dibuja(frame, g.get("sombra", .35), g.get("halo", 0.0), ac, .026)
                 return
             a0 = _glifo(t, 100, f, tr)[0]
             pf = min(100 * meta / a0.shape[1], px * 1.9, 100 * .3 * H / max(1, a0.shape[0]))
@@ -1018,7 +1206,7 @@ def te_descifra(frame, g, lf, W, H, seed, R):
             cf = _cap(pf, f)
             e = _entra(v, 5)
             p.pon(a, ac if ult else blanco, W / 2.0, cy + cf / 2.0 + oy + a.shape[0] / 2.0, 1.0, (1.07 - .07 * e if ult else 1.02) + .0007 * v)
-    p.dibuja(frame, g.get("sombra", .55), g.get("halo", 0.0), ac, .026)
+    p.dibuja(frame, g.get("sombra", .35), g.get("halo", 0.0), ac, .026)
 
 
 # ----------------------------------------------------------------------------- letras de recorte
@@ -1110,7 +1298,7 @@ def te_recortes(frame, g, lf, W, H, seed, R):
     t = " ".join(g["texto"].split())
     if not t:
         return
-    pal = g.get("paleta", ["#f3ead6", "#1b1a1d", "#d8392b", "#efb92f", "#2c57b8"])
+    pal = g.get("paleta", ["#ece3d2", "#1a1918", "#a8452f", "#c49a58", "#33485c"])
     sem = g.get("semilla", seed)
     alto = g.get("alto", .3) * u
     key = ("rec", t, int(alto), tuple(pal), sem, W, H)
@@ -1162,8 +1350,8 @@ def te_recortes(frame, g, lf, W, H, seed, R):
                 x += w
                 c += 1
             x += esp * e
-    piso.dibuja(frame, g.get("sombra", .75), 0, None, .013, .009)
-    aire.dibuja(frame, g.get("sombra", .75) * .7, 0, None, .03, .026)
+    piso.dibuja(frame, g.get("sombra", .5), 0, None, .016, .008)
+    aire.dibuja(frame, g.get("sombra", .5) * .7, 0, None, .03, .022)
 
 
 # ----------------------------------------------------------------------------- iconos y fichas
@@ -1287,21 +1475,21 @@ def te_fichas(frame, g, lf, W, H, seed, R):
         return
     h = PE.fmt(W, H) == "h"
     cx, cy = W / 2.0, g.get("y", .47) * H
-    ac = g.get("acento", "#39ff88")
+    ac = g.get("acento", "#fff6e4")
     ic = P_.get("iconos", ["rayo", "estrella"])[:5]
-    lado = int(min(g.get("ficha", .31 if h else .35) * u, (x1 - x0) / (len(ic) * .92 + .1)))
-    fu = g.get("fuente", "sans")
+    lado = int(min(g.get("ficha", .20 if h else .23) * u, (x1 - x0) / (len(ic) * .92 + .1)))
+    fu = g.get("fuente", "serif")
     tr = -0.05 if fu in ("sans", "negrita") else -0.01
-    pxm = g.get("alto", .23 if h else .215) * u
+    pxm = g.get("alto", .25 if h else .26) * u
     px = min(_cabe(q["palabra"], pxm, fu, tr, x1 - x0) for q in pasos)
     a, ox, oy, av = _glifo(P_["palabra"], px, fu, tr)
     cap = _cap(px, fu)
     cy += lado * .33                                          # y es el centro del conjunto (fichas + palabra + sublínea)
-    if g.get("foco", .3):                                     # luz del color del acento detrás, con grano para que no haga bandas
+    if g.get("foco", .1):                                     # luz del color del acento detrás, con grano para que no haga bandas
         w8, h8 = W // 8, H // 8
         yy, xx = np.mgrid[0:h8, 0:w8].astype(np.float32) * 8
         m = np.exp(-(((xx - cx) / (.52 * u)) ** 2 + ((yy - cy + lado * .1) / (.4 * u)) ** 2))
-        m = cv2.resize(m, (W, H), interpolation=cv2.INTER_CUBIC)[..., None] * g.get("foco", .3) * (.8 + .2 * _entra(v, 10))
+        m = cv2.resize(m, (W, H), interpolation=cv2.INTER_CUBIC)[..., None] * g.get("foco", .1) * (.8 + .2 * _entra(v, 10))
         m = m + (_granulado(W, H, 9) * .006)[..., None]
         frame[:] = np.clip(frame.astype(np.float32) + m * (np.float32(PE.hex2bgr(ac)) * .55 + 18), 0, 255).astype(np.uint8)
     r = _rng("fic", seed, n)
@@ -1324,7 +1512,7 @@ def te_fichas(frame, g, lf, W, H, seed, R):
     ti = np.linspace(0, 1, a.shape[0], dtype=np.float32)[:, None, None]
     tex[:] = (np.float32(PE.hex2bgr(ac)) * .72 + 72) * (1 - ti) + np.float32(PE.hex2bgr(ac)) * ti
     p.pon(a, np.clip(tex, 0, 255).astype(np.uint8), cx, base + oy + a.shape[0] / 2.0, PE.clamp((v + 2) / 3.0), 1.16 - .16 * e + .0006 * v + 1e-4)
-    p.dibuja(frame, .7, g.get("halo", .5) * (.8 + .2 * math.sin(lf * .5) if v > 8 else 1.35 - .05 * v), PE.hex2bgr(ac), .03)
+    p.dibuja(frame, g.get("sombra", .35), g.get("halo", .08) * (.8 + .2 * math.sin(lf * .5) if v > 8 else 1.35 - .05 * v), PE.hex2bgr(ac), .03)
     if P_.get("sub"):
         s = _Pila(W, H)
         ps = _cabe(P_["sub"], max(.036, g.get("alto_sub", .05 if h else .056)) * u, "media", -0.02, x1 - x0)
@@ -1339,17 +1527,18 @@ def te_remate(frame, g, lf, W, H, seed, R):
     x0, y0, x1, y1 = _seguro(W, H)
     h = PE.fmt(W, H) == "h"
     antes, fin = g.get("antes", ""), g["texto"]
-    px = g.get("alto", .08 if h else .076) * u
+    px = g.get("alto", .05 if h else .052) * u
     lo = lf - g.get("inicio", 0)
     cre = float(max(1, g.get("crece", 10)))
     q = PE.EASE["out"](PE.clamp((lo + 1) / cre))
-    osc = g.get("oscurece", .5)
+    osc = g.get("oscurece", .3)
+    cx = g.get("x", .5) * W
     if osc:                                                   # se apaga el plano y pierde foco: solo queda la frase
         e = PE.EASE["inout"](PE.clamp((lf + 1) / 9.0))
         b = cv2.resize(cv2.GaussianBlur(cv2.resize(frame, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), .007 * u / 4), (W, H), interpolation=cv2.INTER_LINEAR)
         frame[:] = cv2.addWeighted(frame, 1 - e, b, e * (1 - osc), 0)
     ff = g.get("fuente", "cursiva")
-    lin, pf = _parte(fin, px * g.get("factor", 2.5), ff, -0.025, (x1 - x0) * (.92 if h else 1.0), (y1 - y0) * (.5 if antes else .72), .98)
+    lin, pf = _parte(fin, px * g.get("factor", 2.5), ff, -0.025, min((x1 - x0) * (.92 if h else 1.0), 2 * min(cx - x0, x1 - cx)), (y1 - y0) * (.5 if antes else .72), .98)
     capf, paso = _cap(pf, ff), pf * .92
     la, pa = _parte(antes, px, "media", -0.035, (x1 - x0) * .9, (y1 - y0) * .26, 1.2) if antes else ([[]], px)
     capa, ha = _cap(pa, "media"), 0
@@ -1364,12 +1553,13 @@ def te_remate(frame, g, lf, W, H, seed, R):
     total = ha + hf + ((baja + .06 * u + capc) if col else 0)
     top = min(max(g.get("y", .5) * H - total / 2.0, y0), y1 - total)
     blanco, ac = PE.hex2bgr(g.get("color", "#ffffff")), PE.hex2bgr(g.get("acento", "#ffffff"))
+    fondo = frame.copy() if g.get("mascara") else None
     p = _Pila(W, H)
     if antes:
         w_ = 0
         for r, l in enumerate(la):
             s = " ".join(l)
-            x = W / 2.0 - _glifo(s, pa, "media", -0.035)[3] / 2.0
+            x = cx - _glifo(s, pa, "media", -0.035)[3] / 2.0
             for w in l:
                 v = lf - w_ * 2
                 x += _pluma(p, w + " ", pa, "media", blanco, x, top + capa + r * pa * 1.2, -0.035, PE.clamp((v + 1) / 4.0) * (1 - .42 * q if lo >= 0 else 1), 1 + 1e-4, (1 - _entra(v, 6)) * .3 * pa)
@@ -1382,7 +1572,7 @@ def te_remate(frame, g, lf, W, H, seed, R):
         for r, l in enumerate(lin):                           # crece como un solo bloque desde su centro
             a, ox, oy, av = _glifo(" ".join(l), pf, ff, -0.025)
             y = top + ha + capf + r * paso + oy + a.shape[0] / 2.0
-            pr.pon(a, ac, W / 2.0, cyf + (y - cyf) * esc, PE.clamp((lo + 1) / (cre * .5)), esc)
+            pr.pon(a, ac, cx, cyf + (y - cyf) * esc, PE.clamp((lo + 1) / (cre * .5)), esc)
         pr.dibuja(frame, .5, g.get("halo", .22) * (1 + 1.4 * (1 - q)), ac, .03)
     d = lo - cre - 2
     if col and d >= 0:                                        # coletilla entre dos rayas que se abren
@@ -1390,19 +1580,24 @@ def te_remate(frame, g, lf, W, H, seed, R):
         s = _glifo(col, pc, "negrita", .16)
         yb = top + ha + hf + baja + .06 * u + capc
         e = _entra(d, 9)
-        _pluma(pr, col, pc, "negrita", blanco, W / 2.0 - (s[3] - .16 * pc) / 2.0, yb, .16, PE.clamp((d + 1) / 6.0) * .92, 1 + 1e-4)
+        _pluma(pr, col, pc, "negrita", blanco, cx - (s[3] - .16 * pc) / 2.0, yb, .16, PE.clamp((d + 1) / 6.0) * .92, 1 + 1e-4)
         lr = min(.09 * u, (x1 - x0 - s[3]) / 2.0 - .04 * u)
         if lr > .02 * u:
             b = np.full((max(4, int(.003 * u) + 2), max(3, int(lr * e))), 255, np.uint8); b[0] = b[-1] = 0
             for sg in (-1, 1):
-                pr.pon(b, ac, W / 2.0 + sg * (s[3] / 2.0 + .03 * u + b.shape[1] / 2.0), yb - capc / 2.0, .7)
+                pr.pon(b, ac, cx + sg * (s[3] / 2.0 + .03 * u + b.shape[1] / 2.0), yb - capc / 2.0, .7)
         pr.dibuja(frame, .5)
+    if fondo is not None:                                     # la frase queda detrás de la persona
+        t = frame.copy()
+        frame[:] = fondo
+        _delante(frame, t, mascara(fondo, g, R, lf))
 
 
 def te_cielo(frame, g, lf, W, H, seed, R):
     """Segmenta el cielo (zona clara o azul unida al borde de arriba), lo aplana a un color de papel y escribe ahí."""
     u = PE.corto(W, H)
-    cielo = _cielo(frame, g.get("brillo_min", 55), (id(g),), lf)
+    # con "mascara" (p. ej. "oscuro" para siluetas al atardecer) el cielo es todo lo que la máscara no deja delante
+    cielo = 255 - mascara(frame, g, R, lf) if g.get("mascara") else _cielo(frame, g.get("brillo_min", 55), (id(g),), lf)
     e = _entra(lf, g.get("entra", 8)) * g.get("fuerza", 1.0)
     key = ("cartel", W, H, g.get("color", "#efe6d2"))
     if key not in _PZ:                                        # papel: fibra, y un poco más de luz en el centro
@@ -1427,7 +1622,7 @@ def te_cielo(frame, g, lf, W, H, seed, R):
         ys, xs = np.where(cielo[::8, ::8] > 200)
         if len(ys):
             ys, xs = ys * 8, xs * 8
-            fu, tr = g.get("fuente", "condensada"), g.get("tracking", -0.01)
+            fu, tr = g.get("fuente", "serif"), g.get("tracking", -0.02)
             fila = np.array([(cielo[y, ::8] > 200).mean() for y in range(0, H, 8)])
             hor = next((q for q in range(int(y0 // 8), len(fila)) if fila[q] < .5), len(fila)) * 8     # dónde empieza la tierra
             libre = max(.12 * H, hor - y0)
@@ -1477,7 +1672,7 @@ def te_barrido(R, s, i, k):
     W, H = R.W, R.H
     u = PE.corto(W, H)
     x0, y0, x1, y1 = _seguro(W, H)
-    claro = s.get("fondo", "#ffffff")
+    claro = s.get("fondo", "#f3eee5")
     f = _fondo_liso(W, H, claro).copy()
     es_claro = sum(PE.hex2bgr(claro)) > 380
     tinta = s.get("tinta", "#121114" if es_claro else "#ffffff")
@@ -1486,7 +1681,8 @@ def te_barrido(R, s, i, k):
     queda = s.get("queda", True)                              # el recorte se detiene junto a la frase (false = cruza y sale)
     dur = float(max(2, s.get("dur", 54)))
     # ---- composición final: frase y recorte se reparten el área segura
-    fu, tr = s.get("fuente", "sans"), -0.055
+    fu = s.get("fuente", "serif")
+    tr = s.get("tracking", -0.045 if fu in ("sans", "negrita", "media") else -0.02)
     if v:
         cw, ch = int((x1 - x0) * s.get("ancho", .92)), int(H * s.get("alto_rec", .37))
         piso_ = PE.area_segura(W, H, False)[3] * H - .03 * u if PE.fmt(W, H) == "v" else y1
@@ -1550,7 +1746,7 @@ def te_barrido(R, s, i, k):
     rec = cv2.warpAffine(src, M, (cw, ch), flags=cv2.INTER_LINEAR if kx > .6 else cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT_101)
     key = ("masc", cw, ch, int(.03 * u))
     if key not in _PZ:
-        _PZ[key] = (np.clip(.5 - _sdf_caja(cw, ch, s.get("radio", .035) * u, 2), 0, 1) * 255).astype(np.uint8)
+        _PZ[key] = (np.clip(.5 - _sdf_caja(cw, ch, s.get("radio", .010) * u, 2), 0, 1) * 255).astype(np.uint8)
     al = _PZ[key]
     n = 1 + int(min(6, vel / (.012 * u)))
     if n > 1:                                                 # estela corta en la dirección del viaje
@@ -1567,16 +1763,29 @@ def te_barrido(R, s, i, k):
     return f
 
 
+def _trama(f, k):
+    """1 donde la toma es lisa; baja hasta 1-k donde hay detalle fino (gotas en el vidrio, reja, follaje, humo)."""
+    H, W = f.shape[:2]
+    gr = cv2.cvtColor(cv2.resize(f, (W // 2, H // 2), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY).astype(np.float32)
+    d = np.abs(gr - cv2.GaussianBlur(gr, (0, 0), .006 * min(W, H) / 2))
+    d = np.clip(cv2.GaussianBlur(d, (0, 0), .8) / max(6.0, 1.6 * float(np.percentile(d, 92))), 0, 1)
+    return cv2.resize(1 - k * d, (W, H), interpolation=cv2.INTER_LINEAR)
+
+
 def _con_salida(fn):
-    """`fade_out`: N → el gráfico se funde con el plano en sus últimos N cuadros."""
+    """`fade_out`: N → el gráfico se funde con el plano en sus últimos N cuadros. `integra`: 0–1 → queda del otro lado del detalle."""
     def dib(frame, g, lf, W, H, seed, R):
-        fo = g.get("fade_out", 0)
+        fo, ig = g.get("fade_out", 0), g.get("integra", 0)
         k = PE.clamp((g.get("dur", 24) - lf) / float(fo + 1)) if fo else 1.0
-        if k >= 1:
+        if k >= 1 and not ig:
             return fn(frame, g, lf, W, H, seed, R)
         antes = frame.copy()
         fn(frame, g, lf, W, H, seed, R)
-        frame[:] = cv2.addWeighted(frame, k, antes, 1 - k, 0)
+        if ig:
+            m = _trama(antes, ig)[..., None]
+            frame[:] = np.clip(antes + (frame.astype(np.float32) - antes) * m + .5, 0, 255).astype(np.uint8)
+        if k < 1:
+            frame[:] = cv2.addWeighted(frame, k, antes, 1 - k, 0)
     return dib
 
 

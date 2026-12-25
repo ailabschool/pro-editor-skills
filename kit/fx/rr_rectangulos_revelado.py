@@ -25,11 +25,15 @@ Plano de la escena:
 
 Placa: {"src": ..., "in": ..., "speed": ..., "cam": {...}, "look": ...}  (igual que un plano del motor) o
        {"gen": "luna" | "noche" | "color", ...}  (generada por código), más:
+       "tono": {...}  etalonaje de cine para tomas filmadas (niveles, gamma, saturación y luz que cae hacia las orillas),
+       "tapa": [...]  borra una marca chica que sale en la toma siguiendo puntos medidos en el clip,
+       "respeta": "rojo"  deja vivo ese color debajo del look, "negativo": true  invierte la toma antes del look,
        "toon": {...}  look de celdas planas (posterizado + mapa de color + línea), "neon": {...} silueta oscura con
        contorno rojo, "lavado": {...} versión desaturada y clara, "caja": {"ar": 1.333, "fondo": "#222222"} ventana 4:3,
        "hud": {...} panel HUD, "grano": 0.05.
 Rectángulo: [x0,y0,x1,y1] en fracción de la franja (ventana registrada), o dict
        {"r": [x0,y0,x1,y1], "de": [u0,v0,u1,v1]}            ventana REENCUADRADA: muestra ese recorte de B
+       {"r": [x0,y0,x1,y1], "t": 1.25}                      ventana a OTRO INSTANTE: B congelada en ese segundo del clip
        {"c": [cx,cy], "w": .55, "h": .86, "rz": 33, "de": [...]}  recuadro girado (w en fracción del ancho, h del alto)
 Claves de paso: "f", "rects", "b", "inset", "za" {s,x,y}, "gan" (ganancia + resplandor de A), "alt", "dx" [dx,dy]
        (desfase SOLO en el primer cuadro del paso: el «brinco» de 1 cuadro medido), "glitch": true, "zb" {s,x,y} zoom de B.
@@ -114,6 +118,95 @@ def lavado(img, t):
     hsv[..., 1] = cv2.convertScaleAbs(hsv[..., 1], alpha=t.get("sat", .25))
     f = cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
     return cv2.convertScaleAbs(f, alpha=t.get("gan", .75), beta=t.get("sube", 70))
+
+
+_tono_lut, _tono_luz = {}, {}
+
+
+def tono(img, t):
+    """Etalonaje de cine para una toma filmada, por placa y en uint8. Es lo que vuelve «del mismo editor» a clips de distinto
+    origen: negros de verdad, color un paso más hondo y una luz con centro que cae hacia las orillas (así un fondo liso de
+    estudio deja de verse plano). t: {"negro": .03, "blanco": .94, "gamma": 1.1, "sat": 1.15,
+    "luz": {"x": .5, "y": .42, "r": .35, "hasta": 1.0, "caida": .8, "orilla": "#3a0a18"},
+    "halo": {"k": .5, "umbral": 170, "color": "#3d8bff", "radio": .03}}
+    negro, blanco: niveles de entrada (0 a 1). gamma > 1 oscurece los medios. luz: dentro de "r" (en lados cortos) la toma
+    queda igual; de ahí a "hasta" se multiplica poco a poco por el color "orilla", con fuerza "caida". halo: lo que pasa de
+    "umbral" sangra luz del color dado (neón, disco encendido); va dentro de la placa, así que no ablanda la orilla de la ventana."""
+    h, w = img.shape[:2]
+    k = (t.get("negro", 0.0), t.get("blanco", 1.0), t.get("gamma", 1.0))
+    if k != (0.0, 1.0, 1.0):
+        if k not in _tono_lut:
+            x = np.clip((np.arange(256) / 255.0 - k[0]) / max(k[1] - k[0], 1e-3), 0, 1) ** k[2]
+            _tono_lut[k] = np.round(x * 255).astype(np.uint8)
+        img = cv2.LUT(img, _tono_lut[k])
+    s = t.get("sat", 1.0)
+    if s != 1.0:
+        img = cv2.transform(img, np.float32([[.114, .587, .299]] * 3) * (1 - s) + np.eye(3, dtype=np.float32) * s)
+    lz = t.get("luz")
+    if lz:
+        key = (w, h, str(sorted(lz.items())))
+        if key not in _tono_luz:
+            yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+            d = np.hypot(xx - lz.get("x", .5) * w, yy - lz.get("y", .45) * h) / min(w, h)
+            r0, r1 = lz.get("r", .35), lz.get("hasta", 1.0)
+            m = np.clip((d - r0) / max(r1 - r0, 1e-3), 0, 1)
+            m = m * m * (3 - 2 * m) * lz.get("caida", .7)
+            o = np.float32(PE.hex2bgr(lz.get("orilla", "#000000"))) / 255.0
+            _tono_luz[key] = np.dstack([np.round(255 * (1 - m * (1 - v))).astype(np.uint8) for v in o])
+        img = cv2.multiply(img, _tono_luz[key], scale=1 / 255)
+    hl = t.get("halo")
+    if hl:
+        q = cv2.resize(img, (w // 8, h // 8), interpolation=cv2.INTER_AREA)
+        g = cv2.subtract(cv2.cvtColor(q, cv2.COLOR_BGR2GRAY), hl.get("umbral", 170))
+        g = cv2.GaussianBlur(g, (0, 0), max(hl.get("radio", .03) * min(w, h) / 8, 1))
+        col = PE.hex2bgr(hl.get("color", "#ffffff"))
+        e = hl.get("k", .5) * 255.0 / max(255 - hl.get("umbral", 170), 1) / 255.0
+        q = cv2.merge([cv2.convertScaleAbs(g, alpha=e * c) for c in col])
+        img = cv2.add(img, cv2.resize(q, (w, h), interpolation=cv2.INTER_LINEAR))
+    return img
+
+
+def respeta(con_look, sin_look, color):
+    """Deja vivo un color del clip debajo del look: "rojo", "verde" o "azul" (una calavera encendida en una calle azulada).
+    Donde ese canal manda sobre los otros dos vuelve el color original."""
+    b, g, r = cv2.split(sin_look)
+    manda, otro1, otro2 = {"rojo": (r, g, b), "verde": (g, r, b), "azul": (b, g, r)}[color]
+    m = cv2.GaussianBlur(cv2.convertScaleAbs(cv2.subtract(manda, cv2.max(otro1, otro2)), alpha=4), (0, 0), 2)
+    m = cv2.merge([m] * 3)
+    return cv2.add(cv2.multiply(con_look, 255 - m, scale=1 / 255), cv2.multiply(sin_look, m, scale=1 / 255))
+
+
+def tapa(R, f, spec, i, dur):
+    """Borra una marca o un letrero chico que sale en la toma. Dentro de una mancha de orilla suave cierra los trazos finos
+    (oscuros sobre claro, o al revés con "modo": "claro") con el material de alrededor, así que no se nota el parche.
+    spec["tapa"]: [{"p": [[segundo, x, y], ...], "w": .07, "h": .05, "g": .012, "modo": "oscuro"}] — segundos del clip;
+    posición, ancho y alto en fracción del ANCHO de la toma (y en fracción de su alto): la mancha sigue a la cosa filmada."""
+    h, w = f.shape[:2]
+    src = R.source(spec["src"])
+    sh, sw = (src.img if src.is_img else src.last).shape[:2]
+    cam = spec.get("cam", {})
+    p = PE.EASE[cam.get("ease", "linear")](PE.clamp(i / max(dur - 1, 1)))
+    q = PE.quad(sw, sh, w, h, PE.kf(cam.get("s", [1.0, 1.06]), p), PE.kf(cam.get("x", 0), p), PE.kf(cam.get("y", 0), p),
+                PE.kf(cam.get("rz", 0), p), PE.kf(cam.get("rx", 0), p), PE.kf(cam.get("ry", 0), p), spec.get("fit", "cover"))
+    esc = float(np.linalg.norm(q[1] - q[0]))                  # ancho de la toma ya en pantalla
+    seg = spec.get("in", 0) + i / R.fps * spec.get("speed", 1.0)
+    for m in spec["tapa"]:
+        P = np.array(m["p"], np.float32)
+        x, y = float(np.interp(seg, P[:, 0], P[:, 1])), float(np.interp(seg, P[:, 0], P[:, 2]))
+        c = q[0] + (q[1] - q[0]) * (1 - x if spec.get("flip") else x) + (q[3] - q[0]) * y
+        rw, rh, g = m.get("w", .07) * esc / 2, m.get("h", .05) * esc / 2, max(int(m.get("g", .012) * esc), 3)
+        x0, y0 = int(max(c[0] - rw - g, 0)), int(max(c[1] - rh - g, 0))
+        x1, y1 = int(min(c[0] + rw + g, w)), int(min(c[1] + rh + g, h))
+        if x1 - x0 < 6 or y1 - y0 < 6:
+            continue
+        reg = f[y0:y1, x0:x1]
+        ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (g * 2 + 1, g * 2 + 1))
+        lim = cv2.GaussianBlur(cv2.morphologyEx(reg, cv2.MORPH_OPEN if m.get("modo") == "claro" else cv2.MORPH_CLOSE, ker), (0, 0), g * .7)
+        mk = np.zeros(reg.shape[:2], np.uint8)
+        cv2.ellipse(mk, (int(c[0]) - x0, int(c[1]) - y0), (max(int(rw), 2), max(int(rh), 2)), m.get("rz", 0), 0, 360, 255, -1)
+        mk = cv2.merge([cv2.GaussianBlur(mk, (0, 0), g * .6)] * 3)
+        f[y0:y1, x0:x1] = cv2.add(cv2.multiply(reg, 255 - mk, scale=1 / 255), cv2.multiply(lim, mk, scale=1 / 255))
+    return f
 
 
 _grain = {}
@@ -300,12 +393,18 @@ def placa(R, spec, i, dur, w, h, seed=0):
     else:
         sp = dict(spec); sp.setdefault("cam", {"s": [1.0, 1.04]})
         f = R.plate(sp, i, dur, W=pw, H=ph)
+        if spec.get("tapa"):
+            f = tapa(R, f, sp, i, dur)
+    if spec.get("tono"):
+        f = tono(f, spec["tono"])
+    if spec.get("negativo"):
+        f = cv2.bitwise_not(f)
     if spec.get("toon"):
         f = toon(f, spec["toon"])
     elif spec.get("neon"):
         f = neon(f, spec["neon"])
     elif spec.get("look"):
-        f = PE.grade(f, spec["look"])
+        f = respeta(PE.grade(f, spec["look"]), f, spec["respeta"]) if spec.get("respeta") else PE.grade(f, spec["look"])
     if spec.get("lavado"):
         f = lavado(f, spec["lavado"])
     if spec.get("gan"):
@@ -336,9 +435,10 @@ def _quad_rect(rc, w, h):
     return np.float32([[r[0] * w, r[1] * h], [r[2] * w, r[1] * h], [r[2] * w, r[3] * h], [r[0] * w, r[3] * h]])
 
 
-def componer(A, B, paso, li, inset=None):
+def componer(A, B, paso, li, inset=None, instante=None):
     """A y B del mismo tamaño. Devuelve A con las ventanas de B del paso. B se muestra encogido a `inset`
-    (registrado: cada ventana enseña el trozo de B que quedará ahí al final) salvo en rectángulos con "de"."""
+    (registrado: cada ventana enseña el trozo de B que quedará ahí al final) salvo en rectángulos con "de".
+    `instante(t)` devuelve B congelada en el segundo t (rectángulos con "t")."""
     if not (paso.get("b") or paso.get("rects")):
         return A
     h, w = A.shape[:2]
@@ -355,21 +455,25 @@ def componer(A, B, paso, li, inset=None):
         out[Y0:Y1, X0:X1] = Bin[Y0:Y1, X0:X1]
     for rc in paso.get("rects", []):
         simple = not isinstance(rc, dict) or ("r" in rc and "de" not in rc and not rc.get("rz"))
+        Bt, Bti = B, Bin
+        if isinstance(rc, dict) and rc.get("t") is not None and instante:
+            Bt = instante(rc["t"])
+            Bti = cv2.warpAffine(Bt, M, (w, h), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT_101) if simple or not rc.get("de") else None
         if simple:
             r = rc["r"] if isinstance(rc, dict) else rc
             X0, Y0 = max(int(round(r[0] * w)) + dx, 0), max(int(round(r[1] * h)) + dy, 0)
             X1, Y1 = min(int(round(r[2] * w)) + dx, w), min(int(round(r[3] * h)) + dy, h)
             if X1 > X0 and Y1 > Y0:
-                out[Y0:Y1, X0:X1] = Bin[Y0:Y1, X0:X1]
+                out[Y0:Y1, X0:X1] = Bti[Y0:Y1, X0:X1]
             continue
         dst = _quad_rect(rc, w, h) + np.float32([dx, dy])
         if rc.get("de"):
             u0, v0, u1, v1 = rc["de"]
             src = np.float32([[u0 * w, v0 * h], [u1 * w, v0 * h], [u1 * w, v1 * h], [u0 * w, v1 * h]])
             P = cv2.getPerspectiveTransform(src, dst)
-            img = cv2.warpPerspective(B, P, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+            img = cv2.warpPerspective(Bt, P, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
         else:
-            img = Bin
+            img = Bti
         m = np.zeros((h, w), np.uint8)
         cv2.fillConvexPoly(m, np.round(dst).astype(np.int32), 255, cv2.LINE_8 if not rc.get("rz") else cv2.LINE_AA)
         m3 = cv2.merge([m, m, m])
@@ -477,6 +581,20 @@ def _franja(R, s):
     return _caja_franja(R.W, R.H, fr)
 
 
+_inst = {}
+
+
+def _instante(R, spec, t, w, h, seed):
+    """B congelada en el segundo t de su clip (con su cámara inicial y su etalonaje). Se dibuja una vez y se guarda."""
+    key = (spec.get("src"), t, w, h, seed)
+    if key not in _inst:
+        if len(_inst) > 24:
+            _inst.clear()
+        cam = {c: (v[0] if isinstance(v, list) else v) for c, v in spec.get("cam", {"s": 1.0}).items()}
+        _inst[key] = placa(R, {**spec, "in": t, "speed": 0, "cam": cam}, 0, 2, w, h, seed)
+    return _inst[key]
+
+
 # ----------------------------------------------------------------------------- escena
 def rr_revelado(R, s, i, k):
     bw, bh, bx, by = _franja(R, s)
@@ -502,7 +620,7 @@ def rr_revelado(R, s, i, k):
         bspec = s["b"]
         B = placa(R, bspec, i - s.get("b_desde", 0), dur, bw, bh, k + 7)
         B = _zoom(B, paso.get("zb"))
-        f = componer(A, B, paso, li, bspec.get("inset"))
+        f = componer(A, B, paso, li, bspec.get("inset"), lambda t: _instante(R, bspec, t, bw, bh, k + 7))
     if paso.get("glitch"):
         f = glitch(f, k * 1000 + i, paso["glitch"] if isinstance(paso["glitch"], (int, float)) and paso["glitch"] is not True else 1.0)
     if (bw, bh) == (R.W, R.H):

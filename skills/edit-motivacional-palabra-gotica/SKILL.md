@@ -1,25 +1,26 @@
 ---
 name: edit-motivacional-palabra-gotica
-description: Úsala para editar por código un edit motivacional (9:16 o 16:9) de planos oscuros de 0.3–1.5 s con subtítulo de frase en sans negrita y una palabra clave GIGANTE en letra gótica blanca que entra por corte, con fugas de luz a blanco, barras de falla, umbral con grano y libro resaltado. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código un edit motivacional (9:16 o 16:9) de planos filmados y oscuros de 0.3–1.5 s con subtítulo de frase en sans negrita y una palabra en letra gótica blanca que se repite como estribillo y al final cambia, con fugas de luz a blanco, barras de falla, umbral con grano y libro resaltado. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Edit motivacional con palabra gótica
 
-Técnica medida cuadro por cuadro en el reel de Instagram DfuhFHFRuPM (72.1 s, 1080×1920, 29.97 fps) y reconstruida
-con el motor `proedit` + el plugin `mg_palabra_gotica`. Es solo la TÉCNICA visual: el tema, el texto y el material son
-tuyos. La reconstrucción de 23.3 s mide en HyperFrames `energy r 0.784`, desfase 0 s, `same_look: true`
-(luma ×1.07, contraste ×1.05, saturación ×0.81). Sin voz ni música: van aparte.
+Técnica medida cuadro por cuadro en un reel de referencia (72.1 s, 1080×1920, 29.97 fps) y llevada a una pieza propia de 25 s: **«mañana.»**,
+sobre la llamada que uno siempre deja para después.
 
-Archivos: `scripts/kit/proedit.py` (motor), `scripts/kit/fx/mg_palabra_gotica.py` (plugin),
-`scripts/examples/palabra_gotica/` (ejemplo con material de dominio público), `references/analisis.md` (mediciones y
-paridad), `references/escenas.md` (ficha por técnica), `references/EDL.md` (formato del EDL).
+**La idea manda.** Una sola palabra gótica que se repite como estribillo y al final **cambia**: «¿A quién le debes una llamada?» *mañana.*
+«Saliste tarde.» *mañana.* «Estás cansado.» *mañana.* «Y no sabes ni qué decirle.» *mañana.* «Un día por fin marcas. Suena. Suena. Suena. Y ya no
+hay quien conteste.» **hoy.** «Hoy todavía contesta. Deja este video.» *Márcale antes de que sea mañana.*
+
+Archivos: `scripts/kit/fx/mg_palabra_gotica.py` (plugin), `scripts/examples/palabra_gotica/` (ejemplo), `references/analisis.md` y
+`references/escenas.md` (mediciones del reel), `references/EDL.md`. Sin voz ni música: van aparte.
 
 ## Antes de usarla: para que te salga igual
 
 Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
+2. **Trae el material del ejemplo**: `python3 scripts/kit/material.py scripts/examples/palabra_gotica`. Son 25 cortes de Mixkit: se pueden usar dentro de un video, pero no redistribuir sueltos, por eso no vienen en el paquete.
 3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/palabra_gotica`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
 4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
@@ -84,14 +85,13 @@ imagen para que no toquen el texto.
 1. **Guion**: 8–12 frases cortas (5–14 palabras) y 3 palabras clave. Cada palabra clave es la última palabra de su
    frase, en imperativo o sustantivo («aprende.», «empieza.», «hoy.»). Una pregunta de 3–4 palabras para la apertura
    y un cierre de 3–4 renglones.
-2. **Material**: 25–40 planos oscuros (noche, mar, bosque con niebla, fuego, multitudes, tomas aéreas, pinturas y
-   grabados antiguos). Solo dominio público o con licencia: NASA, NPS, Prelinger, museos con acceso abierto. Nada de
-   películas ni series. Revisa que no salgan marcas ni caras reconocibles. Anótalo en `CREDITS.md`.
+2. **Material**: filmado, de noche, con personas. Busca primero **un rodaje** que cargue la historia (aquí, una mujer en una cabina telefónica bajo
+   la lluvia, 11 tomas) y completa con tomas sueltas de la misma gama (tráfico, insomnio, una ventana). Sin marcas ni caras conocidas. Si salen coches, un barrido corto (`fx: {"mblur": .016, "mblur_ang": 82}`) deja ilegibles placas y escudos.
+   Con licencia comprobada por clip: en Mixkit, los que solo existen en 720p son de uso personal. Anótalo en `CREDITS.md`.
 3. **EDL**: copia `scripts/examples/palabra_gotica/build_edl.py`. Estructura que funciona:
-   gancho 2.4 s (plano + destellos + primera frase) → pregunta gótica sobre negro 1 s → 3 preguntas de una palabra
-   con planos de ~1 s y la frase gótica repetida → fuga a blanco → bloque de frases con cortes de 0.4 s → falla →
-   monocromo de umbral → pintura con parpadeo → CRT → **palabra gigante** → fuga → bloque → … → libro resaltado →
-   frase gótica → cierre.
+   gancho 2.5 s (un rostro + destellos + pregunta) → palabra gótica sobre negro 1 s → 3 pretextos (3 planos de ~0.4 s con la misma frase, y la
+   palabra gótica 0.8 s sobre un plano fijo) → fuga a blanco → la consecuencia, más lenta → **un segundo sin texto** → falla → la palabra que
+   cambia, más grande → luz → cierre de 3 renglones sobre negro.
 4. **Tiempos**: fija primero los cuadros de las frases (con la voz, si la hay) y pon cada palabra gótica justo cuando
    termina su frase, 28–30 cuadros, sin subtítulo encima.
 5. **Stills**: `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 446 f.png`. Revisa los cuadros
@@ -102,7 +102,7 @@ imagen para que no toquen el texto.
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/edit-motivacional-palabra-gotica.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
 El estilo se midió en vertical (1080×1920) y ese camino no cambia. Para horizontal pon `"w": 1920, "h": 1080` (o
 `"formato": "16:9"`) en el EDL, o corre `python3 build_edl.py [--ailab] --formato 16:9` (escribe `edl_169.json` /
@@ -118,7 +118,9 @@ El estilo se midió en vertical (1080×1920) y ese camino no cambia. Para horizo
   Cierre del ejemplo 16:9: 4 renglones con `maxh` 0.84; versión AI Lab con 3 renglones en y 0.41 (`maxh` 0.56) y CTA en y 0.83.
 - **Líder de película** (`mg_fuga`): conserva su proporción (0.81 de ancho por alto) en vez de estirarse.
 - Fugas, barras, estática, umbral, parpadeo y marco se miden en fracciones del cuadro y sirven igual en los dos.
-- El material: en 16:9 usa los clips apaisados sin recortar; en 9:16 el motor los recorta al centro.
+- **Palabra del estribillo**: crece en cada vuelta. En vertical `w` .70 → .80 → .88 → .93; en horizontal .34 → .42 → .50 → .60. Las dos primeras van en y .50 y las dos últimas en y .66: la última pesa más que la primera (`VUELTAS` en `build_edl.py`).
+- **Encuadre**: `V(clip, dur, cx=.42)` dice qué parte de la toma queda al centro en vertical. Revisa cada plano: la cara o la mano, nunca el hombro.
+- Si la palabra cae sobre un rostro, bájala a y .665 (vertical) o pásala a un lado, `x` .27 (horizontal).
 
 ## QA
 
@@ -145,11 +147,16 @@ El estilo se midió en vertical (1080×1920) y ese camino no cambia. Para horizo
 
 - Palabra clave gótica en **naranja #ff7a1a** (o blanca); frases góticas largas y cierre en blanco. Fondo negro.
 - Subtítulo en **Montserrat SemiBold**, tamaño 0.0285, blanco.
-- Resaltado del libro en naranja #ff9a3a en lugar de amarillo.
-- Título en pantalla solo en el gancho (la pregunta gótica de apertura); después solo subtítulo y palabras clave.
-- Sin zooms repetidos: los planos llevan a lo mucho un empuje lento de 1.00 → 1.05; el ritmo lo dan los cortes.
-- Cierre: 3 renglones góticos + CTA en Montserrat a y 0.66: «Comenta «IA» y síguenos para más» (comentar y seguir).
-- Texto motivacional sobre aprender IA, sin contenido religioso ni político; material de dominio público.
+- Corte de 14 s: gancho, dos pretextos, «hoy.» y cierre «Márcale hoy.» con «Comenta «IA» y síguenos: AI Lab School».
+- Sin zooms repetidos: empuje lento de 1.00 → 1.05; el ritmo lo dan los cortes.
+
+## Qué cambió en esta versión
+
+- Ejemplo nuevo, filmado, a color y con historia; antes era archivo de los años cuarenta y cincuenta, grabados y pinturas.
+- La palabra gótica pasó de adorno a estribillo: se repite cuatro veces, cada vez más grande, y a la quinta cambia.
+- El gancho son dos planos con la misma pregunta: la cara detrás del vidrio y, a los 1.4 s, la mano en el teléfono.
+- La falla usa los colores del rodaje (`paleta`), no un arcoíris.
+- El material de la versión anterior sigue en `src/` porque es de dominio público; el EDL ya no lo usa. `mg_libro` y `mg_crt` siguen en el plugin.
 
 ## Piezas que embonan
 

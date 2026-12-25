@@ -1,28 +1,22 @@
 ---
 name: diseno-sonoro-partitura
-description: Úsala para ponerle diseño sonoro y música original a un video hecho por código con Pro Editor, siguiendo la relación entre transición y sonido medida en 30 videos (qué suena, cuánto antes del corte, dónde callar), con mezcla de voz a −14 LUFS. Necesita Python (NumPy) y ffmpeg.
+description: Úsala para decidir qué debe sonar, cuándo y dónde callar en un video hecho por código con Pro Editor, siguiendo la relación entre transición y sonido medida en 30 videos, y luego ponerlo con música y efectos reales de Mixkit y la voz mezclada a −14 LUFS. Necesita Python (NumPy) y ffmpeg.
 ---
 
 # Diseño sonoro por partitura
 
-`kit/sonido_partitura.py` lee el EDL, decide qué suena y cuándo, sintetiza efectos y música (sin muestras ni melodías de terceros) y mezcla la voz. Las proporciones salen de medir 30 videos con la voz separada; tabla completa en `references/hipercorte-editorial/SONIDO.md`.
+Dos pasos: `kit/sonido_partitura.py` lee el EDL y propone **qué suena y cuándo**; `kit/sonoriza.py` lo pone con **grabaciones reales**. Las proporciones salen de medir 30 videos con la voz separada; tabla completa en `references/hipercorte-editorial/SONIDO.md`.
 
 ![Los primeros 22 segundos de una pieza: imagen, qué suena y por qué, voz, efectos y música](ejemplo.jpg)
 
 ```bash
-python3 kit/sonido_partitura.py edl.json mudo.mp4 -o final.mp4 --voz voz.wav --caracter tension   # tension | asombro | melancolia | impulso
-python3 kit/sonido_partitura.py edl.json --lista                                                  # qué sonaría, sin escribir nada
-python3 kit/sonido_partitura.py edl.json mudo.mp4 -o final.mp4 --voz voz.wav --efectos references/hipercorte-editorial/sonido/<id>.json
+python3 kit/sonido_partitura.py edl.json --lista                       # propuesta: segundo, tipo de sonido y motivo
+# pásala a un sonido.json con efectos reales (el formato está en la skill diseno-sonoro-por-cortes)
+python3 kit/sonoriza.py mi_ejemplo --revisa --hoja sonido.jpg          # mide antes de escribir nada
+python3 kit/sonoriza.py mi_ejemplo --video mudo.mp4 --voz voz.wav -o final.mp4
 ```
 
-## Antes de usarla
-
-1. `pip install numpy` y **ffmpeg** en el PATH. SciPy es opcional: sin él sale el mismo audio.
-2. Comprueba tu máquina con el EDL de ejemplo; debe terminar en «escrito prueba.wav», sin errores:
-   `python3 kit/sonido_partitura.py examples/hipercorte_editorial/edl.json --wav prueba.wav`
-3. Deja `sonido.py` junto a `sonido_partitura.py`: lo usa para leer y escribir audio.
-
-Para que sepa qué transición es cada una, cada plano lleva `"tr"`: `corte`, `barrido/zoom`, `desenfoque`, `suave`, `destello`, `negativo` o `negro` (`partitura.py` lo pone solo).
+No uses la propuesta completa: quédate con la mitad que tenga motivo en la imagen. Para que sepa qué transición es cada una, cada plano lleva `"tr"`: `corte`, `barrido/zoom`, `desenfoque`, `suave`, `destello`, `negativo` o `negro` (`partitura.py` lo pone solo).
 
 ## Lo que se midió
 
@@ -36,18 +30,21 @@ Para que sepa qué transición es cada una, cada plano lleva `"tr"`: `corte`, `b
 | disolvencia | 32 % | 31 % |
 | negro | 32 % | 28 % |
 
-- **Dos de cada tres cortes secos no suenan.** Poner un efecto en cada corte delata a un principiante.
-- **El soplo se adelanta:** empieza unos 190 ms antes y su punto más alto cae en el corte (+1 ms). El impacto cae 7 ms antes.
+- **Dos de cada tres cortes secos no suenan.** Un efecto en cada corte delata a un principiante.
+- **El soplo se adelanta:** empieza unos 190 ms antes y su punto más alto cae en el corte. El impacto cae 7 ms antes.
 - **Densidad:** mediana de 68 efectos por minuto, casi todos muy por debajo de la voz.
-- **Silencio:** 2.3 paros por minuto, de 0.32 s. Van antes de la frase que importa.
-- **Música:** cede solo 0.8 dB bajo la voz, porque ya está escrita para dejarle espacio. Los cortes no van a tempo más que por azar: van con la voz.
+- **Silencio:** 2.3 paros por minuto, de 0.32 s, antes de la frase que importa.
+- **Música:** cede solo 0.8 dB bajo la voz, porque ya está escrita para dejarle espacio.
+- **Compás:** con voz, los cortes caen en el golpe lo mismo que al azar. Sin voz, haz que caigan los importantes.
 
 ## Efectos con motivo
 
-El odómetro suena a trinquete; la terminal, a teclas; el tablero, a papel y chinche; el reloj, a tictac; la palabra gigante, a impacto con cola grave; la tarjeta negra, a nada.
+El odómetro suena a trinquete; la terminal, a teclas; el tablero, a papel y chinche; el reloj, a tictac; la palabra gigante, a impacto con cola grave; la tarjeta negra, a nada. Búscalos en [mixkit.co/free-sound-effects](https://mixkit.co/free-sound-effects/) y anota número y licencia.
+
+## Borrador sin internet
+
+`python3 kit/sonido_partitura.py edl.json mudo.mp4 -o borrador.mp4 --voz voz.wav --caracter tension` sintetiza efectos y música para probar tiempos (`tension`, `asombro`, `melancolia` o `impulso`; necesita `sonido.py` a un lado). Es un borrador: lo que se publica lleva sonido real.
 
 ## Límites
 
-Óyelo terminado en `examples/historia_con_evidencia/videos/` (tres piezas con voz, efectos y música hechos con esto).
-
-El nombre de cada efecto se dedujo por reglas espectrales, no de oído; papel, metal, campana y tecleo aparecieron pocas veces. **Escucha la mezcla antes de publicar.** Si la voz se pierde, baja la música con `--caracter melancolia` o revisa que la voz venga limpia.
+El nombre de cada efecto medido se dedujo por reglas espectrales, no de oído. **Escucha la mezcla antes de publicar.**

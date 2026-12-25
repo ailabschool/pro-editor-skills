@@ -8,7 +8,7 @@ description: "Úsala para editar por código un video-ensayo de cabeza parlante 
 Referencia medida: Instagram DbDyLzSRqMI (90.6 s, 1440×1080, 24 fps). Mediciones completas en `references/analisis.md`,
 una ficha por técnica en `references/escenas.md`, motor en `references/EDL.md`.
 Motor: `scripts/kit/proedit.py` (EDL JSON → MP4) + plugin `scripts/kit/fx/cc_cabeza_cortes.py`.
-Ejemplo: `scripts/examples/cabeza_cortes/` — «Lo que saben tus manos» (25.1 s, 38 planos, 1.5 cortes por segundo).
+Ejemplo: `scripts/examples/cabeza_cortes/` — «Lo que saben tus manos» (25.1 s, 39 planos, 1.55 por segundo).
 
 ![16:9 arriba, 9:16 abajo](formatos.jpg)
 
@@ -84,7 +84,7 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 | Reencuadres secos cada 4 cuadros | capa con `"pasos":[[4,box],[8,box]]` |
 | Mapa rasgado con pines | capa `"borde":"rasgado"` + `"pines":[{x,y,at}]` |
 | Grabado de cerca y luego sobre papel | dos planos normales de 12 cuadros sobre el grabado + `cc_papel` con `"arruga":.35` y la palabra roja al lado |
-| Pregunta que se queda alrededor de la cara | `items` con `at` escalonado y sin `until`; al reencuadre seco se repiten con `at: 0` |
+| Pregunta que se queda alrededor de la cara | `items` con `at` escalonado y sin `until`; corte a una toma y regreso con las mismas palabras en `at: 0` más la última |
 | Pila de páginas | varias capas con `at` cada 4 cuadros y `sombra:.4` |
 | Libros que vuelan (montón / chorro) | GFX `cc_libros` `modo:"monton"|"chorro"`, `n`, `cada`, `zona`, `vel` |
 | Artículo web con desenfoque de bordes | `{"scene":"cc_articulo","img":..,"dof":.8,"cam_s":[1.12,1.15]}` |
@@ -104,7 +104,7 @@ Todo plano lleva `"look":"none"` (si no, el motor aplica `teal`).
 5. Cambia `GUION` y `material.json`; revisa `--sheet hoja.jpg --every 12` en los dos formatos antes de renderizar.
 6. Render: `python3 scripts/kit/proedit.py edl_169.json salida.mp4` (~1.5 min para 25 s en 2 núcleos).
 
-**Material.** Mixkit tiene dos licencias y hay que mirar la ficha de cada clip: con *Stock Video Free License* puedes usarlo en redes de empresa, YouTube y anuncios; con *Stock Video Restricted License* solo en proyectos personales. Todos los clips del ejemplo son de la primera. Busca series del mismo rodaje: ids seguidos suelen ser la misma persona.
+**Material.** Mixkit tiene dos licencias y hay que mirar la ficha de cada clip: con *Stock Video Free License* puedes usarlo en redes de empresa, YouTube y anuncios; con *Stock Video Restricted License* (los que solo existen en 720p) solo en proyectos personales. Todos los clips del ejemplo son de la primera. Busca series del mismo rodaje: ids seguidos suelen ser la misma persona.
 
 ## Formatos: 16:9 y 9:16
 
@@ -144,7 +144,7 @@ Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos en 9:16. Si tu mate
 - Libros que vuelan, celular, chat y manos de alambre (`cc_libros`, `cc_telefono`, `cc_chat`, `cc_alambre`) siguen en el plugin, pero son ilustración simple por código: úsalos solo si no consigues la toma.
 
 ## Qué cambió
-Ejemplo nuevo: antes era un conferencista de 1960 en blanco y negro con dibujos por código; ahora es una persona filmada en cuatro encuadres y 24 tomas de oficio a color. Nuevos en el plugin: `cc_etalon` (etalonaje por plano con caída de luz y ventanas) y `"arruga"` en `cc_papel`.
+Ejemplo nuevo: antes era un conferencista de 1960 en blanco y negro con dibujos por código; ahora es una persona filmada en cuatro encuadres y 23 tomas a color de manos trabajando. Nuevos en el plugin: `cc_etalon` (etalonaje por plano con caída de luz y ventanas) y `"arruga"` en `cc_papel`.
 
 ## Piezas que embonan
 

@@ -57,7 +57,13 @@ sólida (0.014–0.985 × 0.336–0.724) 324–325 · parpadeo 326–330 · A 33
 358–361, 362–365 · recuadro girado 33.5° centro (0.805, 0.82) 366–369 · centro (0.605, 0.60) 370–372 · A 373–378 · estrobo del
 recuadro 379–391.
 
-## Paridad con la reconstrucción (`examples/rectangulos_revelado/edl.json`, 392 cuadros)
+## El ejemplo de hoy
+`examples/rectangulos_revelado` ya no calca el reel plano por plano: aplica sus nueve patrones, sus tiempos y sus medidas a tomas
+filmadas («Las dos», 420 cuadros). Cambia a propósito tres cosas: llena el cuadro (sin franja), limita el golpe final a 5 cuadros
+por seguridad de quien es fotosensible y no usa animación. La tabla que sigue es de la reconstrucción de 392 cuadros con la que se
+comprobó el plugin; quedó en el historial del repo.
+
+## Paridad de la reconstrucción anterior (392 cuadros)
 HyperFrames 0.10.36: **energy r = 0.902, lag 0 s**, mean_ratio 1.07, peak_ratio 0.72. **look same_look = true**: luma 0.96,
 contraste 0.93, saturación 1.20, calidez +0.8. Cortes reales detectados en ambos: 97, 145, 230, 243, 293, 345 (6 de 6).
 

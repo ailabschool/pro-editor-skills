@@ -9,11 +9,13 @@ Uso:
   python3 proedit.py edl.json --still 37 cuadro.png      # un cuadro (QA rápido)
   python3 proedit.py edl.json --sheet hoja.jpg --every 6 # hoja de contacto
   python3 proedit.py edl.json salida.mp4 --range 0:120   # solo un tramo
+  python3 proedit.py edl.json --sheet hoja.jpg --every 12 --escala 0.4   # vista previa: mismo encuadre, 4 a 6 veces más rápido
+  python3 proedit.py edl.json previa.mp4 --escala 0.4                    # video chico para revisar el ritmo
 
 Requisitos: python3, opencv-python, numpy, pillow, ffmpeg en el PATH.
 """
 import shutil
-import cv2, numpy as np, json, sys, os, math, random, subprocess, argparse
+import cv2, numpy as np, json, sys, os, math, random, subprocess, argparse, functools, tempfile, atexit, zlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -60,6 +62,93 @@ _imread = cv2.imread
 def _imread_media(p, *a, **k):
     return _imread(media(p), *a, **k)
 cv2.imread = _imread_media          # los plugins que leen imágenes directo también se reescriben
+
+# ----------------------------------------------------------------------------- velocidad
+# El mismo dibujo con menos trabajo. Estas versiones sustituyen a las de NumPy y OpenCV en el motor y en todos los plugins:
+#   np.full / np.full_like con un color   se copia un renglón en vez de repartir el color pixel por pixel (idéntico, 30 veces más rápido)
+#   cv2.warpPerspective sin perspectiva   es un warpAffine (idéntico, 2 a 6 veces más rápido)
+#   cv2.GaussianBlur de sigma grande      se desenfoca una copia reducida y se vuelve a subir (≤ 1 nivel de 255 en 99.9 % de los pixeles)
+# PROEDIT_EXACTO=1 en el entorno las apaga, por si quieres comparar.
+EXACTO = os.environ.get("PROEDIT_EXACTO") == "1"
+_full0, _full_like0, _gauss0, _warpP0 = np.full, np.full_like, cv2.GaussianBlur, cv2.warpPerspective
+
+def _full(shape, fill_value, dtype=None, order="C", **k):
+    if k or order != "C" or not isinstance(shape, (tuple, list)) or len(shape) != 3 or np.ndim(fill_value) != 1:
+        return _full0(shape, fill_value, dtype, order, **k)
+    fila = _full0((1,) + tuple(shape[1:]), fill_value, dtype)
+    a = np.empty(shape, fila.dtype)
+    a[:] = fila
+    return a
+
+def _full_like(a, fill_value, dtype=None, order="K", subok=True, shape=None, **k):
+    if k or shape is not None or type(a) is not np.ndarray or a.ndim != 3 or np.ndim(fill_value) != 1:
+        return _full_like0(a, fill_value, dtype, order, subok, shape, **k)
+    return _full(a.shape, fill_value, a.dtype if dtype is None else dtype)
+
+def _warp_persp(src, M, dsize, dst=None, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0):
+    m = np.asarray(M, np.float64)
+    if m.shape == (3, 3) and m[2, 2] and dsize:
+        n = max(src.shape[0], src.shape[1], *dsize)
+        if (abs(m[2, 0]) + abs(m[2, 1])) * n * n < .01 * abs(m[2, 2]):          # la perspectiva mueve menos de 0.01 px
+            return cv2.warpAffine(src, m[:2] / m[2, 2], dsize, dst, flags, borderMode, borderValue)
+    return _warpP0(src, M, dsize, dst, flags, borderMode, borderValue)
+
+_REDUCE = (32, 24, 16, 12, 8, 6, 4, 3, 2)
+@functools.lru_cache(4096)
+def _plan_gauss(n, k, s, flot):
+    """Un eje de n px, núcleo k (0 = automático) y sigma s -> (px de la copia reducida, núcleo y sigma que le tocan)."""
+    if s <= 0:
+        s = .3 * ((k - 1) * .5 - 1) + .8
+    if k <= 0:
+        k = int(round(s * (4 if flot else 3) * 2 + 1)) | 1
+    q = next((q for q in _REDUCE if q * (3.2 if flot else 2.5) <= s and n // q >= 16), 1)
+    if q == 1:
+        return n, k, s, k
+    g = cv2.getGaussianKernel(k, s).ravel()
+    var = float((g * (np.arange(k) - (k - 1) / 2.0) ** 2).sum())
+    n2 = max(1, int(round(n / q)))
+    r = n / float(n2)                                          # reducir y volver a subir ya desenfocan (r² - 1) / 4: se descuenta
+    s2 = math.sqrt(max(var - (r * r - 1) / 4, .05)) / r
+    return n2, int(math.ceil(s2 * 3.5)) * 2 + 1, s2, k
+
+_BORDES_G = {cv2.BORDER_REFLECT_101: cv2.BORDER_REFLECT, cv2.BORDER_REFLECT: cv2.BORDER_REFLECT, cv2.BORDER_REPLICATE: cv2.BORDER_REPLICATE}
+def _gauss(src, ksize, sigmaX=0, dst=None, sigmaY=0, borderType=cv2.BORDER_DEFAULT, **k):
+    if dst is None and not k and type(src) is np.ndarray and src.ndim in (2, 3) and src.size > 60000 and borderType in _BORDES_G \
+            and (src.dtype == np.uint8 or src.dtype == np.float32) and (src.ndim == 2 or src.shape[2] <= 4):
+        h, w = src.shape[:2]
+        kx, ky = ksize if ksize is not None else (0, 0)
+        flot = src.dtype != np.uint8
+        w2, kx2, sx2, kx = _plan_gauss(w, int(kx), float(sigmaX), flot)
+        h2, ky2, sy2, ky = _plan_gauss(h, int(ky), float(sigmaY if sigmaY > 0 else sigmaX), flot)
+        if (w2 < w or h2 < h) and h * w * (kx + ky) > 1e7:                  # lo chico sale más barato directo
+            im = cv2.resize(src, (w2, h2), interpolation=cv2.INTER_AREA)
+            im = _gauss0(im, (kx2, ky2), sx2, sigmaY=sy2, borderType=_BORDES_G[borderType])
+            return cv2.resize(im, (w, h), interpolation=cv2.INTER_LINEAR)
+    return _gauss0(src, ksize, sigmaX, dst, sigmaY, borderType, **k)
+
+if not EXACTO:
+    np.full, np.full_like, cv2.GaussianBlur, cv2.warpPerspective = _full, _full_like, _gauss, _warp_persp
+
+def mezcla(a, b, m):
+    """a donde m = 0, b donde m = 255: m es una máscara uint8 de uno o tres canales. 3 veces más rápido que en flotante."""
+    m3 = m if m.ndim == 3 else cv2.merge([m, m, m])
+    return cv2.add(cv2.multiply(a, cv2.bitwise_not(m3), scale=1 / 255), cv2.multiply(b, m3, scale=1 / 255))
+
+def promedio(imgs):
+    """Promedio de una serie de imágenes uint8 (generador o lista) por pares: sin acumular en flotante y con log2(n) en memoria."""
+    pila = []
+    for im in imgs:
+        w = 1
+        while pila and pila[-1][0] == w:
+            im = cv2.addWeighted(pila.pop()[1], .5, im, .5, 0)
+            w *= 2
+        pila.append((w, im))
+    w, im = pila.pop()
+    while pila:
+        w0, a = pila.pop()
+        im = cv2.addWeighted(a, w0 / (w0 + w), im, w / (w0 + w), 0)
+        w += w0
+    return im
 
 # ----------------------------------------------------------------------------- formato (16:9, 9:16, 1:1, 4:5)
 # Todo el motor y los plugins deben componer bien en horizontal y en vertical. Reglas:
@@ -248,12 +337,80 @@ def faltantes(edl, base):
     rec(edl)
     return out
 
+class Previa:
+    """Cuadros ya leídos de un clip, en chico y en disco, para las vistas previas. Ahí 9 de cada 10 segundos se iban en volver
+    a decodificar el mismo clip; así la segunda vista ya no lo abre. Se reconoce el clip por su contenido, no por su ruta.
+    Vive en la carpeta temporal del sistema (borrarla no rompe nada) y el render final nunca la usa."""
+    DIR, TOPE = os.path.join(tempfile.gettempdir(), "proedit_previa"), 1500      # MB en total
+    escribio = False
+    def __init__(self, path):
+        with open(path, "rb") as f:
+            n = os.path.getsize(path)
+            h = zlib.crc32(f.read(65536), n & 0xffffffff)
+            f.seek(max(n - 65536, 0))
+            h = zlib.crc32(f.read(65536), h)
+        self.d = os.path.join(self.DIR, f"{h:08x}_{n}")
+        os.makedirs(self.d, exist_ok=True)
+        try:
+            with open(os.path.join(self.d, "clip.json")) as f:
+                self.meta = json.load(f)
+            os.utime(self.d)
+        except (OSError, ValueError):
+            self.meta = None
+        self.hay = {f[:-4] for f in os.listdir(self.d) if f.endswith(".jpg")}
+
+    def _pon(self, nombre, datos):
+        tmp = os.path.join(self.d, f"{nombre}.{os.getpid()}")
+        with open(tmp, "wb") as f:
+            f.write(datos)
+        os.replace(tmp, os.path.join(self.d, nombre))            # de golpe: otro render puede estar leyendo la misma carpeta
+        if not Previa.escribio:
+            Previa.escribio = True
+            atexit.register(Previa.limpia)
+
+    def guarda_meta(self, **m):
+        self.meta = m
+        self._pon("clip.json", json.dumps(m).encode())
+
+    def lee(self, idx):
+        f = cv2.imread(os.path.join(self.d, f"{idx}.jpg")) if str(idx) in self.hay else None
+        # se devuelve del tamaño del clip para que ninguna escena cambie de encuadre
+        return None if f is None else cv2.resize(f, (self.meta["w"], self.meta["h"]), interpolation=cv2.INTER_LINEAR)
+
+    def guarda(self, idx, f):
+        if str(idx) not in self.hay:
+            k = max(1, int(round(max(f.shape[:2]) / 960)))
+            ch = cv2.resize(f, (f.shape[1] // k, f.shape[0] // k), interpolation=cv2.INTER_AREA) if k > 1 else f
+            self._pon(f"{idx}.jpg", cv2.imencode(".jpg", ch, [cv2.IMWRITE_JPEG_QUALITY, 88])[1].tobytes())
+            self.hay.add(str(idx))
+
+    @classmethod
+    def limpia(cls):
+        """Al terminar, borra los clips que llevan más tiempo sin usarse si la carpeta pasa del tope."""
+        try:
+            L = [(d.stat().st_mtime, sum(f.stat().st_size for f in os.scandir(d.path)), d.path) for d in os.scandir(cls.DIR) if d.is_dir()]
+            tot = sum(x[1] for x in L)
+            for _, n, d in sorted(L):
+                if tot <= cls.TOPE * 1e6:
+                    break
+                shutil.rmtree(d, ignore_errors=True)
+                tot -= n
+        except OSError:
+            pass
+
+MEM_VIDEO, MEM_FOTO = 400, 500      # topes de memoria en MB para videos abiertos y fotos cargadas
 class Source:
-    def __init__(self, path, fps):
+    """Foto o video. Un video se lee siempre hacia adelante. Si dos planos piden el mismo clip en momentos distintos (una
+    disolvencia, una pantalla partida), cada uno usa su propia cabeza de lectura en vez de saltar de ida y vuelta: casi todo
+    el material trae un solo cuadro clave, así que cada salto hacia atrás obliga a decodificar desde el principio."""
+    CABEZAS = 3
+    previa = None
+    def __init__(self, path, fps, previa=False):
         path = media(path)
         self.path, self.fps = path, fps
         ext = os.path.splitext(path)[1].lower()
         self.is_img = ext in (".jpg", ".jpeg", ".png", ".webp", ".bmp")
+        self.heads = []
         if self.is_img:
             im = cv2.imread(path, cv2.IMREAD_COLOR)
             if im is None:
@@ -264,12 +421,60 @@ class Source:
                 im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
             self.img = im
         else:
-            self.cap = cv2.VideoCapture(path)
-            if not self.cap.isOpened():
-                raise SystemExit(_falta(path))
-            self.sfps = self.cap.get(cv2.CAP_PROP_FPS) or 24
-            self.n = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT))
-            self.cur, self.last = -1, None
+            if previa and os.path.exists(path):
+                try:
+                    self.previa = Previa(path)
+                except OSError:                                  # sin permiso o sin espacio: se lee el clip y ya
+                    pass
+            m = self.previa and self.previa.meta
+            if not m:
+                cap = self.abre()["cap"]
+                m = {"fps": cap.get(cv2.CAP_PROP_FPS) or 24, "n": int(cap.get(cv2.CAP_PROP_FRAME_COUNT)),
+                     "w": int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), "h": int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))}
+                if self.previa:
+                    self._en_disco(self.previa.guarda_meta, **m)
+            self.sfps, self.n = m["fps"], m["n"]
+            self.mb = max(m["w"] * m["h"] * 15e-6, 2)            # memoria por cabeza
+            self.vista = (-1, None)
+
+    def abre(self):
+        cap = cv2.VideoCapture(self.path)
+        if not cap.isOpened():
+            raise SystemExit(_falta(self.path))
+        self.heads.append({"cap": cap, "cur": -1, "last": None})
+        return self.heads[-1]
+
+    def _en_disco(self, fn, *a, **k):
+        try:
+            fn(*a, **k)
+        except OSError:
+            self.previa = None
+
+    def _cabeza(self, k):
+        if not self.heads:
+            raise AttributeError(k)                              # una foto no tiene cabeza de lectura
+        return self.heads[-1][k]
+
+    @property
+    def cap(self):
+        return self._cabeza("cap")
+
+    @property
+    def cur(self):
+        return self._cabeza("cur")
+
+    @property
+    def last(self):
+        return self._cabeza("last")
+
+    def pesa(self):
+        """Memoria aproximada en MB."""
+        return self.img.nbytes / 1e6 if self.is_img else self.mb * len(self.heads)
+
+    def cierra(self, dejar=0):
+        """Suelta las cabezas menos usadas (la última de la lista es la más reciente)."""
+        while len(self.heads) > dejar:
+            self.heads.pop(0)["cap"].release()
 
     def frame(self, t):
         if self.is_img:
@@ -277,20 +482,36 @@ class Source:
         idx = int(round(max(t, 0) * self.sfps))
         if self.n > 0:
             idx = min(idx, self.n - 1)
-        if idx == self.cur and self.last is not None:
-            return self.last
-        if idx < self.cur or idx > self.cur + 48:
-            self.cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
-            self.cur = idx - 1
-        while self.cur < idx:
-            ok, f = self.cap.read()
-            if not ok:
-                break
-            self.cur += 1
-            self.last = f
-        if self.last is None:
-            self.last = np.zeros((1080, 1920, 3), np.uint8)
-        return self.last
+        if self.previa:
+            if self.vista[0] != idx:
+                self.vista = (idx, self.previa.lee(idx))
+            if self.vista[1] is not None:
+                return self.vista[1]
+        lejos = 250 if self.n <= 300 else 48                     # en un clip corto, avanzar nunca cuesta más que saltar
+        h = max((x for x in self.heads if x["cur"] == idx and x["last"] is not None or x["cur"] < idx <= x["cur"] + lejos),
+                key=lambda x: x["cur"], default=None)
+        if h is None:
+            h = self.abre() if not self.heads or len(self.heads) < self.CABEZAS and self.heads[-1]["cur"] >= 0 else self.heads[0]
+            if h["cur"] >= 0 or idx > lejos:
+                h["cap"].set(cv2.CAP_PROP_POS_FRAMES, idx)
+                h["cur"] = idx - 1
+        self.heads.remove(h)
+        self.heads.append(h)
+        if h["cur"] == idx and h["last"] is not None:
+            return h["last"]
+        desde = idx - (24 if h["cur"] >= 0 else 0)               # en vista previa también se guardan los de en medio
+        while h["cur"] < idx and h["cap"].grab():
+            h["cur"] += 1
+            # los que se saltan no se convierten a color, salvo al final del archivo: puede traer menos cuadros de los anunciados
+            if h["cur"] == idx or h["cur"] > self.n - 5 or self.previa and h["cur"] > desde:
+                ok, f = h["cap"].retrieve()
+                if ok:
+                    h["last"] = f
+                    if self.previa:
+                        self._en_disco(self.previa.guarda, h["cur"], f)
+        if h["last"] is None:
+            h["last"] = np.zeros((1080, 1920, 3), np.uint8)
+        return h["last"]
 
 # ----------------------------------------------------------------------------- cámara
 def quad(sw, sh, W, H, s=1.0, x=0.0, y=0.0, rz=0.0, rx=0.0, ry=0.0, fit="cover", box=None):
@@ -318,12 +539,11 @@ def zoom_blur(img, amt, n=7, cx=.5, cy=.5):
     if amt <= 0.003:
         return img
     H, W = img.shape[:2]
-    acc = np.zeros_like(img, np.float32)
-    for i in range(n):
+    def copia(i):
         s = 1 + amt * i / (n - 1)
         M = np.float32([[s, 0, (1 - s) * W * cx], [0, s, (1 - s) * H * cy]])
-        cv2.accumulate(cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101), acc)
-    return cv2.convertScaleAbs(acc, alpha=1.0 / n)
+        return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101) if i else img
+    return promedio(copia(i) for i in range(n))
 
 _barrel = {}
 def barrel(img, k):
@@ -344,16 +564,43 @@ def rot_blur(img, deg, n=8):
     if abs(deg) < .5:
         return img
     H, W = img.shape[:2]
-    acc = np.zeros_like(img, np.float32)
-    for j in range(n):
+    def copia(j):
         M = cv2.getRotationMatrix2D((W / 2, H / 2), deg * j / (n - 1), 1)
-        cv2.accumulate(cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT_101), acc)
-    return cv2.convertScaleAbs(acc, alpha=1.0 / n)
+        return cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT_101) if j else img
+    return promedio(copia(j) for j in range(n))
 
 def dir_blur(img, px, ang=0.0):
+    """Desenfoque en línea de px pixeles; ang en grados (0 = horizontal, 90 = vertical)."""
     px = int(px)
     if px < 2:
         return img
+    if not EXACTO:
+        a = ang % 180
+        if min(a, 180 - a) < .05:                             # horizontal o vertical: es un filtro de caja
+            return cv2.blur(img, (px, 1), borderType=cv2.BORDER_REFLECT_101)
+        if abs(a - 90) < .05:
+            return cv2.blur(img, (1, px), borderType=cv2.BORDER_REFLECT_101)
+        if px > 11 and min(img.shape[:2]) > px:                # inclinado: se sesga hasta que la línea queda recta, caja y de regreso
+            H, W = img.shape[:2]
+            t, p = math.radians(a), px // 2 + 3
+            c, sn = math.cos(t), math.sin(t)
+            t0 = math.radians(ang)                             # con largo par la línea no queda al centro
+            dx, dy = (0.0, 0.0) if px % 2 else (.5 * math.sin(t0) - .5, .5 * math.cos(t0) - .5)
+            P = cv2.copyMakeBorder(img, p, p, p, p, cv2.BORDER_REFLECT_101)
+            n, inv = max(1, int(round(px * max(abs(c), abs(sn))))), cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP
+            if abs(c) >= abs(sn):
+                T, w2 = sn / c, W + 2 * p
+                o = max(0.0, -T * w2)
+                S = cv2.warpAffine(P, np.float64([[1, 0, 0], [-T, 1, -o]]), (w2, H + 2 * p + int(abs(T) * w2) + 2), flags=inv)
+                S = cv2.blur(S, (n, 1))
+                dx -= 0 if n % 2 else -.5                      # la caja par tampoco queda al centro
+                return cv2.warpAffine(S, np.float64([[1, 0, p + dx], [T, 1, o + p + dy + T * (p + dx)]]), (W, H), flags=inv)
+            T, h2 = c / sn, H + 2 * p
+            o = max(0.0, -T * h2)
+            S = cv2.warpAffine(P, np.float64([[1, -T, -o], [0, 1, 0]]), (W + 2 * p + int(abs(T) * h2) + 2, h2), flags=inv)
+            S = cv2.blur(S, (1, n))
+            dy -= 0 if n % 2 else -.5
+            return cv2.warpAffine(S, np.float64([[1, T, o + p + dx + T * (p + dy)], [0, 1, p + dy]]), (W, H), flags=inv)
     k = np.zeros((px, px), np.float32)
     cv2.line(k, (0, px // 2), (px - 1, px // 2), 1.0, 1)
     M = cv2.getRotationMatrix2D((px / 2 - .5, px / 2 - .5), ang, 1)
@@ -369,12 +616,14 @@ def tilt_dof(img, strength, axis="y", focus=.5, width=.25):
     small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
     k = int(6 * strength) * 2 + 1
     bl = cv2.resize(cv2.GaussianBlur(small, (k, k), 0), (W, H), interpolation=cv2.INTER_LINEAR)
+    return mezcla(img, bl, _franja(W, H, axis, focus, width))
+
+@functools.lru_cache(4)
+def _franja(W, H, axis, focus, width):
     n = H if axis == "y" else W
     d = np.abs(np.linspace(0, 1, n) - focus)
-    m = np.clip((d - width / 2) / max(width, 1e-3), 0, 1).astype(np.float32)
-    m = m[:, None] if axis == "y" else m[None, :]
-    m = np.broadcast_to(m, (H, W))[..., None]
-    return (img * (1 - m) + bl * m).astype(np.uint8)
+    m = (np.clip((d - width / 2) / max(width, 1e-3), 0, 1) * 255 + .5).astype(np.uint8)
+    return cv2.resize(cv2.merge([m[:, None]] * 3) if axis == "y" else cv2.merge([m[None, :]] * 3), (W, H), interpolation=cv2.INTER_NEAREST)
 
 # ----------------------------------------------------------------------------- texto
 _font_cache, _text_cache = {}, {}
@@ -404,7 +653,8 @@ def text_rgba(text, px, weight="Medium", color="#ffffff", tracking=-0.02, shadow
     """Devuelve BGRA uint8 del texto con tracking (en em), sombra suave y/o brillo."""
     key = (text, px, weight, color, tracking, shadow, glow, glow_color)
     if key in _text_cache:
-        return _text_cache[key]
+        _text_cache[key] = res = _text_cache.pop(key)            # al final de la fila: es el usado más recientemente
+        return res
     f = font(weight, px)
     tr = tracking * px
     xs, x = [], 0.0
@@ -418,25 +668,30 @@ def text_rgba(text, px, weight="Medium", color="#ffffff", tracking=-0.02, shadow
     d = ImageDraw.Draw(im)
     for ch, cx in zip(text, xs):
         d.text((pad + cx, pad), ch, font=f, fill=255)
-    a = np.asarray(im, np.float32) / 255
-    col = np.array(hex2bgr(color), np.float32)
-    out = np.zeros(a.shape + (4,), np.float32)
+    # el color solo depende de la cobertura de la letra (va por tabla); el alfa suma letra, sombra y brillo
+    u = np.linspace(0, 1, 256, dtype=np.float32)[:, None]
+    fondo = np.array(hex2bgr(glow_color or color) if glow > 0 else (0, 0, 0), np.float32)
+    lut = np.clip(fondo * (1 - u) + np.array(hex2bgr(color), np.float32) * u, 0, 255).astype(np.uint8).reshape(256, 1, 3)
+    m = np.asarray(im)
+    a = m.astype(np.float32) / 255
+    al = np.zeros_like(a)
     if shadow > 0:
-        sh = np.asarray(im.filter(ImageFilter.GaussianBlur(shadow * px)), np.float32) / 255
-        out[..., 3] = np.clip(sh * 0.75, 0, 1)
+        al = np.asarray(im.filter(ImageFilter.GaussianBlur(shadow * px)), np.float32) * (.75 / 255)
     if glow > 0:
-        g = np.asarray(im.filter(ImageFilter.GaussianBlur(glow * px)), np.float32) / 255
-        gc = np.array(hex2bgr(glow_color or color), np.float32)
-        ga = np.clip(g * 1.4, 0, 1)
-        out[..., :3] = gc
-        out[..., 3] = np.maximum(out[..., 3], ga * 0.8)
-    out[..., :3] = out[..., :3] * (1 - a[..., None]) + col * a[..., None]
-    out[..., 3] = out[..., 3] * (1 - a) + a
-    res = np.clip(out, 0, 255)
-    res[..., 3] *= 255
-    res = res.astype(np.uint8)
-    _text_cache[key] = res
+        al = np.maximum(al, np.minimum(np.asarray(im.filter(ImageFilter.GaussianBlur(glow * px)), np.float32) * (1.4 / 255), 1) * 0.8)
+    al = ((al * (1 - a) + a) * 255).astype(np.uint8)
+    res = cv2.merge([*cv2.split(cv2.LUT(cv2.merge([m, m, m]), lut)), al])
+    _guarda(_text_cache, key, res, 160)
     return res
+
+def _guarda(cache, key, val, mb):
+    """Guarda una imagen en una caché y suelta las que llevan más tiempo sin usarse cuando entre todas pasan de mb megas."""
+    cache[key] = val
+    tot = sum(v.nbytes for v in cache.values())
+    for k in list(cache):
+        if tot <= mb * 1e6 or k == key:
+            break
+        tot -= cache.pop(k).nbytes
 
 def blit(dst, rgba, cx, cy, alpha=1.0, scale=1.0, anchor="c", add=False):
     """Pega BGRA sobre dst centrado en (cx, cy) (o anclado a la izquierda con anchor='l')."""
@@ -454,6 +709,13 @@ def blit(dst, rgba, cx, cy, alpha=1.0, scale=1.0, anchor="c", add=False):
     if x1 <= x0c or y1 <= y0c:
         return
     src = rgba[sy0:sy0 + (y1 - y0c), sx0:sx0 + (x1 - x0c)]
+    if alpha <= 1 and src.dtype == np.uint8 and dst.dtype == np.uint8 and dst.ndim == 3 and dst.shape[2] == 3:      # en enteros: 4 veces más rápido
+        a = src[..., 3]
+        a = cv2.convertScaleAbs(a, alpha=alpha) if alpha < 1 else a
+        a, roi = cv2.merge([a, a, a]), dst[y0c:y1, x0c:x1]
+        col = cv2.multiply(cv2.cvtColor(src, cv2.COLOR_BGRA2BGR), a, scale=1 / 255)
+        dst[y0c:y1, x0c:x1] = cv2.add(roi if add else cv2.multiply(roi, cv2.bitwise_not(a), scale=1 / 255), col)
+        return
     a = (src[..., 3:4].astype(np.float32) / 255) * alpha
     roi = dst[y0c:y1, x0c:x1].astype(np.float32)
     if add:
@@ -552,7 +814,7 @@ def tr_ink(f, q, seed):
         n = (n - n.min()) / (n.max() - n.min())
         _ink[seed] = n
     m = np.clip((_ink[seed] - q * 1.15 + .08) / .06, 0, 1)
-    return (f * m[..., None]).astype(np.uint8)
+    return cv2.multiply(f, cv2.merge([cv2.convertScaleAbs(m, alpha=255)] * 3), scale=1 / 255)
 
 def tr_blurfade(A, B, i, n, p):
     """Disolvencia con desenfoque: A se emborrona (20->60 px) mientras B entra; queda un fantasma de A al 30 %."""
@@ -915,22 +1177,29 @@ def gfx_draw(frame, g, lf, W, H, seed=0, R=None):
         frame[:] = np.clip(frame + band[:, :, None] * col[None, None] * al * g.get("alpha", .6), 0, 255).astype(np.uint8)
 
 # ----------------------------------------------------------------------------- acabado
+@functools.lru_cache(2)
+def _grano(W, H):
+    """Ocho placas de grano, iguales para todos los acabados del mismo tamaño (se calculan y se guardan una sola vez)."""
+    rng, out = np.random.default_rng(3), []
+    for _ in range(8):
+        n = rng.normal(128, 40, (H // 2, W // 2)).clip(0, 255).astype(np.uint8)
+        n = cv2.resize(n, (W, H), interpolation=cv2.INTER_LINEAR)
+        out.append(cv2.merge([n, n, n]))
+    return out
+
+@functools.lru_cache(4)
+def _vineta(W, H, v):
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    d = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) / 1.414
+    m = 1 - v * np.clip((d - .35) / .65, 0, 1) ** 1.6
+    return cv2.merge([(m * 255).astype(np.uint8)] * 3)
+
 class Finish:
     def __init__(self, W, H, spec):
         self.W, self.H, self.s = W, H, spec
-        rng = np.random.default_rng(3)
-        self.grain = []
-        ga = spec.get("grain", .035)
-        if ga > 0:
-            for _ in range(8):
-                n = rng.normal(128, 40, (H // 2, W // 2)).clip(0, 255).astype(np.uint8)
-                n = cv2.resize(n, (W, H), interpolation=cv2.INTER_LINEAR)
-                self.grain.append(cv2.merge([n, n, n]))
+        self.grain = _grano(W, H) if spec.get("grain", .035) > 0 else []
         v = spec.get("vignette", .5)
-        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-        d = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) / 1.414
-        m = 1 - v * np.clip((d - .35) / .65, 0, 1) ** 1.6
-        self.vig = cv2.merge([(m * 255).astype(np.uint8)] * 3) if v > 0 else None
+        self.vig = _vineta(W, H, v) if v > 0 else None
         self.scan = None
         if spec.get("scanlines", 0) > 0:
             s = np.ones((H, W), np.float32)
@@ -943,18 +1212,21 @@ class Finish:
         if bl > 0:
             small = cv2.resize(f, (self.W // 4, self.H // 4), interpolation=cv2.INTER_AREA)
             small = cv2.subtract(small, (150, 150, 150, 0))
-            small = cv2.GaussianBlur(small, (0, 0), 9)
-            f = cv2.addWeighted(f, 1, cv2.resize(small, (self.W, self.H)), bl * 2.2, 0)
-        if s.get("soft", .5) > 0:
-            f = cv2.addWeighted(f, .65, cv2.GaussianBlur(f, (0, 0), s.get("soft", .5) * 2), .35, 0)
+            if small.any():                      # sin altas luces no hay nada que sumar
+                small = cv2.GaussianBlur(small, (0, 0), 9)
+                f = cv2.addWeighted(f, 1, cv2.resize(small, (self.W, self.H)), bl * 2.2, 0)
+        sf = s.get("soft", .5) * 2
+        if sf > 0:
+            f = cv2.addWeighted(f, .65, cv2.GaussianBlur(f, (5, 5) if .6 < sf <= 1.05 else (0, 0), sf), .35, 0)     # a 1 px, las colas del 7x7 no suman ni un nivel
         ca = s.get("ca", .0022)      # aberración radial: rojo hacia fuera, azul hacia dentro (2-4 px en bordes)
         if ca:
-            b, g_, r = cv2.split(f)
             W, H = self.W, self.H
             Mr = np.float32([[1 + ca, 0, -ca * W / 2], [0, 1 + ca, -ca * H / 2]])
             Mb = np.float32([[1 - ca, 0, ca * W / 2], [0, 1 - ca, ca * H / 2]])
-            f = cv2.merge([cv2.warpAffine(b, Mb, (W, H), borderMode=cv2.BORDER_REFLECT_101), g_,
-                           cv2.warpAffine(r, Mr, (W, H), borderMode=cv2.BORDER_REFLECT_101)])
+            rojo = cv2.warpAffine(f, Mr, (W, H), borderMode=cv2.BORDER_REFLECT_101)      # a tres canales es más rápido que a uno
+            out = cv2.warpAffine(f, Mb, (W, H), borderMode=cv2.BORDER_REFLECT_101)
+            cv2.mixChannels([f, rojo], [out], [1, 1, 5, 2])
+            f = out
         ct = s.get("contrast", 1.0)   # contraste alrededor del gris medio (HyperFrames midió que faltaba ~20-30 %)
         if ct != 1.0:
             f = cv2.convertScaleAbs(f, alpha=ct, beta=-(ct - 1) * s.get("pivot", 90))
@@ -963,11 +1235,11 @@ class Finish:
             hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
             hsv[..., 1] = cv2.convertScaleAbs(hsv[..., 1], alpha=sat)
             f = cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
-        cap = s.get("cap", .84)       # altas luces topadas: solo subtítulo y destellos llegan a blanco
-        if cap < 1:
-            f = cv2.convertScaleAbs(f, alpha=cap)
+        cap = min(s.get("cap", .84), 1)       # altas luces topadas: solo subtítulo y destellos llegan a blanco
         if self.vig is not None:
-            f = cv2.multiply(f, self.vig, scale=1 / 255)
+            f = cv2.multiply(f, self.vig, scale=cap / 255)
+        elif cap < 1:
+            f = cv2.convertScaleAbs(f, alpha=cap)
         if self.scan is not None:
             f = cv2.multiply(f, self.scan, scale=1 / 255)
         if self.grain:
@@ -976,15 +1248,18 @@ class Finish:
         return f
 
 # ----------------------------------------------------------------------------- render
+ESCALA = 1.0        # vista previa: main() la cambia con --escala; vale también para los EDL anidados
 class Render:
     def __init__(self, edl, base):
         load_plugins()
-        self.e = edl
         if "formato" in edl and not ("w" in edl and "h" in edl):     # "formato": "16:9" | "9:16" | "1:1" | "4:5"
             edl["w"], edl["h"] = FORMATOS[edl["formato"]]
+        if ESCALA != 1:                          # mismo encuadre con menos pixeles: todo se mide en fracción del cuadro
+            edl = dict(edl, **{k: max(2, int(round(edl.get(k, v) * ESCALA / 2)) * 2) for k, v in (("w", 1920), ("h", 1080))})
+        self.e = edl
         self.W, self.H, self.fps = edl.get("w", 1920), edl.get("h", 1080), edl.get("fps", 24)
         self.base = base
-        self.src = {}
+        self.src, self._nsrc, self._pesa = {}, 0, {}
         self.shots = edl["shots"]
         st = 0
         for s in self.shots:
@@ -1005,13 +1280,25 @@ class Render:
         path = media(path)
         if path not in self.src:
             p = path if os.path.isabs(path) else os.path.join(self.base, path)
-            self.src[path] = Source(p, self.fps)
-            vid = [k for k, v in self.src.items() if not v.is_img and k != path]
-            for k in vid[:-23]:                  # cada video abierto cuesta memoria: se quedan los 24 usados más recientemente
-                self.src.pop(k).cap.release()
+            self.src[path] = Source(p, self.fps, previa=not EXACTO and min(self.W, self.H) <= 540 and max(self.W, self.H) < 1000)
         else:
-            self.src[path] = self.src.pop(path)
-        return self.src[path]
+            self.src[path] = self.src.pop(path)              # al final: es la usada más recientemente
+        s = self.src[path]
+        if len(self.src) != self._nsrc or s.pesa() != self._pesa.get(path):
+            self._aligera(path)
+        return s
+
+    def _aligera(self, path):
+        """Cada video abierto cuesta unos 30 MB en 1080p, y cada foto hasta 20: al pasar del tope se sueltan los más viejos."""
+        for img, tope in ((False, MEM_VIDEO), (True, MEM_FOTO)):
+            L = [k for k, v in self.src.items() if v.is_img == img]
+            tot = sum(self.src[k].pesa() for k in L)
+            for k in L:
+                if tot <= tope or k == path:
+                    break
+                tot -= self.src[k].pesa()
+                self.src.pop(k).cierra()
+        self._nsrc, self._pesa = len(self.src), {k: v.pesa() for k, v in self.src.items()}
 
     def plate(self, spec, i, dur, extra_s=1.0, W=None, H=None, box=None):
         """Dibuja una fuente con su cámara. spec: src, in, speed, cam{s,x,y,rz,rx,ry,ease}, fit, flip."""
@@ -1236,8 +1523,7 @@ class Render:
             shd = cv2.warpAffine(shd, Ms, (W, H))
             dark = cv2.merge([255 - cv2.convertScaleAbs(shd, alpha=c.get("shadow", .5) * ein)] * 3)
             f[:] = cv2.multiply(f, dark, scale=1 / 255)
-        a = cv2.merge([mask] * 3).astype(np.float32) / 255 * ein
-        f[:] = (f * (1 - a) + img * a).astype(np.uint8)
+        f[:] = mezcla(f, img, cv2.convertScaleAbs(mask, alpha=ein))
         if c.get("border", 1):
             cv2.polylines(f, [q.astype(np.int32)], True, hex2bgr(c.get("border_color", "#cfd6d8")), c.get("border", 1), cv2.LINE_AA)
 
@@ -1468,15 +1754,32 @@ class Render:
             f = cv2.bitwise_not(f)                                             # negativo puro 255 - x
         return f
 
+def hoja(R, cuadros, ancho=None):
+    """Hoja de contacto: un cuadro por celda con su número y su segundo. En vertical caben más columnas."""
+    alto = fmt(R.W, R.H) == "v"
+    w = ancho or (240 if alto else 480)
+    h, cols, celdas = int(w * R.H / R.W), 10 if alto else 6, []
+    for g in cuadros:
+        t = cv2.resize(R.frame(g), (w, h), interpolation=cv2.INTER_AREA)
+        for col, gr in (((0, 0, 0), 4), ((0, 255, 255), 1)):
+            cv2.putText(t, f"{g}  {g / R.fps:.1f}s", (6, 20), cv2.FONT_HERSHEY_SIMPLEX, .5, col, gr, cv2.LINE_AA)
+        celdas.append(t)
+    cols = min(cols, max(len(celdas), 1))
+    celdas += [np.zeros_like(celdas[0])] * (-len(celdas) % cols)
+    return np.concatenate([np.concatenate(celdas[r:r + cols], 1) for r in range(0, len(celdas), cols)], 0)
+
 def main():
+    global ESCALA
     ap = argparse.ArgumentParser()
     ap.add_argument("edl")
     ap.add_argument("out", nargs="?")
-    ap.add_argument("--still", nargs=2, metavar=("CUADRO", "PNG"))
-    ap.add_argument("--sheet")
-    ap.add_argument("--every", type=int, default=6)
-    ap.add_argument("--range")
+    ap.add_argument("--still", nargs=2, metavar=("CUADRO", "PNG"), action="append", help="un cuadro; se puede repetir")
+    ap.add_argument("--sheet", metavar="JPG", help="hoja de contacto")
+    ap.add_argument("--every", type=int, default=6, help="un cuadro de cada N en --sheet")
+    ap.add_argument("--range", help="solo del cuadro A al B: A:B")
+    ap.add_argument("--escala", type=float, default=1.0, help="vista previa: 0.4 dibuja todo al 40 %% del tamaño, con el mismo encuadre")
     ap.add_argument("--crf", default="16")
+    ap.add_argument("--preset", help="preset de x264 (medium; veryfast con --escala)")
     a = ap.parse_args()
     edl = json.load(open(a.edl, encoding="utf-8"))
     base = os.path.dirname(os.path.abspath(a.edl))
@@ -1487,35 +1790,37 @@ def main():
     if not (a.still or a.sheet) and not shutil.which("ffmpeg"):
         raise SystemExit("Falta ffmpeg en el PATH (lo uso para escribir el MP4). Instálalo desde https://ffmpeg.org/download.html "
                          "o con tu gestor de paquetes y vuelve a correr esto. Con --still o --sheet no hace falta.")
+    if not (a.still or a.sheet or a.out):
+        raise SystemExit("Dime qué hago: salida.mp4, --still CUADRO imagen.png o --sheet hoja.jpg.")
+    ESCALA = min(max(a.escala, .1), 1.0)
     R = Render(edl, base)
     if a.still:
-        cv2.imwrite(a.still[1], R.frame(int(a.still[0])))
+        for g, png in a.still:
+            cv2.imwrite(png, R.frame(int(g)))
         return
     g0, g1 = 0, R.total
     if a.range:
         x, y = a.range.split(":")
-        g0, g1 = int(x), int(y)
+        g0, g1 = int(x), min(int(y), R.total)
     if a.sheet:
-        tiles = []
-        for g in range(g0, g1, a.every):
-            t = cv2.resize(R.frame(g), (480, int(480 * R.H / R.W)), interpolation=cv2.INTER_AREA)
-            cv2.putText(t, str(g), (6, 22), cv2.FONT_HERSHEY_SIMPLEX, .6, (0, 255, 255), 2)
-            tiles.append(t)
-        cols = 6
-        while len(tiles) % cols:
-            tiles.append(np.zeros_like(tiles[0]))
-        rows = [np.concatenate(tiles[r:r + cols], 1) for r in range(0, len(tiles), cols)]
-        cv2.imwrite(a.sheet, np.concatenate(rows, 0), [cv2.IMWRITE_JPEG_QUALITY, 82])
+        cv2.imwrite(a.sheet, hoja(R, range(g0, g1, a.every)), [cv2.IMWRITE_JPEG_QUALITY, 82])
         return
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{R.W}x{R.H}", "-r", str(R.fps),
-           "-i", "-", "-sws_flags", "accurate_rnd+full_chroma_int", "-c:v", "libx264", "-preset", "medium", "-crf", a.crf, "-pix_fmt", "yuv420p", "-movflags", "+faststart", a.out]
+           "-i", "-", "-sws_flags", "accurate_rnd+full_chroma_int", "-c:v", "libx264", "-preset", a.preset or ("medium" if ESCALA == 1 else "veryfast"),
+           "-crf", a.crf, "-pix_fmt", "yuv420p", "-movflags", "+faststart", a.out]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    try:
+        import fcntl
+        fcntl.fcntl(pr.stdin, 1031, 1 << 20)        # F_SETPIPE_SZ (Linux): tubo de 1 MB, 16 veces menos idas y vueltas con ffmpeg
+    except Exception:
+        pass
     for g in range(g0, g1):
-        pr.stdin.write(R.frame(g).tobytes())
+        pr.stdin.write(memoryview(np.ascontiguousarray(R.frame(g))).cast("B"))
         if g % 48 == 0:
             print(f"cuadro {g}/{g1}", flush=True)
     pr.stdin.close()
-    pr.wait()
+    if pr.wait():
+        raise SystemExit("ffmpeg terminó con error: revisa el mensaje de arriba.")
     print("listo:", a.out)
 
 if __name__ == "__main__":

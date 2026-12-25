@@ -7,7 +7,7 @@ Registros:
                            (algoritmo que llena una zona sin tapar la cara), con orden de capas.
   GFX    tc_palabras       texto serif (Instrument Serif) que se arma palabra por palabra en posiciones FIJAS
                            ("columnas" a ambos lados de la cara o "parrafo" con espacio ancho entre palabras).
-  SHOTS  tc_muro           fondo carmesí con cuerpo (yeso, vetas, orillas quemadas) para láminas y carteles
+  SHOTS  tc_muro           fondo carmesí de terciopelo gastado para láminas y carteles
   POST   tc_piso           la toma se hunde en sombra hacia un lado: deja sitio para tarjetas y texto
   GFX    tc_subtitulo      subtítulo pequeño sans negro de 1–2 líneas junto a la cabeza, cambia por frase.
 
@@ -168,6 +168,12 @@ def alinea(R, src, W, H, ojos=(0.49, 0.288), alto_cara=0.155, enderezar=0.0, nit
         im = cv2.addWeighted(im, 1 + nitidez, cv2.GaussianBlur(im, (0, 0), 2.0), -nitidez, 0)
     c = cara(R, src)
     ih, iw = im.shape[:2]
+    if isinstance(src, dict) and src.get("tapa"):        # "tapa": [u, v, ru, rv] desenfoca una marca que venía en la toma
+        u, v, ru, rv = src["tapa"]
+        mt = np.zeros((ih, iw), np.uint8)
+        cv2.ellipse(mt, (int(u * iw), int(v * ih)), (int(ru * iw), int(rv * ih)), 0, 0, 360, 255, -1)
+        mt = cv2.GaussianBlur(mt, (0, 0), ih * .02).astype(np.float32)[..., None] / 255
+        im = (im * (1 - mt) + cv2.GaussianBlur(im, (0, 0), ih * .035) * mt).astype(np.uint8)
     if c:
         s = alto_cara * _caja916(W, H)[1] / max(c["alto"], 1)
         ang = c["giro"] * enderezar
@@ -186,7 +192,7 @@ def tc_rafaga_caras(R, s, i, k):
     """Plano: {"scene":"tc_rafaga_caras", "dur":38, "imgs":[...], "durs":[3,2,...] (o "cada":2),
        "ojos":[0.49,0.288], "alto_cara":0.155, "enderezar":0, "fantasma":[2,7,12,...] (cuadros locales),
        "fondo":{"giro":14,"zoom":0.10}, "fondo_inicial":{"src":"cabeza.mp4","in":1.2}, "grano":0.05, "nitidez":0.6,
-       "borde_suave":0.004, "look_img": null, "looks":[null,"bw",...] (look por imagen), "ventana":{"ancho":0.82,"arriba":0.16,"abajo":0.48}}"""
+       "borde_suave":0.004, "look_img": null, "looks":[null,"bw",...] (look por imagen; cada imagen {"src","t","tapa":[u,v,ru,rv]} puede desenfocar una marca), "ventana":{"ancho":0.82,"arriba":0.16,"abajo":0.48}}"""
     W, H = R.W, R.H
     imgs = s["imgs"]
     durs = s.get("durs") or [s.get("cada", 2)] * len(imgs)
@@ -455,22 +461,25 @@ def tc_subtitulo(frame, g, lf, W, H, seed, R):
 # ----------------------------------------------------------------------------- fondo de muro y piso de sombra
 _MURO = {}
 def tc_muro(R, s, i, k):
-    """Fondo liso con cuerpo: carmesí (o el color que pidas) con mancha de yeso, vetas y orillas quemadas; respira apenas.
-    {"scene":"tc_muro","dur":80,"color":"#7c1220","orilla":"#25030a"}"""
+    """Fondo de un solo color con cuerpo, como terciopelo gastado: oscuro parejo, parches raídos más claros, vetas verticales y
+    pelusa fina solo donde está gastado. Se acerca apenas para no quedarse quieto.
+    {"scene":"tc_muro","dur":80,"color":"#a02a36","orilla":"#430409"}  color = lo gastado · orilla = lo profundo"""
     W, H = R.W, R.H
-    key = (W, H, s.get("color", "#7c1220"), s.get("orilla", "#25030a"))
+    key = (W, H, s.get("color", "#a02a36"), s.get("orilla", "#430409"))
     if key not in _MURO:
         rng = np.random.default_rng(PE.hash_estable("muro") & 0xffff)
         u = min(W, H)
-        def capa(paso, ax=1.0):
-            n = rng.normal(0, 1, (max(int(H / paso), 2) + 1, max(int(W / (paso * ax)), 2) + 1)).astype(np.float32)
-            return cv2.resize(n, (W // 2, H // 2), interpolation=cv2.INTER_CUBIC)
-        n = capa(u * .30) * .50 + capa(u * .09) * .30 + capa(u * .022) * .26 + capa(u * .006) * .22 + capa(u * .012, .18) * .16 + capa(u * .004, 9) * .12
-        yy, xx = np.mgrid[0:H // 2, 0:W // 2].astype(np.float32)
-        d = np.sqrt(((xx / (W / 2) - .5) * 1.7) ** 2 + ((yy / (H / 2) - .46) * 1.55) ** 2)
-        t = np.clip(.80 - .62 * d + n * .115, 0, 1.25)[..., None]
+        def capa(px, py=None, inter=cv2.INTER_CUBIC):
+            py = py or px
+            n = rng.normal(0, 1, (max(int(H / py), 2) + 2, max(int(W / px), 2) + 2)).astype(np.float32)
+            return cv2.resize(n, (W, H), interpolation=inter)
+        parche = sum(capa(u * q, u * q * .85) * a_ for q, a_ in ((.38, .66), (.17, .44), (.07, .28), (.034, .22), (.016, .22), (.008, .22)))
+        parche += capa(u * .007, u * .06) * .12
+        t = np.clip(.34 + .235 * parche, 0.02, 1.1) ** 1.35
+        pelusa = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), .85) * 2.9      # hilo de 2 px
+        t = np.clip(t + pelusa * (.075 + .20 * t), 0, 1.35)[..., None]
         a, b = np.float32(PE.hex2bgr(key[3])), np.float32(PE.hex2bgr(key[2]))
-        _MURO[key] = cv2.resize(np.clip(a + (b - a) * t, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_CUBIC)
+        _MURO[key] = np.clip(a + (b - a) * t, 0, 255).astype(np.uint8)
     z = 1.02 + .02 * i / max(s["dur"], 1)
     return cv2.warpAffine(_MURO[key], np.float32([[z, 0, W * (1 - z) / 2], [0, z, H * (1 - z) / 2]]), (W, H), borderMode=cv2.BORDER_REFLECT_101)
 

@@ -16,7 +16,7 @@ Estilo medido cuadro por cuadro en un reel de referencia (Instagram DfTSYM_NBV7:
 Haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice.
-2. **Trae el material del ejemplo**: `python3 scripts/kit/material.py scripts/examples/tarjetas_cabeza`. Son 30 cortes de Mixkit con licencia «Free»; se pueden usar dentro de un video pero no redistribuir sueltos, por eso no vienen en el paquete. Tarda unos 10 minutos.
+2. **Trae el material del ejemplo**: `python3 scripts/kit/material.py scripts/examples/tarjetas_cabeza`. Son 32 cortes de Mixkit con licencia «Free»; se pueden usar dentro de un video pero no redistribuir sueltos, por eso no vienen en el paquete. Tarda unos 10 minutos.
 3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/tarjetas_cabeza`. Debe terminar en «Todo listo».
 4. **Con tu propio contenido**: copia `build_edl.py` y cambia clips, segundos de entrada y textos. No cambies los rectángulos de la pila ni los tamaños de letra: son las medidas del reel.
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12`. El MP4 completo va al final.
@@ -27,7 +27,8 @@ Haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni en
 | Un rostro del gancho sale descentrado | MediaPipe no encontró cara en ese segundo | Cambia `t`, o escribe ojos y alto a mano en `_cache_caras.json` |
 | La cara de una tarjeta queda cortada | El recorte mira al centro de la toma | Mueve `rec = (u, v, zoom)` hacia la cara |
 | Se ve como collage de fotos | Pusiste imágenes fijas o de estilos distintos | Usa clips con `"vivo": true` y el mismo `look` (`OFICIO` o `BN`) para todos |
-| El texto no se lee junto a la cabeza | Cayó sobre el cable, la ventana o el pelo | Muévelo a la pared lisa: `junto(..., x=, y=)` |
+| El texto no se lee junto a la cabeza | Cayó sobre el pelo, la ventana o la orilla oscura | Muévelo a la pared clara: `junto(..., x=, y=)`. Es negro y chico: necesita pared lisa detrás |
+| El carmesí se ve plano o digital | Le pusiste un color parejo | Usa `tc_muro`: trae pelusa, manchas de desgaste y sombra; no lo cambies por un color liso |
 
 ## Qué hay en la skill
 
@@ -68,7 +69,7 @@ Las caras ya detectadas se guardan en `_cache_caras.json` junto al EDL, así que
 
 ### Gancho: rostros con la cara en el mismo sitio
 1. **Duraciones** `3,2,3,2,3,2,3,2,2,3,2,3,2,1,5` cuadros: 15 imágenes en 38 cuadros. La última se queda 5; elige para ella la más fuerte.
-2. **Cara**: punto medio de los ojos en (0.50, 0.285) y alto frente→barbilla igual al de la persona que habla (0.205 H en vertical): así la ráfaga «sale» de su cara. `enderezar` 0.35 corrige a medias la inclinación.
+2. **Cara**: punto medio de los ojos en (0.50, 0.285) y alto frente→barbilla parecido al de la persona que habla (0.19 H en vertical): así la ráfaga «sale» de su cara. `enderezar` 0.35 corrige a medias la inclinación.
 3. **Alterna** claro y oscuro, color y blanco y negro. Todas del mismo tono = los cortes no se ven.
 4. **Texto**: serif condensada blanca, cuerpo 0.064 H, dos columnas a los lados del pecho. Las palabras entran en seco y no se mueven aunque cambie la imagen.
 
@@ -78,23 +79,25 @@ Las caras ya detectadas se guardan en `_cache_caras.json` junto al EDL, así que
 
 ### Sobre fondo
 7. **Una toma, muchas ventanas**: seis recortes del mismo clip con `sincro`: todos corren al mismo tiempo, como si vieras un cuarto por seis huecos.
-8. **Zigzag**: tres imágenes de 0.455 W alternando lado; cada texto se arma palabra por palabra **al lado** de su imagen, cuerpo 0.040 H, dos o tres palabras por renglón.
+8. **Zigzag**: tres imágenes de 0.455 W alternando lado; cada texto se arma palabra por palabra **al lado** de su imagen, cuerpo 0.046 H con interlínea 0.049 H (medido en el reel), dos o tres palabras por renglón.
 9. **Una sola palabra gigante en todo el video**, dentro del cartel, y se releva en seco cada 13–14 cuadros.
 
 ### Persona
-10. En vertical, una toma apaisada se achica (`z` 0.80–0.92), se sube y el piso se hunde en sombra con `tc_piso`: aparece aire sin barras ni desenfoque. Al cierre vuelve a cuadro completo: más cerca, sin nada encima.
-11. **Un solo revelado** para todo: `OFICIO` (cálido, negro limpio) y `BN`. Es lo que hace que 30 clips de rodajes distintos parezcan de la misma mano.
+10. **Persona real, en su sala, con luz de día.** Pared clara y lisa detrás, ropa neutra, y que gesticule. Encuadre fijo: sin acercamientos ni sacudidas; lo que se mueve son sus manos y las tarjetas. En la toma escogida deja libre un tercio de pared: ahí va el texto.
+11. **Texto junto a la cabeza**: sans, **negro**, 0.0235 H, una o dos líneas centradas. Chico a propósito: es subtítulo, no cartel.
+12. **Contraste de luz entre bloques**: sala clara → negro → sala clara → carmesí. Ese ir y venir es el ritmo cuando ya no hay ráfaga.
+13. **Un solo revelado** para las tarjetas: `OFICIO` (cálido, negro limpio) y `BN`; la persona lleva el suyo, más natural. Es lo que hace que 29 clips de rodajes distintos parezcan de la misma mano.
 
 ## Técnicas → EDL
 
 | Técnica | Cómo se pide |
 |---|---|
-| Ráfaga de rostros | plano `{"scene": "tc_rafaga_caras", "dur": 38, "imgs": [{"src": "src/clip.mp4", "t": 0.5}, …], "durs": […], "ojos": [0.5, 0.285], "alto_cara": 0.205, "enderezar": 0.35, "looks": […], "ventana": {…}}` (`imgs` acepta también fotos) |
+| Ráfaga de rostros | plano `{"scene": "tc_rafaga_caras", "dur": 38, "imgs": [{"src": "src/clip.mp4", "t": 0.5}, …], "durs": […], "ojos": [0.5, 0.285], "alto_cara": 0.19, "enderezar": 0.35, "looks": […], "ventana": {…}}` (`imgs` acepta también fotos) |
 | **Tarjeta viva** | GFX `tc_tarjetas`, cada tarjeta `{"src", "vivo": true, "f", "x", "y", "w", "h", "in", "recorte": [u, v, zoom], "look", "empuje": 0.035, "luz"}` |
 | **Ventanas de una toma** | las mismas tarjetas con el mismo `src` e `in` y `"sincro": true` |
 | Tarjetas repartidas solas | `{"type": "tc_tarjetas", "auto": {"srcs": […], "n": 16, "cada": 2, "zona": [0, 0.5, 1, 1], "evitar": [x0, y0, x1, y1]}}` (con fotos) |
-| **Fondo con cuerpo** | plano `{"scene": "tc_muro", "dur": 86, "color": "#7c1220", "orilla": "#25030a"}` |
-| **Piso de sombra** | POST `{"type": "tc_piso", "pre": true, "y0": 0.53, "y1": 0.785}`; `lado`: `abajo`, `arriba`, `izq`, `der` |
+| **Fondo con cuerpo** | plano `{"scene": "tc_muro", "dur": 86}` (terciopelo carmesí gastado; cambia con `color` y `orilla`) |
+| Sombra hacia un lado (si tu fondo no es liso) | POST `{"type": "tc_piso", "pre": true, "y0": 0.53, "y1": 0.785}`; `lado`: `abajo`, `arriba`, `izq`, `der` |
 | Texto a dos columnas | GFX global `{"type": "tc_palabras", "modo": "columnas", "over_finish": true, "palabras": [{"w", "f", "col", "lin"}]}` |
 | Párrafo | `{"type": "tc_palabras", "modo": "parrafo", "lineas": [[["el", 3], ["pan", 6]], …], "x", "y0", "size", "paso", "cursiva"}` |
 | **Palabra gigante** | `{"type": "tc_palabras", "modo": "cartel", "palabras": [["CIEN", 9, 22], …], "ancho": 0.62, "alto_max": 0.085, "y0"}` |
@@ -102,7 +105,7 @@ Las caras ya detectadas se guardan en `_cache_caras.json` junto al EDL, así que
 
 ## Receta para un video nuevo
 
-1. Graba o busca **a una persona sentada que gesticula**, con pared oscura o lisa a un lado. Diez segundos de dos tomas del mismo rodaje bastan para 20 s.
+1. Graba o busca **a una persona sentada que gesticula**, con pared clara y lisa detrás y luz de ventana. Diez segundos de dos tomas del mismo rodaje bastan para 20 s.
 2. Escribe 8–9 frases cortas que se lean como un solo párrafo. Decide cuál es la palabra gigante.
 3. Junta 14 rostros concentrados en lo suyo (no sonriendo a cámara) y 14 tomas de manos trabajando.
 4. Anota de cada clip el segundo bueno y a qué punto mira. Pasa todos por el mismo `look`.
@@ -110,6 +113,7 @@ Las caras ya detectadas se guardan en `_cache_caras.json` junto al EDL, así que
 
 ## Errores comunes
 
+- Persona sobre fondo negro, con luces de colores o en estudio: el reel funciona porque parece la sala de alguien.
 - Tarjetas con marco blanco, sombra o rebote: el reel las pone en seco.
 - Texto grande en cada escena: aquí el texto mide 2.5–4 % del alto, salvo una vez.
 - Ráfaga pareja de principio a fin: después de los primeros 5 s manda una idea cada 2–3 s.
@@ -123,7 +127,7 @@ Las caras ya detectadas se guardan en `_cache_caras.json` junto al EDL, así que
 Arriba, seis momentos en 16:9; abajo, los mismos en 9:16. Mismos cortes y tiempos; composición propia en cada uno.
 
 - **Vertical**: la pila ocupa la mitad baja y la cara la alta; zigzag en tres filas; cartel de 0.70 W.
-- **Horizontal**: la persona a cuadro completo; la pila se reparte a lo ancho sin tocar la cara; las dos tarjetas lentas van a la derecha; el zigzag se vuelve tres columnas a distinta altura con el texto abajo, arriba, abajo.
+- **Horizontal**: la persona a cuadro completo con pared libre a su derecha para el texto; la pila se reparte a lo ancho sin tocar la cara; las dos tarjetas lentas van a la derecha; el zigzag se vuelve tres columnas a distinta altura con el texto abajo, arriba, abajo.
 - Los tamaños de letra se miden sobre una caja 9:16 de alto 1.44 × lado corto; con `"base": "cuadro"` los rectángulos de las tarjetas son fracción del cuadro real.
 - En vertical deja el texto entre `y` 0.13 y 0.76.
 
@@ -133,7 +137,7 @@ El reel dura 88 s y la ráfaga es solo su arranque. Para una pieza larga, repite
 
 ## Qué cambió en esta versión
 
-Antes el ejemplo usaba película de los años 20 y retratos pintados. Ahora son 30 tomas filmadas modernas. Son nuevos las tarjetas `vivo` y `sincro`, los rostros sacados de video, `tc_muro`, `tc_piso` y el modo `cartel`. Lo que ya existía conserva sus valores por omisión.
+Antes el ejemplo usaba película de los años 20 y retratos pintados. Ahora es una persona filmada en su sala y 29 tomas modernas de gente aprendiendo un oficio. Son nuevos las tarjetas `vivo` y `sincro`, los rostros sacados de video, el terciopelo `tc_muro`, `tc_piso` y el modo `cartel`; el texto junto a la cabeza y el del zigzag van a la medida del reel. Lo que ya existía conserva sus valores por omisión.
 
 ## Piezas que embonan
 

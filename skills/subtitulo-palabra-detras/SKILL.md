@@ -1,193 +1,166 @@
 ---
 name: subtitulo-palabra-detras
-description: "Úsala para poner por código un subtítulo de UNA palabra en mayúsculas al centro que cambia con cada palabra de la voz (palabras.json de faster-whisper) y parece ir detrás del sujeto: fusión diferencia medida o máscara real de la persona con MediaPipe, en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala para poner por código un subtítulo de UNA palabra en mayúsculas al centro que cambia con cada palabra de la voz (palabras.json de faster-whisper) y queda detrás de la persona filmada: fusión por diferencia medida en el reel más recorte real con MediaPipe, luz de penumbra que separa cuerpo y fondo, parpadeo entre dos tomas y final en que se apaga la luz, en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Subtítulo «palabra detrás»
 
-Efecto de texto medido cuadro a cuadro en un reel de referencia (29 s, 1916×1078, 30 fps, gimnasio en penumbra) y
-reconstruido con paridad: mismos cuadros de entrada y salida, misma geometría, mismo look en la banda del texto. Solo visual.
+Una sola palabra, grande y gris metálica, al centro. Cambia en seco con la voz y la persona se le atraviesa: el brazo, la cuerda o la barra
+pasan por delante de las letras. Estilo medido cuadro por cuadro en un reel de referencia (29 s, gimnasio en penumbra) y llevado a una pieza
+propia de 20 s, «Aquí no te haces fuerte»: un hombre entrena solo de noche, en 17 tomas del mismo rodaje.
 
-**La idea**: una sola palabra grande, gris claro metálico, en el centro; cambia en seco con cada palabra hablada. Sobre el
-fondo oscuro se lee clara; donde pasa por encima del sujeto iluminado se oscurece y se tiñe, y el ojo lee «la persona va
-delante». **En el original no hay recorte de persona**: es el modo de fusión **Diferencia al 83.5 %**. La skill hace eso
-(fiel) y además el «detrás» de verdad con máscara MediaPipe (Versión AI Lab School).
+| Medido en el video completo | Reel | Ejemplo 16:9 | Ejemplo 9:16 |
+|---|---|---|---|
+| Cambios de plano por segundo | 0.82 | 1.25 | 1.10 |
+| Cuadros casi quietos | 23 % | 11 % | 15 % |
+| Luz media (0–255) | 23 | 26 | 27 |
+| Contraste | 34 | 38 | 38 |
+| Saturación | 135 | 125 | 124 |
 
-**v2 (dic 2026) — el texto igual al original.** Se volvió a medir la letra cuadro a cuadro y a 3×: ahora usa la grotesca
-tipo Helvetica Black del reel (**Overused Grotesk wght 900**, OFL), su degradado real (banda clara arriba, filo brillante
-abajo), el bisel oscuro de 2–3 px abajo y a la derecha, el borde blando, una textura lisa con pocas marcas y la regla de
-los acentos (la palabra con tilde baja 14 px). `"estilo": "original"` ya da la v2; la v1 sigue en `"estilo": "original_v1"`.
+Solo visual: no trae voz ni audio. Las mediciones completas están en `references/analisis.md` y `references/escenas.md`.
 
 ## Antes de usarla: para que te salga igual
 
-Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
+Haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
-1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
-3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/palabra_detras`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
-4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
-5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (16 MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: si falta una, el motor se detiene y te lo dice.
+2. **Trae el material del ejemplo**: `python3 scripts/kit/material.py scripts/examples/palabra_detras`. Son cortes cortos de Mixkit: se pueden usar dentro de un video, pero no redistribuir sueltos, por eso no vienen en el paquete.
+3. **Comprueba tu máquina**: `python3 scripts/kit/verificar.py scripts/examples/palabra_detras` debe terminar en «Todo listo».
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia `GUION` (o usa tu `palabras.json`), la toma de cada plano y su encuadre. No cambies tamaño, posición ni color de la letra: son las medidas del estilo.
+5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 24`. La primera pasada es lenta (calcula y guarda el recorte en `_cache_pd/`); las siguientes, no.
 
 | Si pasa esto | Es por esto | Haz esto |
 |---|---|---|
 | «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
-| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
-| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
-| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
-| La persona no se recorta, o el texto no pasa por detrás | No está MediaPipe o no pudo bajar su modelo | `pip install mediapipe` y corre una vez con internet |
-| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
+| La palabra pasa por encima de la persona | No está MediaPipe o no pudo bajar su modelo | `pip install mediapipe` y corre una vez con internet |
+| Queda un contorno claro alrededor del cuerpo | El fondo de la toma es más claro que la persona | Se limpia solo (`luz.orilla`); si aún se nota, sube `luz.fondo`: la diferencia entre cuerpo y fondo es lo que lo delata |
+| No se lee la palabra | El cuerpo la tapa casi completa | Corre a la persona a un lado con `encuadre.x`; una palabra corta (LUZ, NO) necesita que la mitad del centro esté libre |
+| La toma se ve gris o plana | Material de día o con luz pareja | Baja `luz.fondo` a .7; si ni así, cambia de toma: esto vive de la sombra |
+| El recorte se come un brazo o agarra una silla | El modelo se confundió | `mate.pone` o `mate.quita` con un polígono, o una `mate.zona` más ceñida |
+| El plano se mueve al doble | Pusiste `cam` en vez de `encuadre` | En `pd_toma` la cámara es `encuadre`: el motor volvería a aplicar `cam` encima |
 
-## Qué hay en la skill
+## Qué es el estilo (reglas medidas)
 
-| Pieza | Dónde |
-|---|---|
-| Motor de edición (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
-| Plugin | `scripts/kit/fx/pd_palabra_detras.py`: GFX/POST `pd_palabra`, escena `pd_plano` |
-| Tipografía del reel | `scripts/kit/fonts/pd/OverusedGrotesk-VF.ttf` (OFL 1.1, `OverusedGrotesk-OFL.txt`) |
-| Modelo de recorte | `scripts/models/selfie_segmenter.tflite` (si falta se baja solo) |
-| Ejemplo (fiel y AI Lab, cada uno en 16:9 y 9:16) | `scripts/examples/palabra_detras/build_edl.py` |
-| Mediciones y fichas | `references/analisis.md`, `references/escenas.md`, `references/tiempos_palabras.txt` |
+1. **Una palabra a la vez**, en mayúsculas y con sus acentos. No hay otro texto en todo el video.
+2. **Letra**: grotesca negra tipo Helvetica (Overused Grotesk 900), mayúscula de **0.116 del alto** en 16:9 y 0.052 en 9:16, siempre del mismo tamaño y siempre al centro (y 0.483 y 0.45). Solo se reduce si no cabe (0.94 y 0.86 del ancho).
+3. **Color**: gris claro metálico por **diferencia al 83.5 %**. Sobre negro se lee clara; una lámpara, la cuerda o una pared iluminada la oscurecen y la tiñen, como si estuvieran delante. Sin sombra de texto, sin resplandor, sin contorno.
+4. **Entra y sale por corte**, en el cuadro en que empieza la palabra. Sin fundido, sin escala, sin movimiento: no sigue a la cámara.
+5. **Ritmo**: 2.8 palabras por segundo mientras hay voz; 1–3 letras duran 5 cuadros y las largas hasta un segundo. En las pausas no hay texto.
+6. **La palabra cruza los cortes.** El plano cambia 3 o 4 cuadros después que la palabra: la misma palabra se ve detrás de dos tomas distintas.
+7. **La persona manda**: alguien que hace algo con el cuerpo, iluminado, sobre un fondo que cae a negro. Más de la mitad del cuadro está por debajo de 12 de 255.
 
-```bash
-pip install opencv-python numpy pillow mediapipe          # y ffmpeg en el PATH
-cd scripts/examples/palabra_detras
-python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 120 prueba.png
-python3 ../../kit/proedit.py edl.json salida.mp4                     # fiel, 1920x1080, 15.3 s
-python3 build_edl.py ailab && python3 ../../kit/proedit.py edl_ailab.json ailab.mp4   # vertical AI Lab
+## La toma, clave por clave (`pd_toma`)
+
+Todo está en `scripts/kit/fx/pd_palabra_detras.py`.
+
+```json
+{"scene": "pd_toma", "src": "src/empuja.mp4", "in": 0.3, "dur": 24,
+ "encuadre": {"s": [1.14, 1.16], "x": [0.03, 0.03], "y": 0},
+ "luz": {"cuerpo": "auto", "fondo": 1.0},
+ "mate": {"sombras": 0.6}}
 ```
 
-## Reglas medidas (no las cambies sin motivo)
-
-| Regla | Valor (v2) |
+| Clave | Qué hace |
 |---|---|
-| Palabras en pantalla | **1**, en MAYÚSCULAS con tildes; nunca dos a la vez; no hay ningún otro texto en el reel |
-| Tipografía | grotesca negra tipo Helvetica Black (R de pata vertical, G con espolón, S de remates horizontales) → **Overused Grotesk wght 900** (OFL, `kit/fonts/pd/`). Ancho medido igual ±1 % (VINCULANTE 1138 px contra 1140) |
-| Alto de mayúscula | **0.116 H** (125 px a 1078) en 16:9, fijo para todas las palabras (no se ajusta al ancho); 0.052 H en 9:16 |
-| Posición | centro de la tinta x 0.500 · mayúscula de 457.5 a 582.6 px de 1078 → **y 0.4831** en el EDL |
-| Acentos | la palabra con tilde **baja 14 px** (0.39 de lo que sube el acento, `"centrado": "reel"`); el acento mide 27 px (0.82 del de la fuente, `"acento": 0.82`) |
-| Tracking | **−0.015 em** · ancho máximo 0.94 W (si no cabe, se reduce) |
-| Fusión | **diferencia, opacidad 0.835** (pendiente −0.67 de la luma del texto contra la del fondo); color `#dbd5d7` × perfil |
-| Degradado vertical (`"perfil": "reel"`) | 1.13 en el borde → **1.17 al 4 %** → 1.06 al 14 % → **1.0 meseta** (20–55 %) → 0.97 al 70–78 % → 1.09 al 90 % → **1.30 en el filo de abajo**; sobre negro: 203 / 174 / 168 / 228 de luma. El acento toma el valor de arriba (sale claro) |
-| Bisel | filo **oscuro de 2–3 px** en los bordes que miran abajo (−27 % a 2 px) y a la derecha (−12 %), salvo en la línea base; arriba e izquierda solo antialias |
-| Borde | blando, 0.6 px (a 1 px del borde 121 de 174; a 2 px 168) |
-| Textura (`"textura_tipo": "reel"`) | lisa: vetas verticales suaves, manchas amplias ±2 %, rayones cortos de 1 px (3 de 10 con filo claro), muescas gruesas cortas, motas; ≈ **1.1 %** de la letra 25+ más oscura. Fija para cada palabra, distinta entre palabras |
-| Sombra / resplandor | **ninguno** (el anillo de 4–14 px fuera de la letra tiene la luma del fondo) |
-| Entrada / salida | **corte seco** de 1 cuadro: la luma del primer cuadro es la del cuadro medio; sin fundido, escala, desenfoque ni movimiento |
-| Ritmo | lo dicta la voz: media 0.36 s por palabra, 2.77 palabras/s con voz; 1–3 letras ≈ 5 cuadros, ≥ 7 letras ≈ 17 |
-| Pausas | sin texto mientras no hay voz (huecos de 4–71 cuadros) |
-| Cámara | fija en pantalla: **no** sigue el movimiento de cámara |
-| Cortes | la palabra **cruza los cortes**; cambia con la voz, no con el montaje |
-| Delante / detrás | ninguna palabra va delante de verdad ni detrás de verdad: todo lo claro (piel, sudadera, mancuerna, piso iluminado) la oscurece por la fusión |
-| Material | fondo oscuro + sujeto claro al centro, a la altura de la palabra (cabeza/hombros). Si el material es claro: escena `pd_plano` (`fondo` 0.3, `sujeto` 1.2) |
+| `encuadre` | Escala, posición (fracción del cuadro) y giro de la toma. Corre a la persona a un lado para que la palabra asome por el otro |
+| `luz.cuerpo` | `"auto"`: expone cada plano hasta que la piel iluminada llega a la misma claridad, así doce tomas parecen una sola noche. O un número (1 = tal cual) |
+| `luz.fondo` | Exposición del fondo. 1 lo hunde casi a negro; .7 para tomas claras; 1.3 si el lugar cuenta algo |
+| `luz.mezcla`, `luz.mezcla_cuerpo` | Cuánto manda el tono frío en el fondo (.55) y en el cuerpo (.36): piel con algo de color sobre sombra azul |
+| `luz.orilla` | Encendida: a contraluz, quita el contorno claro que deja el fondo en la orilla del recorte. `false` la apaga |
+| `luz.apaga_color` | `[18, 95, .25]`: los amarillos y verdes del fondo (vigas, letreros) se quedan a un cuarto para no jalar el ojo |
+| `mate.zona` | Caja donde está la persona, en fracción de la toma. Si no la das se busca sola y se queda fija en todo el plano |
+| `mate.sombras` | Levanta las sombras solo para el modelo; la imagen no cambia |
+| `mate.quita`, `mate.pone` | Polígonos (fracción de la toma) que nunca son persona, o que siempre lo son |
+| `mate: false` | Sin recorte: solo la fusión por diferencia, como en el reel |
+| `apaga` | Lámparas que se apagan: `[{"desde": 40, "zona": [x0, y0, x1, y1]}, {"desde": 53}]`. Sin zona se va toda la luz |
 
-## Técnicas → función / EDL
+## La palabra, clave por clave (`pd_palabra`)
 
-| Técnica | EDL |
-|---|---|
-| Palabra por golpe sincronizada a la voz | gfx global `{"type": "pd_palabra", "start": 0, "dur": TOTAL, "palabras_json": "palabras.json"}` |
-| «Detrás» por fusión (fiel, v2) | `"estilo": "original"` (por defecto, alias `"reel"`): `"fusion": "diferencia", "opacidad": 0.835` y todo lo de la tabla de arriba |
-| Render anterior a dic 2026 | `"estilo": "original_v1"` (Inter Black, opacidad 0.86, rayones) |
-| Detrás de verdad (máscara) | `"detras": "persona"` (todas) o `"cercana"` (solo la mancha más grande); `"mascara": {"umbral": .5, "rampa": .25, "suaviza": .004, "dilata": 0}`; `"max_tapado": 0.3` |
-| Palabra clave en color | `"claves": ["agentes"]`, `"color_clave": "#ff7a1a"`, o `"clave": true` / `"color"` en la palabra |
-| Fondo oscuro, sujeto con luz | plano `{"scene": "pd_plano", "src": ..., "fondo": .3, "sujeto": 1.2, "look": {...}}` |
-| Solo en un plano | `"post": [{"type": "pd_palabra", "palabras": [...]}]` (tiempos en segundos del video completo) |
-| Otros ajustes | `fuente` (`overused_black`, `inter_black`, `montserrat_black`, `montserrat_extrabold` o ruta .ttf), `alto`, `x`, `y`, `centrado` (`reel`/`mayuscula`/`tinta`), `centrado_peso`, `acento`, `tracking`, `ancho_max`, `color`, `perfil` (`reel`/`metal`/`plano`/lista), `textura` 0–1.5, `textura_tipo` (`reel`/`rayones`), `suavizado` (px), `bisel` (`{"dx","dy","fuerza","blur"}` o `null`), `une_huecos` (s), `adelanto` (s), `desde` (cuadros) |
-
-### Entrada de palabras
-
-Lista de `{"w", "s", "e"}` en segundos — lo que da faster-whisper con `word_timestamps=True`:
-
-```python
-segs, _ = model.transcribe("voz.wav", word_timestamps=True, language="es")
-json.dump([{"w": w.word, "s": w.start, "e": w.end} for s in segs for w in s.words], open("palabras.json", "w"), ensure_ascii=False)
+```json
+{"type": "pd_palabra", "start": 0, "dur": 480, "palabras_json": "palabras.json", "estilo": "original",
+ "detras": "persona", "fantasma": 0.24, "sombra": 0.5, "tinte": 0.3,
+ "textura": 0.2, "texturas": {"grietas": 1.5}}
 ```
 
-También acepta la salida cruda (`segments[].words[]` con `word/start/end`). El plugin quita espacios y puntuación, pasa a
-mayúsculas y nunca deja dos palabras juntas. Con voz real usa `"une_huecos": 0.25` (whisper deja micro-huecos que el
-original no tiene) y deja que las pausas largas queden sin texto.
+| Clave | Qué hace |
+|---|---|
+| `palabras_json` o `palabras` | Lista `{"w", "s", "e"}` en segundos: lo que da faster-whisper con `word_timestamps=True`. También acepta su salida cruda. Quita puntuación y nunca deja dos palabras juntas |
+| `estilo` | `"original"` (la del reel), `"ailab"` (Montserrat blanca, clave naranja) u `"original_v1"` (render anterior a dic 2026) |
+| `detras` | `"persona"` usa el recorte de `pd_toma` o, sobre cualquier otro plano, lo calcula del cuadro. `false` = solo diferencia |
+| `fantasma` | Cuánto se transparenta la palabra a través del cuerpo. .24 deja un eco: el ojo completa la palabra y sigue leyéndose detrás |
+| `sombra` | Sombra suave que el cuerpo echa sobre la letra junto a su orilla. Es lo que separa los dos planos |
+| `tinte` | Cuánto se tiñe la letra del color contrario al fondo. 1 = la fusión del reel tal cual; .3 = gris parejo aunque la piel sea cálida |
+| `textura`, `texturas` | Rayones del metal: `textura` para todas, `texturas` para una palabra concreta. Aquí solo se agrietan GRIETAS y MICROSCÓPICAS: si se agrietan todas, no significa nada |
+| `max_tapado` | Tope de tinta que el cuerpo puede tapar (.3 = casi siempre legible, menos profundidad) |
+| `"delante": true` en una palabra | Esa va por encima de la persona |
+| `claves`, `color_clave` | Palabras en color de acento. En el reel no hay; en la versión AI Lab, una de cada 10 |
+| `une_huecos`, `adelanto` | Con voz real, `"une_huecos": 0.25` tapa los huecos diminutos de whisper; `adelanto` corre todo unas centésimas |
+
+## Cómo elegir y encuadrar
+
+- **Busca un rodaje, no clips sueltos**: la misma persona, el mismo lugar y la misma luz en abierto, medio y cerrado. Eso es lo que hace que parezca una película y no un catálogo.
+- **Que algo cruce la palabra**: un brazo que sube, una cuerda, alguien que se agacha y se levanta. En «MICROSCÓPICAS» la palabra está libre, la persona sube y la tapa: ese segundo vende el efecto.
+- **Descentra a la persona**: que tape de un cuarto a 40 % de la palabra, no más. Si tapa de más, mueve a la persona con `encuadre.x`, nunca el texto. La última palabra del video se ve completa. Con la persona al centro solo aguantan palabras de 8 letras o más.
+- **En vertical el torso llena el cuadro**. Usa tomas de cuerpo entero o nativas verticales, o corre a la persona hasta que quede cortada por un lado.
+- **Evita**: sonrisa a cámara, ventana quemada detrás de la palabra, camisa blanca al centro y tomas donde la persona no se mueve.
+
+## El montaje
+
+1. **Gancho**: el primer cuadro ya trae palabra y acción a la mitad (la cuerda en el aire). Sirve de portada.
+2. **Parpadeo entre dos tomas** (una sola vez, en la palabra que duele): alterna 2, 1, 2, 2, 1, 2 cuadros mientras la palabra se queda quieta. Avisa si tu público es sensible a destellos.
+3. **Inserto relámpago**: 5 cuadros de un primer plano a media frase y regreso a la misma toma.
+4. **Un plano largo para respirar** (2 s) justo después de la pregunta.
+5. **Final**: las lámparas se apagan una por una con la última palabra, la palabra queda sola en lo oscuro medio segundo y negro.
 
 ## Receta
 
-1. Voz → `palabras.json` (faster-whisper). Revisa nombres propios y siglas a mano.
-2. Material: planos con sujeto al centro; corta donde quieras (la palabra no depende de los cortes).
-3. EDL: `finish` neutro (`{"vignette":0,"grain":0,"bloom":0,"soft":0,"ca":0,"cap":1}`) para que el gris del texto no se
-   ensucie; un gfx global `pd_palabra` de `start` 0 y `dur` = total.
-4. `--still` en 3 cuadros: palabra sobre fondo oscuro, palabra sobre el sujeto, palabra más larga. Luego render.
+1. Guion de 35 a 45 palabras con una idea que contradiga lo que se ve. Voz, y de ahí `palabras.json`; revisa nombres y acentos a mano.
+2. Una toma por frase o por palabra importante. Llena `PLANOS` con el encuadre de los dos formatos.
+3. Hoja de cuadros: ¿se lee cada palabra?, ¿alguna queda tapada completa? Corre `encuadre.x` hasta que asome.
+4. Mira tres cuadros a tamaño real (pelo, manos en movimiento, palabra corta) y solo entonces renderiza.
 
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
-
-`pd_palabra` y `pd_plano` leen el formato del cuadro: basta poner `"w"`/`"h"` (o `"formato": "9:16"`) en el EDL. Los
-dos estilos del ejemplo existen en los dos formatos:
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/subtitulo-palabra-detras.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
 ```bash
-python3 build_edl.py                        # fiel 16:9          -> edl.json
-python3 build_edl.py --formato 9:16         # fiel 9:16          -> edl_916.json
-python3 build_edl.py ailab                  # AI Lab 9:16        -> edl_ailab.json
-python3 build_edl.py ailab --formato 16:9   # AI Lab 16:9        -> edl_ailab_169.json
+cd scripts/examples/palabra_detras
+python3 build_edl.py --formato 16:9          # edl.json        1920×1080
+python3 build_edl.py --formato 9:16          # edl_916.json    1080×1920
+python3 build_edl.py ailab --formato 9:16    # edl_ailab.json
+python3 build_edl.py ailab --formato 16:9    # edl_ailab_169.json
+python3 ../../kit/proedit.py edl.json salida.mp4
 ```
 
-| | 16:9 (1920×1080) | 9:16 (1080×1920) |
-|---|---|---|
-| `original` | alto 0.116 H (125 px), centro y 0.483, ancho máx. 0.94 W | alto 0.052 H (100 px), centro y 0.45, ancho máx. **0.86 W** |
-| `ailab` | alto 0.105 H, centro y 0.47, ancho máx. 0.90 W | alto 0.058 H, centro y 0.30 (cabeza), ancho máx. 0.86 W |
-
-- En 9:16 el ancho máximo es 0.86 W (área segura de Reels: 0.07–0.93): una palabra larga («TRANSFORMANDO») se reduce
-  entera y ya no toca los bordes. En 4:5 la letra mide lo mismo que en 9:16 (0.0925 del ancho); en 1:1 usa la regla 16:9.
-- Lo único que cambia el ejemplo entre formatos es el encuadre de los planos: en 9:16 `cam` sin zoom (el recorte ya
-  acerca al sujeto y lo deja al centro, a la altura de la palabra); en 16:9, los `cam` del original.
-- Cualquier valor (`alto`, `y`, `ancho_max`) puesto en el gfx manda sobre el del formato.
-
-## Control de calidad
-
-- [ ] La palabra cambia en el cuadro en que empieza la palabra hablada (±1 cuadro) y desaparece en las pausas.
-- [ ] Alto de mayúscula 0.116 H (16:9): una palabra de 6 letras mide ≈ 0.38 W de ancho; con tilde, la mayúscula baja 14 px (a 1080).
-- [ ] Sobre negro: banda clara arriba, filo brillante abajo, bisel oscuro abajo/derecha; pocas marcas, sin vetas que se vean de lejos.
-- [ ] Sobre el sujeto claro la palabra se oscurece (fiel) o queda detrás (AI Lab), pero siempre se lee.
-- [ ] Sin fundidos, sin zoom, sin sombra; la palabra no se mueve con la cámara.
-- [ ] Ninguna palabra pasa de 0.94 W (16:9) / 0.86 W (9:16).
-- [ ] Medir con HyperFrames contra la referencia: `measure cuts` (mismos cortes), `measure energy` (lag 0),
-      `measure look --compare` sobre la banda del texto (`crop=W:0.28H:0:0.36H`) → `same_look: true`.
+Cada formato tiene su propia toma y su propio encuadre: el vertical usa seis tomas nativas verticales del mismo rodaje. En 9:16 la palabra larga se reduce hasta caber en el área segura (0.07 a 0.93 del ancho).
 
 ## Versión AI Lab School
 
-- **Tipografía**: Montserrat Black (o ExtraBold con `"fuente": "montserrat_extrabold"`), blanca `#ffffff`, sin textura
-  ni degradado (`"estilo": "ailab"`).
-- **Palabra clave en naranja `#ff7a1a`**: `"claves": [...]` (1 de cada 6–10 palabras como máximo: la que carga la idea).
-- **Detrás del sujeto de verdad**: `"detras": "cercana"` (máscara MediaPipe de la persona más cercana) con
-  `"max_tapado": 0.3`: si la cabeza tapara más del 30 % de la tinta, lo que sobra queda translúcido y la palabra se lee.
-- **Vertical 9:16**: alto 0.058 H, centro y 0.30 (a la altura de la cabeza, detrás de ella), ancho máximo 0.86 W.
-- **Se alimenta del `palabras.json` de la voz** (faster-whisper) con `"une_huecos": 0.25`.
-- Fondo negro / blanco / naranja de marca; título en pantalla solo en el gancho (los primeros 3 s) y después solo la
-  palabra; sin zooms repetidos (cámara fija o un solo empuje lento); cierre con CTA de comentar y seguir.
+`"estilo": "ailab"`: Montserrat Black blanca, sin textura, y en naranja `#ff7a1a` solo la palabra que carga la idea (aquí ROMPES, PREGUNTA y LUZ). Por sí sola, en vertical sube a y 0.30; en el ejemplo se fija a la altura del original para usar los mismos encuadres. Mismo montaje, mismo recorte.
 
-```json
-{"type": "pd_palabra", "start": 0, "dur": 900, "palabras_json": "palabras.json", "estilo": "ailab",
- "claves": ["agentes", "IA"], "une_huecos": 0.25}
-```
+## Control de calidad
 
-## Paridad v2 con el original (detalle en `references/analisis.md` §7)
+- [ ] La palabra cambia en el cuadro en que empieza la palabra hablada (±1) y desaparece en las pausas.
+- [ ] Cada palabra se alcanza a leer sin audio en al menos la mitad de sus cuadros.
+- [ ] El recorte no hierve: mira un segundo de brazos en movimiento a tamaño real.
+- [ ] Todos los planos parecen de la misma noche: misma claridad de piel, mismo negro.
+- [ ] Ninguna palabra pasa de 0.94 del ancho (16:9) o 0.86 (9:16).
 
-| Técnica | Estado |
-|---|---|
-| Una palabra centrada que cambia con la voz, corte seco, fija en pantalla, cruza cortes | IGUAL |
-| Fusión diferencia («detrás» del sujeto claro) | IGUAL (0.835 medido con 17 pares de cuadros) |
-| Forma de la letra (R, G, S, C, M), grosor, ancho de palabra | IGUAL a la vista (anchos ±1.5 %) — es otra fuente libre, no la comercial |
-| Tamaño, posición, tracking, bajada por acento | IGUAL (±0.1 px en la mayúscula; tilde baja 14 px) |
-| Degradado (banda clara arriba, filo brillante abajo), color, borde blando, bisel | IGUAL (±3 de luma por fila) |
-| Textura | CASI: mismo carácter (lisa, pocas marcas), patrón procedural |
-| `measure look` en la banda del texto | same_look true (luma 1.10, contraste 0.98) |
+## Qué cambió (v3)
+
+- **Ejemplo nuevo**, filmado y a color, en lugar de película de 1947. Guion propio, 25 planos, los dos formatos compuestos por separado.
+- **Escena `pd_toma`**: recorte estable de la persona (dos pasadas del modelo, promedio con los cuadros vecinos y orilla pegada a la imagen), luz separada para cuerpo y fondo, exposición automática y lámparas que se apagan.
+- **`fantasma`, `sombra`, `tinte` y `texturas`** en `pd_palabra`: la palabra queda detrás de verdad, se sigue leyendo y no se mancha con el color de la piel.
+- La letra no cambió: es la v2, medida a ±0.1 px contra el reel (`"estilo": "original"`). `pd_plano` y los estilos anteriores siguen funcionando.
 
 ## Límites conocidos
 
-- La tipografía del original es comercial (tipo Helvetica Black); Overused Grotesk Black es la libre más parecida
-  (IoU 0.78 contra 0.75 de Inter Black en 8 palabras con el mismo método; 0.89–0.92 en las palabras de fondo limpio).
-- La textura es procedural: mismo carácter (lisa, pocas marcas), no el mismo patrón. Parte de las vetas y rayas que se
-  ven en el original son el fondo asomando por la fusión diferencia, y eso sale solo con tu material.
-- La máscara MediaPipe es de persona: objetos (barras, mancuernas) no van delante. Para eso basta la fusión diferencia.
+- El recorte es de personas: la cuerda y la barra no tapan la palabra, la oscurecen por la fusión. Se lee como que pasan delante.
+- En 9:16 las palabras de 2 o 3 letras (3 cuadros) pueden quedar tapadas por completo; las que cargan la idea, no.
+- Con mucho desenfoque de movimiento la orilla de la mano queda suave.
+- La tipografía del reel es comercial; Overused Grotesk es la libre más parecida (anchos ±1.5 %).
 
 ## Piezas que embonan
 

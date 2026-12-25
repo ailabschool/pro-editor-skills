@@ -33,8 +33,9 @@
 ## Ficha 4 · Lámina carmesí en zigzag (14.8–19 s del reel)
 
 - **Para qué**: enumerar tres cosas concretas sin hacer una lista.
-- **Cómo**: fondo de un color con cuerpo (yeso, vetas, orillas casi negras); tres imágenes de ~0.45 W que alternan derecha, izquierda,
-  derecha y se tocan apenas; el texto de cada una se arma palabra por palabra en el hueco de al lado. Todo se queda hasta el corte.
+- **Cómo**: fondo de terciopelo gastado, no de color liso. Medido sin tarjetas: RGB medio (87, 15, 18), lo más oscuro (62, 0, 2) y lo más
+  claro (122, 36, 41), con manchas grandes de desgaste y pelusa fina. Tres imágenes de ~0.45 W que alternan derecha, izquierda, derecha
+  y se tocan apenas; el texto de cada una se arma palabra por palabra en el hueco de al lado: cuerpo 0.046 H, interlínea 0.049 H.
 - **Motor**: escena `tc_muro` + `tc_tarjetas` + tres `tc_palabras` modo `parrafo`.
 
 ## Ficha 5 · Cartel con palabra gigante (46–47.6 s)
@@ -52,3 +53,9 @@
 
 - El reel usa imágenes fijas. Con `"vivo": true` la tarjeta es un clip que corre desde que aparece; con `"sincro": true` varias tarjetas
   del mismo clip corren juntas desde el inicio del plano, como seis huecos al mismo cuarto.
+
+## Ficha 8 · La persona entre bloques (2–5, 8–14, 19–22, 24 y 28 s del reel)
+
+- **Cómo**: encuadre fijo, sala clara, sillón y pared lisa; luz media del reel 116 de 255. Subtítulo negro de 0.0235 H a un lado de la cabeza.
+- **Por qué funciona**: es el único bloque claro. Volver a él después del negro o del carmesí se siente como respirar.
+- **En el ejemplo**: dos tomas de la misma persona en su sala; el texto va en la pared, arriba a la derecha.

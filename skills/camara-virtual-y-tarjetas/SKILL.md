@@ -12,9 +12,50 @@ Regla que más cambia el resultado: **el video real casi no se mueve** (escala a
 Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se usa desde el repo o desde el paquete de `montaje-documental-hipercorte`. Si eres un agente, no te saltes estos pasos.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH. Las fuentes vienen en `kit/fonts`; si falta una, el motor se detiene y lo dice.
-2. **Comprueba tu máquina**: `python3 kit/verificar.py examples/demo-hipercorte` debe terminar en «Todo listo» (su material viene en el repo).
-3. **Con tu contenido** cambia textos, clips y tiempos; no cambies tamaños, curvas ni colores de las reglas: son las medidas del video de referencia.
-4. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
+2. **Trae el material del ejemplo**: `python3 kit/material.py examples/hipercorte_tecnicas`. La carta, la tabla y el satélite ya vienen; los clips de Coverr se bajan porque su licencia no permite repartirlos sueltos.
+3. **Comprueba tu máquina**: `python3 kit/verificar.py examples/hipercorte_tecnicas` debe terminar en «Todo listo».
+4. **Parte del ejemplo de esta skill**: `examples/hipercorte_tecnicas/edl_camara_169.json` y `edl_camara_916.json`; los escribe `build_edl.py --cual camara`. Cambia material, textos y tiempos; deja tamaños y curvas.
+5. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12 --escala 0.4`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
+
+## El ejemplo, plano por plano (13 s)
+
+«33 horas»: una boya mide una ola de 12.34 m y la cámara la sigue por la carta hasta la persona que la espera.
+
+| Segundo | Qué hace la cámara | Escena |
+|---|---|---|
+| 0.0 | A ras de la carta, llega rápido y asienta sobre la boya | `ht_documento` + `pulsos` + `notas` |
+| 1.8 | Látigo a la hoja de datos y salto de escala; el renglón de la ola se ilumina | `ht_documento` + `resalta` |
+| 3.4 | El mar filmado: casi quieto, 1.02 → 1.05 | plano normal |
+| 4.4 | Tres tarjetas a distinta distancia; el foco pasa a la tormenta y la cámara entra en ella | `ht_tarjetas` |
+| 6.7 | Persigue una luz 1 996 km por la carta y se clava en la llegada | `ht_documento` + `ruta` |
+| 9.0 | Ventana que se llena por losetas; pantalla partida; tarjeta con esquinas | `window`, `split`, `ht_encoge` |
+
+### Cámara sobre un documento: `ht_documento`
+
+```json
+{"scene": "ht_documento", "src": "src/carta.jpg", "dur": 42,
+ "claves": [{"f": 0,  "c": [0.27, 0.74], "a": 0.30, "rx": 56, "ry": -9, "rz": -17},
+            {"f": 16, "c": [0.50, 0.50], "a": 0.43, "rx": 54, "ry": -3, "rz": -11, "ease": "inout"},
+            {"f": 42, "c": [0.50, 0.50], "a": 0.36, "rx": 49, "ry": 2,  "rz": -6,  "ease": "linear"}],
+ "desenfoque": 44, "luz": {"r": 0.74, "min": 0.03}}
+```
+
+| Clave | Qué controla |
+|---|---|
+| `claves` | Por cuadro `f`: punto mirado `c` (fracción del documento), ancho visible `a`, inclinación `rx` (arriba se aleja), `ry` (la derecha se aleja), giro `rz`, y `en` para correr ese punto y dejarle el centro al subtítulo |
+| `look_doc` | Color del papel. Oscurécelo: el subtítulo blanco no se lee sobre papel claro |
+| `desenfoque`, `nitido`, `q_foco` | Foco según la distancia real de cada punto a la cámara |
+| `obturador` | Desenfoque de movimiento, 0.5 = medio cuadro |
+| `ruta`, `pulsos`, `notas`, `resalta` | Línea de luz, marca, nota chica y renglón iluminado, pegados al papel |
+
+### Tarjetas en el espacio: `ht_tarjetas`
+Cada tarjeta lleva `src`, `p` [x, y, distancia], `w` (ancho) y `r` (giro). En `claves` la cámara tiene posición `p`, giro `rz` y distancia de foco `z`. Sin marco ni borde. Llega de −14° a −6° en 9 cuadros, sostiene 10 y empuja.
+
+### El plano que se vuelve tarjeta: `ht_encoge`
+`tomas` cambia el contenido por corte seco (`f`); `ancho` 0.47–0.5 en 16:9 y 0.8 en 9:16.
+
+### Que el texto se lea
+`{"type": "ht_apoyo", "pre": true, "y": 0.505, "w": 0.36, "h": 0.24, "luz": 0.55}` en `post` baja la luz bajo el subtítulo sin que parezca caja.
 
 ## Material fijo: nunca plano
 
@@ -71,7 +112,7 @@ El plano completo se encoge a 0.47 (cada cuadro recorre 40 % de lo que falta) y 
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Arriba, seis momentos de `edl_camara_169.json`; abajo, los mismos en `edl_camara_916.json`. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Se pide con `"w"`/`"h"` (1920×1080 o 1080×1920) o `"formato"` en el EDL; en los ejemplos, `build_edl.py --formato 9:16` escribe `edl_916.json`.
 
@@ -87,8 +128,15 @@ Se pide con `"w"`/`"h"` (1920×1080 o 1080×1920) o `"formato"` en el EDL; en lo
 
 Las inclinaciones (`rx`, `ry`, `rz`), los empujes y el foco selectivo no dependen del formato. En vertical deja el texto de las tarjetas dentro de x 0.07–0.93 e y 0.13–0.76.
 
+## Qué cambió en esta versión
+- Ejemplo propio con carta náutica, datos y clips modernos, en vez de cuadros de la demo en blanco y negro.
+- Escenas nuevas `ht_documento`, `ht_tarjetas` y `ht_encoge`, con perspectiva, foco y desenfoque calculados. `cam` y `cards` siguen sirviendo.
+- La óptica `ht_lente` suaviza las orillas de todos los planos, como en el reel.
+
 ## Errores ya vistos
 
 - Mover o hacer zoom al video real: se ve amateur. Déjalo quieto y corta.
 - Captura de pantalla plana y centrada: siempre inclinada, con foco selectivo y viñeta.
 - Empujes lineales: usa `in_expo` para zambullir y `out_expo` para aterrizar.
+- Rejilla o imagen doble en un barrido: faltan pasadas de desenfoque. `ht_documento` las calcula según la velocidad.
+- El punto importante justo debajo del subtítulo: córrelo con `en`.
