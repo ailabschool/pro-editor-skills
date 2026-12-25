@@ -18,6 +18,7 @@ Sirve para dos cosas distintas:
 3. Reúne material: una carpeta con clips de 4–6 s sin cortes ni rótulos y su `indice.json`:
    `[{"f":"manos_01.mp4","tags":["manos"],"foco":[0.5,0.4],"dur":5,"mate":"opcional_matte.mp4"}]`.
    `foco` es el centro del sujeto: de ahí se encuadra en vertical. `mate` es el recorte de la persona (skill `preparar-material-propio`). Con 80–150 clips variados no se repiten.
+   Algunas partituras traen escrito el nombre del clip que usó la réplica (`p.clip`, `p.clips`). Si tu biblioteca no lo tiene, la escena toma otro con la misma etiqueta; para dirigirla tú, escribe ahí el nombre de tu archivo.
    Para ver un ejemplo que ya funciona: `examples/hipercorte_editorial/` (`python3 build_edl.py`). El origen de los clips usados en las réplicas está en `references/hipercorte-editorial/material.json`.
 4. `python3 kit/verificar.py examples/hipercorte_editorial` debe terminar en «Todo listo».
 

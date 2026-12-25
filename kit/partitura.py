@@ -61,10 +61,18 @@ def rutas(x, lib):
     if isinstance(x, str) and x.lower().endswith((".mp4", ".jpg", ".png")) and os.path.exists(os.path.join(lib, os.path.basename(x))): return os.path.join(lib, os.path.basename(x))
     r = os.path.join(HERE, "recursos", "mm", os.path.basename(x)) if isinstance(x, str) and x.lower().endswith((".jpg", ".png")) else ""
     return r if r and os.path.exists(r) else x
+def dirige(p):
+    """Material dirigido (p.clip, p.clips) que tu biblioteca no tiene: se quita, y la escena usa una toma con la misma etiqueta."""
+    hay = lambda r: isinstance(r, str) and os.path.isabs(r) and os.path.exists(r)
+    if p.get("clip") and not hay(p["clip"][0]): p.pop("clip")
+    if isinstance(p.get("clips"), list):
+        p["clips"] = [{k: v for k, v in c.items() if k != "mate" or hay(v)} for c in p["clips"] if hay(c.get("src"))]
+        if not p["clips"]: p.pop("clips")
+    return p
 def arma(P, lib, formato="16:9", alto=720, mm=None, voz=None, semilla=None):
     P = parte_sub(P); banco = {}; cp0 = rutas(P.get("caption") or {}, lib); w, h = {"16:9": (alto*16//9, alto), "9:16": (alto, alto*16//9), "4:3": (alto*4//3, alto)}[formato]; V = h > w; fps = P["fps"]; Pl = P["planos"]; Mt = Material(lib, semilla or P["id"]); shots = []; tapa = []; f = 0
     for ne, E in enumerate(P["escenas"]):
-        G = Pl[E["a"]:E["b"]+1]; gn = sum(x["n"] for x in G); rol = E["rol"]; p = rutas(dict(E.get("p") or {}), lib); tags = E.get("tags") or ["archivo_bn"]
+        G = Pl[E["a"]:E["b"]+1]; gn = sum(x["n"] for x in G); rol = E["rol"]; p = dirige(rutas(dict(E.get("p") or {}), lib)); tags = E.get("tags") or ["archivo_bn"]
         if rol == "otro": rol = "palabra" if E.get("textos") else "metraje"
         quiere = rol in PERSONA or (rol == "fotos_flotantes" and p.get("centro", "") != "texto" and not E.get("textos")); per = quiere and (rol in ("titulo_detras", "lateral") or any(t.startswith("retrato") for t in tags) or rol in ("editorial", "muro"))
         multi = rol in ("fotos_flotantes", "muro", "tablero", "periodicos", "panel", "frase_foto", "terminal", "dossier", "editorial"); T = []

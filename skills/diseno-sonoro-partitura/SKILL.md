@@ -13,6 +13,13 @@ python3 kit/sonido_partitura.py edl.json --lista                                
 python3 kit/sonido_partitura.py edl.json mudo.mp4 -o final.mp4 --voz voz.wav --efectos references/hipercorte-editorial/sonido/<id>.json
 ```
 
+## Antes de usarla
+
+1. `pip install numpy` y **ffmpeg** en el PATH. SciPy es opcional: sin él sale el mismo audio.
+2. Comprueba tu máquina con el EDL de ejemplo; debe terminar en «escrito prueba.wav», sin errores:
+   `python3 kit/sonido_partitura.py examples/hipercorte_editorial/edl.json --wav prueba.wav`
+3. Deja `sonido.py` junto a `sonido_partitura.py`: lo usa para leer y escribir audio.
+
 Para que sepa qué transición es cada una, cada plano lleva `"tr"`: `corte`, `barrido/zoom`, `desenfoque`, `suave`, `destello`, `negativo` o `negro` (`partitura.py` lo pone solo).
 
 ## Lo que se midió
