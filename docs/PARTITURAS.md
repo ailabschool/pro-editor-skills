@@ -27,7 +27,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="1"></a>
 ## 1 · John Harrison y el reloj del mar
 
-<img src="partituras/01.webp" width="560" alt="Réplica 1 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/01.webp" width="560" alt="Réplica 1 en sus dos formatos">
 
 **Qué la distingue:** La palabra clave «explota» a 3 o 4 veces su tamaño sin moverse del centro, y las enumeraciones caen con el corte.
 
@@ -38,7 +38,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="2"></a>
 ## 2 · Las programadoras de la ENIAC
 
-<img src="partituras/02.webp" width="560" alt="Réplica 2 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/02.webp" width="560" alt="Réplica 2 en sus dos formatos">
 
 **Qué la distingue:** Una sola foto sostiene 21 segundos: mosaico, marco, recortes y acercamiento con título.
 
@@ -49,7 +49,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="3"></a>
 ## 3 · Robert Goddard, el cohete del que se rieron
 
-<img src="partituras/03.webp" width="560" alt="Réplica 3 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/03.webp" width="560" alt="Réplica 3 en sus dos formatos">
 
 **Qué la distingue:** Firma de tres cuadros en cada giro: negativo de lo que sale, primer cuadro de lo que entra y casi negro.
 
@@ -60,7 +60,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="4"></a>
 ## 4 · Los inventos que ganan son un sistema
 
-<img src="partituras/04.webp" width="560" alt="Réplica 4 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/04.webp" width="560" alt="Réplica 4 en sus dos formatos">
 
 **Qué la distingue:** Tres voces tipográficas y un mismo plano que vuelve como estribillo.
 
@@ -71,7 +71,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="5"></a>
 ## 5 · El alcalde y la compuerta de Fudai
 
-<img src="partituras/05.webp" width="560" alt="Réplica 5 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/05.webp" width="560" alt="Réplica 5 en sus dos formatos">
 
 **Qué la distingue:** Un mosaico de color de 1 cuadro pega las escenas, y cada escena es un aparato distinto: expediente, contador, tablero.
 
@@ -82,7 +82,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="6"></a>
 ## 6 · La Sociedad Lunar
 
-<img src="partituras/06.webp" width="560" alt="Réplica 6 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/06.webp" width="560" alt="Réplica 6 en sus dos formatos">
 
 **Qué la distingue:** Cadena de «esto era aquello»: la toma se vuelve tarjeta, la tarjeta hoja y la hoja objeto.
 
@@ -93,7 +93,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="7"></a>
 ## 7 · Los Wright y el número equivocado
 
-<img src="partituras/07.webp" width="560" alt="Réplica 7 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/07.webp" width="560" alt="Réplica 7 en sus dos formatos">
 
 **Qué la distingue:** Gancho por repetición y retícula que se enciende celda por celda.
 
@@ -104,7 +104,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="8"></a>
 ## 8 · Descubrimientos por accidente
 
-<img src="partituras/08.webp" width="560" alt="Réplica 8 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/08.webp" width="560" alt="Réplica 8 en sus dos formatos">
 
 **Qué la distingue:** Cartón de capítulo siempre igual, que ordena el video en tres partes.
 
@@ -115,7 +115,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="9"></a>
 ## 9 · La foto de Bruselas, 1927
 
-<img src="partituras/09.webp" width="560" alt="Réplica 9 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/09.webp" width="560" alt="Réplica 9 en sus dos formatos">
 
 **Qué la distingue:** Una foto de grupo es la columna vertebral: regresa siete veces y cada vez alguien distinto queda a color.
 
@@ -126,7 +126,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="10"></a>
 ## 10 · Semmelweis: tener razón y no saber contarla
 
-<img src="partituras/10.webp" width="560" alt="Réplica 10 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/10.webp" width="560" alt="Réplica 10 en sus dos formatos">
 
 **Qué la distingue:** Salto propio de tres cuadros (solarizado, blanco, toma nueva) y un sujeto recortado que sobrevive a varios fondos.
 
@@ -137,7 +137,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="11"></a>
 ## 11 · El Rey del Hielo
 
-<img src="partituras/11.webp" width="560" alt="Réplica 11 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/11.webp" width="560" alt="Réplica 11 en sus dos formatos">
 
 **Qué la distingue:** Un solo sistema: papel blanco, láminas curvas, aqua y letra condensada; los videos pasan como hojas de un carrusel.
 
@@ -148,7 +148,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="12"></a>
 ## 12 · El foco de 1901 y el cártel de los focos
 
-<img src="partituras/12.webp" width="560" alt="Réplica 12 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/12.webp" width="560" alt="Réplica 12 en sus dos formatos">
 
 **Qué la distingue:** Fondos planos que rotan bajo la misma textura de impresión, y un título fijo con el objeto que cambia.
 
@@ -159,7 +159,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="13"></a>
 ## 13 · Semmelweis: el mensajero antes que los datos
 
-<img src="partituras/13.webp" width="560" alt="Réplica 13 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/13.webp" width="560" alt="Réplica 13 en sus dos formatos">
 
 **Qué la distingue:** Un papel gigante que la cámara recorre a latigazos, con parches en negativo sobre la palabra.
 
@@ -170,7 +170,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="14"></a>
 ## 14 · La novela de 1865 que empujó a los cohetes
 
-<img src="partituras/14.webp" width="560" alt="Réplica 14 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/14.webp" width="560" alt="Réplica 14 en sus dos formatos">
 
 **Qué la distingue:** Una regla de años que va y viene, y un desenfoque reventado para salir de la palabra gigante.
 
@@ -181,7 +181,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="15"></a>
 ## 15 · Los guisantes de Mendel
 
-<img src="partituras/15.webp" width="560" alt="Réplica 15 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/15.webp" width="560" alt="Réplica 15 en sus dos formatos">
 
 **Qué la distingue:** Una barra en negativo acompaña al texto y una cifra cuenta mientras la retícula se aleja.
 
@@ -192,7 +192,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="16"></a>
 ## 16 · Gutenberg pierde su taller
 
-<img src="partituras/16.webp" width="560" alt="Réplica 16 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/16.webp" width="560" alt="Réplica 16 en sus dos formatos">
 
 **Qué la distingue:** Dos transiciones con regla: destello al cambiar de párrafo, pixel en negativo dentro de él.
 
@@ -203,7 +203,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="17"></a>
 ## 17 · El cable del Atlántico
 
-<img src="partituras/17.webp" width="560" alt="Réplica 17 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/17.webp" width="560" alt="Réplica 17 en sus dos formatos">
 
 **Qué la distingue:** Metrónomo de 13 cuadros exactos y luego quietud; las tomas de la derrota regresan con otro sentido.
 
@@ -214,7 +214,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="18"></a>
 ## 18 · Wegener y el mapa que se mueve
 
-<img src="partituras/18.webp" width="560" alt="Réplica 18 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/18.webp" width="560" alt="Réplica 18 en sus dos formatos">
 
 **Qué la distingue:** Una imagen exprimida 10 segundos, y el plano anterior convertido en objeto del siguiente.
 
@@ -225,7 +225,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="19"></a>
 ## 19 · Thomas Midgley, el inventor más dañino
 
-<img src="partituras/19.webp" width="560" alt="Réplica 19 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/19.webp" width="560" alt="Réplica 19 en sus dos formatos">
 
 **Qué la distingue:** Un retrato clavado al centro mientras el fondo cambia cada 2 a 9 cuadros.
 
@@ -236,7 +236,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="20"></a>
 ## 20 · El vinilo que volvió sin cambiar
 
-<img src="partituras/20.webp" width="560" alt="Réplica 20 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/20.webp" width="560" alt="Réplica 20 en sus dos formatos">
 
 **Qué la distingue:** Sin subtítulo: cada frase es un bloque de tamaños mezclados que se arma sobre la toma.
 
@@ -247,7 +247,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="21"></a>
 ## 21 · El hielo como capricho
 
-<img src="partituras/21.webp" width="560" alt="Réplica 21 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/21.webp" width="560" alt="Réplica 21 en sus dos formatos">
 
 **Qué la distingue:** Papel blanco contra negro con grano, y letra enorme cortada por la orilla.
 
@@ -258,7 +258,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="22"></a>
 ## 22 · Los Wright: tres jugadas para volar
 
-<img src="partituras/22.webp" width="560" alt="Réplica 22 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/22.webp" width="560" alt="Réplica 22 en sus dos formatos">
 
 **Qué la distingue:** El negativo como percusión: 35 entradas, algunas de un cuadro sí y uno no.
 
@@ -269,7 +269,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="23"></a>
 ## 23 · Wegener, el intruso
 
-<img src="partituras/23.webp" width="560" alt="Réplica 23 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/23.webp" width="560" alt="Réplica 23 en sus dos formatos">
 
 **Qué la distingue:** Un minuto de espera con texto tecleado y después 38 cortes en 14 segundos.
 
@@ -280,7 +280,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="24"></a>
 ## 24 · Cómo recordar lo que estudias
 
-<img src="partituras/24.webp" width="560" alt="Réplica 24 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/24.webp" width="560" alt="Réplica 24 en sus dos formatos">
 
 **Qué la distingue:** El bloque blanco enseña el paso y la toma lo prueba.
 
@@ -291,7 +291,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="25"></a>
 ## 25 · Thomas Newcomen, antes que Watt
 
-<img src="partituras/25.webp" width="560" alt="Réplica 25 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/25.webp" width="560" alt="Réplica 25 en sus dos formatos">
 
 **Qué la distingue:** Dos cuadros de puntuación al cerrar cada bloque, y un gancho que crece cambiando de retrato.
 
@@ -302,7 +302,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="26"></a>
 ## 26 · La curva del olvido
 
-<img src="partituras/26.webp" width="560" alt="Réplica 26 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/26.webp" width="560" alt="Réplica 26 en sus dos formatos">
 
 **Qué la distingue:** Dos letras por bloque: negrita para lo que pesa, cursiva para lo suave.
 
@@ -313,7 +313,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="27"></a>
 ## 27 · George Boole y el pensamiento en álgebra
 
-<img src="partituras/27.webp" width="560" alt="Réplica 27 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/27.webp" width="560" alt="Réplica 27 en sus dos formatos">
 
 **Qué la distingue:** Un bucle: la última frase la completa el primer cuadro.
 
@@ -324,7 +324,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="28"></a>
 ## 28 · La bicicleta que casi no ha cambiado
 
-<img src="partituras/28.webp" width="560" alt="Réplica 28 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/28.webp" width="560" alt="Réplica 28 en sus dos formatos">
 
 **Qué la distingue:** Un símbolo quieto cuyo dibujo cambia, y un punto azul que hace de cursor.
 
@@ -335,7 +335,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="29"></a>
 ## 29 · Medir dos veces (personaje ficticio)
 
-<img src="partituras/29.webp" width="560" alt="Réplica 29 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/29.webp" width="560" alt="Réplica 29 en sus dos formatos">
 
 **Qué la distingue:** Dos voces en dos lugares: la pregunta al centro, la respuesta a la izquierda.
 
@@ -346,7 +346,7 @@ python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros,
 <a id="30"></a>
 ## 30 · Parmentier y la papa vigilada
 
-<img src="partituras/30.webp" width="560" alt="Réplica 30 en sus dos formatos">
+<img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/partituras/30.webp" width="560" alt="Réplica 30 en sus dos formatos">
 
 **Qué la distingue:** Un marco gira alrededor de la cara mientras las fotos cambian cada 3 cuadros.
 
