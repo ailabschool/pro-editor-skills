@@ -1,0 +1,253 @@
+{
+ "tema": "33 horas: el viaje de una ola",
+ "archivos": [
+  {
+   "a": "src/rostro.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-a-man-rubs-his-face-near-the-sea/1080p.mp4",
+   "ini": 0.0,
+   "dur": 6.0,
+   "tam": [
+    1920,
+    -2
+   ],
+   "vel": 0.96
+  },
+  {
+   "a": "src/cierre.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-surfer-zips-up-wetsuit-on-beach/1080p.mp4",
+   "ini": 0.0,
+   "dur": 6.2,
+   "tam": [
+    1920,
+    -2
+   ],
+   "vel": 0.96
+  },
+  {
+   "a": "src/traje.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-a-man-puts-on-wetsuit/1080p.mp4",
+   "ini": 3.2,
+   "dur": 4.4,
+   "tam": [
+    1920,
+    -2
+   ],
+   "vel": 0.96
+  },
+  {
+   "a": "src/cera.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-a-man-in-wetsuit-waxes-the-surfboard/1080p.mp4",
+   "ini": 3.4,
+   "dur": 3.7,
+   "tam": [
+    1920,
+    -2
+   ],
+   "vel": 0.96
+  },
+  {
+   "a": "src/camina.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-surfer-walks-towards-waves/1080p.mp4",
+   "ini": 5.6,
+   "dur": 3.9,
+   "tam": [
+    1920,
+    -2
+   ],
+   "vel": 0.96
+  },
+  {
+   "a": "src/roca.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-solitary-silhouette-on-the-rocky-shore/1080p.mp4",
+   "ini": 0.4,
+   "dur": 5.0,
+   "tam": [
+    1920,
+    -2
+   ],
+   "vel": 0.96
+  },
+  {
+   "a": "src/mira.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-man-stands-by-the-sea-at-sunset/1080p.mp4",
+   "ini": 4.0,
+   "dur": 4.4,
+   "tam": [
+    1920,
+    -2
+   ],
+   "vel": 0.96
+  },
+  {
+   "a": "src/espera.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-serene-surfer-gazing-at-the-sea/1080p.mp4",
+   "ini": 3.0,
+   "dur": 4.4,
+   "tam": [
+    1920,
+    -2
+   ],
+   "vel": 0.96
+  },
+  {
+   "a": "src/contraluz.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-surfer-girl-s-silhouette-at-sunset-4101/1080p.mp4",
+   "ini": 4.2,
+   "dur": 6.6,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/cera_macro.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-man-waxes-a-surfboard-9931/1080p.mp4",
+   "ini": 2.0,
+   "dur": 3.6,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/tubo.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-surfer-gets-a-barrel-in-indonesia-1105/1080p.mp4",
+   "ini": 11.2,
+   "dur": 6.4,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/ola_a.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-surfing-on-the-waves-3148/1080p.mp4",
+   "ini": 6.0,
+   "dur": 7.6,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/ola_b.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-riding-the-waves-5758/1080p.mp4",
+   "ini": 12.0,
+   "dur": 6.0,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/ola_c.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-slow-motion-surfing-3418/1080p.mp4",
+   "ini": 10.2,
+   "dur": 7.0,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/ola_gris.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-man-surfing-5093/1080p.mp4",
+   "ini": 4.0,
+   "dur": 5.0,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/muralla.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-large-waves-crashing-near-the-coast-5201/1080p.mp4",
+   "ini": 10.4,
+   "dur": 6.8,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/fuerte.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-large-waves-crashing-on-the-rocky-shore-8765/1080p.mp4",
+   "ini": 0.6,
+   "dur": 3.2,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/negra.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-waves-crashing-together-6456/1080p.mp4",
+   "ini": 3.0,
+   "dur": 4.4,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/noche.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-waves-breaking-at-the-seashore-9929/1080p.mp4",
+   "ini": 0.4,
+   "dur": 3.4,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/sol.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-surfing-as-the-sunsets-7531/1080p.mp4",
+   "ini": 5.6,
+   "dur": 3.2,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/cenital.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-man-paddling-over-the-waves-4609/1080p.mp4",
+   "ini": 6.0,
+   "dur": 5.0,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/rema.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-paddling-over-the-waves-9118/1080p.mp4",
+   "ini": 0.2,
+   "dur": 3.2,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/gorro.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-a-focused-man-on-a-stormy-day/1080p.mp4",
+   "ini": 1.0,
+   "dur": 3.8,
+   "tam": [
+    1920,
+    -2
+   ]
+  },
+  {
+   "a": "src/salto.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-jumping-in-the-sea-whilst-holding-a-surfboard-462/1080p.mp4",
+   "ini": 2.2,
+   "dur": 5.4,
+   "tam": [
+    1920,
+    -2
+   ]
+  }
+ ]
+}

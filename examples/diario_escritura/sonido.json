@@ -1,0 +1,47 @@
+{
+ "idea": "La cabeza no se calla: un pulso ajeno y el corazón marcan cada pendiente, cada vez más juntos, hasta que se va la luz y hay silencio. El interruptor abre la segunda mitad: cuerda suave, pluma sobre papel, cuatro tachones y una respiración que por fin baja.",
+ "dur": 25.0,
+ "musica": {
+  "titulo": "Echoes", "autor": "Andrew Ev", "url": "https://assets.mixkit.co/music/188/188.mp3",
+  "tramos": [
+   {"de": 0, "a": 10.25, "ini": 61.5, "vel": 0.988, "vol": -2, "sale": 0.02, "que": "el pulso de la cabeza; muere con la luz"},
+   {"de": 12.292, "a": 25.0, "ini": 11.81, "vol": -2, "entra": 0.25, "sale": 1.3, "url": "https://assets.mixkit.co/music/187/187.mp3", "que": "cuerda suave, de madrugada («Mountains», Andrew Ev)"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.02, "url": "https://assets.mixkit.co/active_storage/sfx/2132/2132.wav", "vol": -15, "pan": 0.2, "pico": 0.02, "antes": 0.01, "cola": 2.4, "que": "el reloj zumba"},
+  {"s": 0.04, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": 0, "pico": 0.035, "antes": 0.03, "cola": 0.6, "que": "despierta"},
+  {"s": 0.77, "url": "https://assets.mixkit.co/active_storage/sfx/2369/2369.wav", "vol": -8, "pan": 0.25, "pico": 0.15, "antes": 0.03, "cola": 0.18, "que": "rayones"},
+  {"s": 1.12, "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998.wav", "vol": -9, "pan": -0.2, "pico": 0.045, "antes": 0.03, "cola": 0.5, "que": "encierra la hora"},
+  {"s": 1.55, "url": "https://assets.mixkit.co/active_storage/sfx/3194/3194.wav", "vol": -7, "pan": 0.2, "pico": 0.1, "antes": 0.05, "cola": 0.85, "que": "otra vez."},
+  {"s": 4.43, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": 1, "pico": 0.035, "antes": 0.03, "cola": 0.6, "baja": 2, "que": "TE SOBRAN"},
+  {"s": 5.55, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": 1, "pico": 0.035, "antes": 0.03, "cola": 0.55, "baja": 2, "que": "CUENTAS"},
+  {"s": 6.14, "url": "https://assets.mixkit.co/active_storage/sfx/2531/2531.wav", "vol": -13, "pan": 0.35, "pico": 3.2, "antes": 0.1, "cola": 0.36, "que": "teclas"},
+  {"s": 6.55, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": 2, "pico": 0.035, "antes": 0.03, "cola": 0.5, "baja": 2, "que": "PENDIENTES"},
+  {"s": 7.51, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": 2, "pico": 0.035, "antes": 0.03, "cola": 0.5, "baja": 2, "que": "DISCULPAS"},
+  {"s": 8.18, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": 0, "vel": 1.06, "pico": 0.035, "antes": 0.03, "cola": 0.4, "que": "más rápido"},
+  {"s": 8.64, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": 3, "vel": 1.03, "pico": 0.035, "antes": 0.03, "cola": 0.45, "baja": 2, "que": "MIEDOS"},
+  {"s": 9.14, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": 1, "vel": 1.1, "pico": 0.035, "antes": 0.03, "cola": 0.4, "que": "más rápido"},
+  {"s": 9.76, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": 0, "vel": 0.95, "pico": 0.065, "antes": 0.05, "cola": 0.2, "que": "cuentas"},
+  {"s": 9.89, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": 1, "vel": 0.98, "pico": 0.065, "antes": 0.05, "cola": 0.2, "que": "pendientes"},
+  {"s": 10.01, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": 2, "vel": 1.01, "pico": 0.065, "antes": 0.05, "cola": 0.2, "que": "disculpas"},
+  {"s": 10.14, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": 3, "vel": 1.04, "pico": 0.065, "antes": 0.05, "cola": 0.2, "que": "miedos"},
+  {"s": 10.25, "url": "https://assets.mixkit.co/active_storage/sfx/790/790.wav", "vol": -7, "pico": 2.54, "antes": 1.7, "cola": 0.02, "que": "sube hasta el apagón"},
+  {"s": 10.43, "url": "https://assets.mixkit.co/active_storage/sfx/2582/2582.wav", "vol": -3, "pan": 0.15, "pico": 0.01, "antes": 0.01, "cola": 0.3, "que": "el interruptor"},
+  {"s": 10.51, "url": "https://assets.mixkit.co/active_storage/sfx/2594/2594.wav", "vol": -15, "pan": 0.2, "pico": 0.13, "antes": 0.03, "cola": 0.2, "que": "parpadea"},
+  {"s": 10.63, "url": "https://assets.mixkit.co/active_storage/sfx/2585/2585.wav", "vol": -9, "pan": 0.15, "pico": 0.01, "antes": 0.01, "cola": 0.12, "que": "parpadea"},
+  {"s": 10.8, "url": "https://assets.mixkit.co/active_storage/sfx/2582/2582.wav", "vol": -6, "pan": 0.15, "vel": 0.95, "pico": 0.01, "antes": 0.01, "cola": 0.3, "que": "queda prendida"},
+  {"s": 11.6, "url": "https://assets.mixkit.co/active_storage/sfx/2678/2678.wav", "vol": -16, "pan": -0.2, "pico": 3.0, "antes": 0.8, "cola": 3.2, "que": "la ciudad, lejos"},
+  {"s": 15.57, "url": "https://assets.mixkit.co/active_storage/sfx/1105/1105.wav", "vol": -9, "pan": 0.2, "pico": 0.33, "antes": 0.14, "cola": 0.4, "que": "abre la libreta"},
+  {"s": 16.32, "url": "https://assets.mixkit.co/active_storage/sfx/2368/2368.wav", "vol": -7, "pan": -0.15, "pico": 0.08, "antes": 0.07, "cola": 2.0, "que": "escribe"},
+  {"s": 18.94, "url": "https://assets.mixkit.co/active_storage/sfx/2370/2370.wav", "vol": -8, "pan": 0.1, "pico": 0.03, "antes": 0.02, "cola": 1.25, "que": "cuentas, pendientes, disculpas, miedos"},
+  {"s": 20.31, "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998.wav", "vol": -8, "pan": -0.3, "pico": 0.045, "antes": 0.03, "cola": 0.18, "agudos": 7000, "que": "tacha"},
+  {"s": 20.48, "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998.wav", "vol": -8, "pan": 0.3, "vel": 1.04, "pico": 0.045, "antes": 0.03, "cola": 0.18, "agudos": 7000, "que": "tacha"},
+  {"s": 20.64, "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998.wav", "vol": -7, "pan": -0.2, "vel": 0.96, "pico": 0.045, "antes": 0.03, "cola": 0.18, "agudos": 7000, "que": "tacha"},
+  {"s": 20.81, "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998.wav", "vol": -7, "pan": 0.2, "vel": 1.02, "pico": 0.045, "antes": 0.03, "cola": 0.25, "agudos": 7000, "que": "tacha"},
+  {"s": 21.22, "url": "https://assets.mixkit.co/active_storage/sfx/2368/2368.wav", "vol": -6, "pico": 0.08, "antes": 0.06, "cola": 1.2, "que": "suéltalo"},
+  {"s": 23.05, "url": "https://assets.mixkit.co/active_storage/sfx/1914/1914.wav", "vol": -11, "pico": 0.47, "antes": 0.4, "cola": 1.6, "que": "por fin respira hondo"}
+ ],
+ "calla": [[10.27, 10.4]],
+ "sale": 0.7
+}

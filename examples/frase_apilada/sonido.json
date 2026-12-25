@@ -1,0 +1,37 @@
+{
+ "idea": "Una máquina de escribir y un piano. Cada palabra es una tecla; el piano espera lejos y se abre con «al fin», cuando aparece la voz.",
+ "dur": 8.433,
+ "musica": {
+  "titulo": "Piano Reflections", "autor": "Ahjay Stelino", "url": "https://assets.mixkit.co/music/22/22.mp3",
+  "tramos": [
+   {"de": 0, "a": 5.467, "ini": 185.69, "vel": 0.992, "vol": -6, "agudos": 900, "que": "lejos"},
+   {"de": 5.467, "a": 8.433, "vol": 1, "entra": 0.004, "sale": 0.6, "que": "se abre con «al fin»"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.18, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "pan": -0.12, "vel": 1, "pico": 0.115, "antes": 0.03, "cola": 0.16, "que": "Primero"},
+  {"s": 0.74, "url": "https://assets.mixkit.co/active_storage/sfx/1366/1366.wav", "vol": -9, "pan": 0, "vel": 0.96, "pico": 0.15, "antes": 0.03, "cola": 0.16, "que": "copias"},
+  {"s": 1.24, "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav", "vol": -12, "pan": 0.12, "vel": 1.05, "pico": 0.15, "antes": 0.03, "cola": 0.16, "que": "a"},
+  {"s": 1.71, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "pan": -0.12, "vel": 0.98, "pico": 0.115, "antes": 0.03, "cola": 0.16, "que": "todos"},
+  {"s": 2.21, "url": "https://assets.mixkit.co/active_storage/sfx/1366/1366.wav", "vol": -9, "pan": 0, "vel": 1, "pico": 0.15, "antes": 0.03, "cola": 0.16, "que": "Luego"},
+  {"s": 2.61, "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav", "vol": -12, "pan": 0.12, "vel": 0.96, "pico": 0.15, "antes": 0.03, "cola": 0.16, "que": "te"},
+  {"s": 3.01, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "pan": -0.12, "vel": 1.05, "pico": 0.115, "antes": 0.03, "cola": 0.16, "que": "sale"},
+  {"s": 3.44, "url": "https://assets.mixkit.co/active_storage/sfx/1366/1366.wav", "vol": -9, "pan": 0, "vel": 0.98, "pico": 0.15, "antes": 0.03, "cola": 0.16, "que": "mal"},
+  {"s": 3.78, "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav", "vol": -12, "pan": 0.12, "vel": 1, "pico": 0.15, "antes": 0.03, "cola": 0.16, "que": "Y"},
+  {"s": 4.11, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "pan": -0.12, "vel": 0.96, "pico": 0.115, "antes": 0.03, "cola": 0.16, "que": "un"},
+  {"s": 4.44, "url": "https://assets.mixkit.co/active_storage/sfx/1366/1366.wav", "vol": -9, "pan": 0, "vel": 1.05, "pico": 0.15, "antes": 0.03, "cola": 0.16, "que": "martes"},
+  {"s": 4.78, "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav", "vol": -12, "pan": 0.12, "vel": 0.98, "pico": 0.15, "antes": 0.03, "cola": 0.16, "que": "cualquiera"},
+  {"s": 5.11, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "pan": -0.12, "vel": 1, "pico": 0.115, "antes": 0.03, "cola": 0.16, "que": "aparece"},
+  {"s": 5.48, "url": "https://assets.mixkit.co/active_storage/sfx/1362/1362.wav", "vol": -5, "pico": 0.015, "antes": 0.01, "cola": 0.4, "que": "al fin"},
+  {"s": 5.74, "url": "https://assets.mixkit.co/active_storage/sfx/1366/1366.wav", "vol": -6, "pan": 0.1, "pico": 0.15, "antes": 0.03, "cola": 0.2, "que": "tu"},
+  {"s": 6.04, "url": "https://assets.mixkit.co/active_storage/sfx/1362/1362.wav", "vol": -2, "vel": 0.95, "pico": 0.015, "antes": 0.01, "cola": 0.6, "que": "voz"},
+  {"s": 6.34, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -13, "pan": -0.4, "vel": 0.94, "pico": 0.115, "antes": 0.03, "cola": 0.1, "que": "cambia de letra"},
+  {"s": 6.61, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -13, "pan": -0.27, "vel": 0.97, "pico": 0.115, "antes": 0.03, "cola": 0.1, "que": "cambia de letra"},
+  {"s": 6.87, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -13, "pan": -0.14, "vel": 1.0, "pico": 0.115, "antes": 0.03, "cola": 0.1, "que": "cambia de letra"},
+  {"s": 7.14, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -13, "pan": -0.01, "vel": 1.03, "pico": 0.115, "antes": 0.03, "cola": 0.1, "que": "cambia de letra"},
+  {"s": 7.41, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -13, "pan": 0.12, "vel": 1.06, "pico": 0.115, "antes": 0.03, "cola": 0.1, "que": "cambia de letra"},
+  {"s": 7.67, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -13, "pan": 0.25, "vel": 1.09, "pico": 0.115, "antes": 0.03, "cola": 0.1, "que": "cambia de letra"},
+  {"s": 7.98, "url": "https://assets.mixkit.co/active_storage/sfx/1368/1368.wav", "vol": -10, "pan": 0.2, "pico": 0.16, "antes": 0.03, "cola": 0.42, "sale": 0.2, "que": "fin de renglón"}
+ ],
+ "sale": 0.3
+}

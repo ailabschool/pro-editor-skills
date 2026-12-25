@@ -73,6 +73,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -132,6 +133,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -185,6 +187,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -248,6 +251,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -311,6 +315,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -374,6 +379,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -680,6 +686,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -739,6 +746,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -798,6 +806,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -870,6 +879,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -924,6 +934,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -983,6 +994,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1042,6 +1054,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1095,13 +1108,14 @@
        "at": 3,
        "x": 0.07,
        "y": 0.655,
-       "size": 0.118,
+       "size": 0.098,
        "color": "#dc2d21",
        "kind": "black",
        "shadow": 0,
        "anchor": "l"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1155,6 +1169,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1214,6 +1229,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1267,6 +1283,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1320,6 +1337,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1373,6 +1391,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1426,6 +1445,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1479,6 +1499,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1532,6 +1553,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1595,6 +1617,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1648,6 +1671,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1708,6 +1732,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1768,6 +1793,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1821,6 +1847,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1881,6 +1908,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -1941,6 +1969,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -2011,6 +2040,7 @@
        "shadow": 0.02
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -2018,7 +2048,7 @@
   {
    "src": "src/ella_mesa.mp4",
    "in": 5.0,
-   "dur": 34,
+   "dur": 21,
    "look": "none",
    "post": [
     {
@@ -2048,15 +2078,15 @@
    "cam": {
     "s": [
      1.04,
-     1.0665
+     1.0564
     ],
     "x": [
      -0.3681,
-     -0.4888
+     -0.4407
     ],
     "y": [
      -0.02,
-     -0.0333
+     -0.0282
     ]
    },
    "gfx": [
@@ -2090,17 +2120,63 @@
        "size": 0.084,
        "color": "#ffffff",
        "kind": "black"
-      },
+      }
+     ],
+     "shadow_a": 0.34,
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/guitarra.mp4",
+   "in": 0.15,
+   "dur": 13,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.456,
+     "temp": 0.06,
+     "sat": 0.92,
+     "contraste": 1.14,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
+   "cam": {
+    "s": [
+     1.05,
+     1.0602
+    ],
+    "x": [
+     -0.083,
+     -0.0838
+    ],
+    "y": [
+     -0.0025,
+     -0.003
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
       {
        "t": "aprendan",
-       "at": 21,
-       "x": 0.77,
-       "y": 0.515,
+       "at": 0,
+       "x": 0.5,
+       "y": 0.655,
        "size": 0.084,
        "color": "#ffffff",
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]
@@ -2200,6 +2276,7 @@
        "kind": "black"
       }
      ],
+     "shadow_a": 0.34,
      "adapta": true
     }
    ]

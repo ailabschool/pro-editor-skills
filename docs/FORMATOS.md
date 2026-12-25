@@ -210,12 +210,6 @@ Cada vista muestra el ejemplo de la skill en movimiento: horizontal (1920×1080)
 
 [Cuadros fijos](../skills/montaje-por-bloques/formatos.jpg) · Ejemplo: [`examples/montaje_bloques/edl_169.json`](../examples/montaje_bloques/edl_169.json) (16:9) · [`examples/montaje_bloques/edl_916.json`](../examples/montaje_bloques/edl_916.json) (9:16)
 
-## [`montaje-racimo-palabra-exacta`](../skills/montaje-racimo-palabra-exacta)
-
-![montaje-racimo-palabra-exacta en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/nuevas/montaje-racimo-palabra-exacta.webp)
-
-[Cuadros fijos](../skills/montaje-racimo-palabra-exacta/formatos.jpg) · Ejemplo: [`skills/montaje-racimo-palabra-exacta/scripts/ejemplo/luna.py`](../skills/montaje-racimo-palabra-exacta/scripts/ejemplo/luna.py) (los dos formatos; no usa EDL)
-
 ## [`montaje-relleno-fractal`](../skills/montaje-relleno-fractal)
 
 ![montaje-relleno-fractal en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/montaje-relleno-fractal-formatos.webp)
@@ -437,18 +431,6 @@ No tienen un «look» propio: preparan, ordenan, dan sonido o revisan. Esto es l
 ### [`diseno-sonoro-partitura`](../skills/diseno-sonoro-partitura)
 
 ![diseno-sonoro-partitura: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/diseno-sonoro-partitura/ejemplo.jpg)
-
-### [`musica-original-ace-step`](../skills/musica-original-ace-step)
-
-![musica-original-ace-step: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/musica-original-ace-step/ejemplo.jpg)
-
-### [`revision-pronunciacion-voz`](../skills/revision-pronunciacion-voz)
-
-![revision-pronunciacion-voz: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/revision-pronunciacion-voz/ejemplo.jpg)
-
-### [`granja-render-por-tramos`](../skills/granja-render-por-tramos)
-
-![granja-render-por-tramos: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/granja-render-por-tramos/ejemplo.jpg)
 
 ### [`diseno-sonoro-por-cortes`](../skills/diseno-sonoro-por-cortes)
 

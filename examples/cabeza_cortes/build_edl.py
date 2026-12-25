@@ -126,7 +126,7 @@ GUION = [
      "capas": [{"img": "src/" + GRAB, "crop": [.025, .03, .972, .905], "box": F([.335, .5, .755, None], [.5, .36, .90, None]) if FMT != "4:3" else [.5, .39, .74, None], "sombra": .30}],
      "gfx": [{"type": "cc_texto", "start": 0, "items": [
          T("memoria", 0, x=XG, y=F(.46, .60) if FMT != "4:3" else .845, color=OSCURO, anchor="l"),
-         T("procedimental.", 3, x=XG, y=F(.555, .655) if FMT != "4:3" else .935, size=F(.080, .118), color=ROJO, shadow=0, anchor="l")]}]},
+         T("procedimental.", 3, x=XG, y=F(.555, .655) if FMT != "4:3" else .935, size=F(.080, .098), color=ROJO, shadow=0, anchor="l")]}]},
     # tres oficios
     toma("panadero", 18, .3, (.52, .35), 1.0, dict(foco=(.55, .4)), items=[T("La del panadero")], lz=luz(1.45, .16, negro=.03)),
     toma("masa_golpe", 18, .45, (.6, .5), 1.05, dict(foco=(.68, .5)), items=[T("que ya no mide.", x=F(.29, .5), y=F(.74, .70))], lz=luz(1.2, .16, contraste=1.25, cae=[.6, .55, .5, .75])),
@@ -147,8 +147,9 @@ GUION = [
     toma("barro_cilindro", 15, .4, (.54, .5), 1.0, dict(foco=(.54, .5)), items=[T("Y un día", y=F(.5, .5))], lz=barro(.86, .52, .5)),
     toma("cuello_vasija", 38, .9, (.55, .45), 1.12, dict(foco=(.57, .45), s=1.0), items=[
         T("sale", 0, x=F(.22, .27), y=F(.60, .575)), T("sola.", 10, x=F(.29, .5), y=F(.79, .67), size=F(.34, .36), kind="script", shadow=.02)], lz=barro(.86, .58, .42)),
-    # cierre: la pregunta se queda alrededor de la cara; un reencuadre seco para la última
-    mesa(34, 5.0, PREGUNTA, s=1.30, foco=(.612, .43), fin=(.645, .44), cy=.42, sv=1.04, vaso=[[.40, .85, .42, .26, .40]]),
+    # cierre: la pregunta se queda alrededor de la cara; un corte a manos y regreso para la última
+    mesa(21, 5.0, PREGUNTA[:3], s=1.30, foco=(.612, .43), fin=(.632, .435), cy=.42, sv=1.04, vaso=[[.40, .85, .42, .26, .40]]),
+    toma("guitarra", 13, .15, (.60, .55), 1.35, dict(foco=(.525, .55), s=1.05), items=[T("aprendan")], lz=luz(1.3, .06)),
     mesa(37, 5.0 + 34 / 24, [dict(q, at=0) for q in PREGUNTA] + [T("tus manos?", 0, y=F(.755, .665), size=F(.115, .125))],
          s=1.52, foco=(.650, .44), fin=(.685, .45), cy=.42, sv=1.20, vaso=[[.40, .87, .46, .27, .38]]),
 ]
@@ -156,6 +157,7 @@ GUION = [
 shots = GUION
 for sh in shots:
     for g in sh.get("gfx", []):
+        g["shadow_a"] = .34                 # sombra apenas: que no se vea en la ropa negra
         if FMT != "4:3":
             g["adapta"] = True
 

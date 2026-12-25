@@ -4,7 +4,7 @@ Nada del reel de referencia (DbDyLzSRqMI) se reutiliza: ni la persona, ni textos
 
 ## Clips de Mixkit (no vienen en el repo; los baja `kit/material.py`)
 
-Licencia: **Mixkit Stock Video Free License** (revisada en la ficha de cada clip el 25 de diciembre de 2026): permite usarlos dentro de un video, también comercial y en redes de empresa; no permite repartir el clip suelto. No pide atribución. Las personas que aparecen son modelos del banco de video: no se les nombra ni se les atribuye lo que dice el texto.
+Licencia: **Mixkit Stock Video Free License** (comprobada en la ficha de cada id el 25 de diciembre de 2026: todas dicen `copyrightNotice: Free`): permite usarlos dentro de un video, también comercial y en redes de empresa; no permite repartir el clip suelto. No pide atribución. Las personas que aparecen son modelos del banco de video: no se les nombra ni se les atribuye lo que dice el texto.
 
 | Archivo | Tramo | Ficha |
 |---|---|---|

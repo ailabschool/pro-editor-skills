@@ -1,0 +1,39 @@
+{
+ "idea": "Un reflector que se prende y una orquesta que te mira. Cuando entra alguien se corta todo; la estática de «sin testigos» parte la pieza y la segunda mitad crece hasta «y que te vean».",
+ "dur": 25.0,
+ "musica": {
+  "titulo": "The Journey", "autor": "Ahjay Stelino", "url": "https://assets.mixkit.co/music/79/79.mp3",
+  "tramos": [
+   {"de": 0, "a": 5.9, "ini": 13.45, "vel": 1.02, "vol": 0, "que": "desde el reflector"},
+   {"de": 6.067, "a": 13.467, "vol": 0, "entra": 0.02, "que": "vuelve cuando entra alguien"},
+   {"de": 13.833, "a": 18.0, "ini": 26.84, "vel": 1.04, "vol": -1, "que": "la vergüenza habla bajo"},
+   {"de": 18.0, "a": 20.6, "vol": 0, "que": "voltea"},
+   {"de": 20.6, "a": 22.167, "vol": -4, "agudos": 900, "que": "nadie se va a acordar"},
+   {"de": 22.167, "a": 25.0, "vol": 1, "sale": 0.5, "que": "cierre completo"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -2, "pico": 0.275, "antes": 0.05, "cola": 0.5, "que": "se prende el reflector"},
+  {"s": 0.06, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.04, "cola": 1.0, "que": "se prende el reflector"},
+  {"s": 1.92, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "«vean»"},
+  {"s": 4.58, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -12, "pan": -0.3, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "baila"},
+  {"s": 5.25, "url": "https://assets.mixkit.co/active_storage/sfx/2709/2709.wav", "vol": -12, "pan": 0.3, "antes": 0.15, "cola": 0.6, "que": "el elevador"},
+  {"s": 6.09, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -1, "vel": 0.95, "pico": 0.17, "antes": 0.03, "cola": 1.0, "que": "entra alguien"},
+  {"s": 6.88, "url": "https://assets.mixkit.co/active_storage/sfx/1095/1095.wav", "vol": -9, "antes": 0.05, "cola": 0.28, "sale": 0.02, "que": "cola de película"},
+  {"s": 7.19, "url": "https://assets.mixkit.co/active_storage/sfx/1143/1143.wav", "vol": -3, "pico": 0.555, "antes": 0.12, "cola": 1.0, "baja": 2, "que": "te ven"},
+  {"s": 10.45, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -5, "pico": 0.015, "antes": 0.01, "cola": 0.6, "que": "entonces no era miedo"},
+  {"s": 11.79, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -2, "pico": 0.17, "antes": 0.08, "cola": 1.1, "que": "era pura vergüenza"},
+  {"s": 13.02, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -8, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "ráfaga"},
+  {"s": 13.35, "url": "https://assets.mixkit.co/active_storage/sfx/1095/1095.wav", "vol": -9, "antes": 0.03, "cola": 0.12, "sale": 0.02, "que": "cola de película"},
+  {"s": 13.48, "url": "https://assets.mixkit.co/active_storage/sfx/2561/2561.wav", "vol": -5, "pico": 0.29, "antes": 0.02, "cola": 0.33, "sale": 0.01, "que": "sin testigos"},
+  {"s": 14.92, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -14, "pan": 0.3, "pico": 0.16, "antes": 0.12, "cola": 0.4, "que": "el círculo de luz"},
+  {"s": 15.79, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -8, "pico": 0.275, "antes": 0.05, "cola": 0.4, "que": "un reflector"},
+  {"s": 17.99, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "vel": 0.95, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "voltea"},
+  {"s": 18.79, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -13, "pan": -0.4, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "cada quien"},
+  {"s": 19.72, "url": "https://assets.mixkit.co/active_storage/sfx/2605/2605.wav", "vol": -14, "pan": 0.4, "pico": 0.225, "antes": 0.15, "cola": 0.3, "que": "el suyo"},
+  {"s": 22.19, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 0, "pico": 0.17, "antes": 0.1, "cola": 0.9, "baja": 2, "que": "NADIE."},
+  {"s": 24.12, "url": "https://assets.mixkit.co/active_storage/sfx/2908/2908.wav", "vol": -4, "pico": 1.0, "antes": 0.25, "cola": 0.85, "que": "y que te vean"}
+ ],
+ "calla": [[5.93, 6.05]],
+ "sale": 0.4
+}
