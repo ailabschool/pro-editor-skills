@@ -1,0 +1,30 @@
+{
+ "idea": "La banda toca de verdad y el lápiz la sigue: en cada pareja se oye un trazo antes del cambio. Al final se va la banda y solo queda el rayón.",
+ "dur": 13.96,
+ "musica": {
+  "titulo": "Swing is the Answer", "autor": "Diego Nava", "url": "https://assets.mixkit.co/music/526/526.mp3",
+  "tramos": [
+   {"de": 0, "a": 12.0, "ini": 34.25, "vel": 0.98, "vol": 0, "sale": 0.05, "que": "la banda"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.12, "url": "https://assets.mixkit.co/active_storage/sfx/2370/2370.wav", "vol": -8, "pan": -0.4, "pico": 0.03, "antes": 0.02, "cola": 0.7, "agudos": 6000, "que": "el primer trazo"},
+  {"s": 1.69, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -9, "pan": -0.4, "vel": 1, "pico": 0.325, "antes": 0.06, "cola": 0.25, "que": "otra pareja"},
+  {"s": 2.73, "url": "https://assets.mixkit.co/active_storage/sfx/2367/2367.wav", "vol": -10, "pan": -0.3, "vel": 1.04, "pico": 0.07, "antes": 0.06, "cola": 0.25, "que": "otra pareja"},
+  {"s": 3.53, "url": "https://assets.mixkit.co/active_storage/sfx/1104/1104.wav", "vol": -9, "pan": 0.3, "vel": 0.97, "pico": 0.14, "antes": 0.06, "cola": 0.25, "que": "otra pareja"},
+  {"s": 4.57, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -9, "pan": -0.4, "vel": 1, "pico": 0.325, "antes": 0.06, "cola": 0.25, "que": "otra pareja"},
+  {"s": 5.45, "url": "https://assets.mixkit.co/active_storage/sfx/2367/2367.wav", "vol": -10, "pan": -0.3, "vel": 1.04, "pico": 0.07, "antes": 0.06, "cola": 0.25, "que": "otra pareja"},
+  {"s": 6.49, "url": "https://assets.mixkit.co/active_storage/sfx/1104/1104.wav", "vol": -9, "pan": 0.3, "vel": 0.97, "pico": 0.14, "antes": 0.06, "cola": 0.25, "que": "otra pareja"},
+  {"s": 7.37, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -9, "pan": -0.4, "vel": 1, "pico": 0.325, "antes": 0.06, "cola": 0.25, "que": "otra pareja"},
+  {"s": 8.33, "url": "https://assets.mixkit.co/active_storage/sfx/2367/2367.wav", "vol": -10, "pan": -0.3, "vel": 1.04, "pico": 0.07, "antes": 0.06, "cola": 0.25, "que": "otra pareja"},
+  {"s": 9.37, "url": "https://assets.mixkit.co/active_storage/sfx/1104/1104.wav", "vol": -9, "pan": 0.3, "vel": 0.97, "pico": 0.14, "antes": 0.06, "cola": 0.25, "que": "otra pareja"},
+  {"s": 10.41, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -9, "pan": -0.4, "vel": 1, "pico": 0.325, "antes": 0.06, "cola": 0.25, "que": "otra pareja"},
+  {"s": 10.73, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -11, "pan": -0.3, "vel": 1, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ráfaga"},
+  {"s": 11.05, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -11, "pan": 0.3, "vel": 1.04, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ráfaga"},
+  {"s": 11.37, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -11, "pan": -0.3, "vel": 1, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ráfaga"},
+  {"s": 11.69, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -11, "pan": 0.3, "vel": 1.04, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ráfaga"},
+  {"s": 12.45, "url": "https://assets.mixkit.co/active_storage/sfx/2368/2368.wav", "vol": -1, "pan": -0.3, "pico": 0.08, "antes": 0.03, "cola": 1.2, "que": "un rayón"}
+ ],
+ "calla": [[12.05, 12.35]],
+ "sale": 0.3
+}

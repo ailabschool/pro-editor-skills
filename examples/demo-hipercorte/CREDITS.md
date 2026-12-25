@@ -17,7 +17,24 @@ Recortados a 1–3 s, 1080p, 24 cuadros/s, sin audio.
 | `oro_macro.mp4` | [Webb_Mirror_Phasing_ChamberA_Social_media-h264](https://images.nasa.gov/details/Webb_Mirror_Phasing_ChamberA_Social_media-h264) | 1:08.1 | NASA Goddard |
 | `orbita.mp4` | la misma | 2:17.55 | NASA Goddard |
 
-Los técnicos salen de espaldas y con traje de cuarto limpio: no se identifica a nadie.
+### Gente (NASA, dominio público)
+| Archivo | Ficha | Desde | Autor |
+|---|---|---|---|
+| `grua_abierto.mp4` | [Requires Precision (2019)](https://images.nasa.gov/details/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4) | 0:24.8 | NASA |
+| `grua_cerca.mp4` | [Requires Precision (2019)](https://images.nasa.gov/details/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4) | 0:35.3 | NASA |
+| `grua_lado.mp4` | [Requires Precision (2019)](https://images.nasa.gov/details/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4) | 0:37.0 | NASA |
+| `giran_oro.mp4` | [OTE Engineering History (2019)](https://images.nasa.gov/details/OTE-Engineering-History) | 0:32.0 | NASA |
+| `guantes.mp4` | [Requires Precision (2019)](https://images.nasa.gov/details/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4) | 2:48.1 | NASA |
+| `arnes.mp4` | [Requires Precision (2019)](https://images.nasa.gov/details/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4) | 2:49.9 | NASA |
+| `aplauso.mp4` | [This Week @NASA, 14 ene 2022](https://images.nasa.gov/details/A%20Major%20Milestone%20for%20the%20James%20Webb%20Space%20Telescope%20on%20This%20Week%20@NASA%20%E2%80%93%20January%2014,%202022) | 0:19.1 | NASA |
+| `aplauso_manos.mp4` | [This Week @NASA, 14 ene 2022](https://images.nasa.gov/details/A%20Major%20Milestone%20for%20the%20James%20Webb%20Space%20Telescope%20on%20This%20Week%20@NASA%20%E2%80%93%20January%2014,%202022) | 0:30.7 | NASA |
+| `sala_control.mp4` | [29 Days on the Edge (2021)](https://images.nasa.gov/details/29_DAYS_ON_THE_EDGE-VOTY_Entry-h264) | 1:59.2 | NASA |
+| `companeros.mp4` | [29 Days on the Edge (2021)](https://images.nasa.gov/details/29_DAYS_ON_THE_EDGE-VOTY_Entry-h264) | 2:03.3 | NASA |
+| `audifono.mp4` | [29 Days on the Edge (2021)](https://images.nasa.gov/details/29_DAYS_ON_THE_EDGE-VOTY_Entry-h264) | 2:03.9 | NASA |
+| `mirada.mp4` | [29 Days on the Edge (2021)](https://images.nasa.gov/details/29_DAYS_ON_THE_EDGE-VOTY_Entry-h264) | 2:05.2 | NASA |
+| `camara_redonda.mp4` | [Requires Precision (2019)](https://images.nasa.gov/details/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4) | 1:23.6 | NASA |
+
+Es personal del telescopio en su trabajo: no se nombra a nadie ni se le atribuyen palabras, y nadie respalda este ejemplo ni a la marca del cierre. La NASA pide permiso de la persona para usar su imagen con fines comerciales: si tu video vende algo, cambia estos planos por gente tuya. El aplauso es del 8 de enero de 2022, cuando terminó de abrirse el espejo.
 
 ## Fotos del despegue (NASA, dominio público)
 | Archivo | Ficha | Crédito |

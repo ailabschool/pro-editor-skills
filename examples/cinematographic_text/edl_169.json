@@ -768,28 +768,12 @@
    "respira": 0.05
   },
   {
-   "scene": "pc_objeto3d",
+   "scene": "ct_casete",
    "dur": 64,
-   "etiqueta": "EPISODIO 01",
-   "sub": "lo que vive a oscuras",
-   "serie": "MAR ADENTRO",
-   "titulo": "Vida sin luz",
-   "fondo": "#14093a",
-   "color": "#5a2bd6",
-   "paleta": [
-    "#ff5fa8",
-    "#d9ccff",
-    "#3a7bff",
-    "#ffd23c"
-   ],
-   "acento": "#ff8cc4",
-   "clean": true,
-   "tin": {
-    "type": "tg_fuga",
-    "frames": 12,
-    "color": "#ff5fb0",
-    "color2": "#ffd0f0"
-   }
+   "src": "src/casete.webp",
+   "luz": "#5a4be0",
+   "filo": "#b6bfff",
+   "fondo": "#0c0730"
   },
   {
    "src": "src/cardumen.mp4",
@@ -830,12 +814,6 @@
      0.0,
      0.0
     ]
-   },
-   "tin": {
-    "type": "tg_fuga",
-    "frames": 10,
-    "color": "#ff5fb0",
-    "color2": "#ffd0f0"
    }
   },
   {
@@ -1319,8 +1297,7 @@
         ]
        ]
       }
-     ],
-     "y": 0.9
+     ]
     },
     {
      "t": "sub",

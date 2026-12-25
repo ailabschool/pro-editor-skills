@@ -13,7 +13,7 @@
  "shots": [
   {
    "scene": "bf_comparativa",
-   "dur": 320,
+   "dur": 349,
    "look": "none",
    "clean": true,
    "cam": {
@@ -24,306 +24,425 @@
    },
    "pares": [
     {
-     "f": 0,
-     "clave": 5,
+     "clave": 8,
      "boceto": {
-      "filas": [
-       0.36,
-       0.64
-      ],
-      "sombreado": 0.2,
-      "rayado_fondo": 0
+      "silueta": 34
      },
      "planos": [
       {
-       "gen": "palabra",
-       "dur": 13,
-       "texto": "Aprende",
-       "cadencia": 0
-      }
-     ]
-    },
-    {
-     "f": 13,
-     "fb": 15,
-     "clave": 10,
-     "planos": [
-      {
-       "src": "src/manos_consola.mp4",
-       "dur": 31,
-       "in": 1.9,
+       "src": "src/sax_v.mp4",
+       "dur": 42,
+       "in": 0.3,
        "cam": {
         "s": [
          1.0,
-         1.16
-        ]
+         1.07
+        ],
+        "x": 0,
+        "y": 0,
+        "ease": "out"
        },
        "look": "none"
       }
-     ]
+     ],
+     "f": 0
     },
     {
-     "f": 44,
-     "fb": 45,
-     "clave": 30,
+     "clave": 8,
+     "boceto": {
+      "silueta": 34
+     },
      "planos": [
       {
-       "src": "src/pintura_musicos.jpg",
-       "dur": 24,
+       "src": "src/trombon_v.mp4",
+       "dur": 26,
+       "in": 0.3,
        "cam": {
         "s": [
-         1.0,
-         1.12
+         1.12,
+         1.2
         ],
-        "x": [
-         0.02,
-         0.02
-        ],
+        "x": 0,
+        "y": -0.02,
         "ease": "out"
        },
        "look": "none"
       },
       {
-       "src": "src/pintura_musicos.jpg",
-       "dur": 19,
+       "src": "src/trombon_v.mp4",
+       "dur": 20,
+       "in": 3.0,
        "cam": {
         "s": [
-         1.38,
-         1.46
+         2.0,
+         2.12
         ],
-        "x": [
-         0.1,
-         0.11
+        "x": 0,
+        "y": 0.42,
+        "ease": "out"
+       },
+       "look": "none",
+       "aterriza": 6
+      }
+     ],
+     "f": 42
+    },
+    {
+     "clave": 10,
+     "boceto": {
+      "silueta": 34
+     },
+     "planos": [
+      {
+       "src": "src/lejos_v.mp4",
+       "dur": 26,
+       "in": 0.4,
+       "cam": {
+        "s": [
+         1.15,
+         1.21
         ],
-        "y": [
-         0.06,
-         0.06
+        "x": 0,
+        "y": 0,
+        "ease": "out"
+       },
+       "look": "none"
+      },
+      {
+       "src": "src/cara.mp4",
+       "dur": 22,
+       "in": 2.4,
+       "cam": {
+        "s": [
+         1.25,
+         1.31
         ],
+        "x": 0.08,
+        "y": -0.12,
         "ease": "out"
        },
        "look": "none",
        "textos": [
         {
-         "t": "Práctica",
+         "t": "Aire",
          "fuente": "serif",
-         "size": 0.13,
-         "x": 0.27,
-         "y": 0.13,
+         "size": 0.15,
+         "x": 0.2,
+         "y": 0.1,
          "en": 0,
-         "fade": 4,
+         "fade": 5,
          "arco": [
-          0.46,
-          0.34
+          0.36,
+          0.5
          ]
         }
        ]
       }
-     ]
+     ],
+     "f": 88
     },
     {
-     "f": 87,
      "clave": 10,
      "boceto": {
-      "sombreado": 0.45
+      "silueta": 34
      },
      "planos": [
       {
-       "gen": "terminal",
-       "dur": 22,
-       "lineas": [
-        "ENTRENANDO",
-        "TU MODELO"
-       ],
-       "de": 40,
-       "a": 62
-      }
-     ]
-    },
-    {
-     "f": 109,
-     "clave": 27,
-     "boceto": {
-      "detalle": 0.8
-     },
-     "planos": [
-      {
-       "gen": "estallido",
-       "dur": 5,
-       "cadencia": 0,
-       "texto": "¡LISTO!"
-      },
-      {
-       "gen": "vuelo",
-       "dur": 29,
-       "srcs": [
-        "src/pintura_segadores.jpg",
-        "src/pintura_cielo.jpg",
-        "src/mapa_monte.jpg",
-        "src/grabado_imprenta.jpg",
-        "src/manuscrito_2.jpg",
-        "src/pintura_musicos.jpg"
-       ],
-       "n": 14
-      }
-     ]
-    },
-    {
-     "f": 143,
-     "clave": 9,
-     "planos": [
-      {
-       "src": "src/cohete.mp4",
-       "dur": 19,
-       "in": 0.6,
-       "cam": {
-        "s": [
-         1.0,
-         1.14
-        ]
-       },
-       "look": "none"
-      },
-      {
-       "gen": "boton",
-       "dur": 17,
-       "texto": "Empezar hoy"
-      }
-     ]
-    },
-    {
-     "f": 179,
-     "clave": 12,
-     "planos": [
-      {
-       "src": "src/tierra.mp4",
-       "dur": 24,
-       "in": 0.2,
-       "aterriza": 9,
+       "src": "src/tuba_v.mp4",
+       "dur": 26,
+       "in": 0.3,
        "cam": {
         "s": [
          1.12,
-         1.0
+         1.04
         ],
+        "x": 0,
+        "y": 0,
         "ease": "out"
        },
        "look": "none",
+       "aterriza": 8,
        "textos": [
         {
-         "t": "Datos",
-         "fuente": "sans",
-         "size": 0.085,
-         "x": 0.7,
-         "y": 0.3,
-         "en": 6,
+         "t": "Peso",
+         "fuente": "serif",
+         "size": 0.12,
+         "x": 0.17,
+         "y": 0.07,
+         "en": 4,
          "fade": 5,
-         "deriva": -0.03
+         "deriva": -0.02
         }
        ]
       },
       {
-       "src": "src/tierra.mp4",
-       "dur": 20,
-       "in": 1.2,
-       "aterriza": 7,
+       "src": "src/tuba_v.mp4",
+       "dur": 22,
+       "in": 2.2,
        "cam": {
         "s": [
-         1.75,
-         1.6
+         1.9,
+         1.75
         ],
-        "x": [
-         0.22,
-         0.16
-        ],
-        "y": [
-         -0.1,
-         -0.1
-        ],
+        "x": 0.1,
+        "y": 0.3,
         "ease": "out"
        },
        "look": "none",
+       "aterriza": 7,
        "textos": [
         {
-         "t": "Modelo",
-         "fuente": "sans",
-         "size": 0.085,
-         "x": 0.28,
-         "y": 0.28,
-         "en": 3,
+         "t": "Pulso",
+         "fuente": "serif",
+         "size": 0.12,
+         "x": 0.2,
+         "y": 0.1,
+         "en": 4,
          "fade": 5,
          "deriva": 0.03
         }
        ]
       },
       {
-       "src": "src/tierra.mp4",
-       "dur": 22,
-       "in": 2.1,
-       "aterriza": 7,
+       "src": "src/tuba_v.mp4",
+       "dur": 24,
+       "in": 4.4,
        "cam": {
         "s": [
-         1.5,
-         1.32
+         1.4,
+         1.28
         ],
-        "x": [
-         -0.2,
-         -0.14
-        ],
-        "y": [
-         0.12,
-         0.1
-        ],
+        "x": -0.06,
+        "y": 0.05,
         "ease": "out"
        },
        "look": "none",
+       "aterriza": 7,
        "textos": [
         {
-         "t": "Criterio",
-         "fuente": "sans",
-         "size": 0.085,
-         "x": 0.68,
-         "y": 0.2,
-         "en": 3,
+         "t": "Calma",
+         "fuente": "serif",
+         "size": 0.12,
+         "x": 0.18,
+         "y": 0.07,
+         "en": 4,
          "fade": 5,
          "deriva": -0.03
         }
        ]
       }
-     ]
+     ],
+     "f": 136
     },
     {
-     "f": 245,
-     "fb": 244,
-     "clave": 20,
+     "clave": 12,
      "boceto": {
-      "sombreado": 0.5,
-      "rayado_fondo": 0.2
+      "silueta": 34
      },
      "planos": [
       {
-       "gen": "objeto",
-       "dur": 39
+       "src": "src/alto_v.mp4",
+       "dur": 26,
+       "in": 0.4,
+       "cam": {
+        "s": [
+         1.12,
+         1.2
+        ],
+        "x": 0,
+        "y": 0,
+        "ease": "out"
+       },
+       "look": "none"
       }
-     ]
+     ],
+     "f": 208
     },
     {
-     "f": 284,
+     "clave": 12,
+     "boceto": {
+      "sombreado": 0.5,
+      "aclara": true,
+      "detalle": 0.8
+     },
+     "planos": [
+      {
+       "src": "src/vara.mp4",
+       "dur": 26,
+       "in": 0.3,
+       "cam": {
+        "s": [
+         1.0,
+         1.06
+        ],
+        "x": 0.35,
+        "y": 0,
+        "ease": "out"
+       },
+       "look": "none"
+      }
+     ],
+     "f": 234
+    },
+    {
+     "clave": 4,
+     "boceto": {
+      "silueta": 34
+     },
+     "planos": [
+      {
+       "src": "src/sax_v.mp4",
+       "dur": 8,
+       "in": 3.2,
+       "cam": {
+        "s": [
+         1.02,
+         1.05
+        ],
+        "x": 0,
+        "y": 0,
+        "ease": "out"
+       },
+       "look": "none"
+      }
+     ],
+     "f": 260
+    },
+    {
+     "clave": 4,
+     "boceto": {
+      "silueta": 34
+     },
+     "planos": [
+      {
+       "src": "src/trombon_v.mp4",
+       "dur": 8,
+       "in": 1.9,
+       "cam": {
+        "s": [
+         1.12,
+         1.16
+        ],
+        "x": 0,
+        "y": -0.02,
+        "ease": "out"
+       },
+       "look": "none"
+      }
+     ],
+     "f": 268
+    },
+    {
+     "clave": 4,
+     "boceto": {
+      "silueta": 34
+     },
+     "planos": [
+      {
+       "src": "src/tuba_v.mp4",
+       "dur": 8,
+       "in": 6.0,
+       "cam": {
+        "s": [
+         1.05,
+         1.09
+        ],
+        "x": 0,
+        "y": 0,
+        "ease": "out"
+       },
+       "look": "none"
+      }
+     ],
+     "f": 276
+    },
+    {
+     "clave": 4,
+     "boceto": {
+      "silueta": 34
+     },
+     "planos": [
+      {
+       "src": "src/sax_v.mp4",
+       "dur": 8,
+       "in": 4.0,
+       "cam": {
+        "s": [
+         1.02,
+         1.05
+        ],
+        "x": 0,
+        "y": 0,
+        "ease": "out"
+       },
+       "look": "none"
+      }
+     ],
+     "f": 284
+    },
+    {
+     "clave": 4,
+     "boceto": {
+      "silueta": 34
+     },
+     "planos": [
+      {
+       "src": "src/trombon_v.mp4",
+       "dur": 10,
+       "in": 2.9,
+       "cam": {
+        "s": [
+         1.12,
+         1.16
+        ],
+        "x": 0,
+        "y": -0.02,
+        "ease": "out"
+       },
+       "look": "none"
+      }
+     ],
+     "f": 292
+    },
+    {
      "clave": 30,
      "boceto": {
       "filas": [
-       0.3,
-       0.74
+       0.33,
+       0.67
       ],
-      "sombreado": 0.3,
+      "sombreado": 0.2,
       "rayado_fondo": 0
      },
      "planos": [
       {
-       "gen": "cierre",
-       "dur": 36,
-       "texto": "Sigue",
-       "remate": "APRENDIENDO"
+       "src": "black",
+       "color": "#0b0b0b",
+       "dur": 47,
+       "look": "none",
+       "textos": [
+        {
+         "t": "Primero fue",
+         "fuente": "serif",
+         "size": 0.13,
+         "x": 0.5,
+         "y": 0.46,
+         "en": 0,
+         "fade": 1
+        },
+        {
+         "t": "un rayón.",
+         "fuente": "serif",
+         "size": 0.13,
+         "x": 0.5,
+         "y": 0.545,
+         "en": 9,
+         "fade": 1
+        }
+       ]
       }
-     ]
+     ],
+     "f": 302
     }
    ],
    "etiquetas": {

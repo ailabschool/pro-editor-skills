@@ -22,87 +22,87 @@
   "op": 0.94,
   "nodos": [
    {
-    "t": "Prompts",
+    "t": "Dibujar",
     "x": 0.5,
     "y": 0.47
    },
    {
-    "t": "Agentes",
+    "t": "Guitarra",
     "x": 0.22,
     "y": 0.3
    },
    {
-    "t": "Automatizar",
+    "t": "Carpintería",
     "x": 0.47,
     "y": 0.21
    },
    {
-    "t": "Imágenes",
+    "t": "Coser",
     "x": 0.71,
     "y": 0.34
    },
    {
-    "t": "Video",
+    "t": "Cocinar",
     "x": 0.88,
     "y": 0.57
    },
    {
-    "t": "Voz",
+    "t": "Piano",
     "x": 0.86,
     "y": 0.18
    },
    {
-    "t": "Código",
+    "t": "Bordar",
     "x": 0.63,
     "y": 0.1
    },
    {
-    "t": "Datos",
+    "t": "Magia",
     "x": 0.38,
     "y": 0.08
    },
    {
-    "t": "Hojas de\ncálculo",
+    "t": "Hacer\npan",
     "x": 0.16,
     "y": 0.55
    },
    {
-    "t": "Chatbots",
+    "t": "Cerámica",
     "x": 0.17,
     "y": 0.8
    },
    {
-    "t": "Música",
+    "t": "Tejer",
     "x": 0.36,
     "y": 0.67
    },
    {
-    "t": "Presentar",
+    "t": "Mecánica",
     "x": 0.63,
     "y": 0.88
    },
    {
-    "t": "Investigar",
+    "t": "Fotografía",
     "x": 0.74,
     "y": 0.66
    },
    {
-    "t": "Marketing",
+    "t": "Jardín",
     "x": 0.33,
     "y": 0.43
    },
    {
-    "t": "Ventas",
+    "t": "Tallar",
     "x": 0.57,
     "y": 0.64
    },
    {
-    "t": "Diseño",
+    "t": "Encuadernar",
     "x": 0.34,
     "y": 0.91
    },
    {
-    "t": "Clases",
+    "t": "Malabares",
     "x": 0.47,
     "y": 0.78
    }
@@ -196,21 +196,21 @@
    "dur": 69,
    "look": "none",
    "placa": {
-    "src": "src/mano_escribe_1947.mp4",
-    "in": 0.4,
+    "src": "src/m_pluma.mp4",
+    "in": 0.0,
     "speed": 1.0,
     "cam": {
      "s": [
       1.0,
-      1.0
+      1.03
      ],
      "x": [
       0.0,
       0.0
      ],
      "y": [
-      0.1,
-      0.1
+      0.0,
+      0.0
      ]
     }
    },
@@ -242,10 +242,10 @@
     "gamma": 1.05
    },
    "luz": {
-    "ang": -150,
-    "lo": 0.62,
-    "hi": 1.2,
-    "vig": 0.5
+    "ang": -30,
+    "lo": 0.55,
+    "hi": 1.12,
+    "vig": 0.55
    },
    "palabras": [
     [
@@ -262,19 +262,19 @@
     ],
     [
      24,
-     "DE IA"
+     "ESTE AÑO"
     ],
     [
      36,
-     "ESTE"
+     "CON"
     ],
     [
      41,
-     "AÑO"
+     "TUS"
     ],
     [
      46,
-     "EN SERIO?"
+     "MANOS?"
     ]
    ],
    "texto": {
@@ -286,41 +286,19 @@
     "fuente": "Montserrat-ExtraBold.ttf"
    },
    "frente": {
-    "tipo": "luma",
-    "lo": 0.16,
-    "hi": 0.6,
-    "zona": [
-     [
-      0.06,
-      0.62
-     ],
-     [
-      0.3,
-      0.53
-     ],
-     [
-      0.47,
-      0.57
-     ],
-     [
-      0.52,
-      1.0
-     ],
-     [
-      0.0,
-      1.0
-     ]
+    "tipo": "mano",
+    "piel": null,
+    "tono": [
+     104,
+     140
     ],
-    "limpia": 0.012,
-    "suave": 0.0035
-   },
-   "lapiz": {
-    "x": 0.7,
-    "y": 0.4,
-    "largo": 0.3,
-    "grosor": 0.026,
-    "vel": 10.6,
-    "color": "#ff7a1a"
+    "min": 0.002,
+    "zona": [
+     0.4,
+     0.0,
+     0.97,
+     1.0
+    ]
    }
   },
   {
@@ -618,7 +596,7 @@
    "look": "none",
    "hasta": 15,
    "tachadas": [
-    0,
+    1,
     2,
     3,
     12
@@ -643,7 +621,7 @@
    "look": "none",
    "hasta": 16,
    "tachadas": [
-    0,
+    1,
     2,
     3,
     5,
@@ -670,17 +648,24 @@
    "look": "none",
    "hasta": 17,
    "tachadas": [
+    1,
     2,
     4,
-    12
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    15
    ],
    "garabatos": [
-    0,
     3,
     5,
     13,
     14,
-    10
+    10,
+    16
    ],
    "vista": {
     "x": 0.5,
@@ -699,15 +684,55 @@
    "scene": "cm_dibujo",
    "dur": 40,
    "look": "none",
-   "avance": [
-    0.5,
-    0.8
-   ],
-   "seed": 3,
+   "placa": {
+    "src": "src/m_dibuja.mp4",
+    "in": 0.1,
+    "speed": 1.0,
+    "cam": {
+     "s": [
+      1.12,
+      1.2
+     ],
+     "x": [
+      0.04,
+      0.04
+     ],
+     "y": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "tinte": {
+    "stops": [
+     [
+      0,
+      "#030104"
+     ],
+     [
+      0.22,
+      "#2a0f0a"
+     ],
+     [
+      0.5,
+      "#a9532a"
+     ],
+     [
+      0.78,
+      "#e59a68"
+     ],
+     [
+      1,
+      "#f7dcc6"
+     ]
+    ],
+    "mix": 1,
+    "gamma": 1.05
+   },
    "luz": {
-    "ang": 150,
-    "lo": 0.6,
-    "hi": 1.12,
+    "ang": -140,
+    "lo": 0.5,
+    "hi": 1.0,
     "vig": 0.5
    }
   },
@@ -716,15 +741,17 @@
    "dur": 19,
    "look": "none",
    "placa": {
-    "src": "src/ojo_met_435797.jpg",
+    "src": "src/m_ojo.mp4",
+    "in": 0.35,
+    "speed": 1.6,
     "cam": {
      "s": [
-      1.0,
-      1.0
+      1.05,
+      1.1
      ],
      "x": [
-      0,
-      0
+      0.05,
+      0.05
      ],
      "y": [
       0,
@@ -754,43 +781,42 @@
     "mix": 1,
     "gamma": 1.0
    },
-   "ojo": {
-    "cx": 0.565,
-    "cy": 0.585,
-    "rx": 0.225,
-    "ry": 0.115,
-    "textura": 0.3,
-    "piel": "#b9682f",
-    "pestana": "#1c0d0a"
-   },
-   "abre": 10,
-   "abre_n": 2,
-   "sombra_izq": 0.3,
+   "abre": -9,
    "luz": {
     "ang": -20,
-    "lo": 0.7,
+    "lo": 0.55,
     "hi": 1.1,
-    "vig": 0.45
+    "vig": 0.5
    }
   },
   {
    "scene": "cm_arrugado",
    "dur": 102,
    "look": "none",
-   "dibujo": "src/retrato_cma_1916_351.jpg",
+   "dibujo": "src/manos_cma_2009_120.jpg",
+   "dib_limpio": true,
+   "dib_w": 0.92,
+   "dib_h": 0.94,
    "hasta": 17,
    "tachadas": [
+    1,
     2,
     4,
-    12
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    15
    ],
    "garabatos": [
-    0,
     3,
     5,
     13,
     14,
-    10
+    10,
+    16
    ],
    "arruga": [
     0,
@@ -802,7 +828,7 @@
    ],
    "mesa": "#d9966a",
    "papel": "#cf9d8d",
-   "dib_fuerza": 1.0,
+   "dib_fuerza": 1.35,
    "luz": {
     "ang": 170,
     "lo": 0.55,
@@ -812,7 +838,7 @@
    "gfx": [
     {
      "type": "cm_palabra",
-     "t": "CRITERIO",
+     "t": "DIBUJAR",
      "start": 51,
      "dur": 21,
      "alto": 0.187,

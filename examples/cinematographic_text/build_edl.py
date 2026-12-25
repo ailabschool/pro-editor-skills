@@ -1,6 +1,6 @@
 """Texto cinematográfico (reel DgNl2dyTFm7): «La mayor migración animal», 18 s (432 cuadros, 24 fps, 1080x1920).
-Los primeros 247 cuadros usan la tipografía y los tiempos medidos en el original; después, cortinilla de serie (casete) y
-subtítulo pequeño. El material es del mar profundo, moderno y a color (NOAA y NASA; ver CREDITS.md).
+Los primeros 247 cuadros usan la tipografía y los tiempos medidos en el original; después, cortinilla de serie (un casete real
+que flota a oscuras, sin título) y subtítulo pequeño. El material es del mar profundo, moderno y a color (NOAA y NASA; ver CREDITS.md).
 
 Uso:  python3 build_edl.py            -> edl.json        (9:16, amarillo neón)
       python3 build_edl.py --ailab    -> edl_ailab.json  (Versión AI Lab School: Montserrat + naranja #ff7a1a)
@@ -112,11 +112,8 @@ def planos(ailab=False):
         pl("medusa_rayos", 1.6, 5, enc(.57, .34, 1.9, 2.0, (.57, .36, 1.9, 2.0))),
         pl("medusa_rosa", .3, 20, enc(.64, .55, 1.35, 1.42, (.73, .58, 1.0, 1.05)), ROSA),                   # 200-219 es porque pasa
         foto("costa_noche", 28, s=[1.1, 1.24], x=.5 if not v else [.44, .5], y=.55 if not v else .5, amp=.06, mov=[.03, -.02], respira=.05),   # 220-247 mientras tú duermes
-        {"scene": "pc_objeto3d", "dur": 64, "etiqueta": "EPISODIO 01", "sub": "lo que vive a oscuras", "serie": "MAR ADENTRO", "titulo": "Vida sin luz",
-         "fondo": "#14093a", "color": "#5a2bd6", "paleta": ["#ff5fa8", "#d9ccff", "#3a7bff", "#ffd23c"], "acento": "#ff8cc4", "clean": True,           # 248-311 cortinilla de serie
-         "tin": {"type": "tg_fuga", "frames": 12, "color": "#ff5fb0", "color2": "#ffd0f0"}},
-        pl("cardumen", .1, 15, enc(.5, .5, 1.12, 1.16, (.55, .5, 1.1, 1.14)), VERDE,                         # 312-326 calamares…
-           tin={"type": "tg_fuga", "frames": 10, "color": "#ff5fb0", "color2": "#ffd0f0"}),
+        {"scene": "ct_casete", "dur": 64, "src": "src/casete.webp", "luz": "#5a4be0", "filo": "#b6bfff", "fondo": "#0c0730"},        # 248-311 cortinilla: el casete, sin título
+        pl("cardumen", .1, 15, enc(.5, .5, 1.12, 1.16, (.55, .5, 1.1, 1.14)), VERDE),                        # 312-326 calamares…
         pl("calamar_violeta", .5, 13, enc(.4, .5, 1.05, 1.12, (.36, .5, 1.0, 1.05))),                        # 327-339
         pl("calamar_naranja", .5, 26, enc(.46, .3, 1.7, 1.8, (.45, .3, 1.25, 1.32))),                        # 340-365
         pl("medusa_baja", .1, 12, enc(.3, .5, 1.05, 1.08, (.21, .5, 1.0, 1.04))),                            # 366-377
@@ -138,9 +135,6 @@ def edl(ailab=False, formato="9:16"):
     VERT = formato == "9:16"
     SHOTS = planos(ailab)
     assert sum(s["dur"] for s in SHOTS) == TOTAL, sum(s["dur"] for s in SHOTS)
-    for p in PIEZAS:                              # en la cortinilla el subtítulo baja para no tocar el título del casete
-        if p["t"] == "sub" and p["fin"] == 312:
-            p["y"] = .745 if VERT else .9
     g = {"type": "ct_texto", "start": 0, "dur": TOTAL, "piezas": PIEZAS, "over_finish": True}
     if ailab:
         g["estilos"] = AILAB

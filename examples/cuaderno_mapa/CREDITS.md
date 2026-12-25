@@ -1,16 +1,16 @@
 # Créditos del ejemplo `cuaderno_mapa`
 
 No se usó nada del reel de referencia (ni personas, ni textos, ni el dibujo, ni fotogramas). La hoja, el mapa manuscrito,
-los tachados, el lápiz, el garabato, el cuaderno y la hoja arrugada se generan por código en `kit/fx/cm_cuaderno_mapa.py`.
+los tachados, el cuaderno y la hoja arrugada se generan por código en `kit/fx/cm_cuaderno_mapa.py`.
 
-| Archivo | Título | Autor / fuente | Licencia declarada | URL |
+| Archivo | Qué es | Autor / fuente | Licencia | URL |
 |---|---|---|---|---|
-| `src/mano_escribe_1947.mp4` (06:53–07:01, sin audio, 720×540) | Using the Bank (1947) | Encyclopaedia Britannica Films · Prelinger Archives (archive.org) | licenseurl: creativecommons.org/licenses/publicdomain/ (etiqueta del archivo; no verificada película por película) | https://archive.org/details/Usingthe1947 |
-| `src/ojo_met_435797.jpg` | Eye Miniature (objectID 435797) | The Metropolitan Museum of Art | Open Access, dominio público (CC0) | https://www.metmuseum.org/art/collection/search/435797 |
-| `src/retrato_cma_1916_351.jpg` (recorte del óvalo, pasado a "lápiz" por código) | Portrait of Napoleon I, Emperor of the French (1916.351) | Jean-Baptiste Isabey · Cleveland Museum of Art | CC0 | https://archive.org/details/clevelandart-1916.351-portrait-of-napoleon |
+| `src/m_pluma.mp4` (no viene en el repo) | Writing in a diary, 5.0–7.8 s | Coverr | Coverr License: gratis, también comercial; no repartir el clip suelto | https://coverr.co/videos/writing-in-a-diary-hqmn6dcn3p |
+| `src/m_dibuja.mp4` (no viene en el repo) | Sketching a 3D rectangle, 0–11 s, 6× | Coverr | Coverr License | https://coverr.co/videos/sketching-a-3d-rectangle-nfdzxo55cp |
+| `src/m_ojo.mp4` (no viene en el repo) | Eye of a woman looking at a tablet (41180), 6.6–9.0 s | Mixkit | Mixkit Stock Video Free License (`copyrightNotice: Free`, comprobado el 25-dic-2026); no repartir el clip suelto | https://mixkit.co/free-stock-video/eye-of-a-woman-looking-at-a-tablet-41180/ |
+| `src/manos_cma_2009_120.jpg` y `_v.jpg` | Study of Hands (2009.120.a); fondo limpiado, sin el sello, y en `_v` con las manos separadas | Théodule Ribot (1823–1891) · Cleveland Museum of Art | CC0 | https://clevelandart.org/art/2009.120.a |
 
-En la toma de 1947 se alcanza a leer el membrete de un banco ficticio de la película; si molesta, cambia el encuadre
-(`placa.cam`) o usa tu propia toma de escritorio.
+Los tres clips se bajan y cortan con `python3 kit/material.py examples/cuaderno_mapa`.
 
 ## Tipografías (en `kit/fonts/`, con su licencia al lado)
 

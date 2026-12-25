@@ -3,21 +3,20 @@
  "h": 1920,
  "fps": 24,
  "finish": {
-  "vignette": 0.42,
-  "grain": 0.03,
-  "bloom": 0.32,
-  "soft": 0.35,
-  "ca": 0.002,
-  "cap": 0.93,
-  "contrast": 1.12,
-  "saturation": 1.08
+  "vignette": 0.55,
+  "grain": 0.032,
+  "bloom": 0.34,
+  "soft": 0.55,
+  "ca": 0.0022,
+  "cap": 0.88,
+  "saturation": 0.96
  },
  "caption_style": {
   "size": 0.037,
-  "weight": "SemiBold",
+  "weight": "Inter-Medium",
   "color": "#ffffff",
-  "tracking": -0.035,
-  "shadow": 0.06,
+  "tracking": -0.03,
+  "shadow": 0,
   "x": 0.5,
   "y": 0.5,
   "max_w": 0.84
@@ -27,46 +26,41 @@
    "scene": "ap_tarjeta",
    "dur": 44,
    "desde": 13,
-   "titulo": [
-    "El",
-    "espejo",
-    "de oro"
-   ],
-   "titulo_escala": 1.3,
-   "src": "src/espejo_abierto.mp4",
+   "src": "src/grua_abierto.mp4",
    "foco": [
     0.5,
     0.44
    ],
-   "zoom": 1.06,
+   "zoom": 1.0,
    "dentro": {
     "stops": [
      [
       0,
-      "#02060d"
+      "#02060c"
      ],
      [
       0.28,
-      "#123044"
+      "#132f3f"
      ],
      [
       0.55,
-      "#a9762f"
+      "#97682f"
      ],
      [
       0.82,
-      "#f3c877"
+      "#e6bd7c"
      ],
      [
       1,
-      "#fff3d8"
+      "#fbead0"
      ]
     ],
-    "mix": 0.3
+    "mix": 0.3,
+    "gamma": 1.14
    },
    "corre": 0,
    "detras": "src/tarantula.jpg",
-   "detras_luz": 0.5,
+   "detras_luz": 0.2,
    "campo": [
     "6.5 m",
     "18 espejos",
@@ -83,50 +77,61 @@
     "λ′ = λ (1 + z)",
     "c = 299 792 km/s"
    ],
-   "campo_luz": 1.25,
-   "in": 0.1
+   "campo_luz": 0.62,
+   "campo_libre": [
+    0,
+    0.3,
+    1,
+    0.8
+   ],
+   "in": 0
   },
   {
    "scene": "ap_zambullida",
-   "dur": 22,
+   "dur": 20,
    "punto": [
-    0.47,
-    0.45
+    0.545,
+    0.37
    ],
-   "src": "src/espejo_abierto.mp4",
+   "chispas": [
+    "#6f9aa6",
+    "#c98a4a"
+   ],
+   "src": "src/grua_abierto.mp4",
    "foco": [
     0.5,
     0.44
    ],
-   "zoom": 1.06,
+   "zoom": 1.0,
    "dentro": {
     "stops": [
      [
       0,
-      "#02060d"
+      "#02060c"
      ],
      [
       0.28,
-      "#123044"
+      "#132f3f"
      ],
      [
       0.55,
-      "#a9762f"
+      "#97682f"
      ],
      [
       0.82,
-      "#f3c877"
+      "#e6bd7c"
      ],
      [
       1,
-      "#fff3d8"
+      "#fbead0"
      ]
     ],
-    "mix": 0.3
+    "mix": 0.3,
+    "gamma": 1.14
    },
    "corre": 0,
    "detras": "src/tarantula.jpg",
-   "detras_luz": 0.5,
+   "detras_luz": 0.2,
    "campo": [
     "6.5 m",
     "18 espejos",
@@ -143,158 +148,266 @@
     "λ′ = λ (1 + z)",
     "c = 299 792 km/s"
    ],
-   "campo_luz": 1.25,
-   "in": 1.9333333333333333
+   "campo_luz": 0.62,
+   "campo_libre": [
+    0,
+    0.3,
+    1,
+    0.8
+   ],
+   "in": 1.8333333333333333
   },
   {
    "scene": "panal",
-   "src": "src/tarantula.jpg",
-   "dur": 26,
-   "luz": 0.95,
-   "reticula": 0.75,
+   "src": "src/espejo_noche.mp4",
+   "dur": 24,
+   "luz": 0.5,
+   "reticula": 0.42,
+   "color": "#a9ccd2",
+   "look_toma": {
+    "stops": [
+     [
+      0,
+      "#02060c"
+     ],
+     [
+      0.28,
+      "#132f3f"
+     ],
+     [
+      0.55,
+      "#97682f"
+     ],
+     [
+      0.82,
+      "#e6bd7c"
+     ],
+     [
+      1,
+      "#fbead0"
+     ]
+    ],
+    "mix": 0.64,
+    "gamma": 1.14
+   },
    "cam": {
     "s": [
-     1.08,
+     1.1,
      1.2
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ]
-   }
+   },
+   "in": 0.5
   },
   {
    "scene": "tarjetas_tunel",
-   "dur": 32,
+   "dur": 30,
    "accent": [
     "white",
     "invert"
    ],
    "empuja": 14,
+   "colores": [
+    "#7a4c2e",
+    "#33505c"
+   ],
+   "borde": 0,
    "srcs": [
     {
-     "src": "src/tecnicos.mp4",
-     "in": 1.0,
+     "src": "src/guantes.mp4",
+     "in": 0.2,
      "look": {
       "stops": [
        [
         0,
-        "#02060d"
+        "#02060c"
        ],
        [
         0.28,
-        "#123044"
+        "#132f3f"
        ],
        [
         0.55,
-        "#a9762f"
+        "#97682f"
        ],
        [
         0.82,
-        "#f3c877"
+        "#e6bd7c"
        ],
        [
         1,
-        "#fff3d8"
+        "#fbead0"
        ]
       ],
-      "mix": 0.3
+      "mix": 0.45,
+      "gamma": 1.14
      },
      "foco": [
-      0.5,
-      0.3
+      0.62,
+      0.5
+     ],
+     "zoom": 1.15
+    },
+    {
+     "src": "src/grua_cerca.mp4",
+     "look": {
+      "stops": [
+       [
+        0,
+        "#02060c"
+       ],
+       [
+        0.28,
+        "#132f3f"
+       ],
+       [
+        0.55,
+        "#97682f"
+       ],
+       [
+        0.82,
+        "#e6bd7c"
+       ],
+       [
+        1,
+        "#fbead0"
+       ]
+      ],
+      "mix": 0.25,
+      "gamma": 1.14
+     },
+     "in": 0.2,
+     "foco": [
+      0.4,
+      0.42
      ],
      "zoom": 1.2
     },
     {
-     "src": "src/espejo_noche.mp4",
+     "src": "src/giran_oro.mp4",
+     "in": 0,
      "look": {
       "stops": [
        [
         0,
-        "#02060d"
+        "#02060c"
        ],
        [
         0.28,
-        "#123044"
+        "#132f3f"
        ],
        [
         0.55,
-        "#a9762f"
+        "#97682f"
        ],
        [
         0.82,
-        "#f3c877"
+        "#e6bd7c"
        ],
        [
         1,
-        "#fff3d8"
+        "#fbead0"
        ]
       ],
-      "mix": 0.3
+      "mix": 0.64,
+      "gamma": 1.14
      },
-     "in": 0.4
-    },
-    {
-     "src": "src/oro_macro.mp4",
-     "zoom": 1.15
+     "zoom": 1.12
     }
    ]
   },
   {
-   "src": "src/oro_macro.mp4",
-   "dur": 13,
-   "look": "none",
-   "cam": {
-    "s": [
-     1.2,
-     1.26
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ]
-   },
-   "fx": {
-    "inv_tail": 1
-   },
-   "in": 0.35
-  },
-  {
-   "src": "src/espejo_doblado.mp4",
-   "dur": 15,
+   "src": "src/giran_oro.mp4",
+   "dur": 19,
    "look": {
     "stops": [
      [
       0,
-      "#02060d"
+      "#02060c"
      ],
      [
       0.28,
-      "#123044"
+      "#132f3f"
      ],
      [
       0.55,
-      "#a9762f"
+      "#97682f"
      ],
      [
       0.82,
-      "#f3c877"
+      "#e6bd7c"
      ],
      [
       1,
-      "#fff3d8"
+      "#fbead0"
      ]
     ],
-    "mix": 0.3
+    "mix": 0.8,
+    "gamma": 1.14
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.3792592592592593,
+     -0.39442962962962963
+    ],
+    "y": [
+     -0.0,
+     -0.02000000000000005
+    ]
+   },
+   "fx": {
+    "gain": 0.74
+   },
+   "gfx": [
+    {
+     "type": "sombra_texto",
+     "y": 0.5,
+     "w": 0.84,
+     "h": 0.0806,
+     "fuerza": 0.45
+    }
+   ],
+   "in": 1.25
+  },
+  {
+   "src": "src/espejo_doblado.mp4",
+   "dur": 12,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02060c"
+     ],
+     [
+      0.28,
+      "#132f3f"
+     ],
+     [
+      0.55,
+      "#97682f"
+     ],
+     [
+      0.82,
+      "#e6bd7c"
+     ],
+     [
+      1,
+      "#fbead0"
+     ]
+    ],
+    "mix": 0.64,
+    "gamma": 1.14
    },
    "cam": {
     "s": [
@@ -302,13 +415,63 @@
      1.03
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     -0.0,
+     0.0
     ]
+   },
+   "fx": {
+    "gain": 0.86
+   }
+  },
+  {
+   "src": "src/arnes.mp4",
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02060c"
+     ],
+     [
+      0.28,
+      "#132f3f"
+     ],
+     [
+      0.55,
+      "#97682f"
+     ],
+     [
+      0.82,
+      "#e6bd7c"
+     ],
+     [
+      1,
+      "#fbead0"
+     ]
+    ],
+    "mix": 0.64,
+    "gamma": 1.14
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     -0.3792592592592593,
+     -0.39063703703703706
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "fx": {
+    "gain": 0.82
    }
   },
   {
@@ -318,22 +481,23 @@
     "stops": [
      [
       0,
-      "#02050b"
+      "#02050a"
      ],
      [
       0.35,
-      "#1a4258"
+      "#173b4e"
      ],
      [
       0.7,
-      "#9fb9bd"
+      "#8fabb1"
      ],
      [
       1,
-      "#fbf3e2"
+      "#f3ecdc"
      ]
     ],
-    "mix": 0.42
+    "mix": 0.62,
+    "gamma": 1.16
    },
    "cam": {
     "s": [
@@ -341,75 +505,44 @@
      1.0
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     -0.0,
+     -0.0
     ]
-   }
+   },
+   "fx": {
+    "gain": 0.8,
+    "inv_tail": 1
+   },
+   "gfx": [
+    {
+     "type": "sombra_texto",
+     "y": 0.5,
+     "w": 0.6,
+     "h": 0.0806,
+     "fuerza": 0.55
+    }
+   ]
   },
   {
-   "src": "black",
-   "dur": 18,
+   "scene": "bt_flap",
+   "dur": 22,
    "accent": [
     "invert"
    ],
-   "gfx": [
-    {
-     "type": "flip",
-     "per": 1.4,
-     "color": "#8c999f",
-     "values": [
-      [
-       "ENE",
-       "02"
-      ],
-      [
-       "MAR",
-       "09"
-      ],
-      [
-       "ABR",
-       "17"
-      ],
-      [
-       "MAY",
-       "13"
-      ],
-      [
-       "JUN",
-       "28"
-      ],
-      [
-       "AGO",
-       "19"
-      ],
-      [
-       "SEP",
-       "21"
-      ],
-      [
-       "OCT",
-       "18"
-      ],
-      [
-       "NOV",
-       "29"
-      ],
-      [
-       "DIC",
-       "25"
-      ]
-     ]
-    }
+   "condensa": 0.42,
+   "hueco": [
+    752,
+    1158
    ]
   },
   {
    "scene": "foto_viva",
    "src": "src/despegue_vias.jpg",
-   "dur": 17,
+   "dur": 16,
    "look": {
     "stops": [
      [
@@ -429,13 +562,13 @@
       "#fff4dd"
      ]
     ],
-    "mix": 0.25
+    "mix": 0.5
    },
    "s": [
     1.05,
     1.14
    ],
-   "x": 0.52,
+   "x": 0.43,
    "y": [
     0.5,
     0.47
@@ -458,12 +591,15 @@
    "respira": 0.05,
    "accent": [
     "white"
-   ]
+   ],
+   "fx": {
+    "gain": 0.82
+   }
   },
   {
    "scene": "foto_viva",
    "src": "src/despegue_fuego.jpg",
-   "dur": 8,
+   "dur": 7,
    "look": {
     "stops": [
      [
@@ -472,24 +608,24 @@
      ],
      [
       0.4,
-      "#6b2f14"
+      "#5e2c16"
      ],
      [
       0.75,
-      "#f0a23c"
+      "#dc9440"
      ],
      [
       1,
-      "#fff2cf"
+      "#ffe9c2"
      ]
     ],
-    "mix": 0.4
+    "mix": 0.5
    },
    "s": [
-    1.1,
-    1.22
+    1.45,
+    1.6
    ],
-   "x": 0.5,
+   "x": 0.35,
    "y": 0.5,
    "amp": 0.05,
    "flujo": {
@@ -502,131 +638,131 @@
     "desde": 0.4,
     "hasta": 0.7
    },
-   "respira": 0.09,
+   "respira": 0.05,
    "chispas": {
     "n": 70,
     "color": "#ffc46a",
     "sube": 1.6
+   },
+   "fx": {
+    "gain": 0.8
    }
   },
   {
-   "scene": "foto_viva",
-   "src": "src/despegue_cielo.jpg",
+   "src": "src/companeros.mp4",
    "dur": 9,
    "look": {
     "stops": [
      [
       0,
-      "#02060c"
+      "#010408"
      ],
      [
-      0.4,
-      "#175a6e"
+      0.32,
+      "#102f3b"
      ],
      [
-      0.75,
-      "#8fc4bf"
+      0.68,
+      "#7f9c9c"
      ],
      [
       1,
-      "#fff4dd"
+      "#f1ecdc"
      ]
     ],
-    "mix": 0.35
+    "mix": 0.5,
+    "gamma": 1.2
    },
-   "s": [
-    1.0,
-    1.1
-   ],
-   "x": 0.5,
-   "y": [
-    0.5,
-    0.46
-   ],
-   "amp": 0.03,
-   "flujo": {
-    "dir": [
-     0,
-     1
+   "cam": {
+    "s": [
+     1.0,
+     1.02
     ],
-    "amp": 0.05,
-    "vel": 2.4,
-    "desde": 0.7,
-    "hasta": 0.9
+    "x": [
+     0.4424691358024692,
+     0.4513185185185186
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
    },
    "fx": {
-    "inv_tail": 1
+    "gain": 0.9
    }
   },
   {
    "src": "src/orbita.mp4",
-   "dur": 25,
+   "dur": 22,
    "look": "none",
    "cam": {
     "s": [
-     1.35,
-     1.5
+     1.18,
+     1.28
     ],
     "x": [
-     -0.09,
-     -0.09
+     -0.24240987654320964,
+     -0.26295308641975285
     ],
     "y": [
-     0.02,
-     0.02
+     -0.08999999999999998,
+     -0.12799999999999997
     ]
    },
    "tin": {
     "type": "tiles",
     "frames": 7,
     "mode": "cream",
-    "color": "#e9dfc8"
+    "color": "#cfc6b2"
    },
    "in": 0.45
   },
   {
    "scene": "rastreo_puntos",
    "src": "src/parasol_aereo.mp4",
-   "dur": 38,
+   "dur": 33,
    "n": 344,
-   "llena": 30,
+   "llena": 28,
    "look_toma": {
     "stops": [
      [
       0,
-      "#02050b"
+      "#02050a"
      ],
      [
       0.35,
-      "#1a4258"
+      "#173b4e"
      ],
      [
       0.7,
-      "#9fb9bd"
+      "#8fabb1"
      ],
      [
       1,
-      "#fbf3e2"
+      "#f3ecdc"
      ]
     ],
-    "mix": 0.42
+    "mix": 0.62,
+    "gamma": 1.16
    },
-   "fondo": 0.74,
+   "fondo": 0.5,
+   "color": "#c9dde2",
+   "acento": "#d9843c",
    "cam": {
     "s": [
      1.0,
      1.0
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     -0.0,
+     -0.0
     ]
    },
-   "etiquetas": 6,
+   "etiquetas": 5,
    "tin": {
     "type": "tiles",
     "frames": 4,
@@ -637,79 +773,160 @@
   {
    "src": "black",
    "color": "#010306",
-   "dur": 28
+   "dur": 26
   },
   {
-   "src": "src/parasol_vuelo.mp4",
-   "dur": 9,
+   "src": "src/sala_control.mp4",
+   "dur": 10,
    "look": {
     "stops": [
      [
       0,
-      "#02050b"
+      "#010408"
      ],
      [
-      0.35,
-      "#1a4258"
+      0.32,
+      "#102f3b"
      ],
      [
-      0.7,
-      "#9fb9bd"
+      0.68,
+      "#7f9c9c"
      ],
      [
       1,
-      "#fbf3e2"
+      "#f1ecdc"
      ]
     ],
-    "mix": 0.42
+    "mix": 0.5,
+    "gamma": 1.2
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.02
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
    },
    "accent": [
     "white",
     "invert"
    ],
+   "fx": {
+    "gain": 0.8
+   }
+  },
+  {
+   "src": "src/audifono.mp4",
+   "dur": 14,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010408"
+     ],
+     [
+      0.32,
+      "#102f3b"
+     ],
+     [
+      0.68,
+      "#7f9c9c"
+     ],
+     [
+      1,
+      "#f1ecdc"
+     ]
+    ],
+    "mix": 0.5,
+    "gamma": 1.2
+   },
    "cam": {
     "s": [
      1.0,
-     1.02
+     1.03
     ],
     "x": [
-     0,
-     0
+     0.18962962962962965,
+     0.19531851851851853
     ],
     "y": [
-     0,
-     0
+     -0.0,
+     0.0
     ]
    },
-   "in": 0.8
+   "in": 0.55
   },
   {
-   "src": "src/espejo_noche.mp4",
+   "src": "src/mirada.mp4",
+   "dur": 10,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010408"
+     ],
+     [
+      0.32,
+      "#102f3b"
+     ],
+     [
+      0.68,
+      "#7f9c9c"
+     ],
+     [
+      1,
+      "#f1ecdc"
+     ]
+    ],
+    "mix": 0.5,
+    "gamma": 1.2
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.08
+    ],
+    "x": [
+     0.16592592592592592,
+     0.17066666666666666
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "src": "src/parasol_vuelo.mp4",
    "dur": 8,
    "look": {
     "stops": [
      [
       0,
-      "#02060d"
+      "#02050a"
      ],
      [
-      0.28,
-      "#123044"
+      0.35,
+      "#173b4e"
      ],
      [
-      0.55,
-      "#a9762f"
-     ],
-     [
-      0.82,
-      "#f3c877"
+      0.7,
+      "#8fabb1"
      ],
      [
       1,
-      "#fff3d8"
+      "#f3ecdc"
      ]
     ],
-    "mix": 0.3
+    "mix": 0.62,
+    "gamma": 1.16
    },
    "cam": {
     "s": [
@@ -717,43 +934,47 @@
      1.02
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     -0.0,
+     0.0
     ]
    },
-   "in": 0.2
+   "fx": {
+    "gain": 0.82
+   },
+   "in": 0.8
   },
   {
    "src": "src/espejo_abierto.mp4",
-   "dur": 13,
+   "dur": 11,
    "look": {
     "stops": [
      [
       0,
-      "#02060d"
+      "#02060c"
      ],
      [
       0.28,
-      "#123044"
+      "#132f3f"
      ],
      [
       0.55,
-      "#a9762f"
+      "#97682f"
      ],
      [
       0.82,
-      "#f3c877"
+      "#e6bd7c"
      ],
      [
       1,
-      "#fff3d8"
+      "#fbead0"
      ]
     ],
-    "mix": 0.3
+    "mix": 0.64,
+    "gamma": 1.14
    },
    "cam": {
     "s": [
@@ -761,36 +982,167 @@
      1.04
     ],
     "x": [
-     0.02,
-     0.02
+     0.1264197530864197,
+     0.13147654320987648
     ],
     "y": [
-     0,
-     0
+     -0.0,
+     0.0
     ]
    },
    "fx": {
+    "gain": 0.76,
     "inv_tail": 1
    },
+   "gfx": [
+    {
+     "type": "sombra_texto",
+     "y": 0.5,
+     "w": 0.64,
+     "h": 0.0806,
+     "fuerza": 0.5
+    }
+   ],
    "in": 0.3
   },
   {
+   "src": "src/aplauso.mp4",
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010408"
+     ],
+     [
+      0.32,
+      "#102f3b"
+     ],
+     [
+      0.68,
+      "#7f9c9c"
+     ],
+     [
+      1,
+      "#f1ecdc"
+     ]
+    ],
+    "mix": 0.55,
+    "gamma": 1.2
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     -0.3792592592592593,
+     -0.39063703703703706
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "accent": [
+    "white"
+   ],
+   "fx": {
+    "gain": 0.96
+   }
+  },
+  {
+   "src": "src/aplauso_manos.mp4",
+   "dur": 12,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010408"
+     ],
+     [
+      0.32,
+      "#102f3b"
+     ],
+     [
+      0.68,
+      "#7f9c9c"
+     ],
+     [
+      1,
+      "#f1ecdc"
+     ]
+    ],
+    "mix": 0.55,
+    "gamma": 1.2
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.02
+    ],
+    "x": [
+     -0.9481481481481484,
+     -0.9671111111111114
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "fx": {
+    "gain": 0.96
+   },
+   "in": 0.2
+  },
+  {
    "scene": "ocular_propio",
-   "dur": 30,
+   "dur": 27,
    "diam": [
     1.5,
     0.94
    ],
    "giro": 10,
+   "look_toma": {
+    "stops": [
+     [
+      0,
+      "#02040a"
+     ],
+     [
+      0.35,
+      "#17394b"
+     ],
+     [
+      0.68,
+      "#b98552"
+     ],
+     [
+      1,
+      "#fdf0d8"
+     ]
+    ],
+    "mix": 0.4,
+    "gamma": 1.2
+   },
+   "gfx": [
+    {
+     "type": "sombra_texto",
+     "y": 0.5,
+     "w": 0.6,
+     "h": 0.0806,
+     "fuerza": 0.4
+    }
+   ],
    "discos": [
     {
-     "src": "src/espejo_abierto.mp4",
+     "src": "src/camara_redonda.mp4",
      "c": [
-      0.43,
-      0.43
+      0.5,
+      0.49
      ],
-     "r": 0.42,
-     "in": 0.2
+     "r": 0.45,
+     "in": 0.1
     },
     {
      "src": "src/rueda.jpg",
@@ -802,13 +1154,13 @@
      "in": 0
     },
     {
-     "src": "src/tecnicos.mp4",
+     "src": "src/camara_redonda.mp4",
      "c": [
       0.5,
-      0.1
+      0.49
      ],
-     "r": 0.5,
-     "in": 1.4
+     "r": 0.45,
+     "in": 0.3
     },
     {
      "src": "src/anillo.jpg",
@@ -847,13 +1199,13 @@
      "in": 0
     },
     {
-     "src": "src/oro_macro.mp4",
+     "src": "src/audifono.mp4",
      "c": [
-      0.5,
+      0.42,
       0.5
      ],
-     "r": 0.5,
-     "in": 0.3
+     "r": 0.46,
+     "in": 0.4
     },
     {
      "src": "src/campo_profundo.jpg",
@@ -865,13 +1217,13 @@
      "in": 0
     },
     {
-     "src": "src/espejo_doblado.mp4",
+     "src": "src/mirada.mp4",
      "c": [
-      0.5,
+      0.42,
       0.5
      ],
-     "r": 0.3,
-     "in": 0.6
+     "r": 0.46,
+     "in": 0.2
     },
     {
      "src": "src/acantilados.jpg",
@@ -885,7 +1237,7 @@
     {
      "src": "src/anillo.jpg",
      "c": [
-      0.765,
+      0.235,
       0.5
      ],
      "r": 0.36,
@@ -903,7 +1255,7 @@
     {
      "src": "src/anillo.jpg",
      "c": [
-      0.235,
+      0.765,
       0.5
      ],
      "r": 0.34,
@@ -913,7 +1265,7 @@
   },
   {
    "src": "src/tecnicos.mp4",
-   "dur": 13,
+   "dur": 12,
    "look": "none",
    "cam": {
     "s": [
@@ -921,18 +1273,18 @@
      1.1
     ],
     "x": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ]
    },
    "post": [
     {
      "type": "termico",
-     "sube": 1.75,
+     "sube": 1.5,
      "pre": true
     }
    ],
@@ -944,8 +1296,29 @@
   {
    "scene": "foto_viva",
    "src": "src/rho.jpg",
-   "dur": 13,
-   "look": "none",
+   "dur": 12,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02040a"
+     ],
+     [
+      0.35,
+      "#17394b"
+     ],
+     [
+      0.68,
+      "#b98552"
+     ],
+     [
+      1,
+      "#fdf0d8"
+     ]
+    ],
+    "mix": 0.4,
+    "gamma": 1.2
+   },
    "s": [
     1.1,
     1.2
@@ -966,12 +1339,12 @@
     "sube": 0.3
    },
    "fx": {
-    "gain": 0.62
+    "gain": 0.55
    }
   },
   {
    "scene": "muro_tarjetas",
-   "dur": 25,
+   "dur": 20,
    "seed": 11,
    "look": "none",
    "tin": {
@@ -980,80 +1353,182 @@
    },
    "srcs": [
     "src/acantilados.jpg",
-    "src/pilares.jpg",
-    "src/rueda.jpg",
-    "src/tarantula.jpg",
     [
-     "src/espejo_abierto.mp4",
+     "src/audifono.mp4",
+     0.3,
+     {
+      "stops": [
+       [
+        0,
+        "#010408"
+       ],
+       [
+        0.32,
+        "#102f3b"
+       ],
+       [
+        0.68,
+        "#7f9c9c"
+       ],
+       [
+        1,
+        "#f1ecdc"
+       ]
+      ],
+      "mix": 0.5,
+      "gamma": 1.2
+     }
+    ],
+    "src/rueda.jpg",
+    [
+     "src/grua_cerca.mp4",
+     0.3,
+     {
+      "stops": [
+       [
+        0,
+        "#02060c"
+       ],
+       [
+        0.28,
+        "#132f3f"
+       ],
+       [
+        0.55,
+        "#97682f"
+       ],
+       [
+        0.82,
+        "#e6bd7c"
+       ],
+       [
+        1,
+        "#fbead0"
+       ]
+      ],
+      "mix": 0.64,
+      "gamma": 1.14
+     }
+    ],
+    "src/pilares.jpg",
+    [
+     "src/guantes.mp4",
      0.4,
      {
       "stops": [
        [
         0,
-        "#02060d"
+        "#02060c"
        ],
        [
         0.28,
-        "#123044"
+        "#132f3f"
        ],
        [
         0.55,
-        "#a9762f"
+        "#97682f"
        ],
        [
         0.82,
-        "#f3c877"
+        "#e6bd7c"
        ],
        [
         1,
-        "#fff3d8"
+        "#fbead0"
        ]
       ],
-      "mix": 0.3
+      "mix": 0.64,
+      "gamma": 1.14
      }
     ],
     "src/rho.jpg",
-    "src/campo_profundo.jpg",
-    "src/anillo.jpg",
     [
-     "src/tecnicos.mp4",
-     1.2,
+     "src/aplauso.mp4",
+     0.3,
      {
       "stops": [
        [
         0,
-        "#02060d"
+        "#010408"
        ],
        [
-        0.28,
-        "#123044"
+        0.32,
+        "#102f3b"
        ],
        [
-        0.55,
-        "#a9762f"
-       ],
-       [
-        0.82,
-        "#f3c877"
+        0.68,
+        "#7f9c9c"
        ],
        [
         1,
-        "#fff3d8"
+        "#f1ecdc"
        ]
       ],
-      "mix": 0.3
+      "mix": 0.5,
+      "gamma": 1.2
      }
     ],
-    "src/acantilados.jpg",
-    "src/pilares.jpg",
+    "src/campo_profundo.jpg",
+    [
+     "src/grua_abierto.mp4",
+     0.4,
+     {
+      "stops": [
+       [
+        0,
+        "#02060c"
+       ],
+       [
+        0.28,
+        "#132f3f"
+       ],
+       [
+        0.55,
+        "#97682f"
+       ],
+       [
+        0.82,
+        "#e6bd7c"
+       ],
+       [
+        1,
+        "#fbead0"
+       ]
+      ],
+      "mix": 0.64,
+      "gamma": 1.14
+     }
+    ],
+    "src/anillo.jpg",
     "src/tarantula.jpg"
    ]
   },
   {
    "scene": "foto_viva",
    "src": "src/campo_profundo.jpg",
-   "dur": 24,
-   "look": "none",
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02040a"
+     ],
+     [
+      0.35,
+      "#17394b"
+     ],
+     [
+      0.68,
+      "#b98552"
+     ],
+     [
+      1,
+      "#fdf0d8"
+     ]
+    ],
+    "mix": 0.4,
+    "gamma": 1.2
+   },
    "s": [
     1.0,
     1.42
@@ -1066,13 +1541,89 @@
     "n": 50,
     "color": "#ffe0b0",
     "sube": 0.2
+   },
+   "fx": {
+    "gain": 0.82
    }
+  },
+  {
+   "src": "src/grua_cerca.mp4",
+   "dur": 12,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02060c"
+     ],
+     [
+      0.28,
+      "#132f3f"
+     ],
+     [
+      0.55,
+      "#97682f"
+     ],
+     [
+      0.82,
+      "#e6bd7c"
+     ],
+     [
+      1,
+      "#fbead0"
+     ]
+    ],
+    "mix": 0.64,
+    "gamma": 1.14
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     0.25283950617283957,
+     0.26042469135802476
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "accent": [
+    "white",
+    "invert"
+   ],
+   "fx": {
+    "gain": 0.78
+   },
+   "in": 0.3
   },
   {
    "scene": "foto_viva",
    "src": "src/acantilados.jpg",
-   "dur": 40,
-   "look": "none",
+   "dur": 22,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02040a"
+     ],
+     [
+      0.35,
+      "#17394b"
+     ],
+     [
+      0.68,
+      "#b98552"
+     ],
+     [
+      1,
+      "#fdf0d8"
+     ]
+    ],
+    "mix": 0.4,
+    "gamma": 1.2
+   },
    "s": [
     1.16,
     1.0
@@ -1100,21 +1651,41 @@
     "zona": "todo"
    },
    "chispas": {
-    "n": 80,
+    "n": 60,
     "color": "#ffcf9a",
     "sube": 0.5
    },
    "respira": 0.03,
-   "accent": [
-    "white",
-    "invert"
-   ]
+   "fx": {
+    "gain": 0.8
+   }
   },
   {
    "scene": "foto_viva",
    "src": "src/pilares.jpg",
-   "dur": 9,
-   "look": "none",
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02040a"
+     ],
+     [
+      0.35,
+      "#17394b"
+     ],
+     [
+      0.68,
+      "#b98552"
+     ],
+     [
+      1,
+      "#fdf0d8"
+     ]
+    ],
+    "mix": 0.4,
+    "gamma": 1.2
+   },
    "s": [
     1.05,
     1.16
@@ -1133,13 +1704,37 @@
     "amp": 0.02,
     "vel": 0.8,
     "zona": "todo"
+   },
+   "fx": {
+    "gain": 0.82
    }
   },
   {
    "scene": "foto_viva",
    "src": "src/rueda.jpg",
    "dur": 8,
-   "look": "none",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02040a"
+     ],
+     [
+      0.35,
+      "#17394b"
+     ],
+     [
+      0.68,
+      "#b98552"
+     ],
+     [
+      1,
+      "#fdf0d8"
+     ]
+    ],
+    "mix": 0.4,
+    "gamma": 1.2
+   },
    "s": [
     1.1,
     1.22
@@ -1150,117 +1745,105 @@
    "mov": [
     0.03,
     0
-   ]
-  },
-  {
-   "scene": "foto_viva",
-   "src": "src/tarantula.jpg",
-   "dur": 8,
-   "look": "none",
-   "s": [
-    1.16,
-    1.05
    ],
-   "x": 0.56,
-   "y": 0.5,
-   "amp": 0.05,
+   "fx": {
+    "gain": 0.82
+   },
    "tout": {
     "type": "tiles_in",
     "frames": 4,
-    "color": "#e9dfc8"
+    "color": "#cfc6b2"
    }
   },
   {
-   "scene": "foto_viva",
-   "src": "src/pilares.jpg",
+   "src": "src/grua_lado.mp4",
    "dur": 42,
-   "look": "none",
-   "s": [
-    1.2,
-    1.32
-   ],
-   "x": 0.5,
-   "y": [
-    0.33,
-    0.29
-   ],
-   "amp": 0.07,
-   "flujo": {
-    "dir": [
-     0.4,
-     -0.6
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02060c"
+     ],
+     [
+      0.28,
+      "#132f3f"
+     ],
+     [
+      0.55,
+      "#97682f"
+     ],
+     [
+      0.82,
+      "#e6bd7c"
+     ],
+     [
+      1,
+      "#fbead0"
+     ]
     ],
-    "amp": 0.02,
-    "vel": 0.6,
-    "zona": "todo"
+    "mix": 0.35,
+    "gamma": 1.14
    },
-   "chispas": {
-    "n": 80,
-    "color": "#ffd9a6",
-    "sube": 0.5
+   "fx": {
+    "gain": 1.45
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0.25283950617283957,
+     0.26548148148148154
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
    },
    "tin": {
     "type": "tiles",
     "frames": 5,
     "mode": "cream",
-    "color": "#e9dfc8"
+    "color": "#cfc6b2"
    },
    "tout": {
     "type": "fadeout",
-    "frames": 10,
-    "to": 0.55
-   }
-  },
-  {
-   "scene": "foto_viva",
-   "src": "src/campo_profundo.jpg",
-   "dur": 27,
-   "look": "none",
-   "s": [
-    1.2,
-    1.3
-   ],
-   "x": 0.5,
-   "y": 0.5,
-   "amp": 0,
-   "fx": {
-    "gain": [
-     0.4,
-     0.0
-    ]
+    "frames": 12,
+    "to": 1.0
    }
   },
   {
    "src": "black",
-   "dur": 13,
+   "dur": 32,
    "clean": true
   }
  ],
  "captions": [
   {
-   "f": 93,
+   "f": 89,
    "w": "cubiertos",
    "new": true
   },
   {
-   "f": 99,
+   "f": 95,
    "w": "con"
   },
   {
-   "f": 105,
+   "f": 101,
    "w": "solo"
   },
   {
-   "f": 124,
+   "f": 118,
    "w": "48",
    "new": true
   },
   {
-   "f": 128,
+   "f": 123,
    "w": "gramos"
   },
   {
-   "f": 132,
+   "f": 128,
    "w": "de oro"
   },
   {
@@ -1273,57 +1856,58 @@
    "w": "como"
   },
   {
-   "f": 152,
+   "f": 157,
    "w": "origami",
    "new": true
   },
   {
-   "f": 164,
+   "f": 169,
    "w": "y en",
    "new": true
   },
   {
-   "f": 171,
+   "f": 176,
    "w": "Navidad"
   },
   {
-   "f": 181,
+   "f": 190,
    "w": "despegó",
    "new": true
   },
   {
-   "f": 216,
+   "f": 223,
    "w": "a un",
-   "new": true
+   "new": true,
+   "y": 0.62
   },
   {
-   "f": 221,
+   "f": 228,
    "w": "millón y medio"
   },
   {
-   "f": 230,
+   "f": 236,
    "w": "de kilómetros"
   },
   {
-   "f": 240,
+   "f": 244,
    "clear": true
   },
   {
-   "f": 246,
+   "f": 250,
    "w": "cosas",
    "new": true,
-   "y": 0.56
+   "y": 0.55
   },
   {
-   "f": 252,
+   "f": 256,
    "w": "podían"
   },
   {
-   "f": 258,
+   "f": 262,
    "w": "fallar"
   },
   {
-   "f": 279,
+   "f": 278,
    "w": "y nadie",
    "new": true,
    "grow": [
@@ -1332,134 +1916,175 @@
    ]
   },
   {
-   "f": 285,
+   "f": 284,
    "w": "podía"
   },
   {
-   "f": 292,
+   "f": 290,
    "w": "repararlo"
   },
   {
-   "f": 308,
-   "w": "Pero",
+   "f": 304,
+   "clear": true
+  },
+  {
+   "f": 313,
+   "w": "Dos",
    "new": true
   },
   {
-   "f": 315,
-   "w": "se"
+   "f": 317,
+   "w": "semanas"
   },
   {
-   "f": 321,
-   "w": "abrió"
+   "f": 327,
+   "w": "después",
+   "new": true
   },
   {
    "f": 337,
+   "w": "se",
+   "new": true
+  },
+  {
+   "f": 345,
+   "w": "abrió"
+  },
+  {
+   "f": 356,
+   "clear": true
+  },
+  {
+   "f": 389,
    "w": "Y",
    "new": true
   },
   {
-   "f": 350,
-   "w": "miró"
+   "f": 400,
+   "w": "miró en"
   },
   {
-   "f": 366,
+   "f": 415,
    "clear": true
   },
   {
-   "f": 392,
+   "f": 439,
    "w": "luz",
    "new": true
   },
   {
-   "f": 400,
+   "f": 446,
    "w": "de hace"
   },
   {
-   "f": 417,
+   "f": 459,
    "w": "13 mil",
    "new": true
   },
   {
-   "f": 423,
+   "f": 464,
    "w": "millones"
   },
   {
-   "f": 429,
+   "f": 469,
    "w": "de años"
   },
   {
-   "f": 444,
+   "f": 482,
    "w": "Esto",
    "new": true
   },
   {
-   "f": 450,
+   "f": 487,
    "w": "fue"
   },
   {
-   "f": 455,
-   "w": "lo que vio"
+   "f": 491,
+   "w": "lo que",
+   "new": true
   },
   {
-   "f": 481,
+   "f": 497,
+   "w": "vio"
+  },
+  {
+   "f": 513,
    "clear": true
   },
   {
-   "f": 506,
+   "f": 529,
    "w": "Comenta",
-   "new": true
+   "new": true,
+   "x": 0.5,
+   "y": 0.63
   },
   {
-   "f": 511,
+   "f": 534,
    "w": "ESPEJO"
   },
   {
-   "f": 523,
+   "f": 546,
    "w": "y",
-   "new": true
+   "new": true,
+   "x": 0.5,
+   "y": 0.63
   },
   {
-   "f": 527,
+   "f": 550,
    "w": "síguenos"
   },
   {
-   "f": 539,
+   "f": 561,
    "clear": true
   }
  ],
  "gfx": [
   {
+   "type": "titulo_apertura",
+   "titulo": [
+    "El",
+    "espejo",
+    "de oro"
+   ],
+   "escala": 1.24,
+   "separa": 0.012,
+   "start": 0,
+   "dur": 44,
+   "over_finish": true
+  },
+  {
    "type": "contador_relieve",
-   "start": 53,
-   "dur": 39,
+   "start": 52,
+   "dur": 36,
    "de": 1,
    "a": 18,
-   "cuadros": 24,
-   "persp": 13,
+   "cuadros": 23,
+   "persp": 12,
    "sufijo": "espejos",
-   "sufijo_en": 26,
-   "alto": 0.38,
+   "sufijo_en": 24,
+   "alto": 0.36,
    "x": 0.4
   },
   {
    "type": "contador_relieve",
-   "start": 242,
-   "dur": 36,
+   "start": 246,
+   "dur": 31,
    "de": 1,
    "a": 344,
-   "cuadros": 28,
-   "alto": 0.33,
+   "cuadros": 26,
+   "alto": 0.31,
    "x": 0.5,
    "y": 0.42
   },
   {
    "type": "title",
    "text": "infrarrojo",
-   "size": 0.098,
-   "weight": "Bold",
+   "size": 0.084,
+   "weight": "Inter-Medium",
+   "tracking": -0.045,
    "y": 0.47,
-   "start": 366,
-   "dur": 26,
+   "start": 415,
+   "dur": 24,
    "over_finish": true
   },
   {
@@ -1467,16 +2092,16 @@
    "y0": 0.22,
    "y1": 0.74,
    "thick": 0.06,
-   "alpha": 0.4,
-   "start": 374,
-   "dur": 18
+   "alpha": 0.3,
+   "start": 423,
+   "dur": 16
   },
   {
    "type": "logo_cierre",
-   "start": 538,
-   "dur": 50,
-   "fade_start": 37,
-   "fade": 13
+   "start": 563,
+   "dur": 40,
+   "fade_start": 28,
+   "fade": 12
   }
  ]
 }

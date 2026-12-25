@@ -1,0 +1,30 @@
+{
+ "idea": "La computadora se encoge también al oído: empieza con golpe de máquina enorme y termina con un clic. Cada época suena a su aparato.",
+ "dur": 24.125,
+ "musica": {
+  "titulo": "Discover", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/587/587.mp3",
+  "tramos": [
+   {"de": 0, "a": 11.83, "ini": 94.95, "vel": 1.0, "vol": 0, "que": "de dos toneladas a la Luna"},
+   {"de": 11.83, "a": 13.583, "vol": -4, "agudos": 3000, "que": "cargando…"},
+   {"de": 13.583, "a": 21.583, "vol": 0, "que": "cada vez más chica"},
+   {"de": 21.583, "a": 24.125, "vol": -2, "sale": 1.4, "que": "¿y qué va a ser?"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 2, "pico": 0.17, "antes": 0.04, "cola": 1.1, "baja": 2, "que": "pesaba"},
+  {"s": 1.69, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -7, "pan": -0.2, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "la foto"},
+  {"s": 2.94, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pan": 0.2, "vel": 0.97, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "otra foto"},
+  {"s": 4.69, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -8, "pan": -0.3, "pico": 0.325, "antes": 0.12, "cola": 0.3, "que": "recorte"},
+  {"s": 6.02, "url": "https://assets.mixkit.co/active_storage/sfx/1054/1054.wav", "vol": -12, "pan": 0.3, "pico": 2.0, "antes": 0.05, "cola": 1.9, "sale": 0.3, "que": "vigilaba el cielo"},
+  {"s": 9.27, "url": "https://assets.mixkit.co/active_storage/sfx/1041/1041.wav", "vol": -15, "pan": -0.3, "pico": 8.0, "antes": 0.1, "cola": 1.5, "sale": 0.4, "que": "la radio de la Luna"},
+  {"s": 10.85, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -1, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "llegó a la Luna"},
+  {"s": 11.88, "url": "https://assets.mixkit.co/active_storage/sfx/2529/2529.wav", "vol": -10, "pan": 0.1, "antes": 0.1, "cola": 0.5, "que": "cargando"},
+  {"s": 12.44, "url": "https://assets.mixkit.co/active_storage/sfx/2541/2541.wav", "vol": -6, "pan": -0.2, "antes": 0.05, "cola": 0.2, "que": "abre la página"},
+  {"s": 13.0, "url": "https://assets.mixkit.co/active_storage/sfx/2541/2541.wav", "vol": -7, "pan": 0.2, "vel": 0.96, "antes": 0.05, "cola": 0.2, "que": "se conectó"},
+  {"s": 15.35, "url": "https://assets.mixkit.co/active_storage/sfx/1386/1386.wav", "vol": -10, "pan": -0.2, "pico": 3.0, "antes": 0.05, "cola": 0.95, "sale": 0.2, "que": "a escribir"},
+  {"s": 17.02, "url": "https://assets.mixkit.co/active_storage/sfx/358/358.wav", "vol": -15, "pan": 0.3, "pico": 4.0, "antes": 0.05, "cola": 0.9, "sale": 0.3, "que": "viaja contigo"},
+  {"s": 19.27, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -5, "pico": 0.015, "antes": 0.01, "cola": 0.6, "que": "en la mano"},
+  {"s": 21.97, "url": "https://assets.mixkit.co/active_storage/sfx/2541/2541.wav", "vol": 0, "antes": 0.05, "cola": 0.25, "que": "clic"}
+ ],
+ "sale": 1.2
+}

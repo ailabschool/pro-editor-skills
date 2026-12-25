@@ -1,0 +1,27 @@
+{
+ "aviso": "m_ojo es de Mixkit y m_pluma / m_dibuja son de Coverr: sus licencias permiten usarlos gratis dentro de un video, también comercial, pero no repartir el clip suelto; por eso no vienen en el repo y este comando los baja y los corta.",
+ "archivos": [
+  {
+   "a": "src/m_pluma.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-writing-in-a-diary-2746/1080p.mp4",
+   "ini": 5.0,
+   "dur": 2.8,
+   "fps": 24
+  },
+  {
+   "a": "src/m_dibuja.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-sketching-a-3d-rectangle-547/1080p.mp4",
+   "ini": 0,
+   "dur": 11,
+   "vel": 6,
+   "fps": 30
+  },
+  {
+   "a": "src/m_ojo.mp4",
+   "url": "https://assets.mixkit.co/videos/41180/41180-1080.mp4",
+   "ini": 6.6,
+   "dur": 2.4,
+   "fps": 30
+  }
+ ]
+}

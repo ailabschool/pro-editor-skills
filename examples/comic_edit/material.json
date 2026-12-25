@@ -1,0 +1,137 @@
+{
+ "aviso": "Clips de Mixkit (Free License): se usan dentro de un video, no se reparten sueltos; por eso no vienen en el repo y este comando los baja y corta. Los mates se calculan aquí con MediaPipe.",
+ "archivos": [
+  {
+   "a": "src/c_oido.mp4",
+   "url": "https://assets.mixkit.co/45fveupiar6ypeakywpelxl0sovb",
+   "ini": 0,
+   "dur": 5.8
+  },
+  {
+   "a": "src/c_mira.mp4",
+   "url": "https://assets.mixkit.co/gasgr6hhb1c2fsbodyrzeeb6wsqe",
+   "ini": 0.1,
+   "dur": 2.4
+  },
+  {
+   "a": "src/c_baja.mp4",
+   "url": "https://assets.mixkit.co/rz13wwc0q4um9xcfs66zlewwrig4",
+   "ini": 4.7,
+   "dur": 0.7
+  },
+  {
+   "a": "src/c_vidrio.mp4",
+   "url": "https://assets.mixkit.co/nk1fr4nx9wl7gxau557fpnu66q94",
+   "ini": 0.6,
+   "dur": 2.4
+  },
+  {
+   "a": "src/c_telefono.mp4",
+   "url": "https://assets.mixkit.co/fsotdu9m0r8fewldv9r968r9uabb",
+   "ini": 0,
+   "dur": 2.0
+  },
+  {
+   "a": "src/c_frente.mp4",
+   "url": "https://assets.mixkit.co/wwcb2ygjrfgmuilopfqcsykosl0g",
+   "ini": 0,
+   "dur": 3.4
+  },
+  {
+   "a": "src/c_frente2.mp4",
+   "url": "https://assets.mixkit.co/wwcb2ygjrfgmuilopfqcsykosl0g",
+   "ini": 9.8,
+   "dur": 2.4
+  },
+  {
+   "a": "src/c_cerca2.mp4",
+   "url": "https://assets.mixkit.co/gyinxnpzjox7z588u3a3g185oep7",
+   "ini": 5.8,
+   "dur": 2.7
+  },
+  {
+   "a": "src/c_cabina.mp4",
+   "url": "https://assets.mixkit.co/wwnepv77a959cjk6wicpxqosy1mu",
+   "ini": 0,
+   "dur": 5.2
+  },
+  {
+   "a": "src/c_letrero.mp4",
+   "url": "https://assets.mixkit.co/d4zx4bfi3vatrwggpc5rt7mvcb6y",
+   "ini": 0,
+   "dur": 1.6
+  },
+  {
+   "a": "src/c_llama1.mp4",
+   "url": "https://assets.mixkit.co/videos/39790/39790-1080.mp4",
+   "ini": 1.6,
+   "dur": 5.0
+  },
+  {
+   "a": "src/c_llama2.mp4",
+   "url": "https://assets.mixkit.co/videos/39803/39803-1080.mp4",
+   "ini": 9.0,
+   "dur": 4.0
+  },
+  {
+   "a": "src/c_llama3.mp4",
+   "url": "https://assets.mixkit.co/videos/232/232-1080.mp4",
+   "ini": 2.4,
+   "dur": 4.0
+  },
+  {
+   "a": "src/c_oido_matte.mp4",
+   "mate_de": "src/c_oido.mp4",
+   "con": "hacer_mate.py",
+   "args": false
+  },
+  {
+   "a": "src/c_baja_matte.mp4",
+   "mate_de": "src/c_baja.mp4",
+   "con": "hacer_mate.py",
+   "args": false
+  },
+  {
+   "a": "src/c_frente_matte.mp4",
+   "mate_de": "src/c_frente.mp4",
+   "con": "hacer_mate.py",
+   "args": false
+  },
+  {
+   "a": "src/c_frente2_matte.mp4",
+   "mate_de": "src/c_frente2.mp4",
+   "con": "hacer_mate.py",
+   "args": false
+  },
+  {
+   "a": "src/c_cerca2_matte.mp4",
+   "mate_de": "src/c_cerca2.mp4",
+   "con": "hacer_mate.py",
+   "args": false
+  },
+  {
+   "a": "src/c_cabina_matte.mp4",
+   "mate_de": "src/c_cabina.mp4",
+   "con": "hacer_mate.py",
+   "args": false
+  },
+  {
+   "a": "src/c_llama1_matte.mp4",
+   "mate_de": "src/c_llama1.mp4",
+   "con": "hacer_mate.py",
+   "args": false
+  },
+  {
+   "a": "src/c_llama2_matte.mp4",
+   "mate_de": "src/c_llama2.mp4",
+   "con": "hacer_mate.py",
+   "args": false
+  },
+  {
+   "a": "src/c_llama3_matte.mp4",
+   "mate_de": "src/c_llama3.mp4",
+   "con": "hacer_mate.py",
+   "args": false
+  }
+ ]
+}

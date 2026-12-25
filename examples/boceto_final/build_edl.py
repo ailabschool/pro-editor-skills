@@ -1,96 +1,70 @@
-"""Reconstrucción completa (12.8 s, 320 cuadros, 1080×1920, 25 fps) del formato «Storyboard vs Final Video» del reel
-DfMzGyNBdUH con pares propios sobre aprender IA. El boceto de cada par se genera por código a partir del plano final
-(kit/fx/bf_boceto_final.py → bf_boceto). Material: dominio público o generado (ver CREDITS.md).
+"""«Primero fue un rayón» (13.8 s, 345 cuadros a 25 fps): el formato «Storyboard vs Final Video» del reel DfMzGyNBdUH con
+una banda de metales filmada a contraluz de color. El boceto de cada par sale por código del propio plano final
+(kit/fx/bf_boceto_final.py → bf_boceto).
 
-Uso:  python3 build_edl.py            → edl.json        (réplica del formato, etiquetas en fuente pixel)
-      python3 build_edl.py --ailab    → edl_ailab.json  (versión 9:16 AI Lab School: Montserrat, naranja/negro/blanco, CTA)
-      python3 build_edl.py [--ailab] --formato 16:9  → edl_169.json / edl_ailab_169.json (1920×1080, tarjetas apaisadas)
-      python3 ../../kit/proedit.py edl.json out.mp4      (o --still 60 s.png)
+  python3 ../../kit/material.py .            # una vez: baja los clips de Mixkit (no se pueden repartir sueltos)
+  python3 build_edl.py                       → edl.json (1080×1920)       · --formato 16:9 → edl_169.json (1920×1080)
+  python3 build_edl.py --ailab               → edl_ailab.json             · --formato 16:9 → edl_ailab_169.json
 """
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 AILAB = "--ailab" in sys.argv
-# --formato 16:9 → edl_169.json / edl_ailab_169.json (1920×1080). Los pares no cambian: el plugin pone las dos tarjetas
-# apaisadas (boceto 768×432 a la izquierda, final 1027×578 a la derecha, bordes de abajo alineados), mide etiquetas y
-# título con el lado corto y sube el título encima del boceto. Solo se ajusta aquí el texto dentro de las tarjetas.
 H169 = "--formato" in sys.argv and sys.argv[sys.argv.index("--formato") + 1] == "16:9"
-NARANJA = "#ff7a1a"
-VUELO = ["src/pintura_segadores.jpg", "src/pintura_cielo.jpg", "src/mapa_monte.jpg", "src/grabado_imprenta.jpg",
-         "src/manuscrito_2.jpg", "src/pintura_musicos.jpg"]
+NARANJA = "#e07a2a"
 
-# Cada par: f = cuadro donde corta el FINAL; fb = cuadro donde corta el BOCETO (medido: casi siempre el mismo; +2 y +1 en
-# los pares 2 y 3, −1 en el 8). clave = cuadro local del final del que se saca el boceto. Las duraciones son las del reel.
+def t(dur, h, v, look="none", **kw):
+    """Toma del final. h y v = (clip, segundo, escala inicial, escala final, x, y): cada formato con su clip y su encuadre."""
+    c, i, s0, s1, x, y = h if H169 else v
+    return dict({"src": f"src/{c}.mp4", "dur": dur, "in": i, "cam": {"s": [s0, s1], "x": x, "y": y, "ease": "out"}, "look": look}, **kw)
+
+def palabra(txt, h, v, fuente="serif", size=.12, **kw):
+    x, y = h if H169 else v
+    return dict({"t": txt, "fuente": fuente, "size": size * (1.2 if H169 else 1), "x": x, "y": y, "en": 4, "fade": 5}, **kw)
+
+SIL = True if H169 else 34      # corte de negro de la silueta: en vertical se ve el piso, que es oscuro, y hay que dejarlo fuera
+LUZ = {"sombreado": .5, "aclara": True, "detalle": .8}      # planos iluminados en penumbra
+
 pares = [
-    # 1 · 0–12: palabra que cambia de color cada 1–2 cuadros (gancho)
-    {"f": 0, "clave": 5, "boceto": {"filas": [0.36, 0.64], "sombreado": 0.2, "rayado_fondo": 0},
-     "planos": [{"gen": "palabra", "dur": 13, "texto": "Aprende", "cadencia": 0,
-                 **({"pasos": [[2, "#0b0b0b", "#ffffff", 0.18], [1, "#0b0b0b", "#ffffff", 1], [2, "#0b0b0b", NARANJA, 1],
-                               [2, "#0b0b0b", "#ffffff", 1], [2, NARANJA, "#0b0b0b", 1], [1, "#0b0b0b", NARANJA, 1],
-                               [2, "#f2f2f2", "#0b0b0b", 1], [9, "#0b0b0b", NARANJA, 1]]} if AILAB else {})}]},
-    # 2 · 13–43: archivo (mano en la consola SAGE, 1956) con empuje lento
-    {"f": 13, "fb": 15, "clave": 10,
-     "planos": [{"src": "src/manos_consola.mp4", "dur": 31, "in": 1.9, "cam": {"s": [1.0, 1.16]}, "look": "none"}]},
-    # 3 · 44–86: pintura; a los 24 cuadros salta a un encuadre cerrado y entra la palabra en serif cursiva con arco punteado
-    {"f": 44, "fb": 45, "clave": 30,
-     "planos": [{"src": "src/pintura_musicos.jpg", "dur": 24, "cam": {"s": [1.0, 1.12], "x": [0.02, 0.02], "ease": "out"}, "look": "none"},
-                {"src": "src/pintura_musicos.jpg", "dur": 19, "cam": {"s": [1.38, 1.46], "x": [0.10, 0.11], "y": [0.06, 0.06], "ease": "out"},
-                 "look": "none", "textos": [{"t": "Práctica", "fuente": "serif", "size": 0.13, "x": 0.27, "y": 0.13, "en": 0,
-                                             "fade": 4, "arco": [0.46, 0.34]}]}]},
-    # 4 · 87–108: interfaz generada con barra de progreso
-    {"f": 87, "clave": 10, "boceto": {"sombreado": 0.45},
-     "planos": [{"gen": "terminal", "dur": 22, "lineas": ["ENTRENANDO", "TU MODELO"], "de": 40, "a": 62,
-                 **({"fondo": "#f2f2f2", "puntos": "#dddddd", "relleno": "#0b0b0b"} if AILAB else {})}]},
-    # 5 · 109–142: estallido de 5 cuadros (paleta nueva en 110, 112 y 113) y luego imágenes que salen volando
-    {"f": 109, "clave": 27, "boceto": {"detalle": 0.8},
-     "planos": [{"gen": "estallido", "dur": 5, "cadencia": 0, "texto": "¡LISTO!",
-                 **({"paletas": [[1, NARANJA, "#0b0b0b", "#ffffff"], [2, "#ffffff", NARANJA, "#0b0b0b"],
-                                 [1, NARANJA, "#ffffff", "#0b0b0b"], [1, "#0b0b0b", NARANJA, "#ffffff"]]} if AILAB else {})},
-                {"gen": "vuelo", "dur": 29, "srcs": VUELO, "n": 14,
-                 **({"abajo": "#3a1c06"} if AILAB else {})}]},
-    # 6 · 143–178: archivo en primer plano (19 cuadros) y corte al botón que se oprime (17 cuadros)
-    {"f": 143, "clave": 9,
-     "planos": [{"src": "src/cohete.mp4", "dur": 19, "in": 0.6, "cam": {"s": [1.0, 1.14]}, "look": "none"},
-                {"gen": "boton", "dur": 17, "texto": "Empezar hoy",
-                 **({"color": "#e56a10", "color_on": NARANJA} if AILAB else {})}]},
-    # 7 · 179–244: un mismo material con tres encuadres (cortes internos en 203 y 223); cada uno llega desenfocado y se asienta
-    {"f": 179, "clave": 12,
-     "planos": [{"src": "src/tierra.mp4", "dur": 24, "in": 0.2, "aterriza": 9, "cam": {"s": [1.12, 1.0], "ease": "out"}, "look": "none",
-                 "textos": [{"t": "Datos", "fuente": "sans", "size": 0.085, "x": 0.70, "y": 0.30, "en": 6, "fade": 5, "deriva": -0.03}]},
-                {"src": "src/tierra.mp4", "dur": 20, "in": 1.2, "aterriza": 7, "cam": {"s": [1.75, 1.6], "x": [0.22, 0.16], "y": [-0.1, -0.1], "ease": "out"},
-                 "look": "none", "textos": [{"t": "Modelo", "fuente": "sans", "size": 0.085, "x": 0.28, "y": 0.28, "en": 3, "fade": 5, "deriva": 0.03}]},
-                {"src": "src/tierra.mp4", "dur": 22, "in": 2.1, "aterriza": 7, "cam": {"s": [1.5, 1.32], "x": [-0.2, -0.14], "y": [0.12, 0.1], "ease": "out"},
-                 "look": "none", "textos": [{"t": "Criterio", "fuente": "sans", "size": 0.085, "x": 0.68, "y": 0.20, "en": 3, "fade": 5, "deriva": -0.03}]}]},
-    # 8 · 245–283: objeto generado casi quieto sobre degradado cálido (el boceto corta 1 cuadro antes)
-    {"f": 245, "fb": 244, "clave": 20, "boceto": {"sombreado": 0.5, "rayado_fondo": 0.2},
-     "planos": [{"gen": "objeto", "dur": 39, **({"centro": "#ff9a3d", "borde": "#d95f08"} if AILAB else {})}]},
-    # 9 · 284–319: cierre negro con icono de píxeles; la palabra entra con el corte y el remate 8 pasos después
-    {"f": 284, "clave": 30, "boceto": {"filas": [0.30, 0.74], "sombreado": 0.3, "rayado_fondo": 0},
-     "planos": [{"gen": "cierre", "dur": 36,
-                 **({"texto": "Comenta BOCETO", "remate": "y síguenos", "color_remate": NARANJA, "oro": NARANJA, "oro_luz": "#ffa257",
-                     "oro_sombra": "#c95a0c", "fuente": "Montserrat-ExtraBold.ttf", "size": 0.082, "size_remate": 0.082}
-                    if AILAB else {"texto": "Sigue", "remate": "APRENDIENDO"})}]},
+    # 1 · el saxofón azul: el final deslumbra desde el primer cuadro
+    {"clave": 8, "boceto": {"silueta": SIL}, "planos": [t(42, ("sax", .4, 1.0, 1.08, 0, 0), ("sax_v", .3, 1.0, 1.07, 0, 0))]},
+    # 2 · trombón: dos encuadres bajo el mismo boceto
+    {"clave": 8, "boceto": {"silueta": SIL}, "planos": [t(26, ("trombon", .3, 1.0, 1.06, 0, 0), ("trombon_v", .3, 1.12, 1.2, 0, -.02)),
+                            t(20, ("frontal", 3.0, 1.0, 1.05, 0, 0), ("trombon_v", 3.0, 2.0, 2.12, 0, .42), aterriza=6)]},
+    # 3 · la cara: la palabra en serif cursiva con su arco punteado (en vertical abre con la figura entera: el boceto se entiende)
+    {"clave": 10, "boceto": LUZ if H169 else {"silueta": SIL},
+     "planos": [t(26, ("cara", .5, 1.0, 1.05, 0, 0), ("lejos_v", .4, 1.15, 1.21, 0, 0)),
+                t(22, ("cara", 2.4, 1.45, 1.52, .12, -.12), ("cara", 2.4, 1.25, 1.31, .08, -.12),
+                  textos=[palabra("Aire", (.2, .2), (.2, .1), size=.15, en=0, arco=[.4, .55] if H169 else [.36, .5])])]},
+    # 4 · el par largo: la tuba en tres encuadres que llegan desenfocados y se asientan
+    {"clave": 10, "boceto": {"silueta": SIL}, "planos": [
+        t(26, ("tuba", .3, 1.08, 1.0, 0, 0), ("tuba_v", .3, 1.12, 1.04, 0, 0), aterriza=8, textos=[palabra("Peso", (.78, .3), (.17, .07), deriva=-.02)]),
+        t(22, ("tuba", 2.4, 1.75, 1.6, .1, .22), ("tuba_v", 2.2, 1.9, 1.75, .1, .3), aterriza=7, textos=[palabra("Pulso", (.24, .3), (.2, .1), deriva=.03)]),
+        t(24, ("tuba", 4.6, 1.35, 1.24, -.14, -.05), ("tuba_v", 4.4, 1.4, 1.28, -.06, .05), aterriza=7, textos=[palabra("Calma", (.76, .24), (.18, .07), deriva=-.03)])]},
+    # 5 · el metal de cerca (en vertical, la figura entera con la vara arriba)
+    {"clave": 12, "boceto": LUZ if H169 else {"silueta": SIL}, "planos": [t(26, ("campana", .3, 1.0, 1.07, 0, 0), ("alto_v", .4, 1.12, 1.2, 0, 0))]},
+    {"clave": 12, "boceto": LUZ, "planos": [t(26, ("vara", .3, 1.0, 1.06, 0, 0), ("vara", .3, 1.0, 1.06, .35, 0))]},
+    # 6 · la banda completa: un color y su boceto cada 8 cuadros
+] + [{"clave": 4, "boceto": {"silueta": SIL}, "planos": [q]} for q in (
+    t(8, ("sax2", .3, 1.0, 1.04, 0, 0), ("sax_v", 3.2, 1.02, 1.05, 0, 0)), t(8, ("trombon", 1.8, 1.0, 1.04, 0, 0), ("trombon_v", 1.9, 1.12, 1.16, 0, -.02)),
+    t(8, ("tuba", 5.8, 1.0, 1.04, 0, 0), ("tuba_v", 6.0, 1.05, 1.09, 0, 0)), t(8, ("sax", 1.9, 1.0, 1.04, 0, 0), ("sax_v", 4.0, 1.02, 1.05, 0, 0)),
+    t(10, ("trombon", 2.6, 1.0, 1.04, 0, 0), ("trombon_v", 2.9, 1.12, 1.16, 0, -.02)))] + [
+    # 7 · cierre: tarjeta negra con la frase
+    {"clave": 30, "boceto": {"filas": [.33, .67], "sombreado": .2, "rayado_fondo": 0},
+     "planos": [{"src": "black", "color": "#0b0b0b", "dur": 47, "look": "none", "textos":
+                 ([{"t": "Comenta “BOCETO” y síguenos", "fuente": "serif", "size": .082 if not H169 else .105, "x": .5, "y": .5, "en": 0, "fade": 1}] if AILAB else
+                  [{"t": "Primero fue", "fuente": "serif", "size": .13, "x": .5, "y": .46 if not H169 else .42, "en": 0, "fade": 1},
+                   {"t": "un rayón.", "fuente": "serif", "size": .13, "x": .5, "y": .545 if not H169 else .57, "en": 9, "fade": 1}])}]},
 ]
+f = 0
+for p in pares:
+    p["f"] = f; f += sum(x["dur"] for x in p["planos"])
 
-escena = {"scene": "bf_comparativa", "dur": 320, "look": "none", "clean": True, "cam": {"s": [1.0, 1.0]}, "pares": pares,
+escena = {"scene": "bf_comparativa", "dur": f, "look": "none", "clean": True, "cam": {"s": [1.0, 1.0]}, "pares": pares,
           "etiquetas": {"boceto": "Boceto", "final": "Video final"}}
-if AILAB:
-    escena.update({
-        "etiquetas": {"boceto": "Boceto", "final": "Video final", "fuente": "Montserrat-ExtraBold.ttf", "tracking": 0.0,
-                      "size_boceto": 0.027, "size_final": 0.033, "dx_boceto": 0, "dx_final": 0},
-        "borde": {"color": NARANJA, "px": 3}, "borde_boceto": {"color": "#ffffff", "px": 0},
-        "fondo": {"color": "#0a0a0a", "panel": False, "reticula": {"paso": 0.0625, "color": "#161616"}},
-        "titulo": {"t": ["De boceto a video", "con IA"], "colores": ["#ffffff", NARANJA], "hasta": 62, "y": 0.085, "size": 0.040},
-    })
-if H169:
-    for par in pares:                       # textos sobre el material: un poco mayores en la tarjeta apaisada
-        for pl in par["planos"]:
-            for tx in pl.get("textos", []):
-                tx["size"] = round(tx["size"] * 1.25, 4)
-    if AILAB:
-        escena["titulo"].update({"y": 0.10})
+if AILAB:                                                    # la marca, en el filo; lo demás igual que la base
+    escena["borde"] = {"color": NARANJA, "px": 3}
 edl = {"w": 1920 if H169 else 1080, "h": 1080 if H169 else 1920, "fps": 25,
-       "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0},
-       "shots": [escena]}
+       "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0}, "shots": [escena]}
 out = os.path.join(HERE, ("edl_ailab" if AILAB else "edl") + ("_169" if H169 else "") + ".json")
 json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("escrito", out, "· cuadros:", sum(s["dur"] for s in edl["shots"]))
+print("escrito", os.path.basename(out), "· cuadros:", f, "· cortes de par:", [p["f"] for p in pares])

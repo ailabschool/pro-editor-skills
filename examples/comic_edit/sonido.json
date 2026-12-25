@@ -1,0 +1,30 @@
+{
+ "idea": "Un teléfono que suena en la madrugada y un bajo que camina. Cada viñeta cae como hoja de cómic; en «escuchar» todo se calla un poco, porque de eso se trata.",
+ "dur": 20.083,
+ "musica": {
+  "titulo": "Stripped Bare", "autor": "Ahjay Stelino", "url": "https://assets.mixkit.co/music/72/72.mp3",
+  "tramos": [
+   {"de": 2.75, "a": 14.167, "ini": 1.58, "vel": 1.0, "vol": 0, "entra": 0.02, "que": "son las 3:12"},
+   {"de": 14.167, "a": 16.083, "vol": -9, "agudos": 500, "que": "escuchar"},
+   {"de": 16.083, "a": 20.083, "vol": 0, "sale": 1.2, "que": "la próxima vez, contesta"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/1357/1357.wav", "vol": -2, "pan": 0.1, "antes": 0.04, "cola": 1.0, "sale": 0.05, "que": "riiing"},
+  {"s": 1.1, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -9, "pan": -0.2, "pico": 0.35, "antes": 0.12, "cola": 0.25, "que": "viñeta"},
+  {"s": 2.02, "url": "https://assets.mixkit.co/active_storage/sfx/1357/1357.wav", "vol": -6, "pan": -0.1, "antes": 0.04, "cola": 0.7, "sale": 0.05, "que": "riiing, otra vez"},
+  {"s": 2.77, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -4, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "contesta la noche"},
+  {"s": 4.19, "url": "https://assets.mixkit.co/active_storage/sfx/1104/1104.wav", "vol": -6, "pan": -0.3, "pico": 0.14, "antes": 0.08, "cola": 0.3, "que": "la página"},
+  {"s": 5.6, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -9, "pan": 0.3, "pico": 0.325, "antes": 0.12, "cola": 0.3, "que": "otra viñeta"},
+  {"s": 8.23, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -7, "pan": -0.3, "pico": 0.275, "antes": 0.04, "cola": 0.15, "que": "una llamada"},
+  {"s": 8.85, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -7, "vel": 1.04, "pico": 0.275, "antes": 0.04, "cola": 0.15, "que": "otra"},
+  {"s": 9.48, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -7, "pan": 0.3, "vel": 0.96, "pico": 0.275, "antes": 0.04, "cola": 0.15, "que": "otra más"},
+  {"s": 10.1, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.08, "cola": 0.9, "que": "no te da consejos"},
+  {"s": 12.85, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -9, "pan": 0.2, "vel": 1.05, "pico": 0.35, "antes": 0.12, "cola": 0.25, "que": "viñeta"},
+  {"s": 14.19, "url": "https://assets.mixkit.co/active_storage/sfx/557/557.wav", "vol": -3, "pico": 0.05, "antes": 0.03, "cola": 0.9, "que": "escuchar"},
+  {"s": 16.15, "url": "https://assets.mixkit.co/active_storage/sfx/1097/1097.wav", "vol": -6, "pan": 0.2, "pico": 0.975, "antes": 0.12, "cola": 0.5, "que": "la gaceta"},
+  {"s": 17.44, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "pico": 0.015, "antes": 0.01, "cola": 0.4, "que": "la próxima vez"},
+  {"s": 18.6, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -1, "pico": 0.17, "antes": 0.08, "cola": 1.0, "baja": 2, "que": "contesta"}
+ ],
+ "sale": 1.0
+}

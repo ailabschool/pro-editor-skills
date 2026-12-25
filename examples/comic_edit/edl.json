@@ -3,781 +3,1019 @@
  "h": 1080,
  "fps": 24,
  "finish": {
-  "vignette": 0.18,
-  "grain": 0.03,
-  "bloom": 0.22,
-  "soft": 0.45,
-  "ca": 0.0016,
-  "cap": 1.0,
-  "contrast": 1.06,
-  "saturation": 1.0
+  "vignette": 0.22,
+  "grain": 0.035,
+  "bloom": 0.1,
+  "soft": 0.35,
+  "ca": 0.001,
+  "cap": 1.0
  },
  "shots": [
   {
-   "scene": "ce_periodicos",
-   "dur": 24,
-   "luz": [
-    0.0,
-    0.75
-   ],
-   "paginas": [
-    {
-     "cabecera": "LA GACETA IA",
-     "titular": "LA IA YA ESTÁ AQUÍ",
-     "foto": "src/crowd.mp4",
-     "x": 0.62,
-     "y": 0.64,
-     "s": 1.15,
-     "ds": 0.3,
-     "rz": -6,
-     "drz": -7,
-     "rx": 24,
-     "ry": -10,
-     "dx": -0.07,
-     "dy": -0.05
-    }
-   ]
-  },
-  {
-   "scene": "ce_periodicos",
+   "scene": "ce_vineta",
    "dur": 26,
-   "luz": [
-    0.5,
-    1.1
+   "src": "src/c_telefono.mp4",
+   "contorno": [
+    "#b3221c"
    ],
-   "paginas": [
+   "marco": 0.035,
+   "fondo": "#d9992b",
+   "osc": 0.12,
+   "zoom": 1.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "giro": -1,
+   "golpes": [
     {
-     "cabecera": "LA GACETA IA",
-     "titular": "¿Y TÚ YA LA USAS?",
-     "foto": "src/factory.mp4",
-     "seed": 3,
-     "x": 0.46,
-     "y": 0.7,
-     "s": 1.4,
-     "ds": 0.3,
-     "rz": 7,
-     "drz": 8,
-     "rx": 20,
-     "ry": 8,
-     "dx": 0.08,
-     "dy": -0.06
+     "f": 6,
+     "fondo": "#1c3f8a",
+     "zoom": 1.12
+    },
+    {
+     "f": 12,
+     "fondo": "#b3221c",
+     "osc": 0.1,
+     "zoom": 1.24
+    },
+    {
+     "f": 18,
+     "fondo": "#d9992b",
+     "zoom": 1.4
+    },
+    {
+     "f": 22,
+     "fondo": "bn",
+     "zoom": 1.5
     }
-   ]
-  },
-  {
-   "scene": "ce_emblema",
-   "dur": 36,
-   "enciende": [
-    0,
-    24
    ],
-   "color": "#36718a",
-   "tin": {
-    "type": "fade",
-    "frames": 3
-   }
+   "rotulos": [
+    {
+     "txt": "RIIING",
+     "x": 0.3,
+     "y": 0.3,
+     "f": 0,
+     "hasta": 9999,
+     "rz": -8,
+     "px": 0.27,
+     "fill": "#f2ead2",
+     "fnt": "Bangers",
+     "tiembla": 0.004
+    },
+    {
+     "txt": "RIIING",
+     "x": 0.7,
+     "y": 0.74,
+     "f": 15,
+     "hasta": 9999,
+     "rz": 5,
+     "px": 0.2,
+     "fill": "#d9992b",
+     "fnt": "Bangers",
+     "tiembla": 0.004
+    }
+   ],
+   "look": "none"
   },
   {
-   "scene": "ce_pagina",
-   "dur": 72,
-   "papel": "#fdf6c7",
-   "cada": 2,
-   "vinetas": [
+   "scene": "ce_vineta",
+   "dur": 22,
+   "src": "src/c_letrero.mp4",
+   "contorno": [
+    "#b3221c"
+   ],
+   "marco": 0.035,
+   "fondo": "bn",
+   "cx": 0.5,
+   "cy": 0.13,
+   "zoom": 1.0,
+   "golpes": [
     {
-     "rect": [
-      0.06,
-      0.08,
-      0.4,
-      0.62
-     ],
-     "src": "src/joven.mp4",
-     "matte": "src/joven_matte.mp4",
-     "fondo": "#1d4fd0",
-     "osc": 0.25,
-     "contorno": [
-      "#e5322a"
-     ],
-     "desfase": [
-      -0.02,
-      0.0
-     ],
-     "sujeto": [
-      "#2a0a10",
-      "#ffd9c2"
-     ],
-     "cx": 0.45,
-     "cy": 0.4,
-     "zoom": 1.05,
-     "borde": 0.01,
-     "irregular": 0.0
+     "f": 8,
+     "fondo": "#1c3f8a",
+     "zoom": 1.12
     },
     {
-     "rect": [
-      0.5,
-      0.06,
-      0.74,
-      0.6
-     ],
-     "src": "src/mujer.mp4",
-     "matte": "src/mujer_matte.mp4",
-     "fondo": "bn",
-     "celda": 13,
-     "contorno": [
-      "#e5322a"
-     ],
-     "sujeto": [
-      "#200812",
-      "#ffe2d0"
-     ],
-     "cx": 0.3,
-     "cy": 0.45,
-     "zoom": 1.25
-    },
-    {
-     "rect": [
-      0.76,
-      0.04,
-      0.98,
-      0.56
-     ],
-     "src": "src/camisa.mp4",
-     "fondo": "bn",
-     "celda": 13,
-     "cx": 0.4
-    },
-    {
-     "rect": [
-      0.46,
-      0.64,
-      0.8,
-      0.97
-     ],
-     "src": "src/mayor.mp4",
-     "matte": "src/mayor_matte.mp4",
-     "fondo": "bn",
-     "celda": 13,
-     "contorno": [
-      "#1d6fe8"
-     ],
-     "sujeto": [
-      "#1a0a10",
-      "#ffe2d0"
-     ],
-     "cx": 0.5,
-     "cy": 0.5,
-     "zoom": 1.2
-    },
-    {
-     "rect": [
-      0.06,
-      0.68,
-      0.42,
-      0.97
-     ],
-     "src": "src/computers.mp4",
-     "fondo": "#f2c21a",
-     "celda": 13
+     "f": 15,
+     "fondo": "#1f6a6e",
+     "cy": 0.42,
+     "src": "src/c_cabina.mp4",
+     "matte": "src/c_cabina_matte.mp4",
+     "in": 0
     }
    ],
    "cajas": [
     {
-     "txt": "APRENDE CON IA",
-     "x": 0.615,
-     "y": 0.49,
-     "f": 33,
-     "rz": -8,
-     "px": 0.034,
-     "fill": "#f6a31c",
+     "txt": "3:12 A.M.",
+     "x": 0.2,
+     "y": 0.82,
+     "f": 2,
+     "hasta": 9999,
+     "rz": -3,
+     "px": 0.062,
+     "fill": "#d9992b",
+     "fnt": "Bangers"
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "scene": "ce_vineta",
+   "dur": 18,
+   "src": "src/c_telefono.mp4",
+   "contorno": [
+    "#b3221c"
+   ],
+   "marco": 0.035,
+   "fondo": "bn",
+   "zoom": 1.1,
+   "cx": 0.55,
+   "cy": 0.45,
+   "giro": 1.2,
+   "golpes": [
+    {
+     "f": 6,
+     "fondo": "#b3221c",
+     "osc": 0.1,
+     "zoom": 1.3
+    },
+    {
+     "f": 12,
+     "fondo": "#1c3f8a",
+     "zoom": 1.55
+    }
+   ],
+   "cajas": [
+    {
+     "txt": "NADIE CONTESTA.",
+     "x": 0.32,
+     "y": 0.2,
+     "f": 3,
+     "hasta": 9999,
+     "rz": -5,
+     "px": 0.062,
+     "fill": "#d9992b",
+     "fnt": "Bangers"
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "scene": "ce_vineta",
+   "dur": 34,
+   "src": "src/c_frente.mp4",
+   "contorno": [
+    "#d9992b"
+   ],
+   "marco": 0.035,
+   "fondo": "#b3221c",
+   "osc": 0.16,
+   "cx": 0.6,
+   "cy": 0.47,
+   "zoom": 1.45,
+   "desfase": [
+    -0.02,
+    0
+   ],
+   "golpes": [
+    {
+     "f": 6,
+     "fondo": "#1c3f8a",
+     "contorno": [
+      "#b3221c"
+     ],
+     "zoom": 1.55
+    },
+    {
+     "f": 12,
+     "fondo": "bn",
+     "contorno": [
+      "#b3221c"
+     ],
+     "zoom": 1.66
+    },
+    {
+     "f": 17,
+     "fondo": "#d9992b",
+     "contorno": [
+      "#1c3f8a"
+     ],
+     "zoom": 1.15,
+     "cx": 0.5,
+     "cy": 0.5,
+     "src": "src/c_oido.mp4",
+     "matte": "src/c_oido_matte.mp4",
+     "in": 0
+    },
+    {
+     "f": 23,
+     "fondo": "#1f6a6e",
+     "contorno": [
+      "#b3221c"
+     ],
+     "zoom": 1.3,
+     "in": 0.6
+    },
+    {
+     "f": 29,
+     "fondo": "#1c3f8a",
+     "contorno": [
+      "#d9992b"
+     ],
+     "zoom": 1.45
+    }
+   ],
+   "cajas": [
+    {
+     "txt": "SALVO ELLA.",
+     "x": 0.8,
+     "y": 0.82,
+     "f": 8,
+     "hasta": 9999,
+     "rz": 3,
+     "px": 0.062,
+     "fill": "#d9992b",
+     "fnt": "Bangers"
+    }
+   ],
+   "matte": "src/c_frente_matte.mp4",
+   "look": "none"
+  },
+  {
+   "scene": "ce_pagina",
+   "dur": 97,
+   "pagina": [
+    2880,
+    1620
+   ],
+   "papel": "#efe6c8",
+   "cada": 2,
+   "dof": 0,
+   "vinetas": [
+    {
+     "rect": [
+      0.03,
+      0.04,
+      0.49,
+      0.48
+     ],
+     "src": "src/c_baja.mp4",
+     "matte": "src/c_baja_matte.mp4",
+     "in": 0,
+     "fondo": "#1c3f8a",
+     "celda": 15,
+     "contorno": [
+      "#b3221c"
+     ],
+     "cx": 0.5,
+     "cy": 0.5,
+     "zoom": 1.1,
+     "borde": 0.008
+    },
+    {
+     "rect": [
+      0.52,
+      0.04,
+      0.97,
+      0.48
+     ],
+     "src": "src/c_frente2.mp4",
+     "matte": "src/c_frente2_matte.mp4",
+     "fondo": "bn",
+     "celda": 15,
+     "contorno": [
+      "#b3221c"
+     ],
+     "cx": 0.5,
+     "cy": 0.5,
+     "zoom": 1.05,
+     "borde": 0.008
+    },
+    {
+     "rect": [
+      0.03,
+      0.52,
+      0.49,
+      0.96
+     ],
+     "src": "src/c_cabina.mp4",
+     "fondo": "#d9992b",
+     "celda": 15,
+     "contorno": [
+      "#1c3f8a"
+     ],
+     "cx": 0.5,
+     "cy": 0.36,
+     "zoom": 1.0,
+     "borde": 0.008
+    },
+    {
+     "rect": [
+      0.52,
+      0.52,
+      0.97,
+      0.96
+     ],
+     "src": "src/c_oido.mp4",
+     "matte": "src/c_oido_matte.mp4",
+     "in": 1.4,
+     "fondo": "#b3221c",
+     "osc": 0.14,
+     "celda": 15,
+     "contorno": [
+      "#d9992b"
+     ],
+     "cx": 0.5,
+     "cy": 0.5,
+     "zoom": 1.1,
+     "borde": 0.008
+    }
+   ],
+   "cajas": [
+    {
+     "txt": "NO VUELA.",
+     "x": 0.16,
+     "y": 0.43,
+     "f": 3,
+     "hasta": 9999,
+     "rz": -3,
+     "px": 0.036,
+     "fill": "#d9992b",
      "fnt": "Bangers"
     },
     {
-     "txt": "SIN ESCRIBIR CÓDIGO",
-     "x": 0.66,
-     "y": 0.72,
-     "f": 57,
-     "rz": 5,
-     "px": 0.034,
-     "fill": "#f6a31c",
+     "txt": "NO LEVANTA COCHES.",
+     "x": 0.84,
+     "y": 0.43,
+     "f": 23,
+     "hasta": 9999,
+     "rz": 3,
+     "px": 0.036,
+     "fill": "#d9992b",
      "fnt": "Bangers"
     },
     {
-     "txt": "PASO A PASO",
-     "x": 0.86,
-     "y": 0.4,
-     "f": 44,
+     "txt": "NADIE LE PIDE FOTOS.",
+     "x": 0.36,
+     "y": 0.91,
+     "f": 43,
+     "hasta": 9999,
      "rz": -4,
-     "px": 0.034,
-     "fill": "#f6a31c",
+     "px": 0.036,
+     "fill": "#d9992b",
+     "fnt": "Bangers"
+    },
+    {
+     "txt": "PERO CONTESTA.",
+     "x": 0.84,
+     "y": 0.91,
+     "f": 63,
+     "hasta": 9999,
+     "rz": 3,
+     "px": 0.04,
+     "fill": "#f2ead2",
      "fnt": "Bangers"
     }
    ],
    "camara": [
     {
      "f": 0,
-     "cx": 0.23,
-     "cy": 0.35,
-     "s": 1.45,
-     "rz": 0,
-     "rx": 0
-    },
-    {
-     "f": 12,
-     "cx": 0.23,
-     "cy": 0.37,
-     "s": 1.22,
-     "rz": -1,
-     "rx": 0,
+     "cx": 0.26,
+     "cy": 0.26,
+     "s": 2.0,
+     "rz": -3,
+     "rx": 6,
      "ease": "out"
     },
     {
-     "f": 20,
-     "cx": 0.27,
-     "cy": 0.44,
-     "s": 1.08,
-     "rz": -2,
-     "rx": 0,
+     "f": 15,
+     "cx": 0.268,
+     "cy": 0.27,
+     "s": 2.14,
+     "rz": -4,
+     "rx": 6,
      "ease": "linear"
     },
     {
-     "f": 27,
-     "cx": 0.6,
-     "cy": 0.34,
-     "s": 2.5,
-     "rz": 7,
-     "rx": 14,
-     "ease": "inout"
+     "f": 20,
+     "cx": 0.745,
+     "cy": 0.26,
+     "s": 2.0,
+     "rz": 4,
+     "rx": 6,
+     "ease": "out"
     },
     {
-     "f": 54,
-     "cx": 0.66,
-     "cy": 0.42,
-     "s": 3.0,
-     "rz": 12,
-     "rx": 14,
+     "f": 35,
+     "cx": 0.753,
+     "cy": 0.27,
+     "s": 2.14,
+     "rz": 6,
+     "rx": 6,
+     "ease": "linear"
+    },
+    {
+     "f": 40,
+     "cx": 0.26,
+     "cy": 0.74,
+     "s": 2.0,
+     "rz": 3,
+     "rx": 6,
+     "ease": "out"
+    },
+    {
+     "f": 55,
+     "cx": 0.268,
+     "cy": 0.75,
+     "s": 2.14,
+     "rz": 5,
+     "rx": 6,
      "ease": "linear"
     },
     {
      "f": 60,
-     "cx": 0.64,
-     "cy": 0.8,
-     "s": 2.5,
-     "rz": -7,
-     "rx": 12,
-     "ease": "inout"
+     "cx": 0.745,
+     "cy": 0.74,
+     "s": 2.0,
+     "rz": -4,
+     "rx": 6,
+     "ease": "out"
     },
     {
-     "f": 71,
-     "cx": 0.68,
-     "cy": 0.84,
-     "s": 2.8,
-     "rz": -11,
-     "rx": 12,
+     "f": 75,
+     "cx": 0.753,
+     "cy": 0.75,
+     "s": 2.14,
+     "rz": -5,
+     "rx": 6,
      "ease": "linear"
-    }
-   ]
-  },
-  {
-   "scene": "ce_tarjeta_gira",
-   "dur": 36,
-   "fondo": "#e5322a",
-   "cabecera": "LA GACETA IA",
-   "titular": "APRENDE HOY",
-   "foto": "src/computers.mp4",
-   "llega": 26,
-   "cam": {
-    "s": [
-     1.0,
-     1.06
-    ]
-   }
-  },
-  {
-   "scene": "ce_tipo_video",
-   "dur": 72,
-   "fondo": "#e5322a",
-   "cada": 2,
-   "cam": {
-    "s": [
-     1.0,
-     1.1
-    ],
-    "rz": [
-     0,
-     -2.5
-    ]
-   },
-   "rayos": {
-    "f": 34,
-    "cx": 0.72,
-    "cy": 0.5
-   },
-   "bloques": [
-    {
-     "lineas": [
-      "LA IA",
-      "NO TE",
-      "ESPERA"
-     ],
-     "fnt": "Anton",
-     "src": "src/factory.mp4",
-     "tinte": [
-      "#050505",
-      "#d8c0a0"
-     ],
-     "ancho": 0.25,
-     "claves": [
-      {
-       "f": 2,
-       "x": 0.73,
-       "y": 1.25,
-       "s": 1
-      },
-      {
-       "f": 12,
-       "x": 0.73,
-       "y": 0.52,
-       "s": 1,
-       "ease": "out"
-      },
-      {
-       "f": 28,
-       "x": 0.77,
-       "y": 0.3,
-       "s": 1.08,
-       "ry": -10,
-       "ease": "linear"
-      },
-      {
-       "f": 36,
-       "x": 0.32,
-       "y": 0.46,
-       "s": 0.95,
-       "rz": 12,
-       "ry": 150,
-       "a": 0.75,
-       "ease": "inout"
-      },
-      {
-       "f": 64,
-       "x": 0.26,
-       "y": 0.5,
-       "s": 1.0,
-       "rz": 17,
-       "ry": 158,
-       "a": 0.75,
-       "ease": "linear"
-      },
-      {
-       "f": 71,
-       "x": 0.1,
-       "y": 0.52,
-       "s": 0.9,
-       "rz": 16,
-       "ry": 160,
-       "a": 0.6,
-       "ease": "inout"
-      }
-     ]
     },
     {
-     "lineas": [
-      "APRENDE",
-      "A USARLA",
-      "HOY"
-     ],
-     "fnt": "Anton",
-     "src": "src/crowd.mp4",
-     "tinte": [
-      "#3a0c10",
-      "#f4efe6"
-     ],
-     "ancho": 0.27,
-     "claves": [
-      {
-       "f": 30,
-       "x": 1.2,
-       "y": 0.75,
-       "s": 1,
-       "rz": 30,
-       "ry": -60
-      },
-      {
-       "f": 38,
-       "x": 0.5,
-       "y": 0.55,
-       "s": 1,
-       "rz": 14,
-       "ry": -32,
-       "ease": "out"
-      },
-      {
-       "f": 62,
-       "x": 0.42,
-       "y": 0.58,
-       "s": 1.12,
-       "rz": 19,
-       "ry": -26,
-       "ease": "linear"
-      },
-      {
-       "f": 70,
-       "x": 0.22,
-       "y": 0.6,
-       "s": 0.95,
-       "rz": 22,
-       "ry": 140,
-       "a": 0.7,
-       "ease": "inout"
-      }
-     ]
-    },
-    {
-     "lineas": [
-      "Y TOMA",
-      "LA",
-      "VENTAJA"
-     ],
-     "fnt": "Anton",
-     "src": "src/rocket.mp4",
-     "tinte": [
-      "#0c1a55",
-      "#9cc4ff"
-     ],
-     "ancho": 0.27,
-     "claves": [
-      {
-       "f": 62,
-       "x": 1.2,
-       "y": 0.9,
-       "s": 1,
-       "rz": -30,
-       "ry": -60
-      },
-      {
-       "f": 71,
-       "x": 0.52,
-       "y": 0.55,
-       "s": 1.05,
-       "rz": -18,
-       "ry": -34,
-       "ease": "out"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "scene": "ce_visor",
-   "dur": 36,
-   "fondo": "#e5322a",
-   "abre": [
-    2,
-    28
-   ],
-   "escala": [
-    0.55,
-    1.0
-   ],
-   "rayos": {
-    "f": 18
-   }
-  },
-  {
-   "scene": "ce_laser",
-   "dur": 36,
-   "fondo": "#e5322a",
-   "lineas": [
-    {
-     "pivote": [
-      0.34,
-      1.0
-     ],
-     "ang": [
-      -80,
-      -4
-     ],
-     "f": [
-      0,
-      34
-     ],
+     "f": 90,
+     "cx": 0.5,
+     "cy": 0.5,
+     "s": 1.0,
+     "rz": 0,
+     "rx": 0,
      "ease": "inout"
     },
     {
-     "pivote": [
-      0.5,
-      0.62
-     ],
-     "ang": [
-      -2,
-      1
-     ],
-     "f": [
-      30,
-      35
-     ]
+     "f": 96,
+     "cx": 0.5,
+     "cy": 0.5,
+     "s": 0.98,
+     "rz": 0,
+     "rx": 0
     }
-   ]
-  },
-  {
-   "scene": "ce_palabra_luz",
-   "dur": 36,
-   "fondo": "#e5322a",
-   "txt": "IMPARABLE",
-   "fnt": "Black",
-   "quema": 27,
-   "pausa": [
-    19,
-    27
    ],
-   "color": "#4fb0b5",
-   "borde": "#3b3fd0"
+   "look": "none"
   },
   {
    "scene": "ce_retrato",
-   "dur": 25,
-   "src": "src/joven2.mp4",
-   "matte": "src/joven2_matte.mp4",
-   "tinte": "#b0100a",
-   "osc": 0.08,
+   "dur": 15,
+   "src": "src/c_llama1.mp4",
+   "matte": "src/c_llama1_matte.mp4",
+   "in": 0.4,
+   "tinte": "#b3221c",
+   "osc": 0.16,
+   "sombra": "#1c3f8a",
+   "desfase": [
+    0.03,
+    -0.01
+   ],
+   "cx": 0.34,
+   "cy": 0.4,
+   "zoom": 1.2,
+   "celda": 11,
+   "entra": 4,
+   "sale": 3,
+   "etiqueta": {
+    "txt": "NO PUEDE DORMIR",
+    "x": 0.72,
+    "y": 0.74,
+    "fill": "#d9992b",
+    "fnt": "Bangers",
+    "f": 3,
+    "px": 0.066
+   },
    "cam": {
     "s": [
      1.0,
-     1.07
+     1.05
     ]
    },
-   "sombra": "#2a2ad8",
+   "look": "none"
+  },
+  {
+   "scene": "ce_retrato",
+   "dur": 15,
+   "src": "src/c_llama2.mp4",
+   "matte": "src/c_llama2_matte.mp4",
+   "in": 0.3,
+   "tinte": "#1c3f8a",
+   "osc": 0.16,
+   "sombra": "#d9992b",
    "desfase": [
     -0.03,
     -0.01
    ],
-   "cx": 0.42,
+   "cx": 0.45,
    "cy": 0.4,
-   "zoom": 1.25,
-   "pixel": [
-    11,
-    14
-   ],
+   "zoom": 1.2,
+   "celda": 11,
+   "entra": 4,
+   "sale": 3,
    "etiqueta": {
-    "txt": "DIEGO, CONTADOR",
-    "x": 0.7,
-    "y": 0.48,
-    "fill": "#f6a31c",
+    "txt": "SE MUDÓ SOLO",
+    "x": 0.72,
+    "y": 0.74,
+    "fill": "#d9992b",
     "fnt": "Bangers",
-    "f": 5
+    "f": 3,
+    "px": 0.066
    },
-   "entra": 6,
-   "sale": 4
-  },
-  {
-   "scene": "ce_retrato",
-   "dur": 24,
-   "src": "src/mujer.mp4",
-   "matte": "src/mujer_matte.mp4",
-   "tinte": "#1414d8",
-   "sombra": "#d070e8",
-   "cx": 0.3,
-   "cy": 0.4,
-   "zoom": 1.35,
-   "flip": true,
-   "osc": 0.16,
    "cam": {
     "s": [
      1.0,
-     1.07
+     1.05
     ]
    },
-   "etiqueta": {
-    "txt": "ANA, MAESTRA",
-    "x": 0.3,
-    "y": 0.5,
-    "fill": "#d060e0",
-    "fnt": "Bangers",
-    "f": 5
-   },
-   "entra": 6,
-   "sale": 5
+   "look": "none"
   },
   {
    "scene": "ce_retrato",
-   "dur": 24,
-   "src": "src/mayor.mp4",
-   "matte": "src/mayor_matte.mp4",
-   "bn": true,
-   "sombra": "#e5322a",
+   "dur": 15,
+   "src": "src/c_llama3.mp4",
+   "matte": "src/c_llama3_matte.mp4",
+   "in": 0.2,
+   "tinte": "#1f6a6e",
+   "osc": 0.16,
+   "sombra": "#b3221c",
    "desfase": [
     0.03,
-    -0.012
+    -0.01
    ],
-   "cx": 0.5,
-   "cy": 0.42,
-   "zoom": 1.3,
-   "in": 0.2,
+   "cx": 0.55,
+   "cy": 0.4,
+   "zoom": 1.2,
+   "celda": 11,
+   "entra": 4,
+   "sale": 3,
+   "etiqueta": {
+    "txt": "YA NO AGUANTA",
+    "x": 0.24,
+    "y": 0.74,
+    "fill": "#d9992b",
+    "fnt": "Bangers",
+    "f": 3,
+    "px": 0.066
+   },
    "cam": {
     "s": [
      1.0,
-     1.1
-    ],
-    "x": [
-     0,
-     -0.02
+     1.05
     ]
    },
-   "etiqueta": {
-    "txt": "DON LUIS, DUEÑO",
-    "x": 0.3,
-    "y": 0.36,
-    "fill": "#e5322a",
-    "fnt": "Bangers",
-    "f": 5
-   },
-   "entra": 6,
-   "sale": 4
+   "look": "none"
   },
   {
-   "scene": "ce_glitch",
-   "dur": 49,
-   "src": "src/mayor.mp4",
-   "matte": "src/mayor_matte.mp4",
-   "in": 1.2,
-   "zoom": 1.3,
-   "cy": 0.4,
-   "papel": "#12c416",
-   "tinta": "#041a06",
-   "aspas": {
-    "f": 12,
-    "color": "#f7e215",
-    "borde": "#e8201a"
-   },
-   "etiqueta": {
-    "txt": "TU COMPETENCIA",
-    "f_descifra": 24,
-    "dur": 12,
-    "fill": "#f7e215",
-    "fnt": "Bangers",
-    "y": 0.25
-   },
-   "fallas": [
-    [
-     10,
-     16
-    ],
-    [
-     29,
-     32
-    ],
-    [
-     44,
-     49
-    ]
-   ]
+   "scene": "ce_tipo_video",
+   "dur": 66,
+   "fondo": "#b3221c",
+   "trama": 0.5,
+   "cada": 2,
+   "bloques": [
+    {
+     "lineas": [
+      "NO TE DA",
+      "CONSEJOS"
+     ],
+     "fnt": "Anton",
+     "src": "src/c_frente.mp4",
+     "estira": 1,
+     "tinte": [
+      "#96786a",
+      "#fff4dc"
+     ],
+     "ancho": 0.52,
+     "claves": [
+      {
+       "f": 0,
+       "x": 0.62,
+       "y": 0.62,
+       "s": 1,
+       "rz": -3
+      },
+      {
+       "f": 5,
+       "x": 0.62,
+       "y": 0.5,
+       "s": 1,
+       "rz": -4,
+       "ease": "out"
+      },
+      {
+       "f": 19,
+       "x": 0.62,
+       "y": 0.49,
+       "s": 1.05,
+       "rz": -6,
+       "ease": "linear"
+      },
+      {
+       "f": 26,
+       "x": 0.18,
+       "y": 0.45,
+       "s": 0.8,
+       "rz": 12,
+       "ry": 150,
+       "a": 0.55,
+       "ease": "inout"
+      },
+      {
+       "f": 44,
+       "x": 0.12,
+       "y": 0.46,
+       "s": 0.8,
+       "rz": 16,
+       "ry": 156,
+       "a": 0.5,
+       "ease": "linear"
+      },
+      {
+       "f": 50,
+       "x": -0.4,
+       "y": 0.5,
+       "s": 0.8,
+       "rz": 16,
+       "ry": 160,
+       "a": 0.3
+      }
+     ]
+    },
+    {
+     "lineas": [
+      "NO TE",
+      "INTERRUMPE"
+     ],
+     "fnt": "Anton",
+     "src": "src/c_mira.mp4",
+     "estira": 1,
+     "tinte": [
+      "#6f8bc9",
+      "#eaf1ff"
+     ],
+     "ancho": 0.52,
+     "claves": [
+      {
+       "f": 21,
+       "x": 1.3,
+       "y": 0.7,
+       "s": 1,
+       "rz": 24,
+       "ry": -50
+      },
+      {
+       "f": 27,
+       "x": 0.55,
+       "y": 0.54,
+       "s": 1,
+       "rz": 7,
+       "ry": -14,
+       "ease": "out"
+      },
+      {
+       "f": 41,
+       "x": 0.53,
+       "y": 0.54,
+       "s": 1.06,
+       "rz": 9,
+       "ry": -10,
+       "ease": "linear"
+      },
+      {
+       "f": 48,
+       "x": 0.16,
+       "y": 0.6,
+       "s": 0.8,
+       "rz": 20,
+       "ry": 145,
+       "a": 0.55,
+       "ease": "inout"
+      },
+      {
+       "f": 65,
+       "x": 0.1,
+       "y": 0.62,
+       "s": 0.8,
+       "rz": 22,
+       "ry": 150,
+       "a": 0.45
+      }
+     ]
+    },
+    {
+     "lineas": [
+      "SE QUEDA",
+      "EN LA LÍNEA"
+     ],
+     "fnt": "Anton",
+     "src": "src/c_oido.mp4",
+     "estira": 1,
+     "tinte": [
+      "#c08f48",
+      "#ffe6ae"
+     ],
+     "ancho": 0.546,
+     "claves": [
+      {
+       "f": 43,
+       "x": 1.3,
+       "y": 0.8,
+       "s": 1,
+       "rz": -26,
+       "ry": -50
+      },
+      {
+       "f": 49,
+       "x": 0.58,
+       "y": 0.52,
+       "s": 1,
+       "rz": -5,
+       "ry": -8,
+       "ease": "out"
+      },
+      {
+       "f": 65,
+       "x": 0.58,
+       "y": 0.5,
+       "s": 1.1,
+       "rz": -7,
+       "ry": -4,
+       "ease": "linear"
+      }
+     ]
+    }
+   ],
+   "look": "none"
   },
   {
-   "scene": "ce_mosaico",
-   "dur": 36,
-   "srcs": [
-    "src/joven.mp4",
-    "src/crowd.mp4",
-    "src/mujer.mp4",
-    "src/factory.mp4",
-    "src/mayor.mp4",
-    "src/rocket.mp4",
-    "src/camisa.mp4",
-    "src/computers.mp4",
-    "src/joven2.mp4"
+   "scene": "ce_vineta",
+   "dur": 32,
+   "src": "src/c_llama1.mp4",
+   "contorno": [
+    "#1c3f8a"
    ],
-   "tintes": [
-    [
-     "#1a0a08",
-     "#ffd9b8"
-    ],
-    [
-     "#08142a",
-     "#bfe0ff"
-    ],
-    [
-     "#220a1a",
-     "#ffd0e0"
-    ],
-    [
-     "#101010",
-     "#f2f2f2"
-    ]
+   "marco": 0.035,
+   "fondo": "#b3221c",
+   "cx": 0.34,
+   "cy": 0.42,
+   "zoom": 1.15,
+   "golpe": 0.08,
+   "golpes": [
+    {
+     "f": 4,
+     "fondo": "bn",
+     "contorno": [
+      "#b3221c"
+     ],
+     "cx": 0.5,
+     "zoom": 1.2,
+     "in": 0.5,
+     "src": "src/c_oido.mp4",
+     "matte": "src/c_oido_matte.mp4"
+    },
+    {
+     "f": 8,
+     "fondo": "#1c3f8a",
+     "contorno": [
+      "#d9992b"
+     ],
+     "cx": 0.45,
+     "zoom": 1.25,
+     "in": 0.5,
+     "src": "src/c_llama2.mp4",
+     "matte": "src/c_llama2_matte.mp4"
+    },
+    {
+     "f": 12,
+     "fondo": "#d9992b",
+     "contorno": [
+      "#1c3f8a"
+     ],
+     "cx": 0.5,
+     "zoom": 1.2999999999999998,
+     "in": 0.5,
+     "src": "src/c_frente2.mp4",
+     "matte": "src/c_frente2_matte.mp4"
+    },
+    {
+     "f": 16,
+     "fondo": "#1f6a6e",
+     "contorno": [
+      "#b3221c"
+     ],
+     "cx": 0.55,
+     "zoom": 1.3499999999999999,
+     "in": 0.5,
+     "src": "src/c_llama3.mp4",
+     "matte": "src/c_llama3_matte.mp4"
+    },
+    {
+     "f": 20,
+     "fondo": "#b3221c",
+     "contorno": [
+      "#d9992b"
+     ],
+     "cx": 0.52,
+     "zoom": 1.4,
+     "in": 0.5,
+     "src": "src/c_frente.mp4",
+     "matte": "src/c_frente_matte.mp4"
+    },
+    {
+     "f": 24,
+     "fondo": "#1c3f8a",
+     "contorno": [
+      "#b3221c"
+     ],
+     "cx": 0.5,
+     "zoom": 1.45,
+     "in": 0.5,
+     "src": "src/c_frente2.mp4",
+     "matte": "src/c_frente2_matte.mp4"
+    }
    ],
-   "fuga": "#2f6cf0",
-   "giro": [
-    7,
-    -8
-   ],
-   "escala": [
-    1.08,
-    0.82
-   ]
+   "matte": "src/c_llama1_matte.mp4",
+   "look": "none"
   },
   {
    "scene": "ce_titulo_detras",
-   "dur": 37,
-   "src": "src/mayor.mp4",
-   "matte": "src/mayor_matte.mp4",
-   "in": 0.1,
-   "txt": "IMPARABLE",
+   "dur": 46,
+   "src": "src/c_frente2.mp4",
+   "matte": "src/c_frente2_matte.mp4",
+   "txt": "ESCUCHAR",
    "fnt": "Anton",
-   "alto": 0.27,
-   "y": 0.4,
+   "alto": 0.36,
+   "y": 0.27,
    "cx": 0.5,
    "cy": 0.5,
    "zoom": 1.0,
+   "fondo": [
+    "#0a0d1c",
+    "#1c3f8a"
+   ],
+   "piso": "#efe6c8",
+   "degradado": [
+    "#f2ead2",
+    "#c9b98f"
+   ],
+   "cambia": {
+    "f": 24,
+    "fondo": [
+     "#2a0806",
+     "#b3221c"
+    ],
+    "degradado": [
+     "#f3d38a",
+     "#d9992b"
+    ]
+   },
    "cam": {
     "s": [
      1.0,
-     1.09
+     1.05
     ]
    },
-   "sujeto": [
-    "#14060c",
-    "#ffe6d6"
-   ],
-   "fondo": [
-    "#0a0626",
-    "#1b1170"
-   ],
-   "degradado": [
-    "#b9a4ff",
-    "#5a3fd0"
-   ],
-   "piso": "#f4eaff",
-   "cambia": {
-    "f": 28,
-    "fondo": [
-     "#e01828",
-     "#c9a0ff"
-    ],
-    "degradado": [
-     "#ff9ab8",
-     "#ffd0e8"
-    ]
-   }
+   "gfx": [],
+   "look": "none"
   },
   {
-   "scene": "ce_cierre",
-   "dur": 36,
-   "titulo": "COMIC EDIT",
-   "fnt": "Bangers",
-   "sub": "EDICIÓN POR CÓDIGO",
-   "cabecera": "LA GACETA IA",
-   "color": "#e5322a",
-   "sombra": "#2440c8",
-   "fotos": [
-    "src/crowd.mp4",
-    "src/factory.mp4",
-    "src/computers.mp4"
+   "scene": "ce_tarjeta_gira",
+   "dur": 32,
+   "fondo": "#b3221c",
+   "trama": 0.5,
+   "cabecera": "LA GACETA DE NOCHE",
+   "titular": "NADIE SABE SU NOMBRE",
+   "foto": "src/c_vidrio.mp4",
+   "sub": "ÚLTIMA EDICIÓN · 3:12 A.M.",
+   "llega": 15,
+   "columnas": [
+    "LA LLAMADA",
+    "OTRA NOCHE",
+    "SIN FOTO",
+    "SE BUSCA"
    ],
-   "luz": 0.38,
-   "tin": {
-    "type": "flash",
-    "frames": 3
-   }
+   "de": {
+    "rz": -200,
+    "s": 0.3,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "a": {
+    "x": 0.5,
+    "y": 0.72,
+    "s": 1.28,
+    "rz": -5,
+    "rx": 10,
+    "ry": -4
+   },
+   "resplandor": 0.15,
+   "look": "none"
+  },
+  {
+   "scene": "ce_vineta",
+   "dur": 64,
+   "src": "src/c_frente2.mp4",
+   "contorno": [
+    "#b3221c"
+   ],
+   "marco": 0.035,
+   "fondo": "bn",
+   "cx": 0.5,
+   "cy": 0.38,
+   "zoom": 1.0,
+   "golpes": [
+    {
+     "f": 10,
+     "fondo": "#1c3f8a",
+     "zoom": 1.1
+    },
+    {
+     "f": 20,
+     "fondo": "#b3221c",
+     "osc": 0.1,
+     "zoom": 1.1,
+     "cx": 0.5,
+     "cy": 0.5,
+     "src": "src/c_telefono.mp4",
+     "matte": null,
+     "in": 0
+    },
+    {
+     "f": 26,
+     "fondo": "bn",
+     "zoom": 1.25
+    },
+    {
+     "f": 30,
+     "fondo": "#1c3f8a",
+     "zoom": 1.4
+    },
+    {
+     "f": 34,
+     "fondo": "#b3221c",
+     "contorno": [
+      "#d9992b"
+     ],
+     "osc": 0.14,
+     "zoom": 1.1,
+     "cx": 0.5,
+     "cy": 0.5,
+     "in": 2.4,
+     "src": "src/c_oido.mp4",
+     "matte": "src/c_oido_matte.mp4"
+    }
+   ],
+   "cajas": [
+    {
+     "txt": "LA PRÓXIMA VEZ",
+     "x": 0.25,
+     "y": 0.2,
+     "f": 2,
+     "hasta": 34,
+     "rz": -4,
+     "px": 0.062,
+     "fill": "#d9992b",
+     "fnt": "Bangers"
+    },
+    {
+     "txt": "QUE SUENE,",
+     "x": 0.76,
+     "y": 0.82,
+     "f": 12,
+     "hasta": 34,
+     "rz": 3,
+     "px": 0.062,
+     "fill": "#d9992b",
+     "fnt": "Bangers"
+    }
+   ],
+   "rotulos": [
+    {
+     "txt": "CONTESTA.",
+     "x": 0.5,
+     "y": 0.8,
+     "f": 36,
+     "hasta": 9999,
+     "rz": -4,
+     "px": 0.24,
+     "fill": "#f2ead2",
+     "fnt": "Bangers",
+     "tiembla": 0
+    }
+   ],
+   "matte": "src/c_frente2_matte.mp4",
+   "look": "none"
   }
- ],
- "captions": [],
- "gfx": []
+ ]
 }

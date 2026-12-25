@@ -32,7 +32,7 @@ La NOAA pide el crédito «NOAA Ocean Exploration»: [uso de imágenes y video](
 
 `*_prof.jpg`: mapas de profundidad calculados para este ejemplo con MiDaS v2.1 small (MIT). El motor solo lee la imagen.
 
-El casete de la cortinilla está dibujado por código (`pc_objeto3d`).
+`casete.webp`: recorte de [esta foto de un casete VHS](https://unsplash.com/photos/a-black-vhs-video-cassette-tape-on-a-grey-surface-bgZtYiT8AL8) de Brian Kostiuk ([licencia de Unsplash](https://unsplash.com/license)). La etiqueta escrita a mano la pone `hacer_casete.py`; la escena `ct_casete` lo ilumina.
 
 ## De dónde sale el dato
 La subida nocturna de calamares, peces y kril es la mayor migración animal de la Tierra en número total, y bajan justo antes de que salga el sol: [NASA, 2019](https://www.nasa.gov/news-release/nasa-french-space-laser-measures-massive-migration-of-ocean-animals/).

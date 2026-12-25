@@ -1,4 +1,54 @@
 {
- "aviso": "El material de este ejemplo ya viene completo en src/; no hay nada que bajar. Créditos en CREDITS.md.",
- "archivos": []
+ "aviso": "Las tomas de hoy son de Mixkit: se pueden usar dentro de tu video, pero su licencia no permite repartir el clip suelto; por eso se bajan aparte. Lo demás ya viene en src/. Créditos en CREDITS.md.",
+ "archivos": [
+  {
+   "a": "src/juego_manos.mp4",
+   "url": "https://assets.mixkit.co/videos/42678/42678-1080.mp4",
+   "ini": 0.4,
+   "dur": 3.2,
+   "fps": 24
+  },
+  {
+   "a": "src/programa.mp4",
+   "url": "https://assets.mixkit.co/videos/41643/41643-1080.mp4",
+   "ini": 0.1,
+   "dur": 3.2,
+   "fps": 24
+  },
+  {
+   "a": "src/teclado.mp4",
+   "url": "https://assets.mixkit.co/videos/41646/41646-1080.mp4",
+   "ini": 4.6,
+   "dur": 3.2,
+   "fps": 24
+  },
+  {
+   "a": "src/metro.mp4",
+   "url": "https://assets.mixkit.co/videos/40670/40670-1080.mp4",
+   "ini": 1.0,
+   "dur": 3.2,
+   "fps": 24
+  },
+  {
+   "a": "src/cama.mp4",
+   "url": "https://assets.mixkit.co/videos/39782/39782-1080.mp4",
+   "ini": 2.0,
+   "dur": 4.2,
+   "fps": 24
+  },
+  {
+   "a": "src/mano_celular.mp4",
+   "url": "https://assets.mixkit.co/videos/42636/42636-1080.mp4",
+   "ini": 1.5,
+   "dur": 4.2,
+   "fps": 24
+  },
+  {
+   "a": "src/escalera.mp4",
+   "url": "https://assets.mixkit.co/videos/1629/1629-1080.mp4",
+   "ini": 3.6,
+   "dur": 2.6,
+   "fps": 24
+  }
+ ]
 }

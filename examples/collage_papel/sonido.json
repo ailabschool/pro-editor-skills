@@ -1,0 +1,43 @@
+{
+ "idea": "Todo se corta y se pega: obturador, plumón, papel. La taza se rompe una sola vez y la música se queda muda con ella; vuelve con la risa.",
+ "dur": 26.125,
+ "musica": {
+  "titulo": "Classical vibes 4", "autor": "Grigoriy Nuzhny", "url": "https://assets.mixkit.co/music/684/684.mp3",
+  "tramos": [
+   {"de": 0, "a": 1.833, "ini": 66.92, "vel": 1.008, "vol": 0, "que": "rompí la taza"},
+   {"de": 1.833, "a": 3.75, "vol": -8, "agudos": 700, "que": "¿y cómo se lo digo?"},
+   {"de": 3.75, "a": 7.5, "vol": -1, "sale": 0.03, "que": "la hizo en su primera clase"},
+   {"de": 9.583, "a": 14.667, "vol": -6, "agudos": 1500, "entra": 0.8, "que": "había aguantado"},
+   {"de": 15.75, "a": 26.125, "vol": 0, "entra": 0.02, "sale": 1.4, "que": "se rio"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.03, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": -0.3, "vel": 1, "pico": 0.12, "antes": 0.02, "cola": 0.1, "que": "obturador"},
+  {"s": 0.197, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": 0.3, "vel": 0.96, "pico": 0.12, "antes": 0.02, "cola": 0.1, "que": "obturador"},
+  {"s": 0.364, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": -0.3, "vel": 1.04, "pico": 0.12, "antes": 0.02, "cola": 0.1, "que": "obturador"},
+  {"s": 0.531, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": 0.3, "vel": 1, "pico": 0.12, "antes": 0.02, "cola": 0.1, "que": "obturador"},
+  {"s": 0.698, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": -0.3, "vel": 0.96, "pico": 0.12, "antes": 0.02, "cola": 0.1, "que": "obturador"},
+  {"s": 0.865, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": 0.3, "vel": 1.04, "pico": 0.12, "antes": 0.02, "cola": 0.1, "que": "obturador"},
+  {"s": 1.86, "url": "https://assets.mixkit.co/active_storage/sfx/2561/2561.wav", "vol": -12, "pico": 0.29, "antes": 0.03, "cola": 0.4, "sale": 0.1, "que": "estática"},
+  {"s": 2.3, "url": "https://assets.mixkit.co/active_storage/sfx/2563/2563.wav", "vol": -17, "pan": 0.1, "pico": 1.0, "antes": 0.05, "cola": 1.4, "sale": 0.3, "que": "estática"},
+  {"s": 5.45, "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998.wav", "vol": -9, "pan": 0.2, "pico": 0.045, "antes": 0.02, "cola": 0.45, "agudos": 5000, "que": "plumón"},
+  {"s": 7.56, "url": "https://assets.mixkit.co/active_storage/sfx/759/759.wav", "vol": 3, "pan": -0.1, "pico": 0.025, "antes": 0.01, "cola": 1.3, "que": "se rompe la taza"},
+  {"s": 8.72, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -11, "pan": 0, "pico": 0.17, "antes": 0.03, "cola": 0.15, "que": "mil"},
+  {"s": 9.22, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -11, "pan": 0.3, "vel": 1.04, "pico": 0.17, "antes": 0.03, "cola": 0.15, "que": "pedazos"},
+  {"s": 10.22, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "pan": -0.1, "pico": 0.115, "antes": 0.02, "cola": 0.1, "que": "cinco mudanzas"},
+  {"s": 10.72, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "vel": 1.04, "pico": 0.115, "antes": 0.02, "cola": 0.1, "que": "dos gatos"},
+  {"s": 11.22, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "pan": 0.1, "vel": 0.96, "pico": 0.115, "antes": 0.02, "cola": 0.1, "que": "un temblor"},
+  {"s": 13.3, "url": "https://assets.mixkit.co/active_storage/sfx/2996/2996.wav", "vol": -5, "pan": 0.2, "pico": 0.13, "antes": 0.05, "cola": 0.5, "que": "se arranca el papel"},
+  {"s": 15.2, "url": "https://assets.mixkit.co/active_storage/sfx/2382/2382.wav", "vol": -3, "pan": -0.1, "pico": 0.34, "antes": 0.2, "cola": 0.6, "que": "se rasga"},
+  {"s": 15.77, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -2, "pico": 0.17, "antes": 0.02, "cola": 1.0, "baja": 2, "que": "se rio"},
+  {"s": 16.52, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pan": -0.2, "pico": 0.12, "antes": 0.03, "cola": 0.15, "que": "corte"},
+  {"s": 16.94, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pan": 0.2, "vel": 1.04, "pico": 0.12, "antes": 0.03, "cola": 0.15, "que": "corte"},
+  {"s": 19.4, "url": "https://assets.mixkit.co/active_storage/sfx/2132/2132.wav", "vol": -13, "pan": 0.1, "pico": 3.0, "antes": 0.4, "cola": 1.4, "sale": 0.3, "que": "el torno"},
+  {"s": 21.7, "url": "https://assets.mixkit.co/active_storage/sfx/1310/1310.wav", "vol": -6, "pan": 0.2, "pico": 1.0, "antes": 0.15, "cola": 0.8, "sale": 0.2, "que": "se sirve café"},
+  {"s": 24.72, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -4, "pan": -0.2, "pico": 0.015, "antes": 0.01, "cola": 0.2, "que": "son"},
+  {"s": 24.9, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -3, "vel": 1.04, "pico": 0.015, "antes": 0.01, "cola": 0.2, "que": "para"},
+  {"s": 25.02, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -1, "pan": 0.2, "vel": 0.94, "pico": 0.015, "antes": 0.01, "cola": 0.7, "que": "usarse"}
+ ],
+ "calla": [[14.72, 15.0], [15.62, 15.72]],
+ "sale": 1.2
+}

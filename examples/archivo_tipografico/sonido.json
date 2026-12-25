@@ -1,0 +1,33 @@
+{
+ "idea": "Antes de la máquina se oyen manos: lápiz, teclas, papel. Cuando llega la máquina entra su zumbido y las manos ya no vuelven. En los cuadros crema no suena nada nuevo: son el parpadeo de la película.",
+ "dur": 21.033,
+ "musica": {
+  "titulo": "Crumpled Letters", "autor": "Michael Ramir C.", "url": "https://assets.mixkit.co/music/1170/1170.mp3",
+  "tramos": [
+   {"de": 0, "a": 2.1, "ini": 33.44, "vel": 1.0, "vol": -3, "agudos": 1500, "que": "computadora no era…"},
+   {"de": 2.1, "a": 14.7, "vol": 0, "que": "era una persona"},
+   {"de": 14.7, "a": 17.3, "vol": -3, "agudos": 1800, "que": "llegó la máquina"},
+   {"de": 17.3, "a": 21.033, "vol": 0, "sale": 1.4, "que": "el nombre cambió de dueño"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/1095/1095.wav", "vol": -9, "antes": 0.04, "cola": 0.35, "sale": 0.05, "que": "arranca la película"},
+  {"s": 1.29, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -13, "pan": 0.3, "pico": 0.16, "antes": 0.12, "cola": 0.3, "que": "una máquina"},
+  {"s": 2.12, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 1, "pico": 0.17, "antes": 0.08, "cola": 1.1, "baja": 2, "que": "rojo"},
+  {"s": 3.15, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -5, "pico": 0.015, "antes": 0.01, "cola": 0.6, "que": "persona"},
+  {"s": 4.79, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pico": 0.12, "antes": 0.03, "cola": 0.15, "que": "cuadro crema"},
+  {"s": 4.97, "url": "https://assets.mixkit.co/active_storage/sfx/2367/2367.wav", "vol": -7, "pan": 0.2, "pico": 0.07, "antes": 0.04, "cola": 0.7, "que": "calculaba"},
+  {"s": 5.75, "url": "https://assets.mixkit.co/active_storage/sfx/1372/1372.wav", "vol": -8, "pan": -0.2, "pico": 2.0, "antes": 0.05, "cola": 0.55, "sale": 0.1, "que": "a mano"},
+  {"s": 6.95, "url": "https://assets.mixkit.co/active_storage/sfx/1104/1104.wav", "vol": -9, "pan": 0.2, "pico": 0.14, "antes": 0.08, "cola": 0.25, "que": "presión"},
+  {"s": 8.75, "url": "https://assets.mixkit.co/active_storage/sfx/1714/1714.wav", "vol": -9, "pan": -0.3, "antes": 0.3, "cola": 1.2, "sale": 0.4, "que": "despega"},
+  {"s": 10.39, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "treinta y cinco"},
+  {"s": 13.12, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "computadoras"},
+  {"s": 14.74, "url": "https://assets.mixkit.co/active_storage/sfx/1384/1384.wav", "vol": -7, "pan": 0.2, "antes": 0.05, "cola": 0.3, "que": "luego"},
+  {"s": 15.55, "url": "https://assets.mixkit.co/active_storage/sfx/2132/2132.wav", "vol": -11, "pico": 3.0, "antes": 0.1, "cola": 1.65, "sale": 0.05, "que": "la máquina zumba"},
+  {"s": 16.39, "url": "https://assets.mixkit.co/active_storage/sfx/2541/2541.wav", "vol": -6, "pico": 0.13, "antes": 0.05, "cola": 0.2, "que": "y se quedó"},
+  {"s": 17.52, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -9, "pan": -0.2, "pico": 0.325, "antes": 0.12, "cola": 0.3, "que": "cambió de dueño"},
+  {"s": 19.39, "url": "https://assets.mixkit.co/active_storage/sfx/2132/2132.wav", "vol": -14, "pan": 0.1, "pico": 8.0, "antes": 0.1, "cola": 1.6, "sale": 0.6, "que": "el pasillo"},
+  {"s": 20.19, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "pico": 0.015, "antes": 0.01, "cola": 0.7, "que": "tuyo"}
+ ],
+ "sale": 1.2
+}

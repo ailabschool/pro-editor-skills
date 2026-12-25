@@ -14,235 +14,405 @@
  "shots": [
   {
    "scene": "cp_collage",
-   "dur": 23,
+   "dur": 26,
    "look": "none",
    "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
    "capas": [
     {
      "tipo": "marco",
-     "srcs": [
-      [
-       "src/clip_06_office.mp4",
-       1
-      ],
-      [
-       "src/clip_07_printing.mp4",
-       2
-      ],
-      [
-       "src/clip_11_crowd.mp4",
-       1
-      ],
-      [
-       "src/clip_08_bank.mp4",
-       1
-      ],
-      [
-       "src/met_435761.jpg",
-       0
-      ],
-      [
-       "src/clip_05_factory.mp4",
-       2
-      ],
-      [
-       "src/clip_05_factory.mp4",
-       3.5
-      ],
-      [
-       "src/clip_11_crowd.mp4",
-       4
-      ],
-      [
-       "src/clip_11_crowd.mp4",
-       3
-      ],
-      [
-       "src/clip_05_factory.mp4",
-       4
-      ],
-      [
-       "src/clip_08_bank.mp4",
-       3
-      ],
-      [
-       "src/clip_07_printing.mp4",
-       1
-      ]
-     ],
-     "cada": 2,
-     "x": 0.51,
-     "y": 0.48,
-     "w": 0.853,
-     "h": 0.668,
+     "src": "src/barro.mp4",
+     "in": 0,
+     "x": 0.5,
+     "y": 0.475,
+     "w": 0.9,
+     "h": 0.43,
      "s": [
       1,
-      0.65
+      0.66
+     ],
+     "srcs": [
+      [
+       "src/barro.mp4",
+       0.3
+      ],
+      [
+       "src/foto_juntas.mp4",
+       1.0
+      ],
+      [
+       "src/cuatro_manos.mp4",
+       2.6
+      ],
+      [
+       "src/risa.mp4",
+       0.6
+      ],
+      [
+       "src/selfi.mp4",
+       2.0
+      ],
+      [
+       "src/barro.mp4",
+       2.0
+      ],
+      [
+       "src/foto_juntas.mp4",
+       4.2
+      ],
+      [
+       "src/torno_dos.mp4",
+       2.2
+      ],
+      [
+       "src/risa.mp4",
+       3.6
+      ],
+      [
+       "src/ella_mira.mp4",
+       2.0
+      ],
+      [
+       "src/cuatro_manos.mp4",
+       1.0
+      ],
+      [
+       "src/barro.mp4",
+       3.0
+      ],
+      [
+       "src/barro.mp4",
+       3.0
+      ]
+     ],
+     "cada": 2
+    },
+    {
+     "tipo": "texto",
+     "t": "rompí",
+     "x": 0.5,
+     "y": 0.475,
+     "f0": 0,
+     "f1": 8,
+     "size": 0.145,
+     "color": "#ffffff",
+     "font": "sans",
+     "shadow": 0.045
+    },
+    {
+     "tipo": "texto",
+     "t": "LA TAZA",
+     "x": 0.5,
+     "y": 0.475,
+     "f0": 8,
+     "f1": 18,
+     "size": 0.17,
+     "color": "#ffffff",
+     "font": "fino",
+     "grosor": 3
+    },
+    {
+     "tipo": "texto",
+     "t": "que me hizo",
+     "x": 0.5,
+     "y": 0.475,
+     "f0": 18,
+     "f1": 26,
+     "size": 0.08,
+     "color": "#ffffff",
+     "font": "sans",
+     "shadow": 0.045
+    }
+   ]
+  },
+  {
+   "scene": "cp_collage",
+   "dur": 18,
+   "look": "none",
+   "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
+   "capas": [
+    {
+     "tipo": "texto",
+     "t": "mi mejor amiga",
+     "x": 0.5,
+     "y": 0.475,
+     "f0": 0,
+     "f1": 100000,
+     "size": 0.125,
+     "color": "#111111",
+     "font": "sans"
+    }
+   ]
+  },
+  {
+   "scene": "cp_collage",
+   "dur": 46,
+   "look": "none",
+   "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
+   "capas": [
+    {
+     "tipo": "marco",
+     "src": "src/foto_juntas.mp4",
+     "in": 0.8,
+     "x": 0.5,
+     "y": 0.475,
+     "w": 0.9,
+     "h": 0.43,
+     "glitch": true
+    },
+    {
+     "tipo": "texto",
+     "t": "¿Y CÓMO",
+     "x": 0.5,
+     "y": 0.375,
+     "f0": 0,
+     "f1": 100000,
+     "size": 0.23,
+     "color": "#111111",
+     "font": "marcador",
+     "grosor": 3
+    },
+    {
+     "tipo": "texto",
+     "t": "SE LO",
+     "x": 0.36,
+     "y": 0.475,
+     "f0": 0,
+     "f1": 100000,
+     "size": 0.19,
+     "color": "#111111",
+     "font": "marcador",
+     "grosor": 3
+    },
+    {
+     "tipo": "texto",
+     "t": "DIGO?",
+     "x": 0.56,
+     "y": 0.58,
+     "f0": 0,
+     "f1": 100000,
+     "size": 0.26,
+     "color": "#111111",
+     "font": "marcador",
+     "grosor": 3
+    }
+   ]
+  },
+  {
+   "scene": "cp_collage",
+   "dur": 40,
+   "look": "none",
+   "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
+   "capas": [
+    {
+     "tipo": "marco",
+     "src": "src/torno_dos.mp4",
+     "in": 0.2,
+     "x": 0.5,
+     "y": 0.475,
+     "w": 0.9,
+     "h": 0.3,
+     "s": [
+      0.94,
+      1
      ]
     },
     {
      "tipo": "texto",
-     "t": "si",
-     "x": 0.49,
-     "y": 0.45,
+     "t": "la hizo en su",
+     "x": 0.5,
+     "y": 0.475,
      "f0": 0,
-     "f1": 6,
-     "size": 0.145,
+     "f1": 16,
+     "size": 0.068,
      "color": "#ffffff",
      "font": "sans",
      "shadow": 0.045
     },
     {
      "tipo": "texto",
-     "t": "MAÑANA",
+     "t": "primera clase",
      "x": 0.5,
-     "y": 0.45,
-     "f0": 6,
-     "f1": 14,
-     "size": 0.19,
+     "y": 0.475,
+     "f0": 16,
+     "f1": 40,
+     "size": 0.068,
      "color": "#ffffff",
-     "font": "fino"
+     "font": "sans",
+     "shadow": 0.045
+    }
+   ]
+  },
+  {
+   "scene": "cp_collage",
+   "dur": 66,
+   "look": "none",
+   "fondo": "fieltro",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
+   "capas": [
+    {
+     "tipo": "taza",
+     "x": 0.47,
+     "y": 0.475,
+     "h": 0.52,
+     "dibuja": 12,
+     "grieta": 46,
+     "rompe": 52
     },
     {
      "tipo": "texto",
-     "t": "tu",
+     "t": "chueca",
      "x": 0.5,
-     "y": 0.47,
+     "y": 0.215,
      "f0": 14,
-     "f1": 18,
-     "size": 0.145,
+     "f1": 46,
+     "size": 0.095,
      "color": "#ffffff",
      "font": "sans",
      "shadow": 0.045
     },
     {
      "tipo": "texto",
-     "t": "jefe",
+     "t": "pesada",
      "x": 0.5,
-     "y": 0.47,
-     "f0": 18,
-     "f1": 20,
-     "size": 0.145,
+     "y": 0.735,
+     "f0": 25,
+     "f1": 46,
+     "size": 0.095,
      "color": "#ffffff",
      "font": "sans",
      "shadow": 0.045
     },
     {
      "tipo": "texto",
-     "t": "te",
+     "t": "y se me cayó",
      "x": 0.5,
-     "y": 0.47,
-     "f0": 20,
-     "f1": 23,
-     "size": 0.145,
+     "y": 0.475,
+     "f0": 54,
+     "f1": 66,
+     "size": 0.125,
      "color": "#ffffff",
      "font": "sans",
      "shadow": 0.045
     }
+   ],
+   "panel": [
+    0.045,
+    0.075,
+    0.955,
+    0.885
    ]
   },
   {
    "scene": "cp_collage",
-   "dur": 31,
+   "dur": 34,
    "look": "none",
    "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
    "capas": [
     {
      "tipo": "marco",
-     "src": "src/clip_05_factory.mp4",
-     "in": 2.5,
+     "src": "src/barro.mp4",
+     "in": 0.4,
      "x": 0.5,
-     "y": [
-      0.51,
-      0.47
+     "y": 0.475,
+     "w": 0.8,
+     "h": 0.45,
+     "push": [
+      1.05,
+      1.12
      ],
-     "w": 0.813,
-     "h": 0.593,
-     "s": [
-      0.57,
-      1
-     ],
-     "f1": 13
-    },
-    {
-     "tipo": "marco",
-     "ruido": true,
-     "x": 0.5,
-     "y": [
-      0.4926666666666667,
-      0.47
-     ],
-     "w": 0.813,
-     "h": 0.593,
-     "s": [
-      0.7563333333333333,
-      1
-     ],
-     "f0": 13,
-     "f1": 31,
-     "_desde": 13
-    },
-    {
-     "tipo": "texto",
-     "t": "pide",
-     "x": 0.5,
-     "y": 0.47,
-     "f0": 1,
-     "f1": 5,
-     "size": 0.145,
-     "color": "#111111",
-     "font": "sans"
-    },
-    {
-     "tipo": "texto",
-     "t": "UN AGENTE",
-     "x": 0.5,
-     "y": 0.47,
-     "f0": 5,
-     "f1": 19,
-     "size": 0.17,
-     "color": "#16121a",
-     "font": "fino",
-     "grosor": 2
-    },
-    {
-     "tipo": "texto",
-     "t": "para",
-     "x": 0.5,
-     "y": 0.47,
-     "f0": 19,
-     "f1": 27,
-     "size": 0.145,
-     "color": "#111111",
-     "font": "sans"
+     "hueco": 14,
+     "celdas": [
+      {
+       "r": [
+        0,
+        0,
+        0.49,
+        0.49
+       ],
+       "f0": 0,
+       "f1": 12
+      },
+      {
+       "r": [
+        0.51,
+        0,
+        1,
+        0.49
+       ],
+       "f0": 0,
+       "f1": 24
+      },
+      {
+       "r": [
+        0.51,
+        0.51,
+        1,
+        1
+       ],
+       "f0": 0
+      },
+      {
+       "r": [
+        0,
+        0.51,
+        0.49,
+        1
+       ],
+       "f0": 12,
+       "f1": 24
+      },
+      {
+       "r": [
+        0,
+        0,
+        0.49,
+        0.49
+       ],
+       "f0": 24
+      }
+     ]
     },
     {
      "tipo": "texto",
-     "t": "tu",
-     "x": 0.5,
-     "y": 0.47,
-     "f0": 27,
-     "f1": 31,
-     "size": 0.145,
-     "color": "#111111",
-     "font": "sans"
-    }
-   ]
-  },
-  {
-   "scene": "cp_collage",
-   "dur": 12,
-   "look": "none",
-   "fondo": "papel",
-   "capas": [
-    {
-     "tipo": "texto",
-     "t": "equipo",
-     "x": 0.5,
-     "y": 0.46,
+     "t": "en",
+     "x": 0.3,
+     "y": 0.59,
      "f0": 0,
      "f1": 12,
-     "size": 0.18,
+     "size": 0.11,
+     "color": "#111111",
+     "font": "sans"
+    },
+    {
+     "tipo": "texto",
+     "t": "mil",
+     "x": 0.3,
+     "y": 0.365,
+     "f0": 12,
+     "f1": 24,
+     "size": 0.11,
+     "color": "#111111",
+     "font": "sans"
+    },
+    {
+     "tipo": "texto",
+     "t": "pedazos",
+     "x": 0.7,
+     "y": 0.365,
+     "f0": 24,
+     "f1": 34,
+     "size": 0.092,
      "color": "#111111",
      "font": "sans"
     }
@@ -250,76 +420,81 @@
   },
   {
    "scene": "cp_collage",
-   "dur": 42,
+   "dur": 74,
    "look": "none",
    "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
    "capas": [
     {
      "tipo": "marco",
-     "srcs": [
-      [
-       "src/clip_09_computers.mp4",
-       1
-      ],
-      [
-       "src/clip_11_crowd.mp4",
-       2
-      ],
-      [
-       "src/clip_09_computers.mp4",
-       2.5
-      ],
-      [
-       "src/clip_11_crowd.mp4",
-       3.2
-      ],
-      [
-       "src/clip_09_computers.mp4",
-       3.6
-      ]
-     ],
-     "cada": 9,
-     "glitch": true,
+     "src": "src/perfil.mp4",
+     "in": 0,
      "x": 0.5,
-     "y": 0.51,
-     "w": 0.87,
-     "h": 0.49
+     "y": 0.465,
+     "w": 0.55,
+     "h": 0.55,
+     "speed": 0.3
     },
     {
      "tipo": "texto",
-     "t": "¿QUIÉN LO",
-     "x": 0.5,
-     "y": 0.36,
-     "f0": 0,
-     "f1": 42,
-     "size": 0.17,
-     "color": "#141414",
-     "font": "marcador",
-     "grosor": 2
+     "t": "había aguantado",
+     "x": 0.1,
+     "y": 0.125,
+     "f0": 3,
+     "f1": 100000,
+     "size": 0.078,
+     "color": "#111111",
+     "font": "sans",
+     "anchor": "l"
     },
     {
      "tipo": "texto",
-     "t": "ARMARÍA",
-     "x": 0.52,
-     "y": 0.495,
-     "f0": 0,
-     "f1": 42,
-     "size": 0.12,
-     "color": "#141414",
-     "font": "marcador",
-     "grosor": 2
+     "t": "cinco mudanzas",
+     "x": 0.1,
+     "y": 0.785,
+     "f0": 15,
+     "f1": 100000,
+     "size": 0.066,
+     "color": "#111111",
+     "font": "sans",
+     "anchor": "l"
     },
     {
      "tipo": "texto",
-     "t": "POR TI?",
-     "x": 0.47,
-     "y": 0.645,
-     "f0": 0,
-     "f1": 42,
-     "size": 0.19,
-     "color": "#141414",
-     "font": "marcador",
-     "grosor": 2
+     "t": "dos gatos",
+     "x": 0.14500000000000002,
+     "y": 0.8230000000000001,
+     "f0": 27,
+     "f1": 100000,
+     "size": 0.066,
+     "color": "#111111",
+     "font": "sans",
+     "anchor": "l"
+    },
+    {
+     "tipo": "texto",
+     "t": "un temblor",
+     "x": 0.19,
+     "y": 0.861,
+     "f0": 38,
+     "f1": 100000,
+     "size": 0.066,
+     "color": "#111111",
+     "font": "sans",
+     "anchor": "l"
+    },
+    {
+     "tipo": "texto",
+     "t": "y no me aguantó a mí",
+     "x": 0.23500000000000001,
+     "y": 0.899,
+     "f0": 52,
+     "f1": 100000,
+     "size": 0.066,
+     "color": "#111111",
+     "font": "sans",
+     "anchor": "l"
     }
    ]
   },
@@ -328,385 +503,151 @@
    "dur": 48,
    "look": "none",
    "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
    "capas": [
     {
      "tipo": "marco",
-     "src": "src/met_435761.jpg",
+     "src": "src/foto_juntas.mp4",
+     "in": 1.0,
      "x": 0.5,
-     "y": 0.49,
-     "w": 0.714,
-     "h": 0.788,
-     "zoom": 1.25,
-     "cy": 0.42,
-     "push": [
-      1,
-      1.05
-     ],
-     "celdas": [
-      {
-       "f0": 20,
-       "f1": 34,
-       "r": [
-        0,
-        0,
-        0.49,
-        0.49
-       ]
-      },
-      {
-       "f0": 20,
-       "f1": 34,
-       "r": [
-        0.51,
-        0,
-        1,
-        0.49
-       ]
-      },
-      {
-       "f0": 20,
-       "f1": 48,
-       "r": [
-        0.51,
-        0.51,
-        1,
-        1
-       ]
-      },
-      {
-       "f0": 34,
-       "f1": 48,
-       "r": [
-        0,
-        0,
-        0.49,
-        0.49
-       ]
-      }
-     ],
-     "hueco": 14
-    },
-    {
-     "tipo": "texto",
-     "t": "qué",
-     "x": 0.47,
-     "y": 0.49,
-     "f0": 0,
-     "f1": 20,
-     "size": 0.145,
-     "color": "#ffffff",
-     "font": "sans",
-     "shadow": 0.045
-    },
-    {
-     "tipo": "texto",
-     "t": "amigos",
-     "x": 0.33,
-     "y": 0.69,
-     "f0": 20,
-     "f1": 48,
-     "size": 0.07,
-     "color": "#111111",
-     "font": "sans"
-    },
-    {
-     "tipo": "texto",
-     "t": "colegas",
-     "x": 0.51,
      "y": 0.475,
-     "f0": 34,
-     "f1": 48,
-     "size": 0.07,
-     "color": "#111111",
-     "font": "sans",
-     "anchor": "l"
-    }
-   ]
-  },
-  {
-   "scene": "cp_collage",
-   "dur": 30,
-   "look": "none",
-   "fondo": "papel",
-   "capas": [
-    {
-     "tipo": "marco",
-     "src": "src/clip_06_office.mp4",
-     "in": 1,
-     "x": 0.5,
-     "y": 0.5,
-     "w": 0.82,
-     "h": 0.555,
-     "extras": [
-      {
-       "d": "tapar",
-       "caras": [
-        [
-         0.26,
-         0.33,
-         0.065
-        ],
-        [
-         0.79,
-         0.34,
-         0.06
-        ]
-       ],
-       "crece": [
-        2,
-        14
-       ],
-       "cuerpos": [
-        [
-         0.16,
-         0.4,
-         0.36,
-         0.8
-        ],
-        [
-         0.7,
-         0.42,
-         0.9,
-         0.75
-        ]
-       ],
-       "f_cuerpos": 17,
-       "bandas_desde": 26
-      }
-     ]
-    },
-    {
-     "tipo": "texto",
-     "t": "gente que ya lo probó",
-     "x": 0.5,
-     "y": 0.505,
-     "f0": 0,
-     "f1": 30,
-     "size": 0.062,
-     "color": "#ffffff",
-     "font": "sans",
-     "shadow": 0.045
-    }
-   ]
-  },
-  {
-   "scene": "cp_collage",
-   "dur": 47,
-   "look": "none",
-   "fondo": "papel",
-   "capas": [
-    {
-     "tipo": "texto",
-     "t": "frente a una cámara",
-     "x": 0.5,
-     "y": 0.15,
-     "f0": 18,
-     "f1": 27,
-     "size": 0.062,
-     "color": "#111111",
-     "font": "sans"
-    },
-    {
-     "tipo": "personaje",
-     "cual": "claqueta",
-     "x": 0.47,
-     "y": [
-      1.0,
-      1.08
-     ],
-     "s": 1.08,
-     "ease": "out",
-     "f0": 0,
-     "f1": 47
-    },
-    {
-     "tipo": "texto",
-     "t": "podría",
-     "x": 0.24,
-     "y": 0.21,
-     "f0": 0,
-     "f1": 18,
-     "size": 0.062,
-     "color": "#111111",
-     "font": "sans"
-    },
-    {
-     "tipo": "texto",
-     "t": "sentarse",
-     "x": 0.7,
-     "y": 0.15,
-     "f0": 8,
-     "f1": 18,
-     "size": 0.062,
-     "color": "#111111",
-     "font": "sans"
-    },
-    {
-     "tipo": "texto",
-     "t": "aquí",
-     "x": 0.66,
-     "y": 0.43,
-     "f0": 8,
-     "f1": 18,
-     "size": 0.062,
-     "color": "#111111",
-     "font": "sans"
-    },
-    {
-     "tipo": "texto",
-     "t": "frente a una cámara",
-     "x": 0.5,
-     "y": 0.15,
-     "f0": 27,
-     "f1": 47,
-     "size": 0.062,
-     "color": "#111111",
-     "font": "sans"
-    }
-   ]
-  },
-  {
-   "scene": "cp_collage",
-   "dur": 47,
-   "look": "none",
-   "fondo": "papel",
-   "capas": [
-    {
-     "tipo": "marco",
-     "src": "src/met_437822.jpg",
-     "bw": true,
-     "bw_contraste": 1.7,
-     "grade": [
-      1.15,
-      25
-     ],
-     "zoom": 2.6,
-     "cx": 0.47,
-     "cy": 0.19,
-     "x": 0.49,
-     "y": 0.5,
-     "w": 0.823,
-     "h": 0.625,
-     "s": [
-      1,
-      0.7
-     ],
-     "extras": [
-      {
-       "d": "mancha",
-       "x": 0.58,
-       "y": 0.56,
-       "r": 0.12,
-       "color": "#ce625f",
-       "f1": 9
-      },
-      {
-       "d": "puntos",
-       "x": 0.57,
-       "y": 0.42,
-       "r": 0.26,
-       "color": "#89bdd4",
-       "f0": 9,
-       "f1": 30,
-       "n": 10
-      },
-      {
-       "d": "espiral",
-       "x": 0.57,
-       "y": 0.5,
-       "r": 0.19,
-       "color": "#d6cb4c",
-       "f0": 27,
-       "f1": 36
-      }
-     ],
-     "rasgado": {
-      "f0": 36,
-      "tiras": [
-       0.3,
-       0.3,
-       0.4,
-       0.12
-      ]
+     "w": 0.9,
+     "h": 0.43,
+     "speed": 0,
+     "arranca": {
+      "f0": 14,
+      "x": [
+       0.5,
+       0.765
+      ],
+      "dur": 8,
+      "en": 20,
+      "sale": [
+       0.1,
+       0.95
+      ],
+      "rot": -13
      }
     },
     {
-     "tipo": "recorte",
-     "x": 0.8,
-     "y": 0.56,
-     "r": 0.045,
-     "color": "#b4998c",
-     "f0": 38,
-     "mov": [
-      -0.002,
-      0
-     ]
+     "tipo": "texto",
+     "t": "pensé que",
+     "x": 0.3,
+     "y": 0.475,
+     "f0": 0,
+     "f1": 16,
+     "size": 0.08,
+     "color": "#ffffff",
+     "font": "sans",
+     "shadow": 0.045
+    },
+    {
+     "tipo": "texto",
+     "t": "se iba\na enojar",
+     "x": 0.275,
+     "y": 0.475,
+     "f0": 16,
+     "f1": 48,
+     "size": 0.08,
+     "color": "#ffffff",
+     "font": "sans",
+     "shadow": 0.045
+    }
+   ]
+  },
+  {
+   "scene": "cp_collage",
+   "dur": 44,
+   "look": "none",
+   "fondo": "src/selfi.mp4",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
+   "capas": [
+    {
+     "tipo": "rasga",
+     "f0": 0,
+     "f1": 34,
+     "espera": 6,
+     "x": 0.5
     },
     {
      "tipo": "texto",
      "t": "y",
      "x": 0.5,
-     "y": 0.44,
+     "y": 0.43,
      "f0": 0,
-     "f1": 7,
+     "f1": 10,
      "size": 0.145,
      "color": "#111111",
      "font": "sans"
     },
     {
      "tipo": "texto",
-     "t": "contar",
+     "t": "SOLTÓ",
      "x": 0.5,
-     "y": 0.44,
-     "f0": 7,
-     "f1": 13,
-     "size": 0.145,
-     "color": "#111111",
-     "font": "sans"
+     "y": 0.715,
+     "f0": 26,
+     "f1": 44,
+     "size": 0.26,
+     "color": "#ffffff",
+     "font": "fino",
+     "grosor": 4,
+     "sombra_mano": true
     },
     {
      "tipo": "texto",
-     "t": "la",
+     "t": "LA RISA",
      "x": 0.5,
-     "y": 0.44,
-     "f0": 13,
-     "f1": 19,
-     "size": 0.145,
-     "color": "#111111",
-     "font": "sans"
-    },
+     "y": 0.825,
+     "f0": 26,
+     "f1": 44,
+     "size": 0.26,
+     "color": "#ffffff",
+     "font": "fino",
+     "grosor": 4,
+     "sombra_mano": true
+    }
+   ],
+   "in": 2.4
+  },
+  {
+   "scene": "cp_collage",
+   "dur": 10,
+   "look": "none",
+   "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
+   "capas": [
     {
-     "tipo": "texto",
-     "t": "historia",
+     "tipo": "marco",
+     "src": "src/risa.mp4",
+     "in": 2.9,
      "x": 0.5,
-     "y": 0.44,
-     "f0": 19,
-     "f1": 31,
-     "size": 0.145,
-     "color": "#111111",
-     "font": "sans"
-    },
+     "y": 0.475,
+     "w": 0.8,
+     "h": 0.45
+    }
+   ]
+  },
+  {
+   "scene": "cp_collage",
+   "dur": 9,
+   "look": "none",
+   "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
+   "capas": [
     {
-     "tipo": "texto",
-     "t": "de",
+     "tipo": "marco",
+     "src": "src/risa.mp4",
+     "in": 3.4,
      "x": 0.5,
-     "y": 0.44,
-     "f0": 31,
-     "f1": 35,
-     "size": 0.145,
-     "color": "#111111",
-     "font": "sans"
-    },
-    {
-     "tipo": "texto",
-     "t": "ti",
-     "x": 0.5,
-     "y": 0.47,
-     "f0": 35,
-     "f1": 47,
-     "size": 0.145,
-     "color": "#111111",
-     "font": "sans"
+     "y": 0.475,
+     "w": 0.9,
+     "h": 0.3,
+     "zoom": 1.25,
+     "cx": 0.42
     }
    ]
   },
@@ -715,278 +656,36 @@
    "dur": 20,
    "look": "none",
    "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
    "capas": [
     {
      "tipo": "marco",
-     "src": "src/clip_10_ocean.mp4",
-     "in": 1,
-     "x": 0.51,
-     "y": 0.5,
-     "w": 0.9,
-     "h": 0.765
+     "src": "src/juego.mp4",
+     "in": 0.1,
+     "x": 0.262,
+     "y": 0.475,
+     "w": 0.445,
+     "h": 0.44,
+     "cy": 0.35
+    },
+    {
+     "tipo": "marco",
+     "src": "src/perfil.mp4",
+     "in": 1.4,
+     "x": 0.738,
+     "y": 0.475,
+     "w": 0.445,
+     "h": 0.44,
+     "cy": 0.3
     },
     {
      "tipo": "texto",
-     "t": "lo sé, suena raro",
-     "x": 0.5,
-     "y": 0.5,
+     "t": "fuimos",
+     "x": 0.262,
+     "y": 0.475,
      "f0": 0,
      "f1": 20,
-     "size": 0.062,
-     "color": "#ffffff",
-     "font": "sans",
-     "shadow": 0.045
-    }
-   ]
-  },
-  {
-   "scene": "cp_collage",
-   "dur": 25,
-   "look": "none",
-   "fondo": "papel",
-   "capas": [
-    {
-     "tipo": "marco",
-     "src": "src/clip_11_crowd.mp4",
-     "in": 0.5,
-     "x": 0.291,
-     "y": 0.5,
-     "w": 0.402,
-     "h": 0.712,
-     "cx": 0.3
-    },
-    {
-     "tipo": "marco",
-     "src": "src/clip_11_crowd.mp4",
-     "in": 2.5,
-     "x": 0.706,
-     "y": 0.5,
-     "w": 0.402,
-     "h": 0.712,
-     "cx": 0.7
-    },
-    {
-     "tipo": "texto",
-     "t": "en la vida",
-     "x": 0.291,
-     "y": 0.47,
-     "f0": 0,
-     "f1": 13,
-     "size": 0.055,
-     "color": "#ffffff",
-     "font": "sans",
-     "shadow": 0.045
-    },
-    {
-     "tipo": "texto",
-     "t": "ahora mismo",
-     "x": 0.706,
-     "y": 0.47,
-     "f0": 0,
-     "f1": 13,
-     "size": 0.055,
-     "color": "#ffffff",
-     "font": "sans",
-     "shadow": 0.045
-    },
-    {
-     "tipo": "texto",
-     "t": "a veces",
-     "x": 0.291,
-     "y": 0.47,
-     "f0": 13,
-     "f1": 25,
-     "size": 0.055,
-     "color": "#ffffff",
-     "font": "sans",
-     "shadow": 0.045
-    },
-    {
-     "tipo": "texto",
-     "t": "me siento",
-     "x": 0.706,
-     "y": 0.47,
-     "f0": 13,
-     "f1": 25,
-     "size": 0.055,
-     "color": "#ffffff",
-     "font": "sans",
-     "shadow": 0.045
-    }
-   ]
-  },
-  {
-   "scene": "cp_collage",
-   "dur": 24,
-   "look": "none",
-   "fondo": "papel",
-   "capas": [
-    {
-     "tipo": "marco",
-     "src": "src/clip_11_crowd.mp4",
-     "in": 1.5416666666666667,
-     "x": 0.291,
-     "y": 0.5,
-     "w": 0.402,
-     "h": 0.712,
-     "cx": 0.3
-    },
-    {
-     "tipo": "marco",
-     "src": "src/clip_11_crowd.mp4",
-     "in": 3.541666666666667,
-     "x": 0.706,
-     "y": 0.5,
-     "w": 0.402,
-     "h": 0.712,
-     "cx": 0.7
-    },
-    {
-     "tipo": "texto",
-     "t": "MUY",
-     "x": 0.4,
-     "y": 0.3,
-     "f0": 0,
-     "f1": 24,
-     "size": 0.27,
-     "color": "#ffffff",
-     "font": "fino"
-    },
-    {
-     "tipo": "texto",
-     "t": "OCUPADO",
-     "x": 0.5,
-     "y": 0.62,
-     "f0": 0,
-     "f1": 24,
-     "size": 0.24,
-     "color": "#ffffff",
-     "font": "fino"
-    }
-   ]
-  },
-  {
-   "scene": "cp_collage",
-   "dur": 51,
-   "look": "none",
-   "fondo": "papel",
-   "capas": [
-    {
-     "tipo": "texto",
-     "t": "nervioso",
-     "x": 0.22,
-     "y": 0.46,
-     "f0": 0,
-     "f1": 51,
-     "size": 0.052,
-     "color": "#111111",
-     "font": "sans"
-    },
-    {
-     "tipo": "texto",
-     "t": "por empezar",
-     "x": 0.7,
-     "y": 0.46,
-     "f0": 0,
-     "f1": 51,
-     "size": 0.052,
-     "color": "#111111",
-     "font": "sans"
-    },
-    {
-     "tipo": "personaje",
-     "cual": "sudadera",
-     "x": 0.5,
-     "y": 1.0,
-     "s": [
-      0.55,
-      0.72
-     ],
-     "f0": 0,
-     "f1": 51
-    },
-    {
-     "tipo": "arbustos",
-     "y": 1.0,
-     "f0": 2
-    },
-    {
-     "tipo": "recorte",
-     "x": 0.93,
-     "y": 0.0,
-     "r": 0.02,
-     "color": "#7f8fa6",
-     "f0": 6,
-     "mov": [
-      0,
-      0.0025
-     ],
-     "seed": 3
-    }
-   ]
-  },
-  {
-   "scene": "cp_collage",
-   "dur": 60,
-   "look": "none",
-   "fondo": "fieltro",
-   "capas": [
-    {
-     "tipo": "recorte",
-     "x": 0.03,
-     "y": 0.11,
-     "r": 0.05,
-     "color": "#d9b9a8",
-     "f0": 0,
-     "f1": 6,
-     "mov": [
-      -0.006,
-      0
-     ]
-    },
-    {
-     "tipo": "vaso",
-     "x": 0.49,
-     "y": 0.52,
-     "h": 0.34,
-     "s": [
-      1,
-      0.9
-     ],
-     "nivel": [
-      [
-       0,
-       0.72
-      ],
-      [
-       50,
-       0.22
-      ],
-      [
-       60,
-       0.45
-      ]
-     ]
-    },
-    {
-     "tipo": "texto",
-     "t": "solemos compartir solo eso",
-     "x": 0.5,
-     "y": 0.505,
-     "f0": 0,
-     "f1": 26,
-     "size": 0.046,
-     "color": "#ffffff",
-     "font": "sans",
-     "shadow": 0.045
-    },
-    {
-     "tipo": "texto",
-     "t": "cuando ya",
-     "x": 0.5,
-     "y": 0.505,
-     "f0": 26,
-     "f1": 39,
      "size": 0.075,
      "color": "#ffffff",
      "font": "sans",
@@ -994,111 +693,261 @@
     },
     {
      "tipo": "texto",
-     "t": "lo superamos",
+     "t": "al taller",
+     "x": 0.738,
+     "y": 0.475,
+     "f0": 6,
+     "f1": 20,
+     "size": 0.075,
+     "color": "#ffffff",
+     "font": "sans",
+     "shadow": 0.045
+    }
+   ]
+  },
+  {
+   "scene": "cp_collage",
+   "dur": 20,
+   "look": "none",
+   "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
+   "capas": [
+    {
+     "tipo": "marco",
+     "src": "src/juego.mp4",
+     "in": 1.7,
+     "x": 0.262,
+     "y": 0.475,
+     "w": 0.445,
+     "h": 0.44,
+     "cy": 0.35
+    },
+    {
+     "tipo": "marco",
+     "src": "src/selfi.mp4",
+     "in": 1.2,
+     "x": 0.738,
+     "y": 0.475,
+     "w": 0.445,
+     "h": 0.44,
+     "cy": 0.35
+    },
+    {
+     "tipo": "texto",
+     "t": "a hacer",
+     "x": 0.262,
+     "y": 0.475,
+     "f0": 0,
+     "f1": 20,
+     "size": 0.075,
+     "color": "#ffffff",
+     "font": "sans",
+     "shadow": 0.045
+    },
+    {
+     "tipo": "texto",
+     "t": "otra",
+     "x": 0.738,
+     "y": 0.475,
+     "f0": 6,
+     "f1": 20,
+     "size": 0.075,
+     "color": "#ffffff",
+     "font": "sans",
+     "shadow": 0.045
+    }
+   ]
+  },
+  {
+   "scene": "cp_collage",
+   "dur": 44,
+   "look": "none",
+   "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
+   "capas": [
+    {
+     "tipo": "marco",
+     "src": "src/cuatro_manos.mp4",
+     "in": 0.5,
      "x": 0.5,
-     "y": 0.505,
-     "f0": 47,
-     "f1": 60,
-     "size": 0.092,
+     "y": 0.5,
+     "w": 1,
+     "h": 1,
+     "push": [
+      1.0,
+      1.04
+     ]
+    },
+    {
+     "tipo": "texto",
+     "t": "A CUATRO",
+     "x": 0.5,
+     "y": 0.185,
+     "f0": 4,
+     "f1": 100000,
+     "size": 0.27,
+     "color": "#ffffff",
+     "font": "fino",
+     "grosor": 4
+    },
+    {
+     "tipo": "texto",
+     "t": "MANOS",
+     "x": 0.5,
+     "y": 0.32,
+     "f0": 14,
+     "f1": 100000,
+     "size": 0.33,
+     "color": "#ffffff",
+     "font": "fino",
+     "grosor": 4
+    }
+   ]
+  },
+  {
+   "scene": "cp_collage",
+   "dur": 58,
+   "look": "none",
+   "fondo": "fieltro",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
+   "capas": [
+    {
+     "tipo": "taza",
+     "x": 0.47,
+     "y": 0.475,
+     "h": 0.52,
+     "dibuja": 9,
+     "color": "#c9787f",
+     "esmalte": "#f3efe6",
+     "cafe": [
+      20,
+      38
+     ]
+    },
+    {
+     "tipo": "texto",
+     "t": "quedó",
+     "x": 0.5,
+     "y": 0.165,
+     "f0": 9,
+     "f1": 100000,
+     "size": 0.095,
+     "color": "#ffffff",
+     "font": "sans",
+     "shadow": 0.045
+    },
+    {
+     "tipo": "texto",
+     "t": "igual de chueca",
+     "x": 0.5,
+     "y": 0.775,
+     "f0": 20,
+     "f1": 100000,
+     "size": 0.08,
      "color": "#ffffff",
      "font": "sans",
      "shadow": 0.045
     }
    ],
    "panel": [
-    0.031,
-    0.05,
-    0.954,
-    0.949
+    0.045,
+    0.075,
+    0.955,
+    0.885
    ]
   },
   {
    "scene": "cp_collage",
-   "dur": 63,
+   "dur": 70,
    "look": "none",
    "fondo": "papel",
+   "lienzo": 1.7777777777777777,
+   "centro_y": 0.5,
    "capas": [
     {
      "tipo": "marco",
-     "src": "src/clip_05_factory.mp4",
-     "in": 0.5,
+     "src": "src/selfi.mp4",
+     "in": 0,
      "x": 0.5,
-     "y": 0.5,
-     "w": 0.446,
-     "h": 0.79,
-     "f1": 22
+     "y": 0.465,
+     "w": 0.55,
+     "h": 0.55,
+     "f1": 34
     },
     {
      "tipo": "marco",
-     "src": "src/clip_05_factory.mp4",
-     "in": 1.4,
+     "src": "src/foto_juntas.mp4",
+     "in": 3.2,
      "x": 0.5,
-     "y": 0.5,
-     "w": 0.446,
-     "h": 0.79,
-     "zoom": 1.45,
-     "cy": 0.35,
-     "f0": 22
+     "y": 0.475,
+     "w": 0.9,
+     "h": 0.43,
+     "f0": 34
     },
     {
      "tipo": "texto",
-     "t": "si",
-     "x": 0.045,
-     "y": 0.23,
+     "t": "pero",
+     "x": 0.13,
+     "y": 0.125,
      "f0": 0,
-     "f1": 22,
-     "size": 0.055,
+     "f1": 34,
+     "size": 0.085,
      "color": "#111111",
      "font": "sans",
      "anchor": "l"
     },
     {
      "tipo": "texto",
-     "t": "ellos",
-     "x": 0.735,
-     "y": 0.385,
-     "f0": 6,
-     "f1": 22,
-     "size": 0.055,
+     "t": "esta",
+     "x": 0.6,
+     "y": 0.155,
+     "f0": 7,
+     "f1": 34,
+     "size": 0.085,
      "color": "#111111",
      "font": "sans",
      "anchor": "l"
     },
     {
      "tipo": "texto",
-     "t": "no",
-     "x": 0.2,
-     "y": 0.49,
-     "f0": 11,
-     "f1": 22,
-     "size": 0.055,
+     "t": "no se",
+     "x": 0.13,
+     "y": 0.8,
+     "f0": 14,
+     "f1": 34,
+     "size": 0.085,
      "color": "#111111",
-     "font": "sans"
+     "font": "sans",
+     "anchor": "l"
     },
     {
      "tipo": "texto",
-     "t": "tuvieran que",
-     "x": 0.735,
-     "y": 0.65,
-     "f0": 17,
-     "f1": 22,
-     "size": 0.055,
+     "t": "guarda",
+     "x": 0.56,
+     "y": 0.83,
+     "f0": 21,
+     "f1": 34,
+     "size": 0.085,
      "color": "#111111",
      "font": "sans",
      "anchor": "l"
     },
     {
      "tipo": "apilado",
-     "t": "lo filtraran con ánimo",
-     "x": 0.45,
-     "y": 0.53,
-     "size": 0.05,
-     "color": "#111111",
+     "t": "las tazas son para usarse",
+     "x": 0.486,
+     "y": 0.545,
+     "size": 0.072,
+     "color": "#ffffff",
+     "shadow": 0.05,
      "n": 3,
-     "cada": 3,
-     "dx": 0.009,
-     "dy": 0.045,
-     "f0": 22
+     "cada": 4,
+     "dx": 0.014,
+     "dy": 0.037,
+     "f0": 36
     }
    ]
   }

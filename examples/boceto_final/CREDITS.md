@@ -1,23 +1,23 @@
-# Créditos del ejemplo `boceto_final`
+# Créditos del ejemplo `boceto_final` («Primero fue un rayón»)
 
-Nada del reel de referencia (DfMzGyNBdUH) se reutiliza: ni sus imágenes, ni sus bocetos, ni sus textos, ni la captura de
-su fondo. Los textos en pantalla se escribieron para este ejemplo. Los bocetos se generan por código a partir del plano final.
+Todo lo filmado viene de **Mixkit** (https://mixkit.co), con licencia **Mixkit Stock Video Free License** (https://mixkit.co/license/#videoFree): se puede usar gratis dentro de un video, también comercial y sin atribución, pero **no se puede redistribuir el clip suelto**. Por eso los clips no están en el repo: `python3 kit/material.py examples/boceto_final` los baja de su fuente y los corta igual. La licencia de cada ficha se comprobó una por una el 25 de diciembre de 2026.
 
-| Archivo | Título | Autor / fuente | Licencia declarada | URL |
+Las personas que aparecen son modelos de esas tomas: la pieza no las identifica ni les atribuye el texto. Los bocetos los genera `kit/fx/bf_boceto_final.py` a partir de esas mismas tomas. No se usó nada del reel de referencia.
+
+| Archivo | Título en Mixkit | Licencia | Desde, dura | Ficha |
 |---|---|---|---|---|
-| `src/manos_consola.mp4` (05:30, 4 s, sin audio) | On Guard! The Story of SAGE (ca. 1956) | IBM Corporation, Military Products Division · Prelinger Archives (archive.org `OnGuard1956`) | creativecommons.org/licenses/publicdomain/ | https://archive.org/details/OnGuard1956 |
-| `src/cohete.mp4` | Space Shuttle Launch and Landing Highlights | NASA (JSC) · archive.org | Public Domain Mark 1.0 | https://archive.org/details/SpaceShuttleLaunchAndLandingHighlights |
-| `src/tierra.mp4` | NASA Earth Observations | NASA JSC · archive.org | Public Domain Mark 1.0 | https://archive.org/details/NASAEarthObservations |
-| `src/pintura_musicos.jpg` | The Musicians (1597) | Caravaggio · The Met Open Access | isPublicDomain: true (CC0) | https://www.metmuseum.org/art/collection/search/435844 |
-| `src/pintura_segadores.jpg` | The Harvesters (1565) | Pieter Bruegel the Elder · The Met Open Access | isPublicDomain: true (CC0) | https://www.metmuseum.org/art/collection/search/435809 |
-| `src/pintura_cielo.jpg` | Allegory of the Planets and Continents (1752) | Giovanni Battista Tiepolo · The Met Open Access | isPublicDomain: true (CC0) | https://www.metmuseum.org/art/collection/search/437790 |
-| `src/grabado_imprenta.jpg` | Nova Reperta, The Invention of Book Printing, plate 4 (ca. 1600) | Jan Collaert I · The Met Open Access | isPublicDomain: true (CC0) | ver `examples/cabeza_cortes/CREDITS.md` (misma imagen) |
-| `src/manuscrito_2.jpg` | Manuscript Leaf, from an Antiphonary (s. XV) | Anónimo · The Met Open Access | isPublicDomain: true (CC0) | https://www.metmuseum.org/art/collection/search/466716 |
-| `src/mapa_monte.jpg` | Mapa de Urbano Monte (1587) | Urbano Monte · archive.org | Public Domain Mark | https://archive.org/details/mapa-urbano-monte-hd |
-| Fondo con panel de capas, palabra de colores, ventana con barra de progreso, estallido, botón y yema, lápiz partido, icono de píxeles, todos los bocetos | Generados por código (`kit/fx/bf_boceto_final.py`) | Propios | — | — |
-| Fuente `kit/fonts/bf/PixelifySans-var.ttf` | Pixelify Sans | The Pixelify Sans Project Authors · Google Fonts | SIL OFL 1.1 (`kit/fonts/bf/PixelifySans-OFL.txt`) | https://github.com/google/fonts/tree/main/ofl/pixelifysans |
-| Fuentes Montserrat e Instrument Serif | — | Sus autores · Google Fonts | SIL OFL 1.1 (`kit/fonts/OFL.txt`, `kit/fonts/InstrumentSerif-OFL.txt`) | — |
+| `src/sax.mp4` | Silhouette of a saxophonist playing on a blue background | Free | 9.8 s, 4 s | https://mixkit.co/free-stock-video/silhouette-of-a-saxophonist-playing-on-a-blue-background-43760/ |
+| `src/trombon.mp4` | Silhouette of a trumpet player energetically playing | Free | 2.6 s, 4 s | https://mixkit.co/free-stock-video/silhouette-of-a-trumpet-player-energetically-playing-43761/ |
+| `src/frontal.mp4` | Silhouette of a trumpet player playing with passion | Free | 4.6 s, 5 s | https://mixkit.co/free-stock-video/silhouette-of-a-trumpet-player-playing-with-passion-43758/ |
+| `src/cara.mp4` | Face of a musician playing the flute | Free | 2.4 s, 5 s | https://mixkit.co/free-stock-video/face-of-a-musician-playing-the-flute-43741/ |
+| `src/tuba.mp4` | Silhouette of a musician playing the trombone | Free | 0.4 s, 8 s | https://mixkit.co/free-stock-video/silhouette-of-a-musician-playing-the-trombone-43762/ |
+| `src/campana.mp4` | Close view of a saxophonist playing a song | Free | 8.8 s, 4 s | https://mixkit.co/free-stock-video/close-view-of-a-saxophonist-playing-a-song-43744/ |
+| `src/vara.mp4` | Trumpeter playing with great skill and style | Free | 3.2 s, 4 s | https://mixkit.co/free-stock-video/trumpeter-playing-with-great-skill-and-style-43747/ |
+| `src/sax2.mp4` | Shadow of a saxophonist playing inspired | Free | 2.6 s, 4 s | https://mixkit.co/free-stock-video/shadow-of-a-saxophonist-playing-inspired-43759/ |
+| `src/sax_v.mp4` | Silhouette of a musician playing the saxophone | Free | 0.6 s, 5 s | https://mixkit.co/free-stock-video/silhouette-of-a-musician-playing-the-saxophone-43754/ |
+| `src/trombon_v.mp4` | Silhouette of a man playing a trumpet | Free | 16.2 s, 4 s | https://mixkit.co/free-stock-video/silhouette-of-a-man-playing-a-trumpet-43755/ |
+| `src/tuba_v.mp4` | Trombone player in silhouette | Free | 0.4 s, 9 s | https://mixkit.co/free-stock-video/trombone-player-in-silhouette-43756/ |
+| `src/lejos_v.mp4` | Full body silhouette of a saxophonist | Free | 2.6 s, 4 s | https://mixkit.co/free-stock-video/full-body-silhouette-of-a-saxophonist-43757/ |
+| `src/alto_v.mp4` | Silhouette of a man playing a trumpet | Free | 5.2 s, 4 s | https://mixkit.co/free-stock-video/silhouette-of-a-man-playing-a-trumpet-43755/ |
 
-Los clips e imágenes se copiaron de los ejemplos `archivo_tipografico`, `cinematographic_text` y `retro_editorial` del mismo
-repo (licencias ya anotadas ahí); las imágenes se redujeron a 640 px de ancho. La etiqueta de dominio público de la
-película de Prelinger es la del archivo, no una verificación título por título.
+Tipografías (en `kit/fonts/`, SIL OFL 1.1): Pixelify Sans (etiquetas), Instrument Serif Italic y Montserrat SemiBold Italic (palabras).

@@ -23,11 +23,11 @@
    },
    "clean": true,
    "scene": "bt_palabra_gigante",
-   "dur": 44,
+   "dur": 40,
    "peso": "ExtraBold",
    "tracking": -0.06,
    "foto": "src/eniac.jpg",
-   "foto_gamma": 1.15,
+   "foto_gamma": 1.25,
    "foco": [
     0.5,
     0.36
@@ -43,7 +43,7 @@
      "lleno": true
     },
     {
-     "f": 7,
+     "f": 6,
      "texto": "Pesaba",
      "alto": 0.30150000000000005,
      "x": 0.07,
@@ -56,7 +56,7 @@
      ]
     },
     {
-     "f": 10,
+     "f": 9,
      "texto": "Pesaba",
      "alto": 0.30150000000000005,
      "x": 0.07,
@@ -69,7 +69,7 @@
      ]
     },
     {
-     "f": 13,
+     "f": 12,
      "texto": "2",
      "alto": 0.6003000000000001,
      "x": 0.18,
@@ -83,7 +83,7 @@
      "plano": true
     },
     {
-     "f": 16,
+     "f": 15,
      "texto": "27",
      "alto": 0.6003000000000001,
      "x": 0.18,
@@ -96,7 +96,7 @@
      ]
     },
     {
-     "f": 20,
+     "f": 19,
      "texto": "27",
      "alto": 0.6003000000000001,
      "x": 0.18,
@@ -109,7 +109,7 @@
      ]
     },
     {
-     "f": 23,
+     "f": 22,
      "texto": "tone",
      "alto": 0.225,
      "x": 0.07,
@@ -123,7 +123,7 @@
      "plano": true
     },
     {
-     "f": 26,
+     "f": 25,
      "texto": "tonela",
      "alto": 0.225,
      "x": 0.07,
@@ -132,13 +132,13 @@
       [
        0.0,
        1.0,
-       0.78,
-       0.22
+       0.86,
+       0.14
       ]
      ]
     },
     {
-     "f": 29,
+     "f": 28,
      "texto": "toneladas.",
      "alto": 0.225,
      "x": 0.07,
@@ -148,7 +148,7 @@
        0.0,
        1.0,
        0.0,
-       0.22
+       0.14
       ]
      ]
     },
@@ -160,26 +160,10 @@
      "y": 0.5,
      "tiras": [
       [
-       0.0,
-       1.0,
-       0.0,
-       0.22
-      ],
-      [
-       0.0,
-       1.0,
-       0.78,
-       0.22
+       0.88,
+       0.12
       ]
      ]
-    },
-    {
-     "f": 39,
-     "texto": "toneladas.",
-     "alto": 0.225,
-     "x": 0.07,
-     "y": 0.5,
-     "lleno": true
     }
    ]
   },
@@ -195,7 +179,7 @@
    },
    "clean": true,
    "scene": "bt_foto",
-   "dur": 34,
+   "dur": 30,
    "src": "src/eniac.jpg",
    "pantalla": true,
    "look_foto": {
@@ -232,17 +216,17 @@
    },
    "velo": {
     "lado": "abajo",
-    "hasta": 0.55,
-    "fuerza": 0.6
+    "hasta": 0.5,
+    "fuerza": 0.55
    },
    "gfx": [
     {
      "type": "bt_flecha",
      "start": 0,
-     "dur": 34,
+     "dur": 30,
      "de": [
       0.31,
-      0.71
+      0.735
      ],
      "a": [
       0.4,
@@ -251,9 +235,9 @@
      "comba": 0.3,
      "trazo": 2,
      "etiqueta": "ENIAC, 0 años",
-     "size": 0.1008,
-     "et_x": 0.085,
-     "et_y": 0.835,
+     "size": 0.0828,
+     "et_x": 0.14,
+     "et_y": 0.84,
      "peso": "ExtraBold",
      "tracking": -0.045,
      "et_color": "#ff7a1a"
@@ -272,7 +256,7 @@
    },
    "clean": true,
    "scene": "bt_foto",
-   "dur": 26,
+   "dur": 24,
    "src": "src/eniac.jpg",
    "look_foto": {
     "stops": [
@@ -310,23 +294,23 @@
    ],
    "velo": {
     "lado": "izq",
-    "hasta": 0.62,
-    "fuerza": 0.8
+    "hasta": 0.5,
+    "fuerza": 0.7
    },
    "gfx": [
     {
      "type": "bt_bloque",
      "start": 0,
-     "dur": 26,
+     "dur": 24,
      "lineas": [
       "Nació en 1946",
       "con 18,000",
       "bulbos"
      ],
-     "x": 0.075,
-     "y": 0.53,
-     "size": 0.1125,
-     "paso": 0.1113,
+     "x": 0.2,
+     "y": 0.6,
+     "size": 0.0828,
+     "paso": 0.0819,
      "peso": "ExtraBold",
      "tracking": -0.045,
      "modo": "palabras",
@@ -346,7 +330,7 @@
    },
    "clean": true,
    "scene": "bt_foto",
-   "dur": 20,
+   "dur": 18,
    "src": "src/eniac.jpg",
    "look_foto": {
     "stops": [
@@ -384,22 +368,22 @@
    ],
    "velo": {
     "lado": "abajo",
-    "hasta": 0.5,
-    "fuerza": 0.6
+    "hasta": 0.45,
+    "fuerza": 0.55
    },
    "gfx": [
     {
      "type": "bt_bloque",
      "start": 0,
-     "dur": 20,
+     "dur": 18,
      "lineas": [
       "y llenaba",
       "un cuarto."
      ],
-     "x": 0.5,
-     "y": 0.7,
-     "size": 0.1125,
-     "paso": 0.1113,
+     "x": 0.6,
+     "y": 0.74,
+     "size": 0.0828,
+     "paso": 0.0819,
      "peso": "ExtraBold",
      "tracking": -0.045,
      "modo": "palabras",
@@ -419,7 +403,7 @@
    },
    "clean": true,
    "scene": "bt_recorte",
-   "dur": 56,
+   "dur": 32,
    "src": "src/partes.jpg",
    "peso": "ExtraBold",
    "tracking": -0.06,
@@ -444,33 +428,32 @@
    "mates": [
     {
      "mate": "src/partes_1.png",
-     "f": 4
+     "f": 2
     },
     {
      "mate": "src/partes_2.png",
-     "f": 13
+     "f": 8
     },
     {
      "mate": "src/partes_3.png",
-     "f": 22
+     "f": 14
     },
     {
      "mate": "src/partes_4.png",
-     "f": 31
+     "f": 20
     }
    ],
-   "caja": [
-    0,
-    0,
-    1,
-    1
+   "sombra": 0,
+   "franja": [
+    0.66,
+    0.27
    ],
    "foto_caja": [
-    0.28,
+    0.3,
     0.105,
     0.7
    ],
-   "size": 0.24300000000000002,
+   "size": 0.135,
    "empuje": [
     1.0,
     1.07
@@ -479,28 +462,28 @@
    "vela": 0.62,
    "lineas": [
     {
-     "f": 4,
+     "f": 2,
      "texto": "cada",
-     "x": 0.045,
-     "y": 0.245
+     "x": 0.06,
+     "y": 0.36
     },
     {
-     "f": 13,
+     "f": 8,
      "texto": "año",
-     "x": 0.045,
-     "y": 0.475
+     "x": 0.06,
+     "y": 0.49
     },
     {
-     "f": 22,
+     "f": 14,
      "texto": "más",
-     "x": 0.045,
-     "y": 0.705
+     "x": 0.06,
+     "y": 0.62
     },
     {
-     "f": 31,
+     "f": 20,
      "texto": "chica.",
-     "x": 0.045,
-     "y": 0.935
+     "x": 0.06,
+     "y": 0.75
     }
    ]
   },
@@ -515,11 +498,25 @@
     "cap": 1.0
    },
    "clean": true,
-   "scene": "bt_carga",
-   "dur": 16,
-   "texto": "CARGANDO",
-   "por_paso": 12.5,
-   "color": "#ff7a1a"
+   "scene": "bt_foto",
+   "dur": 18,
+   "src": "src/consola_radar.mp4",
+   "pantalla": true,
+   "look_foto": {
+    "contraste": 1.16,
+    "pivote": 70,
+    "sat": 0.92
+   },
+   "recorte": [
+    0.5,
+    0.52,
+    1.06
+   ],
+   "empuje": [
+    1.0,
+    1.05
+   ],
+   "in": 0.6
   },
   {
    "look": "none",
@@ -533,7 +530,43 @@
    },
    "clean": true,
    "scene": "bt_foto",
-   "dur": 40,
+   "dur": 30,
+   "src": "src/sala_radar.mp4",
+   "pantalla": true,
+   "look_foto": {
+    "contraste": 1.16,
+    "pivote": 70,
+    "sat": 0.92
+   },
+   "recorte": [
+    0.5,
+    0.5,
+    1.02
+   ],
+   "empuje": [
+    1.0,
+    1.05
+   ],
+   "in": 0.4,
+   "velo": {
+    "lado": "abajo",
+    "hasta": 0.5,
+    "fuerza": 0.5
+   }
+  },
+  {
+   "look": "none",
+   "finish": {
+    "vignette": 0,
+    "grain": 0,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "clean": true,
+   "scene": "bt_foto",
+   "dur": 30,
    "src": "src/control.jpg",
    "look_foto": {
     "stops": [
@@ -571,23 +604,23 @@
    ],
    "velo": {
     "lado": "abajo",
-    "hasta": 0.5,
-    "fuerza": 0.8
+    "hasta": 0.45,
+    "fuerza": 0.7
    },
    "entra": {
     "tipo": "desliza",
     "dx": -0.8,
-    "cuadros": 20,
+    "cuadros": 15,
     "curva": "linear"
    },
    "gfx": [
     {
      "type": "bt_flecha",
-     "start": 17,
-     "dur": 23,
+     "start": 13,
+     "dur": 17,
      "de": [
-      0.33,
-      0.765
+      0.335,
+      0.75
      ],
      "a": [
       0.47,
@@ -595,30 +628,13 @@
      ],
      "comba": 0.3,
      "trazo": 2,
-     "etiqueta": "23",
-     "circulo": true,
-     "size": 0.1125,
-     "et_x": 0.265,
-     "et_y": 0.9,
+     "etiqueta": "23 años",
+     "size": 0.0828,
+     "et_x": 0.255,
+     "et_y": 0.86,
      "peso": "ExtraBold",
      "tracking": -0.045,
      "et_color": "#ff7a1a"
-    },
-    {
-     "type": "bt_bloque",
-     "start": 21,
-     "dur": 19,
-     "modo": "palabras",
-     "ritmo": 0,
-     "lineas": [
-      "años después"
-     ],
-     "x": 0.375,
-     "y": 0.905,
-     "size": 0.0945,
-     "paso": 0.1,
-     "peso": "ExtraBold",
-     "tracking": -0.045
     }
    ]
   },
@@ -634,37 +650,43 @@
    },
    "clean": true,
    "scene": "bt_foto",
-   "dur": 36,
-   "src": "src/luna.jpg",
+   "dur": 38,
+   "src": "src/astronauta.mp4",
    "pantalla": true,
+   "look_foto": {
+    "contraste": 1.1,
+    "pivote": 90,
+    "sat": 0.6
+   },
    "recorte": [
     0.5,
-    0.36,
+    0.42,
     1.0
    ],
    "empuje": [
     1.0,
-    1.1
+    1.05
    ],
+   "in": 0.2,
    "velo": {
     "lado": "abajo",
     "hasta": 0.62,
-    "fuerza": 0.78
+    "fuerza": 0.72
    },
    "gfx": [
     {
      "type": "bt_bloque",
      "start": 0,
-     "dur": 36,
+     "dur": 38,
      "lineas": [
       "Con menos memoria",
       "que una foto",
       "de tu celular"
      ],
-     "x": 0.07,
-     "y": 0.7,
-     "size": 0.1062,
-     "paso": 0.105,
+     "x": 0.081,
+     "y": 0.68,
+     "size": 0.0828,
+     "paso": 0.0819,
      "peso": "ExtraBold",
      "tracking": -0.045,
      "modo": "fade",
@@ -684,7 +706,7 @@
    },
    "clean": true,
    "scene": "bt_detras",
-   "dur": 26,
+   "dur": 24,
    "src": "src/luna.jpg",
    "mascara": "src/luna_mate.png",
    "peso": "ExtraBold",
@@ -696,30 +718,26 @@
     1.0
    ],
    "recorte": [
-    0.62,
-    0.318,
-    1.3
+    0.6,
+    0.3,
+    1.18
    ],
    "empuje": [
     1.0,
     1.08
    ],
-   "size": 0.324,
-   "paso": 0.285,
-   "x": 0.235,
-   "y0": 0.33,
+   "size": 0.18000000000000002,
+   "paso": 0.178,
+   "x": 0.4,
+   "y0": 0.235,
    "lineas": [
     {
      "f": 0,
      "texto": "llegó"
     },
     {
-     "f": 5,
-     "texto": "a la"
-    },
-    {
-     "f": 11,
-     "texto": "Luna."
+     "f": 6,
+     "texto": "a la Luna."
     }
    ]
   },
@@ -734,223 +752,11 @@
     "cap": 1.0
    },
    "clean": true,
-   "scene": "bt_sitio",
-   "dur": 26,
-   "estilo": "tienda",
-   "titulo": "Mi primera página",
-   "seed": 4,
-   "scroll": 0.003,
-   "y_ini": 0.0,
-   "zoom_pagina": 1.25,
-   "desenfoque_izq": 0.16,
-   "fotos": [
-    {
-     "src": "src/eniac.jpg",
-     "foco": [
-      0.72,
-      0.36
-     ],
-     "zoom": 1.7,
-     "look": {
-      "stops": [
-       [
-        0,
-        "#0a0807"
-       ],
-       [
-        0.5,
-        "#8b7a68"
-       ],
-       [
-        1,
-        "#fbf3e4"
-       ]
-      ],
-      "mix": 1,
-      "gamma": 0.95
-     }
-    },
-    {
-     "src": "src/partes.jpg",
-     "foco": [
-      0.5,
-      0.22
-     ],
-     "zoom": 1.15
-    },
-    {
-     "src": "src/luna.jpg",
-     "foco": [
-      0.4,
-      0.33
-     ],
-     "zoom": 1.5
-    },
-    {
-     "src": "src/control.jpg",
-     "foco": [
-      0.6,
-      0.6
-     ],
-     "zoom": 1.3
-    }
-   ],
-   "secciones": [
-    {
-     "titulo": "Mi primer cuarto",
-     "renglones": [
-      "Lo llenaba yo sola.",
-      "Hacía mucho calor.",
-      "Todo eran cables."
-     ],
-     "nota": "1946"
-    },
-    {
-     "titulo": "Mis parientes",
-     "renglones": [
-      "La de la derecha",
-      "ya cabía en una mano."
-     ],
-     "nota": "Foto de familia"
-    },
-    {
-     "titulo": "Cuando fui a la Luna",
-     "renglones": [
-      "Fui de copiloto."
-     ],
-     "nota": "1969"
-    }
-   ]
-  },
-  {
-   "look": "none",
-   "finish": {
-    "vignette": 0,
-    "grain": 0,
-    "bloom": 0,
-    "soft": 0,
-    "ca": 0,
-    "cap": 1.0
-   },
-   "clean": true,
-   "scene": "bt_sitio",
+   "scene": "bt_carga",
    "dur": 14,
-   "estilo": "portal",
-   "titulo": "Foro de dudas",
-   "seed": 7,
-   "caja": [
-    0.47,
-    0.06,
-    0.48,
-    0.88
-   ],
-   "acento": "#b0202a",
-   "alto_pagina": 1.0,
-   "fotos": [
-    {
-     "src": "src/eniac.jpg",
-     "foco": [
-      0.72,
-      0.36
-     ],
-     "zoom": 1.7,
-     "look": {
-      "stops": [
-       [
-        0,
-        "#0a0807"
-       ],
-       [
-        0.5,
-        "#8b7a68"
-       ],
-       [
-        1,
-        "#fbf3e4"
-       ]
-      ],
-      "mix": 1,
-      "gamma": 0.95
-     }
-    },
-    {
-     "src": "src/partes.jpg",
-     "foco": [
-      0.5,
-      0.22
-     ],
-     "zoom": 1.15
-    },
-    {
-     "src": "src/luna.jpg",
-     "foco": [
-      0.4,
-      0.33
-     ],
-     "zoom": 1.5
-    },
-    {
-     "src": "src/control.jpg",
-     "foco": [
-      0.6,
-      0.6
-     ],
-     "zoom": 1.3
-    }
-   ],
-   "secciones": [
-    {
-     "titulo": "¿Qué es un correo?",
-     "renglones": [
-      "Es como carta",
-      "pero llega ya",
-      "y sin timbre"
-     ],
-     "nota": "Nuevo"
-    },
-    {
-     "titulo": "¿Se borra solo?",
-     "renglones": [
-      "Guarda siempre",
-      "Otra vez: guarda",
-      "En dos lugares"
-     ],
-     "nota": "Urgente"
-    },
-    {
-     "titulo": "Se quedó pasmada",
-     "renglones": [
-      "Espera tantito",
-      "Apaga y prende",
-      "Ya quedó"
-     ],
-     "nota": "Resuelto"
-    },
-    {
-     "titulo": "¿Dónde está la eñe?",
-     "renglones": [
-      "Junto a la ele",
-      "Cambia el teclado"
-     ],
-     "nota": "Resuelto"
-    },
-    {
-     "titulo": "¿Cuelgo el teléfono?",
-     "renglones": [
-      "Sí, si navegas",
-      "Avisa en casa"
-     ],
-     "nota": "Nuevo"
-    },
-    {
-     "titulo": "¿Qué es una arroba?",
-     "renglones": [
-      "Una a con cola",
-      "Va en el correo"
-     ],
-     "nota": "Nuevo"
-    }
-   ]
+   "texto": "CARGANDO",
+   "por_paso": 14.5,
+   "color": "#ff7a1a"
   },
   {
    "look": "none",
@@ -964,7 +770,7 @@
    },
    "clean": true,
    "scene": "bt_sitio",
-   "dur": 14,
+   "dur": 28,
    "estilo": "panel",
    "titulo": "Mi perfil",
    "seed": 9,
@@ -1017,27 +823,7 @@
    ]
   },
   {
-   "src": "src/placa_mano.mp4",
-   "in": 0.4,
-   "dur": 26,
-   "look": {
-    "stops": [
-     [
-      0,
-      "#03050c"
-     ],
-     [
-      0.55,
-      "#1c2c4c"
-     ],
-     [
-      1,
-      "#b9c8e4"
-     ]
-    ],
-    "mix": 0.72,
-    "gamma": 1.15
-   },
+   "look": "none",
    "finish": {
     "vignette": 0,
     "grain": 0,
@@ -1046,16 +832,41 @@
     "ca": 0,
     "cap": 1.0
    },
-   "cam": {
-    "s": [
-     1.04,
-     1.08
+   "clean": true,
+   "scene": "bt_foto",
+   "dur": 24,
+   "src": "src/juego_manos.mp4",
+   "pantalla": true,
+   "look_foto": {
+    "stops": [
+     [
+      0,
+      "#030509"
+     ],
+     [
+      0.5,
+      "#4f5f78"
+     ],
+     [
+      1,
+      "#eef2f8"
+     ]
     ],
-    "x": [
-     0,
-     0
-    ]
-   }
+    "mix": 0.28,
+    "contraste": 1.28,
+    "pivote": 52,
+    "sat": 0.95
+   },
+   "recorte": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "empuje": [
+    1.0,
+    1.05
+   ],
+   "in": 0.4
   },
   {
    "look": "none",
@@ -1069,35 +880,153 @@
    },
    "clean": true,
    "scene": "bt_foto",
-   "dur": 30,
-   "src": "src/flotando.jpg",
+   "dur": 18,
+   "src": "src/programa.mp4",
    "pantalla": true,
    "look_foto": {
     "stops": [
      [
       0,
-      "#03050c"
+      "#030509"
      ],
      [
-      0.55,
-      "#1c2c4c"
+      0.5,
+      "#4f5f78"
      ],
      [
       1,
-      "#b9c8e4"
+      "#eef2f8"
      ]
     ],
-    "mix": 0.72,
-    "gamma": 1.15
+    "mix": 0.28,
+    "contraste": 1.28,
+    "pivote": 52,
+    "sat": 0.95
    },
    "recorte": [
-    0.6,
-    0.4,
-    1.12
+    0.5,
+    0.5,
+    1.0
    ],
    "empuje": [
     1.0,
-    1.1
+    1.05
+   ],
+   "in": 0.2
+  },
+  {
+   "look": "none",
+   "finish": {
+    "vignette": 0,
+    "grain": 0,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "clean": true,
+   "scene": "bt_foto",
+   "dur": 24,
+   "src": "src/teclado.mp4",
+   "pantalla": true,
+   "look_foto": {
+    "stops": [
+     [
+      0,
+      "#030509"
+     ],
+     [
+      0.5,
+      "#4f5f78"
+     ],
+     [
+      1,
+      "#eef2f8"
+     ]
+    ],
+    "mix": 0.28,
+    "contraste": 1.28,
+    "pivote": 52,
+    "sat": 0.95
+   },
+   "recorte": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "empuje": [
+    1.0,
+    1.05
+   ],
+   "in": 0.6
+  },
+  {
+   "look": "none",
+   "finish": {
+    "vignette": 0,
+    "grain": 0,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "clean": true,
+   "scene": "bt_foto",
+   "dur": 16,
+   "src": "src/escalera.mp4",
+   "pantalla": true,
+   "look_foto": {
+    "stops": [
+     [
+      0,
+      "#030509"
+     ],
+     [
+      0.5,
+      "#4f5f78"
+     ],
+     [
+      1,
+      "#eef2f8"
+     ]
+    ],
+    "mix": 0.22,
+    "contraste": 1.12,
+    "pivote": 120,
+    "sat": 0.95
+   },
+   "recorte": [
+    0.5,
+    0.45,
+    1.0
+   ],
+   "empuje": [
+    1.0,
+    1.05
+   ],
+   "in": 0.4,
+   "velo": {
+    "lado": "abajo",
+    "hasta": 0.45,
+    "fuerza": 0.75
+   },
+   "gfx": [
+    {
+     "type": "bt_bloque",
+     "start": 0,
+     "dur": 16,
+     "lineas": [
+      "Se hizo tan chiquita"
+     ],
+     "x": 0.2933,
+     "y": 0.87,
+     "size": 0.0765,
+     "paso": 0.0757,
+     "peso": "ExtraBold",
+     "tracking": -0.045,
+     "modo": "palabras",
+     "ritmo": 0
+    }
    ]
   },
   {
@@ -1111,41 +1040,213 @@
     "cap": 1.0
    },
    "clean": true,
-   "scene": "bt_logo",
-   "dur": 62,
-   "src": "src/celular.png",
-   "x": 0.7,
-   "y": 0.535,
-   "alto": 0.97,
+   "scene": "bt_foto",
+   "dur": 22,
+   "src": "src/metro.mp4",
+   "pantalla": true,
+   "look_foto": {
+    "stops": [
+     [
+      0,
+      "#030509"
+     ],
+     [
+      0.5,
+      "#4f5f78"
+     ],
+     [
+      1,
+      "#eef2f8"
+     ]
+    ],
+    "mix": 0.22,
+    "contraste": 1.12,
+    "pivote": 120,
+    "sat": 0.95
+   },
+   "recorte": [
+    0.5,
+    0.5,
+    1.0
+   ],
    "empuje": [
     1.0,
     1.05
    ],
+   "in": 0.4,
+   "velo": {
+    "lado": "abajo",
+    "hasta": 0.45,
+    "fuerza": 0.75
+   },
    "gfx": [
     {
      "type": "bt_bloque",
      "start": 0,
-     "dur": 62,
+     "dur": 22,
+     "lineas": [
+      "que viaja contigo"
+     ],
+     "x": 0.3183,
+     "y": 0.87,
+     "size": 0.0765,
+     "paso": 0.0757,
+     "peso": "ExtraBold",
+     "tracking": -0.045,
+     "modo": "palabras",
+     "ritmo": 0
+    }
+   ]
+  },
+  {
+   "look": "none",
+   "finish": {
+    "vignette": 0,
+    "grain": 0,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "clean": true,
+   "scene": "bt_foto",
+   "dur": 32,
+   "src": "src/cama.mp4",
+   "pantalla": true,
+   "look_foto": {
+    "stops": [
+     [
+      0,
+      "#030509"
+     ],
+     [
+      0.5,
+      "#4f5f78"
+     ],
+     [
+      1,
+      "#eef2f8"
+     ]
+    ],
+    "mix": 0.28,
+    "contraste": 1.28,
+    "pivote": 52,
+    "sat": 0.95
+   },
+   "recorte": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "empuje": [
+    1.0,
+    1.05
+   ],
+   "in": 0.6,
+   "velo": {
+    "lado": "abajo",
+    "hasta": 0.45,
+    "fuerza": 0.75
+   },
+   "gfx": [
+    {
+     "type": "bt_bloque",
+     "start": 0,
+     "dur": 32,
+     "lineas": [
+      "y duerme contigo."
+     ],
+     "x": 0.3069,
+     "y": 0.87,
+     "size": 0.0765,
+     "paso": 0.0757,
+     "peso": "ExtraBold",
+     "tracking": -0.045,
+     "modo": "palabras",
+     "ritmo": 0
+    }
+   ]
+  },
+  {
+   "look": "none",
+   "finish": {
+    "vignette": 0,
+    "grain": 0,
+    "bloom": 0,
+    "soft": 0,
+    "ca": 0,
+    "cap": 1.0
+   },
+   "clean": true,
+   "scene": "bt_croma",
+   "dur": 56,
+   "src": "src/mano_celular.mp4",
+   "in": 0.3,
+   "flip": true,
+   "sigue": true,
+   "ancla": [
+    0.62,
+    0.5
+   ],
+   "x": 0.735,
+   "y": 0.5,
+   "alto": 1.02,
+   "empuje": [
+    1.0,
+    1.05
+   ],
+   "pantalla": {
+    "src": "src/eniac.jpg",
+    "recorte": [
+     0.4,
+     0.46,
+     1.0
+    ],
+    "look_foto": {
+     "stops": [
+      [
+       0,
+       "#0a0807"
+      ],
+      [
+       0.5,
+       "#8b7a68"
+      ],
+      [
+       1,
+       "#fbf3e4"
+      ]
+     ],
+     "mix": 1,
+     "gamma": 0.95
+    },
+    "brillo": 1.06
+   },
+   "gfx": [
+    {
+     "type": "bt_bloque",
+     "start": 0,
+     "dur": 56,
      "lineas": [
       "Y hoy",
       "la traes",
       "en la mano."
      ],
-     "x": 0.075,
-     "y": 0.27,
-     "size": 0.1485,
-     "paso": 0.1469,
+     "x": 0.085,
+     "y": 0.4,
+     "size": 0.1035,
+     "paso": 0.1024,
      "peso": "ExtraBold",
      "tracking": -0.045,
      "modo": "palabras",
      "cuadros_palabra": [
       3,
-      9,
-      17,
-      23,
+      8,
+      15,
+      20,
+      27,
       31,
-      35,
-      40
+      35
      ],
      "color": "#0b0b0b",
      "resalta": {
@@ -1166,7 +1267,7 @@
    },
    "clean": true,
    "scene": "bt_boton",
-   "dur": 14,
+   "dur": 13,
    "texto": "Seguir su historia",
    "color": "#ff7a1a",
    "size": 0.125,
@@ -1200,7 +1301,7 @@
    },
    "clean": true,
    "scene": "bt_cierre",
-   "dur": 44,
+   "dur": 48,
    "textos": [
     {
      "f": 0,
@@ -1212,23 +1313,40 @@
      "color": "#ff7a1a"
     }
    ],
-   "size": 0.066,
+   "size": 0.054,
    "peso": "SemiBold"
   }
  ],
  "gfx": [
   {
    "type": "bt_bloque",
-   "start": 324,
-   "dur": 28,
+   "start": 148,
+   "dur": 44,
+   "lineas": [
+    "A los 10 ya",
+    "vigilaba el cielo."
+   ],
+   "x": 0.081,
+   "y": 0.74,
+   "size": 0.0828,
+   "paso": 0.0819,
+   "peso": "ExtraBold",
+   "tracking": -0.045,
+   "modo": "fade",
+   "cuadros": 14
+  },
+  {
+   "type": "bt_bloque",
+   "start": 298,
+   "dur": 26,
    "lineas": [
     "A los 50",
     "se conectó."
    ],
-   "x": 0.06,
+   "x": 0.085,
    "y": 0.52,
-   "size": 0.1242,
-   "paso": 0.1228,
+   "size": 0.0945,
+   "paso": 0.0934,
    "peso": "ExtraBold",
    "tracking": -0.045,
    "modo": "palabras",
@@ -1245,34 +1363,34 @@
   },
   {
    "type": "bt_bloque",
-   "start": 352,
-   "dur": 56,
+   "start": 326,
+   "dur": 66,
    "lineas": [
-    "Se hizo",
-    "tan chiquita",
-    "que se fue",
-    "a flotar."
+    "Aprendió",
+    "a jugar,",
+    "a escribir",
+    "y a no dormir."
    ],
-   "x": 0.075,
-   "y": 0.33,
-   "size": 0.1215,
-   "paso": 0.1202,
+   "x": 0.081,
+   "y": 0.36,
+   "size": 0.0828,
+   "paso": 0.0819,
    "peso": "ExtraBold",
    "tracking": -0.045,
    "modo": "palabras",
    "cuadros_palabra": [
-    2,
-    7,
+    3,
+    9,
     13,
-    18,
-    26,
-    31,
-    36,
-    41,
-    45
+    25,
+    29,
+    43,
+    46,
+    49,
+    53
    ],
    "resalta": {
-    "chiquita": "#ff7a1a"
+    "dormir": "#ff7a1a"
    }
   }
  ],

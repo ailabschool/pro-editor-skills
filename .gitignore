@@ -6,12 +6,38 @@ __pycache__/
 _cache_*/
 /models/
 
+# tomas de Mixkit y Coverr: van dentro del video, no sueltas; las baja kit/material.py
+/examples/ensayo_gotico/src/*.mp4
+/examples/siluetas_contraste/src/ella_patada.mp4
+/examples/siluetas_contraste/src/el_patada.mp4
+/examples/siluetas_contraste/src/manos.mp4
+/examples/siluetas_contraste/src/ella_saluda.mp4
+/examples/siluetas_contraste/src/el_saluda.mp4
+/examples/siluetas_contraste/src/distancia.mp4
+/examples/siluetas_contraste/src/puno.mp4
+/examples/siluetas_contraste/src/onda.mp4
+/examples/siluetas_contraste/src/nubes.mp4
+/examples/siluetas_contraste/src/cielo.mp4
+/examples/siluetas_contraste/src/el_guardia.mp4
+/examples/siluetas_contraste/src/ella_guardia.mp4
+/examples/siluetas_contraste/src/luna.mp4
+
 # clips que cada quien trae con kit/material.py (su ficha no trae marca explícita de dominio público)
 /examples/cabeza_cortes/src/conferencista_grand_design.mp4
 /examples/diario_escritura/src/mano_escribe.mp4
 /examples/diario_escritura/src/alumna_clase.mp4
 /examples/diario_escritura/src/pizarron.mp4
 /examples/diario_escritura/src/teclas.mp4
+/examples/tinta_particulas/src/*.mp4
+/examples/collage_papel/src/torno_dos.mp4
+/examples/collage_papel/src/ella_mira.mp4
+/examples/collage_papel/src/cuatro_manos.mp4
+/examples/collage_papel/src/foto_juntas.mp4
+/examples/collage_papel/src/barro.mp4
+/examples/collage_papel/src/risa.mp4
+/examples/collage_papel/src/juego.mp4
+/examples/collage_papel/src/perfil.mp4
+/examples/collage_papel/src/selfi.mp4
 /examples/siluetas_contraste/src/conferencista.mp4
 /examples/siluetas_contraste/src/conferencista_matte.mp4
 /examples/texto_detras/src/conferencista_grand_design_1720.mp4
@@ -43,10 +69,78 @@ _cache_*/
 /examples/insertos_generados/src/vaso_v.mp4
 /examples/insertos_generados/src/mesa.mp4
 /examples/insertos_generados/src/album.mp4
+/examples/hud_diagramas/src/balon.mp4
+/examples/hud_diagramas/src/carrera.mp4
+/examples/hud_diagramas/src/red.mp4
+/examples/hud_diagramas/src/cara.mp4
+/examples/hud_diagramas/src/camina.mp4
+# Mixkit: se usa dentro del video, pero su licencia no deja redistribuir el clip suelto
+/examples/subtitulado_luminoso/src/conductora_*.mp4
+/examples/subtitulado_luminoso/src/anota.mp4
+/examples/retro_editorial/src/vertido.mp4
+/examples/retro_editorial/src/chorro.mp4
 /examples/paridad/c_dinero_tierra/assets/
+# siluetas_tipo: tomas de Mixkit (se bajan con kit/material.py)
+/examples/siluetas_tipo/src/hombre_humo.mp4
+/examples/siluetas_tipo/src/hombre_sol.mp4
+/examples/siluetas_tipo/src/brazos_luz.mp4
+/examples/siluetas_tipo/src/foco_brazos.mp4
+/examples/siluetas_tipo/src/foco_cerca.mp4
+/examples/siluetas_tipo/src/cae.mp4
+/examples/siluetas_tipo/src/pecho_cerca.mp4
+/examples/siluetas_tipo/src/pecho_abre.mp4
+/examples/siluetas_tipo/src/perfil_neon.mp4
+/examples/siluetas_tipo/src/manos.mp4
+/examples/siluetas_tipo/src/manos_cruce.mp4
+/examples/siluetas_tipo/src/bailarin_rojo.mp4
+/examples/siluetas_tipo/src/corredora.mp4
+/examples/siluetas_tipo/src/chispas_alto.mp4
+/examples/siluetas_tipo/src/chispas_centro.mp4
+/examples/siluetas_tipo/src/chispas_lluvia.mp4
+/examples/siluetas_tipo/src/via_lactea.mp4
+/examples/siluetas_tipo/src/noche_azul.mp4
+# biografia_texto: tomas de Mixkit (se bajan con kit/material.py)
+/examples/biografia_texto/src/juego_manos.mp4
+/examples/biografia_texto/src/programa.mp4
+/examples/biografia_texto/src/teclado.mp4
+/examples/biografia_texto/src/metro.mp4
+/examples/biografia_texto/src/cama.mp4
+/examples/biografia_texto/src/mano_celular.mp4
+/examples/biografia_texto/src/escalera.mp4
 /examples/*/verificar_*.png
 /examples/*/_cold.png
 
+# clips de Mixkit de piezas_voz: su licencia no permite redistribuirlos sueltos (los baja kit/material.py)
+/examples/piezas_voz/src/pera.mp4
+/examples/piezas_voz/src/cara.mp4
+/examples/piezas_voz/src/pincel.mp4
+/examples/piezas_voz/src/cuadro.mp4
+/examples/piezas_voz/src/taller.mp4
+/examples/piezas_voz/src/lienzo.mp4
+/examples/piezas_voz/src/paleta.mp4
+/examples/piezas_voz/src/contrapicado.mp4
+/examples/piezas_voz/src/ventana.mp4
+/examples/piezas_voz/src/mira.mp4
+/examples/piezas_voz/src/retoque.mp4
+/examples/piezas_voz/src/estudio.mp4
+/examples/piezas_voz/src/espalda_v.mp4
+/examples/piezas_voz/src/mano_v.mp4
+/examples/piezas_voz/src/lado_v.mp4
+/examples/piezas_voz/src/paleta_v.mp4
+/examples/piezas_voz/src/bodegon_v.mp4
+/examples/piezas_voz/src/caballete_v.mp4
+
+# clips de Mixkit de piezas_datos: su licencia no permite redistribuirlos sueltos (los baja kit/material.py)
+/examples/piezas_datos/src/corte_setas.mp4
+/examples/piezas_datos/src/sarten_setas.mp4
+/examples/piezas_datos/src/vierte_setas.mp4
+/examples/piezas_datos/src/mantequilla.mp4
+/examples/piezas_datos/src/dorado.mp4
+/examples/piezas_datos/src/lechuga.mp4
+/examples/piezas_datos/src/cebolla.mp4
+/examples/piezas_datos/src/ajo.mp4
+/examples/piezas_datos/src/hogaza.mp4
+/examples/piezas_datos/src/estufa.mp4
 # clips de Mixkit: su licencia deja usarlos dentro de un video pero no repartirlos sueltos; los baja kit/material.py
 /examples/cabeza_cortes/src/ella_cerca.mp4
 /examples/cabeza_cortes/src/ella_mesa.mp4
@@ -287,3 +381,111 @@ _cache_*/
 /examples/ojo_pez/src/curva.mp4
 /examples/ojo_pez/src/ultimo.mp4
 /examples/ojo_pez/src/espalda.mp4
+
+# clips de Mixkit de portal_iris
+/examples/portal_iris/src/*.mp4
+
+# clips de Mixkit de piezas_union: su licencia no permite redistribuirlos sueltos (los baja kit/material.py)
+/examples/piezas_union/src/estuche.mp4
+/examples/piezas_union/src/resina.mp4
+/examples/piezas_union/src/silueta.mp4
+/examples/piezas_union/src/trio.mp4
+/examples/piezas_union/src/mano.mp4
+/examples/piezas_union/src/cara.mp4
+/examples/piezas_union/src/ella.mp4
+/examples/piezas_union/src/volutas.mp4
+/examples/piezas_union/src/partitura.mp4
+/examples/piezas_union/src/perfil.mp4
+/examples/piezas_union/src/cuerpo.mp4
+/examples/piezas_union/src/sala.mp4
+/examples/piezas_union/src/espalda.mp4
+/examples/piezas_union/src/duo_v.mp4
+# tomas de Coverr y Mixkit: no se reparten sueltas; las trae kit/material.py
+/examples/cuaderno_mapa/src/m_*.mp4
+# esculturas filmadas de Coverr: no se reparten sueltas; las trae kit/material.py
+/examples/filosofia_grabado/src/m_*.mp4
+
+# clips de Mixkit de montaje_bloques: su licencia no permite redistribuirlos sueltos (los baja kit/material.py)
+/examples/montaje_bloques/src/dedos.mp4
+/examples/montaje_bloques/src/pila.mp4
+/examples/montaje_bloques/src/espalda.mp4
+/examples/montaje_bloques/src/pasillo.mp4
+/examples/montaje_bloques/src/sala.mp4
+/examples/montaje_bloques/src/toma_libro.mp4
+/examples/montaje_bloques/src/pagina.mp4
+/examples/montaje_bloques/src/rostro.mp4
+/examples/montaje_bloques/src/lee.mp4
+# material filmado del plugin motivacional: lo baja scripts/bajar_material.py de cada skill
+/plugins/motivational-videos-production/skills/*/plantillas/material/
+*.crudo
+# clips de Mixkit de tipografia_gigante
+/examples/tipografia_gigante/src/ritual.mp4
+/examples/tipografia_gigante/src/sena.mp4
+/examples/tipografia_gigante/src/mesa.mp4
+/examples/tipografia_gigante/src/perillas.mp4
+/examples/tipografia_gigante/src/lentes.mp4
+/examples/tipografia_gigante/src/tarola.mp4
+/examples/tipografia_gigante/src/retrato.mp4
+/examples/tipografia_gigante/src/platos.mp4
+/examples/tipografia_gigante/src/pedal.mp4
+/examples/tipografia_gigante/src/mano.mp4
+/examples/tipografia_gigante/src/pantalla.mp4
+/examples/tipografia_gigante/src/cristal.mp4
+/examples/tipografia_gigante/src/ancho.mp4
+/examples/tipografia_gigante/src/frente.mp4
+/examples/tipografia_gigante/src/contraluz.mp4
+/examples/tipografia_gigante/src/retrato_v.mp4
+/examples/tipografia_gigante/src/golpe_v.mp4
+/examples/tipografia_gigante/src/ancho_v.mp4
+/examples/tipografia_gigante/src/contraluz_v.mp4
+/examples/tipografia_gigante/src/frente_v.mp4
+/examples/tipografia_gigante/src/ojo.mp4
+# clips de Mixkit de boceto_final
+/examples/boceto_final/src/sax.mp4
+/examples/boceto_final/src/trombon.mp4
+/examples/boceto_final/src/frontal.mp4
+/examples/boceto_final/src/cara.mp4
+/examples/boceto_final/src/tuba.mp4
+/examples/boceto_final/src/campana.mp4
+/examples/boceto_final/src/vara.mp4
+/examples/boceto_final/src/sax2.mp4
+/examples/boceto_final/src/sax_v.mp4
+/examples/boceto_final/src/trombon_v.mp4
+/examples/boceto_final/src/tuba_v.mp4
+/examples/boceto_final/src/lejos_v.mp4
+/examples/boceto_final/src/alto_v.mp4
+# cuadros de clips de Mixkit de objetos_tipo
+/examples/objetos_tipo/src/perro.jpg
+/examples/objetos_tipo/src/gato.jpg
+/examples/objetos_tipo/src/abuelos.jpg
+/examples/objetos_tipo/src/atardecer.jpg
+/examples/objetos_tipo/src/vela.jpg
+/examples/objetos_tipo/src/pareja.jpg
+/examples/objetos_tipo/src/alberca.jpg
+/examples/*/src/*.tmp.*
+/examples/palabra_viaje/src/ventana.mp4
+/examples/palabra_viaje/src/curva.mp4
+/examples/palabra_viaje/src/bosque.mp4
+/examples/palabra_viaje/src/abrazo.mp4
+/examples/palabra_viaje/src/cabanas.mp4
+/examples/palabra_viaje/src/espera.mp4
+/examples/palabra_viaje/src/cumbre.mp4
+/examples/palabra_viaje/src/fotos.mp4
+/examples/palabra_viaje/src/luna.mp4
+
+# clips de Mixkit de las skills del plugin: los trae scripts/material.py de cada skill
+/plugins/*/skills/*/plantillas/ejemplos/material/
+/plugins/*/skills/*/plantillas/material/
+/skills/*/plantillas/ejemplos/material/
+/skills/*/plantillas/material/
+# clips de Mixkit y Coverr de m4: los trae kit/material.py
+/examples/relleno_fractal/src/r_*.mp4
+/examples/comic_edit/src/c_*.mp4
+/examples/vhs_vecino/src/v_*.mp4
+/examples/interfaz_simulada/src/cafe_*.mp4
+/examples/hipercorte_editorial/src/tm_*.mp4
+/examples/zoom_infinito/src/foto_*.mp4
+/examples/zoom_infinito/src/c_*.mp4
+/examples/zoom_infinito/src/cima.mp4
+/examples/zoom_infinito/src/cascada.mp4
+/examples/zoom_infinito/src/poza.mp4
