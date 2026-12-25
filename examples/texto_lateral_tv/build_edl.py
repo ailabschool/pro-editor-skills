@@ -1,184 +1,202 @@
-"""Reconstrucción de «cabeza parlante con texto lateral y TV antigua» (ref. Dfa75PJgdta, 1916×1078, 23.976 fps).
-Tramos del original con sus tiempos exactos: cuadros 0–520 (0–21.7 s) + 562–638 (cierre a cámara) = 596 cuadros, 24.8 s.
-Material de dominio público en src/ (ver CREDITS.md); textos propios en español.
+"""«Tu cabeza cambia de canal»: video-ensayo de cabeza parlante con texto lateral y TV antigua (gramática medida en Dfa75PJgdta).
 
-Uso:
-  python3 build_edl.py            -> edl.json            (16:9, estilo del original)
-  python3 build_edl.py --ailab    -> edl_ailab_9x16.json (9:16, versión AI Lab School: Montserrat, naranja, CTA)
-  python3 build_edl.py --formato 9:16          -> edl_916.json       (el estilo del original en vertical)
-  python3 build_edl.py --ailab --formato 16:9  -> edl_ailab_169.json (AI Lab School en horizontal)
-  (agrega --previa para la mitad de resolución: edl_previa.json)
-El formato solo cambia la tabla de medidas L (dónde va la persona, el texto «lateral», el televisor y los subtítulos);
-la marca (--ailab) solo cambia fuente, color de acento y CTA.
-  python3 ../../kit/proedit.py edl.json out.mp4          (o --still N out.png)
+Una persona en un estudio oscuro (tres encuadres del mismo rodaje), palabras grandes gris translúcido en el espacio libre, bloque
+blanco a dos tamaños, cortes a tomas filmadas de noche con destello, plano cercano con subtítulo chico, una tele de consola que
+cambia de canal mientras la persona habla delante y, al final, la tele que se apaga.
+
+  python3 ../../kit/material.py .              baja y corta los clips (Mixkit, licencia gratuita) y arma src/set_tele.png
+  python3 build_edl.py                         -> edl.json            (16:9)
+  python3 build_edl.py --formato 9:16          -> edl_916.json        (vertical)
+  python3 build_edl.py --ailab                 -> edl_ailab_9x16.json (vertical, versión AI Lab School: Montserrat, naranja, llamado)
+  python3 build_edl.py --ailab --formato 16:9  -> edl_ailab_169.json
+  (agrega --previa para la mitad de resolución; TIEMPOS=1 imprime el guion con sus segundos)
+
+El formato solo cambia la tabla de medidas L; la marca solo cambia fuente, color de acento y llamado final.
 """
-import json, sys
-
-AILAB = "--ailab" in sys.argv
-PREVIA = "--previa" in sys.argv                     # mitad de resolución para revisar rápido
-BANQ, MUJER = "src/persona_banquero.mp4", "src/persona_mujer.mp4"
-NARANJA = "#ff7a1a"
-
+import json, os, sys
+AILAB, PREVIA = "--ailab" in sys.argv, "--previa" in sys.argv
 FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else ("9:16" if AILAB else "16:9")
 assert FORMATO in ("16:9", "9:16"), FORMATO
 VERT = FORMATO == "9:16"
+NARANJA = "#ff7a1a"
 FUENTE = "Montserrat" if AILAB else None            # None = Inter (la más cercana a la grotesca apretada del original)
-KIND = "montserrat" if AILAB else "bold"            # subtítulo con cc_texto
-OUT = {(False, False): "edl.json", (False, True): "edl_916.json", (True, True): "edl_ailab_9x16.json",
-       (True, False): "edl_ailab_169.json"}[(AILAB, VERT)]
+KIND = "montserrat" if AILAB else "bold"
+OUT = {(False, False): "edl.json", (False, True): "edl_916.json", (True, True): "edl_ailab_9x16.json", (True, False): "edl_ailab_169.json"}[(AILAB, VERT)]
+
 if not VERT:
     W, H = 1920, 1080
-    L = dict(                          # medidas del original (fracción del cuadro)
-        lat=dict(x=.258, y=.375, size=.152), lat2=dict(x=.283, y=.315, size=.18), lat3=dict(x=.283, y=.33, size=.187),
-        blo=dict(x=.477, y_ch=.24, y_gr=.335, s_ch=.085, s_gr=.177),
-        est_a=[.71, .53, 1.25], est_b=[.62, .60, 1.75], est_c=[.86, .64, 1.0], ent=[.06, .56, 1.2],
-        mesa_a=.80, mesa_c=.86, mesa_e=.93,
-        sub_web=dict(y=.50, size=.043), sub_tv=dict(x=.411, y=.371, size=.054), sub_cerca=dict(y=.52, size=.092),
-        tv=[.415, .60, .187], pivote=[.446, .495], per_tv=[.76, .90, 1.7],
-        web=dict(s=1.45, ox=.02, oy=.16), cerca=dict(s=2.0, ox=.03, oy=.30))
-    if AILAB:                          # Montserrat es más ancha que Inter: el texto lateral baja para no salirse por la izquierda
-        L.update(lat=dict(x=.262, y=.375, size=.135), lat2=dict(x=.283, y=.315, size=.15), lat3=dict(x=.283, y=.33, size=.165),
-                 blo=dict(x=.477, y_ch=.20, y_gr=.335, s_ch=.072, s_gr=.16), sub_cerca=dict(y=.52, size=.080))
+    L = dict(                                       # fracción del cuadro
+        lat=dict(x=.566, y=.255, size=.128), lat2=dict(x=.215, y=.40, size=.124),
+        blo=dict(x=.215, y_ch=.345, y_gr=.44, s_ch=.078, s_gr=.152),
+        abre=dict(s=1.22, fx=.40, fy=.42, cx=.31, cy=.47),                      # encuadre del plano general
+        set_a=dict(box=[.738, .5, 1.0]), set_b=dict(box=[.800, .5, 1.0]),
+        funde=dict(izq=.52), piensa=dict(s=1.62, fx=.415, fy=.42, cx=.27, cy=.45), lat3=dict(x=.655, y=.275, size=.135),
+        sub=dict(y=.80, size=.054), sub_tv=dict(x=.262, y=.300, size=.060), sub_cerca=dict(y=.80, size=.092),
+        cerca=dict(s=1.0, fx=.52, fy=.42, cx=.5, cy=.42), final=dict(s=1.14, fx=.49, fy=.42, cx=.5, cy=.45),
+        tv=[.262, .585, .235], pivote=[.262, .56], per=dict(box=[.700, .5, 1.0]))
 else:
     W, H = 1080, 1920
-    L = dict(                          # en vertical el «lateral» sube al tercio alto, sobre la pared libre
-        lat=dict(x=.5, y=.20, size=.062), lat2=dict(x=.5, y=.20, size=.068), lat3=dict(x=.5, y=.20, size=.074),
-        blo=dict(x=.5, y_ch=.165, y_gr=.215, s_ch=.034, s_gr=.07),
-        est_a=[.50, .66, .95], est_b=[.46, .72, 1.25], est_c=[.56, .70, .85], ent=[.42, .72, 1.0],
-        mesa_a=.865, mesa_c=.885, mesa_e=.97,
-        sub_web=dict(y=.62, size=.030), sub_tv=dict(x=.5, y=.197, size=.032), sub_cerca=dict(y=.60, size=.046),
-        tv=[.5, .36, .44], pivote=[.5, .20], per_tv=[.54, .93, .85],
-        web=dict(s=1.5, ox=.02, oy=.18), cerca=dict(s=2.0, ox=.03, oy=.28))
+    L = dict(                                       # en vertical el «lateral» sube al tercio alto, sobre la pared libre
+        lat=dict(x=.5, y=.150, size=.060, alpha=.85), lat2=dict(x=.5, y=.185, size=.062),
+        blo=dict(x=.5, y_ch=.150, y_gr=.200, s_ch=.034, s_gr=.074),
+        abre=dict(s=1.0, fx=.42, fy=.5, cx=.5, cy=.5),
+        set_a=dict(box=[.24, .690, .75]), set_b=dict(box=[.45, .690, .75]),
+        funde=dict(arr=.085), piensa=dict(s=1.30, fx=.43, fy=.46, cx=.5, cy=.56), lat3=dict(x=.5, y=.165, size=.066, alpha=.85),
+        sub=dict(y=.71, size=.034), sub_tv=dict(x=.5, y=.158, size=.036), sub_cerca=dict(y=.735, size=.052),
+        cerca=dict(s=1.0, fx=.515, fy=.5, cx=.5, cy=.5), final=dict(s=1.02, fx=.50, fy=.5, cx=.5, cy=.5),
+        tv=[.5, .315, .50], pivote=[.5, .30], per=dict(box=[.44, .755, .60]))
+if AILAB:                                           # Montserrat es más ancha que Inter
+    for k in ("lat", "lat2", "lat3"): L[k]["size"] *= .86
+    L["blo"]["s_gr"] *= .86; L["blo"]["s_ch"] *= .9; L["sub_cerca"]["size"] *= .88
 
-# tonos para material en B/N (con material propio a color usa "color": "natural" y quita estos tonos)
-TONO_WEB = [[0, "#2a1c15"], [.3, "#7a5a48"], [.6, "#c9a58c"], [.85, "#ecd8c6"], [1, "#fbf3ea"]]        # cámara web: piel clara
-TONO_WEB_FONDO = [[0, "#6e5236"], [.35, "#b89468"], [.7, "#e3c79a"], [1, "#f4e6c8"]]                    # pared de madera clara
-TONO_TV = [[0, "#0b0c0e"], [.25, "#3a3b40"], [.55, "#9a9aa0"], [.85, "#dcdde2"], [1, "#f7f8fa"]]       # persona frente a la TV: neutro claro
-TONO_EST = [[0, "#050506"], [.25, "#231d1b"], [.55, "#7f6657"], [.82, "#cfae98"], [1, "#f1e2d6"]]      # estudio: clave baja
+# ------------------------------------------------------------------ luz: dos mundos, el estudio tibio y la noche fría
+def luz(exp=1.0, temp=.0, sat=.9, contraste=1.10, **kw):
+    d = {"type": "cc_etalon", "pre": True, "exp": exp, "temp": temp, "sat": sat, "contraste": contraste, "pivote": .32, "negro": .012,
+         "sombras": "#12303c", "luces": "#ffc890", "fuerza": .16}
+    d.update(kw); return d
+def noche(exp, sat=.55, temp=-.16, contraste=1.18, **kw):
+    return luz(exp, temp, sat, contraste, sombras="#0f2c44", luces="#cfe0ee", fuerza=.30, **kw)
 
-shots, gfx = [], []
+def cama(x, y, exp=1.42, v=None):
+    """El cuarto de noche: casi sin color, sombra honda y luz solo alrededor de la cara (x, y en apaisado; v en vertical)."""
+    x, y = v if VERT and v else (x, y)
+    return noche(exp, .42, -.10, 1.50, negro=.05, hombro=.46, cae=[x, y, .62 if VERT else .44, .88])
+
+shots, gfx, guion = [], [], []
 t0 = 0                                              # cuadro global donde empieza el plano que se está agregando
-
 def add(d):
     global t0
-    d.setdefault("look", "none")
-    shots.append(d); t0 += d["dur"]
+    d.setdefault("look", "none"); shots.append(d); t0 += d["dur"]
 
-def estudio(dur, t_in, box, src=BANQ, **kw):
-    d = {"scene": "tl_estudio", "src": src, "in": t_in, "box": box, "dur": dur, "tono": TONO_EST, "ganancia": .92}
+def encuadre(s, fx, fy, cx, cy, asp=16 / 9):
+    kx, ky = max(1.0, asp / (W / H)) * s, max(1.0, (W / H) / asp) * s
+    lim = lambda v, k: max(-(k - 1) / 2, min((k - 1) / 2, v))
+    return round(lim(cx - (.5 + (fx - .5) * kx), kx), 4), round(lim(cy - (.5 + (fy - .5) * ky), ky), 4)
+
+def toma(src, dur, t_in, foco=(.5, .5), s=1.0, lz=None, fv=None, sv=None, empuje=.03, destello=0, cx=.5, cy=None, **kw):
+    """Toma filmada a cuadro lleno. foco = punto del clip que manda (fv en vertical); destello = fuerza del golpe de luz en el corte."""
+    fx, fy = (fv or foco) if VERT else foco; s0 = (sv or 1.0) if VERT else s; s1 = s0 * (1 + empuje * dur / 24)
+    a, b = encuadre(s0, fx, fy, cx, fy if cy is None else cy), encuadre(s1, fx, fy, cx, fy if cy is None else cy)
+    d = {"src": f"src/{src}.mp4", "in": t_in, "dur": dur, "cam": {"s": [round(s0, 4), round(s1, 4)], "x": [a[0], b[0]], "y": [a[1], b[1]]}, "post": [lz or noche(1.6)]}
+    if destello:
+        d["post"].append({"type": "tl_destello", "start": 0, "dur": 2, "pre": True, "fuerza": destello})
     d.update(kw); add(d)
 
-def cine(src, dur, t_in=0.0, cam=None, destello=False, look="none", **kw):
-    d = {"src": src, "in": t_in, "dur": dur, "cam": cam or {"s": [1.04, 1.08]}, "look": look}
-    if destello:                                    # destello=True o la fuerza (0.24 por defecto; baja a .1 en clips ya claros)
-        d["post"] = [{"type": "tl_destello", "start": 0, "dur": 2, "pre": True, **({} if destello is True else {"fuerza": destello})}]
-    d.update(kw); add(d)
+def en_set(dur, t_in, lay, funde, lz, src="el_habla", **kw):
+    """Persona en el estudio, corrida a un lado y con la pared abierta para el texto."""
+    add({"scene": "tl_set", "src": f"src/{src}.mp4", "in": t_in, "dur": dur, "funde": funde, "pared": "#0d0f14", "luz": .5, "empuje": [1.0, 1 + .02 * dur / 24], "post": [lz], **lay, **kw})
 
 def lateral(palabras, fin, lay, cola=None):
-    """palabras = [(texto | {"marca": ..}, cuadro global)]; cada una dura hasta la siguiente; la última hasta `fin`."""
+    """palabras = [(texto, cuadro global)]; cada una sustituye a la anterior en el mismo sitio."""
     st = palabras[0][1]
-    items = []
-    for j, (w, f) in enumerate(palabras):
-        it = {"at": f - st, "until": (palabras[j + 1][1] if j + 1 < len(palabras) else fin) - st}
-        it.update(w if isinstance(w, dict) else {"t": w})
-        items.append(it)
+    items = [{"t": w, "at": f - st, "until": (palabras[j + 1][1] if j + 1 < len(palabras) else fin) - st} for j, (w, f) in enumerate(palabras)]
     if cola:
         items[-1]["cola"] = cola
-    g = {"type": "tl_lateral", "start": st, "dur": fin - st + (cola[0] if cola else 0), "items": items}
-    g.update(lay)
+    g = {"type": "tl_lateral", "start": st, "dur": fin - st + (cola[0] if cola else 0), "items": items, "alpha": .62, **lay}
     if FUENTE:
         g.update(fuente=FUENTE, tracking=-0.03, peso=700)
-    gfx.append(g)
+    gfx.append(g); guion.extend((f, w) for w, f in palabras)
 
 def sub(palabras, fin, lay):
-    """Subtítulo blanco pequeño de 1–3 palabras (cc_texto del plugin cc_cabeza_cortes), cruza cortes."""
-    st = palabras[0][1]
-    items = []
+    """Subtítulo blanco de 1–3 palabras; cruza cortes. Con * al inicio va en color de acento."""
+    st = palabras[0][1]; items = []
     for j, (w, f) in enumerate(palabras):
-        it = {"t": w, "at": f - st, "until": (palabras[j + 1][1] if j + 1 < len(palabras) else fin) - st,
-              "x": lay.get("x", .5), "y": lay["y"], "size": lay["size"], "kind": KIND, "tracking": -0.05, "shadow": .06, "shadow_a": .45}
-        if AILAB and w.startswith("*"):               # palabra de acento en naranja
-            it.update(t=w[1:], color=NARANJA)
+        it = {"t": w.lstrip("*"), "at": f - st, "until": (palabras[j + 1][1] if j + 1 < len(palabras) else fin) - st, "x": lay.get("x", .5), "y": lay["y"],
+              "size": lay["size"], "kind": KIND, "tracking": -0.05, "shadow": .07, "shadow_a": .55}
+        if w.startswith("*"):
+            it["color"] = NARANJA
         items.append(it)
-    gfx.append({"type": "cc_texto", "start": st, "dur": fin - st, "items": items})
+    gfx.append({"type": "cc_texto", "start": st, "dur": fin - st, "items": items}); guion.extend((f, w) for w, f in palabras)
 
-# ------------------------------------------------------------------ 1 · estudio + texto lateral gris (0–28)
-estudio(28, 0.6, L["est_a"], mesa=L["mesa_a"])
-lateral([("¿Sabes", 0), ("por qué", 5), ({"marca": "la IA"}, 9), ("da miedo?", 17)], 28, L["lat"], cola=[1, "#ffffff", 1.0])
-# ------------------------------------------------------------------ 2 · cortes de película (28–86): destello en 28 y 73
-cine("src/sage_0330.mp4", 7, 0.8, {"s": [1.5, 1.62], "x": [.03, .03]}, destello=True)
-cine("src/tierra.mp4", 4, 0.5, {"s": [1.0, 1.03]})
-cine("src/sage_0150.mp4", 5, 1.0, {"s": [1.05, 1.08]}, look="teal")
-cine("src/cohete.mp4", 29, 0.4, {"s": [1.02, 1.10], "rz": [0, -2]}, fx={"gain": .78})
-cine("src/huracan.mp4", 13, 0.2, {"s": [1.3, 1.26], "y": [-.12, -.12]}, destello=.08, fx={"gain": .82})
-# ------------------------------------------------------------------ 3 · entrevistadora + bloque blanco (86–123)
-estudio(24, 0.3, L["ent"], src=MUJER, luz=.2, recorte=[0, 0, .62, 1], ganancia=.75, mesa=L["mesa_e"])
-estudio(13, 3.4, L["est_c"], luz=.3, mesa=L["mesa_c"])
-b = L["blo"]
-blo = {"type": "tl_bloque", "start": 86, "dur": 38, "x": b["x"], "until": 37, "cola": [1, .5],
-       "lineas": [{"size": b["s_gr"], "y": b["y_gr"] - (.02 if not VERT else .01), "palabras": [["Es solo", 0]], "until": 8},
-                  {"size": b["s_gr"], "y": b["y_gr"], "palabras": [["hábito", 8]]},
-                  {"size": b["s_ch"], "y": b["y_ch"], "peso": 600, "palabras": [["un", 13], ["nuevo", 21]]}]}
+ESTUDIO = luz(1.55, .02, .92, 1.08, hombro=.66)
+HABLA = luz(1.62, .02, .90, 1.10, hombro=.66)
+if VERT:                                            # en vertical la sombra cierra las esquinas: la orilla del fundido no se ve
+    HABLA["cae"] = [.60, .60, .58, .92]
+CERCA_SET = dict(ESTUDIO, cae=[.52, .62, .62, .92]) if VERT else ESTUDIO
+# ------------------------------------------------------------------ 1 · plano general + texto lateral gris
+a = L["abre"]
+toma("estudio_tele", 34, .35, (a["fx"], a["fy"]), a["s"], luz(1.50, .02, .90, 1.10, hombro=.6, ventanas=[] if VERT else [[.90, .32, .17, .24, .45]]), fv=(a["fx"], a["fy"]), sv=a["s"], cx=a["cx"], cy=a["cy"], empuje=.02)
+lateral([("¿Sabes", 0), ("por qué", 7), ("no te", 14), ("duermes?", 20)], t0, L["lat"], cola=[1, "#ffffff", 1.0])
+# ------------------------------------------------------------------ 2 · la noche: destello y cinco tomas sin texto
+toma("cama_cara", 12, .85, (.42, .45), 1.12, cama(.47, .42, v=(.5, .40)), fv=(.42, .45), destello=.26)
+toma("ciudad", 6, .5, (.20, .82), 2.15, noche(1.3, .8), fv=(.27, .5))
+toma("cama_vuelta", 10, .15, (.45, .55), 1.15, cama(.42, .52, v=(.45, .55)), fv=(.42, .5))
+toma("reloj", 11, .4, (.55, .45), 1.1, noche(.62, .4), fv=(.60, .45))
+toma("cama_cenital", 12, .35, (.55, .45), 1.0, cama(.50, .32, 1.6, v=(.5, .30)), fv=(.55, .5))
+# ------------------------------------------------------------------ 3 · estudio + bloque blanco, dos encuadres
+b = L["blo"]; g0 = t0
+en_set(20, .55, L["set_a"], L["funde"], HABLA)
+en_set(16, 8.52, L["set_b"], dict(L["funde"], hueco=.06, izq=.36) if not VERT else L["funde"], CERCA_SET, src="el_cerca")
+blo = {"type": "tl_bloque", "start": g0, "dur": 37, "x": b["x"], "until": 36, "cola": [1, .5],
+       "lineas": [{"size": b["s_gr"] * .9, "y": b["y_gr"] - .02 * (1 if not VERT else .5), "palabras": [["Tu día", 0]], "until": 11},
+                  {"size": b["s_ch"], "y": b["y_ch"], "peso": 600, "palabras": [["sigue", 11]]},
+                  {"size": b["s_gr"], "y": b["y_gr"], "palabras": [["abierto", 17]]}]}
 if FUENTE:
     blo.update(fuente=FUENTE, tracking=-0.03)
-gfx.append(blo)
-# ------------------------------------------------------------------ 4 · ráfaga de película (123–187): destello en 123
-cine("src/fabrica.mp4", 10, 0.5, {"s": [1.25, 1.32], "x": [.0, -.06]}, destello=True, fx={"mblur": [.012, .004]})
-cine("src/multitud.mp4", 4, 1.0, {"s": [1.1, 1.14]})
-cine("src/imprenta.mp4", 8, 1.2, {"s": [1.0, 1.03]}, look="night")
-cine("src/oceano.mp4", 12, 0.6, {"s": [1.3, 1.7], "x": [.0, .08], "ease": "in"}, fx={"mblur": [.0, .02]})
-cine("src/cohete.mp4", 10, 2.6, {"s": [1.3, 1.5], "y": [.1, -.05]}, fx={"mblur": [.004, .016], "mblur_ang": 90})
-cine("src/tierra.mp4", 20, 0.2, {"s": [1.0, 1.02]})
-# ------------------------------------------------------------------ 5 · estudio + palabra grande (187–224)
-estudio(18, 4.2, L["est_a"], mesa=L["mesa_a"])
-estudio(19, 5.0, L["est_b"])
-lateral([("la práctica", 187)], 205, L["lat2"])
-lateral([("importa.", 205)], 224, L["lat3"], cola=[1, "#acc7db", .22])
-# ------------------------------------------------------------------ 6 · película oscura (224–289) + 1 cuadro negro
-NOCHE = {"stops": [[0, "#010203"], [.45, "#141a28"], [.8, "#56607a"], [1, "#aab4cc"]], "mix": 1, "gamma": 1.6}
-cine("src/imprenta.mp4", 21, 2.5, {"s": [1.0, 1.04]}, look=NOCHE)
-cine("src/sage_0330.mp4", 23, 2.2, {"s": [1.1, 1.14]}, look=NOCHE)
-cine("src/oficina.mp4", 21, 1.0, {"s": [1.2, 1.24]}, look=NOCHE)
+gfx.append(blo); guion += [(g0, "Tu día"), (g0 + 11, "sigue"), (g0 + 17, "abierto.")]
+# ------------------------------------------------------------------ 4 · ráfaga: el día entero en segundo y medio
+toma("tren", 8, .75, (.6, .5), 1.0, noche(1.7, .6), fv=(.60, .5), destello=.20)
+toma("correo", 5, .3, (.55, .5), 1.1, noche(.72, .4), fv=(.55, .5))
+toma("coche", 9, .3, (.5, .5), 1.0, noche(1.5, .8), fv=(.45, .5), empuje=.10)
+toma("lluvia", 7, .3, (.5, .5), 1.0, noche(1.35, .8), fv=(.62, .5))
+toma("celular_noche", 11, .3, (.40, .45), 1.0, cama(.44, .45, 1.25, v=(.5, .45)), fv=(.42, .5))
+# ------------------------------------------------------------------ 5 · estudio + palabra grande gris
+g0 = t0
+en_set(20, 12.55, L["set_a"], L["funde"], HABLA)
+c = L["piensa"]
+toma("estudio_tele", 20, 3.2, (c["fx"], c["fy"]), c["s"], luz(1.50, .02, .90, 1.10, hombro=.6, ventanas=[] if VERT else [[.98, .36, .18, .30, .40]]), fv=(c["fx"], c["fy"]), sv=c["s"], cx=c["cx"], cy=c["cy"], empuje=.02)
+lateral([("Lo pendiente", g0)], g0 + 20, L["lat2"])
+lateral([("no se calla.", g0 + 20)], g0 + 40, L["lat3"], cola=[1, "#acc7db", .25])
+# ------------------------------------------------------------------ 6 · noche cerrada + 1 cuadro negro
+toma("cama_vuelta", 16, 1.75, (.45, .50), 1.0, cama(.42, .40, v=(.45, .42)), fv=(.42, .5))
+toma("cama_abraza", 16, .9, (.62, .55), 1.12, cama(.52, .42, 1.6, v=(.45, .42)), fv=(.66, .5))
+toma("ciudad_aire", 16, .5, (.5, .5), 1.0, noche(1.5, .5), fv=(.5, .5), empuje=.08)
 add({"src": "black", "color": "#000000", "dur": 1, "clean": True})
-# ------------------------------------------------------------------ 7 · cámara web + subtítulo pequeño centrado (290–401)
-w_ = L["web"]
-add({"scene": "cc_cabeza", "src": BANQ, "in": 0.9, "s": w_["s"], "ox": w_["ox"], "oy": w_["oy"], "blur": .004, "dur": 27,
-     "tono": TONO_WEB, "tono_fondo": TONO_WEB_FONDO, "fondo_gain": 1.25})
-AZUL = {"stops": [[0, "#03060a"], [.5, "#27405a"], [1, "#b4ccdc"]], "mix": 1, "gamma": 1.15}
-cine("src/manos.mp4", 18, 0.5, {"s": [1.05, 1.08]}, look=AZUL)
-cine("src/oficina.mp4", 31, 3.0, {"s": [1.35, 1.42], "x": [.1, .1]}, look=AZUL)
-cine("src/imprenta.mp4", 7, 0.2, {"s": [1.5, 1.52]}, fx={"mblur": .02})
-cine("src/imprenta.mp4", 28, 0.5, {"s": [1.25, 1.2]}, fx={"mblur": [.012, 0]}, look="sepia")
-sub([("Nadie nace", 291), ("sabiendo", 310), ("usar IA.", 317), ("Se aprende", 339), ("probando.", 351),
-     ("Un prompt malo", 366), ("también enseña.", 386)], 401, L["sub_web"])
-# ------------------------------------------------------------------ 8 · TV antigua (401–520)
-CARTEL_A = ["#1d3b8f", "#e2382d", "#f2b632", "#f4ead2"]
-CARTEL_B = ["#27306b", "#d23f6a", "#f0a53a", "#bfe1ea"]
-CARTEL_C = ["#12264f", "#2c6fb7", "#e2382d", "#f7efe0"]
-add({"scene": "tl_tv", "dur": 119, "tv": L["tv"], "pivote": L["pivote"], "cam_s": [1.0, 1.21] if not VERT else [1.0, 1.1],
-     "pantallas": [{"src": "src/sage_0330.mp4", "in": 0.2, "at": 0, "paleta": CARTEL_A},
-                   {"src": "src/sage_radar.mp4", "in": 1.0, "at": 40, "paleta": CARTEL_B},
-                   {"src": "src/sage_0150.mp4", "in": 0.5, "at": 50, "paleta": CARTEL_C},
-                   {"src": "src/manos.mp4", "in": 2.0, "at": 64, "paleta": CARTEL_A},
-                   {"color": NARANJA if AILAB else "#e2382d", "at": 105, "texto": "IA", "texto_size": .52,
-                    **({"fuente": "Montserrat"} if AILAB else {})}],
-     "persona": {"src": BANQ, "in": 2.0, "box": L["per_tv"], "tono": TONO_TV, "ganancia": 1.18}, "pared": "#272934"})
-sub([("En los 50,", 401), ("la IA era", 419), ("ciencia", 426), ("de laboratorio.", 434), ("Hoy vive", 446),
-     ("en tu celular", 460), ("y aprende", 471), ("contigo,", 483), ("cada día.", 506)], 520, L["sub_tv"])
-# ------------------------------------------------------------------ 9 · cierre a cámara, subtítulo grande (520–596)
-c_ = L["cerca"]
-add({"scene": "cc_cabeza", "src": BANQ, "in": 0.2, "s": c_["s"], "ox": c_["ox"], "oy": c_["oy"], "blur": .004, "dur": 76,
-     "tono": TONO_WEB, "tono_fondo": TONO_WEB_FONDO, "fondo_gain": 1.25})
+# ------------------------------------------------------------------ 7 · plano cercano + subtítulo chico que cruza los cortes
+c = L["cerca"]; g0 = t0
+toma("el_cerca", 11, .5, (c["fx"], c["fy"]), c["s"], ESTUDIO, fv=(c["fx"], c["fy"]), sv=c["s"], cx=c["cx"], cy=c["cy"], empuje=.012)
+toma("apaga_luz", 18, .42, (.42, .5), 1.0, luz(1.15, .02, .85, 1.12), fv=(.36, .5))          # la lámpara se apaga de verdad a media toma
+toma("cama_cara", 15, .10, (.42, .5), 1.05, cama(.47, .5, v=(.5, .48)), fv=(.42, .5))
+toma("estatica", 6, .3, (.5, .5), 1.0, noche(.85, .5))
+sub([("Apagas la luz", g0 + 1), ("y tu cabeza", g0 + 29), ("prende la tele.", g0 + 44)], t0, L["sub"])
+# ------------------------------------------------------------------ 8 · la tele cambia de canal
+g0 = t0
+P = lambda src, t, at, **kw: {"src": f"src/{src}.mp4", "in": t, "at": at, **kw}
+EST = lambda at, t=.2: P("estatica", t, at)
+VIVO = {"stops": [[0, "#07060c"], [.5, "#8a6a5a"], [1, "#fff3e0"]], "mix": .16, "gamma": .85}
+def tele(dur, pantallas, en_t, cam):
+    add({"scene": "tl_tv", "dur": dur, "tv": L["tv"], "pivote": L["pivote"], "cam_s": cam, "halo": .42, "brillo": 1.18, "cadencia": 1, "esquinas": 6.5,
+         "set": {"img": "src/set_tele.png", "pantalla": [.3985, .657, .5305, .859], "luz": 1.18, "reflejo": .14, "apagada": .36, "pared": "#07070a"},
+         "pantallas": pantallas,
+         "persona": {"src": "src/el_habla.mp4", "in": en_t, "color": "natural", "recorte": [.36, 0, 1, 1], "recorte_pluma": .16, "encoge": 2, "pluma": 1.8, "nitidez": 0, "ganancia": 1.5, "luz_tele": .55, **L["per"]},
+         "post": [luz(1.0, .02, .92, 1.08, hombro=.72)]})
+tele(118, [EST(0), P("pelea", .7, 14, s=1.35, look=VIVO), EST(36, .5), P("fiesta", .4, 38, s=1.12, look=VIVO), EST(56, .9),
+           P("correo", .4, 58, s=1.1, look=VIVO), EST(80, .3), P("gas", .8, 82, crop=[.34, .52, .82, 1], look=VIVO), EST(100, .7), P("banda", .5, 102, s=1.1, look=VIVO)], 4.4, [1.0, 1.10])
+sub([("prende la tele.", g0), ("Lo que dijiste", g0 + 14), ("en 2016.", g0 + 38), ("El correo", g0 + 58), ("que no mandaste.", g0 + 69), ("¿Cerraste el gas?", g0 + 82), ("Esa canción.", g0 + 102)], t0, L["sub_tv"])
+# ------------------------------------------------------------------ 9 · cierre a cámara
+c = L["final"]; g0 = t0
+kw = dict(fv=(c["fx"], c["fy"]), sv=c["s"], cx=c["cx"], cy=c["cy"], empuje=.012)
+toma("el_cerca", 20, 5.25, (c["fx"], c["fy"]), c["s"], ESTUDIO, **kw)
+toma("escribe", 17, .02, (.62, .45), 1.2, luz(.92, .12, .8, 1.2, negro=.03, cae=[.55, .55, .5, .8]), fv=(.62, .5))
+toma("el_cerca", 44, 6.50, (c["fx"], c["fy"]), c["s"], ESTUDIO, **kw)
 if not AILAB:
-    sub([("Para que conste,", 520), ("nadie", 538), ("es experto.", 545), ("Solo llevamos", 554), ("más intentos.", 577)], 596, L["sub_cerca"])
-else:                                               # versión AI Lab School: CTA de comentar y seguir
-    sub([("Para que conste,", 520), ("nadie es experto.", 538), ("Comenta", 554), ("*«IA»", 562), ("y sígueme.", 577)], 596, L["sub_cerca"])
+    sub([("Escríbelo", g0), ("en papel.", g0 + 20), ("Ya no tienes", g0 + 37), ("que cuidarlo.", g0 + 55)], g0 + 81, L["sub_cerca"])
+else:
+    sub([("Escríbelo", g0), ("en papel.", g0 + 20), ("Comenta", g0 + 37), ("*DORMIR", g0 + 49), ("y sígueme.", g0 + 63)], g0 + 81, L["sub_cerca"])
+# ------------------------------------------------------------------ 10 · y la tele se apaga
+g0 = t0
+tele(40, [P("banda", 1.2, 0, s=1.1, look=VIVO), {"apaga": True, "at": 14}], 10.2, [1.10, 1.115])
+sub([("Y apágale.", g0)], g0 + 26, L["sub_tv"])
+shots[-1]["tout"] = {"type": "fadeout", "frames": 12, "to": 1.0}
 
-assert t0 == 596, t0
 if PREVIA:
     W, H, OUT = W // 2, H // 2, OUT.replace(".json", "_previa.json")
 edl = {"w": W, "h": H, "fps": 24,
-       "finish": {"vignette": .12, "grain": .012, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0, "contrast": 1.0, "saturation": 1.0},
+       "finish": {"vignette": .16, "grain": .018, "bloom": .10, "soft": 0, "ca": 0, "cap": 1.0, "contrast": 1.0, "saturation": 1.0},
        "shots": shots, "gfx": gfx}
-json.dump(edl, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(OUT, len(shots), "planos,", t0, "cuadros,", round(t0 / 24, 2), "s")
+json.dump(edl, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), OUT), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(OUT, len(shots), "planos,", t0, "cuadros,", round(t0 / 24, 2), "s,", round(len(shots) / (t0 / 24), 2), "por segundo")
+if os.environ.get("TIEMPOS"):
+    for f, w in guion: print(f"{f / 24:6.2f}  {w}")
+    g = 0
+    for s in shots: print(f"   {g / 24:6.2f}  {s['dur']:3d}  {s.get('src', s.get('scene'))}"); g += s["dur"]

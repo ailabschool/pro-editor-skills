@@ -3,9 +3,9 @@
  "h": 1080,
  "fps": 24,
  "finish": {
-  "vignette": 0.12,
-  "grain": 0.012,
-  "bloom": 0,
+  "vignette": 0.16,
+  "grain": 0.018,
+  "bloom": 0.1,
   "soft": 0,
   "ca": 0,
   "cap": 1.0,
@@ -14,497 +14,717 @@
  },
  "shots": [
   {
-   "scene": "tl_estudio",
-   "src": "src/persona_banquero.mp4",
-   "in": 0.6,
-   "box": [
-    0.71,
-    0.53,
-    1.25
-   ],
-   "dur": 28,
-   "tono": [
-    [
-     0,
-     "#050506"
-    ],
-    [
-     0.25,
-     "#231d1b"
-    ],
-    [
-     0.55,
-     "#7f6657"
-    ],
-    [
-     0.82,
-     "#cfae98"
-    ],
-    [
-     1,
-     "#f1e2d6"
-    ]
-   ],
-   "ganancia": 0.92,
-   "mesa": 0.8,
-   "look": "none"
-  },
-  {
-   "src": "src/sage_0330.mp4",
-   "in": 0.8,
-   "dur": 7,
+   "src": "src/estudio_tele.mp4",
+   "in": 0.35,
+   "dur": 34,
    "cam": {
     "s": [
-     1.5,
-     1.62
+     1.22,
+     1.2546
     ],
     "x": [
-     0.03,
-     0.03
+     -0.068,
+     -0.0645
+    ],
+    "y": [
+     0.0676,
+     0.0704
     ]
    },
-   "look": "none",
    "post": [
     {
-     "type": "tl_destello",
-     "start": 0,
-     "dur": 2,
-     "pre": true
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.5,
+     "temp": 0.02,
+     "sat": 0.9,
+     "contraste": 1.1,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#12303c",
+     "luces": "#ffc890",
+     "fuerza": 0.16,
+     "hombro": 0.6,
+     "ventanas": [
+      [
+       0.9,
+       0.32,
+       0.17,
+       0.24,
+       0.45
+      ]
+     ]
     }
-   ]
-  },
-  {
-   "src": "src/tierra.mp4",
-   "in": 0.5,
-   "dur": 4,
-   "cam": {
-    "s": [
-     1.0,
-     1.03
-    ]
-   },
+   ],
    "look": "none"
   },
   {
-   "src": "src/sage_0150.mp4",
-   "in": 1.0,
-   "dur": 5,
+   "src": "src/cama_cara.mp4",
+   "in": 0.85,
+   "dur": 12,
    "cam": {
     "s": [
-     1.05,
-     1.08
-    ]
-   },
-   "look": "teal"
-  },
-  {
-   "src": "src/cohete.mp4",
-   "in": 0.4,
-   "dur": 29,
-   "cam": {
-    "s": [
-     1.02,
-     1.1
+     1.12,
+     1.1368
     ],
-    "rz": [
-     0,
-     -2
-    ]
-   },
-   "look": "none",
-   "fx": {
-    "gain": 0.78
-   }
-  },
-  {
-   "src": "src/huracan.mp4",
-   "in": 0.2,
-   "dur": 13,
-   "cam": {
-    "s": [
-     1.3,
-     1.26
+    "x": [
+     0.06,
+     0.0684
     ],
     "y": [
-     -0.12,
-     -0.12
+     0.006,
+     0.0068
     ]
    },
-   "look": "none",
    "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.42,
+     "temp": -0.1,
+     "sat": 0.42,
+     "contraste": 1.5,
+     "pivote": 0.32,
+     "negro": 0.05,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3,
+     "hombro": 0.46,
+     "cae": [
+      0.47,
+      0.42,
+      0.44,
+      0.88
+     ]
+    },
     {
      "type": "tl_destello",
      "start": 0,
      "dur": 2,
      "pre": true,
-     "fuerza": 0.08
+     "fuerza": 0.26
     }
    ],
-   "fx": {
-    "gain": 0.82
-   }
-  },
-  {
-   "scene": "tl_estudio",
-   "src": "src/persona_mujer.mp4",
-   "in": 0.3,
-   "box": [
-    0.06,
-    0.56,
-    1.2
-   ],
-   "dur": 24,
-   "tono": [
-    [
-     0,
-     "#050506"
-    ],
-    [
-     0.25,
-     "#231d1b"
-    ],
-    [
-     0.55,
-     "#7f6657"
-    ],
-    [
-     0.82,
-     "#cfae98"
-    ],
-    [
-     1,
-     "#f1e2d6"
-    ]
-   ],
-   "ganancia": 0.75,
-   "luz": 0.2,
-   "recorte": [
-    0,
-    0,
-    0.62,
-    1
-   ],
-   "mesa": 0.93,
    "look": "none"
   },
   {
-   "scene": "tl_estudio",
-   "src": "src/persona_banquero.mp4",
-   "in": 3.4,
-   "box": [
-    0.86,
-    0.64,
-    1.0
-   ],
-   "dur": 13,
-   "tono": [
-    [
-     0,
-     "#050506"
-    ],
-    [
-     0.25,
-     "#231d1b"
-    ],
-    [
-     0.55,
-     "#7f6657"
-    ],
-    [
-     0.82,
-     "#cfae98"
-    ],
-    [
-     1,
-     "#f1e2d6"
-    ]
-   ],
-   "ganancia": 0.92,
-   "luz": 0.3,
-   "mesa": 0.86,
-   "look": "none"
-  },
-  {
-   "src": "src/fabrica.mp4",
+   "src": "src/ciudad.mp4",
    "in": 0.5,
+   "dur": 6,
+   "cam": {
+    "s": [
+     2.15,
+     2.1661
+    ],
+    "x": [
+     0.575,
+     0.5831
+    ],
+    "y": [
+     -0.368,
+     -0.3732
+    ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.3,
+     "temp": -0.16,
+     "sat": 0.8,
+     "contraste": 1.18,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "src": "src/cama_vuelta.mp4",
+   "in": 0.15,
    "dur": 10,
    "cam": {
     "s": [
-     1.25,
-     1.32
+     1.15,
+     1.1644
     ],
     "x": [
-     0.0,
-     -0.06
+     0.0575,
+     0.0582
+    ],
+    "y": [
+     -0.0075,
+     -0.0082
     ]
    },
-   "look": "none",
    "post": [
     {
-     "type": "tl_destello",
-     "start": 0,
-     "dur": 2,
-     "pre": true
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.42,
+     "temp": -0.1,
+     "sat": 0.42,
+     "contraste": 1.5,
+     "pivote": 0.32,
+     "negro": 0.05,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3,
+     "hombro": 0.46,
+     "cae": [
+      0.42,
+      0.52,
+      0.44,
+      0.88
+     ]
     }
    ],
-   "fx": {
-    "mblur": [
-     0.012,
-     0.004
-    ]
-   }
-  },
-  {
-   "src": "src/multitud.mp4",
-   "in": 1.0,
-   "dur": 4,
-   "cam": {
-    "s": [
-     1.1,
-     1.14
-    ]
-   },
    "look": "none"
   },
   {
-   "src": "src/imprenta.mp4",
-   "in": 1.2,
+   "src": "src/reloj.mp4",
+   "in": 0.4,
+   "dur": 11,
+   "cam": {
+    "s": [
+     1.1,
+     1.1151
+    ],
+    "x": [
+     -0.05,
+     -0.0558
+    ],
+    "y": [
+     0.005,
+     0.0058
+    ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.62,
+     "temp": -0.16,
+     "sat": 0.4,
+     "contraste": 1.18,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "src": "src/cama_cenital.mp4",
+   "in": 0.35,
+   "dur": 12,
+   "cam": {
+    "s": [
+     1.0,
+     1.015
+    ],
+    "x": [
+     -0.0,
+     -0.0075
+    ],
+    "y": [
+     -0.0,
+     0.0007
+    ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.6,
+     "temp": -0.1,
+     "sat": 0.42,
+     "contraste": 1.5,
+     "pivote": 0.32,
+     "negro": 0.05,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3,
+     "hombro": 0.46,
+     "cae": [
+      0.5,
+      0.32,
+      0.44,
+      0.88
+     ]
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "scene": "tl_set",
+   "src": "src/el_habla.mp4",
+   "in": 0.55,
+   "dur": 20,
+   "funde": {
+    "izq": 0.52
+   },
+   "pared": "#0d0f14",
+   "luz": 0.5,
+   "empuje": [
+    1.0,
+    1.0166666666666666
+   ],
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.62,
+     "temp": 0.02,
+     "sat": 0.9,
+     "contraste": 1.1,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#12303c",
+     "luces": "#ffc890",
+     "fuerza": 0.16,
+     "hombro": 0.66
+    }
+   ],
+   "box": [
+    0.738,
+    0.5,
+    1.0
+   ],
+   "look": "none"
+  },
+  {
+   "scene": "tl_set",
+   "src": "src/el_cerca.mp4",
+   "in": 8.52,
+   "dur": 16,
+   "funde": {
+    "izq": 0.36,
+    "hueco": 0.06
+   },
+   "pared": "#0d0f14",
+   "luz": 0.5,
+   "empuje": [
+    1.0,
+    1.0133333333333334
+   ],
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.55,
+     "temp": 0.02,
+     "sat": 0.92,
+     "contraste": 1.08,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#12303c",
+     "luces": "#ffc890",
+     "fuerza": 0.16,
+     "hombro": 0.66
+    }
+   ],
+   "box": [
+    0.8,
+    0.5,
+    1.0
+   ],
+   "look": "none"
+  },
+  {
+   "src": "src/tren.mp4",
+   "in": 0.75,
    "dur": 8,
    "cam": {
     "s": [
      1.0,
-     1.03
-    ]
-   },
-   "look": "night"
-  },
-  {
-   "src": "src/oceano.mp4",
-   "in": 0.6,
-   "dur": 12,
-   "cam": {
-    "s": [
-     1.3,
-     1.7
+     1.01
     ],
     "x": [
-     0.0,
-     0.08
-    ],
-    "ease": "in"
-   },
-   "look": "none",
-   "fx": {
-    "mblur": [
-     0.0,
-     0.02
-    ]
-   }
-  },
-  {
-   "src": "src/cohete.mp4",
-   "in": 2.6,
-   "dur": 10,
-   "cam": {
-    "s": [
-     1.3,
-     1.5
+     -0.0,
+     -0.005
     ],
     "y": [
-     0.1,
-     -0.05
+     -0.0,
+     0.0
     ]
    },
-   "look": "none",
-   "fx": {
-    "mblur": [
-     0.004,
-     0.016
-    ],
-    "mblur_ang": 90
-   }
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.7,
+     "temp": -0.16,
+     "sat": 0.6,
+     "contraste": 1.18,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3
+    },
+    {
+     "type": "tl_destello",
+     "start": 0,
+     "dur": 2,
+     "pre": true,
+     "fuerza": 0.2
+    }
+   ],
+   "look": "none"
   },
   {
-   "src": "src/tierra.mp4",
-   "in": 0.2,
+   "src": "src/correo.mp4",
+   "in": 0.3,
+   "dur": 5,
+   "cam": {
+    "s": [
+     1.1,
+     1.1069
+    ],
+    "x": [
+     -0.05,
+     -0.0534
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.72,
+     "temp": -0.16,
+     "sat": 0.4,
+     "contraste": 1.18,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "src": "src/coche.mp4",
+   "in": 0.3,
+   "dur": 9,
+   "cam": {
+    "s": [
+     1.0,
+     1.0375
+    ],
+    "x": [
+     -0.0,
+     0.0
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.5,
+     "temp": -0.16,
+     "sat": 0.8,
+     "contraste": 1.18,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "src": "src/lluvia.mp4",
+   "in": 0.3,
+   "dur": 7,
+   "cam": {
+    "s": [
+     1.0,
+     1.0088
+    ],
+    "x": [
+     -0.0,
+     0.0
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.35,
+     "temp": -0.16,
+     "sat": 0.8,
+     "contraste": 1.18,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "src": "src/celular_noche.mp4",
+   "in": 0.3,
+   "dur": 11,
+   "cam": {
+    "s": [
+     1.0,
+     1.0137
+    ],
+    "x": [
+     -0.0,
+     0.0069
+    ],
+    "y": [
+     -0.0,
+     0.0007
+    ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.25,
+     "temp": -0.1,
+     "sat": 0.42,
+     "contraste": 1.5,
+     "pivote": 0.32,
+     "negro": 0.05,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3,
+     "hombro": 0.46,
+     "cae": [
+      0.44,
+      0.45,
+      0.44,
+      0.88
+     ]
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "scene": "tl_set",
+   "src": "src/el_habla.mp4",
+   "in": 12.55,
    "dur": 20,
+   "funde": {
+    "izq": 0.52
+   },
+   "pared": "#0d0f14",
+   "luz": 0.5,
+   "empuje": [
+    1.0,
+    1.0166666666666666
+   ],
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.62,
+     "temp": 0.02,
+     "sat": 0.9,
+     "contraste": 1.1,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#12303c",
+     "luces": "#ffc890",
+     "fuerza": 0.16,
+     "hombro": 0.66
+    }
+   ],
+   "box": [
+    0.738,
+    0.5,
+    1.0
+   ],
+   "look": "none"
+  },
+  {
+   "src": "src/estudio_tele.mp4",
+   "in": 3.2,
+   "dur": 20,
+   "cam": {
+    "s": [
+     1.62,
+     1.647
+    ],
+    "x": [
+     -0.0923,
+     -0.09
+    ],
+    "y": [
+     0.0796,
+     0.0818
+    ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.5,
+     "temp": 0.02,
+     "sat": 0.9,
+     "contraste": 1.1,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#12303c",
+     "luces": "#ffc890",
+     "fuerza": 0.16,
+     "hombro": 0.6,
+     "ventanas": [
+      [
+       0.98,
+       0.36,
+       0.18,
+       0.3,
+       0.4
+      ]
+     ]
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "src": "src/cama_vuelta.mp4",
+   "in": 1.75,
+   "dur": 16,
    "cam": {
     "s": [
      1.0,
      1.02
+    ],
+    "x": [
+     -0.0,
+     0.01
+    ],
+    "y": [
+     -0.0,
+     0.0
     ]
    },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.42,
+     "temp": -0.1,
+     "sat": 0.42,
+     "contraste": 1.5,
+     "pivote": 0.32,
+     "negro": 0.05,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3,
+     "hombro": 0.46,
+     "cae": [
+      0.42,
+      0.4,
+      0.44,
+      0.88
+     ]
+    }
+   ],
    "look": "none"
   },
   {
-   "scene": "tl_estudio",
-   "src": "src/persona_banquero.mp4",
-   "in": 4.2,
-   "box": [
-    0.71,
-    0.53,
-    1.25
-   ],
-   "dur": 18,
-   "tono": [
-    [
-     0,
-     "#050506"
+   "src": "src/cama_abraza.mp4",
+   "in": 0.9,
+   "dur": 16,
+   "cam": {
+    "s": [
+     1.12,
+     1.1424
     ],
-    [
-     0.25,
-     "#231d1b"
+    "x": [
+     -0.06,
+     -0.0712
     ],
-    [
-     0.55,
-     "#7f6657"
-    ],
-    [
-     0.82,
-     "#cfae98"
-    ],
-    [
-     1,
-     "#f1e2d6"
+    "y": [
+     -0.006,
+     -0.0071
     ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.6,
+     "temp": -0.1,
+     "sat": 0.42,
+     "contraste": 1.5,
+     "pivote": 0.32,
+     "negro": 0.05,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3,
+     "hombro": 0.46,
+     "cae": [
+      0.52,
+      0.42,
+      0.44,
+      0.88
+     ]
+    }
    ],
-   "ganancia": 0.92,
-   "mesa": 0.8,
    "look": "none"
   },
   {
-   "scene": "tl_estudio",
-   "src": "src/persona_banquero.mp4",
-   "in": 5.0,
-   "box": [
-    0.62,
-    0.6,
-    1.75
-   ],
-   "dur": 19,
-   "tono": [
-    [
-     0,
-     "#050506"
-    ],
-    [
-     0.25,
-     "#231d1b"
-    ],
-    [
-     0.55,
-     "#7f6657"
-    ],
-    [
-     0.82,
-     "#cfae98"
-    ],
-    [
-     1,
-     "#f1e2d6"
-    ]
-   ],
-   "ganancia": 0.92,
-   "look": "none"
-  },
-  {
-   "src": "src/imprenta.mp4",
-   "in": 2.5,
-   "dur": 21,
+   "src": "src/ciudad_aire.mp4",
+   "in": 0.5,
+   "dur": 16,
    "cam": {
     "s": [
      1.0,
-     1.04
+     1.0533
+    ],
+    "x": [
+     -0.0,
+     0.0
+    ],
+    "y": [
+     -0.0,
+     0.0
     ]
    },
-   "look": {
-    "stops": [
-     [
-      0,
-      "#010203"
-     ],
-     [
-      0.45,
-      "#141a28"
-     ],
-     [
-      0.8,
-      "#56607a"
-     ],
-     [
-      1,
-      "#aab4cc"
-     ]
-    ],
-    "mix": 1,
-    "gamma": 1.6
-   }
-  },
-  {
-   "src": "src/sage_0330.mp4",
-   "in": 2.2,
-   "dur": 23,
-   "cam": {
-    "s": [
-     1.1,
-     1.14
-    ]
-   },
-   "look": {
-    "stops": [
-     [
-      0,
-      "#010203"
-     ],
-     [
-      0.45,
-      "#141a28"
-     ],
-     [
-      0.8,
-      "#56607a"
-     ],
-     [
-      1,
-      "#aab4cc"
-     ]
-    ],
-    "mix": 1,
-    "gamma": 1.6
-   }
-  },
-  {
-   "src": "src/oficina.mp4",
-   "in": 1.0,
-   "dur": 21,
-   "cam": {
-    "s": [
-     1.2,
-     1.24
-    ]
-   },
-   "look": {
-    "stops": [
-     [
-      0,
-      "#010203"
-     ],
-     [
-      0.45,
-      "#141a28"
-     ],
-     [
-      0.8,
-      "#56607a"
-     ],
-     [
-      1,
-      "#aab4cc"
-     ]
-    ],
-    "mix": 1,
-    "gamma": 1.6
-   }
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.5,
+     "temp": -0.16,
+     "sat": 0.5,
+     "contraste": 1.18,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3
+    }
+   ],
+   "look": "none"
   },
   {
    "src": "black",
@@ -514,334 +734,625 @@
    "look": "none"
   },
   {
-   "scene": "cc_cabeza",
-   "src": "src/persona_banquero.mp4",
-   "in": 0.9,
-   "s": 1.45,
-   "ox": 0.02,
-   "oy": 0.16,
-   "blur": 0.004,
-   "dur": 27,
-   "tono": [
-    [
-     0,
-     "#2a1c15"
+   "src": "src/el_cerca.mp4",
+   "in": 0.5,
+   "dur": 11,
+   "cam": {
+    "s": [
+     1.0,
+     1.0055
     ],
-    [
-     0.3,
-     "#7a5a48"
+    "x": [
+     -0.0,
+     -0.0028
     ],
-    [
-     0.6,
-     "#c9a58c"
-    ],
-    [
-     0.85,
-     "#ecd8c6"
-    ],
-    [
-     1,
-     "#fbf3ea"
+    "y": [
+     -0.0,
+     0.0004
     ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.55,
+     "temp": 0.02,
+     "sat": 0.92,
+     "contraste": 1.08,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#12303c",
+     "luces": "#ffc890",
+     "fuerza": 0.16,
+     "hombro": 0.66
+    }
    ],
-   "tono_fondo": [
-    [
-     0,
-     "#6e5236"
-    ],
-    [
-     0.35,
-     "#b89468"
-    ],
-    [
-     0.7,
-     "#e3c79a"
-    ],
-    [
-     1,
-     "#f4e6c8"
-    ]
-   ],
-   "fondo_gain": 1.25,
    "look": "none"
   },
   {
-   "src": "src/manos.mp4",
-   "in": 0.5,
+   "src": "src/apaga_luz.mp4",
+   "in": 0.42,
    "dur": 18,
    "cam": {
     "s": [
-     1.05,
-     1.08
-    ]
-   },
-   "look": {
-    "stops": [
-     [
-      0,
-      "#03060a"
-     ],
-     [
-      0.5,
-      "#27405a"
-     ],
-     [
-      1,
-      "#b4ccdc"
-     ]
-    ],
-    "mix": 1,
-    "gamma": 1.15
-   }
-  },
-  {
-   "src": "src/oficina.mp4",
-   "in": 3.0,
-   "dur": 31,
-   "cam": {
-    "s": [
-     1.35,
-     1.42
+     1.0,
+     1.0225
     ],
     "x": [
-     0.1,
-     0.1
-    ]
-   },
-   "look": {
-    "stops": [
-     [
-      0,
-      "#03060a"
-     ],
-     [
-      0.5,
-      "#27405a"
-     ],
-     [
-      1,
-      "#b4ccdc"
-     ]
+     -0.0,
+     0.0112
     ],
-    "mix": 1,
-    "gamma": 1.15
-   }
-  },
-  {
-   "src": "src/imprenta.mp4",
-   "in": 0.2,
-   "dur": 7,
-   "cam": {
-    "s": [
-     1.5,
-     1.52
+    "y": [
+     -0.0,
+     0.0
     ]
    },
-   "look": "none",
-   "fx": {
-    "mblur": 0.02
-   }
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.15,
+     "temp": 0.02,
+     "sat": 0.85,
+     "contraste": 1.12,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#12303c",
+     "luces": "#ffc890",
+     "fuerza": 0.16
+    }
+   ],
+   "look": "none"
   },
   {
-   "src": "src/imprenta.mp4",
-   "in": 0.5,
-   "dur": 28,
+   "src": "src/cama_cara.mp4",
+   "in": 0.1,
+   "dur": 15,
    "cam": {
     "s": [
-     1.25,
-     1.2
+     1.05,
+     1.0697
+    ],
+    "x": [
+     0.025,
+     0.0348
+    ],
+    "y": [
+     0.0,
+     0.0
     ]
    },
-   "look": "sepia",
-   "fx": {
-    "mblur": [
-     0.012,
-     0
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.42,
+     "temp": -0.1,
+     "sat": 0.42,
+     "contraste": 1.5,
+     "pivote": 0.32,
+     "negro": 0.05,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3,
+     "hombro": 0.46,
+     "cae": [
+      0.47,
+      0.5,
+      0.44,
+      0.88
+     ]
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "src": "src/estatica.mp4",
+   "in": 0.3,
+   "dur": 6,
+   "cam": {
+    "s": [
+     1.0,
+     1.0075
+    ],
+    "x": [
+     -0.0,
+     0.0
+    ],
+    "y": [
+     -0.0,
+     0.0
     ]
-   }
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.85,
+     "temp": -0.16,
+     "sat": 0.5,
+     "contraste": 1.18,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#0f2c44",
+     "luces": "#cfe0ee",
+     "fuerza": 0.3
+    }
+   ],
+   "look": "none"
   },
   {
    "scene": "tl_tv",
-   "dur": 119,
+   "dur": 118,
    "tv": [
-    0.415,
-    0.6,
-    0.187
+    0.262,
+    0.585,
+    0.235
    ],
    "pivote": [
-    0.446,
-    0.495
+    0.262,
+    0.56
    ],
    "cam_s": [
     1.0,
-    1.21
+    1.1
    ],
+   "halo": 0.42,
+   "brillo": 1.18,
+   "cadencia": 1,
+   "esquinas": 6.5,
+   "set": {
+    "img": "src/set_tele.png",
+    "pantalla": [
+     0.3985,
+     0.657,
+     0.5305,
+     0.859
+    ],
+    "luz": 1.18,
+    "reflejo": 0.14,
+    "apagada": 0.36,
+    "pared": "#07070a"
+   },
    "pantallas": [
     {
-     "src": "src/sage_0330.mp4",
+     "src": "src/estatica.mp4",
      "in": 0.2,
-     "at": 0,
-     "paleta": [
-      "#1d3b8f",
-      "#e2382d",
-      "#f2b632",
-      "#f4ead2"
-     ]
+     "at": 0
     },
     {
-     "src": "src/sage_radar.mp4",
-     "in": 1.0,
-     "at": 40,
-     "paleta": [
-      "#27306b",
-      "#d23f6a",
-      "#f0a53a",
-      "#bfe1ea"
-     ]
+     "src": "src/pelea.mp4",
+     "in": 0.7,
+     "at": 14,
+     "s": 1.35,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#07060c"
+       ],
+       [
+        0.5,
+        "#8a6a5a"
+       ],
+       [
+        1,
+        "#fff3e0"
+       ]
+      ],
+      "mix": 0.16,
+      "gamma": 0.85
+     }
     },
     {
-     "src": "src/sage_0150.mp4",
+     "src": "src/estatica.mp4",
      "in": 0.5,
-     "at": 50,
-     "paleta": [
-      "#12264f",
-      "#2c6fb7",
-      "#e2382d",
-      "#f7efe0"
-     ]
+     "at": 36
     },
     {
-     "src": "src/manos.mp4",
-     "in": 2.0,
-     "at": 64,
-     "paleta": [
-      "#1d3b8f",
-      "#e2382d",
-      "#f2b632",
-      "#f4ead2"
-     ]
+     "src": "src/fiesta.mp4",
+     "in": 0.4,
+     "at": 38,
+     "s": 1.12,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#07060c"
+       ],
+       [
+        0.5,
+        "#8a6a5a"
+       ],
+       [
+        1,
+        "#fff3e0"
+       ]
+      ],
+      "mix": 0.16,
+      "gamma": 0.85
+     }
     },
     {
-     "color": "#ff7a1a",
-     "at": 105,
-     "texto": "IA",
-     "texto_size": 0.52,
-     "fuente": "Montserrat"
+     "src": "src/estatica.mp4",
+     "in": 0.9,
+     "at": 56
+    },
+    {
+     "src": "src/correo.mp4",
+     "in": 0.4,
+     "at": 58,
+     "s": 1.1,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#07060c"
+       ],
+       [
+        0.5,
+        "#8a6a5a"
+       ],
+       [
+        1,
+        "#fff3e0"
+       ]
+      ],
+      "mix": 0.16,
+      "gamma": 0.85
+     }
+    },
+    {
+     "src": "src/estatica.mp4",
+     "in": 0.3,
+     "at": 80
+    },
+    {
+     "src": "src/gas.mp4",
+     "in": 0.8,
+     "at": 82,
+     "crop": [
+      0.34,
+      0.52,
+      0.82,
+      1
+     ],
+     "look": {
+      "stops": [
+       [
+        0,
+        "#07060c"
+       ],
+       [
+        0.5,
+        "#8a6a5a"
+       ],
+       [
+        1,
+        "#fff3e0"
+       ]
+      ],
+      "mix": 0.16,
+      "gamma": 0.85
+     }
+    },
+    {
+     "src": "src/estatica.mp4",
+     "in": 0.7,
+     "at": 100
+    },
+    {
+     "src": "src/banda.mp4",
+     "in": 0.5,
+     "at": 102,
+     "s": 1.1,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#07060c"
+       ],
+       [
+        0.5,
+        "#8a6a5a"
+       ],
+       [
+        1,
+        "#fff3e0"
+       ]
+      ],
+      "mix": 0.16,
+      "gamma": 0.85
+     }
     }
    ],
    "persona": {
-    "src": "src/persona_banquero.mp4",
-    "in": 2.0,
+    "src": "src/el_habla.mp4",
+    "in": 4.4,
+    "color": "natural",
+    "recorte": [
+     0.36,
+     0,
+     1,
+     1
+    ],
+    "recorte_pluma": 0.16,
+    "encoge": 2,
+    "pluma": 1.8,
+    "nitidez": 0,
+    "ganancia": 1.5,
+    "luz_tele": 0.55,
     "box": [
-     0.76,
-     0.9,
-     1.7
-    ],
-    "tono": [
-     [
-      0,
-      "#0b0c0e"
-     ],
-     [
-      0.25,
-      "#3a3b40"
-     ],
-     [
-      0.55,
-      "#9a9aa0"
-     ],
-     [
-      0.85,
-      "#dcdde2"
-     ],
-     [
-      1,
-      "#f7f8fa"
-     ]
-    ],
-    "ganancia": 1.18
+     0.7,
+     0.5,
+     1.0
+    ]
    },
-   "pared": "#272934",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.0,
+     "temp": 0.02,
+     "sat": 0.92,
+     "contraste": 1.08,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#12303c",
+     "luces": "#ffc890",
+     "fuerza": 0.16,
+     "hombro": 0.72
+    }
+   ],
    "look": "none"
   },
   {
-   "scene": "cc_cabeza",
-   "src": "src/persona_banquero.mp4",
-   "in": 0.2,
-   "s": 2.0,
-   "ox": 0.03,
-   "oy": 0.3,
-   "blur": 0.004,
-   "dur": 76,
-   "tono": [
-    [
-     0,
-     "#2a1c15"
+   "src": "src/el_cerca.mp4",
+   "in": 5.25,
+   "dur": 20,
+   "cam": {
+    "s": [
+     1.14,
+     1.1514
     ],
-    [
-     0.3,
-     "#7a5a48"
+    "x": [
+     0.0114,
+     0.0115
     ],
-    [
-     0.6,
-     "#c9a58c"
-    ],
-    [
-     0.85,
-     "#ecd8c6"
-    ],
-    [
-     1,
-     "#fbf3ea"
+    "y": [
+     0.0412,
+     0.0421
     ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.55,
+     "temp": 0.02,
+     "sat": 0.92,
+     "contraste": 1.08,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#12303c",
+     "luces": "#ffc890",
+     "fuerza": 0.16,
+     "hombro": 0.66
+    }
    ],
-   "tono_fondo": [
-    [
-     0,
-     "#6e5236"
-    ],
-    [
-     0.35,
-     "#b89468"
-    ],
-    [
-     0.7,
-     "#e3c79a"
-    ],
-    [
-     1,
-     "#f4e6c8"
-    ]
-   ],
-   "fondo_gain": 1.25,
    "look": "none"
+  },
+  {
+   "src": "src/escribe.mp4",
+   "in": 0.02,
+   "dur": 17,
+   "cam": {
+    "s": [
+     1.2,
+     1.2255
+    ],
+    "x": [
+     -0.1,
+     -0.1128
+    ],
+    "y": [
+     0.01,
+     0.0113
+    ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.92,
+     "temp": 0.12,
+     "sat": 0.8,
+     "contraste": 1.2,
+     "pivote": 0.32,
+     "negro": 0.03,
+     "sombras": "#12303c",
+     "luces": "#ffc890",
+     "fuerza": 0.16,
+     "cae": [
+      0.55,
+      0.55,
+      0.5,
+      0.8
+     ]
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "src": "src/el_cerca.mp4",
+   "in": 6.5,
+   "dur": 44,
+   "cam": {
+    "s": [
+     1.14,
+     1.1651
+    ],
+    "x": [
+     0.0114,
+     0.0117
+    ],
+    "y": [
+     0.0412,
+     0.0432
+    ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.55,
+     "temp": 0.02,
+     "sat": 0.92,
+     "contraste": 1.08,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#12303c",
+     "luces": "#ffc890",
+     "fuerza": 0.16,
+     "hombro": 0.66
+    }
+   ],
+   "look": "none"
+  },
+  {
+   "scene": "tl_tv",
+   "dur": 40,
+   "tv": [
+    0.262,
+    0.585,
+    0.235
+   ],
+   "pivote": [
+    0.262,
+    0.56
+   ],
+   "cam_s": [
+    1.1,
+    1.115
+   ],
+   "halo": 0.42,
+   "brillo": 1.18,
+   "cadencia": 1,
+   "esquinas": 6.5,
+   "set": {
+    "img": "src/set_tele.png",
+    "pantalla": [
+     0.3985,
+     0.657,
+     0.5305,
+     0.859
+    ],
+    "luz": 1.18,
+    "reflejo": 0.14,
+    "apagada": 0.36,
+    "pared": "#07070a"
+   },
+   "pantallas": [
+    {
+     "src": "src/banda.mp4",
+     "in": 1.2,
+     "at": 0,
+     "s": 1.1,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#07060c"
+       ],
+       [
+        0.5,
+        "#8a6a5a"
+       ],
+       [
+        1,
+        "#fff3e0"
+       ]
+      ],
+      "mix": 0.16,
+      "gamma": 0.85
+     }
+    },
+    {
+     "apaga": true,
+     "at": 14
+    }
+   ],
+   "persona": {
+    "src": "src/el_habla.mp4",
+    "in": 10.2,
+    "color": "natural",
+    "recorte": [
+     0.36,
+     0,
+     1,
+     1
+    ],
+    "recorte_pluma": 0.16,
+    "encoge": 2,
+    "pluma": 1.8,
+    "nitidez": 0,
+    "ganancia": 1.5,
+    "luz_tele": 0.55,
+    "box": [
+     0.7,
+     0.5,
+     1.0
+    ]
+   },
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.0,
+     "temp": 0.02,
+     "sat": 0.92,
+     "contraste": 1.08,
+     "pivote": 0.32,
+     "negro": 0.012,
+     "sombras": "#12303c",
+     "luces": "#ffc890",
+     "fuerza": 0.16,
+     "hombro": 0.72
+    }
+   ],
+   "look": "none",
+   "tout": {
+    "type": "fadeout",
+    "frames": 12,
+    "to": 1.0
+   }
   }
  ],
  "gfx": [
   {
    "type": "tl_lateral",
    "start": 0,
-   "dur": 29,
+   "dur": 35,
    "items": [
     {
+     "t": "¿Sabes",
      "at": 0,
-     "until": 5,
-     "t": "¿Sabes"
+     "until": 7
     },
     {
-     "at": 5,
-     "until": 9,
-     "t": "por qué"
+     "t": "por qué",
+     "at": 7,
+     "until": 14
     },
     {
-     "at": 9,
-     "until": 17,
-     "marca": "la IA"
+     "t": "no te",
+     "at": 14,
+     "until": 20
     },
     {
-     "at": 17,
-     "until": 28,
-     "t": "da miedo?",
+     "t": "duermes?",
+     "at": 20,
+     "until": 34,
      "cola": [
       1,
       "#ffffff",
@@ -849,57 +1360,54 @@
      ]
     }
    ],
-   "x": 0.262,
-   "y": 0.375,
-   "size": 0.135,
+   "alpha": 0.62,
+   "x": 0.566,
+   "y": 0.255,
+   "size": 0.11008,
    "fuente": "Montserrat",
    "tracking": -0.03,
    "peso": 700
   },
   {
    "type": "tl_bloque",
-   "start": 86,
-   "dur": 38,
-   "x": 0.477,
-   "until": 37,
+   "start": 85,
+   "dur": 37,
+   "x": 0.215,
+   "until": 36,
    "cola": [
     1,
     0.5
    ],
    "lineas": [
     {
-     "size": 0.16,
-     "y": 0.315,
+     "size": 0.117648,
+     "y": 0.42,
      "palabras": [
       [
-       "Es solo",
+       "Tu día",
        0
       ]
      ],
-     "until": 8
+     "until": 11
     },
     {
-     "size": 0.16,
-     "y": 0.335,
+     "size": 0.0702,
+     "y": 0.345,
+     "peso": 600,
      "palabras": [
       [
-       "hábito",
-       8
+       "sigue",
+       11
       ]
      ]
     },
     {
-     "size": 0.072,
-     "y": 0.2,
-     "peso": 600,
+     "size": 0.13072,
+     "y": 0.44,
      "palabras": [
       [
-       "un",
-       13
-      ],
-      [
-       "nuevo",
-       21
+       "abierto",
+       17
       ]
      ]
     }
@@ -909,316 +1417,265 @@
   },
   {
    "type": "tl_lateral",
-   "start": 187,
-   "dur": 18,
+   "start": 161,
+   "dur": 20,
    "items": [
     {
+     "t": "Lo pendiente",
      "at": 0,
-     "until": 18,
-     "t": "la práctica"
+     "until": 20
     }
    ],
-   "x": 0.283,
-   "y": 0.315,
-   "size": 0.15,
+   "alpha": 0.62,
+   "x": 0.215,
+   "y": 0.4,
+   "size": 0.10664,
    "fuente": "Montserrat",
    "tracking": -0.03,
    "peso": 700
   },
   {
    "type": "tl_lateral",
-   "start": 205,
-   "dur": 20,
+   "start": 181,
+   "dur": 21,
    "items": [
     {
+     "t": "no se calla.",
      "at": 0,
-     "until": 19,
-     "t": "importa.",
+     "until": 20,
      "cola": [
       1,
       "#acc7db",
-      0.22
+      0.25
      ]
     }
    ],
-   "x": 0.283,
-   "y": 0.33,
-   "size": 0.165,
+   "alpha": 0.62,
+   "x": 0.655,
+   "y": 0.275,
+   "size": 0.11610000000000001,
    "fuente": "Montserrat",
    "tracking": -0.03,
    "peso": 700
   },
   {
    "type": "cc_texto",
-   "start": 291,
-   "dur": 110,
+   "start": 251,
+   "dur": 49,
    "items": [
     {
-     "t": "Nadie nace",
+     "t": "Apagas la luz",
      "at": 0,
-     "until": 19,
+     "until": 28,
      "x": 0.5,
-     "y": 0.5,
-     "size": 0.043,
+     "y": 0.8,
+     "size": 0.054,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     },
     {
-     "t": "sabiendo",
-     "at": 19,
-     "until": 26,
+     "t": "y tu cabeza",
+     "at": 28,
+     "until": 43,
      "x": 0.5,
-     "y": 0.5,
-     "size": 0.043,
+     "y": 0.8,
+     "size": 0.054,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     },
     {
-     "t": "usar IA.",
-     "at": 26,
-     "until": 48,
+     "t": "prende la tele.",
+     "at": 43,
+     "until": 49,
      "x": 0.5,
-     "y": 0.5,
-     "size": 0.043,
+     "y": 0.8,
+     "size": 0.054,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
-    },
-    {
-     "t": "Se aprende",
-     "at": 48,
-     "until": 60,
-     "x": 0.5,
-     "y": 0.5,
-     "size": 0.043,
-     "kind": "montserrat",
-     "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
-    },
-    {
-     "t": "probando.",
-     "at": 60,
-     "until": 75,
-     "x": 0.5,
-     "y": 0.5,
-     "size": 0.043,
-     "kind": "montserrat",
-     "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
-    },
-    {
-     "t": "Un prompt malo",
-     "at": 75,
-     "until": 95,
-     "x": 0.5,
-     "y": 0.5,
-     "size": 0.043,
-     "kind": "montserrat",
-     "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
-    },
-    {
-     "t": "también enseña.",
-     "at": 95,
-     "until": 110,
-     "x": 0.5,
-     "y": 0.5,
-     "size": 0.043,
-     "kind": "montserrat",
-     "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     }
    ]
   },
   {
    "type": "cc_texto",
-   "start": 401,
-   "dur": 119,
+   "start": 300,
+   "dur": 118,
    "items": [
     {
-     "t": "En los 50,",
+     "t": "prende la tele.",
      "at": 0,
-     "until": 18,
-     "x": 0.411,
-     "y": 0.371,
-     "size": 0.054,
+     "until": 14,
+     "x": 0.262,
+     "y": 0.3,
+     "size": 0.06,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     },
     {
-     "t": "la IA era",
-     "at": 18,
-     "until": 25,
-     "x": 0.411,
-     "y": 0.371,
-     "size": 0.054,
+     "t": "Lo que dijiste",
+     "at": 14,
+     "until": 38,
+     "x": 0.262,
+     "y": 0.3,
+     "size": 0.06,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     },
     {
-     "t": "ciencia",
-     "at": 25,
-     "until": 33,
-     "x": 0.411,
-     "y": 0.371,
-     "size": 0.054,
+     "t": "en 2016.",
+     "at": 38,
+     "until": 58,
+     "x": 0.262,
+     "y": 0.3,
+     "size": 0.06,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     },
     {
-     "t": "de laboratorio.",
-     "at": 33,
-     "until": 45,
-     "x": 0.411,
-     "y": 0.371,
-     "size": 0.054,
+     "t": "El correo",
+     "at": 58,
+     "until": 69,
+     "x": 0.262,
+     "y": 0.3,
+     "size": 0.06,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     },
     {
-     "t": "Hoy vive",
-     "at": 45,
-     "until": 59,
-     "x": 0.411,
-     "y": 0.371,
-     "size": 0.054,
-     "kind": "montserrat",
-     "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
-    },
-    {
-     "t": "en tu celular",
-     "at": 59,
-     "until": 70,
-     "x": 0.411,
-     "y": 0.371,
-     "size": 0.054,
-     "kind": "montserrat",
-     "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
-    },
-    {
-     "t": "y aprende",
-     "at": 70,
+     "t": "que no mandaste.",
+     "at": 69,
      "until": 82,
-     "x": 0.411,
-     "y": 0.371,
-     "size": 0.054,
+     "x": 0.262,
+     "y": 0.3,
+     "size": 0.06,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     },
     {
-     "t": "contigo,",
+     "t": "¿Cerraste el gas?",
      "at": 82,
-     "until": 105,
-     "x": 0.411,
-     "y": 0.371,
-     "size": 0.054,
+     "until": 102,
+     "x": 0.262,
+     "y": 0.3,
+     "size": 0.06,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     },
     {
-     "t": "cada día.",
-     "at": 105,
-     "until": 119,
-     "x": 0.411,
-     "y": 0.371,
-     "size": 0.054,
+     "t": "Esa canción.",
+     "at": 102,
+     "until": 118,
+     "x": 0.262,
+     "y": 0.3,
+     "size": 0.06,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     }
    ]
   },
   {
    "type": "cc_texto",
-   "start": 520,
-   "dur": 76,
+   "start": 418,
+   "dur": 81,
    "items": [
     {
-     "t": "Para que conste,",
+     "t": "Escríbelo",
      "at": 0,
-     "until": 18,
+     "until": 20,
      "x": 0.5,
-     "y": 0.52,
-     "size": 0.08,
+     "y": 0.8,
+     "size": 0.08096,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     },
     {
-     "t": "nadie es experto.",
-     "at": 18,
-     "until": 34,
+     "t": "en papel.",
+     "at": 20,
+     "until": 37,
      "x": 0.5,
-     "y": 0.52,
-     "size": 0.08,
+     "y": 0.8,
+     "size": 0.08096,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     },
     {
      "t": "Comenta",
-     "at": 34,
-     "until": 42,
+     "at": 37,
+     "until": 49,
      "x": 0.5,
-     "y": 0.52,
-     "size": 0.08,
+     "y": 0.8,
+     "size": 0.08096,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
     },
     {
-     "t": "«IA»",
-     "at": 42,
-     "until": 57,
+     "t": "DORMIR",
+     "at": 49,
+     "until": 63,
      "x": 0.5,
-     "y": 0.52,
-     "size": 0.08,
+     "y": 0.8,
+     "size": 0.08096,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45,
+     "shadow": 0.07,
+     "shadow_a": 0.55,
      "color": "#ff7a1a"
     },
     {
      "t": "y sígueme.",
-     "at": 57,
-     "until": 76,
+     "at": 63,
+     "until": 81,
      "x": 0.5,
-     "y": 0.52,
-     "size": 0.08,
+     "y": 0.8,
+     "size": 0.08096,
      "kind": "montserrat",
      "tracking": -0.05,
-     "shadow": 0.06,
-     "shadow_a": 0.45
+     "shadow": 0.07,
+     "shadow_a": 0.55
+    }
+   ]
+  },
+  {
+   "type": "cc_texto",
+   "start": 499,
+   "dur": 26,
+   "items": [
+    {
+     "t": "Y apágale.",
+     "at": 0,
+     "until": 26,
+     "x": 0.262,
+     "y": 0.3,
+     "size": 0.06,
+     "kind": "montserrat",
+     "tracking": -0.05,
+     "shadow": 0.07,
+     "shadow_a": 0.55
     }
    ]
   }

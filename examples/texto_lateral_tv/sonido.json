@@ -1,0 +1,50 @@
+{
+ "idea": "La cabeza es una tele que nadie apagó: la música va llena mientras el día sigue abierto, se corta con la luz y regresa por la bocina chica del televisor, donde cada canal trae su propio ruido. Al escribirlo vuelve a sonar entera; al apagar, nada.",
+ "dur": 22.458,
+ "musica": {
+  "titulo": "Trip Hop Vibes", "autor": "Alejandro Magaña (A. M.)", "url": "https://assets.mixkit.co/music/149/149.mp3",
+  "tramos": [
+   {"de": 0, "a": 10.375, "ini": 27.13, "vel": 1.0, "vol": -2, "que": "de noche, llena"},
+   {"de": 12.5, "a": 16.667, "vol": -6, "agudos": 260, "entra": 0.2, "que": "solo el bajo, detrás de la tele"},
+   {"de": 16.667, "a": 17.417, "vol": 1, "graves": 420, "agudos": 3200, "que": "«Esa canción»: sale de la tele"},
+   {"de": 17.417, "a": 20.792, "vol": -2, "que": "Escríbelo: entera otra vez"},
+   {"de": 20.792, "a": 21.375, "vol": 1, "graves": 420, "agudos": 3200, "sale": 0.01, "que": "otra vez la tele, hasta que la apaga"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.03, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": -1, "pico": 0.065, "antes": 0.03, "cola": 0.7, "que": "¿Sabes por qué…"},
+  {"s": 1.42, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -9, "pico": 0.72, "antes": 0.3, "cola": 0.35, "que": "entra la noche"},
+  {"s": 1.43, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 0, "pico": 0.17, "antes": 0.1, "cola": 0.9, "baja": 3, "que": "entra la noche"},
+  {"s": 1.96, "url": "https://assets.mixkit.co/active_storage/sfx/718/718.wav", "vol": -13, "pan": 0.55, "pico": 0.2, "antes": 0.08, "cola": 0.4, "agudos": 1800, "que": "un claxon, lejos"},
+  {"s": 2.24, "url": "https://assets.mixkit.co/active_storage/sfx/1898/1898.wav", "vol": -9, "pan": -0.3, "pico": 1.425, "antes": 0.12, "cola": 0.3, "que": "la sábana"},
+  {"s": 2.6, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -4, "pan": 0.15, "pico": 2.61, "antes": 0.02, "cola": 0.9, "que": "tic, tac"},
+  {"s": 3.55, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -2, "pico": 0.015, "antes": 0.015, "cola": 0.4, "que": "Tu día"},
+  {"s": 4.39, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": -1, "vel": 1.04, "pico": 0.065, "antes": 0.05, "cola": 0.5, "que": "sigue abierto"},
+  {"s": 5.05, "url": "https://assets.mixkit.co/active_storage/sfx/1635/1635.wav", "vol": -3, "pan": -0.35, "pico": 4.915, "antes": 0.2, "cola": 0.42, "sale": 0.08, "que": "pasa el metro"},
+  {"s": 5.39, "url": "https://assets.mixkit.co/active_storage/sfx/2538/2538.wav", "vol": -6, "pan": 0.35, "pico": 1.005, "antes": 0.02, "cola": 0.24, "sale": 0.04, "que": "teclado"},
+  {"s": 5.7, "url": "https://assets.mixkit.co/active_storage/sfx/1538/1538.wav", "vol": -5, "pan": 0.3, "pico": 1.22, "antes": 0.12, "cola": 0.3, "sale": 0.08, "que": "el tráfico"},
+  {"s": 5.98, "url": "https://assets.mixkit.co/active_storage/sfx/1264/1264.wav", "vol": -7, "pan": -0.3, "pico": 0.425, "antes": 0.03, "cola": 0.3, "sale": 0.06, "que": "llanta en el agua"},
+  {"s": 6.28, "url": "https://assets.mixkit.co/active_storage/sfx/1393/1393.wav", "vol": -8, "pan": 0.25, "pico": 2.88, "antes": 0.03, "cola": 0.42, "sale": 0.05, "que": "el celular en la cama"},
+  {"s": 6.72, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -1, "vel": 0.96, "pico": 0.015, "antes": 0.015, "cola": 0.4, "que": "Lo pendiente"},
+  {"s": 7.55, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": 0, "vel": 0.97, "pico": 0.065, "antes": 0.05, "cola": 0.55, "que": "no se calla"},
+  {"s": 8.44, "url": "https://assets.mixkit.co/active_storage/sfx/1898/1898.wav", "vol": -9, "pan": 0.3, "vel": 0.95, "pico": 1.425, "antes": 0.12, "cola": 0.3, "que": "se da la vuelta"},
+  {"s": 9.08, "url": "https://assets.mixkit.co/active_storage/sfx/1896/1896.wav", "vol": -6, "pan": -0.15, "pico": 0.055, "antes": 0.03, "cola": 0.3, "que": "abraza la almohada"},
+  {"s": 9.73, "url": "https://assets.mixkit.co/active_storage/sfx/1486/1486.wav", "vol": -6, "pan": 0.2, "pico": 0.61, "antes": 0.2, "cola": 0.6, "sale": 0.05, "que": "la ciudad despierta"},
+  {"s": 10.46, "url": "https://assets.mixkit.co/active_storage/sfx/1900/1900.wav", "vol": -12, "pan": 0.3, "pico": 20.0, "antes": 0.02, "cola": 1.76, "sale": 0.02, "que": "su cuarto: solo el reloj de pared"},
+  {"s": 11.25, "url": "https://assets.mixkit.co/active_storage/sfx/2582/2582.wav", "vol": 0, "pan": -0.35, "pico": 0.01, "antes": 0.01, "cola": 0.3, "que": "el apagador"},
+  {"s": 12.25, "url": "https://assets.mixkit.co/active_storage/sfx/2561/2561.wav", "vol": -3, "pan": -0.25, "pico": 0.29, "antes": 0.03, "cola": 0.62, "sale": 0.12, "que": "se prende la tele"},
+  {"s": 12.52, "url": "https://assets.mixkit.co/active_storage/sfx/2132/2132.wav", "vol": -11, "pan": -0.35, "pico": 0.02, "antes": 0.01, "cola": 4.85, "sale": 0.02, "que": "zumbido del tubo"},
+  {"s": 13.1, "url": "https://assets.mixkit.co/active_storage/sfx/981/981.wav", "vol": -7, "pan": -0.35, "pico": 30.0, "antes": 0.02, "cola": 0.88, "sale": 0.01, "graves": 420, "agudos": 3200, "que": "canal: lo que dijiste"},
+  {"s": 14.0, "url": "https://assets.mixkit.co/active_storage/sfx/2559/2559.wav", "vol": -9, "pan": -0.3, "pico": 0.505, "antes": 0.05, "cola": 0.09, "sale": 0.02, "que": "cambia de canal"},
+  {"s": 14.08, "url": "https://assets.mixkit.co/active_storage/sfx/360/360.wav", "vol": -6, "pan": -0.35, "pico": 19.0, "antes": 0.02, "cola": 0.74, "sale": 0.01, "graves": 420, "agudos": 3200, "que": "canal: 2016"},
+  {"s": 14.83, "url": "https://assets.mixkit.co/active_storage/sfx/2559/2559.wav", "vol": -9, "pan": -0.3, "vel": 1.04, "pico": 0.505, "antes": 0.05, "cola": 0.09, "sale": 0.02, "que": "cambia de canal"},
+  {"s": 14.92, "url": "https://assets.mixkit.co/active_storage/sfx/1372/1372.wav", "vol": -7, "pan": -0.35, "pico": 10.44, "antes": 0.02, "cola": 0.9, "sale": 0.01, "graves": 420, "agudos": 3200, "que": "canal: el correo"},
+  {"s": 15.83, "url": "https://assets.mixkit.co/active_storage/sfx/2559/2559.wav", "vol": -9, "pan": -0.3, "vel": 0.97, "pico": 0.505, "antes": 0.05, "cola": 0.09, "sale": 0.02, "que": "cambia de canal"},
+  {"s": 15.92, "url": "https://assets.mixkit.co/active_storage/sfx/1831/1831.wav", "vol": -4, "pan": -0.35, "pico": 1.355, "antes": 0.02, "cola": 0.72, "sale": 0.01, "graves": 420, "agudos": 3200, "que": "canal: el gas"},
+  {"s": 16.66, "url": "https://assets.mixkit.co/active_storage/sfx/2559/2559.wav", "vol": -9, "pan": -0.3, "vel": 1.02, "pico": 0.505, "antes": 0.05, "cola": 0.09, "sale": 0.02, "que": "cambia de canal"},
+  {"s": 17.43, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -1, "pico": 0.17, "antes": 0.12, "cola": 1.0, "baja": 2, "que": "Escríbelo"},
+  {"s": 18.3, "url": "https://assets.mixkit.co/active_storage/sfx/2368/2368.wav", "vol": -5, "pan": 0.2, "pico": 0.08, "antes": 0.06, "cola": 0.7, "sale": 0.08, "que": "la pluma"},
+  {"s": 21.38, "url": "https://assets.mixkit.co/active_storage/sfx/2942/2942.wav", "vol": 0, "pan": -0.3, "pico": 0.105, "antes": 0.05, "cola": 0.34, "sale": 0.12, "que": "se apaga la tele"}
+ ],
+ "calla": [[10.375, 10.417], [21.78, 22.458]]
+}

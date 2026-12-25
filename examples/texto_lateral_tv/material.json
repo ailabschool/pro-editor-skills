@@ -1,0 +1,28 @@
+{
+ "aviso": "Los clips son de Mixkit con «Stock Video Free License»: se pueden usar dentro de un video, también comercial, pero no se redistribuyen sueltos; por eso no vienen en el repo. Revisa la licencia en la ficha de cada clip (mixkit.co): los marcados «Restricted License» no sirven para una empresa ni para YouTube.",
+ "archivos": [
+  {"a": "src/estudio_tele.mp4", "url": "https://assets.mixkit.co/videos/44050/44050-2160.mp4", "ini": 0.4, "dur": 8.2, "tam": [2880, 1620]},
+  {"a": "src/el_habla.mp4", "url": "https://assets.mixkit.co/videos/44028/44028-1080.mp4", "ini": 0.6, "dur": 15.6},
+  {"a": "src/el_cerca.mp4", "url": "https://assets.mixkit.co/videos/44031/44031-1080.mp4", "ini": 0, "dur": 9.9},
+  {"a": "src/cama_cara.mp4", "url": "https://assets.mixkit.co/videos/31415/31415-1080.mp4", "ini": 0.0, "dur": 2.6},
+  {"a": "src/cama_vuelta.mp4", "url": "https://assets.mixkit.co/videos/31414/31414-1080.mp4", "ini": 6.2, "dur": 3.0},
+  {"a": "src/cama_cenital.mp4", "url": "https://assets.mixkit.co/videos/31411/31411-1080.mp4", "ini": 2.6, "dur": 2.0},
+  {"a": "src/cama_abraza.mp4", "url": "https://assets.mixkit.co/videos/31412/31412-1080.mp4", "ini": 8.0, "dur": 2.4},
+  {"a": "src/apaga_luz.mp4", "url": "https://assets.mixkit.co/videos/31416/31416-1080.mp4", "ini": 2.7, "dur": 2.2},
+  {"a": "src/ciudad_aire.mp4", "url": "https://assets.mixkit.co/videos/42343/42343-1080.mp4", "ini": 2.0, "dur": 2.4},
+  {"a": "src/reloj.mp4", "url": "https://assets.mixkit.co/videos/28886/28886-1080.mp4", "ini": 1.0, "dur": 2.4},
+  {"a": "src/ciudad.mp4", "url": "https://assets.mixkit.co/videos/41160/41160-1080.mp4", "ini": 9.6, "dur": 2.4},
+  {"a": "src/coche.mp4", "url": "https://assets.mixkit.co/videos/42039/42039-1080.mp4", "ini": 3.4, "dur": 2.6},
+  {"a": "src/tren.mp4", "url": "https://assets.mixkit.co/videos/1622/1622-1080.mp4", "ini": 3.2, "dur": 2.0},
+  {"a": "src/celular_noche.mp4", "url": "https://assets.mixkit.co/videos/31413/31413-1080.mp4", "ini": 5.0, "dur": 2.4},
+  {"a": "src/lluvia.mp4", "url": "https://assets.mixkit.co/videos/4331/4331-1080.mp4", "ini": 5.4, "dur": 2.0},
+  {"a": "src/correo.mp4", "url": "https://assets.mixkit.co/videos/1781/1781-1080.mp4", "ini": 1.0, "dur": 2.2},
+  {"a": "src/pelea.mp4", "url": "https://assets.mixkit.co/videos/4501/4501-1080.mp4", "ini": 8.2, "dur": 2.4},
+  {"a": "src/fiesta.mp4", "url": "https://assets.mixkit.co/videos/4640/4640-1080.mp4", "ini": 1.0, "dur": 2.6},
+  {"a": "src/gas.mp4", "url": "https://assets.mixkit.co/videos/43063/43063-1080.mp4", "ini": 3.0, "dur": 2.0},
+  {"a": "src/banda.mp4", "url": "https://assets.mixkit.co/videos/3272/3272-1080.mp4", "ini": 1.4, "dur": 2.2},
+  {"a": "src/estatica.mp4", "url": "https://assets.mixkit.co/videos/4307/4307-1080.mp4", "ini": 6.6, "dur": 1.6},
+  {"a": "src/escribe.mp4", "url": "https://assets.mixkit.co/videos/50113/50113-1080.mp4", "ini": 0.0, "dur": 1.6},
+  {"a": "src/set_tele.png", "script": "hacer_set.py"}
+ ]
+}
