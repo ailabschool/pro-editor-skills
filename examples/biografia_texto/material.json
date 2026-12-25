@@ -1,47 +1,4 @@
 {
- "aviso": "«Computer Calculator for Math and Science» (Prelinger) no trae marca explícita de dominio público en su ficha: úsalo para probar; antes de publicar cámbialo por material tuyo o con licencia clara. «The Grand Design» (Prelinger) no trae marca explícita de dominio público en su ficha: úsalo para probar; antes de publicar cámbialo por un clip tuyo o con licencia clara.",
- "archivos": [
-  {
-   "a": "src/alumna_clase.mp4",
-   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
-   "ini": "14:26",
-   "dur": 6
-  },
-  {
-   "a": "src/maestro_calculadora.mp4",
-   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
-   "ini": "11:28",
-   "dur": 5
-  },
-  {
-   "a": "src/calculadora.mp4",
-   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
-   "ini": "06:58",
-   "dur": 4
-  },
-  {
-   "a": "src/mano_escribe.mp4",
-   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
-   "ini": "00:58",
-   "dur": 4
-  },
-  {
-   "a": "src/teclas.mp4",
-   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
-   "ini": "05:26",
-   "dur": 3
-  },
-  {
-   "a": "src/pizarron.mp4",
-   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
-   "ini": "15:58",
-   "dur": 4
-  },
-  {
-   "a": "src/entrevista_conferencista.mp4",
-   "item": "200768_The_Grand_Design_R2",
-   "ini": "04:04",
-   "dur": 18
-  }
- ]
+ "aviso": "El material de este ejemplo ya viene completo en src/; no hay nada que bajar. Créditos en CREDITS.md.",
+ "archivos": []
 }
