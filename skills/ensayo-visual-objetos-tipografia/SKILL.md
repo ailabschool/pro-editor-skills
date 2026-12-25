@@ -9,15 +9,16 @@ Estilo del reel de referencia DUpVZZSDI-L (39.2 s, 1348×1080, 12 fps): un ensay
 (celular, rollo, cámara instantánea) sobre fondo liso, y la frase se escribe **palabra por palabra** con una grotesca muy apretada.
 Alterna tramos claros (gris `#f0f0f0`) y negros (`#101010`). Solo lo visual; la voz y la música van aparte.
 
-Todo se dibuja por código con `scripts/kit/fx/vo_objetos_tipo.py` sobre el motor `scripts/kit/proedit.py` (EDL JSON → MP4).
-No hay material externo: nada que licenciar. Mediciones completas en `references/analisis.md` y fichas en `references/escenas.md`.
+Los objetos se dibujan por código con `scripts/kit/fx/vo_objetos_tipo.py`; **las fotos son de verdad**: en las instantáneas, en el
+visor del celular, en los negativos del rollo y en la estela. El ejemplo, **«La foto que falta»** (20.1 s), cuenta que quien toma las fotos
+nunca sale en ellas. Mediciones completas en `references/analisis.md` y fichas en `references/escenas.md`.
 
 ## Antes de usarla: para que te salga igual
 
 Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
+2. **Material del ejemplo**: son 7 fotos fijas sacadas de clips de Mixkit que no se pueden repartir sueltas; tráelas una vez con `python3 scripts/kit/material.py scripts/examples/objetos_tipo` (necesita internet), o pon las tuyas con esos nombres.
 3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/objetos_tipo`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
 4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
@@ -52,26 +53,32 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 
 | Técnica | Escena (`"scene"`) | Claves principales |
 |---|---|---|
-| Objeto que gira + texto gris enorme **detrás** + anillo de luz + empuje al botón | `vo_celular` | `textos[].capa: "detras"`, `tap`, `push`, `acento` |
+| Objeto que gira + texto gris enorme **detrás** + anillo de luz + empuje al botón | `vo_celular` | `foto` (lo que ve el visor), `textos[].capa: "detras"`, `tap`, `push`, `acento` |
 | Luz de color que barre desde un punto (estrobo por cuadro) | `vo_luz` | `luces` (recetas), `paleta` |
 | Contador con resplandor, símbolo que cicla, pelota | `vo_contador` | `simbolos`, `cifra`, `pelota` |
 | Titular negro enorme + objeto chico / texto con cursiva / cierre / asterisco | `vo_titular` | `bg`, `obj`, `textos`, `dim`, `piso` |
-| Rollo que cae, texto a máquina con bloques, «+$0.25», **pausa gigante** | `vo_rollo` | `maquina`, `mas`, `pausa`, `desliza` |
-| Fotos impresas que caen en la mesa + plano inclinado | `vo_mesa` | `fotos`, `pie`, `corte` |
+| Rollo que cae, texto a máquina con bloques, «+$0.25», **pausa gigante** | `vo_rollo` | `fotos` (fotogramas en negativo), `maquina`, `mas`, `pausa`, `desliza` |
+| Fotos impresas que caen en la mesa + plano inclinado | `vo_mesa` | `fotos` [{`f`, `x`, `y`, `rz`, `foto`, `tono`}], `pie`, `corte` |
 | Cámara instantánea: giro, impresión, flash, desenfoque + texto con brillo | `vo_camara` | `flash`, `blur`, `textos` |
-| Pila de fotos que se duplica en diagonal + texto mono | `vo_estela` | `ev`, `dx`, `dy`, `base`, `retira` |
+| Pila de fotos que se duplica en diagonal + texto mono | `vo_estela` | `fotos` (en ciclo), `ev`, `dx`, `dy`, `base`, `retira` |
 | Brazo en nube de puntos + celular que estalla en fuego | `vo_brazo` | `chispa`, `textos`, `dim` |
 | Cortina vertical a negro | `"tin": {"type": "vo_cortina", "frames": 2}` | |
 | Acabado | `"post": [{"type": "vo_acabado"}]` | `soft`, `franja`, `grain` |
 | Bloque de texto sobre cualquier plano del motor | gfx `vo_bloque` | las mismas claves que `textos[]` |
 
+### Fotos
+`foto` = ruta o `{"src", "x", "y", "zoom"}` (centro del recorte, 0–1). `tono`: `"papel"` (color de instantánea, tibio y con negros
+levantados), `"bn"`, `"tinta"` (alto contraste, para la estela). En `vo_titular`, `"obj": {"tipo": "foto", "foto": …, "h": 0.34}` pone una
+instantánea en lugar de un objeto. Mezcla color y blanco y negro (2 de cada 6) y repite personajes entre escenas: es lo que hace que
+parezca el cajón de alguien y no un catálogo.
+
 ### Bloque de texto (`textos[]`)
 
 ```json
-{"text": "La estética\nimporta, *obvio.*", "size": 0.075, "x": 0.5, "y": 0.42, "anchor": "c",
+{"text": "Siempre estaba\n*de* *este* *lado.*", "size": 0.075, "x": 0.5, "y": 0.42, "anchor": "c",
  "font": "intertight:500", "ifont": "intertight-italic:700", "tracking": -0.06, "leading": 0.95, "color": "#ffffff",
- "ev": [28, 30, 32, 34], "out": [44, 45, 46, 99], "ital_at": 37, "enter": "caer",
- "glow": {"r": 0.03, "a": 0.9, "decay": 8, "start": 28, "min": 0.4}}
+ "ev": [18, 20, 22, 23, 24], "out": [32, 32, 33, 33, 33], "ital_at": 27, "enter": "caer",
+ "glow": {"r": 0.03, "a": 0.9, "decay": 8, "start": 18, "min": 0.4}}
 ```
 `*palabra*` va en cursiva (`ifont`) desde el cuadro `ital_at`. `ev` = cuadro de entrada de cada palabra; `out` = cuadro de salida.
 `anchor` l/c/r; `y` es el tope del bloque. `fade: [inicio, dur, hasta]` atenúa. `aster: true` pone el asterisco. `capa: "detras"` lo manda atrás del objeto.
@@ -79,8 +86,8 @@ Fuentes: `intertight:PESO`, `intertight-italic:PESO`, `vt323`, `montserrat:Extra
 
 ## Receta
 
-1. Parte el guion en ideas de 1.5–5 s. A cada idea asígnale **un objeto y una técnica** de la tabla; alterna claro / negro.
-2. Copia `scripts/examples/objetos_tipo/build_edl.py`, cambia los textos (`REF`) y los `ev` (cuadro de cada palabra según la voz: cuadro = segundo × 12).
+1. Parte el guion en ideas de 1–3.5 s (20 s en total: el doble se siente quieto). A cada idea asígnale **un objeto y una técnica** de la tabla; alterna claro / negro.
+2. Copia `scripts/examples/objetos_tipo/build_edl.py`, cambia los textos y las fotos y los `ev` (cuadro de cada palabra según la voz: cuadro = segundo × 12).
 3. `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 4` y revisa la hoja.
 4. Stills de los momentos clave: `--still N out.png`. Render: `python3 ../../kit/proedit.py edl.json salida.mp4`.
 5. Un plano nuevo con otro objeto: añade una función de dibujo (como `foco`, `camara`, `celular`) y llámala desde `vo_titular`.
@@ -88,6 +95,8 @@ Fuentes: `intertight:PESO`, `intertight-italic:PESO`, `vt323`, `montserrat:Extra
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/ensayo-visual-objetos-tipografia.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
 Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
@@ -104,11 +113,9 @@ El original es 1348×1080 (5:4). Las mismas escenas sirven a 1920×1080 y 1080×
   fondos, cuña de luz, retícula, mesa, tira de película (llega al borde de arriba) y brazo (sale del borde de arriba)
   llenan el cuadro entero. El rollo cae desde fuera del cuadro.
 - Para aprovechar el alto, cada plano acepta `"u"` (escala de la unidad: objeto y texto crecen juntos) y `"centro"`
-  (0–1, centro del cuadro virtual). Valores del ejemplo 9:16: celular 1.3 · luz 1.45 · contador 1.5 · rollo 1.3 con
-  `desliza` hasta x = 0.72 · mesa `lado` 0.5 · cámara sobre negro 1.35 · cámara clara 1.1 con la cámara en x = 0.55 ·
-  texto chico centrado 1.7 · asterisco 1.6 con x = 0.16 · estela 1.2 · brazo 1.25 · cierre 1.6 partido en 4 líneas.
-- Con Montserrat (más ancha) baja `u` del primer plano a 1.08 y el de la cámara clara a 1.0. Regla: ningún renglón pasa
-  de 0.9 del ancho; si pasa, baja `u` o parte la línea (mismas palabras, mismos `ev`).
+  (0–1, centro del cuadro virtual). Valores del ejemplo 9:16: celular 1.12 · luz 1.45 · contador 1.5 · titular 1.12 ·
+  rollo 1.3 con `desliza` hasta x = 0.72 · cámara 1.35 · mesa `lado` 0.56 · estela 1.25 · cierre 1.6. `"foto": "vacia"` pone el papel sin revelar; `"revela": [2, 9]` en `obj` la hace aparecer; `"pausa_limpia": true` apaga el texto durante la pausa.
+- Regla: ningún renglón pasa de 0.9 del ancho; si pasa, baja `u` o parte la línea (mismas palabras, mismos `ev`).
 
 ## QA
 
@@ -118,16 +125,14 @@ El original es 1348×1080 (5:4). Las mismas escenas sirven a 1920×1080 y 1080×
 - ¿El texto detrás queda de verdad tapado por el objeto? ¿Ninguna palabra sale del cuadro (`x` + ancho < 0.96)?
 - ¿Hay al menos 1 s quieto tras la última palabra de cada frase? ¿La pausa aparece una sola vez?
 - ¿Negro = `#101010` (no `#000`) y claro ≤ `#f1f1f1`?
-- Nada de marcas, capturas de tiendas, memes ni personas: todo objeto es genérico y dibujado.
+- Nada de marcas, capturas de tiendas ni memes. Sin foto real, las escenas dibujan manchas grises: son un hueco por llenar, no un acabado.
+- ¿La pausa no cae encima del texto? En vertical, el texto del rollo va debajo del cartucho.
 
 ## Versión AI Lab School
 
-`build_edl.py` genera también `edl_ailab.json`:
-- **Montserrat ExtraBold** apretada (tracking −0.07) para titulares, SemiBold para lectura, y **Instrument Serif Italic** para la palabra en cursiva.
-- Naranja **`#ff7a1a`** en luces (`paleta`), anillo, contador, pelota, «+…», rollo y botón; negro `#101010` y blanco. Sin amarillo ni verde.
-- Título en pantalla solo en el gancho (el texto gris detrás del celular). Sin zooms repetidos: el empuje al botón se usa una vez.
-- Cierre con CTA: «Comenta *PALABRA* y te mando la guía. / Síguenos: *AI Lab School.*» en el plano final (`t13`).
-- En vertical (1080×1350 o 1080×1920) baja los tamaños ×0.8 y deja el objeto en el tercio inferior.
+`build_edl.py` genera también `edl_ailab.json`: la misma pieza, con la misma letra, y dos cambios.
+- Anillo del celular en naranja apagado **`#e07a2a`**.
+- Cierre: «Comenta *FOTOS* / y te mando la guía.»
 
 ## Render final con negro exacto
 

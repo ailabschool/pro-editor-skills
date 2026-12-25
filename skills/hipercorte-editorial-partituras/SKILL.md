@@ -13,6 +13,22 @@ Sirve para dos cosas distintas:
 
 **Antes de elegir, míralas moverse:** [`docs/PARTITURAS.md`](https://github.com/ailabschool/pro-editor-skills/blob/main/docs/PARTITURAS.md) trae las 30 réplicas animadas, de principio a fin y en los dos formatos.
 
+## La muestra: «Mide dos veces»
+
+`examples/hipercorte_editorial/` toca completa la partitura 29 (29 s, 28 planos) con tomas filmadas de un taller de carpintería y tema propio. Empieza lento a propósito (una toma de 5.2 s), luego corta cada 13 a 15 cuadros, se calla en el taller vacío («Mide», «Marca», «Otra vez», cada vez más grande) y remata con tres palabras en un segundo.
+
+```bash
+python3 kit/material.py examples/hipercorte_editorial     # baja y corta las tomas (Mixkit: no se pueden repartir sueltas)
+python3 examples/hipercorte_editorial/build_edl.py        # edl.json (16:9) y edl_916.json
+```
+
+Tres claves de su `partitura.json` que puedes usar en la tuya con ese `build_edl.py`:
+- `reparto`: qué clip va en cada plano (`clip`, `in`, `foco`), decidido a mano. Repartir por etiquetas sirve para probar; para publicar, elige tú.
+- `look`: un solo color para todas las tomas, para que rodajes distintos parezcan el mismo día.
+- `base`: sombra suave en la parte baja, para que el subtítulo se lea sin sombra propia.
+
+De las 30 réplicas, mira primero la **5** (hipercorte con documentos), la **8** (explicar con método) y la **13** (vertical de papel y recortes). Las demás son estudios de ritmo hechos con archivo de dominio público: varias comparten clips y enseñan la edición, no el acabado.
+
 ## Primero, oye una completa
 
 En el repo viene todo lo necesario (182 clips y fotos de dominio público, voz de muestra y partitura). Un comando la rehace con sonido:
@@ -88,6 +104,8 @@ En un EDL propio: `{"scene":"mm_odometro","dur":36,"gi":0,"gn":36,"j":0,"jn":1,"
 ## Formatos: 16:9, 9:16 y 4:3
 
 ![Los mismos momentos en horizontal y vertical](formatos.jpg)
+
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/hipercorte-editorial-partituras.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
 Las dos versiones salen de la misma partitura con `--formato`; la vertical se **recompone** (los paneles se apilan, el texto lateral baja, el encuadre busca el `foco`), no se recorta. En vertical revisa la hoja: texto entre 7–93 % del ancho y 13–76 % del alto.
 

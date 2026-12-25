@@ -14,17 +14,17 @@ Si eres un agente, sigue estos pasos en orden y no entregues sin haber revisado 
 3. **Copia la skill completa** (`scripts/`, `plantillas/`, `assets/`, `referencias/`): los scripts se buscan entre sí con rutas relativas.
 4. **Empieza por la plantilla de ejemplo sin tocarla** y saca una previa o unos cuadros sueltos (los comandos están más abajo). Compáralos con `formatos.jpg`: así sabes que tu instalación produce lo mismo antes de meter tu contenido.
 5. **Con tu contenido** cambia textos, clips y música en el JSON; no cambies tamaños, tiempos de la rejilla ni colores del look salvo que la skill lo indique: son las medidas del formato.
-6. **El material lo pones tú**: esta skill no trae videos ni fotos de terceros. Lo que no encuentre lo marca en la salida (no lo inventa); revisa esos avisos antes del render final.
-
-## Ejemplos visuales
-
-<p><img src="ejemplos/prueba.webp" width="200" alt="prueba"> <img src="ejemplos/prueba_split.webp" width="200" alt="prueba_split"></p>
-Renders de prueba hechos con esta skill (material propio, generado o de dominio público). Cuadrícula de control: [`cuadricula.jpg`](ejemplos/cuadricula.jpg).
-
+6. **El material del ejemplo se baja con un comando**: `python3 scripts/material.py plantillas`. Son 16 tomas de Mixkit; su licencia deja usarlas dentro de un video, también comercial, pero no repartirlas sueltas, por eso no vienen aquí. El script las corta igual que el original y comprueba tamaño, duración e imagen (`--ver` solo revisa). Si falta una, `planificar.py` se detiene y dice cómo traerla.
 
 Formato de la familia F8: piezas de 10–60 s donde **el ritmo es el mensaje**. Planos muy cortos cortados a golpes de sonido, imagen oscura con un solo color de acento, efectos de golpe (destello, negativo, silueta blanca, barrido), poco texto y un remate con silencio + tagline. Sirve para marcas deportivas, gimnasios, estudios, eventos, atletas o clubes, con material propio, de archivo o generado.
 
 Referencias analizadas: `references/motivacionales/F8-comercial-ritmo/` (12 videos con `edl.json`, `techniques.json`, `diagnostico.md`). Resumen con números en `referencias/analisis-F8.md`. Aquí se citan como F8-01…F8-12.
+
+## Ejemplos visuales
+
+<p><img src="ejemplos/prueba.webp" width="200" alt="prueba"> <img src="ejemplos/prueba_split.webp" width="200" alt="mitades con relevo"></p>
+
+El ejemplo de la skill, tal como sale. Cuadrícula de control: [`cuadricula.jpg`](ejemplos/cuadricula.jpg).
 
 ## Cuándo usarla y cuándo no
 
@@ -43,6 +43,26 @@ FRASE RECURRENTE (≤3 palabras, minúsculas): "una más."
 TAGLINE (≤5 palabras) + MARCA: "ENTRENA CUANDO NADIE MIRA." · KARVO
 ```
 Si hay voz: frases de 2–5 palabras con 0.8–2 s de silencio entre ellas, voz grave (referencias F8-04, F8-06 y F8-02). Preguntas que escalan funcionan muy bien (F8-02).
+
+## El ejemplo: «La bici no avanza» (21 s, 37 tomas)
+
+Dos ciclistas de estudio, los dos en blanco y negro: ella siempre sobre negro, él siempre sobre blanco. Cada corte entre los dos voltea la luz de la pantalla entera; ese parpadeo hace el trabajo de los destellos y casi no hacen falta efectos. El único color es el rojo de la letra.
+
+| Segundos | Sección | Corte cada | Imagen | Letra |
+|---|---|---|---|---|
+| 0–1.5 | gancho | — | la cara de ella, muy cerca | llevas una hora |
+| 1.5–3 | lejos | — | ella entera, chica, en un cuarto negro | en el mismo lugar. |
+| 3–4.5 | ráfaga | 0.125 s | 12 tomas: pie, rueda, puño, brazo | — |
+| 4.5–6.5 | título | — | ella de perfil | **KM 0** detrás de ella, en rojo |
+| 6.5–10.5 | desarrollo | 0.5 s | se alternan ella y él | km 4, 9, 13, 18, 22, 26, 30, 33 |
+| 10.5–12.5 | respiro | — | él se limpia el sudor, cámara lenta | aquí se baja la mayoría. |
+| 12.5–14.5 | clímax | 0.25 s | 8 tomas con barrido de movimiento | — |
+| 14.5–16.5 | juntos | 0.5 s | pantalla partida con relevo; en vertical, uno arriba del otro | — |
+| 16.5–17 | silencio | — | negro | — |
+| 17–20 | tagline | 1 s | negro | LA BICI NO AVANZA. / TÚ SÍ. / KARVO |
+| 20–21 | stinger | — | ella, manos en la cintura | — |
+
+**La idea manda.** «No avanza» es un reclamo que se contesta solo en la penúltima tarjeta, y el contador da una razón para ver el siguiente corte. Escribe tu versión con otra contradicción de tu deporte (nadar y volver a la misma orilla, levantar algo para bajarlo).
 
 ## Estructura temporal (15–18 s, 120 bpm = un golpe cada 0.5 s)
 
@@ -71,7 +91,7 @@ Variantes:
 - **Formato:** 1080×1920 o 1920×1080 (`--formato 16:9`), 30 fps (24 si el material es de cine). Banda 16:9 solo si el material es horizontal y no aguanta el recorte.
 - **Duración por plano:** gancho 0.1–0.2 s; desarrollo 0.4–1.0 s; respiro 1.0–1.5 s (2.5–3× la media); clímax 0.08–0.3 s. Media total de las referencias: 0.48–0.82 s en las piezas "de ritmo", 1.2–2.4 s en las narradas.
 - **Corte al golpe:** el corte cae en el golpe o **1 cuadro después**, nunca antes (mediana medida: +17 a +35 ms). Entre 36 y 54 % de los cortes de las piezas de ritmo caen a <120 ms de un golpe fuerte; el resto sigue a la voz o al movimiento.
-- **Color:** negros aplastados (luma media 30–70/255), saturación 0–0.55 y **un solo acento** (rojo #E3131B, verde neón #39FF6A, naranja). Tres modos: `conservar` (material a color: solo sobrevive el tono del acento), `luz_lateral` (B/N o archivo: una luz del color del acento entra por un lado), `duotono`. Sombras teñidas (#0B1A1E teal / #0A1418).
+- **Color:** negros aplastados (luma media 30–70/255), saturación 0–0.55 y **un solo acento** (rojo #E3131B, verde neón #39FF6A, naranja). Cuatro modos: `bn` (material filmado en blanco y negro o que quieres así: solo curva; el acento vive en la letra), `conservar` (material a color: solo sobrevive el tono del acento), `luz_lateral` (B/N o archivo: una luz del color del acento entra por un lado), `duotono`. Sombras teñidas (#0B1A1E teal / #0A1418).
 - **Grano** 0.03–0.06, **viñeta** 0.35–0.5.
 - **Tipografía:** título/tagline en sans condensada negra (Anton, OFL) en mayúsculas; frase recurrente y subtítulos en sans neutra (Inter Medium, OFL) en minúsculas. Tamaños: palabra detrás del sujeto 15–20 % del alto (o 90 % del ancho); frase recurrente 2.2–2.8 % del alto, centro exacto; tagline 4–6 % del alto (las marcas grandes la usan chica, a 2–3 %: en reels de cuentas pequeñas súbela).
 - **Efectos (duración exacta):** destello blanco 2 cuadros (100 % y 50 %); negativo B/N 2–3 cuadros en el golpe; silueta blanca 3 cuadros **antes** del corte con glow; barrido 3 cuadros de salida + 4 de entrada con blur direccional 15–175 px; estrobo 6 cuadros; split en 3 franjas con línea de acento o tira de 3–4 paneles sobre blanco.
@@ -84,12 +104,14 @@ scripts/
                   elige clip y punto de entrada por energía de movimiento, match cuts por dirección del movimiento)
   render.py       timeline.json -> video sin audio (encuadre al sujeto, gradación, textos, efectos)
   sonido.py       timeline.json -> audio.wav (beat, SFX firma, ticks, impactos, whooshes, riser, silencio, remate, voz con ducking)
+  material.py     baja, corta y comprueba el material del ejemplo
   mezclar.py      une, loudnorm 2 pasadas a -14 LUFS / -1 dBTP, sin metadatos
   qa.py           LUFS, metadatos, cortes reales vs. timeline (±1 cuadro), cortes sobre golpe, cuadrícula y hoja de planos
   analizar_referencia.py / hoja_cuadros.py   verificar cortes de una referencia cuadro a cuadro (destellos incluidos)
   bajar_modelo.sh segmentador de personas (MediaPipe, Apache 2.0) para silueta, título detrás y fondo estrobo
 plantillas/
-  proyecto_ejemplo.json       prueba completa (17.5 s, 120 bpm, archivo B/N con luz roja)
+  proyecto_ejemplo.json       «La bici no avanza» (21 s, 120 bpm, 37 tomas)
+  material.json               de dónde sale cada toma; la usa scripts/material.py
   proyecto_split_mitades.json split de dos mitades con relevo (6 s)
   preset_gym_disciplina.json  template de disciplina gym (15 s, 160 bpm)
 ```
@@ -98,7 +120,9 @@ Flujo:
 ```bash
 pip install --break-system-packages mediapipe opencv-python numpy pillow   # una vez
 sh scripts/bajar_modelo.sh                                                 # una vez
+python3 scripts/material.py plantillas                                    # solo para el ejemplo
 python3 scripts/planificar.py proyecto.json timeline.json
+python3 scripts/render.py timeline.json hoja.jpg --hoja --escala 0.4      # un cuadro por plano: revisa aquí los encuadres
 python3 scripts/render.py timeline.json video.mp4 --escala 0.5            # previa rápida
 python3 scripts/sonido.py timeline.json audio.wav                         # o --pista tu_musica.wav
 python3 scripts/render.py timeline.json video.mp4                         # final
@@ -125,6 +149,15 @@ python3 scripts/qa.py final.mp4 --timeline timeline.json --grid cuadricula.jpg -
             {"texto": "una más.", "estilo": "recurrente", "desde_seccion": "desarrollo", "hasta_seccion": "silencio"}],
  "estilo": {"acento_modo": "luz_lateral", "negro": 0.08, "gamma": 1.35, "contraste": 1.45, "grano": 0.05, "vineta": 0.5}}
 ```
+**Montaje elegido a mano** (es lo que usa el ejemplo): en vez de dejar que el planificador escoja, da la lista de tomas. Debe haber una por corte.
+
+```json
+{"seccion": "climax", "beats": 4, "corte": 0.5, "vel": 1.25, "blur": true, "tomas": [
+  ["ella_mano", 1.4, 0.45, 0.5, 1.15, {"fx": ["flash_invertido"], "v": {"x": 0.5}}],
+  ["el_rueda", 1.6, 0.4, 0.5, 1.25]]}
+```
+Cada toma es `[clip, segundo, x, y, acercamiento, {opcional}]`; `x`, `y` = punto que queda al centro. En lo opcional van `fx`, `vel`, `empuje` y, dentro de `h` o `v`, lo que cambia en cada formato. Los textos también aceptan `h`/`v`, `x` (alinea a la izquierda desde ahí) y `color: "auto"` (blanco sobre toma oscura, negro sobre clara).
+
 Claves por sección: `beats`, `corte` (en golpes), `tipo` (planos | negro | tagline), `fx_cortes` + `cada` (usa "ninguno" para dejar cortes limpios), `fx_entrada` (primer plano), `match`, `ramp`, `vel`, `blur`, `zoom`, `split_en` + `split` ({n, desfase, modo: franjas|tira}), `mitades` (split de dos mitades con relevo, ver abajo; `mitades_alto` 0.32 = banda 16:9), `fondo_estrobo`, `etiqueta` (qué clips usar), `quieto` (prefiere tramos tranquilos), `intensidad` (0–1, mueve la música), `sonido` (sfx_firma | riser | silencio | impacto | drone).
 Estilos de texto: `recurrente`, `titulo_detras` (con `y: "auto"` busca la altura donde el sujeto tapa ~15 % de la palabra; `tapado` lo cambia), `golpe` (palabras separadas por `|`, una por tramo, con pop de 3 cuadros), `subtitulo`.
 
@@ -161,7 +194,9 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/comercial-deportivo-ritmo.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
+Seis momentos de «La bici no avanza»: arriba en 16:9, abajo en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Por defecto sale vertical (1080×1920). Para horizontal (1920×1080) hay tres formas equivalentes:
 
@@ -174,7 +209,7 @@ o en el proyecto: `"salida": {"ancho": 1920, "alto": 1080, "fps": 30}`. `--forma
 Qué cambia en horizontal:
 - **Texto:** los tamaños (`tam`) se miden contra el lado corto × 16/9, así la letra mide lo mismo que en vertical (frase recurrente ≈ 42 px, tagline ≈ 86 px de mayúscula a 1080 de alto) y nada pasa del 86–94 % del ancho.
 - **Título detrás del sujeto:** tope de 27 % del alto y `y: "auto"` ya no lo deja salirse por arriba.
-- **Split de franjas:** las 3 franjas apiladas pasan a 3 columnas lado a lado con la línea de acento vertical. `mitades` y `tira` no cambian.
+- **Split de franjas:** las 3 franjas apiladas pasan a 3 columnas lado a lado con la línea de acento vertical. `mitades` va lado a lado en horizontal y una arriba de otra en vertical, para que las caras quepan completas.
 - **Subtítulo:** baja a `y` 0.86 (en vertical se queda en 0.78; para Reels súbelo a ≤ 0.74 si el texto es largo).
 - **Encuadre:** el recorte sigue centrado en el sujeto (`sujeto_x`); con material 4:3 casi no se pierde imagen, así que `zoom` puede quedarse en 1.0.
 
@@ -191,6 +226,14 @@ En vertical deja el texto fuera del 13 % superior y del 24 % inferior (interfaz 
 - [ ] Silencio real antes del tagline (medir en el WAV: −∞ dB) y tagline ≤ 5 palabras.
 - [ ] −14 LUFS ±1, pico ≤ −1 dBTP, 1080×1920 (o 1920×1080), 30 fps, sin metadatos (`qa.py`).
 - [ ] Revisar `cuadricula.jpg` y `hoja.jpg`: ningún plano sin sujeto, ningún encuadre vacío por el recorte.
+
+## Qué lo echa a perder
+
+- **Que no salga nadie.** Un comercial deportivo sin cuerpo no se sostiene: una o dos personas que se repitan valen más que diez deportes distintos.
+- **Texto sobre la cara.** El contador va en una esquina; la cara es la razón de verlo.
+- **Efecto en cada corte.** El ejemplo usa tres en 37 tomas (un destello, un negativo, un barrido).
+- **Recortar a vertical sin mirar.** En 9:16 un primer plano horizontal se vuelve media cara: mueve `x` por toma y revisa con `--hoja`.
+- Si el sujeto es claro sobre negro, `"mascara": "luz"` en `estilo` pone la palabra detrás sin MediaPipe.
 
 ## Errores conocidos
 

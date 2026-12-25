@@ -1,0 +1,25 @@
+{
+ "idea": "Cada pretexto es un clic. Con «cuando sepa» ya casi no se oye nada; tres golpes secos la empujan, y la música entra apenas cuando arranca. Al final queda la pista vacía.",
+ "dur": 8.583,
+ "musica": {
+  "titulo": "Miss You", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/592/592.mp3",
+  "tramos": [
+   {"de": 0, "a": 3.12, "ini": 30.0, "vol": -9, "agudos": 600, "sale": 0.8, "que": "mañana, lejos"},
+   {"de": 4.54, "a": 8.583, "ini": 44.72, "vol": 1, "entra": 0.004, "sale": 1.4, "que": "ya empezaste"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/1172/1172.wav", "vol": -15, "pan": 0.2, "pico": 5.0, "antes": 0.04, "cola": 8.5, "sale": 1.5, "que": "el aire del estadio"},
+  {"s": 0.73, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -5, "pan": -0.3, "vel": 1, "pico": 0.275, "antes": 0.04, "cola": 0.2, "que": "el lunes"},
+  {"s": 1.52, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -4, "pan": 0.3, "vel": 1.04, "pico": 0.275, "antes": 0.04, "cola": 0.2, "que": "en enero"},
+  {"s": 2.31, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -3, "pan": -0.15, "vel": 0.97, "pico": 0.275, "antes": 0.04, "cola": 0.2, "que": "cuando sepa"},
+  {"s": 3.1, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -2, "pan": 0, "vel": 0.93, "pico": 0.275, "antes": 0.04, "cola": 0.2, "que": "cuando pueda"},
+  {"s": 3.14, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -4, "vel": 0.92, "pico": 0.17, "antes": 0.02, "cola": 0.8, "que": "cuando pueda"},
+  {"s": 3.9, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -3, "pico": 0.015, "antes": 0.01, "cola": 0.2, "que": "uno"},
+  {"s": 4.12, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -1, "vel": 1.04, "pico": 0.015, "antes": 0.01, "cola": 0.2, "que": "dos"},
+  {"s": 4.33, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": 1, "vel": 1.08, "pico": 0.015, "antes": 0.01, "cola": 0.18, "que": "tres"},
+  {"s": 4.55, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 2, "pico": 0.17, "antes": 0.02, "cola": 1.3, "baja": 2, "que": "ya empezaste"},
+  {"s": 5.0, "url": "https://assets.mixkit.co/active_storage/sfx/1274/1274.wav", "vol": -6, "pan": 0, "pico": 2.0, "antes": 0.1, "cola": 1.8, "sale": 0.9, "que": "corre"}
+ ],
+ "sale": 1.4
+}

@@ -1,137 +1,133 @@
 ---
 name: montaje-palabra-centrada-viaje
-description: "Úsala para editar por código un reel «B-roll de viaje con una palabra al centro»: gancho de 3–4 s con bloque de palabras apretadas de tamaños y tipografías mezcladas, luego una sola palabra blanca centrada al ritmo de la voz sobre paisajes con etalonaje de película; en 1:1, 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala para editar por código un reel de viaje con una palabra al centro: gancho de 3–4 s con bloque de palabras apretadas de tamaños mezclados, luego una sola palabra blanca centrada al ritmo de la voz sobre tomas quietas con etalonaje de película, y final que regresa a la toma del gancho para el bucle; en 16:9, 9:16 o 1:1. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
-# Montaje «palabra centrada sobre B-roll de viaje»
+# Montaje «palabra centrada sobre tomas de viaje»
 
-Estilo medido cuadro por cuadro en dos reels de Instagram (DdNV-5dRAqI y Df_HqhsOl46, 1080×1080, 24 fps, ~50 s) y
-reconstruido con el motor `proedit` + el plugin `pv_palabra_viaje`. La reconstrucción corta en los mismos cuadros que el
-original, pone cada palabra en el mismo cuadro y mide `same_look: true` en HyperFrames (luma 0.95–0.96, contraste 0.95–0.98,
-saturación 0.91–1.03; movimiento r 0.78 / 0.97 con desfase 0). Solo visual: la voz y la música van aparte.
+Estilo medido cuadro por cuadro en dos reels de Instagram
+([DdNV-5dRAqI](https://www.instagram.com/reel/DdNV-5dRAqI/) y [Df_HqhsOl46](https://www.instagram.com/reel/Df_HqhsOl46/))
+y hecho con el motor `proedit` y el plugin `pv_palabra_viaje`. Solo visual: la voz y la música van aparte.
 
-**La idea**: un texto reflexivo leído en voz baja; la pantalla no compite con la voz: muestra una sola palabra, la que se
-está diciendo, encima de paisajes tranquilos con color de película. Los primeros 3–4 s enganchan con una «nota de rescate»
-(palabras recortadas de distintos tamaños y tipografías) que se arma al ritmo de la primera frase.
+**La idea**: un texto que se lee en voz baja, y una pantalla que no compite: enseña **una sola palabra, la que se está
+diciendo**, sobre tomas tranquilas. Los primeros 3 segundos enganchan con la frase completa armada en un bloque.
+
+El ejemplo es **«La ventana»** (24.2 s), un viaje a la nieve: hay gente que te deja la ventana. Cada frase tiene la toma
+que la dice («camina del lado del frío» son dos personas que cruzan la cumbre; «porque las tomó», alguien con la cámara en la mano),
+y el final, «déjale la ventana», regresa a la ventanilla del avión donde empezó.
 
 ## Antes de usarla: para que te salga igual
 
-Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
+Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
-3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/palabra_viaje`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
-4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
-5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
+2. **Trae el material del ejemplo**: `python3 scripts/kit/material.py scripts/examples/palabra_viaje`. Son 9 cortes de Mixkit con licencia «Free»; se pueden usar dentro de un video pero no redistribuir sueltos, por eso no vienen en el paquete. Tarda unos minutos.
+3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/palabra_viaje`. Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia `PLANOS` (clip, frase, encuadre) y `GANCHO`. No cambies letra, tracking, sombra ni la altura de la palabra: son medidas del reel.
+5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12`. Compárala con `formatos.jpg`; el MP4 completo va al final.
 
 | Si pasa esto | Es por esto | Haz esto |
 |---|---|---|
 | «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
-| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
-| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
-| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
-| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
+| «falta la fuente…» | Copiaste el kit sin `fonts/` | Vuelve a copiar la carpeta `scripts/kit` completa |
+| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
+| La palabra se pierde en un plano | El centro de esa toma es muy claro | Baja `gamma` a 0.85–0.9, mueve el encuadre, o `"negro": True` en ese plano |
+| En vertical la persona queda fuera | Usaste el encuadre del horizontal | Cambia `v` en `PLANOS`: `(u, v, acercamiento)` del punto que va al centro |
 
-## Qué hay en la skill
-- `scripts/kit/proedit.py` (motor EDL → MP4), `scripts/kit/fx/pv_palabra_viaje.py` (plugin), `scripts/kit/fonts/` (Inter,
-  PT Serif y `pv/`: Righteous, VT323, Alfa Slab One, IBM Plex Mono —OFL— y DejaVu Sans).
-- `scripts/examples/palabra_viaje/`: `build_edl.py` (genera `edl_DdNV.json` y `edl_Df_H.json` con los tiempos exactos del
-  original), `src/` (9 tramos NPS de dominio público, 3 MB) y `CREDITS.md`.
-- `references/analisis.md` (todas las medidas y la tabla de paridad), `references/escenas.md` (ficha por técnica),
-  `references/EDL.md` (formato del motor).
-
-## Reglas medidas (no las cambies sin motivo)
+## Las reglas (medidas en los reels)
 **Estructura**
-1. Gancho: 1 plano fijo de 3.3–4.2 s (80–101 cuadros) con la nota; la nota se va con el primer corte.
-2. Resto: palabra centrada sobre planos de **2.2–5.5 s (mediana 3.5 s)**. Cortes secos, sin transiciones ni zooms de montaje.
-3. **Cada corte cae en el cuadro de un cambio de palabra.**
-4. Cierre: repite el plano del gancho (sin texto) para que el bucle empate.
+1. **Gancho**: un plano quieto de 3.3 a 4.2 s con la frase armada en bloque. Se va con el primer corte.
+2. **Cuerpo**: una palabra al centro, planos de 1.3 a 5.5 s (en los reels la mediana es 3.5). Cortes secos, sin transiciones ni zooms.
+3. **Cada corte cae en la primera palabra de una frase.**
+4. **Cierre**: regresa la toma del gancho. La última frase completa a la primera.
 
-**Palabra centrada** (`pv_palabra`)
-- 2.9–3.5 palabras/s; cada palabra dura **2–27 cuadros, mediana 5–6** (la duración la manda la voz: alinea a la
-  transcripción por palabra). Aparece y se va en seco; nunca queda la pantalla vacía.
-- Minúsculas, sin puntuación. Inter 800, tracking −0.065 em, blanco #ffffff dibujado sobre el etalonaje (`over_finish`).
-- Alto de x **0.058** del cuadro (cuadrado) con su banda centrada en **y 0.502**; centrada por tinta en x 0.5.
-- Sombra casi invisible: σ 0.011 del cuadro, opacidad 0.25 (en material claro sube a 0.35; nunca contorno).
-- Palabras larguísimas: se dejan hasta 0.86 del ancho; si pasan, se reducen.
+**Palabra al centro** (`pv_palabra`)
+- Unas 3 por segundo; cada una se queda hasta que entra la siguiente. En seco; después del gancho nunca hay pantalla vacía.
+- Minúsculas, sin puntuación. Inter 800, tracking −0.065, blanco puro sobre el etalonaje (`over_finish`).
+- Alto de x **0.058** del lado corto, centrada por tinta en x 0.5 y en **y 0.502**. Siempre ahí, pase lo que pase debajo: la gracia es que el ojo no se mueva.
+- Sombra casi invisible: σ 0.011, opacidad 0.28. Nunca contorno.
 
-**Gancho «nota de rescate»** (`pv_nota`)
-- Entrada palabra por palabra en el cuadro en que se dice (≈ 3/s), sin animación.
-- Tamaños por rol (alto de x): función 0.017–0.032 (o superíndice arriba del renglón), normal 0.037–0.055, fuerte 0.065–0.083.
-- Cascada apretada: pegada a la tinta anterior con +0.008…+0.02 (`"x":"+0.01"`) o bajando medio renglón; renglones que
-  casi se tocan; bloque en x 0.06–0.93, y 0.07–0.80. Tracking −0.065 (blanco, Inter 800) o −0.075 (negro, Inter 900).
-- Blanco con sombra suave sobre material oscuro/medio; **negro #0b0d0c sin sombra** si el tercio superior es cielo claro.
-- Opcional: una palabra clave que **cicla 6 tipografías cada 2 cuadros** (periodo 12): sans → rótulo (Righteous) →
-  píxel (VT323) → símbolos (≉✱∗✕⌋♪) → losa (Alfa Slab One) → itálica gruesa. Solo una por nota.
+**Bloque del gancho** (`pv_nota`)
+- Palabra por palabra, en seco. Función 0.028 de alto de x, normal 0.042–0.059, fuertes 0.073–0.087. Los renglones casi se tocan; entre dos chicas se nota el espacio.
+- En el hueco de la toma. Negro #0b0d0c sin sombra si ese hueco es cielo claro.
 
-**Look de película** (`pv_pelicula`, por plano)
-- Curva por canal que lleva p2/p50/p98 del plano a los colores medidos: sombras verde-cian (p. ej. #193208, #09271e),
-  medios amarillo-verdosos (#756942, #7c7d46), altas crema que no llegan a blanco (#daddb9, #d9d0b7). Tabla completa por
-  plano en `references/analisis.md`.
-- `soft` 0.6, `halation` 0.16, `bloom` 0.1, `vignette` 0.14, `grain` 0.012. `sat` 0.85–0.95 (ajusta con HyperFrames `look`).
-- Planos en mano: `shake` 3–14 (px a 1080) + `mblur` 0.7–0.8; los demás fijos. Destello opcional `leak`.
+**Tomas**
+- **Quietas.** Tripié o casi: en los reels, la mitad de los planos no se mueve. La gente es pequeña y camina dentro del cuadro.
+- **Un solo viaje**: mismo lugar, misma luz, misma estación. Nueve tomas de nueve países no son un viaje.
+- El centro del cuadro, a media luz: ahí va la palabra.
 
-## Técnicas → función / EDL
-| Técnica | Dónde | Clave EDL |
+## El ejemplo, plano por plano
+| Segundo | Toma | Frase | Qué enseña |
+|---|---|---|---|
+| 0.00 | Ventanilla del avión, ciudad de noche | hay gente que te deja la ventana | Bloque en la nube oscura, lejos del ala |
+| 3.50 | Coche en una curva nevada | no lo dice · nomás se sienta en medio | La primera palabra sola |
+| 6.25 | Pinos y nieve | y cuando aparece la nieve no mira la nieve | Paisaje sin gente mientras la frase espera |
+| 8.88 | Abrazo entre los pinos | te mira a ti | El corte es la respuesta: 1.3 s |
+| 10.21 | Dos personas cruzan la cumbre, sobre las nubes | camina del lado del frío · trae guantes de más | Dos frases en una toma; acercamiento 1.16 para que la palabra caiga en el cielo |
+| 13.29 | Alguien solo junto al bosque | te espera en la subida | Persona diminuta |
+| 15.04 | Cabañas entre los pinos | y dice que se cansó | La imagen es el descanso; plano de tripié |
+| 17.04 | Se aleja con la cámara en la mano | y en las fotos del viaje casi no sale · porque las tomó | La imagen da la razón antes que el texto |
+| 20.71 | La luna entre los pinos | la próxima vez | Respiro |
+| 21.96 | La ventanilla otra vez | déjale la ventana | Cierra el bucle |
+
+## Claves del EDL
+| Pieza | Dónde | Clave |
 |---|---|---|
-| Nota de rescate (blanca o negra) | gfx del plano del gancho | `{"type":"pv_nota","over_finish":true,"words":[{"w","f","x","y","xh","font","cycle"}],"color","font","tracking","shadow","cycle_frames"}` |
-| Palabra clave que cicla tipografías | palabra de `pv_nota` | `"cycle": true` (+ `"cycle":[...]` en el gfx para otro orden) |
-| Acomodo automático de la nota | `pv_nota` sin x/y | `"layout":{"x0","y0","maxw","base","lead","gap"}` + por palabra `"s","br","sup","dx"` |
-| Palabra centrada | gfx global | `{"type":"pv_palabra","over_finish":true,"start","dur","words":[[cuadro,"palabra"],...],"xh","y","font","tracking","shadow","max_w"}` |
-| Etalonaje de película | post del plano | `{"type":"pv_pelicula","shadows","mids","highs","sat","soft","halation","bloom","vignette","grain"}` |
-| Cámara en mano + desenfoque | post del plano | `"shake": 3–14, "mblur": 0.7` |
-| Destello de luz | post del plano | `"leak":{"start","dur","color","x","y","amt"}` |
-| Plano casi fijo con material que se mueve | plano | `"speed": 0.3` |
-Tipografías por clave: `sans` (Inter 700), `sans_xb` (800), `sans_bk` (900), `display`, `pixel`, `mono`, `dingbat`, `slab`,
-`italic`, `serif`. Planos: `"look":"none","clean":true` (el acabado lo hace `pv_pelicula`).
+| Bloque del gancho | `gfx` del primer plano | `{"type":"pv_nota","over_finish":true,"words":[{"w","f","x","y","xh","color","cycle"}],"font","tracking","shadow","ancla"}` |
+| Bloque sin medir posiciones | `pv_nota` sin `x`/`y` | `"layout":{"x0","y0","maxw","base","lead","gap"}` y por palabra `"s","br","sup","dx"` |
+| Palabra al centro | `gfx` global | `{"type":"pv_palabra","over_finish":true,"start","dur","words":[[cuadro,"palabra"],[cuadro,"palabra","#color"]],"xh","y","font","tracking","shadow","max_w"}` |
+| Etalonaje de película | `post` del plano | `{"type":"pv_pelicula","shadows","mids","highs","sat","tono","azules","gamma","soft","halation","bloom","vignette","grain","tapa"}` |
+| Cámara en mano, destello | `post` del plano | `"shake": 3–14, "mblur": 0.7` · `"leak":{"start","dur","color","x","y","amt"}` |
 
-## Receta
-1. **Texto y tiempos**: guion propio; voz grabada; transcripción con tiempos por palabra (ElevenLabs/Whisper) → cuadros
-   a 24 fps. Gancho = primera frase (8–13 palabras, 3–4 s); el resto, una palabra por evento.
-2. **Material**: 1 plano de paisaje por cada 3–4 s, en cuadrado. Dominio público (NPS en archive.org, `licenseurl`
-   publicdomain; NASA; Prelinger). Sin personas identificables en primer plano. Recorta a 720×720, 24 fps, sin audio.
-3. **Planos**: coloca los cortes en los cuadros donde cambia una palabra cercana a cada 3.5 s. Gancho y cierre fijos.
-4. **Nota**: decide rol de cada palabra (función/normal/fuerte), x de inicio de renglón y `"+0.01"` para las pegadas;
-   elige UNA palabra clave para `cycle` (opcional). Color según el cielo.
-5. **Color**: por plano, `shadows/mids/highs` de la tabla (o mide tu referencia con p2/p50/p98 por canal).
-6. Genera y prueba: `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 200 prueba.png`;
-   render: `nice python3 ../../kit/proedit.py edl.json salida.mp4` (≈ 1 min por 14 s en 2 núcleos).
+En `pv_nota`, `x` es el borde izquierdo de la tinta, `y` la línea base y `xh` el alto de x, en lados cortos; `"x": "+0.01"` la pega a la anterior y `ancla` `[ax, ay]` coloca el bloque en el cuadro. Etalonaje del ejemplo: cuatro tríos (`NOCHE`, `NIEVE`, `BOSQUE`, `OCASO`), `tono` 0.25, `azules` 0.6 para que la sombra de la nieve sea verde-cian y no azul; `gamma` sube en la noche (1.25) y baja en la cumbre (0.88).
 
-## Formatos: 16:9 y 9:16
+## Receta para tu video
+1. **Escribe algo que alguien le mandaría a otra persona.** Detalles concretos (guantes, subida, fotos), no consejos. De 45 a 70 palabras. La última frase debe poder leerse pegada a la primera.
+2. Consigue la voz y su `palabras.json` (skill `voz-a-palabras-json`). Sin voz, `voz()` reparte el tiempo por sílabas; «·» es una pausa de 0.3 s.
+3. Busca un rodaje completo, no clips sueltos: 8 a 10 tomas del mismo lugar. Deja fuera las de dron rápido y las de gente que ve a cámara.
+4. Pon cada frase sobre la toma que la dice. Si ninguna la dice, un paisaje.
+5. Encuadra cada formato aparte (`h`, `v`) y mira el centro: ahí va la palabra.
+6. Hoja de cuadros de los dos formatos; luego el render.
+
+## Formatos: 16:9 y 9:16 (y 1:1)
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
-- Cómo pedirlo: `python3 build_edl.py --formato 16:9` → `edl_169.json` y `edl_Df_H_169.json` (1920×1080); `--formato 9:16` → `edl_916.json` y `edl_Df_H_916.json` (1080×1920); sin argumento, los 1:1 medidos. En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`. Las medidas (`x`, `y`, `xh`) no cambian.
-- `pv_palabra`: el alto de x y la sombra son fracción del **lado corto** (0.058 → 63 px en los tres formatos); la palabra sigue al centro (`y` 0.502 del alto, dentro del área segura en vertical) y `max_w` la reduce si no cabe.
-- `pv_nota`: el bloque del gancho se lee sobre un cuadrado de lado corto colocado en el cuadro con `"ancla": [ax, ay]` (0–1 del espacio sobrante; por defecto `[0.5, 0.42]`): centrado a lo ancho en 16:9 y, en 9:16, a todo el ancho y a 0.42 del alto sobrante.
-- Ejemplo: el gancho negro sobre cielo (Df_H) usa `[0.12, 0.42]` en 16:9 (arriba a la izquierda) y `[0.5, 0.2]` en 9:16 (sube al cielo; empieza en ≈0.13 del alto, borde del área segura). Con texto oscuro revisa que el bloque caiga sobre la parte clara del plano.
-- `pv_pelicula` no cambia: suavizado, halación y cámara en mano siguen midiéndose sobre el alto (en 9:16 el suavizado sale 1.8 veces más ancho en píxeles; baja `soft` a 0.35 si lo quieres igual que en 1:1).
-- El B-roll se recorta a cubrir: elige planos con el sujeto al centro si vas a sacar los dos formatos.
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/montaje-palabra-centrada-viaje.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
-## QA
-- `npx hyperframes measure cuts salida.mp4`: cortes donde los pusiste y ninguno extra.
-- `measure look REF --compare salida.mp4`: luma, contraste y saturación 0.9–1.1 y `same_look: true`.
-- Stills: la palabra nunca toca los bordes, siempre legible (si el fondo es blanco, sube la sombra o elige otro plano);
-  la nota no tapa el sujeto del plano; ningún cuadro sin palabra después del gancho.
-- La palabra cambia en el mismo cuadro que el corte; ninguna palabra de 1 cuadro.
+`python3 build_edl.py --formato 16:9`, `9:16` o `1:1`; sin argumento, todos. La palabra mide lo mismo en px en los tres (fracción del lado corto) y sigue al centro.
+
+| | 16:9 | 9:16 |
+|---|---|---|
+| Encuadre | La toma completa | La columna de la persona; el paisaje da la altura |
+| Bloque del gancho | Arriba a la izquierda, opuesto al ala | Arriba, en la nube |
+| Abrazo | Acercamiento 1.45 | Sin acercamiento: la columna ya acerca |
+| Luna | Al lado de la palabra | Encuadre corrido para que no la toque |
 
 ## Versión AI Lab School
-- Tipografía: **Montserrat** ExtraBold/Black: en `pv_nota` y `pv_palabra` pon `"font": "Montserrat-ExtraBold.ttf"`
-  (cualquier `.ttf` de `kit/fonts/` sirve como clave) y tracking −0.04 (Montserrat es más ancha que Inter).
-- Colores: palabra blanca; **la palabra clave del gancho en naranja #ff7a1a** (`"color":"#ff7a1a"` en esa palabra) y, si
-  quieres, 1 palabra clave del cuerpo cada ~10 s en naranja (`[cuadro, "palabra", "#ff7a1a"]`); negro solo para la nota
-  sobre cielo claro.
-- Título en pantalla solo en el gancho (la nota); el cuerpo es solo la palabra centrada.
-- Sin zooms repetidos: planos fijos o en mano, nunca un empuje digital plano tras plano.
-- Cierre: plano del gancho de vuelta y las últimas palabras como CTA: «comenta» «IA» «y» «sígueme» (una por evento),
-  con «IA» en naranja.
+Montserrat ExtraBold, tracking −0.05, todo a 0.9 de tamaño (es más ancha) y **una** palabra en naranja `#ff7a1a`: la del tema, en el gancho y en el cierre. Está en `edl_Df_H_169.json`, `edl_Df_H_916.json` y `edl_Df_H.json`.
 
 ## Errores ya vistos
-- Mapa de degradado mezclado (`"match": false`) mata la saturación del material: usa la curva por canal (por defecto).
-- Material aéreo de dron se mueve todo el tiempo y sube la energía al doble: usa `speed` 0.3 o elige planos de tripié.
-- Grano > 0.02 y viñeta > 0.2 se ven «de filtro»: el original casi no tiene grano visible.
-- La nota con x absolutas en todas las palabras deja huecos o encimadas al cambiar el texto: usa `"+0.01"` para las pegadas.
+- **Tomas de dron o cámara que corre**: suben la energía al doble y la palabra pierde. Usa `speed` 0.3 o cambia la toma.
+- **Clips de viajes distintos**: se nota aunque el color los junte.
+- **Menores, placas y marcas a la vista**: cambia la toma o difumínalas con `tapa`. Solo se notan mirando en alta.
+- **Mover la palabra para no tapar a alguien**: se rompe el estilo. Mueve la toma, no la palabra: en la de la cámara, acercamiento 1.12 y la imagen 5 % más abajo.
+- **Frase bonita sobre imagen que no la dice**: es lo que separa un montaje de un fondo de pantalla con texto.
+- **Grano arriba de 0.02 o viñeta arriba de 0.2**: se ve de filtro.
+- **Atardecer con `azules` alto**: el cielo se pone verde. Bájalo a 0.15.
+
+## Qué cambió en esta versión
+- Ejemplo nuevo filmado, «La ventana»: un viaje completo en 4K, con principio y final. Antes eran planos aéreos de archivo a 720 y textos de relleno.
+- 16:9 y 9:16 con su propio encuadre por plano; antes era el cuadrado recortado.
+- `pv_pelicula` gana `tono`, `azules`, `verdes` y `tapa`.
+- `edl_DdNV.json` y `edl_Df_H*.json` conservan el nombre, pero ahora traen esta pieza (1:1 y versión de marca). Las medidas y la paridad de la reconstrucción anterior siguen en `references/`.
+
+**Lo que aún la separa del reel**: los reels muestran caras cercanas de gente que sí se conoce; aquí la gente va de espaldas o lejos. Su imagen es más saturada y cálida. Y su letra es una Helvetica, aquí Inter.
+
+## Qué hay
+- `scripts/kit/proedit.py` (motor EDL → MP4), `scripts/kit/fx/pv_palabra_viaje.py` (plugin) y `scripts/kit/fonts/`.
+- `scripts/examples/palabra_viaje/`: `build_edl.py`, `material.json`, los EDL, `esperado.json` y `CREDITS.md`.
+- `references/analisis.md` (medidas y paridad), `references/escenas.md` (ficha por técnica), `references/EDL.md` (formato del motor).
 
 ## Piezas que embonan
 

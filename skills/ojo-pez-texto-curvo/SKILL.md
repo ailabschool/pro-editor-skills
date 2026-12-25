@@ -6,19 +6,20 @@ description: Úsala para editar por código el efecto «ojo de pez con texto cur
 # Ojo de pez con texto curvo
 
 Efecto medido cuadro a cuadro en un reel de referencia (51.7 s, 1440×1080, 30 fps) y reconstruido en el motor `proedit`
-(EDL JSON → MP4). Solo visual: no hace voz ni audio. Paridad medida con HyperFrames sobre 20.8 s: **r = 0.883, desfase 0,
+(EDL JSON → MP4). Solo visual: no hace voz ni audio. La reconstrucción fiel (20.8 s, versión anterior del ejemplo) dio **r = 0.883, desfase 0,
 9 de 9 cortes en el mismo cuadro**.
 
 **La idea**: el plano no ocupa el cuadro; vive dentro de una **tarjeta** sobre fondo casi negro y, cuando la voz lo pide,
 se **abomba** hasta ser un **disco** (ojo de pez) con la persona al centro. El texto no va debajo: **se curva sobre el
 borde del disco**, palabra por palabra, blanco con resplandor y una sola palabra clave de color.
+El ejemplo: siete planos de patineta en los que la calle se dobla cuando la voz dice «miedo».
 
 ## Antes de usarla: para que te salga igual
 
 Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
+2. **Material del ejemplo**: `python3 scripts/kit/material.py scripts/examples/ojo_pez` baja y corta las 9 tomas (Coverr: gratis dentro de un video, pero no se reparten sueltas).
 3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/ojo_pez`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
 4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
@@ -38,18 +39,30 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 |---|---|
 | Motor de edición | `scripts/kit/proedit.py` (referencia: `references/EDL.md`) |
 | Plugin | `scripts/kit/fx/fe_ojo_pez_texto_curvo.py` (la cabecera documenta todas las claves) |
-| Ejemplo 4:3 fiel, 16:9, 9:16 y AI Lab School (9:16 y 16:9) | `scripts/examples/ojo_pez/build_edl.py` |
-| Mattes de persona | `scripts/examples/ojo_pez/hacer_mattes.py` (MediaPipe; modelo en `scripts/models/`) |
+| Ejemplo «El miedo dobla la calle» (21 s) en 4:3, 16:9, 9:16 y AI Lab School (9:16 y 16:9) | `scripts/examples/ojo_pez/build_edl.py` |
 | Mediciones y fichas por escena | `references/analisis.md`, `references/escenas.md` |
 
 ```bash
-pip install opencv-python numpy pillow          # mediapipe solo para generar mattes nuevos; ffmpeg en el PATH
 cd scripts/examples/ojo_pez
-python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 160 prueba.png
-python3 ../../kit/proedit.py edl.json salida.mp4                       # 1440×1080, 20.8 s (~4 min en 2 núcleos)
-python3 build_edl.py --vertical && python3 ../../kit/proedit.py edl_vertical.json ailab.mp4   # 9:16 AI Lab School
-python3 build_edl.py --previa && python3 ../../kit/proedit.py edl_previa.json previa.mp4      # media resolución, 45 s
+python3 ../../kit/material.py .                                  # tomas, solo la primera vez
+python3 build_edl.py --todos
+python3 ../../kit/proedit.py edl_169.json --still 330 prueba.png
+python3 ../../kit/proedit.py edl_169.json salida.mp4             # 1920×1080, 21 s
 ```
+
+## El ejemplo: la lente cuenta la idea
+
+«El miedo dobla la calle» sale de un estudio real (Stefanucci y otros, *Perception*, 2008): quien sintió miedo parado en una patineta juzgó más
+empinada una bajada de 7 grados. La lente no es adorno: **la imagen se dobla solo cuando alguien tiene miedo**.
+
+| Cuadros | Lente | Texto |
+|---|---|---|
+| 0–84 | Disco que crece; vienen hacia ti | Arco: «El miedo **dobla** la calle.» (cruza el corte) |
+| 84–224 | Tarjeta casi plana, dos tomas | Apilado y centrado: «A unos los subieron a una **patineta**. Frente a una bajada de **7 grados**.» |
+| 224–358 | **Tarjeta → disco** en 20 cuadros y se estira | «Quien tuvo **miedo**» y, ya doblada, arco: «la vio **más empinada**.» |
+| 358–426 | Disco → tarjeta: vuelve a ser plana | «La calle era **la misma**.» |
+| 426–502 | Tres tomas dentro del mismo disco, que crece con aberración | Arco quieto: «El miedo cambia lo que **ves**.» |
+| 502–630 | Disco que se cierra como un ojo | «¿Se ve **imposible**?» arriba, «Míralo otra vez.» sobre el cielo |
 
 ## Reglas medidas (U = lado corto del cuadro; cuadros a 30 fps)
 
@@ -84,6 +97,9 @@ python3 build_edl.py --previa && python3 ../../kit/proedit.py edl_previa.json pr
 | Plano dentro de tarjeta o disco | `{"scene": "fe_lente", "src": …, "foco": [.42,.5], "ancho": …, "alto": …, "forma": 2, "fuerza": 1, "vineta": .6, "aro": .9}` |
 | Tarjeta que se abomba | mismas claves animadas: `"forma": [[0,14],[36,14],[46,4,"in"],[56,2.3,"out"]]`, `"fuerza": [[0,.16],[36,.16],[56,1]]` |
 | Disco que crece | `"ancho": [[0,.86],[28,.87,"lin"],[58,1.02],[83,1.05,"lin"]]`, `"fuerza": [[0,1],[83,1.4]]`, `"ca": [[0,0],[70,.03]]` |
+| Luz de la toma dentro de la lente | `"curva": [[0,0],[120,92],[255,212]], "tibio": .35, "satura": .92, "ambiente": .13` (el lugar alumbra lo negro de afuera) |
+| Seguir a la persona | `"foco": [[[0,.40],[30,.60,"lin"],[58,.72,"out"]], .5]` |
+| Frase que cruza un corte | el mismo arco en los dos planos; en el segundo resta a cada `f` lo que duró el primero (queda negativo: ya está puesta) |
 | Texto en arco que sigue al disco | bloque `{"tipo": "arco", "lado": "arriba", "radio": 1.03, "centro": -90, "px": .085, "palabras": [{"w": "Así", "f": 0}, {"w": "aprende", "f": 12, "clave": true}]}` |
 | Arco libre (cabeza, silueta) | el mismo bloque con `cx, cy, rx, ry` en fracción del cuadro |
 | Línea centrada / bloque apilado | `{"tipo": "linea", …}` · `{"tipo": "apilado", "inter": .8, "palabras": [{"w", "f", "l", "dx"}]}` |
@@ -102,64 +118,59 @@ escenas va en `"camara"`, no en `"cam"`. Pon siempre `"look": "none"` y el `fini
    (idea principal), línea centrada (instrucción), apilado (matiz) o subtítulo de una palabra (demostración en pantalla).
 2. **Tiempos**: con voz, toma el cuadro de inicio de cada palabra (faster-whisper → `f = round(s × 30)`). Sin voz, usa los
    intervalos medidos de `references/analisis.md`.
-3. **Material**: un plano con la persona al centro y aire alrededor; ajusta `foco` y `zoom`. Para recorte o silueta genera el
+3. **Material**: líneas que se doblen (una calle, un pasillo, un horizonte) y alguien que venga hacia la cámara; ajusta `foco` y `zoom`. Un cielo claro se baja con `curva`. Para recorte o silueta genera el
    matte con `hacer_mattes.py`.
 4. **Estructura** (la del original): gancho cómic → título en el disco → «hay N formas» con fichas → por cada forma, plano
    de ficha activa (26–29 cuadros) + lente con su texto → persona a cámara con arcos → demostración en pantalla → cierre.
-5. Copia `build_edl.py`, cambia textos, `src` y cuadros. Revisa con `--previa` y stills antes del render final.
+5. Copia `build_edl.py`, cambia textos, `src` y cuadros. Revisa con `--sheet hoja.jpg --every 12 --escala 0.4` antes del render final.
+
+El gancho cómic, las fichas, la persona a cámara y la interfaz siguen en el plugin (`fe_comic`, `fe_tres`, `fe_cabeza`, `fe_pantalla`); el ejemplo ya no los usa.
 
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/ojo-pez-texto-curvo.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
-`--formato` elige la composición (`4:3` nativo por defecto, `16:9`, `9:16`) y `--vertical` (o `--ailab`) la marca AI Lab School:
-
 ```bash
-python3 build_edl.py                              # original 4:3 (1440×1080) -> edl.json
-python3 build_edl.py --formato 16:9               # original 1920×1080       -> edl_169.json
-python3 build_edl.py --formato 9:16               # original 1080×1920       -> edl_916.json
-python3 build_edl.py --vertical                   # AI Lab School 9:16        -> edl_vertical.json
-python3 build_edl.py --vertical --formato 16:9    # AI Lab School 16:9        -> edl_ailab_169.json
+python3 build_edl.py --formato 16:9          # edl_169.json   1920×1080
+python3 build_edl.py --formato 9:16          # edl_916.json   1080×1920
+python3 build_edl.py                         # edl.json       1440×1080, la proporción del reel
+python3 build_edl.py --ailab                 # edl_vertical.json (9:16)
+python3 build_edl.py --ailab --formato 16:9  # edl_ailab_169.json
 ```
 
-En un EDL a mano pon `"w"`/`"h"` (o `"formato"`) y coloca con estas medidas (tamaños en U = lado corto; `x` en fracción del ancho):
-
-- **16:9**: el disco y las fichas siguen midiendo en U, así que lo que los rodea se acerca al centro: `x' = .5 + (x − .5)·.75`
-  para los bloques apilados junto al disco. Tarjeta que se abomba con `cy: .50` y disco final `.88 × .68` U (en 4:3 `.48` y
-  `.88 × .72`) para que el arco de arriba (`radio: 1.09`) no toque el borde. El látigo de «3 formas» y el paso entre fichas se
-  calculan con el `W`/`H` reales (`build_edl.py` lo hace); un EDL 4:3 estirado a 16:9 deja las fichas corridas.
-- **9:16**: disco centrado arriba (`cx: .5, cy: .42`, `.86 × .78` U), figura del gancho más chica (`alto: .60`), miniaturas
-  en dos filas arriba, textos del gancho entre y .30 y .64, bloque de «3 formas» con `"sale": 64`, interfaz con
-  `zoom` 1.35→1.0 (en horizontal 3.2→1.7) y subtítulo en `sub_y: .60`.
+- **16:9**: disco 0.98 × 0.80 U con centro en y 0.54 (deja sitio al arco de arriba); tarjeta 1.36 × 0.80 U.
+- **9:16**: la lente es **alta**: disco 0.90 × 1.06 U y tarjeta 0.92 × 1.16 U, centro en y 0.47; abajo queda libre para la interfaz. Si la frase del arco es larga, baja el disco a 0.84–0.88 U y la letra a 0.072 U para dejar aire a los lados.
 
 ## QA
 
 - El arco no debe tapar la cara: si la frase es larga, sube `radio` o baja `px` hasta que ocupe menos de 190°.
 - Ninguna palabra cortada por el borde del cuadro (revisa el primer y el último glifo del arco).
+- Ninguna toma se queda vacía (sin persona ni texto) más de 6 cuadros.
 - Una sola palabra clave por frase; nunca dos colores de acento.
 - Durante el morph la persona sigue al centro (mismo `foco` antes y después).
 - Still del cuadro siguiente a cada entrada (+4 cuadros): la palabra debe estar nítida.
 - Tras el látigo, los bloques con `rot` igual a la rotación final de cámara se leen derechos.
 - Material ajeno: nunca la persona, marca o interfaz del reel de referencia (ver `CREDITS.md`).
 
-## Versión AI Lab School (9:16)
+## Versión AI Lab School
 
-`python3 build_edl.py --vertical` → 1080×1920, `"estilo": "ailab"` en todos los planos:
+`python3 build_edl.py --ailab`: `"estilo": "ailab"` en todos los planos. **Montserrat ExtraBold**, blanco y **naranja `#ff7a1a`** sobre `#0a0a0a`. Mismo montaje y mismos encuadres.
 
-- **Montserrat ExtraBold** (tracking −0.03), blanco + **naranja `#ff7a1a`** sobre negro `#0a0a0a`; rayos naranjas, silueta negra.
-- Disco y tarjeta centrados arriba (cy 0.42) para dejar libre la zona de la interfaz; tarjeta 0.94 × 0.72 U, disco 0.84 × 0.70 U.
-- **Título en pantalla solo en el gancho**; después, solo arcos, líneas y subtítulo de una palabra.
-- **Sin zooms repetidos**: un único golpe de zoom (el del gancho) y un único látigo (el de guardar).
-- Cierre añadido: persona a cámara con subtítulo palabra por palabra «Comenta «IA» y síguenos en AI Lab School».
-- En vertical el bloque apilado de «3 formas» sale antes del látigo (`"sale": 64`) para no cruzarse con la flecha.
+## Qué cambió (diciembre de 2026)
+
+- Ejemplo nuevo, filmado y a color, con una idea que justifica la lente; antes usaba película de 1947, rayos de cómic y una interfaz de relleno.
+- `fe_lente` acepta luz de la toma (`curva`, `satura`, `tibio`), luz de ambiente y `foco` animado.
+- La palabra de color lleva la mitad de resplandor que la blanca.
 
 ## Límites conocidos
 
 - Las letras recortadas tipo revista del original no están aquí (usa la skill `comic-edit`).
 - El abombado es un modelo polinómico ajustado a ojo; reproduce tamaños y curvatura, no una lente concreta.
-- El ejemplo usa película de 1947 en blanco y negro: con material a color el parecido de look sube sin tocar nada.
+- En 9:16 la toma horizontal de 1080p se amplía dentro de la lente: se ve un poco más suave que en 16:9.
 
 ## Piezas que embonan
 

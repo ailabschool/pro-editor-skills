@@ -1,119 +1,117 @@
 ---
 name: portal-iris-zoom
-description: "Úsala para editar por código el efecto “portal en el iris”: zoom a un ojo macro hasta que la pupila se vuelve una ventana circular a otra imagen, la ventana crece, corta a una ráfaga de planos de 2 cuadros en positivo/negativo y regresa a la pupila; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala para editar por código el efecto «portal en el iris» con un ojo filmado en macro: la pupila se vuelve ventana a otra imagen, crece, corta a una ráfaga de tomas de 2 o 3 cuadros, regresa a la pupila, el ojo parpadea y vuelve a abrirse a otro mundo; para ganchos, recuerdos, sueños o cambio de escena; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Portal en el iris (zoom a la pupila)
 
-Reconstruye el reel de referencia DfSJ2P5hE-3 (7.3 s, 175 cuadros a 23.976 fps) con el motor `proedit`.
-Solo lo visual. Mediciones completas en `references/analisis.md`; fichas por técnica en `references/escenas.md`;
-claves generales del EDL en `references/EDL.md`.
-
-## Antes de usarla: para que te salga igual
-
-Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
-
-1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
-3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/portal_iris`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
-4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
-5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
-
-| Si pasa esto | Es por esto | Haz esto |
-|---|---|---|
-| «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
-| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
-| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
-| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
-| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
-
-## Qué hace el efecto (reglas medidas)
-
-1. **Látigo**: arranca en piel (sobre la ceja) y baja al ojo en 4 cuadros con desenfoque vertical; cada cuadro recorre
-   la mitad del anterior (1.2 → 0.62 → 0.30 → 0.08 altos de cuadro).
-2. **Espera**: 15 cuadros de ojo macro quieto (respira +1 %). Pupila en (0.464 W, 0.445 H), radio 0.117 H; iris 0.455 H.
-3. **Parpadeo**: la pupila se pone blanca · negra · blanca, 1 cuadro cada una.
-4. **La pupila es la ventana**: mismo centro y mismo radio. El ojo se escala anclado en la pupila; no hay un círculo
-   aparte. Borde duro, sin aro ni brillo, apenas irregular (±2 %).
-5. **Empuje**: 6 cuadros lentos (+1 %/cuadro) y luego el radio crece +0.0235 H por cuadro (lineal en radio) hasta 0.76 H.
-6. **Corte**: la ventana no llega a llenar el cuadro; en 0.76 H se corta a cuadro completo. El contenido ya estaba
-   en su lugar, así que el corte no salta.
-7. **Ráfaga**: cada imagen dura **2 cuadros**; cada motivo **6 cuadros** = positivo · negativo (o gris oscuro) · positivo.
-   Cortes secos. A veces un salto de escala de 5–25 % entre estados. Casi todo en blanco y negro; color solo de acento.
-8. **Regreso**: el contenido reaparece como ventana en 0.82 H y encoge −0.0185 H por cuadro; en la pupila normal el
-   retroceso acelera 4 cuadros y frena en seco. Espera de 10 cuadros y látigo de vuelta a la piel.
-
-## Técnica → cómo se pide
-
-Todo es una escena: `{"scene": "ip_portal", "dur": 175, ...}` (plugin `scripts/kit/fx/ip_portal_iris.py`).
-
-| Técnica | Clave del plano |
-|---|---|
-| Ojo macro por código | `"ojo": {}` (opciones: `cx`, `cy`, `r_pupila`, `r_iris`, `iris`, `iris_claro`, `piel`, `esclera`) |
-| Ojo desde una foto | `"ojo": {"src": "src/ojo.jpg", "centro": [x, y], "r_pupila": r}` |
-| Zoom anclado en la pupila | `"radio": [[cuadro, r/H], ...]` (escala = r / 0.117) |
-| Látigo | `"pan": [[cuadro, altos], ...]`; `"obturador": 0.5` |
-| Ventana en la pupila | `"ventana": [desde, hasta]`, `"dentado": 0.018`, `"escala_contenido": 0.6`, `"r_lleno": 0.78` |
-| Cuadro completo | `"lleno": [desde, hasta]` |
-| Qué se ve | `"contenido": [[cuadro, {"gen": ..., "var": "pos|neg|gris|osc|negc", "z": 1, "blur": 0, "mezcla": [item, a], "bulto": r}], ...]` |
-| Aro de color (opcional) | `"borde": {"color": "#ff7a1a", "px": 0.007, "brillo": 0.5}` |
-
-Generadores (`gen`): `blanco`, `negro`, `marmol`, `nube`, `venas`, `multitud`, `ojo_ascii`, `ojo_puntos`, `malla`,
-`manos_lineas`, `figura_ondas`, `tunel`, `termico`, `rayosx`, `imagen` (archivo con `recorte`, `inv`, `espejo`,
-`duotono`, `acentos`). Para un motivo nuevo añade una función `g_nombre(W, H, it)` al diccionario `GEN`.
-
-## Receta
-
-1. Copia `scripts/examples/portal_iris/` y edita `build_edl.py`: las tablas `RADIO` y `PAN` ya traen los valores
-   medidos; cambia solo la lista `C` (contenido). `tres(f, item)` crea un motivo de 6 cuadros.
-2. Para otra duración conserva las pendientes (+0.0235 H y −0.0185 H por cuadro) y la cadencia de 2 cuadros; alarga
-   la ráfaga añadiendo motivos, no estirando cada uno.
-3. Material propio: imágenes de dominio público o CC0 con `gen: "imagen"`; anótalas en `CREDITS.md`.
-4. Prueba con cuadros sueltos antes del render:
-   `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 44 cuadro.png`
-5. Render: `python3 ../../kit/proedit.py edl.json salida.mp4` (175 cuadros en 1080p tardan 1–2 min; la placa del ojo
-   se genera una vez, ≈10 s, y queda en la carpeta temporal).
-
-## QA
-
-- La pupila/ventana no se mueve del punto (0.464, 0.445) durante el zoom.
-- Ninguna imagen de la ráfaga dura más de 2 cuadros iguales; ningún motivo más de 7.
-- El corte a cuadro completo (y el de regreso) no cambia la posición del contenido.
-- Blancos y negros puros en la ráfaga: `finish` con `vignette` 0, `bloom` 0, `cap` 1.
-- Con HyperFrames: `measure energy REF.mp4 TUYO.mp4` debe dar r ≥ 0.9 y lag 0 (la reconstrucción da r 0.927,
-  mean_ratio 1.05; look: luma ×1.10, contraste ×0.93, saturación ×1.21).
-- Nada de fotogramas, personas ni marcas del reel original.
-
-## Formatos: 16:9 y 9:16
+**La ventana es la pupila**: mismo centro y mismo radio. El ojo se agranda anclado en ella y lo que hay detrás corre vivo. Medido
+cuadro por cuadro en un reel de 7.3 s; el ejemplo lo aplica a tomas filmadas y le suma una segunda zambullida.
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/portal-iris-zoom.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
-Medido en 16:9 (1920×1080); el mismo EDL sale en vertical 9:16 (1080×1920) sin cambiar `radio` ni `pan`.
+## Lo que hace que se vea de editor profesional
 
-- **Cómo pedirlo**: `python3 build_edl.py --formato 9:16` (o con `--ailab`) escribe `edl_916.json` / `edl_ailab_916.json`; sin argumento escribe los 16:9 de siempre. En un EDL propio: `"w": 1080, "h": 1920` o `"formato": "9:16"`.
-- **Unidad**: en 16:9 `radio`, `pan` y `borde.px` van en altos de cuadro; en vertical (y 1:1) el plugin los mide contra el **lado corto** (el ancho, 1080). El iris (0.455) llena el ancho igual que en 16:9 llena el alto, y la ventana con `radio` 0.78 cubre todo el ancho y el 88 % del alto antes del corte a cuadro completo.
-- **Ojo**: es el mismo ojo 16:9 visto por una ventana vertical; la placa se dibuja con más piel arriba (ceja) y abajo (párpado inferior y mejilla). La pupila queda en x 46 %, y 44.5 % del cuadro. Con foto (`ojo.src`) la escala también sigue al lado corto: usa una foto con piel suficiente arriba y abajo.
-- **Ráfaga a cuadro completo**: `manos_lineas` y `termico` se giran 90° (una mano entra por arriba y otra por abajo); `ojo_puntos` y `ojo_ascii` se dibujan apaisados y centrados sobre negro; las imágenes (`imagen`) se recortan a cubrir: revisa que el `recorte` deje el motivo al centro.
-- **Texto** (solo versión de marca): el título del motor va en fracción del alto; en vertical usa `size` 0.085 y `y` 0.70 (dentro del área segura, 13 %–76 %).
+1. **Un ojo filmado, nítido y con la pupila limpia.** Un ojo dibujado o borroso echa a perder todo lo demás.
+2. **Todo rima con el iris**: anillos de agua, chispas, luces en rayos, un túnel redondo. El centro del motivo cae en la pupila.
+3. **Tintas sacadas del propio ojo**: oro y plata en la ráfaga; un solo color frío para la segunda zambullida.
+4. **Una idea**: primero todo compite por la mirada; después del parpadeo queda una sola cosa.
+5. **El último cuadro es el primero**: se repite sin corte.
+
+## Antes de usarla: para que te salga igual
+
+1. `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo).
+2. **Trae el material**: `python3 scripts/kit/material.py scripts/examples/portal_iris` (12 cortes de Mixkit; su licencia no permite repartirlos sueltos).
+3. **Comprueba tu máquina**: `python3 scripts/kit/verificar.py scripts/examples/portal_iris` debe terminar en «Todo listo».
+4. **Con tu ojo**: mide el centro de la pupila en varios segundos del clip y ponlos en `PUPILA`; mide su radio y ponlo en `r_clip`.
+5. **Mira antes de renderizar**: `python3 scripts/kit/proedit.py edl.json --sheet hoja.jpg --every 4 --escala 0.4`.
+6. **Mide destellos**: `python3 scripts/kit/destellos.py edl.json`.
+
+| Si pasa esto | Es por esto | Haz esto |
+|---|---|---|
+| «Falta el archivo de material…» | Mixkit no permite repartir el clip | corre `material.py`, o pon tu clip con ese nombre |
+| La ventana no coincide con la pupila | `PUPILA` o `r_clip` mal medidos | revísalos con `--still` en el cuadro donde se abre |
+| Se ve una orilla en espejo | moviste `cam.x` o `cam.y` sin escalar | sube `cam.s`: el margen es (s − 1) / 2 |
+| El ojo se ve lavado | macro con mucha luz | `gamma` 1.6–1.9 y `luz` que caiga hacia las orillas |
+
+```bash
+cd scripts/examples/portal_iris
+python3 build_edl.py                     # edl.json (16:9) y edl_ailab.json
+python3 build_edl.py --formato 9:16      # edl_916.json y edl_ailab_916.json
+python3 ../../kit/proedit.py edl.json salida.mp4      # 13.1 s, sin texto en pantalla
+```
+
+## Escenas del ejemplo «Un parpadeo»
+
+| Cuadros | Qué pasa |
+|---|---|
+| 0–24 | ojo abierto, respira +3 % |
+| 25–27 | la pupila parpadea blanco, negro, blanco |
+| 28–60 | la ventana crece; imagen nueva cada 2 o 3 cuadros, aquí sí en positivo y negativo |
+| 61–133 | ráfaga a cuadro completo: once tomas de 5 a 9 cuadros, cada una en 2 o 3 estados (tinta o tamaño) |
+| 134–165 | la imagen regresa a la pupila |
+| 171–182 | parpadeo filmado, a su velocidad |
+| 194–255 | segunda zambullida: un solo plano, un túnel que se abre |
+| 256–284 | el túnel a cuadro completo, hacia la luz |
+| 285–314 | el párpado se abre y llega al primer cuadro |
+
+## Reglas medidas
+
+| Regla | Valor |
+|---|---|
+| Empuje | el radio crece lineal, cerca de +0.0235 lados cortos por cuadro; regreso −0.0195 |
+| Corte a cuadro completo | en radio **0.77**: la ventana no llega a tapar el cuadro |
+| Cadencia | 2 o 3 cuadros por estado, 5 a 9 por toma |
+| Entre estados | cambia tinta, signo o escala (×1.1–1.4), nunca las tres |
+| Borde | duro, sin aro ni brillo; `dentado` 0.003 (con 0.012 o más se ve poligonal) |
+| Regreso | frena en seco y espera antes de parpadear |
+
+## Técnica → cómo se pide
+
+Escena `{"scene": "ip_portal", "dur": N, ...}` (plugin `scripts/kit/fx/ip_portal_iris.py`).
+
+| Técnica | Clave |
+|---|---|
+| Ojo filmado | `"ojo": {"src": "src/ojo.mp4", "reloj": [[cuadro, segundo], …], "pupila": [[segundo, x, y], …], "r_clip": .096, "r_pantalla": .108, "cx": .495, "cy": .48}` |
+| Elegir cuándo parpadea | `reloj`: detén, acelera o salta el clip mientras la ventana lo tapa |
+| Ojo desde foto o por código | `"ojo": {"src": "ojo.jpg", "centro": [x, y], "r_pupila": r}` · `"ojo": {}` |
+| Zoom | `"radio": [[cuadro, r], …]` en lados cortos |
+| Ventana y cuadro completo | `"ventana": [[25, 166], [194, 256]]`, `"lleno": [[61, 134], [256, 285]]` |
+| Toma viva dentro de la pupila | `{"gen": "toma", "src", "in", "desde", "speed", "cam", "tono", "look", "var": "pos" o "neg"}` |
+| Un motivo de la ráfaga | `motivo(f, toma, (cuadros, tinta, signo, escala), …)` en `build_edl.py` |
+| Látigo vertical de piel a ojo | `"pan": [[cuadro, altos], …]` (el reel lo usa; pide piel arriba del ojo) |
+| Aro de color (opcional) | `"borde": {"color": "#ff7a1a", "px": 0.007, "brillo": 0.5}` |
+
+Siguen disponibles los generadores por código (`marmol`, `venas`, `malla`, `rayosx`…): sirven de acento, no de sustituto de la toma.
+
+## Destellos (léelo antes de publicar)
+
+El reel alterna positivo y negativo a cuadro completo durante dos segundos: puede lastimar a personas fotosensibles. Aquí el negativo
+rápido vive solo dentro de la ventana chica; a cuadro completo hay uno, y la ráfaga cambia de tinta entre tomas oscuras. Ninguna versión
+pasa de **3 destellos en un segundo** según `kit/destellos.py`.
+
+## Errores comunes
+
+- Más de dos zambullidas: a la tercera ya es truco.
+- Tomas claras seguidas de tomas oscuras a cuadro completo.
+- Motivos sin centro: la ventana parece un recorte cualquiera.
+- Aro, brillo o sombra en el borde.
+
+## Formatos: 16:9 y 9:16
+
+En 16:9 se ve el ojo completo con párpados. En 9:16 el iris llena el ancho y la pupila mide 0.192 lados cortos; cada toma tiene su propio encuadre.
 
 ## Versión AI Lab School
 
-`python3 build_edl.py --ailab` genera `edl_ailab.json`:
+`edl_ailab.json` y `edl_ailab_916.json`: tintas en naranja `#ff7a1a`, «Todo compite por tu mirada.» al abrir y «Elige una sola cosa.» en el parpadeo.
 
-- Aro del portal naranja **#ff7a1a** (`borde` con `px` 0.007 y `brillo` 0.5); resto en negro y blanco.
-- **Una sola palabra** en Montserrat Black, blanca, solo en el gancho (cuadros 8–22, durante la espera), abajo al
-  centro. Ningún texto durante el zoom ni la ráfaga.
-- Un solo empuje y un solo regreso: no repitas el zoom dentro de la misma pieza.
-- Motivos de la ráfaga sobre IA y aprendizaje (redes, mallas, datos, manos, figura) en blanco y negro con acento naranja.
-- Cierre fuera de este efecto: tarjeta negra con el llamado a comentar y seguir.
+## Qué cambió en esta versión
 
-## Límites
-
-- El ojo generado tiene la forma, el color y el encuadre del original pero es menos fotográfico; para más realismo
-  usa una foto macro CC0 con `ojo.src`.
-- Los motivos del ejemplo sustituyen a los del reel (grabados CC0 del Cleveland Museum y gráficos por código).
+- Ojo filmado y ráfaga de tomas reales; antes el ojo era dibujado y la ráfaga eran grabados y gráficos.
+- El plugin acepta ojo en video con reloj y pupila medida, tomas vivas y varias ventanas.
+- Segunda zambullida, parpadeo real y cierre en bucle. No lleva el látigo del reel: el clip no trae piel suficiente arriba.
 
 ## Piezas que embonan
 

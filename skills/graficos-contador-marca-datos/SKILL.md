@@ -5,16 +5,49 @@ description: Úsala para construir por código los gráficos de un video de cort
 
 # Gráficos: contador, marca y datos
 
-Medidos en `DgseSddIpQy`. Tamaños como fracción del alto del cuadro en 16:9 (del lado corto en 9:16; ver «Formatos»). Tipografía de salida: Montserrat.
+Medidos en `DgseSddIpQy`. Tamaños como fracción del alto del cuadro en 16:9 (del lado corto en 9:16; ver «Formatos»). Tipografía de salida: Inter.
 
 ## Antes de usarla: para que te salga igual
 
 Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se usa desde el repo o desde el paquete de `montaje-documental-hipercorte`. Si eres un agente, no te saltes estos pasos.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH. Las fuentes vienen en `kit/fonts`; si falta una, el motor se detiene y lo dice.
-2. **Comprueba tu máquina**: `python3 kit/verificar.py examples/demo-hipercorte` debe terminar en «Todo listo» (su material viene en el repo).
-3. **Con tu contenido** cambia textos, clips y tiempos; no cambies tamaños, curvas ni colores de las reglas: son las medidas del video de referencia.
-4. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
+2. **Trae el material del ejemplo**: `python3 kit/material.py examples/hipercorte_tecnicas`. La carta, la tabla y el satélite ya vienen; los clips de Coverr se bajan porque su licencia no permite repartirlos sueltos.
+3. **Comprueba tu máquina**: `python3 kit/verificar.py examples/hipercorte_tecnicas` debe terminar en «Todo listo».
+4. **Parte del ejemplo de esta skill**: `examples/hipercorte_tecnicas/edl_contador_169.json` y `edl_contador_916.json`; los escribe `build_edl.py --cual contador`. Cambia material, textos y tiempos; deja tamaños y curvas.
+5. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12 --escala 0.4`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
+
+## El ejemplo, plano por plano (8.7 s)
+
+La ola de la boya 46006 y su llegada, 33 horas después, a la boya 46232. Todos los números son lecturas reales de NOAA.
+
+| Segundo | Gráfico | Tipo | Por qué funciona |
+|---|---|---|---|
+| 0.0 | 0.0 → 12.3 metros | `contador_relieve` | Corre encima de un corte y frena en seco |
+| 1.4 | 27 · 18 h → 29 · 03 h | `ht_tablero` | Casi negro: la frase se lee encima |
+| 2.5 | Cuatro surfistas marcados | `ht_rastreo` | Las cajas siguen a personas de verdad |
+| 4.1 | 19 horas de oleaje | `ht_horizonte` | La gráfica está parada en el mar y se refleja |
+| 5.7 | energía | `title` + `band` | Una palabra cruza el corte |
+| 7.0 | 33 horas | `wordbuild` | La marca se arma con puntos |
+
+### Datos parados en la toma: `ht_horizonte`
+```json
+{"type": "ht_horizonte", "start": 0, "dur": 38, "valores": [1.97, 2.63, 4.01, 4.54, 3.61], "y": 0.47, "alto": 0.30, "x0": 0.12, "x1": 0.88, "entra": 22, "marca": "4.5 m"}
+```
+`y` es el horizonte de tu toma. La barra mayor se enciende sola en `clave`. Usa una toma oscura y quieta.
+
+### Tablero de paletas: `ht_tablero`
+`valores` [[izquierda, derecha], …] y `per` (cuadros por valor, número o lista). `luz` 0.55 deja las cifras al 30–45 % de brillo, como en el reel. Los paneles se apilan en vertical.
+
+### Rastreo real: `ht_rastreo`
+```json
+{"scene": "ht_rastreo", "src": "src/arriba.mp4", "in": 2.6, "dur": 38, "look_toma": "teal", "une": 1,
+ "objetos": [{"p": [0.336, 0.668], "n": "01", "f": 3, "b": [0.30, 0.15]}, {"p": [0.827, 0.478], "n": "02", "f": 6, "b": [0.19, 0.19]}]}
+```
+`p` es la posición en el primer cuadro del plano, en fracción de la toma; `b`, la caja en fracción del lado corto. `une` traza líneas desde ese objeto. Pon la frase donde no pasen líneas.
+
+### Fuente del dato: `ht_mono`
+Uno o dos renglones chicos que dicen de dónde sale el número: `lineas`, `x`, `y`, `size` 0.018, `alfa`, `lado`.
 
 ## Contador gigante
 
@@ -92,7 +125,9 @@ Con logotipo real: `{"type": "image", "src": "logo.png", "h": 0.17, "fade_in": 6
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/graficos-contador-marca-datos.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
+Arriba, seis momentos de `edl_contador_169.json`; abajo, los mismos en `edl_contador_916.json`. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Se pide con `"w"`/`"h"` (o `"formato": "9:16"`) en el EDL; en los ejemplos, `build_edl.py --formato 9:16`. Los gráficos se miden sobre el **lado corto** (en 16:9 es el alto, como en las tablas de arriba), salvo `title`, que es fracción del alto.
 
@@ -111,3 +146,13 @@ Todo texto queda dentro de x 0.07–0.93 e y 0.13–0.76 (área segura de Reels/
 ## Fondos generados
 
 Campo de palabras o fórmulas en 3 capas con paralaje, cian grisáceo `#3a5a6a` al 30–40 %, desenfocadas según la capa: `{"type": "textfield", "words": [...]}`. Sirve de fondo entre planos de archivo.
+
+## Qué cambió en esta versión
+- Ejemplo propio con datos reales y mar filmado; antes mostraba cuadros de la demo en blanco y negro.
+- Gráficos nuevos `ht_horizonte`, `ht_tablero`, `ht_rastreo` y `ht_mono`. `counter`, `flip`, `bars` y `boxes` siguen sirviendo.
+- El título de una palabra baja de `size` 0.2 a 0.15 (0.066 en 9:16).
+
+## Errores ya vistos
+- Tablero gris claro con el subtítulo encima: no se lee. Baja `luz`.
+- Cajas al azar sobre la toma: se notan falsas. Usa `ht_rastreo`.
+- Un número sin origen: agrega `ht_mono` con la fuente, o no lo pongas.

@@ -28,13 +28,13 @@ python3 scripts/kit/bloques.py montaje.json --formato 9:16 --render   # además,
 Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies; si falta una, el motor se detiene y lo dice.
-2. **Material del ejemplo**: viene completo dentro del paquete; no hay nada que bajar.
+2. **Trae el material del ejemplo**: `python3 scripts/kit/material.py scripts/examples/montaje_bloques`. Baja 9 clips de Mixkit y los corta igual (2–4 minutos). No vienen en el paquete porque su licencia deja usarlos dentro de un video, también comercial, pero no redistribuirlos sueltos.
 3. **Comprueba tu máquina**: `python3 scripts/kit/verificar.py scripts/examples/montaje_bloques`. Debe terminar en «Todo listo». Si marca FALLA, el mensaje dice cómo corregirlo; no sigas hasta que pase.
 4. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` y compárala con `formatos.jpg`.
 
 | Si pasa esto | Es por esto | Haz esto |
 |---|---|---|
-| «Falta el archivo de material…» | El EDL nombra un clip o imagen que no está | Pon tu archivo con ese nombre o corrige la ruta (relativa al EDL) |
+| «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
 | «falta la fuente…» | Copiaste el kit sin `fonts/` | Vuelve a copiar la carpeta `scripts/kit` completa |
 | «escena desconocida» o el gráfico no aparece | Falta el plugin en `scripts/kit/fx/` | Copia el kit completo; el nombre se escribe tal cual aparece aquí |
 | El texto queda chico o cortado en vertical | Cambiaste `w`/`h` a mano | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
@@ -47,7 +47,9 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 | `"puente"` | La palabra que une (`""` para solo la forma) | `forma`, `dur`, `piel` |
 | `"src"` | Una toma tuya, etalonada con la piel | todo lo que acepta un plano del EDL |
 
-`"piel"` arriba es la de todo el montaje; en un bloque, solo la de ese bloque. `"une"` en un bloque manda sobre cómo entra: `"corte"`, el nombre de una transición o `{"type": "tg_iris", "frames": 6}`.
+`"piel"` arriba es la de todo el montaje; en un bloque, solo la de ese bloque. También puede ir a la medida: `{"como": "nombre", "acento": "#e8b86a", "finish": {…}}`. `"une"` en un bloque manda sobre cómo entra: `"corte"`, el nombre de una transición o `{"type": "tg_iris", "frames": 6}`.
+
+**Cada formato, con su encuadre**: cualquier parte de un bloque acepta su ajuste con el nombre del formato: `"toma": {"src": "a.mp4", "cam": {…}, "9:16": {"cam": {…}}}`, `"lugar": "izq", "9:16": {"lugar": "abajo-izq"}`.
 
 **Un bloque `"edl"` entra intacto**: conserva sus cuadros por segundo (12, 18, 25, 30, 60…), subtítulos, gráficos y acabado. Si pides 9:16 y apuntas al horizontal, busca solo el hermano (`edl_916.json`); si no existe, lo dice y lo centra sobre su propio fondo desenfocado.
 
@@ -80,12 +82,28 @@ El informe dice qué eligió y por qué. Si no te gusta, pon `"une"`.
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-## El ejemplo
-`scripts/examples/montaje_bloques/` une tres skills de papel (`animacion-papel-rojo-negro` a 30 cuadros por segundo, `montaje-collage-papel` y `cuaderno-mapa-mental-dibujado`) con lista, comparación, dos puentes y cierre. El plan está en `montaje_papel.json`: cámbialo y corre `python3 build_edl.py`.
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/montaje-por-bloques.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
+## El ejemplo: «El libro que nadie pidió» (19.1 s)
+Siete bloques con tres estilos y **un solo revelado** (`LIBROS`, en `build_edl.py`): eso, más que las transiciones, es lo que los hace un mismo video.
+
+| Segundo | Bloque |
+|---|---|
+| 0.0 | `bloques/gancho_*.json` (24 cuadros/s): ráfaga con subtítulo al centro, de `montaje-documental-hipercorte` |
+| 2.8 | Pieza **dato** sobre la toma: 39.8 % |
+| 6.0 | `bloques/zoom_*.json` (30 cuadros/s): cada plano se encoge dentro del siguiente, de `zoom-infinito-mosaico`; con `"queda": false` en cada nivel, la foto chica se disuelve y el plano queda limpio |
+| 9.2 | Pieza **pregunta**: «¿y si el tuyo sigue ahí?» |
+| 11.5 | **Puente**: «porque» |
+| 12.4 | Pieza **cita**, con la piel de `montaje-documental-archivo-tipografico` |
+| 16.5 | Pieza **cierre**: «ábrelo tú.» |
+
+El plan está en `montaje.json`. En el repo completo hay otros tres planes con partes de más skills: `montaje_papel.json`, `montaje_oscuro.json` y `montaje_curva.json`.
+
+**Lo que echa a perder un montaje**: que cada bloque traiga su propio color, más de tres estilos, una transición distinta en cada unión, dos piezas de texto seguidas sobre fondo liso.
 
 ## Qué hay en la skill
 - `scripts/kit/bloques.py`: el ensamblador (usa `--help`). `scripts/kit/fx/bl_bloques.py`: piezas, puentes y anidado. `scripts/kit/pieles.json`, `scripts/kit/continuaciones.json`: los datos.
-- Trae las tres skills del ejemplo. Para usar bloques de otra, copia de esa skill su `scripts/kit/fx/*.py`, sus fuentes y su carpeta de ejemplo; en el repo completo ya está todo junto.
+- Trae lo que usa el ejemplo. Para usar bloques de otra, copia de esa skill su `scripts/kit/fx/*.py`, sus fuentes y su carpeta de ejemplo; en el repo completo ya está todo junto.
 - `references/EDL.md`: todo lo que acepta un EDL.
 
 **Límites**: no mezcla audio (hazlo al final con `diseno-sonoro-por-cortes`) y mantiene abiertos hasta 3 EDL a la vez; volver a uno que ya se cerró tarda un poco más, no cambia el resultado.

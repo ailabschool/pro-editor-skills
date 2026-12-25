@@ -33,6 +33,12 @@ El estilo de casa: toma el oficio de los 30 videos de referencia (ritmo, escenas
 | `mmo_trama` | Imagen de 1 bit que se escanea renglón por renglón y se acerca hasta los 0 y 1 | `n`, `escaneo`, `zoom`, `punto`, `cifras`, `enc` |
 | `mmo_teletipo` | Conversación escrita en vivo; la máquina habla en naranja | `en` = cuadro en que empieza cada línea, `vel` |
 
+Gráfico `mmo_sombra` (en `gfx` del plano): oscurece con curva suave la parte baja de la imagen (`a` 0.62 sobre toma, 0.8 sobre papel o trama; `y0`, `y1`). `monta.py` lo pone solo donde hay subtítulo.
+
+**Subtítulo:** Inter-Medium, 7.2 % del alto en horizontal y 4.3 % en vertical (tamaño de letra; la mayúscula mide cerca de 5 y 3 %), blanco, **sin sombra ni contorno**. Se lee porque la base de la imagen está oscura, no porque la letra traiga adornos. Sobre un grabado claro sin `mmo_sombra` se pierde entre las líneas.
+
+**Contadores:** uno por idea. `mm_odometro` es para un año o para la cifra que sorprende; el tamaño de la foto (176 por 176) se entiende mejor alejándose de los puntos con `mmo_trama` (`zoom` de 13 a 8 y de 5 a 2.2).
+
 El resto viene de `hipercorte-editorial-partituras` (`mm_odometro`, `mm_muro`, `mm_panel`, `mm_tarjeta_negra`…).
 
 ## Cómo se monta
@@ -63,6 +69,8 @@ En el repo, las tres piezas terminadas (720p) están en `examples/historia_con_e
 ## Formatos: 16:9 y 9:16
 
 ![Los mismos momentos en horizontal y vertical](formatos.jpg)
+
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/historia-con-evidencia.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
 ## Antes de entregar
 

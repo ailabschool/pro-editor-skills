@@ -37,13 +37,16 @@ Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se 
 
 ## Escenas que se llenan con tu material
 
-El ejemplo «El espejo de oro» (24.5 s, 29 planos, 16:9 y 9:16) está hecho solo con clips y fotos modernas a color. Estas son las piezas; cópialas de `examples/demo-hipercorte/build_edl.py` y cambia `src`, textos e `in`:
+El ejemplo «El espejo de oro» (25 s, 33 planos, 16:9 y 9:16) mezcla gente filmada (técnicos, sala de control, un aplauso real) con imágenes modernas a color. Estas son las piezas; cópialas de `examples/demo-hipercorte/build_edl.py` y cambia `src`, textos e `in`:
 
 | Escena | Qué hace | Claves que vas a tocar |
 |---|---|---|
 | `ap_tarjeta` + `src` | Gancho: tu clip en una tarjeta luminosa que crece sobre un campo 3D de cifras. `desde: 13` hace que el primer cuadro ya sirva de miniatura | `src`, `in`, `foco` [x, y], `zoom`, `dentro` (look), `titulo` [chica, grande, chica], `titulo_escala`, `corre` (tarjeta a la derecha), `campo` (tus cifras), `detras` (imagen borrosa de fondo) |
 | `ap_zambullida` + `src` | Sigue la tarjeta y cae hacia un punto con giro, vetas de luz y partículas | las mismas y `punto` [x, y]; `in` = donde quedó la tarjeta |
 | gfx `contador_relieve` | Cifra gigante que nace girada y cruza el corte | `de`, `a`, `cuadros`, `persp`, `sufijo`, `alto`, `x`, `y` |
+| gfx `titulo_apertura` | El título del gancho en blanco puro, encima del acabado (`over_finish`) | `titulo` [chica, GRANDE, chica], `escala`, `separa` (baja la tercera si toca una j, g o p) |
+| gfx `sombra_texto` | Baja la luz de la toma solo detrás del renglón, sin caja | `fuerza` .3–.55, `w`, `h`, `x`, `y` |
+| escena `bt_flap` | Tablero de fechas casi negro: el subtítulo cae en el hueco entre mes y día | `valores` ["ENE 03", …], `condensa` .42, `hueco` [752, 1158] |
 | `panal` | Retícula de hexágonos de luz que converge sobre tu imagen | `src`, `luz`, `reticula`, `color` |
 | `tarjetas_tunel` | Tres clips inclinados sobre un túnel; la cámara empuja hacia el último | `srcs` [{`src`, `in`, `look`, `foco`, `zoom`}], `empuja`, `colores` |
 | `foto_viva` | Una foto fija que parece toma: cámara 2.5D por capas, humo o gas que fluye, chispas | `src`, `s`, `x`, `y`, `amp`, `mov`, `flujo`, `chispas`, `respira`; usa `<foto>_prof.jpg` |

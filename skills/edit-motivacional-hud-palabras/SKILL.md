@@ -52,7 +52,7 @@ Haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni en
 | Cámara que se apaga | escena `hm_hud` | `"apaga": 9`: la imagen se aplasta en una línea de luz en los últimos 9 cuadros |
 | Palabras sueltas sobre una toma | gráfico `hm_palabras` | `palabras [{t, x, y, size, in, out, fijo}]`; `fijo` = ya estaba en el cuadro 0 |
 | Rostro en rebanadas | escena `hm_rebanadas` | `base`, `foco [x, y]`, `desfase`; con `"tin": {"type": "hm_losetas"}` |
-| Túnel de fotos | escena `hm_tunel` | `tarjetas [rutas]`, `persona`, `arranque`, `bn_desde`, `cols`, `filas`, `hueco` |
+| Túnel de fotos | escena `hm_tunel` | `tarjetas [rutas]`, `persona`, `arranque`, `bn_desde`, `cols`, `filas`, `hueco`, `borde` (0 = sin marco), `brillo` (.55: las fotos no compiten con la cara) |
 | Caja de enfoque en el ojo | escena `hm_cara_codigo` | `caja {x, y, w, h}`; `x` y `y` aceptan [inicio, fin] para seguir al ojo |
 | También en el plugin, sin usar en este ejemplo | `hm_circulo`, `hm_calendario`, código verde de `hm_cara_codigo`, `estela` y `cerros` de `hm_silueta` | Dibujados por código: úsalos poco; se notan junto a lo filmado |
 
@@ -107,6 +107,7 @@ Los tamaños son fracción del ALTO: un EDL 16:9 puesto en 9:16 sale al doble. U
 
 ## Qué cambió en esta versión
 
+- La palabra va en blanco (`BLANCO`) cuando cae sobre piel, top rojo o silueta encendida: ahí el rojo no se lee. Las fotos del túnel van sin borde y 35 % más oscuras.
 - Ejemplo nuevo, filmado y a color, con una idea; antes era archivo en blanco y negro de 1947 con dibujos por código.
 - `apaga` en `hm_hud`, gráfico `hm_palabras`, caja que sigue al ojo y mates a cualquier resolución.
 - El material de la versión anterior sigue en `src/` porque es de dominio público; el EDL ya no lo usa.

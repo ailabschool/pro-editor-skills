@@ -12,12 +12,14 @@ material de dominio público. Solo visual: no incluye voz ni música.
 sepia), y cuatro planos largos dan el respiro: un grabado con etiqueta, una ventana de película, una escultura y el
 cierre con emblema. El dibujo a línea (grabado, espiral áurea) es el hilo que une esculturas, pinturas y fotos.
 
+**Lo que la levanta: dos esculturas filmadas, en color, entre los grabados.** En el ejemplo son un caballo dorado contra las nubes (17 cuadros) y una ninfa de bronce con corona dorada frente al río (59 cuadros, el plano más largo). El plano filmado va limpio: un grabado pegado encima se ve como calcomanía (la opción `grabado_encima` sigue ahí, para fondos lisos). Una foto fija con empuje no engaña a nadie: en la toma se mueven el agua y la luz. Van con `"tono": "museo"` (sombra café, luz crema, color contenido). Si puedes, filma las tuyas en un museo, desde abajo y con la cámara casi quieta.
+
 ## Antes de usarla: para que te salga igual
 
 Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
+2. **Material del ejemplo**: las láminas y pinturas vienen en `src/`; las tres tomas filmadas (Coverr, gratis pero no repartibles sueltas) se bajan y cortan con `python3 scripts/kit/material.py scripts/examples/filosofia_grabado`.
 3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/filosofia_grabado`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
 4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
@@ -92,6 +94,8 @@ Notas de uso:
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/documental-filosofia-grabado.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
 Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 

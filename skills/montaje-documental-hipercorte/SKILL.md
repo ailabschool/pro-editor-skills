@@ -47,17 +47,20 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 | Cámara sobre fotos y capturas, tarjetas inclinadas, muro, pantalla partida, ventana 4:3 | `references/camara-y-tarjetas.md` |
 | Contador, fechas gigantes, marca que se arma, título de una palabra, HUD, barras, cierre | `references/graficos.md` |
 | Línea de tiempo completa del original, paleta y ritmo medidos | `references/referencia-DgseSddIpQy.md` |
-| Un ejemplo que funciona | `scripts/examples/demo-hipercorte/build_edl.py` («El espejo de oro», 24.5 s, material moderno) y `scripts/examples/paridad/<tramo>/build_edl.py` (las 75.7 s, escena por escena) |
+| Un ejemplo que funciona | `scripts/examples/demo-hipercorte/build_edl.py` («El espejo de oro», 25 s, gente filmada) y `scripts/examples/paridad/<tramo>/build_edl.py` (las 75.7 s, escena por escena) |
 
 ## Escenas que se llenan con tu material
 
-El ejemplo «El espejo de oro» (24.5 s, 29 planos, 16:9 y 9:16) está hecho solo con clips y fotos modernas a color. Estas son las piezas; cópialas de `build_edl.py` y cambia `src`, textos e `in`:
+El ejemplo «El espejo de oro» (25 s, 33 planos, 16:9 y 9:16) mezcla gente filmada (técnicos, sala de control, un aplauso real) con imágenes modernas a color. Estas son las piezas; cópialas de `build_edl.py` y cambia `src`, textos e `in`:
 
 | Escena | Qué hace | Claves que vas a tocar |
 |---|---|---|
 | `ap_tarjeta` + `src` | Gancho: tu clip en una tarjeta luminosa que crece sobre un campo 3D de cifras. `desde: 13` hace que el primer cuadro ya sirva de miniatura | `src`, `in`, `foco` [x, y], `zoom`, `dentro` (look), `titulo` [chica, grande, chica], `titulo_escala`, `corre` (tarjeta a la derecha), `campo` (tus cifras), `detras` (imagen borrosa de fondo) |
 | `ap_zambullida` + `src` | Sigue la tarjeta y cae hacia un punto con giro, vetas de luz y partículas | las mismas y `punto` [x, y]; `in` = donde quedó la tarjeta |
 | gfx `contador_relieve` | Cifra gigante que nace girada y cruza el corte | `de`, `a`, `cuadros`, `persp`, `sufijo`, `alto`, `x`, `y` |
+| gfx `titulo_apertura` | El título del gancho en blanco puro, encima del acabado (`over_finish`) | `titulo` [chica, GRANDE, chica], `escala`, `separa` (baja la tercera si toca una j, g o p) |
+| gfx `sombra_texto` | Baja la luz de la toma solo detrás del renglón, sin caja | `fuerza` .3–.55, `w`, `h`, `x`, `y` |
+| escena `bt_flap` | Tablero de fechas casi negro: el subtítulo cae en el hueco entre mes y día | `valores` ["ENE 03", …], `condensa` .42, `hueco` [752, 1158] |
 | `panal` | Retícula de hexágonos de luz que converge sobre tu imagen | `src`, `luz`, `reticula`, `color` |
 | `tarjetas_tunel` | Tres clips inclinados sobre un túnel; la cámara empuja hacia el último | `srcs` [{`src`, `in`, `look`, `foco`, `zoom`}], `empuja`, `colores` |
 | `foto_viva` | Una foto fija que parece toma: cámara 2.5D por capas, humo o gas que fluye, chispas | `src`, `s`, `x`, `y`, `amp`, `mov`, `flujo`, `chispas`, `respira`; usa `<foto>_prof.jpg` |
@@ -149,7 +152,7 @@ El motor y las siete familias de escenas (`a_`…`g_`) componen en horizontal y 
 
 ## Piezas de AI Lab School
 
-- Tipografía Montserrat en todo: subtítulo `{"weight": "SemiBold", "size": 0.064, "tracking": -0.04}`. Inter (`"Inter-Medium"`) solo para réplicas exactas de la referencia.
+- Subtítulo del estilo: `{"weight": "Inter-Medium", "size": 0.064, "tracking": -0.03, "shadow": 0}`. Si la pieza es institucional, Montserrat `Medium` con las mismas medidas.
 - Marca en naranja, negro y blanco: look `ailab` en planos de acento y naranja `#ff7a1a` en puntos, barras y cierre (`logo_cierre` ya usa la marca propia).
 - El título en pantalla va solo en el gancho; sin golpes de zoom repetidos (la zambullida 1–2 veces por video).
 - Llamada a la acción: comentar y seguir la cuenta.
@@ -165,16 +168,18 @@ Personas, marcas, logotipos, textos y el material del video de referencia. Se re
 
 ## Material de los ejemplos
 
-- `scripts/examples/demo-hipercorte/src`: clips y fotos modernas (NASA, dominio público; ESA/Webb, CC BY 4.0). Autor, licencia y enlace de cada uno en su `CREDITS.md`.
+- `scripts/examples/demo-hipercorte/src`: clips de gente trabajando y fotos modernas (NASA, dominio público; ESA/Webb, CC BY 4.0). Autor, licencia y enlace de cada uno en su `CREDITS.md`.
 - `clip_*`, `still_*` y `extra/` dentro de `examples/demo-hipercorte/src` (solo en el repositorio; el paquete `.skill` no los trae por peso): archivo de los 40 y 50 con que se midió la paridad. Esos EDL lo nombran como `/home/claude/demo/src/…`; el motor lo encuentra solo, o en la carpeta que pongas en `PROEDIT_MEDIA`. `scripts/examples/paridad/c_dinero_tierra/gen_assets.py` genera sus imágenes.
 - **Qué material elegir**: a color, 1080p, con una luz clara y un solo sujeto. Es lo que más cambia el resultado. Una foto grande con `foto_viva` le gana a un clip viejo de 480p.
 
 ## Qué cambió (25 dic 2026)
 
-- El ejemplo es otro: antes, archivo en blanco y negro de los 50, oscuro y con poco en cuadro; ahora, material moderno a color de la NASA y ESA/Webb. Medido contra el reel en los primeros 25 s: movimiento por cuadro 14.2 (reel 13.7), saturación 124 (123), luz media 59 (67).
-- Escenas nuevas o abiertas a tu material: la tabla de arriba.
-- El archivo viejo (`clip_*`, `still_*` y `extra/` en `examples/demo-hipercorte/src` del repositorio) queda solo para la reconstrucción medida; el ejemplo ya no lo usa.
-- **Lo que sigue por debajo del reel**: el reel tiene rostros en primer plano y tomas propias filmadas; aquí no hay rostros a propósito (nadie identificable) y la luz media queda un poco más baja.
+- **Gente filmada.** Donde había oro plano y nebulosas fijas ahora hay técnicos, manos con guantes, la sala de control y el aplauso real del 8 de enero de 2022. Regla: por cada dos imágenes del tema, una persona haciendo algo.
+- **La letra del reel.** Subtítulo en `Inter-Medium`, `tracking` −0.03, `shadow` 0; la palabra sola mide 0.15 del alto, no 0.235.
+- **La fecha es oscura** (`bt_flap`) y la frase cae en el hueco, nunca encima de un número.
+- **Subtítulo sobre dorado o cielo claro**: `sombra_texto` detrás del renglón; no le pongas sombra a la letra.
+- **Un solo etalonado**: el contraste va en el `gamma` de cada look; `finish.contrast` alto tiñe los negros de café.
+- **Lo que sigue por debajo del reel**: allá hay rostros de frente en entrevista propia; aquí las personas salen de lado, de espaldas o con cubrebocas.
 
 ## Piezas que embonan
 

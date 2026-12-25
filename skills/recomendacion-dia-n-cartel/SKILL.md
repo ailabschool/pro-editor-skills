@@ -57,20 +57,24 @@ Sin etalonaje: `look: "none"` y acabado neutro.
 
 **Título del gancho** (bloque centrado en y = 0.50)
 - Línea 1: serif regular 0.027 H, amarillo #fbfa4e, 5–7 palabras, con **una palabra clave en negrita cursiva** al final.
-- Línea 2: sans Black en MAYÚSCULAS 0.0625 H, #fbfa87, **0.8–0.9 del ancho** (10–14 letras).
+- Línea 2: en el ejemplo, la misma serif a 0.036 H con la palabra clave en negrita cursiva (`"estilo": "serif2"`). El reel usa ahí
+  una sans Black en mayúsculas de 0.0625 H (`"estilo": "grande"`, 0.8–0.9 del ancho): sigue disponible, pero solo si tu imagen aguanta
+  un letrero encima; en serif chica manda la película.
 - Línea 3: serif 0.023 H, 2 palabras.
 - Resplandor amarillo #f2e500; sin caja ni contorno. Interlínea 0.93.
 - Cada palabra entra por corte en un múltiplo de 3 cuadros, **ya en su posición final**. Cadencia del original:
   3 · 6 · 9 · 12 · 15 · 21 | 39 · 48 | 63 · 66. Segunda frase (0.036 H): 81 · 84 · 87 · 90 · 98 | 112 · 118 · 122.
 
-**Tarjeta «DÍA N»**: fondo #1a1919, retícula cuadrada gris #383737 de 2 px cuyo paso va de 0.050 a 0.080 del ancho; texto
-ultracondensado morado #ae74f8 que crece de 0.37 a 0.77 del ancho en 41 cuadros; etiqueta blanca ExtraBold encima, de
+**Tarjeta «DÍA N»**: fondo #1a1919, retícula cuadrada gris #363535 de 2 px cuyo paso va de 0.050 a 0.080 del ancho; texto
+ultracondensado morado #ae74f8 que crece de 0.37 a 0.77 del ancho en 41 cuadros; etiqueta blanca serif encima, de
 0.545 × ese ancho; todo **a doses** (12 imágenes por segundo); la retícula crece menos que el texto (paralaje).
 
-**Tarjeta del cartel**: misma retícula (paso 0.053 → 0.056); cartel **2:3** centrado que crece de 0.616 a 0.70 del ancho en
-96 cuadros, lineal, a doses; sombra suave, sin borde.
+**Tarjeta del cartel**: misma retícula (paso 0.053 → 0.056); cartel **2:3** que crece ×1.13 en 96 cuadros, lineal, a doses;
+sombra suave, sin borde. En el reel va de 0.616 a 0.70 del ancho y el subtítulo cae encima; aquí, en vertical, va de 0.565 a 0.64 con
+centro en y 0.44: termina en y 0.71 y el subtítulo (0.74) se lee sobre la retícula, nunca sobre el cartel.
 
-**Subtítulo**: serif regular **0.022 H (42 px)**, amarillo **#f6d310**, sombra fina marrón, una línea centrada en
+**Subtítulo**: serif regular **0.022 H (42 px)**, amarillo **#f6d310**, sombra suave y ancha casi negra (0.30 del cuerpo; en el
+reel es fina, pero sobre dibujos claros se pierde), una línea centrada en
 **y = 0.74**. Por bloques: la frase corta completa (2–6 palabras, típico 4), **≈ 1 bloque por segundo**, corte seco. Los
 bloques siguen a la voz, no a los cortes. Desde la primera tarjeta nunca hay un cuadro sin subtítulo.
 
@@ -95,7 +99,8 @@ bloques siguen a la voz, no a los cortes. Desde la primera tarjeta nunca hay un 
    (faster-whisper) y pon cada bloque en el cuadro de su primera palabra.
 3. **Título**: frase 1 en tres líneas (promesa · dos palabras grandes · remate) y frase 2 en dos líneas (el «pero»).
    Marca una palabra clave por línea serif.
-4. **Cartel**: `python3 hacer_cartel.py` (cambia `TITULO`, `BAJADA` y colores) o usa una imagen 2:3 propia.
+4. **Cartel**: el mejor cartel es un cuadro de la obra a sangre con el título en serif: `python3 hacer_cartel.py` (cambia el clip, el
+   cuadro y los dos textos de `cartel_pelicula`) o usa una imagen 2:3 propia.
 5. **EDL**: copia `scripts/examples/recomendacion_dia/`, edita las listas de `build_edl.py` y corre
    `python3 hacer_cartel.py && python3 build_edl.py`.
 6. **Revisa con cuadros sueltos** antes de renderizar: `python3 ../../kit/proedit.py edl.json --still 70 t.png` (título
@@ -105,9 +110,9 @@ bloques siguen a la voz, no a los cortes. Desde la primera tarjeta nunca hay un 
 
 ## QA
 - La ráfaga corta cada 3 cuadros exactos y no repite escena; ninguna palabra del título entra fuera de un corte.
-- La línea grande del título mide 0.8–0.9 del ancho y las letras no se enciman.
+- El título no pasa de 0.75 del ancho y no lleva mayúsculas pesadas encima de la película.
 - El subtítulo cabe en una línea (≤ 0.75 del ancho), no tapa caras y no coincide con texto del cartel.
-- La tarjeta del día sale por corte con el texto a ≈ 0.77 del ancho; el cartel termina a ≈ 0.70.
+- La tarjeta del día sale por corte con el texto a ≈ 0.77 del ancho; el cartel vertical termina a ≈ 0.64, arriba del subtítulo.
 - En los cuadros 2–3 de la fuga fuerte el cartel apenas se ve y en el cuadro 8 ya está limpio.
 - Ningún plano del cuerpo dura menos de 12 cuadros ni más de 94; no más de 1 de cada 4 lleva empuje.
 - Compara con la referencia: `npx hyperframes measure energy REF.mp4 TUYO.mp4` (objetivo r ≥ 0.75, mean_ratio 0.8–1.25).
@@ -115,6 +120,8 @@ bloques siguen a la voz, no a los cortes. Desde la primera tarjeta nunca hay un 
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/recomendacion-dia-n-cartel.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
 Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - **Cómo pedirlo:** `python3 build_edl.py` → `edl.json` y `edl_ailab.json` (1080×1920, lo medido);

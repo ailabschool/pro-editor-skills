@@ -5,6 +5,8 @@ description: "Úsala para editar por código un video estilo «collage sobre pap
 
 # Montaje «collage sobre papel» (referencia: reel DfsWa0dpXb5)
 
+El ejemplo, «Rompí la taza» (627 cuadros, 26 s), cuenta una historia propia: dos amigas, una taza de barro que se cae y otra que hacen juntas. Lo que le pasa a la taza le pasa al papel: se dibuja, se parte, se arranca, se rasga.
+
 Todo el plano lo dibuja UNA escena de plugin: `scene: "cp_collage"` (`scripts/kit/fx/cp_collage_papel.py`), con
 una lista `capas` que se pinta en orden (fondo → marcos → dibujos → textos). El motor `proedit.py` sólo arma los
 planos y exporta. Mediciones completas: `references/analisis.md`; fichas por técnica: `references/escenas.md`.
@@ -14,7 +16,7 @@ planos y exporta. Mediciones completas: `references/analisis.md`; fichas por té
 Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
+2. **Trae el material**: `python3 scripts/kit/material.py scripts/examples/collage_papel`. Baja 9 tramos cortos de un rodaje de Mixkit; no vienen en el paquete porque su licencia no deja redistribuirlos sueltos.
 3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/collage_papel`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
 4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
@@ -58,6 +60,11 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 | Personaje ilustrado (propio) | `{"tipo":"personaje","cual":"claqueta|sudadera","x","y","s":[a,b],"ease"}` |
 | Arbustos de papel recortado | `{"tipo":"arbustos","y":1.0,"f0"}` |
 | Vaso de kraft que se llena/vacía | `{"tipo":"vaso","x","y","h","s":[1,.9],"nivel":[[f,v],...]}` + `fondo:"fieltro"` |
+| Objeto dibujado que se traza, se llena, se agrieta y se rompe | `{"tipo":"taza","x","y","h","color","dibuja":12,"cafe":[f0,f1],"grieta":46,"rompe":52}` |
+| Arrancar a alguien de una foto | en el marco: `"arranca":{"f0":14,"x":[.50,.76],"sale":[.1,.95],"rot":-13}` con `"speed":0` |
+| Hoja que se rasga y descubre el video de fondo | `"fondo":"video.mp4"` + `{"tipo":"rasga","f0":0,"f1":34,"espera":6}` |
+| Aro o flecha de plumón | `{"tipo":"dibujo","d":"aro","x","y","r"}` · `{"d":"flecha","de":[x,y],"a":[x,y]}` |
+| Lista que se acumula | un `texto` por renglón, cada uno con su `f0` y sin `f1` |
 | Trozo de papel suelto | `{"tipo":"recorte","x","y","r","color","mov":[dx,dy]}` |
 | Texto detrás de un personaje | pon la capa de texto ANTES del personaje; repítela después para que pase delante |
 
@@ -68,7 +75,7 @@ Acabado global casi nulo: `"finish":{"vignette":0,"grain":0.012,"bloom":0,"soft"
 1. Guion propio → lista de palabras con cuadro de entrada (≈4 por segundo; las palabras clave duran 8-14 cuadros).
 2. Un plano por idea visual (1-2 s). Alterna: marco grande con palabra blanca / palabra negra sola en papel /
    marco que se rompe / dibujo sobre papel. Cambia el tamaño del marco en cada corte.
-3. Material de dominio público (`public-domain-footage-sourcing`): archive.org Prelinger/NASA, Met Open Access.
+3. Material: un solo rodaje moderno con las mismas dos personas en varias tomas (una de frente, una de perfil, una de manos, una juntas). Eso es lo que hace que parezca un diario y no un muestrario.
    Nunca copies personas, textos ni dibujos de la referencia. Registra todo en `CREDITS.md` con rutas relativas.
 4. Copia `scripts/examples/collage_papel/build_edl.py` y edita las capas. Ejecuta:
    `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 8` y luego
@@ -78,13 +85,13 @@ Acabado global casi nulo: `"finish":{"vignette":0,"grain":0.012,"bloom":0,"soft"
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/montaje-collage-papel.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
-- Cómo pedirlo: `python3 build_edl.py --formato 16:9` → `edl_169.json` (1920×1080); `--formato 9:16` → `edl_916.json` (1080×1920); sin argumento, el 1:1 medido (`edl.json`). En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`. Las medidas de las capas son las MISMAS en los tres.
-- El plugin compone las capas sobre un **lienzo** centrado, no sobre el cuadro entero: en 16:9 mide 1.5 × alto (1620×1080) y en 9:16 mide ancho × 1.35 ancho (1080×1458, centrado a 0.48 del alto). `x`, `y`, `w`, `h` de marcos, textos, vaso, recortes y panel de fieltro son fracción de ese lienzo, así los marcos conservan una proporción cercana a la medida (horizontal 0.90×0.72 → 1458×778 en 16:9 y 972×1050 en 9:16) y las palabras sueltas siguen pegadas a su marco.
-- Los textos (sans y a mano), garabatos, vaso y recortes miden fracción del **lado corto**: igual de grandes en los tres formatos; si una línea no cabe en el ancho se reduce sola.
-- Planos con `personaje` o `arbustos`: en 9:16 el lienzo se ancla ABAJO (brotan del borde inferior); se puede forzar con `"ancla": "abajo"` en el plano. En 16:9 los arbustos pasan de 9 a 16 para cubrir el ancho y los brazos del personaje «claqueta» se alargan hasta salir del cuadro.
-- Ajustes por plano: `"lienzo": 1.5` (factor del lienzo) y `"centro_y": 0.48` (centro del lienzo en vertical). El papel, las motas y un `fondo` de foto llenan siempre el cuadro completo.
-- En 9:16 el lienzo va de 0.10 a 0.86 del alto y los subtítulos se miden cerca de su centro, dentro del área segura; no pongas texto importante por debajo de `y` 0.85 del lienzo.
+- `python3 build_edl.py --formato 16:9` → `edl_169.json` (1920×1080); `--formato 9:16` → `edl_916.json` (1080×1920); sin argumento, el 1:1 del reel (`edl.json`).
+- Cada formato está compuesto aparte: `F(16:9, 9:16, 1:1)` guarda posición, marco y tamaño de cada cosa. En horizontal la lista va junto a la foto; en vertical, debajo. La hoja se rasga a lo alto en horizontal y a lo ancho en vertical.
+- Los planos del ejemplo llevan `"lienzo"` igual a la proporción del cuadro y `"centro_y": .5`: así `x`, `y`, `w`, `h` son fracción del cuadro completo. Sin eso, el plugin compone sobre un lienzo centrado (1.5 × alto en 16:9; 1.35 × ancho en 9:16), cómodo para llevar las medidas 1:1 a otro formato sin recomponer.
+- Textos, taza y garabatos miden fracción del **lado corto**.
 
 ## QA
 - Hoja de contacto cada 8 cuadros: ningún texto blanco sobre papel (no se lee), ningún texto negro sobre foto oscura.
@@ -104,7 +111,7 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 
 ## Archivos
 - `scripts/kit/proedit.py` (motor), `scripts/kit/fx/cp_collage_papel.py` (escena), `scripts/kit/fonts/` (OFL).
-- `scripts/examples/collage_papel/` (build_edl.py, CREDITS.md, src/ 1.6 MB).
+- `scripts/examples/collage_papel/` (build_edl.py, CREDITS.md, material.json).
 - `references/analisis.md` (mediciones + tabla de paridad), `references/escenas.md`, `references/EDL.md`.
 
 ## Piezas que embonan

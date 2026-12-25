@@ -1,22 +1,26 @@
 ---
 name: montaje-relleno-fractal
-description: "Úsala para editar por código el efecto «relleno fractal en máscara»: un sujeto (iris de un ojo, silueta, persona, manos, alguien caminando) se rellena con texturas fractales psicodélicas que cambian cada cuadro en un ciclo de 9 estilos, con ritmo de prendido/apagado; incluye recorte automático con MediaPipe, biblioteca de texturas y las 6 escenas de referencia; funciona en 16:9 y 9:16 (y el 3:2 de la referencia). Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala para editar por código el efecto «relleno fractal en máscara»: un sujeto (iris de un ojo, silueta, persona, manos, alguien caminando) se rellena con texturas fractales psicodélicas que cambian cada cuadro en un ciclo de 9 estilos, con ritmo de prendido/apagado; incluye recorte automático con MediaPipe, encuadre por formato y biblioteca de texturas; funciona sobre tus tomas en 16:9, 9:16 y 3:2. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Montaje «relleno fractal en máscara»
 
-Estilo medido cuadro por cuadro en un reel de referencia (8 s, 1620×1080, 24 fps, 6 escenas) y reconstruido escena por escena. La reconstrucción mide igual que el original en HyperFrames: cortes en los mismos cuadros y movimiento r = 0.98 con desfase 0. Solo visual.
+![El ejemplo en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-**La idea**: lo único que cambia en todo el video es el interior de una silueta. El fondo y el sujeto son material real; el sujeto se recorta y por dentro se ve una textura fractal distinta **cada cuadro**. Es un golpe visual enorme con muy poco: sirve como gancho, transición o momento «mente abierta» (IA, creatividad, ideas, sueños).
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/montaje-relleno-fractal.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
+**La idea**: el fondo y la persona son tomas filmadas; solo cambia el interior de la silueta, con una textura fractal distinta **cada cuadro**. Medido cuadro por cuadro en un reel de 8 s (6 escenas, 24 fps). Solo visual: el sonido va aparte.
+
+**El ejemplo**: «¿Qué ves cuando cierras los ojos?» (15.5 s, 14 planos, nueve clips). Habla de los fosfenos, así que el relleno es el tema: primero intriga, a la mitad tiene nombre y al final, cuando abres los ojos, se apaga. Esa razón es lo que lo separa de una demostración: antes de usar el efecto, escribe qué significa.
 
 ## Antes de usarla: para que te salga igual
 
 Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
+2. **Material del ejemplo**: son clips de Mixkit y Coverr que se pueden usar en un video pero no repartir sueltos. Tráelos y córtalos con `python3 scripts/kit/material.py scripts/examples/relleno_fractal` (una vez, cerca de 400 MB de descarga).
 3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/relleno_fractal`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
-4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). Ajusta el encuadre (`foco`, `en`, `zoom`) a tu toma. No cambies fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
 
 | Si pasa esto | Es por esto | Haz esto |
@@ -33,10 +37,10 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 | Pieza | Dónde |
 |---|---|
 | Motor de edición (EDL JSON → MP4) | `scripts/kit/proedit.py` (referencia del EDL: `references/EDL.md`) |
-| Relleno en máscara (plugin) | `scripts/kit/fx/relleno_fractal.py`: escena `rf_escena`, POST `relleno_mascara`, fondos y párpado |
+| Relleno en máscara (plugin) | `scripts/kit/fx/relleno_fractal.py`: escena `rf_toma` (toma filmada, la del ejemplo), `rf_escena` (fondos y sujetos generados), POST `relleno_mascara`, fondos y párpado |
 | Biblioteca de texturas | `scripts/kit/fx/texturas_fractales.py`: `textura(nombre, t, size)`, `ESTILOS`; PNG listas en `scripts/examples/relleno_fractal/texturas/` |
 | Modelos de recorte (MediaPipe) | `scripts/models/` (persona y cara/iris). El de multiclase y el de manos se bajan (abajo) |
-| Las 6 escenas de referencia | `scripts/examples/relleno_fractal/build_edl.py` |
+| El ejemplo | `scripts/examples/relleno_fractal/build_edl.py`, `material.json` |
 | Análisis cuadro a cuadro | `references/analisis.md` (192 cuadros: relleno sí/no y estilo), `references/escenas.md` (paridad), `references/texturas.md` |
 
 ```bash
@@ -44,8 +48,9 @@ pip install opencv-python numpy pillow mediapipe        # y ffmpeg en el PATH
 # los modelos se toman de scripts/models solos (RF_MODELS=<carpeta> solo para usar otra)
 cd <skill>/scripts/examples/relleno_fractal
 python3 gen_texturas.py                                  # regenera texturas (ya vienen hechas)
-python3 build_edl.py && python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 2
-python3 ../../kit/proedit.py edl.json salida.mp4
+python3 build_edl.py                                     # edl_169.json, edl_916.json y edl.json (3:2)
+python3 ../../kit/proedit.py edl_169.json --sheet hoja.jpg --every 6 --escala 0.4
+python3 ../../kit/proedit.py edl_169.json salida.mp4
 ```
 
 ## Las reglas medidas
@@ -70,6 +75,27 @@ python3 ../../kit/proedit.py edl.json salida.mp4
 | 80–106 | Silueta de espaldas contra halo | `persona` | patrón del halo |
 | 107 | Destello | — | — |
 | 108–191 | Persona caminando en una llanura azul | `persona` | patrón del campo, termina apagado |
+
+## Tu toma en el EDL: `rf_toma`
+
+```json
+{"scene": "rf_toma", "dur": 24, "src": "src/perfil.mp4", "in": 0.9,
+ "mascara": {"modo": "umbral", "thr": 120, "inv": true, "mayor": 1, "zona": [0.43, 0, 1, 1], "cierra": 6},
+ "encuadre": {"foco": [0.7, 0.55], "en": [0.6, 0.58], "zoom": [1.0, 1.04]},
+ "fondo": "#fbf9fb", "sujeto": "#0a0a0c",
+ "relleno": {"secuencia": ["R", "W", "-", "L"], "pluma": 1.0, "escala": 1.12}}
+```
+
+| Clave | Qué hace |
+|---|---|
+| `encuadre` | `foco`: punto de la toma que importa; `en`: dónde cae en el cuadro; `zoom`: 1 llena el cuadro. Con la toma completa nunca enseña su orilla; con `fondo`, los brazos y el busto siempre salen por abajo |
+| `mascara` | Se calcula en la toma original y viaja con el encuadre, así que sirve para los dos formatos. `zona` descarta lo que no es el sujeto (un micrófono, un mueble); `afina` pega el borde al pelo |
+| `fondo` + `sujeto` | Deja solo la silueta sobre un color liso o sobre `{"tipo": "estrellas"}`: es el perfil sobre blanco y las manos sobre negro |
+| `color` | Etalonaje de la toma. No tiñe el relleno |
+| `sombra` | Viñeta con centro libre: esconde el fondo claro de un macro |
+| `invierte`, `destello` | El cuadro de corte antes de la última escena |
+
+Qué máscara usar: **silueta sobre fondo claro** → `umbral` (la más limpia, sin modelo); **cara** → `multiclase` con `clases: [3]` y el pelo se queda real; **cuerpo a contraluz** → `multiclase` con todas las clases y `"aclara": 0.55` si la toma es casi negra (solo aclara para calcular la máscara); **ojo** → `ojo` con `cx`, `cy`, `r` y `pupila` medidos en la toma.
 
 ## En el EDL
 
@@ -98,15 +124,10 @@ Máscaras disponibles: `persona`, `multiclase` (pelo/piel/ropa), `piel`, `iris`,
 
 ## Formatos: 16:9 y 9:16
 
-![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
-
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+Se compone aparte cada formato: en `build_edl.py`, `v(horizontal, vertical)` da el encuadre y el lugar del texto de cada uno. En vertical el ojo llena el ancho, las siluetas suben desde abajo y dejan el aire arriba para la frase.
 - Cómo pedirlo: `python3 build_edl.py --formato 16:9` escribe `edl_169.json` (1920×1080) y `--formato 9:16` escribe `edl_916.json` (1080×1920); sin argumento sale el 3:2 medido (`edl.json`, 1620×1080). En un EDL propio basta `"w"`/`"h"` o `"formato": "9:16"`.
-- Los tamaños (`sujeto.s`, `s` de las manos y del caminante, `r` del halo, brillo de las estrellas) son fracción del **alto en horizontal y del ancho en vertical**: el sujeto mide los mismos píxeles en los dos formatos en vez de salir al doble y cortado. Las posiciones `x`, `y` siguen siendo fracción del cuadro.
-- El ojo generado (`fondo.tipo: "ojo"`) se dibuja en vertical sobre un lienzo más ancho, con el ojo a ~0.92 del ancho, y se recorta centrado en él: no se estira ni pierde los lagrimales.
-- Medidas del 9:16 de ejemplo (recolocadas en `build_edl.py`, variable `V`): perfil `x .22, y .68, s 1.5`; cuarto `plate_cam s 1.5, x −1.06, y .1` (la persona al centro del recorte vertical); manos `s .30` y `.22` en `(.12, .70)` y `(.86, .24)`; halo `r .44` con silueta `s 1.35, y .76` (el busto sale por abajo); caminante `s .60 → .52`.
-- En 16:9 valen las medidas del 3:2 sin cambios.
-- Con material propio en vertical: encuadra con `plate_cam` para que el sujeto quede entero dentro del ancho y, si es una silueta recortada, baja `y` hasta que el corte del busto quede fuera del cuadro.
+- Texto del ejemplo: Inter-Medium, 5 % del alto en 16:9 y 3.3 % en 9:16, una frase por plano, siempre en el aire del plano y nunca sobre el relleno (cambia cada cuadro y no se lee).
+- En las escenas generadas (`rf_escena`) los tamaños son fracción del alto en horizontal y del ancho en vertical.
 - `POST relleno_mascara` y las texturas no dependen del formato (la textura se ajusta a la caja de la máscara).
 
 ## Control de calidad
@@ -123,9 +144,14 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 
 Úsalo como gancho de 1–2 s («así se ve tu cerebro cuando aprendes IA») o como momento visual dentro de un video más largo. Para un look de marca, agrega `"paleta": true` al `relleno` (recolorea cualquier textura en negro → naranja → blanco de AI Lab School; o pasa tu lista, p. ej. `["#050505","#ff7a1a","#ffffff"]`). Fuera del motor: `textura_paleta(nombre, colores, t, size)` en `scripts/kit/fx/texturas_fractales.py`, Montserrat en todo texto y sin título fuera del gancho.
 
-## Lo que no se copia
+## Qué lo echa a perder
 
-Personas, material ni texturas exactas del original: las texturas son generadas por código y el material es propio o de dominio público.
+- Un muñeco dibujado en lugar de una persona: el efecto vive del contraste entre lo filmado y lo imposible.
+- Rellenar todo el tiempo. Deja planos limpios (la cara dormida, la nuca frente a la ventana) antes de encender.
+- Una silueta con hueco o cortada a media muñeca: revisa la máscara a tamaño real con `--still`.
+- Destellos: cambia 24 veces por segundo. Avisa a personas con epilepsia fotosensible en la descripción del video.
+
+Personas, material y texturas del reel de referencia no se copian: las texturas son de código y los clips tienen licencia libre (`CREDITS.md`).
 
 ## Piezas que embonan
 

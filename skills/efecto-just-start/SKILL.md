@@ -189,6 +189,8 @@ python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --s
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/efecto-just-start.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Por defecto 1080×1920. Horizontal 1920×1080: `python3 scripts/render.py config.json --formato 16:9` (también `1:1`, `4:5` o `ANCHOxALTO`), o en el JSON `"formato": {"w": 1920, "h": 1080, ...}`. `--salida ruta.mp4` evita pisar la versión vertical; `--preview` rinde a la mitad (540×960 o 960×540).

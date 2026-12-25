@@ -48,24 +48,15 @@ Contraste alto con negros aplastados (Y5 2–15), altas luces topadas (~221 salv
 7. **Portada de libro con un ojo** sostenida frente a una camisa (273–275).
 8. Cámara: casi todo fijo; empuje corto en la consola (7–10), deriva mínima en el ojo, cámara en mano en exteriores. Cuadros repetidos (imagen sostenida 2 cuadros) en manos escribiendo.
 
-## Paridad (reconstrucción `examples/tipografia_gigante`, 311 cuadros, mismos tiempos)
-HyperFrames 0.10.36:
-- `measure energy`: **r 0.751, lag 0 s, mean_ratio 1.12, peak_ratio 0.95**.
-- `measure look`: **luma 0.93, contraste 1.03, saturación 1.09, warmth −8.2, same_look: true**.
-- Cortes (misma regla de diferencia > 18): ref 73, mío 64; **64 de 64 coinciden ±1 cuadro** con un corte del original (los 9 que faltan son cambios internos del material original: cámara en mano y saltos de luz dentro del mismo plano).
+## Paridad del ejemplo `examples/tipografia_gigante` («La que sí salió»)
+Tema, texto y material propios (estudio de grabación, Mixkit); 351 cuadros a 24 fps.
 
 | Técnica | Estado | Nota |
 |---|---|---|
-| Palabra roja gigante (color, alto, centrado, ancho, tope, tiempos) | IGUAL | medidas al cuadro; Inter Bold estirada |
-| Ritmo de cortes / duración de cada plano | IGUAL | tabla de 71 planos con los cuadros del original |
-| Destello quemado de 1 cuadro | IGUAL | rojo→amarillo→blanco; en material oscuro sale más naranja |
-| Negativo alto contraste con bordes de color | CASI | colores bien; el borde de lente es más simple |
-| Barrido con desenfoque / aberración | IGUAL | |
-| Velo claro de 1 cuadro | IGUAL | |
-| Etalonaje tungsteno / exteriores / azul / B/N | IGUAL | look medido igual por HyperFrames |
-| Viñeta circular en pantallas | IGUAL | |
-| Interfaces de editor | CASI | originales y genéricas, menos detalle que capturas reales |
-| Ojo macro con reflejo | CASI | generado por código, más plano y frontal que la foto macro |
-| Portada de libro con ojo | CASI | portada propia (texto + ojo generado) sobre camisa a cuadros generada |
-| Personas (retrato, cara iluminada, perfil) | CASI | sustituidas por Prelinger (oficina 1947, consola SAGE 1956) |
-| Exteriores con árboles | CASI | Prelinger 1950s a 320x240: más suaves que el original |
+| Palabra roja gigante (color, alto, centrado, ancho, tope) | IGUAL | Inter Bold estirada |
+| Un cuarto naranja en penumbra, plano fijo que se corta sobre sí mismo | IGUAL | |
+| Destello quemado, negativo, barrido | IGUAL | |
+| Ojo macro en tres tonos | CASI | ojo filmado de día y oscurecido; sin pantalla reflejada |
+| Ritmo | CASI | 6.6 cuadros por corte contra 4.3 |
+| Pantallas en macro | CASI | un solo programa filmado; el reel trae seis pantallas distintas |
+| Exteriores | NO | el segundo lugar es la cabina verde, no la calle |

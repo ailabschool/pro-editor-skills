@@ -94,6 +94,7 @@ Detalle de cada técnica con sus tiempos: `references/escenas.md`. Mediciones y 
 
 - Negro del fondo `#07080b` plano; ningún plano con grano o viñeta salvo papel y azul noche.
 - Ninguna palabra chica sobre metraje claro sin `sombra` o sin oscurecer el plano con `look`.
+- Si juntas tres tamaños de letra, detrás va **una** imagen tranquila, no gente ni objetos con detalle.
 - La palabra gigante detrás de la persona se lee aunque la cabeza la tape: deja visibles la primera y la última letra, y que solo un borde quede oculto.
 - El primer cuadro sirve de miniatura: cifra y tema ya legibles (`f` negativo en el gancho).
 - Sobre metraje claro, palabras con `caja` negra en vez de sombra. En vertical, no pongas la cifra de color sobre un clip blanco: cambia ese clip.
@@ -144,6 +145,8 @@ El estilo se midió en 16:9 (1920×1080); el plugin rehace cada composición en 
 
 ## Qué cambió en esta versión
 
+- **25 dic 2026, contra el reel**: «desde 2000» se lee (la estación entra por abajo y solo tapa parte del final), el contorno mide la mitad (`"borde_k": 0.5` en `kt_detras`), la onda día/noche es una curva lisa que ya no pisa las palabras (120 puntos en `pts`: con 25 se ve quebrada) y detrás de «Son 16 vueltas en 24 horas» queda una sola imagen limpia, con la letra 30 % más chica.
+- **Lo que sigue por debajo del reel**: allá hay rostros y manos en casi todas las tomas; aquí las personas llevan traje espacial.
 - **Ejemplo nuevo** con material moderno a color; se fue el de archivo de los 50 (y con él, el clip que había que bajar aparte y las cifras inventadas).
 - **Piezas nuevas**: paralaje de tres planos y texto que sale del horizonte en `kt_detras`, `kt_descifra`, fotos propias en `kt_iconos`, sol de puntos en `kt_estela`, `tramos` en `kt_grafica`, `halo` en `kt_fila`.
 - **Corregido en vertical**: una fila con palabras de tamaños distintos podía salirse por la izquierda, y los datos del logotipo quedaban a distinta altura.

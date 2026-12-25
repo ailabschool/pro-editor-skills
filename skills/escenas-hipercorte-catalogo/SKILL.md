@@ -16,9 +16,25 @@ Las 75.7 s del original (`DgseSddIpQy`) se rehicieron **escena por escena** con 
 Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se usa desde el repo o desde el paquete de `montaje-documental-hipercorte`. Si eres un agente, no te saltes estos pasos.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH. Las fuentes vienen en `kit/fonts`; si falta una, el motor se detiene y lo dice.
-2. **Comprueba tu máquina**: `python3 kit/verificar.py examples/demo-hipercorte` debe terminar en «Todo listo» (su material viene en el repo).
-3. **Con tu contenido** cambia textos, clips y tiempos; no cambies tamaños, curvas ni colores de las reglas: son las medidas del video de referencia.
-4. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
+2. **Trae el material del ejemplo**: `python3 kit/material.py examples/hipercorte_tecnicas`. La carta, la tabla y el satélite ya vienen; los clips de Coverr se bajan porque su licencia no permite repartirlos sueltos.
+3. **Comprueba tu máquina**: `python3 kit/verificar.py examples/hipercorte_tecnicas` debe terminar en «Todo listo».
+4. **Parte del ejemplo de esta skill**: `examples/hipercorte_tecnicas/edl_catalogo_169.json` y `edl_catalogo_916.json`; los escribe `build_edl.py --cual catalogo`. Cambia material, textos y tiempos; deja tamaños y curvas.
+5. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12 --escala 0.4`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
+
+## El ejemplo: ocho escenas con material propio (10.5 s)
+
+«Las 33 horas de una ola»: la apertura de un documental armada con escenas de este catálogo y clips modernos.
+
+| Segundo | Escena | Qué le cambias |
+|---|---|---|
+| 0.0 | `ap_tarjeta` | `src`, `foco`, `zoom`, `titulo` y `campo` (aquí, lecturas reales de la boya) |
+| 1.8 | `ap_zambullida` + `contador_relieve` | `punto` al que se clava la cámara y el rango `de`–`a` |
+| 2.6 | `panal` | Una imagen por satélite o de textura |
+| 3.7 | `muro_tarjetas` | `srcs`: [ruta, segundo, look] de 10 a 12 clips |
+| 4.8 | Silueta | Un contraluz con look `GRANATE` |
+| 5.5 | `ocular_propio` | `discos`: `src`, centro `c` y radio `r` de algo redondo en cada toma |
+| 6.7 | `ht_encoge` | `tomas` que cambian dentro de la tarjeta |
+| 8.8 | `wordbuild` | El nombre de tu pieza |
 
 ## Escenas
 
@@ -66,13 +82,15 @@ Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se 
 
 (Los tramos 14.2–16.1, 27.6–31.6 y 35–39.4 son planos de archivo, entrevistas y rellenos: los resuelve el motor sin plugin. Ver los `escenas/*.md`.)
 
-**Con tu propio material**: `ap_tarjeta`, `ap_zambullida` y `muro_tarjetas` aceptan `src` / `srcs`, y el plugin `fv_foto_viva` agrega `foto_viva`, `rastreo_puntos`, `panal`, `ocular_propio` y `tarjetas_tunel`. Están armadas juntas en `examples/demo-hipercorte/build_edl.py`; las claves, en `kit/EDL.md`.
+**Con tu propio material**: `ap_tarjeta`, `ap_zambullida` y `muro_tarjetas` aceptan `src` / `srcs`, y el plugin `fv_foto_viva` agrega `foto_viva`, `rastreo_puntos`, `panal`, `ocular_propio` y `tarjetas_tunel`. `ht_hipercorte_tecnicas` suma `ht_documento`, `ht_tarjetas`, `ht_encoge`, `ht_rastreo`, `ht_horizonte` y `ht_tablero`. Están armadas en `examples/hipercorte_tecnicas/build_edl.py` y `examples/demo-hipercorte/build_edl.py`; las claves, en `kit/EDL.md`.
 
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/escenas-hipercorte-catalogo.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
+Arriba, seis momentos de `edl_catalogo_169.json`; abajo, los mismos en `edl_catalogo_916.json`. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Todas las escenas del catálogo se midieron en 16:9 (ese render no cambia) y se recomponen solas en 9:16 según `"w"`/`"h"` del EDL. Para generar el vertical de un tramo: `python3 build_edl.py --formato 9:16` → `edl_916.json`.
 
@@ -100,3 +118,7 @@ Lo que midieron todos los tramos: el movimiento coincide; faltaba **contraste (�
 - Duración en cuadros, encuadre y curva salen del original; el contenido es tuyo. No copies personas, marcas ni logotipos.
 - Para personas usa material con licencia o de dominio público sin famosos; los recortes «cabeza y hombros» del muro duotono necesitan alfa (rembg).
 - Si una escena del original no está aquí, sigue `ingenieria-inversa-video-a-skill` paso 8 y agrega su plugin.
+
+## Qué cambió en esta versión
+- Ejemplo propio de ocho escenas con clips modernos; antes mostraba cuadros de la demo en blanco y negro.
+- La tabla de paridad de arriba sigue siendo la del reel original y sus EDL están en `examples/paridad/`.

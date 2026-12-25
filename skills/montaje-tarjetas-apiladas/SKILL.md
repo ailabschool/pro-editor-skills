@@ -124,6 +124,8 @@ Las caras ya detectadas se guardan en `_cache_caras.json` junto al EDL, así que
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/montaje-tarjetas-apiladas.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 Arriba, seis momentos en 16:9; abajo, los mismos en 9:16. Mismos cortes y tiempos; composición propia en cada uno.
 
 - **Vertical**: la pila ocupa la mitad baja y la cara la alta; zigzag en tres filas; cartel de 0.70 W.

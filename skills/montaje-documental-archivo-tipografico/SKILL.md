@@ -1,6 +1,6 @@
 ---
 name: montaje-documental-archivo-tipografico
-description: "Úsala para editar por código un mini-documental que mezcla archivo nítido con macros modernos: virado por plano (oro, rojo, menta, sepia, crema), una palabra por golpe de voz en tipografías mezcladas, palabra gigante detrás de la persona recortada, foto fija separada en capas, número que se completa y frase cursiva sobre crema; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy; MediaPipe solo para recortar material nuevo) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala para editar por código un mini-documental que mezcla foto y película de archivo con macros modernos: virado por plano (oro, rojo, menta, sepia, crema), una palabra por golpe de voz en tipografías mezcladas, palabra gigante detrás de la persona recortada, foto fija separada en capas, número que se completa y frase cursiva sobre crema; en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy; MediaPipe solo para recortar material nuevo) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Montaje «documental de archivo tipográfico»
@@ -18,7 +18,7 @@ Referencias medidas: Instagram `DfhzVs8q9NH` (73.7 s) y `DgLsl-oOTR_` (92.9 s), 
 Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-contrib-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). `pip install mediapipe` solo hace falta para recortar a personas de tu propio material. Las fuentes vienen en `scripts/kit/fonts`: no las cambies; si falta una, el motor se detiene y lo dice.
-2. **Material del ejemplo**: viene completo dentro del paquete (NASA, dominio público, ver `CREDITS.md`); no hay nada que bajar.
+2. **Material del ejemplo**: viene completo dentro del paquete (NASA y archivo Prelinger, dominio público, ver `CREDITS.md`); no hay nada que bajar.
 3. **Comprueba tu máquina**: `python3 scripts/kit/verificar.py scripts/examples/archivo_tipografico`. Debe terminar en «Todo listo». Si marca FALLA, el mensaje dice cómo corregirlo; no sigas hasta que pase.
 4. **Con tu contenido**: copia `build_edl.py` y cambia fotos, textos y cuadros. Los tamaños, colores y duraciones son la receta: moverlos es la causa más común de que «no se parezca».
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` y compárala con `formatos.jpg`.
@@ -32,18 +32,18 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 | No se lee la palabra gigante | La persona tapa más de dos letras | Sube la palabra o recorre a la persona: deben quedar visibles al menos 6 de cada 10 letras |
 | El texto queda chico o cortado en vertical | Cambiaste `w`/`h` a mano | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
 
-## Cómo se arma (19.5 s, 21 planos)
+## Cómo se arma (21 s, 24 planos)
 
 | Cuadros | Bloque | Qué hace |
 |---|---|---|
-| 0–62 | Cinco macros modernos en oro, 9–16 cuadros cada uno | Título grande de entrada y la frase que baja de tamaño: «Computadora · no era · una máquina» |
-| 63–142 | Persona recortada sobre rojo | Entra chica desde abajo; en el cuadro 20 hay golpe de acercamiento con desenfoque y la palabra gigante aparece detrás |
-| 146–262 | Archivo con virado, 20–27 cuadros por plano | Verbos y objetos, una palabra por golpe; un plano se tiñe de b/n a rojo mientras corre |
-| 266–327 | Número que se completa | Dato con su unidad debajo: «35 · mujeres · en una sola · oficina» |
-| 328–401 | Foto de grupo con palabra detrás de las cabezas | Frase de tres niveles: chica, cursiva, gigante roja |
-| 402–471 | Tres planos que aceleran hacia el rojo | La vuelta de la historia |
-| 474–535 | Recorte sobre crema con frase cursiva | Respiro y conclusión |
-| 536–583 | Vuelta al presente | Remate en letra gigante |
+| 0–62 | Cinco macros modernos en oro, 9–16 cuadros cada uno | «Computadora · no era · una máquina», letra chica al centro |
+| 63–142 | Persona recortada sobre rojo | Entra chica desde abajo; en el cuadro 20 hay golpe de acercamiento y la palabra gigante aparece detrás |
+| 146–303 | Foto en capas y película de archivo, 14–26 cuadros por plano | Una palabra por golpe; manos en las teclas, tubos de presión, técnicos a color, despegue y vuelo |
+| 307–366 | Número que se completa | Dato con su unidad debajo: «35 · mujeres · en una sola · oficina» |
+| 367–440 | Foto de grupo con palabra detrás de las cabezas | Frase de tres niveles: chica, cursiva, gigante roja |
+| 441–516 | Operadoras filmadas en 1956 y servidores de hoy | La vuelta de la historia; el último plano se tiñe de rojo |
+| 519–580 | Recorte sobre crema con frase cursiva | Respiro y conclusión |
+| 581–630 | Vuelta al presente | Remate chico: «El criterio · sigue siendo · tuyo.» |
 
 ## Reglas
 
@@ -51,9 +51,10 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 2. **Un virado por plano**, hecho sobre la luminosidad (el negro también se tiñe). No repitas virado en planos seguidos, salvo la rampa b/n → rojo.
 3. **Nada llega a blanco puro**: el blanco es crema `#fbece0` y el negro `#1b1718`.
 4. **Una palabra por golpe de voz**, 9 cuadros de mediana. La palabra cruza los cortes; no cambia con el plano.
-5. **Letra por función**: conector = `sans` .06 del alto; énfasis = `sans_cursiva` .10; nombre, lugar u objeto = `romana` .15–.20 con el artículo chico montado encima; clave = `roja`; remate = `romana` de .5 en adelante.
+5. **Letra por función**: conector = `sans` .05; énfasis = `sans_cursiva` .072; nombre, lugar u objeto = `romana` .108–.125; clave = `roja` .072; remate = `romana` .15. Es la medida del reel (la palabra normal ocupa 7 a 8 % del alto) y deja ver la toma. Grandes, solo dos veces: `persona` y `computadoras`.
+   El artículo chico va **arriba** de la palabra, con aire: `dos()` calcula la distancia para que nunca toque el acento.
 6. **Palabra gigante detrás de la persona** una vez en el gancho y otra a la mitad. Entra desenfocada y queda nítida en 5 cuadros.
-7. **Una foto fija nunca se queda quieta**: paralaje de 4 a 7 %, empuje de 4 a 9 %, vaivén de película y, en macros, una franja de luz que cruza.
+7. **Película en movimiento** en uno de cada tres planos de archivo, por lo menos. **Una foto fija nunca se queda quieta**: paralaje de 4 a 7 %, empuje de 4 a 9 %, vaivén de película y, en macros, una franja de luz que cruza.
 8. **Destello crema** de 2–3 cuadros entre bloques, no en cada corte.
 
 ## Técnicas y claves del EDL
@@ -65,7 +66,8 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 | Franja de luz | `luz` dentro de `da_plano` | `x [de, a]`, `ancho`, `ang`, `fuerza` .3, `color` |
 | Persona recortada con texto detrás | escena `da_recorte` | `src`, `mate`, `fondo` (`rojo`, `crema`, `blanco`, `negro`, hex), `virado`, `contraste`, `alto`, `cx`, `cy`, `giro`, `desenfoque`, `textos` |
 | Palabra por golpe | gráfico global `da_palabras` | `items [{f, t, e, size, x, y, ent, mas, color, brillo, sombra, partes}]`, `{f, fin: true}` |
-| Número que se completa | gráfico `da_numero` | `text`, `inicial`, `pasos [0, 9]`, `e`, `size` .62 |
+| Penumbra detrás de una palabra sobre fondo claro | `da_palabras` | `"mancha": .45` en el item |
+| Número que se completa | gráfico `da_numero` | `text`, `inicial`, `pasos [0, 9]`, `e`, `size` .36 |
 | Televisor · hoja con resaltado · letrero | escenas `da_tv`, `da_documento`, `da_letrero` | ver `edl_tv.json`: `escala`, `encendido` · `titulo`, `parrafos`, `corte`, `resalta` · `lineas`, `sub` |
 | Etiquetas de esquina · palabra-logo | gráficos `da_esquinas`, `da_logo` | `textos [4]` · `text`, `size`, `linea` |
 
@@ -79,6 +81,7 @@ Estilos de `e`: `sans`, `sans_negra`, `sans_cursiva`, `roja`, `roja_fina`, `roja
 
 ## De dónde sacar archivo nítido
 - **images.nasa.gov** (`https://images-api.nasa.gov/search?q=…&media_type=image`): laboratorios, talleres, oficinas y aviones desde los años 40, en 2000–8000 px. Pide la versión `~orig.jpg` o `~large.jpg`. Lee la ficha: de ahí salen los datos que puedes afirmar.
+- **Película**: archive.org, colección `prelinger`, con «licenseurl: publicdomain» en la ficha. Suele venir en 640×480: úsala en planos de medio segundo, con grano y virado, y pásala a 1280 de ancho.
 - **Wikimedia Commons** y **loc.gov**: filtra dominio público o CC0 y baja el original, no la miniatura.
 - Busca **miradas a cámara, gestos y manos ocupadas**; la foto que manda es la que trae un objeto que puede cruzar las letras.
 - Mezcla con 4 o 5 tomas **modernas** del mismo tema: el contraste es la mitad del estilo.
@@ -104,12 +107,12 @@ Estilos de `e`: `sans`, `sans_negra`, `sans_cursiva`, `roja`, `roja_fina`, `roja
 `marca(edl, acento="#ff7a1a")` en `build_edl.py` cambia el rojo por tu color (fondo, rampas y letra) y la sans por Montserrat; `edl_ailab.json` es el resultado. En tu EDL basta la clave raíz `"da_estilo": {"acento": "#ff7a1a", "sans": "Montserrat"}` más el fondo del recorte.
 
 ## Qué cambió en esta versión
-- Ejemplo nuevo, de principio a fin: archivo de la NACA a 1900 px y tomas modernas en lugar de película de 480 px, con una historia real y sus fuentes.
-- `da_plano` acepta fotos en capas (`mate`, `paralaje`, `textos` detrás), franja de luz y vaivén de película; `da_recorte` acepta un mate propio y ya no depende de MediaPipe.
-- Letra más grande, romana ancha tipo revista en las palabras gigantes y sombra blanda detrás de cada palabra para que se lea sobre fondos cargados.
-- Herramienta nueva para cualquier skill: `scripts/kit/mate_foto.py`.
+- Siete tomas filmadas de archivo (NACA a color, Marina 1944, SAGE 1956) donde antes había foto fija o un avión sobre rojo liso.
+- Letra a la medida del reel: la palabra normal bajó de 13–15 % a 7–8 % del alto; solo «persona» y «computadoras» van grandes.
+- El artículo ya no se encima con el acento de «máquina» y «presión».
+- `build_edl.py` calcula en qué cuadro cae cada palabra a partir de las duraciones: si cambias un plano, el texto se recorre solo.
 
-**Nivel de paridad**: comparada a ojo, cuadro contra cuadro, con el primer reel. Lo que sigue por debajo: la referencia usa película en movimiento en casi todos sus planos de archivo y aquí la mayoría son fotos animadas en capas; además tiene más destellos de transición por minuto.
+**Nivel de paridad**: comparada a ojo, cuadro contra cuadro, con el primer reel. Lo que sigue por debajo: la referencia usa película en casi todos sus planos y aquí poco más de la mitad del archivo es foto en capas; la película de 640×480 se ve más blanda que las fotos.
 
 ## Piezas que embonan
 

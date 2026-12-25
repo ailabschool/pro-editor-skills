@@ -7,12 +7,14 @@ description: Úsala para hacer por código un reel de frase sobre fondo liso que
 
 Estilo medido cuadro por cuadro en el reel de Instagram DS5JwJEjAAD (8.43 s, 720×1280, 30 fps) y rehecho completo con el
 motor `proedit` + el plugin `fa_frase_apilada`. La reconstrucción pone los 24 cambios de texto en los mismos 24 cuadros
-que el original (HyperFrames: movimiento **r 0.996, desfase 0 s**; contraste 0.97; color a ±2 niveles). Solo visual: la
-voz o la música van aparte.
+que el original (desfase 0) y el color a ±2 niveles; **la frase es propia**: otra idea y otra construcción, no una
+traducción. Solo visual: la voz o la música van aparte.
 
 **La idea**: una sola frase, dicha despacio, sobre negro. La pantalla casi vacía obliga a leer; cada palabra llega en
 el cuadro en que se dice, con la «voz» tipográfica que le toca (callada = serif chica, fuerte = sans negrita). El remate
-es la última palabra probándose 9 tipografías: es lo único que se mueve en todo el video.
+es la última palabra probándose 9 tipografías: es lo único que se mueve en todo el video. En el ejemplo el gesto **dice**
+algo: «Primero copias a todos. / Luego te sale mal. / Y un martes cualquiera aparece / al fin tu **voz**.», y «voz» se
+prueba nueve letras hasta quedarse con una.
 
 ## Antes de usarla: para que te salga igual
 
@@ -57,22 +59,26 @@ cae en el medido). `soft` 0.45 para el borde.
 **Bloque**
 - Chico y centrado: ancho **0.19–0.47** del cuadro, alto 0.09–0.15, centro en **(0.50, 0.495)**. El vacío es el estilo.
 - Alto de x por palabra: **0.019–0.034** del alto (chica 0.019–0.024, fuerte 0.027–0.034, 1.25–1.6× la chica).
-- Renglones apretados: el tope de la x del renglón siguiente queda **0.009 del alto** bajo la línea base del anterior
-  (ascendentes, puntos y comillas tocan el renglón de arriba).
+- Renglones apretados: el tope de la x del renglón siguiente queda **0.009 del alto** bajo la línea base del anterior.
+  Apretado no es encimado: si una letra alta (l, d, t), un punto de i o la cola de una p, q o g cae justo sobre otra letra,
+  recorre el renglón de lado o ábrelo 0.004–0.006. En 16:9 el bloque se ve más grande y el roce se nota el doble.
 - Escalera: cada renglón arranca más a la derecha (+0.03 a +0.16 del ancho) y el último se pega al borde derecho del
   bloque. Nunca centres los renglones.
 - Dos voces alternadas por renglón: `serif` (EB Garamond 560, tracking −0.045 em) y `sans` (Arimo 700, tracking −0.065 em,
   letras que se tocan). Una tipografía por renglón; 1–2 palabras por renglón, separadas 0.35–0.95 × alto de x.
-- Comillas rectas pegadas a la palabra, en la sans.
+- Signos (comillas rectas, dos puntos, punto final) en la sans, pegados a la palabra.
 
 **Ciclo de la última palabra**
 - La palabra entra enorme en sans negrita (alto de x **0.048**, 9 cuadros) y luego cambia en seco **cada 7–9 cuadros**
   (`[9,8,9,8,8,7,9,7,7]`, media 8 = 0.27 s): plumón → didona gorda → brocha → mayúsculas finas → Cooper → manuscrita →
   mayúsculas estrechas → cursiva fina (se queda en la última).
-- De la 2 en adelante todas se ajustan al **mismo ancho (0.11 del cuadro)**, centradas en el mismo punto y con el tope
-  de la x en la misma altura: la palabra cambia de carácter, no de lugar.
+- De la 2 en adelante todas se ajustan al **mismo ancho**: ≈ 0.055 del cuadro por letra (0.11 en el reel con dos letras,
+  0.164 en el ejemplo con tres), centradas en el mismo punto: la palabra cambia de carácter, no de lugar.
+- Ancla: con comilla de cierre, el tope de la x a la misma altura (`top`); con **punto final**, la misma línea base
+  (`misma_base()` en `build_edl.py` calcula el `dy` de cada variante), porque el punto delata cualquier brinco.
 - Alterna contraste en cada cambio (gruesa ↔ delgada, minúsculas ↔ mayúsculas, recta ↔ inclinada); no repitas fuente.
-- Todo lo demás queda inmóvil, incluida la comilla de cierre (va como palabra aparte).
+- Todo lo demás queda inmóvil, incluido el signo de cierre (va como palabra aparte). El punto entra con la segunda
+  variante, cuando la palabra deja de taparlo.
 - Solo una palabra cicla en todo el video: la última, la que carga el sentido.
 
 ## Técnicas → función / EDL
@@ -82,7 +88,7 @@ cae en el medido). `soft` 0.45 para el borde.
 | Palabra | elemento de `words` | `w` texto · `font` clave o ruta .ttf · `f` cuadro de entrada (relativo al plano) · `x` borde izq. de la tinta · `y` línea base · `xh` alto de x (fracción del alto) · `color`, `tracking`, `out` opcionales |
 | Reemplazo de bloque | corte entre planos | primera palabra del plano nuevo con `"f": 0` |
 | Ciclo de tipografías | palabra con `cycle` | `"cycle":[{"font","s","dy","color"}]` o `true` (los 9 medidos) · `"cycle_frames":[9,8,…]` o un entero · `"fit_w"` ancho común · `"cx"`, `"top"` ancla · `"first_big":true` · `"loop"` · `"cycle_colors"` |
-| Signo fijo (comilla de cierre) | palabra con `top` | `{"w":"\"","font":"sans","x":0.564,"top":0.504,"xh":0.037}` (anclada por el tope de su tinta) |
+| Signo fijo | palabra aparte | punto: `{"w":".","font":"sans","f":26,"x":0.593,"y":0.55,"xh":0.037}` (misma `y` que la palabra) · comilla: con `"top"` en vez de `"y"` (se ancla por el tope de su tinta) |
 | Bloque sobre otro material | gfx `fa_bloque` | `{"type":"fa_bloque","over_finish":true,"start":0,"dur":90,"color":"#ffffff","words":[…]}` |
 | Bloque más grande | plano o gfx | `"scale":1.5,"cx":0.5,"cy":0.495` (escala alrededor de ese punto) |
 | Acomodo automático | `build_edl.py` | `fa.fa_layout(rows, cx, cy, W, H, scale)` + `fa.fa_tiempos(words, frames)` |
@@ -92,32 +98,36 @@ Montserrat `m_reg`, `m_med`, `m_semi`, `m_bold`, `m_xbold`, `m_black`, sus cursi
 y mayúsculas `m_reg_up`, `m_black_up`.
 
 ## Receta
-1. **Escribe la frase**: 12–18 palabras, una idea con contraste («sé A en un mundo de B»), partida en 3–5 bloques de 3–5
-   palabras. La última palabra debe ser corta (2–4 letras) y cargar el sentido. Para el guion usa la skill de guion de
-   reels motivacionales si está disponible.
+1. **Escribe tu frase**: 12–18 palabras, una idea que avanza (primero… luego… y al final…), partida en 3–5 bloques de 3–5
+   palabras. No calques la del reel ni su construcción. La última palabra debe ser corta (2–4 letras, de preferencia sin
+   acento), cargar el sentido y **merecer el ciclo**: algo que se prueba, se elige o cambia de cara («voz», «tuya», «casa»).
+   Cuida qué cae debajo de qué: los renglones 2 y 3 del último bloque van mejor sin letras con cola (p, q, g, y).
 2. **Reparte voces**: por bloque, 3 renglones; marca qué palabra es la fuerte (sans, más grande) y cuáles las calladas
    (serif, chicas). Alterna renglón a renglón.
 3. **Tiempos**: con voz, saca el cuadro de cada palabra de la transcripción por palabra (30 fps). Sin voz, usa los del
    original: `[5,22,37,51] [0,12,24,37] [0,10,20,30,40] [0,8,17]` con planos de 66, 47, 51 y 89 cuadros.
 4. **Acomoda**: copia `scripts/examples/frase_apilada/build_edl.py`. Para calcar el original usa `fila(x, base, [...])`
-   con medidas en píxeles de 720×1280; para texto libre usa `fa_layout` (renglones con `dx` o `right`), que centra el
-   bloque y lo encoge si pasa de 0.86 del ancho.
+   con medidas en píxeles de 720×1280; para texto libre usa `fa_layout` (renglones con `dx` o `right`, `gap_y` para el
+   aire entre renglones), que centra el bloque y lo encoge si pasa de 0.86 del ancho.
 5. **Ciclo**: en la última palabra pon `cycle`, `fit_w` (el ancho de la palabra a tamaño normal), `cx` y `top`.
 6. **Render**: `python3 build_edl.py && python3 ../../kit/proedit.py edl.json salida.mp4` (8 s se hacen en ~5 s).
    Revisa antes con `--still N prueba.png` en un cuadro de cada bloque y en 3 variantes del ciclo.
 
 ## QA
 - Resta cuadros consecutivos: solo debe haber cambio en los cuadros de entrada (nada de fundidos accidentales).
-- Ninguna palabra cortada por el borde; el bloque no pasa de 0.5 del ancho en la versión fiel (0.86 en la de marca).
-- Renglones que se tocan pero se leen: si un descendente tapa una letra clave del renglón de abajo, cambia `dx` o la palabra.
+- Ninguna palabra cortada por el borde; el bloque no pasa de 0.5 del ancho.
+- Ningún renglón encimado: mira el último cuadro de cada bloque en **16:9** a tamaño real; si una letra toca a otra de
+  otro renglón, cambia `dx`, abre el renglón o cambia la palabra.
 - En el ciclo: la palabra no brinca de lugar ni cambia de ancho; revisa que cada fuente tenga los acentos (á é í ó ú ñ)
   de tu palabra; si no, cámbiala por otra del mismo carácter.
-- `npx hyperframes measure energy REF.mp4 TUYO.mp4` contra el original: r ≥ 0.95 con desfase 0 si usaste sus tiempos.
+- `npx hyperframes measure energy REF.mp4 TUYO.mp4` contra el original (opcional): desfase 0 si usaste sus tiempos.
 - Fondo en 0 y sin acabado: `"look":"none"`, `"clean":true`, `finish` en ceros.
 
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/frase-apilada-tipografias.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
 Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - **Cómo pedirlo:** `python3 build_edl.py` → `edl.json` y `edl_ailab.json` (1080×1920, lo medido);
@@ -125,8 +135,8 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
 - **Qué hace el plugin:** las `x`, `y`, `xh`, `fit_w` del bloque están medidas sobre un cuadro 9:16. Fuera de 9:16 el
   bloque se dibuja sobre un **lienzo 9:16 virtual centrado** (ancho = lado corto; × 1.25 en horizontal: 1350×2400 px en
   1920×1080), así conserva su forma, su escalonado y su tamaño de lectura. No hay que recalcular nada.
-- **Medidas en 16:9:** alto de x 0.019–0.034 → 46–82 px; el bloque de marca (escala 1.9) ocupa ~0.2–0.33 del ancho,
-  centrado en (0.5, 0.43); el fiel queda chico y centrado, como en el reel.
+- **Medidas en 16:9:** alto de x 0.019–0.034 → 46–82 px; el bloque ocupa 0.13–0.35 del ancho, chico y centrado, como en el
+  reel. No lo agrandes para «llenar».
 - Lo que vive lejos del bloque se recoloca: una palabra cuya línea base caería fuera del cuadro se sujeta a y 0.07–0.94;
   para ponerla donde quieres usa `y_lienzo = 0.5 + (y_real − 0.5)·alto/alto_lienzo` (la marca en y 0.90 → 0.68; ver `a_169`).
 - `fa_layout` se sigue llamando con `W=1080, H=1920` (el lienzo), también para 16:9.
@@ -134,20 +144,17 @@ Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. S
   fracciones del cuadro real. 1:1 y 4:5 usan lienzo de 1080×1920 centrado.
 
 ## Versión AI Lab School
-`edl_ailab.json` (1080×1920, 30 fps, 10.9 s) ya la trae; reglas:
-- **Solo Montserrat**: Medium para las palabras calladas, Black para las fuertes, SemiBold Italic para el matiz. La
-  mezcla de «voces» se hace con peso, cursiva y tamaño, no con otras familias.
-- **Colores**: fondo negro #000000, texto blanco #ffffff, y **una palabra naranja #ff7a1a por bloque** (la fuerte).
-- **Más grande**: `scale` 1.9 en `fa_layout` (alto de x 0.036–0.065) para que se lea en el celular; el bloque puede
-  llegar a 0.86 del ancho. Centro en y 0.47.
-- **Título solo en el gancho**: el primer bloque es el gancho; no dejes título fijo ni lo repitas después.
-- **Sin zooms** ni movimiento de cámara (el estilo tampoco los tiene). El único movimiento es el ciclo final.
-- **Ciclo con la marca**: `CICLO_AILAB` (Black → Regular mayúsculas → SemiBold Italic → Black mayúsculas → Medium → Black
-  Italic → ExtraBold → Regular → Black) cada 8 cuadros, alternando blanco y naranja con `cycle_colors`; termina en naranja.
-- **Cierre (75 cuadros)**: bloque CTA armado igual, palabra por palabra: «Comenta "PALABRA" / y síguenos», con la palabra
-  clave en naranja, y «AI LAB SCHOOL» chico (Montserrat Bold, tracking 0.18) en y 0.90. En el copy agrega los cursos en el
+`edl_ailab.json` (1080×1920, 30 fps, 10.9 s) es el mismo estilo con otra frase propia: «Veinte versiones en segundos: eso
+lo hace la **IA**. / Elegir cuál vale la pena es cosa **tuya**.» («tuya» pasa por nueve versiones y se queda con una). Reglas:
+- **Mismo tamaño y mismas dos familias que la base.** Agrandar la letra o meter una sans pesada convierte la pieza en
+  plantilla: aquí el lujo es el vacío. (Las claves `m_*` de Montserrat siguen en el plugin por si otra marca las pide.)
+- **Naranja en una sola palabra por frase**, y un paso más apagado que el de la marca: **#e07a2a**. En la frase que termina
+  en el ciclo, la palabra naranja es la que cicla, siempre del mismo color. Todo lo demás, en la crema de la base.
+- **El primer bloque es el gancho**; no dejes título fijo ni lo repitas después. Sin zooms ni movimiento de cámara.
+- **Cierre (75 cuadros)**: un solo renglón serif chico (alto de x 0.011, menos de 60 % del ancho), palabra por palabra: «Comenta “PALABRA” y
+  síguenos», con la palabra clave en naranja, y «AI LAB SCHOOL» diminuto en y 0.90. En el copy agrega los cursos en el
   perfil y la consultoría por DM.
-- Textos propios en español de México; nunca copies la frase del reel de referencia.
+- Textos propios en español de México; nunca copies la frase del reel de referencia ni su molde.
 
 ## Piezas que embonan
 
@@ -157,15 +164,15 @@ Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va b
 
 1. **Pregunta.** La pregunta que la frase contesta.
    ```json
-   {"pieza": "pregunta", "dur": 48, "texto": "¿Qué se *queda*?", "piel": "frase-apilada-tipografias"}
+   {"pieza": "pregunta", "dur": 48, "texto": "¿A quién *copias*?", "piel": "frase-apilada-tipografias"}
    ```
 2. **Definición.** La palabra, definida.
    ```json
-   {"pieza": "definicion", "dur": 89, "palabra": "oficio", "clase": "sustantivo", "texto": "Hacerlo *bien* cuando nadie está viendo.", "piel": "frase-apilada-tipografias"}
+   {"pieza": "definicion", "dur": 89, "palabra": "voz", "clase": "sustantivo", "texto": "Lo que queda cuando dejas de *imitar*.", "piel": "frase-apilada-tipografias"}
    ```
 3. **Cierre.** Firma sobre negro.
    ```json
-   {"pieza": "cierre", "dur": 54, "texto": "Sigue *leyendo*", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "frase-apilada-tipografias"}
+   {"pieza": "cierre", "dur": 54, "texto": "Sigue *probando*", "marca": "Tu marca", "cuenta": "@tucuenta", "piel": "frase-apilada-tipografias"}
    ```
 
 Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:

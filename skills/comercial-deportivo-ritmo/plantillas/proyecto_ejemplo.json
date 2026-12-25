@@ -1,4 +1,5 @@
 {
+ "_nota": "«La bici no avanza»: 16 tomas de Mixkit, dos ciclistas, ella sobre negro y él sobre blanco. Trae el material con: python3 scripts/material.py plantillas",
  "salida": {
   "ancho": 1080,
   "alto": 1920,
@@ -15,133 +16,586 @@
  "semilla": 5,
  "clips": [
   {
-   "src": "material/ol_2695.mp4",
-   "in": 6.5,
-   "out": 15.5,
-   "etiqueta": "retrato"
+   "src": "material/ella_cara.mp4"
   },
   {
-   "src": "material/ol_10135.mp4",
-   "etiqueta": "boxeo"
+   "src": "material/ella_agacha.mp4"
   },
   {
-   "src": "material/ol_9655.mp4",
-   "etiqueta": "boxeo"
+   "src": "material/ella_lejos.mp4"
   },
   {
-   "src": "material/ol_9895.mp4",
-   "etiqueta": "boxeo"
+   "src": "material/ella_medio.mp4"
   },
   {
-   "src": "material/ol_1010.mp4",
-   "etiqueta": "lucha"
+   "src": "material/ella_sube.mp4"
   },
   {
-   "src": "material/ol_1495.mp4",
-   "out": 10.5,
-   "etiqueta": "atletismo"
+   "src": "material/ella_mano.mp4"
   },
   {
-   "src": "material/ol_3415.mp4",
-   "etiqueta": "atletismo"
+   "src": "material/ella_pedal.mp4"
   },
   {
-   "src": "material/ol_3655.mp4",
-   "etiqueta": "atletismo"
+   "src": "material/ella_brazo.mp4"
   },
   {
-   "src": "material/ol_3895.mp4",
-   "etiqueta": "atletismo"
+   "src": "material/ella_espera.mp4"
   },
   {
-   "src": "material/ol_4135.mp4",
-   "out": 11.0,
-   "etiqueta": "atletismo"
+   "src": "material/el_cara.mp4"
   },
   {
-   "src": "material/ol_4375.mp4",
-   "etiqueta": "atletismo"
+   "src": "material/el_sudor.mp4"
   },
   {
-   "src": "material/ol_7735.mp4",
-   "etiqueta": "esgrima"
+   "src": "material/el_lejos.mp4"
   },
   {
-   "src": "material/ol_3175.mp4",
-   "in": 6.0,
-   "etiqueta": "atletismo"
+   "src": "material/el_mano.mp4"
+  },
+  {
+   "src": "material/el_rueda.mp4"
+  },
+  {
+   "src": "material/el_torso.mp4"
+  },
+  {
+   "src": "material/el_abajo.mp4"
   }
  ],
  "estructura": [
   {
-   "seccion": "pre",
-   "beats": 2,
-   "tipo": "negro",
-   "sonido": "sfx_firma"
+   "seccion": "gancho",
+   "beats": 3,
+   "corte": 3,
+   "empuje": 0.05,
+   "intensidad": 0.25,
+   "sonido": "sfx_firma",
+   "tomas": [
+    [
+     "ella_cara",
+     0.2,
+     0.56,
+     0.3,
+     1.0,
+     {
+      "v": {
+       "x": 0.45
+      }
+     }
+    ]
+   ]
   },
   {
-   "seccion": "gancho",
-   "beats": 4,
+   "seccion": "lejos",
+   "beats": 3,
+   "corte": 3,
+   "empuje": 0.03,
+   "intensidad": 0.2,
+   "tomas": [
+    [
+     "ella_lejos",
+     0.2,
+     0.47,
+     0.52,
+     1.12,
+     {
+      "v": {
+       "x": 0.45,
+       "zoom": 1.0
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "seccion": "rafaga",
+   "beats": 3,
    "corte": 0.25,
-   "fx_cortes": [
-    "flash_invertido"
-   ],
-   "cada": 3,
-   "intensidad": 0.8,
-   "etiqueta": "boxeo"
+   "intensidad": 0.85,
+   "tomas": [
+    [
+     "ella_pedal",
+     0.1,
+     0.62,
+     0.5,
+     1.15,
+     {
+      "v": {
+       "x": 0.66
+      }
+     }
+    ],
+    [
+     "el_rueda",
+     0.2,
+     0.42,
+     0.5,
+     1.0,
+     {
+      "v": {
+       "x": 0.5
+      }
+     }
+    ],
+    [
+     "ella_mano",
+     0.3,
+     0.45,
+     0.5,
+     1.0,
+     {
+      "v": {
+       "x": 0.5
+      }
+     }
+    ],
+    [
+     "el_mano",
+     0.4,
+     0.4,
+     0.5,
+     1.0,
+     {
+      "v": {
+       "x": 0.45
+      }
+     }
+    ],
+    [
+     "ella_brazo",
+     0.3,
+     0.45,
+     0.5,
+     1.1,
+     {
+      "v": {
+       "x": 0.5,
+       "zoom": 1.0
+      }
+     }
+    ],
+    [
+     "el_torso",
+     0.2,
+     0.45,
+     0.5,
+     1.0,
+     {
+      "v": {
+       "x": 0.35
+      }
+     }
+    ],
+    [
+     "ella_agacha",
+     1.2,
+     0.45,
+     0.45,
+     1.1,
+     {
+      "v": {
+       "x": 0.37,
+       "zoom": 1.0
+      }
+     }
+    ],
+    [
+     "el_abajo",
+     0.6,
+     0.38,
+     0.4,
+     1.3,
+     {
+      "v": {
+       "x": 0.56,
+       "zoom": 1.0
+      }
+     }
+    ],
+    [
+     "ella_pedal",
+     1.0,
+     0.55,
+     0.5,
+     1.3,
+     {
+      "v": {
+       "x": 0.55
+      }
+     }
+    ],
+    [
+     "el_mano",
+     1.6,
+     0.5,
+     0.5,
+     1.1,
+     {
+      "v": {
+       "x": 0.5
+      }
+     }
+    ],
+    [
+     "ella_medio",
+     0.8,
+     0.52,
+     0.4,
+     1.2,
+     {
+      "v": {
+       "x": 0.5
+      }
+     }
+    ],
+    [
+     "el_cara",
+     0.2,
+     0.36,
+     0.42,
+     1.0,
+     {
+      "v": {
+       "x": 0.42
+      }
+     }
+    ]
+   ]
   },
   {
    "seccion": "titulo",
    "beats": 4,
    "corte": 4,
-   "etiqueta": "retrato",
-   "intensidad": 0.5,
-   "zoom": 1.0
+   "empuje": 0.04,
+   "intensidad": 0.4,
+   "tomas": [
+    [
+     "ella_lejos",
+     2.6,
+     0.46,
+     0.47,
+     1.55,
+     {
+      "v": {
+       "x": 0.45,
+       "zoom": 1.0,
+       "empuje": 0.0
+      }
+     }
+    ]
+   ]
   },
   {
    "seccion": "desarrollo",
    "beats": 8,
    "corte": 1,
-   "match": true,
-   "fx_cortes": [
-    "silueta",
-    "flash_blanco"
-   ],
-   "cada": 2,
-   "intensidad": 0.75
+   "empuje": 0.06,
+   "intensidad": 0.75,
+   "tomas": [
+    [
+     "el_rueda",
+     0.9,
+     0.45,
+     0.5,
+     1.0,
+     {
+      "v": {
+       "x": 0.5
+      }
+     }
+    ],
+    [
+     "ella_brazo",
+     1.4,
+     0.42,
+     0.5,
+     1.0,
+     {
+      "v": {
+       "x": 0.5
+      }
+     }
+    ],
+    [
+     "el_torso",
+     1.6,
+     0.45,
+     0.45,
+     1.0,
+     {
+      "v": {
+       "x": 0.4
+      }
+     }
+    ],
+    [
+     "ella_cara",
+     1.8,
+     0.55,
+     0.35,
+     1.0,
+     {
+      "fx": [
+       "flash_blanco"
+      ],
+      "v": {
+       "x": 0.45
+      }
+     }
+    ],
+    [
+     "el_mano",
+     1.0,
+     0.42,
+     0.5,
+     1.0,
+     {
+      "v": {
+       "x": 0.48
+      }
+     }
+    ],
+    [
+     "ella_medio",
+     2.2,
+     0.5,
+     0.45,
+     1.0,
+     {
+      "v": {
+       "x": 0.56
+      }
+     }
+    ],
+    [
+     "el_lejos",
+     2.2,
+     0.5,
+     0.45,
+     1.2,
+     {
+      "v": {
+       "x": 0.5,
+       "zoom": 1.0
+      }
+     }
+    ],
+    [
+     "ella_agacha",
+     2.6,
+     0.5,
+     0.45,
+     1.0,
+     {
+      "v": {
+       "x": 0.42
+      }
+     }
+    ]
+   ]
   },
   {
    "seccion": "respiro",
-   "beats": 3,
-   "corte": 3,
+   "beats": 4,
+   "corte": 4,
    "ramp": [
-    1.0,
-    0.3,
-    0.3
+    0.7,
+    0.45,
+    0.45
    ],
+   "empuje": 0.03,
    "sonido": "riser",
-   "intensidad": 0.3,
-   "quieto": false
+   "intensidad": 0.25,
+   "tomas": [
+    [
+     "el_sudor",
+     0.4,
+     0.5,
+     0.45,
+     1.0,
+     {
+      "v": {
+       "x": 0.43,
+       "in": 0.0
+      }
+     }
+    ]
+   ]
   },
   {
    "seccion": "climax",
-   "beats": 6,
+   "beats": 4,
    "corte": 0.5,
-   "fx_cortes": [
-    "flash_invertido",
-    "ninguno",
-    "barrido",
-    "ninguno",
-    "flash_blanco",
-    "ninguno"
-   ],
-   "cada": 1,
-   "split_en": [
-    5
-   ],
+   "vel": 1.25,
    "blur": true,
-   "vel": 1.3,
-   "intensidad": 1.0
+   "intensidad": 1.0,
+   "tomas": [
+    [
+     "ella_mano",
+     1.4,
+     0.45,
+     0.5,
+     1.15,
+     {
+      "fx": [
+       "flash_invertido"
+      ],
+      "v": {
+       "x": 0.5
+      }
+     }
+    ],
+    [
+     "el_rueda",
+     1.6,
+     0.4,
+     0.5,
+     1.25,
+     {
+      "v": {
+       "x": 0.5
+      }
+     }
+    ],
+    [
+     "ella_pedal",
+     1.8,
+     0.6,
+     0.45,
+     1.0,
+     {
+      "v": {
+       "x": 0.6
+      }
+     }
+    ],
+    [
+     "el_abajo",
+     1.6,
+     0.38,
+     0.42,
+     1.2,
+     {
+      "v": {
+       "x": 0.5,
+       "zoom": 1.0
+      }
+     }
+    ],
+    [
+     "ella_brazo",
+     2.2,
+     0.45,
+     0.5,
+     1.2,
+     {
+      "fx": [
+       "barrido"
+      ],
+      "v": {
+       "x": 0.6
+      }
+     }
+    ],
+    [
+     "el_torso",
+     2.8,
+     0.5,
+     0.4,
+     1.1,
+     {
+      "v": {
+       "x": 0.45
+      }
+     }
+    ],
+    [
+     "ella_cara",
+     2.7,
+     0.56,
+     0.35,
+     1.05,
+     {
+      "v": {
+       "x": 0.47
+      }
+     }
+    ],
+    [
+     "el_cara",
+     1.4,
+     0.36,
+     0.42,
+     1.15,
+     {
+      "v": {
+       "x": 0.34,
+       "zoom": 1.0
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "seccion": "juntos",
+   "beats": 4,
+   "corte": 1,
+   "mitades": true,
+   "intensidad": 1.0,
+   "tomas": [
+    [
+     "ella_mano",
+     2.4,
+     0.45,
+     0.5,
+     1.0,
+     {
+      "v": {
+       "y": 0.5
+      }
+     }
+    ],
+    [
+     "el_mano",
+     0.2,
+     0.42,
+     0.5,
+     1.0,
+     {
+      "v": {
+       "x": 0.42
+      }
+     }
+    ],
+    [
+     "ella_medio",
+     3.2,
+     0.54,
+     0.42,
+     1.0,
+     {
+      "v": {
+       "x": 0.5,
+       "y": 0.45
+      }
+     }
+    ],
+    [
+     "el_cara",
+     3.4,
+     0.4,
+     0.42,
+     1.0,
+     {
+      "v": {
+       "x": 0.45,
+       "y": 0.4
+      }
+     }
+    ]
+   ]
   },
   {
    "seccion": "silencio",
@@ -151,16 +605,16 @@
   },
   {
    "seccion": "tagline",
-   "beats": 5,
+   "beats": 6,
    "tipo": "tagline",
    "tarjetas": [
-    "ENTRENA CUANDO",
-    "NADIE MIRA.",
+    "LA BICI NO AVANZA.",
+    "TÚ SÍ.",
     {
      "texto": "KARVO",
      "color": "#FFFFFF",
      "tracking": 0.25,
-     "tam": 0.04
+     "tam": 0.034
     }
    ]
   },
@@ -168,37 +622,222 @@
    "seccion": "stinger",
    "beats": 2,
    "corte": 2,
-   "etiqueta": "boxeo",
-   "intensidad": 0.4
+   "intensidad": 0.3,
+   "tomas": [
+    [
+     "ella_espera",
+     0.3,
+     0.6,
+     0.5,
+     1.0,
+     {
+      "v": {
+       "x": 0.72
+      }
+     }
+    ]
+   ]
   }
  ],
  "textos": [
   {
-   "seccion": "titulo",
-   "texto": "DISCIPLINA",
-   "estilo": "titulo_detras",
-   "tam": 0.16,
-   "y": "auto"
+   "texto": "llevas una hora",
+   "estilo": "recurrente",
+   "seccion": "gancho",
+   "tam": 0.026,
+   "h": {
+    "x": 0.06,
+    "y": 0.89
+   },
+   "v": {
+    "y": 0.76
+   }
   },
   {
-   "texto": "una más.",
+   "texto": "en el mismo lugar.",
    "estilo": "recurrente",
-   "hasta_seccion": "silencio",
-   "y": 0.5,
+   "seccion": "lejos",
    "tam": 0.026,
-   "desde_seccion": "desarrollo"
+   "h": {
+    "x": 0.06,
+    "y": 0.89
+   },
+   "v": {
+    "y": 0.76
+   }
+  },
+  {
+   "seccion": "titulo",
+   "texto": "KM 0",
+   "estilo": "titulo_detras",
+   "h": {
+    "tam": 0.27,
+    "y": 0.47,
+    "cx": 0.31
+   },
+   "v": {
+    "tam": 0.24,
+    "y": 0.175,
+    "ancho": 0.8
+   }
+  },
+  {
+   "texto": "km 4",
+   "estilo": "recurrente",
+   "desde": 6.5,
+   "hasta": 7.0,
+   "tam": 0.034,
+   "color": "#0B0B0B",
+   "h": {
+    "x": 0.06,
+    "y": 0.88
+   },
+   "v": {
+    "x": 0.28,
+    "y": 0.5,
+    "color": "#FFFFFF"
+   }
+  },
+  {
+   "texto": "km 9",
+   "estilo": "recurrente",
+   "desde": 7.0,
+   "hasta": 7.5,
+   "tam": 0.034,
+   "color": "#FFFFFF",
+   "h": {
+    "x": 0.06,
+    "y": 0.88
+   },
+   "v": {
+    "x": 0.09,
+    "y": 0.17
+   }
+  },
+  {
+   "texto": "km 13",
+   "estilo": "recurrente",
+   "desde": 7.5,
+   "hasta": 8.0,
+   "tam": 0.034,
+   "color": "#0B0B0B",
+   "h": {
+    "x": 0.06,
+    "y": 0.88
+   },
+   "v": {
+    "x": 0.09,
+    "y": 0.17
+   }
+  },
+  {
+   "texto": "km 18",
+   "estilo": "recurrente",
+   "desde": 8.0,
+   "hasta": 8.5,
+   "tam": 0.034,
+   "color": "#FFFFFF",
+   "h": {
+    "x": 0.06,
+    "y": 0.88
+   },
+   "v": {
+    "x": 0.09,
+    "y": 0.17
+   }
+  },
+  {
+   "texto": "km 22",
+   "estilo": "recurrente",
+   "desde": 8.5,
+   "hasta": 9.0,
+   "tam": 0.034,
+   "color": "#0B0B0B",
+   "h": {
+    "x": 0.06,
+    "y": 0.88
+   },
+   "v": {
+    "x": 0.09,
+    "y": 0.17
+   }
+  },
+  {
+   "texto": "km 26",
+   "estilo": "recurrente",
+   "desde": 9.0,
+   "hasta": 9.5,
+   "tam": 0.034,
+   "color": "#FFFFFF",
+   "h": {
+    "x": 0.06,
+    "y": 0.88
+   },
+   "v": {
+    "x": 0.09,
+    "y": 0.17
+   }
+  },
+  {
+   "texto": "km 30",
+   "estilo": "recurrente",
+   "desde": 9.5,
+   "hasta": 10.0,
+   "tam": 0.034,
+   "color": "#0B0B0B",
+   "h": {
+    "x": 0.06,
+    "y": 0.88
+   },
+   "v": {
+    "x": 0.68,
+    "y": 0.17
+   }
+  },
+  {
+   "texto": "km 33",
+   "estilo": "recurrente",
+   "desde": 10.0,
+   "hasta": 10.5,
+   "tam": 0.034,
+   "color": "#FFFFFF",
+   "h": {
+    "x": 0.06,
+    "y": 0.88
+   },
+   "v": {
+    "x": 0.09,
+    "y": 0.17
+   }
+  },
+  {
+   "texto": "aquí se baja\nla mayoría.",
+   "estilo": "recurrente",
+   "desde": 10.75,
+   "hasta": 12.5,
+   "tam": 0.026,
+   "h": {
+    "x": 0.76,
+    "y": 0.14,
+    "color": "#0B0B0B"
+   },
+   "v": {
+    "hasta": 12.3,
+    "x": 0.585,
+    "y": 0.8,
+    "color": "#FFFFFF"
+   }
   }
  ],
  "estilo": {
   "grade": "oscuro_acento",
-  "acento_modo": "luz_lateral",
-  "negro": 0.08,
-  "gamma": 1.35,
-  "contraste": 1.45,
-  "grano": 0.05,
-  "vineta": 0.5,
-  "luz_lateral": 0.75,
-  "tinte_sombras": "#0A1418",
-  "tagline_tam": 0.055
+  "acento_modo": "bn",
+  "mascara": "luz",
+  "negro": 0.03,
+  "gamma": 0.92,
+  "contraste": 1.18,
+  "grano": 0.028,
+  "vineta": 0.22,
+  "tagline_tam": 0.047
  }
 }

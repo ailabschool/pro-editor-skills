@@ -43,11 +43,14 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 | 142–191 | Rojo rociado (`aerosol`) | `pop_image` que sube y cambia de foto cada 9 cuadros |
 | 192–239 | Media pantalla | `toma` + `panel` ámbar con rayos apenas visibles; las palabras se apilan al centro |
 | 240–305 | Negro, proceso | `circle` que gira y se tuesta; la palabra cambia con el tono (`hasta`) |
-| 306–351 | Crema | entra con `re_iris`; taza recortada desde arriba, línea y óvalo |
+| 306–351 | Crema | entra con `re_iris`; media pantalla **filmada** (`toma` con `src/vertido.mp4`), línea y óvalo |
 | 352–407 | Panel diagonal verde | `cutout` con cuatro variantes, su `fantasma` impreso en grande y el nombre en chico |
 | 408–453 | Marco de puntos | `dots_image`: seis fotos, una cada 7 cuadros |
-| 454–505 | Negro, remate | línea con `brackets` |
-| 506–559 | Cierre | el gancho en espejo, con otro objeto y tu marca en chico |
+| 454–505 | Negro, remate | media pantalla **filmada** (`src/chorro.mp4`) y la frase del lado libre, con `brackets` |
+| 506–559 | Cierre | el gancho en espejo, con otro objeto. Sin firma: así cierra limpio |
+
+**Tu marca**: va en el cierre, en chico, bajo «CON CAFÉ.». Añade a esa tarjeta un `block` con `x` 0.945 (0.915 en 9:16), `y` 0.80 (0.775), `align` "r", `size` 0.026 (0.0155) y tu nombre en mayúsculas; `edl_ailab_*.json` lo trae puesto. No dejes un texto de relleno.
+**Las dos tomas filmadas** no vienen en el paquete (licencia de Mixkit): `python3 scripts/kit/material.py scripts/examples/retro_editorial` las baja.
 
 ## Reglas
 
@@ -67,7 +70,7 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 |---|---|---|
 | `block` | texto palabra por palabra | `x`, `y`, `align` l/r/c, `size`, `gap`, `color`, `lines` → `[[texto, cuadro, {color, italic}]]`; por línea: `size`, `italic`, `oval`, `brackets` |
 | `cutout` | objeto recortado con orilla de papel | `src` + `mate`, o `srcs` [[foto, mate]] con `cambia` y `cambia_desde`; `size`, `sube`, `wob`, `giro`, `crece`, `edge`, `sombra`, `star`, `fantasma` (el mismo objeto, enorme y tenue, en el fondo) |
-| `toma` | media pantalla de foto o video | `src` o `srcs` + `every`, `x0..y1`, `diag` o `diag_y` con `lado` (d, i, a, r), `zoom`, `pan`, `foco`, `filo` |
+| `toma` | media pantalla de foto o video | `src` o `srcs` + `every`, `x0..y1`, `diag` o `diag_y` con `lado` (d, i, a, r), `zoom`, `pan`, `foco`, `filo`, `luz` (sube la exposición de un video) |
 | `panel` | color en parte del cuadro | `x0..y1`, `diag`, `lado`, `color`, `modo` (`rayos`, `rayado`, `liso`, `aerosol`, `oxido` con `color2`), `filo`, `zig` + `picos` (orilla en picos), `doblez` (segunda hoja) |
 | `pop_image` | foto impresa con sombra de color desfasada | `srcs`, `every`, `swap_from`, `w`, `h`, `rz`, `rise`, `shadow`, `impresa`, `look` |
 | `circle` | recorte circular | `srcs`, `every`, `r`, `spin`, `gira`, `ring` |
@@ -105,12 +108,13 @@ Toda pieza lleva `at` (cuadro en que entra) y acepta `hasta` (cuadro en que se q
 `edl_ailab_*.json` cambia el dorado y el rojo por naranja, los fondos por negro, blanco y naranja, y la letra por Montserrat. Para la tuya, cambia las líneas de color al inicio de `montar()` en `build_edl.py`.
 
 ## Qué cambió en esta versión
+- Dos tarjetas llevan media pantalla filmada (agua que cae, chorro de espresso) y el cierre ya no trae texto de relleno.
 - Composición corregida contra el reel: la letra bajó casi a la mitad, volvió el aire y se fueron el azul puro, las orillas blancas y los destellos.
 - Letra más ancha, con tinta irregular y arranque plateado, más cercana a la de la referencia.
 - Texturas nuevas: lámina despintada (`oxido`), rociado de granito (`aerosol`), orilla en picos con segunda hoja y objeto fantasma en el panel.
 - Ejemplo con fotos a color y objetos recortados, media pantalla con rayos, panel diagonal con variantes, iris de color y tachón.
 
-**Nivel de paridad**: comparada a ojo, tarjeta contra tarjeta, con el reel. Lo que sigue por debajo: la referencia mezcla video real en sus medias pantallas y aquí el ejemplo usa fotos con movimiento (la pieza `toma` sí acepta video); sus ilustraciones a mano y su cartel de producto armado por piezas no están.
+**Nivel de paridad**: comparada a ojo, tarjeta contra tarjeta, con el reel. Lo que sigue por debajo: la referencia tiene personas filmadas en sus medias pantallas y aquí hay manos y objetos; sus ilustraciones a mano y su cartel de producto armado por piezas no están.
 
 ## Piezas que embonan
 

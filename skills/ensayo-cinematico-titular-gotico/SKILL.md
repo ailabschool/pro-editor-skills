@@ -1,118 +1,127 @@
 ---
 name: ensayo-cinematico-titular-gotico
-description: Úsala para editar por código un ensayo cinematográfico oscuro (9:16 nativo, también 16:9) con titulares apilados que llenan el ancho del bloque (sans condensada crema + palabra gótica roja, renglón por renglón), subtítulo mono amarillo, pantalla VHS, foto redondeada, palabra serif sola y sello circular que gira. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: "Úsala para editar por código un ensayo cinematográfico oscuro con tomas filmadas (9:16 nativo, también 16:9): titulares apilados que llenan el ancho del bloque (sans condensada crema con tinta gastada + una palabra en gótica inglesa roja, renglón por renglón), subtítulo mono amarillo, colas de película, fugas de luz, pantalla de cinta, foto redondeada, palabra serif sola, sello con ojo que se abre y silueta que se enciende. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Ensayo cinematográfico con titular gótico
 
-Técnica medida cuadro por cuadro en el reel de Instagram DgXVKKvx6mW (78.9 s, 1080×1920, 29.97 fps) y reconstruida con
-el motor `proedit` + el plugin `eg_ensayo_gotico`. Es solo la TÉCNICA visual: el tema, el texto, el sello y el material
-son tuyos. La reconstrucción de 24 s mide en HyperFrames `energy r 0.799`, desfase 0 s, `same_look: true`
-(luma ×1.05, contraste ×0.99, saturación ×1.05). Sin voz ni música: van aparte.
+Estilo medido cuadro por cuadro en un reel de referencia (DgXVKKvx6mW, 78.9 s, 1080×1920, 29.97 fps) y llevado a una pieza propia de 25 s:
+«Y que te vean», sobre el miedo a que te vean fallar, con un bailarín solo bajo un reflector, un teatro con máscaras y trenes de noche.
+Medido con la misma vara contra el reel:
 
-Archivos: `scripts/kit/proedit.py` (motor), `scripts/kit/fx/eg_ensayo_gotico.py` (plugin),
-`scripts/examples/ensayo_gotico/` (ejemplo con material de dominio público), `references/analisis.md` (mediciones y
-paridad), `references/escenas.md` (ficha por técnica), `references/EDL.md` (formato del EDL).
+| | Cortes por s | Cuadros quietos | Luz media | Contraste | Saturación |
+|---|---|---|---|---|---|
+| Reel | 3.65 | .39 | 67 | 43 | 93 |
+| Ejemplo 9:16 | 2.84 | .29 | 55 | 48 | 117 |
+| Ejemplo 16:9 | 2.44 | .47 | 42 | 41 | 133 |
 
-Parecida pero distinta: `edit-motivacional-palabra-gotica` (una sola palabra gótica blanca gigante y subtítulo sans
-negrita). Aquí la gótica va **dentro de un titular apilado**, en rojo, y el subtítulo es de máquina de escribir.
+Es solo la técnica visual: no trae voz ni audio. El tema, el texto, el sello y las tomas son tuyos. Lee `references/analisis.md` y
+`references/escenas.md` (mediciones del reel) antes de cambiar números.
+
+Parecida pero distinta: `edit-motivacional-palabra-gotica` (una sola palabra gótica blanca gigante y subtítulo sans negrita). Aquí la
+gótica va **dentro de un titular apilado**, en rojo, y el subtítulo es de máquina de escribir.
 
 ## Antes de usarla: para que te salga igual
 
-Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
+Haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
-1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
-3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/ensayo_gotico`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
-4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
-5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: si falta una, el motor se detiene y te lo dice (nunca la sustituye).
+2. **Trae el material del ejemplo**: `python3 scripts/kit/material.py scripts/examples/ensayo_gotico`. Son 34 cortes de Mixkit y Coverr: se pueden usar dentro de un video, pero no redistribuir sueltos; por eso no vienen en el paquete (ficha por clip en `CREDITS.md`).
+3. **Comprueba tu máquina**: `python3 scripts/kit/verificar.py scripts/examples/ensayo_gotico` debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo.
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia textos, clips, segundo de entrada y encuadre de cada `V(...)`. No cambies tamaños, posiciones, fuentes ni colores de las reglas: son las medidas del estilo.
+5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` y compárala con `formatos.jpg`.
 
 | Si pasa esto | Es por esto | Haz esto |
 |---|---|---|
 | «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
-| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
-| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
-| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
-| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
+| «falta la fuente…» | Copiaste el kit sin `fonts/` | Vuelve a copiar la carpeta `scripts/kit` completa |
+| El titular se ve limpio, de plantilla | `rugoso` en 0, o lleva `over_finish` | Deja `rugoso` en .8 y sin `over_finish`: la tinta gastada y el grano lo pegan a la toma |
+| Un renglón sale más alto que los demás | Le falta `h`: sin él crece hasta llenar el ancho | `h` .092 en la apertura y .113 / .140 en los bloques interiores |
+| La palabra roja no se lee | Cae sobre negro o sobre algo cálido | Sube el bloque a la zona de luz, o ese segmento con `"color": "#b3180f"` |
+| El subtítulo amarillo se pierde al encenderse la silueta | Quedó sobre blanco | En ese tramo, tinta `#0d2a36` con `sombra_color` claro, `sombra` 1.7 y `difumina` .42 |
+| Una mano o un pie no se enciende con `eg_luz` | Cruza la zona más clara del plano | Sube `relativo` (.5 → .6); si se enciende el fondo, bájalo |
 
-## Reglas medidas (no las cambies sin motivo)
+## Qué es el estilo (reglas medidas)
 
-1. **Corte seco siempre.** 1.7 cortes por segundo. Planos de 14–30 cuadros (0.47–1 s). Ráfagas de 4–5 planos de
-   2 cuadros. Los únicos planos largos son los que llevan titular (2 s y 7 s).
-2. **Oscuro y frío con luces cálidas.** Luma media 62/255, saturación 0.38. Sombras verde-azul, altas luces crema.
-   Grano visible (`finish.grain` 0.06), viñeta suave, saturación del acabado 0.6, contraste 1.22.
-3. **Titular apilado.** Bloque de 2–5 renglones; **cada renglón llena el ancho del bloque**.
-   - Apertura: x 0.139–0.862, tope y 0.13; renglones sans de **alto fijo 0.092** (se estiran a lo ancho).
-   - Bloques interiores: x 0.059–0.939; renglones a **escala uniforme** (menos letras = renglón más alto: 9 letras
-     0.113 del alto, 7 letras 0.146). Tope y 0.125 con 4 renglones, 0.219 con 3, 0.30 con 2.
-   - Separación entre renglones 0.012–0.016 del alto.
-   - Sans condensada en MAYÚSCULAS, crema **#c4bcb1** con borde comido (nunca blanco puro).
-   - **Una palabra gótica roja #97140f por bloque**, en minúsculas o con inicial mayúscula. Es la palabra que carga
-     el sentido y suele cerrar el bloque. Puede compartir renglón con una palabra sans chica (escala 0.34–0.42).
-   - Comillas y punto final en crema, chicos, pegados a la gótica.
-4. **Entrada del titular: renglón por renglón, por corte.** Los 2 primeros cuadros de cada renglón salen dobles
-   (dos copias desplazadas ±0.012 del ancho). Sin fundido ni escala. Un renglón cada 6–26 cuadros; el bloque queda
-   completo 20–40 cuadros y se reemplaza por corte. Apertura medida: renglones en los cuadros 0, 17, 23, 40, 54; fin 62.
-5. **Mientras hay titular no hay subtítulo**, y el plano de abajo no cambia.
-6. **Subtítulo.** Mono negrita (Courier Prime), amarillo pálido **#e6dba3**, tamaño 0.0266 del alto, un renglón
-   centrado en **y 0.821**, máximo 0.75 del ancho. Frase por frase (2–5 palabras), 0.6–1.5 s cada una, por corte.
-   Cruza los cortes; puede haber 10–45 cuadros vacíos entre frases.
-7. **Golpes entre bloques** (uno cada 5–10 s, nunca en cada corte): fuga de luz de 4–15 cuadros, rayas de cinta de
-   5–7 cuadros, **pantalla VHS de 9 cuadros** (negro #121011, texto que desborda el ancho en y 0.711, barra de guiones
-   con bloque en y 0.869), 3 cuadros de estática, nota manuscrita de 2–3 cuadros.
-8. **Foto redondeada sobre negro**: caja x 0.093–0.906, y 0.283–0.705, radio 0.04 del ancho, 2–3 s, con subtítulo.
-9. **Palabra serif sola**: blanca, mayúsculas con punto, ancho 0.47, y 0.374, 14 cuadros, sobre blanco y negro.
-10. **Sello**: centro (0.5, 0.4266), radio 0.355 del ancho. Entra por corte a tamaño final; **solo gira el aro de
-    texto** (−0.25° por cuadro). Queda fijo 4–6 s mientras abajo cambian planos de 7–8 cuadros. En 1 de cada 3 planos,
-    un barrido rojo plano (franja, zigzag, disco o banda diagonal) que respeta las siluetas oscuras.
+1. **El titular aparece solo en los golpes.** Dos veces en 25 s (0–2.7 y 8–13 s); el resto lleva nada más el subtítulo chico, o nada. Mientras hay titular no hay subtítulo y el plano de abajo no cambia.
+2. **Titular apilado: cada renglón llena el ancho del bloque.**
+   - Apertura: x .139–.862, mayúsculas de **.092** del alto, estiradas a lo ancho. Bloques interiores: x .059–.939, renglones de **.113** (9 letras o más) y **.140** (7 letras).
+   - La gótica va a escala uniforme: cuatro letras miden .194 del alto; nueve, la mitad.
+   - En un renglón mixto, la sans chica (**.110**) y la gótica comparten **línea base**; la gótica llena lo que sobra.
+   - Entre renglones, .013–.028 del alto.
+   - Sans condensada crema **#c6beb2**, nunca blanco puro, con el borde comido y poros de tinta. **Una palabra gótica roja #8f0f0a por idea**: la que carga el sentido. Punto y comillas, en crema.
+3. **Entra renglón por renglón, por corte**: los 2 primeros cuadros salen dobles (dos copias corridas ±.012 del ancho). Sin fundido ni escala. Un renglón cada 6–26 cuadros; el bloque completo se queda 12–40 y se reemplaza por corte.
+4. **Subtítulo**: mono negrita amarillo pálido **#e6dba3**, .026 del alto, un renglón centrado, 2–4 palabras, 0.6–1.2 s, por corte y cruzando los cortes de imagen. En el reel va en y .821; el ejemplo vertical lo sube a **.752** para que no lo tape la interfaz de Reels y TikTok.
+5. **Oscuro con una sola luz.** Un reflector, una ventana, un pasillo al fondo. Sombras verde-azul, altas luces crema, grano visible. El etalonaje va a media mezcla (`mix` .3–.7): la toma conserva su color.
+6. **Corte seco siempre.** Planos de 13–39 cuadros; el que lleva titular dura lo que dure el argumento (2.7 y 5.2 s).
+7. **Golpes entre bloques, uno cada 5–8 s**: cola de película (`eg_cola`, 4–9 cuadros), ráfaga de caras (5 planos de 2 cuadros), pantalla de cinta (8 cuadros), estática (3). Las fugas (`eg_quemado`) entran **sobre** el plano, 3–6 cuadros, por una orilla.
+8. **Foto redondeada sobre negro**: x .093–.906, y .283–.705, orilla con caída pareja, 1.3 s. **Palabra serif sola**: blanca, ancho .47, sobre blanco y negro, 13 cuadros.
+9. **Sello**: centro (.5, .4266), radio .355 del ancho; solo gira el aro de texto. Se queda fijo mientras abajo cambian planos de 6–7 cuadros con look verde-azul; en dos de ellos el cielo se vuelve rojo.
+10. **El final contesta al principio**: el mismo hombre bajo el mismo reflector; al decir «Y que te vean» deja de ser sombra.
 
-## Técnicas → función
+**Destellos.** La cola de película, la ráfaga y las fugas prenden y apagan el cuadro. El ejemplo se midió: **3.0 destellos en su peor segundo**; las pautas de accesibilidad (WCAG 2.3.1) ponen el tope en tres. No pegues dos de estos golpes a menos de un segundo, baja el brillo de la ráfaga (`fx.gain` .6–1) y no uses estrobo a cuadro completo.
 
-| Técnica | Tipo | Nombre | Parámetros clave |
-|---|---|---|---|
-| Titular apilado | GFX global | `eg_titular` | `x0`, `x1`, `y`, `gap`, `color`, `rojo`, `rugoso`, `rows: [{f, h, sp, segs: [{t, font, s, va, f, color}]}]` |
-| Subtítulo mono | GFX global | `eg_sub` | `text`, `start`, `dur`, `y` .821, `size` .0266, `color`, `font` |
-| Palabra sola (serif / gótica curva) | GFX | `eg_palabra` | `text`, `font` (`serif`, `got`, `sans`), `w`, `x`, `y`, `rz`, `arco` |
-| Sello que gira | GFX global | `eg_sello` | `text` (se reparte en 360°), `centro`, `marca` (`subrayado`, `estrella`), `r`, `vel`, `color` |
-| Pantalla VHS | escena | `eg_vhs` | `text`, `w` (>1 desborda), `y`, `y_barra`, `bloque` |
-| Foto redondeada | escena | `eg_foto` | `img`, `caja`, `radio`, `look_img`, `cam_img` |
-| Nota manuscrita | escena | `eg_nota` | `lineas`, `papel` |
-| Fuga / blanco / rayas | escena | `eg_fuga` | `cuadros`: `naranja rojo ambar miel rosa hielo verde lila azul blanco negro rayas` |
-| Barrido rojo | POST | `eg_rojo` | `forma` (`banda`, `zigzag`, `disco`, `franja`), `pos`, `ang`, `ancho`, `umbral`, `color` |
-| Derrame de píxeles | POST | `eg_derrame` | `y0`, `start`, `crece` |
-| Estática | POST | `eg_estatica` | `mezcla`, `on` |
-| Look por plano | motor | `"look": {"stops": […]}` | paradas en `build_edl.py` (FRIO, NOCHE, TEAL1–3, MONO…) |
+## Las piezas, clave por clave
 
-En `segs`, `font` es `sans` (Bebas Neue), `anton` (más pesada), `got` (UnifrakturCook), `black` (Montserrat) o la ruta
-a un `.ttf`. `h` en el renglón fija su alto y estira a lo ancho; sin `h`, escala uniforme. `f` es el cuadro de entrada
-relativo al inicio del gráfico. El titular va **sin** `over_finish` (recibe grano y queda crema); el subtítulo, el sello
-y la palabra serif van con `"over_finish": true`. Los POST de imagen llevan `"pre": true` para no tocar el texto.
+Todo está en `scripts/kit/fx/eg_ensayo_gotico.py`.
+
+```json
+{"type": "eg_titular", "start": 0, "dur": 80, "x0": 0.139, "x1": 0.862, "y": 0.13, "color": "#c6beb2", "rojo": "#8f0f0a",
+ "cx_h": 0.285, "cy_h": 0.45, "alto_h": 0.70,
+ "rows": [
+  {"f": 0,  "h": 0.092, "segs": [{"t": "“NO TE DA MIEDO", "font": "anton"}], "gap": 0.016},
+  {"f": 21, "segs": [{"t": "fallar", "font": "inglesa"}, {"t": ".", "font": "sans", "h": 0.105, "cond": 0.9}], "sp": 0.010, "gap": 0.013},
+  {"f": 42, "h": 0.092, "segs": [{"t": "TE DA MIEDO QUE", "font": "sans"}], "gap": 0.014},
+  {"f": 60, "segs": [{"t": "TE", "font": "anton", "h": 0.092}, {"t": "vean", "font": "inglesa", "f": 63, "color": "#b3180f"}, {"t": ".”", "font": "sans", "f": 63, "h": 0.092, "cond": 0.9}], "sp": 0.024}]}
+```
+
+| Clave del titular | Qué hace |
+|---|---|
+| `h` en el renglón | Alto de mayúscula (fracción del cuadro); las letras se estiran a lo ancho hasta llenar el bloque |
+| `h` + `cond` en un segmento | Sans chica dentro de un renglón con gótica: su alto y qué tan angosta va (.70) |
+| `sp`, `gap` | Aire entre segmentos y bajo el renglón |
+| `rugoso`, `peso` | Borde comido y poros (0–1; .8) y cuánto engorda el trazo |
+| `f` | Cuadro en que entra el renglón o el segmento |
+| `cx_h`, `cy_h`, `alto_h` | Dónde va el bloque en 16:9 y qué alto no debe pasar |
+
+Fuentes por nombre: `sans` (Bebas Neue), `anton` (más pesada), `inglesa` (gótica con ü, ñ y acentos), `got`, `maguntia`, `mono`, `serif`, `vhs`, `black` / `bold` / `semibold` (Montserrat), o la ruta a un `.ttf`.
+
+| Pieza | Tipo | Claves |
+|---|---|---|
+| `eg_sub` subtítulo | gráfico | `text`, `y`, `size`, `color`, `font`, `sombra`, `difumina`, `sombra_color` |
+| `eg_palabra` palabra sola | gráfico | `text`, `font`, `w` (ancho), `x`, `y`, `rz`, `arco` (curva) |
+| `eg_sello` sello que gira | gráfico | `text`, `r`, `vel`, `marca` (`ojo`, `subrayado`, `estrella`), `abre` (cuadro en que la raya del ojo se recoge) |
+| `eg_cola` cola de película | escena | `cuadros`: `noche brasa fuego ambar hielo rosa miel azul oro cian aqua`; `src` + `in` para que las rayas salgan de tu toma |
+| `eg_vhs` pantalla de cinta | escena | `text`, `w` (.88 cabe completa; 1.10 desborda como en el reel) |
+| `eg_foto` foto redondeada | escena | `img`, `in`, `caja`, `radio`, `filo`, `look_img`, `cam_img`, `alto_h`, `cy_h` |
+| `eg_quemado` fuga sobre el plano | POST | `on` [[a, b], …], `lado`, `tono` (`rojo azul ambar`), `alcance`, `fuerza`, `seed` |
+| `eg_luz` la silueta se enciende | POST | `desde`, `sube`, `semilla` [x, y] dentro de la persona, `umbral`, `relativo`, `halo` |
+| `eg_rojo` cielo o barrido rojo | POST | `forma` (`cielo` respeta nubes y siluetas; `banda zigzag disco franja`), `umbral`, `suave`, `color` |
+| `eg_nota`, `eg_fuga`, `eg_derrame`, `eg_estatica` | escena / POST | Nota manuscrita, color casi plano, derrame de píxeles y nieve; no salen en este ejemplo |
+
+El titular va **sin** `over_finish`; el subtítulo, el sello y la palabra serif, con él. Los POST de imagen llevan `"pre": true` para no tocar el texto.
 
 ## Receta
 
-1. **Guion**: una tesis de apertura en 4–5 renglones cortos (2–3 palabras cada uno) con 2 palabras góticas; a media
-   pieza, un razonamiento en 3–4 bloques (premisa → «entonces…» → remate) con una gótica por bloque; 10–20 frases
-   de subtítulo de 2–5 palabras; una palabra sola; el texto del sello (30–36 caracteres con « · » de separador).
-   Evita acentos en la palabra gótica si tu fuente no los trae bien; revisa el still.
-2. **Material**: 30–40 planos oscuros (noche con luces, niebla, mar, arquitectura, cielos) y 10–15 fotos para la
-   ráfaga del sello. Solo dominio público o con licencia; sin marcas ni caras reconocibles. Anótalo en `CREDITS.md`.
-3. **EDL**: copia `scripts/examples/ensayo_gotico/build_edl.py`. Estructura que funciona: titular de apertura (2 s) →
-   planos con subtítulo → fuga + ráfaga con palabra gótica blanca → plano largo con 3–4 bloques de titular →
-   ráfaga + rayas + VHS → planos con subtítulo (derrame, foto redondeada) → blanco y negro con palabra serif →
-   sello sobre ráfaga de 7–8 cuadros → negro.
-4. **Tiempos**: con voz, pon cada renglón del titular en el cuadro en que se dice su primera palabra; sin voz, usa
-   los tiempos medidos. El helper `m(ref)` del ejemplo pasa cuadros de la referencia a cuadros propios.
-5. **Stills**: `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 58 f.png`. Revisa cada bloque
-   completo, la pantalla VHS, la foto, la palabra serif y el sello. Ajusta `fx.gain` de cada plano.
-6. **Render**: `python3 ../../kit/proedit.py edl.json salida.mp4` (≈4.5 cuadros por segundo en 2 núcleos).
+1. **Guion en siete tiempos**: tesis (4 renglones, dos palabras góticas) → prueba cotidiana (3 frases) → algo irrumpe → el razonamiento en 3 bloques (si…, entonces…, era…) → el giro («Pero voltea») → una palabra sola → la orden y su imagen. Es un argumento, no una lista de frases bonitas.
+2. **Tomas**: un protagonista en la misma luz para el principio, el centro y el final; un segundo mundo para «los demás». El plano del razonamiento necesita aire arriba o a un lado y algo que se mueva despacio (en el ejemplo, el haz baja hasta encontrarlo). Anota cada clip en `CREDITS.md`.
+3. **Encuadre por formato**: `V(clip, dur, look, t, v=(x, y), h=(x, y), s=…, sh=…)`: el punto de la toma que queda al centro en vertical y en horizontal, con su propio zoom.
+4. **Tiempos**: con voz, cada renglón entra en su primera palabra; sin voz, usa los del ejemplo.
+5. **Hoja de cuadros** en los dos formatos, mirando el último cuadro de cada plano: ahí se ven los textos encimados y las manos cortadas. Después, un solo render: `python3 ../../kit/proedit.py edl.json salida.mp4 --crf 17`.
+
+## Errores que la echan a perder
+
+- Titular en todos los planos. Dos o tres bloques por pieza; lo demás es imagen.
+- Rojo o crema más claros, letra limpia o palabra gótica en cada renglón: se vuelve póster.
+- Fugas y colas como adorno en cada corte. Van cuando cambia el argumento.
+- Tomas alegres o con luz pareja: sin sombra no hay de dónde salga el rojo.
+- Letreros o marcas en ropa y fachadas: cambia el encuadre.
 
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
-
-El estilo se midió en 9:16 y ese es el formato por defecto. Para horizontal:
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/ensayo-cinematico-titular-gotico.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
 ```bash
 python3 build_edl.py                          # 9:16 -> edl.json   (--ailab -> edl_ailab.json)
@@ -120,51 +129,21 @@ python3 build_edl.py --formato 16:9           # 16:9 -> edl_169.json
 python3 build_edl.py --ailab --formato 16:9   # 16:9 -> edl_ailab_169.json
 ```
 
-En un EDL a mano basta `"w": 1920, "h": 1080` (o `"formato": "16:9"`) con los mismos valores del 9:16: el plugin mide todo
-sobre una columna 9:16 virtual de alto 1.6·H (ancho 0.9·H) y recompone:
-
-- **Titular**: el bloque apilado conserva sus proporciones y va centrado (`cx_h` .5, `cy_h` .45), reducido si pasa de
-  `alto_h` .74 del alto o de .9 del ancho; `x0`/`x1`/`y` solo fijan su forma. Ya no llena el ancho del cuadro: llena su columna.
-- **Subtítulo**: `size` × 1.6·H (≈ 46 px en 1080p), en y .821; el CTA de marca baja a y .88. Se reduce si pasa de .94 del ancho.
-- **Palabra sola** y **sello**: `w` y `r` sobre el ancho de la columna (sello ≈ .64 del alto), el sello sube lo necesario
-  para quedar entero sobre el subtítulo.
-- **Foto redondeada**: conserva la proporción de su `caja` 9:16, centrada con alto `alto_h` .72 (o `caja_h` para fijarla).
-- **VHS**: la letra mantiene su proporción (más alta) y sigue desbordando el ancho. **Nota manuscrita**: va derecha, sin girar.
-- Fugas, barrido rojo, derrame y estática llenan el cuadro igual en ambos formatos.
-
-## QA
-
-- Todos los renglones de un bloque miden el mismo ancho (±3 px) y empiezan en `x0`.
-- Cada renglón aparece en su cuadro y no se mueve después del segundo cuadro; ningún fundido.
-- Una sola palabra gótica por bloque, legible a tamaño de celular; el rojo se distingue del fondo (si el plano es
-  cálido, baja `fx.gain` o cambia el look).
-- Sin subtítulo durante el titular; subtítulo en un renglón, a y 0.821, dentro de 0.75 del ancho.
-- El texto de la pantalla VHS desborda por ambos lados; la barra de guiones cruza todo el ancho.
-- El sello no cambia de tamaño ni de lugar; solo gira su texto. Se lee sobre todos los planos de abajo.
-- HyperFrames contra tu referencia: `energy r` ≥ 0.75 con desfase 0 y `same_look: true`.
-- Créditos completos y ningún fotograma, texto, sello o persona de la referencia.
-
-## Límites conocidos
-
-- Bebas Neue, Anton y UnifrakturCook son libres y parecidas a las del reel, no las mismas.
-- La textura de tinta, las fugas, las rayas, la nota y el barrido rojo son generados: tienen color, orden y duración
-  medidos, pero no el polvo de una película real; en el original el rojo es color aislado del propio plano.
-- El movimiento interno (desenfoques, destellos de lente) depende del material; con archivo quieto usa `cam` con
-  empuje lento y `fx.mblur` en uno que otro plano.
+- **9:16** es el formato en que se midió: el bloque llena el ancho y la persona queda detrás, abajo o entre los renglones.
+- **16:9** se compone de nuevo: el bloque conserva sus proporciones y va **a un lado** (`cx_h` .285 en la apertura, .64 en el razonamiento) con la persona en el otro; los planos tienen su propio encuadre (`h`, `sh`). El sello queda entero sobre el subtítulo.
 
 ## Versión AI Lab School
 
-`python3 build_edl.py --ailab` genera `edl_ailab.json`:
+`--ailab`: titular en Montserrat Black blanco con la gótica en naranja #ff7a1a, limpio; título solo en el gancho (los bloques interiores pasan al subtítulo con los mismos tiempos); subtítulo en Montserrat SemiBold blanco; sello y rojos en naranja; cierre «Comenta «HOY» y síguenos».
 
-- Titular en **Montserrat Black blanco** con la palabra clave gótica en **naranja #ff7a1a**, sobre plano oscuro (negro).
-  Va con `over_finish` y sin textura para que el blanco y el naranja queden puros; sin `h` (Montserrat no se estira).
-- **Título en pantalla solo en el gancho** (el titular de apertura). Los bloques interiores pasan al subtítulo con
-  los mismos tiempos.
-- Subtítulo en **Montserrat SemiBold blanco**, tamaño 0.0245, a y 0.821.
-- Sello y barridos en naranja #ff7a1a; texto del sello «AI LAB SCHOOL · APRENDE IA · ».
-- Sin zooms repetidos: los planos llevan a lo mucho un empuje lento (1.00 → 1.05); el ritmo lo dan los cortes.
-- Cierre con CTA de comentar y seguir sobre el sello: «Comenta «IA» y síguenos» (Montserrat Bold, 2 s).
-- Texto propio sobre aprender IA y miedo al cambio, sin contenido religioso ni político; material de dominio público.
+## Qué cambió en esta versión
+
+- Ejemplo nuevo de 25 s con 34 tomas filmadas (antes, película de archivo y pinturas).
+- Letra gótica inglesa, más cercana a la del reel; tinta con borde comido y poros; renglones con alto de mayúscula fijo y línea base común.
+- Piezas nuevas: `eg_cola`, `eg_quemado`, `eg_luz`, sello con ojo que se abre y rojo de cielo que conserva las nubes.
+- Subtítulo dentro del área segura en vertical y composición propia en 16:9.
+
+**Por debajo del reel**: el original tiene más variedad de imágenes raras (cada plano, un mundo) y seis ojos distintos en su ráfaga; aquí son tres tomas de ojos en seis encuadres. La textura de tinta es generada, no escaneada.
 
 ## Piezas que embonan
 

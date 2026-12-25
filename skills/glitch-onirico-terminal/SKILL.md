@@ -39,7 +39,7 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 | Plugin del estilo | `scripts/kit/fx/gt_glitch_terminal.py`: escenas `gt_escena` y `gt_cierre`; funciones `gt_aberracion`, `gt_bloques`, `gt_barrido`, `gt_mosh`, `gt_halo`, `gt_lineas`, `gt_contorno`, `gt_destello` |
 | Ejemplo (15.2 s, paridad con el original) | `scripts/examples/glitch_terminal/build_edl.py` → `edl.json` |
 | Versión AI Lab School (10.6 s con cierre) | el mismo `build_edl.py` → `edl_ailab.json` |
-| Material | `scripts/examples/glitch_terminal/src/` (17 fotos de dominio público, 2.6 MB) y `CREDITS.md` |
+| Material | `scripts/examples/glitch_terminal/src/` (20 fotos de dominio público, 3.5 MB) y `CREDITS.md` |
 
 ```bash
 pip install opencv-python numpy pillow            # y ffmpeg en el PATH
@@ -58,8 +58,8 @@ python3 ../../kit/proedit.py edl.json salida.mp4 --crf 20       # ~3 min en 2 n�
    o la foto siguiente moshada. Sin esto se ve como diapositivas.
 4. **Una foto distinta por destello** (170 en 43.5 s); de vez en cuando repite la anterior con otra exposición.
 5. **Exposición repartida**: 12 % muy oscuro, 28 % medio-bajo, 44 % brumoso, 12 % quemado, 4 % blanco total.
-   Negros levantados ~30 % del brillo medio y halo; viñeta fuerte salvo en las quemadas.
-6. **Casi sin color**: saturación media 6/255. El color va solo en el filo de aberración rosa/verde (6–14 px) y en
+   Negros hondos (piso de 10 % del brillo medio) con un solo resplandor y halo; viñeta fuerte salvo en las quemadas.
+6. **Casi sin color**: saturación media 6/255. El color va solo en el filo de aberración rosa/verde (2–8 px) y en
    anillos rosa y menta en las altas luces. Un único momento de color pleno (0.6 s) y el contorno arcoíris al final.
 7. **Texto**: columna en x = 0.520–0.662 del ancho, primer renglón a 0.151 del alto de la franja; cuerpo ~7 px a
    1080 de ancho, interlínea 0.0075 del ancho, ≤ 40 caracteres. Se escribe a **11.5 renglones/s**, llega a 34 y
@@ -68,7 +68,8 @@ python3 ../../kit/proedit.py edl.json salida.mp4 --crf 20       # ~3 min en 2 n�
 8. **Rupturas del estrobo** (lo que evita la monotonía): un sostenido de 1.6 s sin negro donde la imagen cambia cada
    0.25 s; negros de 0.6–0.7 s solo con texto; golpes de blanco total de 1–4 cuadros; un destello de lente.
    En 43.5 s hay 9. Pon una cada 4–6 s.
-9. **Plataforma**: caja en x = 0.522–0.928, y = 0.812–0.881 de la franja; losa rayada + relieve que cambia cada ciclo.
+9. **Plataforma**: en el reel, caja en x = 0.522–0.928, y = 0.812–0.881 de la franja (en el ejemplo, la mitad de alto y cambia de
+   lugar con cada página de texto: `"paginas": [{"x0","x1","y0","y1"}, …]`; el texto igual, con `{"x","y"}`); losa rayada + relieve que cambia cada ciclo.
 10. **Cierre del original**: contorno luminoso con filo arcoíris que en 0.6 s se derrite y queda en manchas de color.
 
 ## Técnica → cómo se pide
@@ -82,7 +83,7 @@ Los eventos van en **cuadros del original (60 por segundo)** relativos al plano;
 | Blanco total | `"tipo": "blanco", "nivel": 244` | 1–16 cuadros@60 |
 | Negativo / umbral | `"neg": true` · `"umbral": 150` | |
 | Halo / viñeta | `"halo": 0.3–1.0` · `"vineta": 0.55` (0.3 en quemadas) | |
-| Aberración | `"ab": 6–14` | px en total |
+| Aberración | `"ab": 2–8` (12 en el contorno) | px en total |
 | Falso color | `"tinte": 0.15–0.9` · `"color": ["#ffd9ea", 0.22]` | |
 | Bloques | `"bloques": [2–9, 40–160]` | cantidad, px máximos |
 | Barrido vertical | `"barrido": 0.2–0.7` | |
@@ -95,8 +96,11 @@ Los eventos van en **cuadros del original (60 por segundo)** relativos al plano;
 
 ## Receta
 
-1. **Material**: 15–20 paisajes sin gente (niebla, cuevas, nubes, volcanes, ruinas, árboles solos), de dominio
-   público. Pásalos a gris y recórtalos a 1080×788. Anota cada fuente en `CREDITS.md`. Fotos fijas bastan.
+1. **Material**: 15–17 paisajes (niebla, cuevas, nubes, volcanes, ruinas, árboles solos) y **tres planos con vida**: unas
+   aves, un animal que mira a la cámara y una persona a contraluz, sin cara. Reparte uno cada 5 a 7 fotos y dales los momentos largos
+   (`EXTRA_B`): son los que hacen que alguien vuelva a ver la pieza. Todo de dominio público. Pasa cada
+   foto por `python3 preparar_foto.py foto.jpg src/nombre.jpg [x y]`: hunde los negros y le deja un solo resplandor (es la luz del
+   reel; sin eso todo queda gris parejo). Copia a `MEDIAS` el brillo medio que imprime. Pásalos a gris y recórtalos a 1080×788. Anota cada fuente en `CREDITS.md`. Fotos fijas bastan.
 2. **Texto**: escribe 60–70 renglones propios con forma de código o bitácora (sangrías, renglones en blanco,
    ≤ 40 caracteres). Marca con `*` los 6–8 que llevan la idea.
 3. **Ritmo**: parte de la tabla `EVENTOS` de `build_edl.py` (tiempos y brillos del original) o genera la tuya:
@@ -108,6 +112,8 @@ Los eventos van en **cuadros del original (60 por segundo)** relativos al plano;
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/glitch-onirico-terminal.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
 Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 

@@ -1,4 +1,5 @@
 {
+ "_nota": "Dos mitades con relevo: ella siempre en negro, él siempre en blanco; en cada golpe cambia un solo lado.",
  "salida": {
   "ancho": 1080,
   "alto": 1920,
@@ -15,61 +16,52 @@
  "semilla": 5,
  "clips": [
   {
-   "src": "material/ol_2695.mp4",
-   "in": 6.5,
-   "out": 15.5,
-   "etiqueta": "retrato"
+   "src": "material/ella_cara.mp4"
   },
   {
-   "src": "material/ol_10135.mp4",
-   "etiqueta": "boxeo"
+   "src": "material/ella_agacha.mp4"
   },
   {
-   "src": "material/ol_9655.mp4",
-   "etiqueta": "boxeo"
+   "src": "material/ella_lejos.mp4"
   },
   {
-   "src": "material/ol_9895.mp4",
-   "etiqueta": "boxeo"
+   "src": "material/ella_medio.mp4"
   },
   {
-   "src": "material/ol_1010.mp4",
-   "etiqueta": "lucha"
+   "src": "material/ella_sube.mp4"
   },
   {
-   "src": "material/ol_1495.mp4",
-   "out": 10.5,
-   "etiqueta": "atletismo"
+   "src": "material/ella_mano.mp4"
   },
   {
-   "src": "material/ol_3415.mp4",
-   "etiqueta": "atletismo"
+   "src": "material/ella_pedal.mp4"
   },
   {
-   "src": "material/ol_3655.mp4",
-   "etiqueta": "atletismo"
+   "src": "material/ella_brazo.mp4"
   },
   {
-   "src": "material/ol_3895.mp4",
-   "etiqueta": "atletismo"
+   "src": "material/ella_espera.mp4"
   },
   {
-   "src": "material/ol_4135.mp4",
-   "out": 11.0,
-   "etiqueta": "atletismo"
+   "src": "material/el_cara.mp4"
   },
   {
-   "src": "material/ol_4375.mp4",
-   "etiqueta": "atletismo"
+   "src": "material/el_sudor.mp4"
   },
   {
-   "src": "material/ol_7735.mp4",
-   "etiqueta": "esgrima"
+   "src": "material/el_lejos.mp4"
   },
   {
-   "src": "material/ol_3175.mp4",
-   "in": 6.0,
-   "etiqueta": "atletismo"
+   "src": "material/el_mano.mp4"
+  },
+  {
+   "src": "material/el_rueda.mp4"
+  },
+  {
+   "src": "material/el_torso.mp4"
+  },
+  {
+   "src": "material/el_abajo.mp4"
   }
  ],
  "estructura": [
@@ -79,7 +71,64 @@
    "corte": 1,
    "mitades": true,
    "intensidad": 0.8,
-   "etiqueta": "atletismo"
+   "tomas": [
+    [
+     "ella_medio",
+     0.3,
+     0.52,
+     0.42,
+     1.0
+    ],
+    [
+     "el_cara",
+     0.2,
+     0.4,
+     0.42,
+     1.0
+    ],
+    [
+     "ella_mano",
+     0.6,
+     0.47,
+     0.5,
+     1.0
+    ],
+    [
+     "el_mano",
+     0.3,
+     0.42,
+     0.5,
+     1.0
+    ],
+    [
+     "ella_pedal",
+     0.6,
+     0.62,
+     0.5,
+     1.0
+    ],
+    [
+     "el_rueda",
+     0.4,
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     "ella_cara",
+     1.6,
+     0.57,
+     0.42,
+     1.0
+    ],
+    [
+     "el_abajo",
+     0.8,
+     0.38,
+     0.42,
+     1.15
+    ]
+   ]
   },
   {
    "seccion": "silencio",
@@ -92,21 +141,20 @@
    "beats": 3,
    "tipo": "tagline",
    "tarjetas": [
-    "NO PARES."
+    "TÚ SÍ."
    ]
   }
  ],
  "textos": [],
  "estilo": {
   "grade": "oscuro_acento",
-  "acento_modo": "luz_lateral",
-  "negro": 0.08,
-  "gamma": 1.35,
-  "contraste": 1.45,
-  "grano": 0.05,
-  "vineta": 0.5,
-  "luz_lateral": 0.75,
-  "tinte_sombras": "#0A1418",
-  "tagline_tam": 0.055
+  "acento_modo": "bn",
+  "mascara": "luz",
+  "negro": 0.03,
+  "gamma": 0.92,
+  "contraste": 1.18,
+  "grano": 0.028,
+  "vineta": 0.22,
+  "tagline_tam": 0.047
  }
 }

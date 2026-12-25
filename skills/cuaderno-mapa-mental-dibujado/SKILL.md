@@ -13,12 +13,16 @@ escritas a mano que se van tachando y una sola palabra como respuesta.
 como stop-motion de fotos (cada foto trae una palabra más y otro encuadre) y la respuesta final aparece y desaparece por
 corte. La calidez viene de una sola luz rasante naranja sobre papel con grano.
 
+**Qué trae el ejemplo:** «¿Qué vas a aprender este año con tus manos?», 11.4 s. Todo lo que tiene manos o cara está **filmado**: la mano que escribe,
+la que dibuja vista desde arriba y el ojo que se abre. La respuesta («dibujar») ya estaba escrita al centro del mapa y es la única que nadie tacha.
+Una mano dibujada por código se nota al primer vistazo: si no tienes toma, graba la tuya con el celular desde arriba.
+
 ## Antes de usarla: para que te salga igual
 
 Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
+2. **Material del ejemplo**: el dibujo viene en `src/`; las tres tomas (Coverr y Mixkit, gratis pero no repartibles sueltas) se bajan y cortan con `python3 scripts/kit/material.py scripts/examples/cuaderno_mapa`.
 3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/cuaderno_mapa`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
 4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
@@ -45,21 +49,21 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 | Gancho | 69 cuadros; 3 sin texto; palabras de 9, 6, 6, 12, 5, 5 y 23 cuadros (la última se queda) |
 | Texto del gancho | serif de alto contraste en MAYÚSCULAS, blanco #ffffff, sin sombra; alto de mayúscula 0.186 del alto; centro (0.497, 0.473) |
 | Tracking | 0.29–0.54 em en palabras cortas, ~0 en las que ya son anchas; tope de ancho 0.847 (si no cabe se encoge entera) |
-| Capas | texto detrás del lápiz y de lo más cercano a cámara; delante de la mano y el fondo |
+| Capas | la palabra va delante de la mano y **detrás de la pluma**; así se lee completa y se siente metida en la toma |
 | Mapa | 17 fotos fijas de 6, 6, 9, 6, 5, 7, 7, 5, 9, 6, 6, 6, 9, 6, 6, 8, 5 cuadros; una palabra nueva por foto |
 | Encuadre del mapa | palabra nueva al centro; alto de mayúscula ≈ 0.065 del alto; giro ±8°; las 3 últimas abren el plano |
 | Tachados | empiezan en la foto 12; 1–2 rayas; garabato encima en las 2 últimas |
 | Papel y luz | papel #c9a088 con grano en relieve; luz desde arriba-izquierda: claro #f0d0b0, oscuro #5a3c34 |
-| Dibujo rápido | 40 cuadros, vista rasante, temblor por cuadro |
-| Ojo | 19 cuadros: 10 cerrado, abre en 2, 7 abierto |
+| Dibujo rápido | 40 cuadros; toma cenital real acelerada 6 veces |
+| Ojo | 19 cuadros de un ojo filmado que se abre solo |
 | Hoja arrugada | bola en 22 cuadros, sale en 24–50 con barrido |
-| Palabra final | #fdcd0a, alto 0.187, centro (0.50, 0.476); entra en el cuadro 51 del plano, dura 21, corte de salida; 30 cuadros de imagen sola |
+| Palabra final | #d9a63a (ocre), alto 0.187, centro (0.50, 0.476); entra en el cuadro 51 del plano, dura 21, corte de salida; 30 cuadros de imagen sola |
 
 ## Técnicas → escena / EDL
 
 | Técnica | Escena | Claves |
 |---|---|---|
-| Frase espaciada entre capas | `cm_gancho` | `placa`, `tinte`, `palabras [[cuadro, "TXT", tracking?]]`, `texto`, `frente {lo, hi, zona}`, `lapiz` |
+| Frase espaciada entre capas | `cm_gancho` | `placa`, `tinte`, `palabras [[cuadro, "TXT", tracking?]]`, `texto`, `frente {"tipo": "mano", "tono": [h0, h1], "piel": null o [Cr, brillo mín., brillo máx.], "zona", "min"}` (`tono` = color de la pluma en OpenCV; con `piel` también la mano tapa) |
 | Mapa mental en fotos | `cm_hoja` + raíz `cm_mapa` | `hasta`, `tachadas`, `garabatos`, `vista {x, y, ancho, rz}`, `luz` |
 | Línea y palabra que se dibujan solas (variante) | `cm_hoja` | `traza [f0, f1]`, `vista_a` |
 | Dibujo en cámara rápida | `cm_dibujo` | `avance`, `quad`, `seed` |
@@ -83,6 +87,8 @@ encuadre del mapa se llama `vista` y la toma de fondo va dentro de `placa`. Pon 
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/cuaderno-mapa-mental-dibujado.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 El original es 16:9 (1920×1080) y ese camino no cambia. Vertical: `"w": 1080, "h": 1920` (o `"formato": "9:16"`) en el
@@ -98,7 +104,8 @@ Qué hace el plugin solo en 9:16 (y 1:1):
   de encuadre (macro): si el ojo de tu foto no está cerca del centro, recorta la foto antes.
 - **Mapa mental**: `vista.ancho` sigue siendo la fracción del papel que cabe a lo ancho, así la letra ocupa la misma
   fracción del ancho; arriba y abajo se ve más papel y mesa. La hoja que se arruga llena el alto del cuaderno.
-- **Cuaderno final**: la `caja` va en fracciones, así que el cuaderno queda vertical y el dibujo se recorta a retrato.
+- **Cuaderno final**: el cuaderno queda vertical y lleva su propio dibujo (`manos_cma_2009_120_v.jpg`): las dos manos apiladas con un hueco al centro donde cae la palabra.
+- **Tomas**: en vertical cada una se encuadra aparte (`placa.cam.x`): la pluma, la mano que dibuja y el iris van al centro.
 
 Qué cambia el ejemplo 9:16: `texto` con `tracking` 0.24 (0.14 en la versión AI Lab), `ancho_max` 0.86, y 0.44; palabra
 final con `alto` 0.13, `tracking` 0.14, `ancho_max` 0.86; CTA en y 0.73 (dentro del área segura de Reels) con `alto` 0.03.
