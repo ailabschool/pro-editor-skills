@@ -8,6 +8,7 @@ Con tu voz: cambia palabras_ailab.json por la salida de faster-whisper (word_tim
 de "cursiva" / "rojas" y los cuadros de los elementos.
 """
 import json, os, sys
+from estudio import general, medio
 FPS = 30
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
@@ -27,10 +28,10 @@ def edl(v169=False):
     frases = [{"desde": 0, "hasta": 4, "y": sub_y}, {"desde": 5, "hasta": 8, "y": sub_y}, {"desde": 9, "hasta": 12, "y": sub_y},
               {"desde": 13, "hasta": 16, "y": sub_y + (0.0 if v169 else 0.009)}, {"desde": 17, "hasta": 19, "y": sub_y + (0.0 if v169 else 0.009), "fin": 210}]
     if v169:   # en 16:9 los gráficos van a la izquierda/arriba y el texto un poco mayor (tamaños = fracción del alto)
-        pie = {"x": 0.30, "y": 0.36, "r": 0.15}
-        guia1 = [[0.3797, 0.36], [0.46, 0.36], [0.46, 0.17]]; t1 = (0.46, 0.145)
-        guia2 = [[0.2203, 0.30], [0.16, 0.30], [0.16, 0.55]]; t2 = (0.16, 0.615)
-        clave = {"x": 0.5, "y": 0.40, "alto": 0.20}
+        pie = {"x": 0.27, "y": 0.36, "r": 0.15}
+        guia1 = [[0.3497, 0.36], [0.43, 0.36], [0.43, 0.17]]; t1 = (0.43, 0.145)
+        guia2 = [[0.1903, 0.30], [0.12, 0.30], [0.12, 0.55]]; t2 = (0.12, 0.615)
+        clave = {"x": 0.27, "y": 0.38, "alto": 0.20}
         est = {"sub_px": 0.042}
         pxl, pxg = 0.042, 0.048
         rot = {"x": 0.06, "y0": 0.50, "y1": 0.70, "tx": 0.075, "y_nombre": 0.585, "y_cargo": 0.645, "px_nombre": 0.044, "px_cargo": 0.028}
@@ -41,7 +42,7 @@ def edl(v169=False):
         clave = {"x": 0.5, "y": 0.30, "alto": 0.13}
         est = {}
         pxl, pxg = 0.0257, 0.0289
-        rot = {"x": 0.2028, "y0": 0.4625, "y1": 0.588, "tx": 0.2565}
+        rot = {"x": 0.1028, "y0": 0.4625, "y1": 0.588, "tx": 0.1565}
     el = [
         # gancho: el único "título" del video es la palabra clave naranja
         dict({"tipo": "clave", "palabras": [[3, "La"], [9, "IA"]], "f0": 3, "f1": 44, "salida": 5}, **clave),
@@ -54,19 +55,10 @@ def edl(v169=False):
     ]
     capa = {"type": "sl_capa", "start": 0, "dur": 210, "preset": "ailab", "estilo": est, "palabras": "palabras_ailab.json",
             "frases": frases, "cursiva": [8, 12], "rojas": [14], "elementos": el,
-            "zoom": [{"f0": 0, "f1": 105, "s": [1.06, 1.0]}]}          # un solo alejamiento, sin zooms repetidos
-    et = {"type": "sl_etalon", "pre": True}
-    shots = [{"scene": "sl_plato", "src": "src/banquero.mp4", "in": 2.0, "dur": 105, "cam": {"s": [1.06, 1.0], "ease": "out", "auto_blur": False},
-              "post": [dict(et), {"type": "sl_destello", "start": 0, "curva": [1.0, 0.85, 0.45, 0.18, 0.06]},
-                       {"type": "sl_destello", "start": 103, "curva": [0.045, 0.37]}]},
-             {"src": "src/joven.mp4", "in": 3.0, "dur": 105, "fit": "cover", "look": "none", "cam": {"s": [1.10, 1.10], "y": [0.04, 0.04]},
-              "post": [dict(et, lateral=0.30, abajo=[0.62, 0.92], ganancia=0.82, saturacion=0.55),
-                       {"type": "sl_destello", "start": 0, "curva": [0.95, 0.90, 0.25, 0.08]}]}]
-    if v169:
-        shots[0]["mat"] = {"w": 0.42, "y": 0.60}
-        shots[0]["piso"] = {"y": 0.74}
-        shots[0]["post"][0]["abajo"] = [0.78, 1.0]
-        shots[1]["post"][0]["abajo"] = [0.80, 1.0]
+            "zoom": [{"f0": 0, "f1": 105, "s": [1.08, 1.0]}]}          # un solo alejamiento, sin zooms repetidos
+    shots = [general(105, [1.10, 1.0], v169, post=[{"type": "sl_destello", "start": 0, "curva": [0.45, 0.18, 0.06]},
+                                                   {"type": "sl_destello", "start": 103, "curva": [0.045, 0.37]}]),
+             medio(105, [1.0, 1.05], v169, post=[{"type": "sl_destello", "start": 0, "curva": [0.95, 0.90, 0.25, 0.08]}])]
     return {"w": W, "h": H, "fps": FPS, "finish": {"vignette": 0, "grain": 0.02, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0},
             "shots": shots, "gfx": [capa]}
 

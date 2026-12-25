@@ -1,34 +1,43 @@
-"""Reconstrucción (15.4 s, 1080x1920, 30 fps) de la capa gráfica del reel DgiUvTtNNJ- con material de dominio público.
-Tramos del original que se rehacen con sus tiempos exactos (cuadros del original → cuadros de este EDL):
-  T1  0–137   → 0–137    destello de entrada, pastel 80/20 que se barre, guías en codo, etiquetas, subtítulo con acentos
-  T2a 175–215 → 138–178  plano medio con rótulo de nombre (barra que crece + mono que se decodifica)
-  T2b 216–277 → 179–240  destello, tarjeta-documento que se llena de renglones, palabra con caja roja que barre
-  T3  387–434 → 241–288  logo luminoso genérico, frase repartida a todo el ancho, palabra clave roja neón
-  T4  577–749 → 289–461  tarjeta de video con borde que se dibuja + palabra roja delante, frase alta, palabra clave
-                          en dos tiempos, pastel con porcentajes animados y palabra roja en el subtítulo
+"""«Taller abierto»: clip de podcast de 18 s (540 cuadros, 1080x1920, 30 fps) con la capa gráfica medida en el reel DgiUvTtNNJ-.
+El estudio está armado por capas con fotos nítidas de hoy (escena sl_estudio; ver hacer_estudio.py y CREDITS.md). Tramos:
+    0–137  general   pastel 80/20 que se barre, guías en codo, etiquetas, subtítulo con acentos
+  138–178  medio     rótulo del programa (barra que crece + mono que se decodifica)
+  179–240  general   destello, tarjeta-documento que se llena de renglones, palabra con caja roja
+  241–302  general   frase repartida, palabra clave neón y fichas de iconos detrás
+  303–452  general   tarjeta con foto + palabra roja, frase abierta + clave en dos tiempos, pastel que cuenta
+  453–497  medio     remate: frase en cursiva al doble de tamaño que crece despacio
+  498–539  negro     quemado de película y marca del programa
+La voz es fuera de cuadro: las personas de las fotos escuchan, no «dicen» el texto.
 Uso:  python3 build_edl.py   →  edl.json + palabras.json      (python3 build_edl.py ailab → versión AI Lab School)
       python3 build_edl.py --formato 16:9   →  edl_169.json (1920x1080, misma capa reacomodada; ver a_169)
 """
 import json, os, sys
+from estudio import general, medio
 
 FPS = 30
 AQUI = os.path.dirname(os.path.abspath(__file__))
+TOTAL = 540
 
-# ---- texto propio (español) con tiempos de voz inventados en los cuadros medidos del original
+# ---- texto propio (español) con tiempos de voz sobre los cuadros medidos del original
 # (palabra, cuadro, marcas)   marcas: i = serif cursiva, r = roja en el subtítulo
 FRASES = [
-    {"y": 0.654, "fin": 96,  "pal": [("Lo", 0, ""), ("ideal", 5, ""), ("es", 10, ""), ("aprender", 15, "i")]},
-    {"y": 0.654, "fin": 113, "pal": [("para", 96, ""), ("no", 100, ""), ("quedarte", 104, "")]},
-    {"y": 0.654, "fin": 138, "pal": [("usando", 113, ""), ("IA.", 123, "i")]},
-    {"y": 0.663, "fin": 179, "pal": [("cuando", 142, ""), ("la", 149, ""), ("IA", 156, ""), ("recién", 163, ""), ("salió", 170, "")]},
-    {"y": 0.654, "fin": 241, "pal": [("ya", 186, ""), ("podías", 192, ""), ("usarla", 198, ""), ("para", 204, ""), ("escribir", 210, ""), ("todo", 216, "")]},
-    {"y": 0.374, "fin": 289, "modo": "repartida", "mundo": True,
-     "pal": [("hoy", 245, ""), ("todos", 252, ""), ("ya", 258, ""), ("usan", 265, "")]},
-    {"y": 0.654, "fin": 343, "salida": 3, "pal": [("a", 292, ""), ("tragar", 296, "")]},
-    {"y": 0.443, "fin": 380, "mundo": True, "px": 0.034, "pal": [("La", 346, ""), ("cantidad", 352, ""), ("de", 358, ""), ("IA", 365, "r")]},
-    {"y": 0.392, "fin": 431, "modo": "abierta", "mundo": True, "salida": 2,
-     "pal": [("que", 380, ""), ("ya", 384, ""), ("usamos", 390, ""), ("en", 395, ""), ("el", 400, "")]},
-    {"y": 0.654, "fin": 462, "pal": [("se", 435, ""), ("vuelve", 445, ""), ("menor", 454, "r")]},
+    {"y": 0.654, "fin": 96,  "pal": [("Lo", -6, ""), ("ideal", -5, ""), ("es", 1, ""), ("practicar", 7, "i")]},
+    {"y": 0.654, "fin": 113, "pal": [("cuatro", 96, ""), ("veces", 100, ""), ("más", 104, "")]},
+    {"y": 0.654, "fin": 138, "pal": [("que", 113, ""), ("leer.", 121, "i")]},
+    {"y": 0.663, "fin": 179, "pal": [("Cuando", 142, ""), ("abras", 148, ""), ("un", 154, ""), ("chat", 159, ""), ("nuevo,", 166, "")]},
+    {"y": 0.654, "fin": 210, "pal": [("no", 184, ""), ("le", 187, ""), ("pidas", 191, ""), ("la", 196, ""), ("respuesta:", 200, "i")]},
+    {"y": 0.654, "fin": 241, "pal": [("pídele", 210, "")]},
+    {"y": 0.374, "fin": 303, "modo": "repartida", "mundo": True,
+     "pal": [("que", 245, ""), ("te", 251, ""), ("ponga", 257, ""), ("un", 263, "")]},
+    {"y": 0.654, "fin": 333, "pal": [("Y", 306, ""), ("luego", 310, ""), ("anota", 316, "")]},
+    {"y": 0.654, "fin": 361, "salida": 3, "pal": [("tus", 333, "")]},
+    {"y": 0.392, "fin": 411, "modo": "abierta", "mundo": True, "salida": 2,
+     "pal": [("Lo", 363, ""), ("que", 367, ""), ("falles", 373, ""), ("hoy", 380, "")]},
+    {"y": 0.654, "fin": 453, "pal": [("hasta", 415, ""), ("que", 420, ""), ("hacer", 425, "r"), ("pese", 432, ""), ("más.", 438, "")]},
+    {"y": 0.640, "fin": 498, "px": 0.047, "crece": [0.97, 1.05], "pal": [("Aprende", 457, "i"), ("haciendo.", 464, "i")]},
+    {"y": 0.695, "fin": 498, "px": 0.025, "pal": [("No", 476, ""), ("mirando.", 481, "")]},
+    {"y": 0.488, "fin": 540, "salida": 8, "px": 0.030, "marca": 1, "pal": [("TALLER", 505, ""), ("ABIERTO", 505, "")]},
+    {"y": 0.530, "fin": 540, "salida": 8, "px": 0.0165, "marca": 1, "pal": [("Comenta", 510, ""), ("EXAMEN", 510, "r"), ("y", 510, ""), ("síguenos", 510, "")]},
 ]
 
 def capa(preset=None):
@@ -37,78 +46,70 @@ def capa(preset=None):
         i0 = len(palabras)
         for k, (w, f, m) in enumerate(fr["pal"]):
             nxt = fr["pal"][k + 1][1] if k + 1 < len(fr["pal"]) else fr["fin"]
-            palabras.append({"w": w, "s": round(f / FPS, 3), "e": round(min(nxt, f + 12) / FPS, 3)})
+            palabras.append({"w": w, "s": round(f / FPS, 3), "e": round(max(min(nxt, f + 12), f + 3) / FPS, 3)})
             if "i" in m: cursiva.append(len(palabras) - 1)
             if "r" in m: rojas.append(len(palabras) - 1)
         sp = {"desde": i0, "hasta": len(palabras) - 1, "y": fr["y"], "fin": fr["fin"]}
-        for k in ("modo", "mundo", "salida", "px"):
+        for k in ("modo", "mundo", "salida", "px", "crece", "marca"):
             if k in fr: sp[k] = fr[k]
         frases.append(sp)
     json.dump(palabras, open(os.path.join(AQUI, "palabras.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
     el = [
-        # T1 · pastel 80/20 (humano en rojo) con guías en codo
-        {"tipo": "pastel", "f0": 22, "f1": 138, "x": 0.519, "y": 0.3035, "r": 0.0885, "aparece": 12,
-         "rojo": [[0, 0], [6, 0], [26, 80, "out"]],
-         "etiquetas": [{"de": "rojo", "texto": "80%", "f": 13, "dx": 0.38, "dy": 0.27},
-                       {"de": "blanco", "texto": "20%", "f": 33, "entrada": 6, "dx": -0.39, "dy": -0.44}]},
-        {"tipo": "guia", "f0": 30, "f1": 138, "dibujo": 14, "puntos": [[0.680, 0.2985], [0.7630, 0.2985], [0.7630, 0.1680]],
-         "texto": "humano", "f_texto": 44, "entrada_texto": 18, "tx": 0.762, "ty": 0.1570},
-        {"tipo": "guia", "f0": 62, "f1": 138, "dibujo": 12, "puntos": [[0.3850, 0.2475], [0.2690, 0.2475], [0.2690, 0.3760]],
-         "texto": "IA", "f_texto": 73, "entrada_texto": 4, "tx": 0.268, "ty": 0.4045},
-        # T2a · rótulo de nombre (persona inventada)
-        {"tipo": "rotulo", "f0": 140, "f1": 179, "nombre": "VALERIA ORTEGA", "cargo": "Fundadora y directora, Nodo IA",
-         "x": 0.2028, "y0": 0.4625, "y1": 0.588, "tx": 0.2565, "deco": 13},
+        # T1 · pastel 80/20 (hacer en rojo) con guías en codo. Arranca ya visible: el primer cuadro sirve de miniatura
+        {"tipo": "pastel", "f0": -6, "f1": 138, "x": 0.519, "y": 0.3035, "r": 0.0885, "aparece": 5,
+         "rojo": [[0, 34], [6, 34], [32, 80, "out"]],
+         "etiquetas": [{"de": "rojo", "texto": "80%", "f": 26, "dx": 0.38, "dy": 0.27},
+                       {"de": "blanco", "texto": "20%", "f": 40, "entrada": 6, "dx": -0.39, "dy": -0.44}]},
+        {"tipo": "guia", "f0": 22, "f1": 138, "dibujo": 14, "puntos": [[0.680, 0.2985], [0.7630, 0.2985], [0.7630, 0.1680]],
+         "texto": "hacer", "f_texto": 34, "entrada_texto": 14, "tx": 0.762, "ty": 0.1570},
+        {"tipo": "guia", "f0": 56, "f1": 138, "dibujo": 12, "puntos": [[0.3850, 0.2475], [0.2690, 0.2475], [0.2690, 0.3760]],
+         "texto": "leer", "f_texto": 67, "entrada_texto": 4, "tx": 0.268, "ty": 0.4045},
+        # T2a · rótulo del programa
+        {"tipo": "rotulo", "f0": 140, "f1": 179, "nombre": "TALLER ABIERTO", "cargo": "Plática completa en el perfil",
+         "x": 0.1028, "y0": 0.4625, "y1": 0.588, "tx": 0.1565, "deco": 13},
         # T2b · tarjeta-documento + palabra con caja roja
         {"tipo": "documento", "f0": 182, "f1": 241, "x": 0.483, "y": 0.1205, "w": 0.474, "h": 0.345, "lineas": 10,
-         "f_lineas": 184, "cada": 3.2, "cortas": [3], "entrada": 2, "seed": 3},
-        {"tipo": "resaltado", "texto": "guiones", "f0": 216, "f1": 241, "x": 0.484, "y": 0.421, "alto": 0.060, "barrido": 11},
-        # T3 · logo genérico, frase repartida, palabra clave neón delante
-        {"tipo": "logo", "f0": 242, "f1": 279, "texto": "Lumo", "x": 0.50, "y": 0.300, "w": 0.80, "h": 0.105, "entrada": 4},
-        {"tipo": "documento", "estilo": "texto", "f0": 279, "f1": 289, "x": 0.5, "y": 0.235, "w": 0.80, "h": 0.17,
-         "lineas": 9, "interlineado": 0.017, "margen_sup": 0.02, "f_lineas": 260, "cada": 0.5, "entrada": 10,
-         "opacidad": 0.45, "fundido": [0.7, 1.05], "rayado": 0.05, "z": -2},
-        {"tipo": "clave", "texto": "chatbots", "f0": 271, "f1": 289, "x": 0.495, "y": 0.414, "alto": 0.098, "salida": 1, "z": 2},
-        # T4 · tarjeta de video con borde que se dibuja + palabra roja delante
-        {"tipo": "imagen", "src": "src/computers.mp4", "in": 0.5, "f0": 292, "f1": 343, "x": 0.492, "y": 0.150,
-         "w": 0.600, "h": 0.34, "fundido": [0.48, 1.0], "entrada": 2, "borde_dur": 10, "salida": 4},
-        {"tipo": "clave", "texto": "relleno", "f0": 320, "f1": 343, "x": 0.50, "y": 0.418, "alto": 0.074, "salida": 4, "z": 2},
-        {"tipo": "clave", "palabras": [[405, "proceso"], [410, "creativo"]], "f0": 405, "f1": 431, "x": 0.5, "y": 0.430,
-         "alto": 0.074, "espacio": -0.02, "salida": 2},
-        {"tipo": "pastel", "f0": 435, "f1": 462, "x": 0.52, "y": 0.290, "r": 0.094, "aparece": 6,
-         "rojo": [[0, 51], [26, 61.4, "lin"], [60, 75, "lin"]],
-         "etiquetas": [{"de": "blanco", "texto": "{v}%\nIA", "f": 0, "entrada": 3, "dx": -0.47, "dy": -0.28, "px": 0.0250, "esc": [1, 0.8]},
-                       {"de": "rojo", "texto": "Humano\n{v}%", "f": 0, "entrada": 3, "dx": 0.45, "dy": 0.40, "px": 0.0235, "esc": [0.85, 1]}]},
+         "f_lineas": 184, "cada": 2.6, "cortas": [3], "entrada": 2, "seed": 3},
+        {"tipo": "resaltado", "texto": "preguntas", "f0": 214, "f1": 241, "x": 0.484, "y": 0.421, "alto": 0.056, "barrido": 11},
+        # T3 · fichas de iconos detrás de la palabra clave neón
+        {"tipo": "fichas", "lista": ["duda", "lista", "palomita"], "f0": 266, "f1": 303, "x": 0.5, "y": 0.268, "alto": 0.098, "separa": 0.265, "z": -1},
+        {"tipo": "clave", "texto": "examen", "f0": 270, "f1": 303, "x": 0.495, "y": 0.442, "alto": 0.104, "salida": 2, "z": 2},
+        # T4 · tarjeta con foto y borde que se dibuja + palabra roja delante
+        {"tipo": "imagen", "src": "src/manos.jpg", "f0": 306, "f1": 361, "x": 0.492, "y": 0.140,
+         "w": 0.640, "h": 0.34, "fundido": [0.62, 1.0], "entrada": 2, "borde_dur": 10, "salida": 4},
+        {"tipo": "clave", "texto": "errores", "f0": 335, "f1": 361, "x": 0.50, "y": 0.418, "alto": 0.090, "salida": 4, "z": 2},
+        {"tipo": "clave", "palabras": [[388, "mañana"], [395, "sale"]], "f0": 388, "f1": 411, "x": 0.5, "y": 0.446,
+         "alto": 0.074, "espacio": 0.12, "salida": 2},
+        {"tipo": "pastel", "f0": 413, "f1": 453, "x": 0.52, "y": 0.290, "r": 0.094, "aparece": 6,
+         "rojo": [[0, 50], [40, 80, "inout"]],
+         "etiquetas": [{"de": "blanco", "texto": "{v}%\nleer", "f": 0, "entrada": 3, "dx": -0.46, "dy": -0.30, "px": 0.0250, "esc": [1, 0.8]},
+                       {"de": "rojo", "texto": "hacer\n{v}%", "f": 0, "entrada": 3, "dx": 0.45, "dy": 0.34, "px": 0.0235, "esc": [0.85, 1]}]},
     ]
-    g = {"type": "sl_capa", "start": 0, "dur": 462, "palabras": "palabras.json", "frases": frases,
+    g = {"type": "sl_capa", "start": 0, "dur": TOTAL, "palabras": "palabras.json", "frases": frases,
          "cursiva": cursiva, "rojas": rojas, "elementos": el,
          # el "mundo" (todo menos subtítulo bajo y rótulo) se aleja con el fondo en los planos generales
-         "zoom": [{"f0": 0, "f1": 138, "s": [1.38, 1.0]}, {"f0": 179, "f1": 241, "s": [1.15, 1.0]},
-                  {"f0": 241, "f1": 289, "s": [1.148, 1.018]}, {"f0": 289, "f1": 462, "s": [1.12, 1.0]}]}
+         "zoom": [{"f0": 0, "f1": 138, "s": [1.20, 1.0], "cy": 0.4}, {"f0": 179, "f1": 241, "s": [1.12, 1.0]},
+                  {"f0": 241, "f1": 303, "s": [1.12, 1.0]}, {"f0": 303, "f1": 453, "s": [1.10, 1.0]}]}
     if preset:
         g["preset"] = preset
     return g
 
-def edl(preset=None):
-    et = {"type": "sl_etalon", "pre": True}
-    plato = lambda src, dur, s0, s1, inn=0.0, extra=None: dict({"scene": "sl_plato", "src": src, "in": inn, "dur": dur,
-        "cam": {"s": [s0, s1], "ease": "out", "auto_blur": False}, "post": [dict(et)]}, **(extra or {}))
+def edl(preset=None, v169=False):
+    D = lambda ini, curva: {"type": "sl_destello", "start": ini, "curva": curva}
+    corte = [0.95, 0.90, 0.25, 0.08]
     shots = [
-        plato("src/banquero.mp4", 138, 1.38, 1.0, 0.0, {"post": [dict(et), {"type": "sl_destello", "start": 0,
-              "curva": [1.0, 1.0, 0.70, 0.24, 0.15, 0.13, 0.07, 0.04]}]}),
-        {"src": "src/joven.mp4", "in": 1.0, "dur": 41, "fit": "cover", "look": "none",
-         "cam": {"s": [1.10, 1.12], "x": [0.02, 0.02], "y": [0.04, 0.04]},
-         "post": [dict(et, lateral=0.30, abajo=[0.62, 0.92], ganancia=0.82, saturacion=0.55),
-                  {"type": "sl_destello", "start": 39, "curva": [0.045, 0.37]}]},
-        plato("src/escribe.mp4", 62, 1.15, 1.0, 0.0, {"post": [dict(et), {"type": "sl_destello", "start": 0, "curva": [0.95, 0.90, 0.25, 0.08]}]}),
-        plato("src/banquero.mp4", 48, 1.148, 1.018, 4.0),
-        plato("src/escribe.mp4", 173, 1.25, 1.0, 1.0),
+        general(138, [1.26, 1.0], v169, post=[D(136, [0.045, 0.37])]),
+        medio(41, [1.0, 1.035], v169, post=[D(0, [0.90, 0.35, 0.10]), D(39, [0.045, 0.37])]),
+        general(62, [1.15, 1.0], v169, fase=200, post=[D(0, corte)]),
+        general(62, [1.12, 1.0], v169, fase=260),
+        general(150, [1.18, 1.0], v169, fase=330, post=[D(148, [0.045, 0.37])]),
+        medio(45, [1.0, 1.05], v169, cerca=True, fase=90, post=[D(0, corte)]),
+        {"src": "black", "color": "#050505", "dur": 42, "tin": {"type": "tg_quemado", "frames": 7, "negativo": 0}},
     ]
-    for s in shots:
-        if "scene" not in s:
-            s["post"][0]["pre"] = True
+    assert sum(s["dur"] for s in shots) == TOTAL
     return {"w": 1080, "h": 1920, "fps": FPS,
-            "finish": {"vignette": 0, "grain": 0.02, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0},
+            "finish": {"vignette": 0, "grain": 0.022, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0},
             "shots": shots, "gfx": [capa(preset)]}
 
 # ---- 16:9: la misma capa reacomodada. El material va a la derecha y la zona de gráficos (que en vertical vive en el
@@ -122,16 +123,18 @@ Y = lambda y: round(GY + (y - 0.30) * K, 4)
 
 def a_169(e):
     e["w"], e["h"] = 1920, 1080
-    for s in e["shots"]:
-        if s.get("scene") == "sl_plato":
-            s["mat"] = {"x": 0.68, "w": 0.44, "y": 0.47}
-            s["piso"] = {"y": 0.66}
-        else:
-            s["post"][0]["abajo"] = [0.80, 1.0]
     g = e["gfx"][0]
+    for z in g["zoom"]:
+        z["cx"], z["cy"] = GX, GY
     g["escala"] = K
     for sp in g["frases"]:
-        if sp.get("mundo"):               # frases altas: viven en la zona de gráficos
+        if sp.get("marca"):               # cierre: centrado
+            sp["y"] = {0.488: 0.475, 0.530: 0.560}[sp["y"]]
+        elif sp.get("px") == 0.047:       # remate: del lado libre, abajo a la izquierda
+            sp["x"], sp["y"] = 0.27, 0.66
+        elif sp.get("px") == 0.025:
+            sp["x"], sp["y"] = 0.27, 0.755
+        elif sp.get("mundo"):             # frases altas: viven en la zona de gráficos
             sp["y"] = Y(sp["y"]); sp["x"] = GX
             if sp.get("modo") == "repartida":
                 sp["x0"], sp["x1"] = X(0.12), X(0.88)
@@ -145,6 +148,7 @@ def a_169(e):
         el["x"] = X(el["x"]) if "x" in el else el.get("x")
         if el.get("x") is None: el.pop("x")
         if "y" in el: el["y"] = Y(el["y"])
+        if "separa" in el: el["separa"] = round(el["separa"] * FX, 4)
         if "w" in el: el["w"] = round(el["w"] * FX, 4)
         if "h" in el: el["h"] = round(el["h"] * K, 4)
         if "puntos" in el:
@@ -158,7 +162,7 @@ if __name__ == "__main__":
     ap.add_argument("preset", nargs="?", choices=["ailab"])
     ap.add_argument("--formato", default="9:16", choices=["9:16", "16:9"])
     a = ap.parse_args()
-    e = edl(a.preset)
+    e = edl(a.preset, a.formato == "16:9")
     out = "edl.json"
     if a.formato == "16:9":
         e, out = a_169(e), "edl_169.json"

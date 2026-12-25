@@ -4,7 +4,7 @@
  "fps": 30,
  "finish": {
   "vignette": 0,
-  "grain": 0.02,
+  "grain": 0.022,
   "bloom": 0,
   "soft": 0,
   "ca": 0,
@@ -12,78 +12,124 @@
  },
  "shots": [
   {
-   "scene": "sl_plato",
-   "src": "src/banquero.mp4",
-   "in": 0.0,
+   "scene": "sl_estudio",
    "dur": 138,
-   "cam": {
-    "s": [
-     1.38,
-     1.0
-    ],
-    "ease": "out",
-    "auto_blur": false
-   },
+   "piso": 0.742,
+   "cx": 0.62,
+   "cy": 0.7,
+   "capas": [
+    {
+     "src": "src/izquierda.webp",
+     "x": 0.565,
+     "y": 0.752,
+     "alto": 0.25,
+     "z": 0.5,
+     "refleja": 0.5,
+     "vaiven": 0.5
+    },
+    {
+     "src": "src/derecha.webp",
+     "x": 0.862,
+     "y": 0.752,
+     "alto": 0.25,
+     "z": 0.5,
+     "refleja": 0.5,
+     "vaiven": 0.45
+    },
+    {
+     "src": "src/mesa.webp",
+     "x": 0.714,
+     "y": 0.757,
+     "alto": 0.215,
+     "z": 0.55,
+     "refleja": 0.4
+    }
+   ],
+   "zoom": [
+    1.26,
+    1.0
+   ],
+   "ease": "out",
    "post": [
     {
      "type": "sl_etalon",
-     "pre": true
+     "pre": true,
+     "saturacion": 0.8,
+     "ganancia": 1.0,
+     "negro": -3,
+     "lateral": 0.3,
+     "abajo": [
+      0.8,
+      1.0
+     ]
+    },
+    {
+     "type": "sl_destello",
+     "start": 136,
+     "curva": [
+      0.045,
+      0.37
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "sl_estudio",
+   "plano": "medio",
+   "dur": 41,
+   "lado": 0.42,
+   "zoom": [
+    1.0,
+    1.035
+   ],
+   "ease": "linear",
+   "deriva": [
+    -0.012,
+    0.006
+   ],
+   "cx": 0.62,
+   "cy": 0.25,
+   "capas": [
+    {
+     "src": "src/persona.webp",
+     "z": 0.35,
+     "respira": 0.0022,
+     "luz": 0.66,
+     "x": 0.8,
+     "y": 1.34,
+     "alto": 1.36
+    },
+    {
+     "src": "src/micro.webp",
+     "z": 0.95,
+     "luz": 0.85,
+     "vaiven": 0.12,
+     "x": 0.165,
+     "y": 0.86,
+     "alto": 0.37
+    }
+   ],
+   "polvo": 0.7,
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true,
+     "saturacion": 0.92,
+     "ganancia": 0.92,
+     "lateral": 0.3,
+     "abajo": [
+      0.8,
+      1.05
+     ]
     },
     {
      "type": "sl_destello",
      "start": 0,
      "curva": [
-      1.0,
-      1.0,
-      0.7,
-      0.24,
-      0.15,
-      0.13,
-      0.07,
-      0.04
+      0.9,
+      0.35,
+      0.1
      ]
-    }
-   ],
-   "mat": {
-    "x": 0.68,
-    "w": 0.44,
-    "y": 0.47
-   },
-   "piso": {
-    "y": 0.66
-   }
-  },
-  {
-   "src": "src/joven.mp4",
-   "in": 1.0,
-   "dur": 41,
-   "fit": "cover",
-   "look": "none",
-   "cam": {
-    "s": [
-     1.1,
-     1.12
-    ],
-    "x": [
-     0.02,
-     0.02
-    ],
-    "y": [
-     0.04,
-     0.04
-    ]
-   },
-   "post": [
-    {
-     "type": "sl_etalon",
-     "pre": true,
-     "lateral": 0.3,
-     "abajo": [
-      0.8,
-      1.0
-     ],
-     "ganancia": 0.82,
-     "saturacion": 0.55
     },
     {
      "type": "sl_destello",
@@ -96,22 +142,56 @@
    ]
   },
   {
-   "scene": "sl_plato",
-   "src": "src/escribe.mp4",
-   "in": 0.0,
+   "scene": "sl_estudio",
    "dur": 62,
-   "cam": {
-    "s": [
-     1.15,
-     1.0
-    ],
-    "ease": "out",
-    "auto_blur": false
-   },
+   "piso": 0.742,
+   "cx": 0.62,
+   "cy": 0.7,
+   "capas": [
+    {
+     "src": "src/izquierda.webp",
+     "x": 0.565,
+     "y": 0.752,
+     "alto": 0.25,
+     "z": 0.5,
+     "refleja": 0.5,
+     "vaiven": 0.5
+    },
+    {
+     "src": "src/derecha.webp",
+     "x": 0.862,
+     "y": 0.752,
+     "alto": 0.25,
+     "z": 0.5,
+     "refleja": 0.5,
+     "vaiven": 0.45
+    },
+    {
+     "src": "src/mesa.webp",
+     "x": 0.714,
+     "y": 0.757,
+     "alto": 0.215,
+     "z": 0.55,
+     "refleja": 0.4
+    }
+   ],
+   "zoom": [
+    1.15,
+    1.0
+   ],
+   "ease": "out",
    "post": [
     {
      "type": "sl_etalon",
-     "pre": true
+     "pre": true,
+     "saturacion": 0.8,
+     "ganancia": 1.0,
+     "negro": -3,
+     "lateral": 0.3,
+     "abajo": [
+      0.8,
+      1.0
+     ]
     },
     {
      "type": "sl_destello",
@@ -124,69 +204,196 @@
      ]
     }
    ],
-   "mat": {
-    "x": 0.68,
-    "w": 0.44,
-    "y": 0.47
-   },
-   "piso": {
-    "y": 0.66
-   }
+   "fase": 200
   },
   {
-   "scene": "sl_plato",
-   "src": "src/banquero.mp4",
-   "in": 4.0,
-   "dur": 48,
-   "cam": {
-    "s": [
-     1.148,
-     1.018
-    ],
-    "ease": "out",
-    "auto_blur": false
-   },
+   "scene": "sl_estudio",
+   "dur": 62,
+   "piso": 0.742,
+   "cx": 0.62,
+   "cy": 0.7,
+   "capas": [
+    {
+     "src": "src/izquierda.webp",
+     "x": 0.565,
+     "y": 0.752,
+     "alto": 0.25,
+     "z": 0.5,
+     "refleja": 0.5,
+     "vaiven": 0.5
+    },
+    {
+     "src": "src/derecha.webp",
+     "x": 0.862,
+     "y": 0.752,
+     "alto": 0.25,
+     "z": 0.5,
+     "refleja": 0.5,
+     "vaiven": 0.45
+    },
+    {
+     "src": "src/mesa.webp",
+     "x": 0.714,
+     "y": 0.757,
+     "alto": 0.215,
+     "z": 0.55,
+     "refleja": 0.4
+    }
+   ],
+   "zoom": [
+    1.12,
+    1.0
+   ],
+   "ease": "out",
    "post": [
     {
      "type": "sl_etalon",
-     "pre": true
+     "pre": true,
+     "saturacion": 0.8,
+     "ganancia": 1.0,
+     "negro": -3,
+     "lateral": 0.3,
+     "abajo": [
+      0.8,
+      1.0
+     ]
     }
    ],
-   "mat": {
-    "x": 0.68,
-    "w": 0.44,
-    "y": 0.47
-   },
-   "piso": {
-    "y": 0.66
-   }
+   "fase": 260
   },
   {
-   "scene": "sl_plato",
-   "src": "src/escribe.mp4",
-   "in": 1.0,
-   "dur": 173,
-   "cam": {
-    "s": [
-     1.25,
-     1.0
-    ],
-    "ease": "out",
-    "auto_blur": false
-   },
+   "scene": "sl_estudio",
+   "dur": 150,
+   "piso": 0.742,
+   "cx": 0.62,
+   "cy": 0.7,
+   "capas": [
+    {
+     "src": "src/izquierda.webp",
+     "x": 0.565,
+     "y": 0.752,
+     "alto": 0.25,
+     "z": 0.5,
+     "refleja": 0.5,
+     "vaiven": 0.5
+    },
+    {
+     "src": "src/derecha.webp",
+     "x": 0.862,
+     "y": 0.752,
+     "alto": 0.25,
+     "z": 0.5,
+     "refleja": 0.5,
+     "vaiven": 0.45
+    },
+    {
+     "src": "src/mesa.webp",
+     "x": 0.714,
+     "y": 0.757,
+     "alto": 0.215,
+     "z": 0.55,
+     "refleja": 0.4
+    }
+   ],
+   "zoom": [
+    1.18,
+    1.0
+   ],
+   "ease": "out",
    "post": [
     {
      "type": "sl_etalon",
-     "pre": true
+     "pre": true,
+     "saturacion": 0.8,
+     "ganancia": 1.0,
+     "negro": -3,
+     "lateral": 0.3,
+     "abajo": [
+      0.8,
+      1.0
+     ]
+    },
+    {
+     "type": "sl_destello",
+     "start": 148,
+     "curva": [
+      0.045,
+      0.37
+     ]
     }
    ],
-   "mat": {
-    "x": 0.68,
-    "w": 0.44,
-    "y": 0.47
-   },
-   "piso": {
-    "y": 0.66
+   "fase": 330
+  },
+  {
+   "scene": "sl_estudio",
+   "plano": "medio",
+   "dur": 45,
+   "lado": 0.42,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "ease": "linear",
+   "deriva": [
+    -0.012,
+    0.006
+   ],
+   "cx": 0.62,
+   "cy": 0.25,
+   "capas": [
+    {
+     "src": "src/persona.webp",
+     "z": 0.35,
+     "respira": 0.0022,
+     "luz": 0.66,
+     "x": 0.775,
+     "y": 1.62,
+     "alto": 1.66
+    },
+    {
+     "src": "src/micro.webp",
+     "z": 0.95,
+     "luz": 0.85,
+     "vaiven": 0.12,
+     "x": 0.115,
+     "y": 0.99,
+     "alto": 0.43
+    }
+   ],
+   "polvo": 0.7,
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true,
+     "saturacion": 0.92,
+     "ganancia": 0.92,
+     "lateral": 0.3,
+     "abajo": [
+      0.8,
+      1.05
+     ]
+    },
+    {
+     "type": "sl_destello",
+     "start": 0,
+     "curva": [
+      0.95,
+      0.9,
+      0.25,
+      0.08
+     ]
+    }
+   ],
+   "fase": 90
+  },
+  {
+   "src": "black",
+   "color": "#050505",
+   "dur": 42,
+   "tin": {
+    "type": "tg_quemado",
+    "frames": 7,
+    "negativo": 0
    }
   }
  ],
@@ -194,7 +401,7 @@
   {
    "type": "sl_capa",
    "start": 0,
-   "dur": 462,
+   "dur": 540,
    "palabras": "palabras.json",
    "frases": [
     {
@@ -223,6 +430,12 @@
     },
     {
      "desde": 14,
+     "hasta": 18,
+     "y": 0.86,
+     "fin": 210
+    },
+    {
+     "desde": 19,
      "hasta": 19,
      "y": 0.86,
      "fin": 241
@@ -231,7 +444,7 @@
      "desde": 20,
      "hasta": 23,
      "y": 0.5184,
-     "fin": 289,
+     "fin": 303,
      "modo": "repartida",
      "mundo": true,
      "x": 0.27,
@@ -240,65 +453,103 @@
     },
     {
      "desde": 24,
-     "hasta": 25,
+     "hasta": 26,
      "y": 0.86,
-     "fin": 343,
+     "fin": 333
+    },
+    {
+     "desde": 27,
+     "hasta": 27,
+     "y": 0.86,
+     "fin": 361,
      "salida": 3
     },
     {
-     "desde": 26,
-     "hasta": 29,
-     "y": 0.6288,
-     "fin": 380,
-     "mundo": true,
-     "px": 0.034,
-     "x": 0.27
-    },
-    {
-     "desde": 30,
-     "hasta": 34,
+     "desde": 28,
+     "hasta": 31,
      "y": 0.5472,
-     "fin": 431,
+     "fin": 411,
      "modo": "abierta",
      "mundo": true,
      "salida": 2,
      "x": 0.27
     },
     {
-     "desde": 35,
-     "hasta": 37,
+     "desde": 32,
+     "hasta": 36,
      "y": 0.86,
-     "fin": 462
+     "fin": 453
+    },
+    {
+     "desde": 37,
+     "hasta": 38,
+     "y": 0.66,
+     "fin": 498,
+     "px": 0.047,
+     "crece": [
+      0.97,
+      1.05
+     ],
+     "x": 0.27
+    },
+    {
+     "desde": 39,
+     "hasta": 40,
+     "y": 0.755,
+     "fin": 498,
+     "px": 0.025,
+     "x": 0.27
+    },
+    {
+     "desde": 41,
+     "hasta": 42,
+     "y": 0.475,
+     "fin": 540,
+     "salida": 8,
+     "px": 0.03,
+     "marca": 1
+    },
+    {
+     "desde": 43,
+     "hasta": 46,
+     "y": 0.56,
+     "fin": 540,
+     "salida": 8,
+     "px": 0.0165,
+     "marca": 1
     }
    ],
    "cursiva": [
     3,
-    8
+    8,
+    18,
+    37,
+    38
    ],
    "rojas": [
-    29,
-    37
+    34,
+    44
    ],
    "elementos": [
     {
      "tipo": "pastel",
-     "f0": 22,
+     "f0": -6,
      "f1": 138,
      "x": 0.2796,
      "y": 0.4056,
      "r": 0.0885,
-     "aparece": 12,
+     "aparece": 5,
      "rojo": [
       [
        0,
-       0
+       34
       ],
       [
        6,
-       0
+       34
       ],
       [
-       26,
+       32,
        80,
        "out"
       ]
@@ -307,14 +558,14 @@
       {
        "de": "rojo",
        "texto": "80%",
-       "f": 13,
+       "f": 26,
        "dx": 0.38,
        "dy": 0.27
       },
       {
        "de": "blanco",
        "texto": "20%",
-       "f": 33,
+       "f": 40,
        "entrada": 6,
        "dx": -0.39,
        "dy": -0.44
@@ -323,7 +574,7 @@
     },
     {
      "tipo": "guia",
-     "f0": 30,
+     "f0": 22,
      "f1": 138,
      "dibujo": 14,
      "puntos": [
@@ -340,15 +591,15 @@
        0.1888
       ]
      ],
-     "texto": "humano",
-     "f_texto": 44,
-     "entrada_texto": 18,
+     "texto": "hacer",
+     "f_texto": 34,
+     "entrada_texto": 14,
      "tx": 0.4026,
      "ty": 0.1712
     },
     {
      "tipo": "guia",
-     "f0": 62,
+     "f0": 56,
      "f1": 138,
      "dibujo": 12,
      "puntos": [
@@ -365,8 +616,8 @@
        0.5216
       ]
      ],
-     "texto": "IA",
-     "f_texto": 73,
+     "texto": "leer",
+     "f_texto": 67,
      "entrada_texto": 4,
      "tx": 0.1526,
      "ty": 0.5672
@@ -375,8 +626,8 @@
      "tipo": "rotulo",
      "f0": 140,
      "f1": 179,
-     "nombre": "VALERIA ORTEGA",
-     "cargo": "Fundadora y directora, Nodo IA",
+     "nombre": "TALLER ABIERTO",
+     "cargo": "Plática completa en el perfil",
      "deco": 13
     },
     {
@@ -389,7 +640,7 @@
      "h": 0.552,
      "lineas": 10,
      "f_lineas": 184,
-     "cada": 3.2,
+     "cada": 2.6,
      "cortas": [
       3
      ],
@@ -398,71 +649,51 @@
     },
     {
      "tipo": "resaltado",
-     "texto": "guiones",
-     "f0": 216,
+     "texto": "preguntas",
+     "f0": 214,
      "f1": 241,
      "x": 0.2619,
      "y": 0.5936,
-     "alto": 0.06,
+     "alto": 0.056,
      "barrido": 11
     },
     {
-     "tipo": "logo",
-     "f0": 242,
-     "f1": 279,
-     "texto": "Lumo",
-     "x": 0.27,
-     "y": 0.4,
-     "w": 0.405,
-     "h": 0.168,
-     "entrada": 4
-    },
-    {
-     "tipo": "documento",
-     "estilo": "texto",
-     "f0": 279,
-     "f1": 289,
-     "x": 0.27,
-     "y": 0.296,
-     "w": 0.405,
-     "h": 0.272,
-     "lineas": 9,
-     "interlineado": 0.017,
-     "margen_sup": 0.02,
-     "f_lineas": 260,
-     "cada": 0.5,
-     "entrada": 10,
-     "opacidad": 0.45,
-     "fundido": [
-      0.7,
-      1.05
+     "tipo": "fichas",
+     "lista": [
+      "duda",
+      "lista",
+      "palomita"
      ],
-     "rayado": 0.05,
-     "z": -2
+     "f0": 266,
+     "f1": 303,
+     "x": 0.27,
+     "y": 0.3488,
+     "alto": 0.098,
+     "separa": 0.1342,
+     "z": -1
     },
     {
      "tipo": "clave",
-     "texto": "chatbots",
-     "f0": 271,
-     "f1": 289,
+     "texto": "examen",
+     "f0": 270,
+     "f1": 303,
      "x": 0.2675,
-     "y": 0.5824,
-     "alto": 0.098,
-     "salida": 1,
+     "y": 0.6272,
+     "alto": 0.104,
+     "salida": 2,
      "z": 2
     },
     {
      "tipo": "imagen",
-     "src": "src/computers.mp4",
-     "in": 0.5,
-     "f0": 292,
-     "f1": 343,
+     "src": "src/manos.jpg",
+     "f0": 306,
+     "f1": 361,
      "x": 0.266,
-     "y": 0.16,
-     "w": 0.3037,
+     "y": 0.144,
+     "w": 0.324,
      "h": 0.544,
      "fundido": [
-      0.48,
+      0.62,
       1.0
      ],
      "entrada": 2,
@@ -471,12 +702,12 @@
     },
     {
      "tipo": "clave",
-     "texto": "relleno",
-     "f0": 320,
-     "f1": 343,
+     "texto": "errores",
+     "f0": 335,
+     "f1": 361,
      "x": 0.27,
      "y": 0.5888,
-     "alto": 0.074,
+     "alto": 0.09,
      "salida": 4,
      "z": 2
     },
@@ -484,26 +715,26 @@
      "tipo": "clave",
      "palabras": [
       [
-       405,
-       "proceso"
+       388,
+       "mañana"
       ],
       [
-       410,
-       "creativo"
+       395,
+       "sale"
       ]
      ],
-     "f0": 405,
-     "f1": 431,
+     "f0": 388,
+     "f1": 411,
      "x": 0.27,
-     "y": 0.608,
+     "y": 0.6336,
      "alto": 0.074,
-     "espacio": -0.02,
+     "espacio": 0.12,
      "salida": 2
     },
     {
      "tipo": "pastel",
-     "f0": 435,
-     "f1": 462,
+     "f0": 413,
+     "f1": 453,
      "x": 0.2801,
      "y": 0.384,
      "r": 0.094,
@@ -511,27 +742,22 @@
      "rojo": [
       [
        0,
-       51
+       50
       ],
       [
-       26,
-       61.4,
-       "lin"
-      ],
-      [
-       60,
-       75,
-       "lin"
+       40,
+       80,
+       "inout"
       ]
      ],
      "etiquetas": [
       {
        "de": "blanco",
-       "texto": "{v}%\nIA",
+       "texto": "{v}%\nleer",
        "f": 0,
        "entrada": 3,
-       "dx": -0.47,
-       "dy": -0.28,
+       "dx": -0.46,
+       "dy": -0.3,
        "px": 0.025,
        "esc": [
         1,
@@ -540,11 +766,11 @@
       },
       {
        "de": "rojo",
-       "texto": "Humano\n{v}%",
+       "texto": "hacer\n{v}%",
        "f": 0,
        "entrada": 3,
        "dx": 0.45,
-       "dy": 0.4,
+       "dy": 0.34,
        "px": 0.0235,
        "esc": [
         0.85,
@@ -559,33 +785,41 @@
      "f0": 0,
      "f1": 138,
      "s": [
-      1.38,
+      1.2,
       1.0
-     ]
+     ],
+     "cy": 0.4,
+     "cx": 0.27
     },
     {
      "f0": 179,
      "f1": 241,
      "s": [
-      1.15,
+      1.12,
       1.0
-     ]
+     ],
+     "cx": 0.27,
+     "cy": 0.4
     },
     {
      "f0": 241,
-     "f1": 289,
-     "s": [
-      1.148,
-      1.018
-     ]
-    },
-    {
-     "f0": 289,
-     "f1": 462,
+     "f1": 303,
      "s": [
       1.12,
       1.0
-     ]
+     ],
+     "cx": 0.27,
+     "cy": 0.4
+    },
+    {
+     "f0": 303,
+     "f1": 453,
+     "s": [
+      1.1,
+      1.0
+     ],
+     "cx": 0.27,
+     "cy": 0.4
     }
    ],
    "escala": 1.6

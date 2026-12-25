@@ -1,16 +1,15 @@
-# Créditos del ejemplo `subtitulado_luminoso`
+# Créditos del material — «Taller abierto»
 
-Del reel de referencia (DgiUvTtNNJ-) no se reutiliza nada: ni las personas, ni sus nombres o cargos, ni logotipos de
-marcas (asistentes de chat, programas de edición, patrocinadores), ni el cierre, ni el texto. Solo se midieron
-posiciones, tamaños, colores, tiempos y movimientos de la capa gráfica.
+El estudio está armado por capas con fotos de la [licencia de Unsplash](https://unsplash.com/license) (uso y modificación libres; no se pueden revender sin cambios). Aquí van recortadas, reiluminadas y dentro de un montaje.
 
-| Archivo | Título | Autor / fuente | Licencia | URL |
-|---|---|---|---|---|
-| `src/banquero.mp4` (src 03:49.6–03:58.6), `src/joven.mp4` (03:59.3–04:10.6), `src/escribe.mp4` (04:24.2–04:28.2) | Using the Bank (1947) | Encyclopaedia Britannica Films, Prelinger Archives (archive.org `Usingthe1947`) | creativecommons.org/licenses/publicdomain/ | https://archive.org/details/Usingthe1947 |
-| `src/computers.mp4` (04:30–04:34) | On Guard! The Story of SAGE (1956) | IBM Corporation, Military Products Division, Prelinger Archives (`OnGuard1956`) | creativecommons.org/licenses/publicdomain/ | https://archive.org/details/OnGuard1956 |
-| Texto en pantalla, palabras.json y palabras_ailab.json | Escritos para este ejemplo (tiempos de voz inventados) | Propio | — | — |
-| Nombres del rótulo ("VALERIA ORTEGA", "Nodo IA") y logotipo "Lumo" | Inventados; el logotipo se dibuja por código | Propio | — | — |
-| Inter (variable) | rsms/inter | | SIL OFL 1.1 (`kit/fonts/Inter-OFL.txt`) | https://github.com/rsms/inter |
-| Fraunces Italic (variable) | Undercase Type | | SIL OFL 1.1 (`kit/fonts/sl/Fraunces-OFL.txt`) | https://github.com/undercasetype/Fraunces |
-| IBM Plex Mono Medium | IBM | | SIL OFL 1.1 (`kit/fonts/sl/IBMPlexMono-OFL.txt`) | https://github.com/IBM/plex |
-| Montserrat (versión AI Lab School) | Julieta Ulanovsky | | SIL OFL 1.1 (`kit/fonts/OFL.txt`) | https://github.com/JulietaUla/Montserrat |
+| Archivo | Foto | Autor | Qué se le hizo |
+|---|---|---|---|
+| `src/persona.webp`, `src/micro.webp` | [mujer con audífonos frente al micrófono](https://unsplash.com/photos/woman-in-black-tank-top-sitting-on-chair-in-front-of-microphone-n30_i7mx62o) | Soundtrap | recorte de la persona y del micrófono; el brazo del micrófono está dibujado |
+| `src/izquierda.webp`, `src/derecha.webp` | [dos mujeres platicando en una mesa](https://unsplash.com/photos/two-women-sitting-beside-table-and-talking-LQ1t-8Ms5PY) | Christina @ wocintechchat.com | recorte, espejo y clave baja; sillas, pantorrillas y zapatos están dibujados |
+| `src/manos.jpg` | [manos, micrófono y audífonos](https://unsplash.com/photos/person-holding-microphone-on-microphone-stand-waxDxYM2XI4) | Kit (antes ConvertKit) | solo tamaño |
+| `src/mesa.webp` | — | dibujada por código | — |
+
+`hacer_estudio.py` vuelve a armar las capas, con estas fotos o con las tuyas.
+
+Las personas de las fotos no dijeron este texto ni respaldan nada: la voz es fuera de cuadro y el rótulo nombra al programa, no a la persona. «Taller abierto» es un nombre inventado para el ejemplo.
+El 80/20 es la opinión del guion («cuatro veces más»), no un dato medido. Si usas porcentajes como dato, pon la fuente en pantalla.

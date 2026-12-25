@@ -1,199 +1,182 @@
-"""Genera edl.json: reconstrucción de 22 s del estilo "tipografía cinética de video-ensayo" (ref. DgrNN8aPHGM).
-Texto propio en español; las cifras son inventadas, solo de ejemplo.
-  python3 build_edl.py            -> edl.json        (paridad con el original: Inter/Archivo, blanco)
-  python3 build_edl.py --ailab    -> edl_ailab.json  (Versión AI Lab School: Montserrat, naranja #ff7a1a, cierre con CTA)
-  python3 build_edl.py --formato 9:16 [--ailab]  -> edl_916.json / edl_ailab_916.json  (vertical 1080×1920)
-Cada tramo anota entre corchetes los cuadros del original que reproduce."""
+"""Genera el EDL de «Dieciséis amaneceres»: 26 s de tipografía cinética de video-ensayo (estilo medido en DgrNN8aPHGM).
+Datos reales con fuente en CREDITS.md (NASA y ESA); todo el material es de la NASA, a color y en alta.
+  python3 build_edl.py                        -> edl.json         (16:9)
+  python3 build_edl.py --formato 9:16         -> edl_916.json     (vertical 1080×1920)
+  python3 build_edl.py --ailab [--formato …]  -> edl_ailab(_916).json  (Montserrat, naranja, cierre con llamado)
+Cada tramo dice qué composición del reel reproduce y con qué piezas; para tu video cambia textos, clips y cuadros."""
 import json, sys
 AILAB = "--ailab" in sys.argv
 FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "16:9"
 assert FORMATO in ("16:9", "9:16"), "--formato 16:9 | 9:16"
+V = FORMATO == "9:16"
 F = "SemiBold" if AILAB else "Inter-Medium"          # texto chico
 FB = "Black" if AILAB else "Inter-SemiBold"          # cifras y palabras gigantes
 FX = "ExtraBold" if AILAB else "Archivo-125-800"     # dígitos anchos
-AC = "#ff7a1a" if AILAB else "#f6f5f0"               # color de cifras / resaltados
+AMB = "#ff7a1a" if AILAB else "#ffb21a"              # único acento: el sol
+AZUL = "#3f8cff"                                     # la noche, solo en la gráfica y la estela
+BLA, NEG = "#f6f5f0", "#07080b"
 TRK = -0.03 if AILAB else -0.055
-NEG = "#07080b"
-CALIDO = {"stops": [[0, "#120b07"], [.5, "#a8643a"], [1, "#ffe6c4"]], "mix": .7}
-BILLETE = {"stops": [[0, "#050606"], [.6, "#474943"], [1, "#a3a195"]], "mix": 1}
+FRIO = {"stops": [[0, "#04060a"], [.55, "#26323f"], [1, "#a9b4bc"]], "mix": .62}
+HONDO = {"stops": [[0, "#030406"], [.6, "#3a4450"], [1, "#c9ccca"]], "mix": .45, "gamma": 1.25}
+MATE = {"stops": [[0, "#030303"], [.6, "#57402c"], [1, "#d9c3a8"]], "mix": .2, "gamma": 1.3}
 shots, gfx = [], []
 def T():
     return sum(s["dur"] for s in shots)
+def e(h, v):
+    """Valor para 16:9 o para 9:16: cada composición se diseña dos veces."""
+    return v if V else h
 def fila(words, **k):
     d = {"type": "kt_fila", "words": words, "font": F, "tracking": TRK}
     d.update(k)
+    if V and not k.get("fija"):                      # en celular la letra chica va 1.3× más grande
+        d["size"] = round(d.get("size", .062) * 1.3, 4)
+    d.pop("fija", None)
     return d
 
-# 1 · frase de periódico con palabra resaltada [39–70]
-shots.append({"scene": "kt_resalte", "dur": 31, "clean": True, "cada": 2, "flips": [1, 3, 9, 14, 16, 22, 29], "caja_f": 9, "caja_vel": .55,
-              "caja": AC if AILAB else "#0b0b0d", "etiqueta": {"t": "sumó"},
+# 1 · GANCHO: la cifra sale por detrás del horizonte mientras amanece [reel: título sobre atardecer, 0–1.6 s]
+shots.append({"scene": "kt_detras", "dur": 46, "clean": True, "src": "src/amanece.mp4", "matte": "src/horizonte_m.png", "in": .5, "speed": 1.75,
+              "cam": {"s": e([1.03, 1.1], [1.0, 1.06]), "y": e(.04, .02), "x": e(0, .06)}, "fondo": "color", "cam_fondo": None,
+              "textos": [{"t": "16", "f": -9, "x": e(.335, .17), "y": e(.262, .335), "cap": e(.40, .46), "font": FB, "color": BLA, "sube": [e(.3, .16), 30], "halo": .45}],
+              "accent": [""] * 45 + ["invert_pure"],
+              "gfx": [fila([{"w": "amaneceres", "f": -3, "font": FB, "tracking": -.05}], modo="centro", y=e(.70, .60), size=e(.13, .105), sombra=.55),
+                      fila([{"w": "cada", "f": 12}, {"w": "día", "f": 18}], modo="centro", y=e(.835, .672), size=e(.08, .06), gap=.018, sombra=.7)]})
+
+# 2 · frase de periódico con la clave resaltada y fondo que salta de papel a negro [1.6–2.9 s]
+shots.append({"scene": "kt_resalte", "dur": 31, "clean": True, "cada": 2, "flips": [1, 3, 9, 14, 16, 22, 29], "caja_f": 7, "caja_vel": .6,
+              "caja": AMB if AILAB else "#0b0b0d", "etiqueta": {"t": "cada"},
               "variantes": [dict(v) for _ in range(3) for v in (
-                  {"antes": "estima", "clave": "53 millones", "despues": "de copias", "linea2": "en ingresos", "font": "Inter-Medium"},
-                  {"antes": "llegó a", "clave": "53 millones", "despues": "unidades", "linea2": "y ya es un récord histórico", "font": "Inter-SemiBold"},
-                  {"antes": "alcanzó", "clave": "53 millones", "despues": "en ventas", "linea2": "abiertos. Sin embargo, el", "font": "Inter-Medium"},
-                  {"antes": "y suma", "clave": "53 millones", "despues": "", "linea2": "en una semana", "font": "Inter-SemiBold"},
-                  {"antes": "El modelo", "clave": "53 millones", "despues": "de descargas", "linea2": "domina la industria", "font": "PTSerif-Regular"},
-                  {"antes": "estima", "clave": "53 millones", "despues": "en un fin", "linea2": "están en laptops", "font": "PTSerif-Bold"})]})
+                  {"antes": "rodea la Tierra", "clave": "90 minutos", "despues": "sin parar", "linea2": "a unos 400 kilómetros de altura", "font": "Inter-Medium"},
+                  {"antes": "una vuelta en", "clave": "90 minutos", "despues": "y otra más", "linea2": "de día, de noche y de día", "font": "Inter-SemiBold"},
+                  {"antes": "tarda solo", "clave": "90 minutos", "despues": "en volver", "linea2": "al mismo lado del planeta", "font": "Inter-Medium"},
+                  {"antes": "da la vuelta en", "clave": "90 minutos", "despues": "completa", "linea2": "lo que dura una película", "font": "Inter-SemiBold"},
+                  {"antes": "cada órbita dura", "clave": "90 minutos", "despues": "más o menos", "linea2": "y vuelve a empezar", "font": "PTSerif-Regular"},
+                  {"antes": "cuenta otros", "clave": "90 minutos", "despues": "de vuelo", "linea2": "sobre mares y desiertos", "font": "PTSerif-Bold"})]})
 
-# 2 · fila centrada sobre negro, tamaños mezclados + 1 cuadro en negativo [70–79]
-shots.append({"scene": "kt_negro", "dur": 9, "clean": True, "accent": [""] * 8 + ["invert_pure"],
-              "gfx": [fila([{"w": "sumó"}, {"w": "53 millones", "big": 2.0, "font": FB, "tracking": -0.065, "color": AC}, {"w": "descargas"}],
-                           modo="centro", size=.06, gap=.036)]})
+# 3 · fila de tamaños mezclados sobre negro, con 1 cuadro en negativo [2.9–3.3 s]
+shots.append({"scene": "kt_negro", "dur": 12, "clean": True, "accent": [""] * 11 + ["invert_pure"],
+              "gfx": [fila([{"w": "cada"}, {"w": "90 minutos", "big": e(2.0, 2.2), "font": FB, "tracking": -0.065, "color": AMB}, {"w": "una vuelta"}],
+                           modo="centro", size=.06, gap=.036, interlinea=1.75)]})
 
-# 3 · caja de imagen que crece + persona recortada con contorno + palabra gigante detrás [79–121]
-shots.append({"scene": "kt_detras", "dur": 42, "clean": True, "src": "src/conferencista.mp4", "matte": "src/conferencista_matte.mp4",
-              "in": 1.0, "cam": {"s": [1.0, 1.2], "x": [.03, -.03]}, "fondo": "bn", "borde": "#ffc21a", "sujeto_f": 11, "sujeto_look": CALIDO,
-              "caja": [[9, .47, .47, .53, .53], [11, .43, .25, .57, .62], [17, .37, .2, .63, .76], [19, .12, .1, .92, .95],
-                       [21, .21, .52, .83, .92], [29, .08, .55, .92, .92], [41, .08, .55, .92, .92]],
-              "textos": [{"t": "siete", "f": 21, "x": .05, "y": .3, "cap": .2, "font": FB, "color": AC},
-                         {"t": "días", "f": 29, "x": .56, "y": .2, "cap": .2, "font": FB, "color": AC}],
-              "accent": ["", "invert_pure"] + [""] * 39 + ["invert_pure"],
-              "gfx": [fila([{"w": "en", "f": 0}, {"w": "sus", "f": 5}, {"w": "primeros", "f": 9}], modo="centro", size=.06, gap=.03)]})
+# 4 · persona recortada con contorno, ventana que crece y palabras gigantes detrás [3.3–5 s]
+CAJA = e([[9, .40, .40, .60, .60], [11, .36, .24, .64, .66], [17, .30, .16, .70, .80], [20, .10, .10, .90, .94], [23, .05, .08, .95, .94], [47, .05, .08, .95, .94]],
+         [[9, .36, .42, .64, .56], [11, .28, .34, .72, .62], [17, .2, .24, .8, .72], [20, .08, .15, .92, .86], [23, .05, .13, .95, .88], [47, .05, .13, .95, .88]])
+shots.append({"scene": "kt_detras", "dur": 48, "clean": True, "src": "src/astronauta.jpg", "matte": "src/astronauta_m.png",
+              "cam": {"s": [1.0, 1.04]}, "cam_sujeto": {"s": e([.80, .86], [.76, .82]), "x": e([.028, .036], [-.02, .0]), "y": e([-.125, -.173], [.125, .095])},
+              "fondo_src": "src/nubes.mp4", "fondo_in": .4, "cam_fondo": {"s": [1.3, 1.08], "y": e(0, 0)}, "fondo": "bn", "borde": AMB, "sujeto_f": 5,
+              "caja": CAJA,
+              "textos": [{"t": "otra", "f": 21, "x": e(.022, .08), "y": e(.34, .235), "cap": e(.19 if AILAB else .225, .27), "font": FB},
+                         {"t": "vez", "f": 28, "x": e(.70 if AILAB else .712, .47), "y": e(.34, .37), "cap": e(.19 if AILAB else .225, .27), "font": FB}],
+              "accent": ["", "invert_pure"] + [""] * 45 + ["invert_pure"],
+              "gfx": [fila([{"w": "y", "f": 0}, {"w": "el Sol", "f": 4}, {"w": "sale", "f": 10}], modo="centro", y=e(.84, .74), size=.07, gap=.03, sombra=.8)]})
 
-# 4 · cifra gigante sobre metraje que corta cada 3–5 cuadros [121–180]
+# 5 · cifra gigante sobre metraje que corta cada 3–5 cuadros [5–7.5 s]
 t0 = T()
-DURS = [3, 2, 3, 2, 3, 3, 2, 3, 2, 2, 3, 2, 5, 3, 3, 4, 3, 2, 3, 2, 3, 1]      # cortes medidos del fondo
+DURS = [3, 3, 3, 2, 3, 3, 2, 3, 2, 3, 3, 2, 5, 3, 3, 4, 3, 2, 3, 2, 3, 1]      # cortes medidos del fondo
+CL = [("nubes", 0, 1.35), ("costa", .5, 1.5), ("desierto", .2, 1.35), ("aurora", 1.2, 1.4), ("noche", .5, 1.4), ("sol", .4, 1.35), ("azul", .1, 1.2), e(("caja", .6, 1.4), ("desierto", 1.8, 1.5))]
 for j, d in enumerate(DURS):
-    shots.append({"src": ["src/manos_cheque.mp4", "src/oficina.mp4"][j % 2], "in": (j * 1.37) % 6.5, "dur": d, "look": BILLETE,
-                  "cam": {"s": [1.5, 1.56]}, "clean": True, "fx": {"dof": {"strength": .5}}})
-gfx.append({"type": "kt_cifra", "start": t0, "dur": 59, "cap": .30, "y": .5, "ancho": .935, "color": AC,
-            "parts": [{"t": "4", "f": 6, "font": FX}, {"t": ".", "f": 16, "font": FX}, {"t": "7", "f": 22, "font": FX},
-                      {"t": " millones", "f": 30, "font": FB, "stretch": True}],
-            "arriba": {"t": "Son", "f": 1, "font": F, "color": "#f6f5f0"}, "abajo": {"t": "de consultas.", "f": 43, "font": F, "color": "#f6f5f0"},
-            "zoom": [50, 1.14, 9]})
+    n, a, z = CL[j % len(CL)]
+    shots.append({"src": f"src/{n}.mp4", "in": round(a + (j // len(CL)) * .7, 2) if n != "azul" else .1, "dur": d, "look": FRIO,
+                  "cam": {"s": [z, z + .05]}, "clean": True, "fx": {"dof": {"strength": .4}}})
+gfx.append({"type": "kt_cifra", "start": t0, "dur": T() - t0, "cap": e(.34, .30), "y": e(.5, .44), "ancho": e(.86, .88), "color": BLA,
+            "parts": [{"t": "1", "f": 4, "font": FX, "color": AMB}, {"t": "6", "f": 10, "font": FX, "color": AMB}, {"t": " vueltas", "f": 20, "font": FB, "stretch": True}],
+            "arriba": {"t": "Son", "f": 1, "font": F, "color": BLA}, "abajo": {"t": "en 24 horas.", "f": 36, "font": F, "color": BLA}, "zoom": [50, 1.12, 9]})
 
-# 5 · cuadrícula de iconos en cascada + palabra estirada + gráfica verde que se dibuja y cae en rojo [226–286]
-PTS = [[0, .84], [.05, .72], [.1, .7], [.15, .47], [.2, .5], [.24, .3], [.29, .24], [.33, .1], [.37, .32], [.41, .2],
-       [.45, .28], [.49, .26], [.53, .62], [.57, 1.0]]
-shots.append({"scene": "kt_negro", "dur": 49, "clean": True,
-              "gfx": [{"type": "kt_iconos", "cols": 6, "rows": 3, "box": [.13, .08, .87, .9], "paso": 1, "dispersa": 26, "abre": .5, "deriva": .14, "fuera": 34, "fuera_paso": 1.4},
-                      {"type": "kt_cifra", "start": 20, "dur": 22, "cap": .15, "parts": [{"t": "por completo", "f": 0, "font": FB, "stretch": True}]},
-                      {"type": "kt_grafica", "start": 30, "frames": 17, "pts": PTS, "caida": 12}],
-              "post": [{"type": "kt_glitch", "start": 22, "dur": 27, "fuerza": 1.0}]})
-shots.append({"src": "src/cohete.mp4", "in": 2.0, "dur": 11, "clean": True, "cam": {"s": [1.25, 1.3], "x": [.2, .2]},
-              "look": {"stops": [[0, "#020203"], [.62, "#3b2a21"], [1, "#ffd39a"]], "mix": .85},
-              "gfx": [{"type": "kt_grafica", "frames": 1, "pts": PTS, "caida": 12},
-                      fila([{"w": "contrarreloj", "f": 0, "color": "#8fc1e6"}], modo="centro", x=.74, size=.085)],
+# 6 · dieciséis fotos reales en cascada, que se abren; luego la línea día/noche [9.4–12 s: portadas y gráfica]
+ONDA = [[0, .62], [.04, .5], [.08, .36], [.12, .26], [.16, .22], [.2, .26], [.24, .36], [.28, .5], [.32, .62], [.36, .74], [.40, .82], [.44, .85], [.48, .82], [.52, .74], [.56, .62],
+        [.60, .5], [.64, .36], [.68, .26], [.72, .22], [.76, .26], [.80, .36], [.84, .5], [.88, .62], [.92, .74], [.96, .82], [1.0, .85]]
+if V:
+    ONDA = [[x, round(.30 + (y - .22) * .42, 4)] for x, y in ONDA]
+TR = [[0, AMB], [8, AZUL], [14, AMB], [22, AZUL]]
+shots.append({"scene": "kt_negro", "dur": 52, "clean": True,
+              "gfx": [{"type": "kt_iconos", "srcs": [f"src/am_{k:02d}.jpg" for k in range(1, 17)], "cols": 4, "rows": 4, "box": e([.17, .06, .83, .94], [.06, .16, .94, .76]),
+                       "celda": 1.28, "paso": 1.5, "dispersa": 38, "abre": .5, "deriva": .1, "fuera": 46, "fuera_paso": 2.2},
+                      {"type": "kt_cifra", "start": 33, "dur": 19, "cap": e(.17, .15), "y": e(.5, .46), "ancho": .88, "parts": [{"t": "uno tras otro", "f": 0, "font": FB, "stretch": True}]}],
+              "post": [{"type": "kt_glitch", "start": 36, "dur": 16, "fuerza": .8}]})
+shots.append({"src": "src/sol.mp4", "in": .2, "dur": 36, "clean": True, "look": HONDO, "cam": {"s": e([1.12, 1.22], [1.05, 1.14]), "x": e([-.02, .02], [.17, .14])},
+              "gfx": [{"type": "kt_grafica", "frames": 28, "pts": ONDA, "tramos": TR, "grosor": .008},
+                      fila([{"w": "día", "f": 3, "color": AMB, "font": FB}, {"w": "noche", "f": 11, "color": "#8fbcff", "font": FB}, {"w": "día", "f": 18, "color": AMB, "font": FB},
+                            {"w": "noche", "f": 26, "color": "#8fbcff", "font": FB}], modo="cuartos", y=e(.5, .68), size=.075, sombra=.8)],
               "post": [{"type": "kt_glitch", "start": 0, "dur": 3, "fuerza": 1.0}]})
 
-# 6 · texto tipo terminal + sprite de puntos con estela de colores + segundo sprite con estela cálida [286–366]
-shots.append({"scene": "kt_negro", "dur": 80, "clean": True,
-              "gfx": [{"type": "kt_codigo", "dur": 28, "cursor": [24, 28],
-                       "words": [{"w": "todo", "f": 0}, {"w": "por culpa", "f": 8}, {"w": "de", "f": 12}, {"w": "[un]", "f": 18, "color": AC if AILAB else "#35d07f"}]},
-                      {"type": "kt_estela", "start": 30, "size": .21, "y": .5, "xk": [[0, .27], [9, .27], [10, .40]], "estela_f": 10, "dx": .027},
-                      {"type": "kt_estela", "start": 58, "size": .21, "y": .5, "modo": "solido", "borde": "#ffc21a",
-                       "xk": [[0, 1.06], [4, .80], [12, .68], [20, .64]], "estela_f": 12, "dx": .022,
-                       "colores": ["#f6f5f0", "#ffc21a", "#ff8a1a", "#e8301a"]}],
-              "post": [{"type": "kt_glitch", "start": 30, "dur": 50, "fuerza": .7, "inv": [9, 10, 13, 14, 46, 47, 48, 49], "barras": 2, "bloques": 5}]})
+# 7 · pregunta de terminal, sol de puntos que persigue a otro y respuesta que se descifra [12–16 s y 37–38 s]
+shots.append({"scene": "kt_negro", "dur": 64, "clean": True,
+              "gfx": [{"type": "kt_codigo", "dur": 26, "cursor": [22, 26], "words": [{"w": "¿y qué", "f": 0}, {"w": "hora", "f": 6}, {"w": "es", "f": 10}, {"w": "[allá]?", "f": 15, "color": AMB}]},
+                      {"type": "kt_estela", "start": 28, "dur": 36, "figura": "sol", "size": .23, "y": e(.42, .40), "xk": [[0, .14], [9, .14], [10, .26]], "estela_f": 10, "dx": .03,
+                       "colores": [BLA, "#ffd98a", "#ffb21a", "#ff7a1a", "#d8431f", "#7a2a6a", "#26368f"]},
+                      {"type": "kt_estela", "start": 40, "dur": 24, "figura": "sol", "size": .23, "y": e(.42, .40), "modo": "solido", "borde": AZUL,
+                       "xk": [[0, 1.06], [4, .84], [12, .74], [20, .70]], "estela_f": 10, "dx": .022, "colores": ["#dfeaff", "#8fbcff", AZUL, "#1e4fa8"]},
+                      {"type": "kt_descifra", "start": 38, "dur": 26, "t": "HORA UNIVERSAL|PARA TODOS", "y": e(.70, .58), "size": e(.046, .062), "frames": 16, "cursor": AMB}],
+              "post": [{"type": "kt_glitch", "start": 28, "dur": 36, "fuerza": .6, "inv": [10, 11, 34, 35], "barras": 2, "bloques": 4}]})
+if V:                                                # en vertical los dos soles van uno bajo el otro
+    g = shots[-1]["gfx"]
+    g[1].update(y=.33, xk=[[0, .3], [9, .3], [10, .36]]); g[2].update(y=.45)
 
-# 7 · fila en cuartos sobre metraje [392–412] y fecha gigante detrás de la persona con trama y contorno [412–442]
-shots.append({"src": "src/consola.mp4", "in": 0.5, "dur": 20, "look": "none", "clean": True, "cam": {"s": [1.0, 1.3], "x": [-.04, .05]},
-              "gfx": [fila([{"w": "El", "f": 0}, {"w": "día", "f": 6}, {"w": "uno", "f": 14}], modo="cuartos", size=.066)]})
-shots.append({"scene": "kt_detras", "dur": 30, "clean": True, "src": "src/conferencista.mp4", "matte": "src/conferencista_matte.mp4",
-              "in": 4.0, "cam": {"s": [1.0, 1.12], "x": [.02, -.02]}, "fondo": "trama", "borde": "#ffe21a", "sujeto_look": CALIDO,
-              "textos": [{"t": "Marzo", "f": 0, "x": .0, "y": .16, "cap": .21, "font": FB, "mosaico": False},
-                         {"t": "12", "f": 14, "x": .78, "y": .16, "cap": .21, "font": FB, "color": AC}],
-              "accent": [""] * 26 + ["invert_pure", "", "invert_pure", ""]})
+# 8 · fila en cuartos sobre metraje y fecha gigante detrás de la estación [16–18.4 s]
+shots.append({"src": "src/noche.mp4", "in": .3, "dur": 24, "look": "none", "clean": True, "cam": {"s": [1.02, 1.16], "x": e([-.03, .03], [-.05, .02])},
+              "gfx": [fila([{"w": "Siempre", "f": 0}, {"w": "hay", "f": 6}, {"w": "alguien", "f": 12}], modo="cuartos", y=e(.5, .66), size=.07, sombra=.9)]})
+shots.append({"scene": "kt_detras", "dur": 38, "clean": True, "src": "src/estacion_foto.jpg", "matte": "src/estacion_m.png",
+              "cam": {"s": [1.0, 1.05]}, "cam_sujeto": {"s": e([.80, .87], [.52, .57]), "x": e([.03, .02], [.02, .0]), "y": e([.0, .0], [.095, .085]), "rz": e([0, 2.4], [-6, -3])},
+              "fondo_src": "src/aurora.mp4", "fondo_in": 1.6, "cam_fondo": {"s": [1.35, 1.15], "y": e(.05, .1)}, "fondo": "color", "borde": AMB,
+              "textos": [{"t": "desde", "f": 0, "x": e(.045, .06), "y": e(.17, .185), "cap": e(.13, .13), "font": FB, "mosaico": False},
+                         {"t": "2000", "f": 10, "x": e(.045, .06), "y": e(.55, .325), "cap": e(.43 if AILAB else .50, .40), "font": FB, "color": BLA}],
+              "accent": [""] * 34 + ["invert_pure", "", "invert_pure", ""]})
 
-# 8 · logotipo genérico que se arma sobre papel [680–700]
-shots.append({"scene": "kt_negro", "dur": 20, "clean": True, "color": "#efede8", "vineta": .25, "accent": [""] * 16 + ["invert_pure", "invert_pure"],
-              "gfx": [{"type": "kt_logo", "t": "A1", "sub": "L A B  D E  E J E M P L O", "frames": 20, "cap": .075, "crece": .5,
-                       "datos": [{"k": "Modelos", "v": "12", "lado": -1, "f": 8}, {"k": "Usuarios", "v": "53 M", "lado": 1, "f": 11}]}]})
+# 9 · ficha sobre papel: siglas que se arman con dos datos [8.6–9.4 s]
+shots.append({"scene": "kt_negro", "dur": 28, "clean": True, "color": "#efede8", "vineta": .25, "accent": [""] * 25 + ["invert_pure", "invert_pure", ""],
+              "gfx": [{"type": "kt_logo", "t": "ISS", "sub": "E S T A C I Ó N  E S P A C I A L", "frames": 28, "cap": e(.2, .19), "crece": .35,
+                       "datos": [{"k": "Países", "v": "15", "lado": -1, "f": 7}, {"k": "De punta a punta", "v": "109 m", "lado": 1, "f": 10}]}]})
 
-# 9 · panel de video + fila inferior justificada + cifra gigante con palabras chicas debajo [974–1046]
-OFI = {"src": "src/oficina.mp4", "in": 0.5, "cam": {"s": [1.05, 1.2], "x": [-.02, .03]}, "look": {"stops": [[0, "#0a0605"], [.5, "#9a5a34"], [1, "#ffd9b0"]], "mix": .55},
-       "etq_izq": "Versión laptop", "ins": [[58, 2.5], [69, 4.0], [80, 5.5], [91, 6.2], [97, 6.8], [102, 7.4]]}
-shots.append({"scene": "kt_paneles", "dur": 72, "clean": True, "paneles": [dict(OFI, f=-40)],
-              "gfx": [fila([{"w": "era", "f": 0, "dim": .6}, {"w": "una", "f": 2}, {"w": "presentación", "f": 8}, {"w": "rota", "f": 16, "dim": .75}],
-                           modo="justificado", y=.915, size=.06, dur=32),
-                      fila([{"w": "arrastrándose", "f": 0, "dim": .6}, {"w": "a", "f": 10}, {"w": "solo", "f": 12, "dim": .75}],
-                           modo="justificado", y=.915, size=.06, start=32),
-                      {"type": "kt_cifra", "start": 50, "cap": .41, "y": .5, "x": .537, "ancho": .86, "gap": .03, "color": AC,
-                       "parts": [{"t": "2", "f": 0, "font": FB}, {"t": "TPS", "f": 8, "font": FB}]},
-                      {"type": "kt_bajo", "start": 50, "y": .707, "size": .058, "font": F,
-                       "words": [{"w": "dos", "x": .108, "f": 0}, {"w": "tokens", "x": .34, "f": 6}, {"w": "por", "x": .52, "f": 14}, {"w": "segundo", "x": .715, "f": 18}]}]})
+# 10 · panel de video, fila justificada y cifra gigante con palabras chicas debajo [39–45 s]
+yp = e(.915, .745)
+shots.append({"scene": "kt_paneles", "dur": 72, "clean": True,
+              "paneles": [{"src": "src/desierto.mp4", "in": .1, "f": -40, "cam": {"s": e([1.02, 1.12], [1.0, 1.08])}, "look": MATE, "etq_izq": "De día", "etq_der": "400 km de altura",
+                           "ins": [[62, .3], [74, 1.2], [86, 2.0], [92, .8], [98, 2.8], [104, 1.6], [110, 3.2]]}],
+              "gfx": [fila([{"w": "abajo", "f": 0, "dim": .6}, {"w": "todo", "f": 3}, {"w": "parece", "f": 8}, {"w": "quieto", "f": 14, "dim": .75}], modo="justificado", y=yp, size=e(.06, .066), dur=30, fija=1),
+                      fila([{"w": "arriba", "f": 0, "dim": .6}, {"w": "van", "f": 5}, {"w": "a", "f": 9, "dim": .75}], modo="justificado", y=yp, size=e(.06, .066), start=30, fija=1),
+                      {"type": "kt_cifra", "start": 42, "cap": e(.41, .34), "y": e(.45, .37), "x": e(.5, .5), "ancho": e(.84, .8), "gap": .03, "color": BLA,
+                       "parts": [{"t": "8", "f": 0, "font": FB, "color": AMB}, {"t": "km/s", "f": 7, "font": FB}]},
+                      {"type": "kt_bajo", "start": 42, "y": e(.73, .49), "size": e(.058, .05), "font": F,
+                       "words": [{"w": w, "x": x, "f": f} for w, x, f in zip(("ocho", "kilómetros", "por", "segundo"), e((.13, .36, .62, .75), (.11, .27, .55, .67)), (3, 9, 15, 19))]}]})
 
-# 10 · tres paneles lado a lado: el tercero entra deslizándose; etiquetas HUD; cifra dentro del panel [1164–1200]
-shots.append({"scene": "kt_paneles", "dur": 36, "clean": True,
-              "paneles": [dict(OFI, f=-200, bn=.6, etq_der="2 TPS", ins=[]),
-                          {"src": "src/manos_cheque.mp4", "in": 2.0, "f": -100, "etq_izq": "Versión nube", "etq_der": {"t": "40 TPS", "f": 112, "teclea": True}, "bn": .9},
-                          {"src": "src/consola.mp4", "in": 3.0, "f": 0}],
-              "gfx": [fila([{"w": "ya", "f": 0, "dim": .6}, {"w": "superaba", "f": 12}, {"w": "a todos", "f": 32}], modo="justificado", y=.915, size=.06),
-                      {"type": "kt_cifra", "start": 24, "cap": .2, "x": .816, "y": .47, "ancho": .25, "color": AC, "parts": [{"t": "30", "f": 0, "font": FB}]},
-                      {"type": "kt_bajo", "start": 26, "y": .625, "size": .03, "font": F, "words": [{"w": "tokens", "x": .73, "f": 0}, {"w": "por", "x": .80, "f": 4}, {"w": "segundo", "x": .84, "f": 6}]}]})
+# 11 · tres paneles: el tercero entra deslizándose, con su cifra [45–51 s]
+shots.append({"scene": "kt_paneles", "dur": 44, "clean": True,
+              "paneles": [{"src": "src/desierto.mp4", "in": 1.6, "f": -200, "etq_izq": "De día", "bn": .8, "cam": {"s": [1.1, 1.16]}},
+                          {"src": "src/costa.mp4", "in": 1.5, "f": -100, "etq_izq": "De noche", "cam": {"s": [1.15, 1.22]}},
+                          {"src": "src/amanece.mp4", "in": 2.6, "f": 0, "etq_izq": {"t": "Amanece", "f": 5, "teclea": True}, "cam": {"s": [1.05, 1.1], "y": .04}}],
+              "gfx": [fila([{"w": "todo", "f": 0, "dim": .6}, {"w": "en la misma", "f": 8}, {"w": "vuelta", "f": 20}], modo="justificado", y=yp, size=e(.06, .066), fija=1),
+                      {"type": "kt_cifra", "start": 24, "cap": e(.2, .16), "x": e(.816, .5), "y": e(.57, .60), "ancho": .25, "color": BLA, "parts": [{"t": "90", "f": 0, "font": FB}]},
+                      {"type": "kt_bajo", "start": 26, "y": e(.725, .661), "size": e(.036, .036), "font": F, "words": [{"w": "minutos", "x": e(.775, .43), "f": 0}]}]})
 
-# 11 · texto circular que gira alrededor de un punto [1260–1282]
-shots.append({"scene": "kt_circular", "dur": 22, "clean": True, "vel": 1.3, "rx": 24, "ry": -22, "escala": [[0, 2.1], [21, 1.45, "linear"]], "y": .47, "font": F, "icono_color": "#ff7a1a" if AILAB else "#d05ad6",
-              "anillos": [{"t": "esperar", "r": .44, "size": .27, "ang": 66, "font": FB, "color": AC},
-                          {"t": "a", "r": .40, "size": .2, "ang": 335}, {"t": "usuarios", "r": .36, "size": .12, "ang": 255},
-                          {"t": "PC", "r": .2, "size": .09, "ang": 185}, {"t": "querían", "r": .13, "size": .05, "ang": 70}]})
+# 12 · texto en órbita alrededor de un punto [52–53.4 s]
+shots.append({"scene": "kt_circular", "dur": 26, "clean": True, "vel": 1.5, "rx": 24, "ry": -22, "escala": e([[0, 1.7], [25, 1.12, "linear"]], [[0, 1.6], [25, 1.05, "linear"]]), "y": e(.47, .45),
+              "font": F, "icono_color": AMB, "fondo": "#0c1220",
+              "anillos": [{"t": "amanece", "r": .44, "size": .25, "ang": 60, "font": FB, "color": AMB}, {"t": "anochece", "r": .44, "size": .2, "ang": 235, "font": FB},
+                          {"t": "otra", "r": .27, "size": .11, "ang": 330}, {"t": "vez", "r": .27, "size": .11, "ang": 20}, {"t": "y otra", "r": .16, "size": .07, "ang": 170}]})
 
-# 12 · titular de noticia girado en perspectiva que se acerca, con una palabra en caja [1282–1323]
-shots.append({"scene": "kt_titular", "dur": 41, "clean": True, "src": "src/tierra.mp4", "in": 4.0, "font": "ExtraBold" if AILAB else "Archivo-62-800",
-              "kicker": "N O T I C I A S", "pie": "E J E M P L O   |   V Í A :  A R C H I V O",
-              "lineas": ["MODELO ABIERTO", [{"t": "LLEGA "}, {"t": "A LAPTOPS", "caja": AC if AILAB else "#0b0b0d", "color": "#f6f5f0" if not AILAB else "#0b0b0d"}, {"t": " EN 2027"}]],
-              "cam_k": [[0, 2.3, 0, .5, -3, 8, 0], [7, .64, 0, 0, 4, -10, 0, "out_expo"], [10, .62, 0, 0, 0, 0, 0, "linear"],
-                        [19, 2.0, .1, .5, 2, -8, 0, "in"], [31, 2.2, -.05, .5, -4, 5, 0, "linear"], [40, 2.5, -.2, .45, -7, 10, 0, "in"]]})
+# 13 · portada de papel que gira y se acerca, con una palabra en caja [53.4–55 s]
+CK = [[0, 2.3, 0, .5, -3, 8, 0], [7, .64, 0, 0, 4, -10, 0, "out_expo"], [12, .62, 0, 0, 0, 0, 0, "linear"], [21, 2.0, .1, .5, 2, -8, 0, "in"], [33, 2.2, -.05, .5, -4, 5, 0, "linear"], [42, 2.5, -.2, .45, -7, 10, 0, "in"]]
+s = {"scene": "kt_titular", "dur": 43, "clean": True, "src": "src/am_03.jpg", "font": "ExtraBold" if AILAB else "Archivo-62-800", "acento": 1,
+     "kicker": "B I T Á C O R A  D E  Ó R B I T A", "pie": "D A T O :  N A S A", "fondo": "#0c1220",
+     "lineas": ["HOY EL SOL SALE", [{"t": "DIECISÉIS", "caja": AMB if AILAB else "#0b0b0d", "color": "#0b0b0d" if AILAB else BLA}, {"t": " VECES"}]], "cam_k": CK}
+if V:                                                # la tarjeta llena el ancho: 0.56 lejos, 0.96–1.1 cerca
+    s["cam_k"] = [[k[0], round(.56 + (k[1] - .62) * .29, 3), k[2], round(k[3] * .15, 3)] + k[4:] for k in CK]
+    s.update(escala_v=1, y_v=1)
+shots.append(s)
 
-# 13 · fila de cuatro sobre metraje [1326–1344] y palabra gigante con el video dentro de las letras [1344–1360]
-shots.append({"src": "src/cohete.mp4", "in": 0.5, "dur": 18, "clean": True, "cam": {"s": [1.0, 1.22], "y": [.03, -.03]},
-              "look": {"stops": [[0, "#05070c"], [.6, "#4a5a78"], [1, "#e8d6c8"]], "mix": .55, "gamma": 1.25},
-              "gfx": [fila([{"w": "podían", "f": 0}, {"w": "cobrar", "f": 2}, {"w": "dos", "f": 6}, {"w": "veces.", "f": 8}], modo="cuartos", size=.05, sombra=.6)]})
-shots.append({"scene": "kt_texto_video", "dur": 16, "clean": True, "src": "src/cohete.mp4", "in": 1.3, "t": "PERO NO", "font": "Black" if AILAB else "Archivo-62-900",
-              "accent": [""] * 14 + ["invert_pure"]})
-
-if AILAB:   # cierre: CTA de comentar y seguir (el título en pantalla va solo en el gancho)
+# 14 · fila de cuatro sobre alguien que saluda, palabra con el amanecer dentro y cierre en calma [55–61 s]
+shots.append({"src": "src/saludo.mp4", "in": .2, "dur": 34, "clean": True, "look": "none", "cam": {"s": e([1.0, 1.1], [1.0, 1.08]), "x": e(0, [.02, .0])},
+              "gfx": [fila([{"w": w, "f": f, "caja": NEG} for w, f in (("¿Y tú,", 0), ("cuántos", 6), ("viste", 12), ("hoy?", 17))], modo=e("cuartos", "centro"), y=e(.80, .68), size=.07, gap=.02)]})
+shots.append({"scene": "kt_texto_video", "dur": 24, "clean": True, "src": "src/amanece.mp4", "in": 2.2, "speed": 1.8, "t": "NINGUNO", "font": "Black" if AILAB else "Archivo-62-900",
+              "cam": {"s": [1.0, 1.04], "y": e(.02, .0)}, "ancho": .92, "alto": .62, "pixel": e(10, 6), "estira_v": 1.6, "accent": [""] * 23 + ["invert_pure"]})
+shots.append({"scene": "kt_negro", "dur": 40, "clean": True,
+              "gfx": [fila([{"w": "mañana", "f": 0}, {"w": "sale", "f": 6}, {"w": "otro.", "f": 12, "color": AMB}], modo=e("cuartos", "centro"), y=e(.5, .45), size=e(.075, .09), gap=.022, halo=.8)]})
+if AILAB:                                            # cierre: comentar y seguir (el título en pantalla va solo en el gancho)
     shots.append({"scene": "kt_negro", "dur": 60, "clean": True,
-                  "gfx": [{"type": "kt_logo", "t": "AI", "sub": "L A B   S C H O O L", "color": "#f6f5f0", "color_sub": "#ff7a1a", "frames": 60, "cap": .11, "crece": .12, "y": .36},
-                          {"type": "kt_barra", "start": 8, "frames": 30, "y": .58, "w": .16, "color": "#ff7a1a", "color2": "#ffb46b"},
-                          fila([{"w": "Comenta", "f": 14}, {"w": "AGENTE", "f": 20, "color": "#ff7a1a", "font": "Black"}, {"w": "y", "f": 30}, {"w": "síguenos", "f": 34}],
-                               modo="centro", y=.72, size=.07, gap=.022)]})
-
-edl = {"w": 1920, "h": 1080, "fps": 24, "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1},
-       "shots": shots, "gfx": gfx}
-def vertical(edl):
-    """Ajustes de composición para 9:16. El plugin ya mide los tamaños contra el lado corto (1080), reparte en renglones
-    las filas que no caben y apila los paneles; aquí solo se recoloca lo que en 16:9 iba lado a lado."""
-    edl["w"], edl["h"] = 1080, 1920
-    det = [s for s in edl["shots"] if s.get("scene") == "kt_detras"]
-    det[0]["textos"][0].update(x=.06, y=.27, cap=.2)          # «siete» arriba y «días» debajo, detrás de la persona
-    det[0]["textos"][1].update(x=.36, y=.42, cap=.2)
-    det[0]["caja"] = [[9, .44, .47, .56, .53], [11, .36, .3, .64, .6], [17, .25, .22, .75, .7], [19, .06, .14, .94, .86],
-                      [21, .1, .5, .9, .84], [29, .05, .52, .95, .86], [41, .05, .52, .95, .86]]
-    det[1]["textos"][0].update(x=.05, y=.2, cap=.2)           # «Marzo» arriba, «12» debajo a la derecha
-    det[1]["textos"][1].update(x=.6, y=.36, cap=.2)
-    pan = [s for s in edl["shots"] if s.get("scene") == "kt_paneles"]
-    for s in pan:                                             # paneles apilados en y 0.10–0.68: la fila baja a 0.745
-        for g in s["gfx"]:
-            if g["type"] == "kt_fila":
-                g.update(y=.745, size=.066)
-    g1 = {g["type"]: g for g in pan[0]["gfx"] if g["type"] != "kt_fila"}
-    g1["kt_cifra"].update(x=.5, y=.37, ancho=.8)              # cifra centrada en el panel único y sus palabras debajo
-    g1["kt_bajo"].update(y=.5, size=.05, words=[dict(w, x=x) for w, x in zip(g1["kt_bajo"]["words"], (.11, .29, .53, .68))])
-    g2 = {g["type"]: g for g in pan[1]["gfx"] if g["type"] != "kt_fila"}
-    g2["kt_cifra"].update(x=.5, y=.575, ancho=.3)             # «30» dentro del tercer panel (el de abajo)
-    g2["kt_bajo"].update(y=.645, size=.034, words=[dict(w, x=x) for w, x in zip(g2["kt_bajo"]["words"], (.345, .47, .54))])
-    for s in edl["shots"]:
-        for g in s.get("gfx", []):
-            if g["type"] == "kt_fila" and s.get("scene") != "kt_paneles":
-                g["size"] = round(g.get("size", .062) * 1.3, 4)   # filas sueltas: letra 1.3× para leerse en celular
-            if g["type"] == "kt_logo":
-                g["cap"] = round(g.get("cap", .11) * 1.4, 3)
-            if g["type"] == "kt_fila" and g.get("x", .5) > .6:
-                g.update(x=.5, y=.69)                         # la palabra que iba a la derecha de la gráfica baja al centro
-            if g["type"] == "kt_grafica":                     # la gráfica ocupa la franja central, no todo el alto
-                g["pts"] = [[x, .2 + y * .42] for x, y in g["pts"]]
-            if g["type"] == "kt_iconos":
-                g.update(cols=4, rows=5, celda=1.25)                # retícula 6×3 -> 4×5, celdas con la misma proporción
-        if s.get("scene") == "kt_circular":
-            s.update(escala=[[0, 1.7], [21, 1.2, "linear"]], y=.45)
-        if s.get("scene") == "kt_titular":                    # la tarjeta llena el ancho: escalas a 0.8 de las de 16:9
-            s["cam_k"] = [[k[0], round(.56 + (k[1] - .62) * .29, 3), k[2], round(k[3] * .15, 3)] + k[4:] for k in s["cam_k"]]
-            s.update(escala_v=1, y_v=1)                       # lejos 0.56 del ancho, cerca 0.96–1.1 (el titular se lee entero)
-    return edl
-
-out = "edl_ailab.json" if AILAB else "edl.json"
-if FORMATO == "9:16":
-    edl, out = vertical(edl), out.replace(".json", "_916.json")
+                  "gfx": [{"type": "kt_logo", "t": "AI", "sub": "L A B   S C H O O L", "color": BLA, "color_sub": AMB, "frames": 60, "cap": e(.11, .154), "crece": .12, "y": .36},
+                          {"type": "kt_barra", "start": 8, "frames": 30, "y": .58, "w": .16, "color": AMB, "color2": "#ffb46b"},
+                          fila([{"w": "Comenta", "f": 14}, {"w": "ÓRBITA", "f": 20, "color": AMB, "font": "Black"}, {"w": "y", "f": 30}, {"w": "síguenos", "f": 34}], modo="centro", y=e(.72, .68), size=.07, gap=.022)]})
+shots[0].pop("cam_fondo")
+edl = {"w": e(1920, 1080), "h": e(1080, 1920), "fps": 24, "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "cap": 1}, "shots": shots, "gfx": gfx}
+out = ("edl_ailab" if AILAB else "edl") + ("_916" if V else "") + ".json"
 json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(out, T(), "cuadros =", round(T() / 24, 2), "s")

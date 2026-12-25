@@ -1,0 +1,2517 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1
+ },
+ "shots": [
+  {
+   "scene": "kt_detras",
+   "dur": 46,
+   "clean": true,
+   "src": "src/amanece.mp4",
+   "matte": "src/horizonte_m.png",
+   "in": 0.5,
+   "speed": 1.75,
+   "cam": {
+    "s": [
+     1.03,
+     1.1
+    ],
+    "y": 0.04,
+    "x": 0
+   },
+   "fondo": "color",
+   "textos": [
+    {
+     "t": "16",
+     "f": -9,
+     "x": 0.335,
+     "y": 0.262,
+     "cap": 0.4,
+     "font": "Black",
+     "color": "#f6f5f0",
+     "sube": [
+      0.3,
+      30
+     ],
+     "halo": 0.45
+    }
+   ],
+   "accent": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "invert_pure"
+   ],
+   "gfx": [
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "amaneceres",
+       "f": -3,
+       "font": "Black",
+       "tracking": -0.05
+      }
+     ],
+     "font": "SemiBold",
+     "tracking": -0.03,
+     "modo": "centro",
+     "y": 0.7,
+     "size": 0.13,
+     "sombra": 0.55
+    },
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "cada",
+       "f": 12
+      },
+      {
+       "w": "día",
+       "f": 18
+      }
+     ],
+     "font": "SemiBold",
+     "tracking": -0.03,
+     "modo": "centro",
+     "y": 0.835,
+     "size": 0.08,
+     "gap": 0.018,
+     "sombra": 0.7
+    }
+   ]
+  },
+  {
+   "scene": "kt_resalte",
+   "dur": 31,
+   "clean": true,
+   "cada": 2,
+   "flips": [
+    1,
+    3,
+    9,
+    14,
+    16,
+    22,
+    29
+   ],
+   "caja_f": 7,
+   "caja_vel": 0.6,
+   "caja": "#ff7a1a",
+   "etiqueta": {
+    "t": "cada"
+   },
+   "variantes": [
+    {
+     "antes": "rodea la Tierra",
+     "clave": "90 minutos",
+     "despues": "sin parar",
+     "linea2": "a unos 400 kilómetros de altura",
+     "font": "Inter-Medium"
+    },
+    {
+     "antes": "una vuelta en",
+     "clave": "90 minutos",
+     "despues": "y otra más",
+     "linea2": "de día, de noche y de día",
+     "font": "Inter-SemiBold"
+    },
+    {
+     "antes": "tarda solo",
+     "clave": "90 minutos",
+     "despues": "en volver",
+     "linea2": "al mismo lado del planeta",
+     "font": "Inter-Medium"
+    },
+    {
+     "antes": "da la vuelta en",
+     "clave": "90 minutos",
+     "despues": "completa",
+     "linea2": "lo que dura una película",
+     "font": "Inter-SemiBold"
+    },
+    {
+     "antes": "cada órbita dura",
+     "clave": "90 minutos",
+     "despues": "más o menos",
+     "linea2": "y vuelve a empezar",
+     "font": "PTSerif-Regular"
+    },
+    {
+     "antes": "cuenta otros",
+     "clave": "90 minutos",
+     "despues": "de vuelo",
+     "linea2": "sobre mares y desiertos",
+     "font": "PTSerif-Bold"
+    },
+    {
+     "antes": "rodea la Tierra",
+     "clave": "90 minutos",
+     "despues": "sin parar",
+     "linea2": "a unos 400 kilómetros de altura",
+     "font": "Inter-Medium"
+    },
+    {
+     "antes": "una vuelta en",
+     "clave": "90 minutos",
+     "despues": "y otra más",
+     "linea2": "de día, de noche y de día",
+     "font": "Inter-SemiBold"
+    },
+    {
+     "antes": "tarda solo",
+     "clave": "90 minutos",
+     "despues": "en volver",
+     "linea2": "al mismo lado del planeta",
+     "font": "Inter-Medium"
+    },
+    {
+     "antes": "da la vuelta en",
+     "clave": "90 minutos",
+     "despues": "completa",
+     "linea2": "lo que dura una película",
+     "font": "Inter-SemiBold"
+    },
+    {
+     "antes": "cada órbita dura",
+     "clave": "90 minutos",
+     "despues": "más o menos",
+     "linea2": "y vuelve a empezar",
+     "font": "PTSerif-Regular"
+    },
+    {
+     "antes": "cuenta otros",
+     "clave": "90 minutos",
+     "despues": "de vuelo",
+     "linea2": "sobre mares y desiertos",
+     "font": "PTSerif-Bold"
+    },
+    {
+     "antes": "rodea la Tierra",
+     "clave": "90 minutos",
+     "despues": "sin parar",
+     "linea2": "a unos 400 kilómetros de altura",
+     "font": "Inter-Medium"
+    },
+    {
+     "antes": "una vuelta en",
+     "clave": "90 minutos",
+     "despues": "y otra más",
+     "linea2": "de día, de noche y de día",
+     "font": "Inter-SemiBold"
+    },
+    {
+     "antes": "tarda solo",
+     "clave": "90 minutos",
+     "despues": "en volver",
+     "linea2": "al mismo lado del planeta",
+     "font": "Inter-Medium"
+    },
+    {
+     "antes": "da la vuelta en",
+     "clave": "90 minutos",
+     "despues": "completa",
+     "linea2": "lo que dura una película",
+     "font": "Inter-SemiBold"
+    },
+    {
+     "antes": "cada órbita dura",
+     "clave": "90 minutos",
+     "despues": "más o menos",
+     "linea2": "y vuelve a empezar",
+     "font": "PTSerif-Regular"
+    },
+    {
+     "antes": "cuenta otros",
+     "clave": "90 minutos",
+     "despues": "de vuelo",
+     "linea2": "sobre mares y desiertos",
+     "font": "PTSerif-Bold"
+    }
+   ]
+  },
+  {
+   "scene": "kt_negro",
+   "dur": 12,
+   "clean": true,
+   "accent": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "invert_pure"
+   ],
+   "gfx": [
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "cada"
+      },
+      {
+       "w": "90 minutos",
+       "big": 2.0,
+       "font": "Black",
+       "tracking": -0.065,
+       "color": "#ff7a1a"
+      },
+      {
+       "w": "una vuelta"
+      }
+     ],
+     "font": "SemiBold",
+     "tracking": -0.03,
+     "modo": "centro",
+     "size": 0.06,
+     "gap": 0.036,
+     "interlinea": 1.75
+    }
+   ]
+  },
+  {
+   "scene": "kt_detras",
+   "dur": 48,
+   "clean": true,
+   "src": "src/astronauta.jpg",
+   "matte": "src/astronauta_m.png",
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ]
+   },
+   "cam_sujeto": {
+    "s": [
+     0.8,
+     0.86
+    ],
+    "x": [
+     0.028,
+     0.036
+    ],
+    "y": [
+     -0.125,
+     -0.173
+    ]
+   },
+   "fondo_src": "src/nubes.mp4",
+   "fondo_in": 0.4,
+   "cam_fondo": {
+    "s": [
+     1.3,
+     1.08
+    ],
+    "y": 0
+   },
+   "fondo": "bn",
+   "borde": "#ff7a1a",
+   "sujeto_f": 5,
+   "caja": [
+    [
+     9,
+     0.4,
+     0.4,
+     0.6,
+     0.6
+    ],
+    [
+     11,
+     0.36,
+     0.24,
+     0.64,
+     0.66
+    ],
+    [
+     17,
+     0.3,
+     0.16,
+     0.7,
+     0.8
+    ],
+    [
+     20,
+     0.1,
+     0.1,
+     0.9,
+     0.94
+    ],
+    [
+     23,
+     0.05,
+     0.08,
+     0.95,
+     0.94
+    ],
+    [
+     47,
+     0.05,
+     0.08,
+     0.95,
+     0.94
+    ]
+   ],
+   "textos": [
+    {
+     "t": "otra",
+     "f": 21,
+     "x": 0.022,
+     "y": 0.34,
+     "cap": 0.19,
+     "font": "Black"
+    },
+    {
+     "t": "vez",
+     "f": 28,
+     "x": 0.7,
+     "y": 0.34,
+     "cap": 0.19,
+     "font": "Black"
+    }
+   ],
+   "accent": [
+    "",
+    "invert_pure",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "invert_pure"
+   ],
+   "gfx": [
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "y",
+       "f": 0
+      },
+      {
+       "w": "el Sol",
+       "f": 4
+      },
+      {
+       "w": "sale",
+       "f": 10
+      }
+     ],
+     "font": "SemiBold",
+     "tracking": -0.03,
+     "modo": "centro",
+     "y": 0.84,
+     "size": 0.07,
+     "gap": 0.03,
+     "sombra": 0.8
+    }
+   ]
+  },
+  {
+   "src": "src/nubes.mp4",
+   "in": 0.0,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.4000000000000001
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/costa.mp4",
+   "in": 0.5,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.5,
+     1.55
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/desierto.mp4",
+   "in": 0.2,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.4000000000000001
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/aurora.mp4",
+   "in": 1.2,
+   "dur": 2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.4,
+     1.45
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/noche.mp4",
+   "in": 0.5,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.4,
+     1.45
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/sol.mp4",
+   "in": 0.4,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.4000000000000001
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/azul.mp4",
+   "in": 0.1,
+   "dur": 2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.2,
+     1.25
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/caja.mp4",
+   "in": 0.6,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.4,
+     1.45
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/nubes.mp4",
+   "in": 0.7,
+   "dur": 2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.4000000000000001
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/costa.mp4",
+   "in": 1.2,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.5,
+     1.55
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/desierto.mp4",
+   "in": 0.9,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.4000000000000001
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/aurora.mp4",
+   "in": 1.9,
+   "dur": 2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.4,
+     1.45
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/noche.mp4",
+   "in": 1.2,
+   "dur": 5,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.4,
+     1.45
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/sol.mp4",
+   "in": 1.1,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.4000000000000001
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/azul.mp4",
+   "in": 0.1,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.2,
+     1.25
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/caja.mp4",
+   "in": 1.3,
+   "dur": 4,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.4,
+     1.45
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/nubes.mp4",
+   "in": 1.4,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.4000000000000001
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/costa.mp4",
+   "in": 1.9,
+   "dur": 2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.5,
+     1.55
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/desierto.mp4",
+   "in": 1.6,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.4000000000000001
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/aurora.mp4",
+   "in": 2.6,
+   "dur": 2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.4,
+     1.45
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/noche.mp4",
+   "in": 1.9,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.4,
+     1.45
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/sol.mp4",
+   "in": 1.8,
+   "dur": 1,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.4000000000000001
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "scene": "kt_negro",
+   "dur": 52,
+   "clean": true,
+   "gfx": [
+    {
+     "type": "kt_iconos",
+     "srcs": [
+      "src/am_01.jpg",
+      "src/am_02.jpg",
+      "src/am_03.jpg",
+      "src/am_04.jpg",
+      "src/am_05.jpg",
+      "src/am_06.jpg",
+      "src/am_07.jpg",
+      "src/am_08.jpg",
+      "src/am_09.jpg",
+      "src/am_10.jpg",
+      "src/am_11.jpg",
+      "src/am_12.jpg",
+      "src/am_13.jpg",
+      "src/am_14.jpg",
+      "src/am_15.jpg",
+      "src/am_16.jpg"
+     ],
+     "cols": 4,
+     "rows": 4,
+     "box": [
+      0.17,
+      0.06,
+      0.83,
+      0.94
+     ],
+     "celda": 1.28,
+     "paso": 1.5,
+     "dispersa": 38,
+     "abre": 0.5,
+     "deriva": 0.1,
+     "fuera": 46,
+     "fuera_paso": 2.2
+    },
+    {
+     "type": "kt_cifra",
+     "start": 33,
+     "dur": 19,
+     "cap": 0.17,
+     "y": 0.5,
+     "ancho": 0.88,
+     "parts": [
+      {
+       "t": "uno tras otro",
+       "f": 0,
+       "font": "Black",
+       "stretch": true
+      }
+     ]
+    }
+   ],
+   "post": [
+    {
+     "type": "kt_glitch",
+     "start": 36,
+     "dur": 16,
+     "fuerza": 0.8
+    }
+   ]
+  },
+  {
+   "src": "src/sol.mp4",
+   "in": 0.2,
+   "dur": 36,
+   "clean": true,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030406"
+     ],
+     [
+      0.6,
+      "#3a4450"
+     ],
+     [
+      1,
+      "#c9ccca"
+     ]
+    ],
+    "mix": 0.45,
+    "gamma": 1.25
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.22
+    ],
+    "x": [
+     -0.02,
+     0.02
+    ]
+   },
+   "gfx": [
+    {
+     "type": "kt_grafica",
+     "frames": 28,
+     "pts": [
+      [
+       0,
+       0.62
+      ],
+      [
+       0.04,
+       0.5
+      ],
+      [
+       0.08,
+       0.36
+      ],
+      [
+       0.12,
+       0.26
+      ],
+      [
+       0.16,
+       0.22
+      ],
+      [
+       0.2,
+       0.26
+      ],
+      [
+       0.24,
+       0.36
+      ],
+      [
+       0.28,
+       0.5
+      ],
+      [
+       0.32,
+       0.62
+      ],
+      [
+       0.36,
+       0.74
+      ],
+      [
+       0.4,
+       0.82
+      ],
+      [
+       0.44,
+       0.85
+      ],
+      [
+       0.48,
+       0.82
+      ],
+      [
+       0.52,
+       0.74
+      ],
+      [
+       0.56,
+       0.62
+      ],
+      [
+       0.6,
+       0.5
+      ],
+      [
+       0.64,
+       0.36
+      ],
+      [
+       0.68,
+       0.26
+      ],
+      [
+       0.72,
+       0.22
+      ],
+      [
+       0.76,
+       0.26
+      ],
+      [
+       0.8,
+       0.36
+      ],
+      [
+       0.84,
+       0.5
+      ],
+      [
+       0.88,
+       0.62
+      ],
+      [
+       0.92,
+       0.74
+      ],
+      [
+       0.96,
+       0.82
+      ],
+      [
+       1.0,
+       0.85
+      ]
+     ],
+     "tramos": [
+      [
+       0,
+       "#ff7a1a"
+      ],
+      [
+       8,
+       "#3f8cff"
+      ],
+      [
+       14,
+       "#ff7a1a"
+      ],
+      [
+       22,
+       "#3f8cff"
+      ]
+     ],
+     "grosor": 0.008
+    },
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "día",
+       "f": 3,
+       "color": "#ff7a1a",
+       "font": "Black"
+      },
+      {
+       "w": "noche",
+       "f": 11,
+       "color": "#8fbcff",
+       "font": "Black"
+      },
+      {
+       "w": "día",
+       "f": 18,
+       "color": "#ff7a1a",
+       "font": "Black"
+      },
+      {
+       "w": "noche",
+       "f": 26,
+       "color": "#8fbcff",
+       "font": "Black"
+      }
+     ],
+     "font": "SemiBold",
+     "tracking": -0.03,
+     "modo": "cuartos",
+     "y": 0.5,
+     "size": 0.075,
+     "sombra": 0.8
+    }
+   ],
+   "post": [
+    {
+     "type": "kt_glitch",
+     "start": 0,
+     "dur": 3,
+     "fuerza": 1.0
+    }
+   ]
+  },
+  {
+   "scene": "kt_negro",
+   "dur": 64,
+   "clean": true,
+   "gfx": [
+    {
+     "type": "kt_codigo",
+     "dur": 26,
+     "cursor": [
+      22,
+      26
+     ],
+     "words": [
+      {
+       "w": "¿y qué",
+       "f": 0
+      },
+      {
+       "w": "hora",
+       "f": 6
+      },
+      {
+       "w": "es",
+       "f": 10
+      },
+      {
+       "w": "[allá]?",
+       "f": 15,
+       "color": "#ff7a1a"
+      }
+     ]
+    },
+    {
+     "type": "kt_estela",
+     "start": 28,
+     "dur": 36,
+     "figura": "sol",
+     "size": 0.23,
+     "y": 0.42,
+     "xk": [
+      [
+       0,
+       0.14
+      ],
+      [
+       9,
+       0.14
+      ],
+      [
+       10,
+       0.26
+      ]
+     ],
+     "estela_f": 10,
+     "dx": 0.03,
+     "colores": [
+      "#f6f5f0",
+      "#ffd98a",
+      "#ffb21a",
+      "#ff7a1a",
+      "#d8431f",
+      "#7a2a6a",
+      "#26368f"
+     ]
+    },
+    {
+     "type": "kt_estela",
+     "start": 40,
+     "dur": 24,
+     "figura": "sol",
+     "size": 0.23,
+     "y": 0.42,
+     "modo": "solido",
+     "borde": "#3f8cff",
+     "xk": [
+      [
+       0,
+       1.06
+      ],
+      [
+       4,
+       0.84
+      ],
+      [
+       12,
+       0.74
+      ],
+      [
+       20,
+       0.7
+      ]
+     ],
+     "estela_f": 10,
+     "dx": 0.022,
+     "colores": [
+      "#dfeaff",
+      "#8fbcff",
+      "#3f8cff",
+      "#1e4fa8"
+     ]
+    },
+    {
+     "type": "kt_descifra",
+     "start": 38,
+     "dur": 26,
+     "t": "HORA UNIVERSAL|PARA TODOS",
+     "y": 0.7,
+     "size": 0.046,
+     "frames": 16,
+     "cursor": "#ff7a1a"
+    }
+   ],
+   "post": [
+    {
+     "type": "kt_glitch",
+     "start": 28,
+     "dur": 36,
+     "fuerza": 0.6,
+     "inv": [
+      10,
+      11,
+      34,
+      35
+     ],
+     "barras": 2,
+     "bloques": 4
+    }
+   ]
+  },
+  {
+   "src": "src/noche.mp4",
+   "in": 0.3,
+   "dur": 24,
+   "look": "none",
+   "clean": true,
+   "cam": {
+    "s": [
+     1.02,
+     1.16
+    ],
+    "x": [
+     -0.03,
+     0.03
+    ]
+   },
+   "gfx": [
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "Siempre",
+       "f": 0
+      },
+      {
+       "w": "hay",
+       "f": 6
+      },
+      {
+       "w": "alguien",
+       "f": 12
+      }
+     ],
+     "font": "SemiBold",
+     "tracking": -0.03,
+     "modo": "cuartos",
+     "y": 0.5,
+     "size": 0.07,
+     "sombra": 0.9
+    }
+   ]
+  },
+  {
+   "scene": "kt_detras",
+   "dur": 38,
+   "clean": true,
+   "src": "src/estacion_foto.jpg",
+   "matte": "src/estacion_m.png",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ]
+   },
+   "cam_sujeto": {
+    "s": [
+     0.8,
+     0.87
+    ],
+    "x": [
+     0.03,
+     0.02
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "rz": [
+     0,
+     2.4
+    ]
+   },
+   "fondo_src": "src/aurora.mp4",
+   "fondo_in": 1.6,
+   "cam_fondo": {
+    "s": [
+     1.35,
+     1.15
+    ],
+    "y": 0.05
+   },
+   "fondo": "color",
+   "borde": "#ff7a1a",
+   "textos": [
+    {
+     "t": "desde",
+     "f": 0,
+     "x": 0.045,
+     "y": 0.17,
+     "cap": 0.13,
+     "font": "Black",
+     "mosaico": false
+    },
+    {
+     "t": "2000",
+     "f": 10,
+     "x": 0.045,
+     "y": 0.55,
+     "cap": 0.43,
+     "font": "Black",
+     "color": "#f6f5f0"
+    }
+   ],
+   "accent": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "invert_pure",
+    "",
+    "invert_pure",
+    ""
+   ]
+  },
+  {
+   "scene": "kt_negro",
+   "dur": 28,
+   "clean": true,
+   "color": "#efede8",
+   "vineta": 0.25,
+   "accent": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "invert_pure",
+    "invert_pure",
+    ""
+   ],
+   "gfx": [
+    {
+     "type": "kt_logo",
+     "t": "ISS",
+     "sub": "E S T A C I Ó N  E S P A C I A L",
+     "frames": 28,
+     "cap": 0.2,
+     "crece": 0.35,
+     "datos": [
+      {
+       "k": "Países",
+       "v": "15",
+       "lado": -1,
+       "f": 7
+      },
+      {
+       "k": "De punta a punta",
+       "v": "109 m",
+       "lado": 1,
+       "f": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "kt_paneles",
+   "dur": 72,
+   "clean": true,
+   "paneles": [
+    {
+     "src": "src/desierto.mp4",
+     "in": 0.1,
+     "f": -40,
+     "cam": {
+      "s": [
+       1.02,
+       1.12
+      ]
+     },
+     "look": {
+      "stops": [
+       [
+        0,
+        "#030303"
+       ],
+       [
+        0.6,
+        "#57402c"
+       ],
+       [
+        1,
+        "#d9c3a8"
+       ]
+      ],
+      "mix": 0.2,
+      "gamma": 1.3
+     },
+     "etq_izq": "De día",
+     "etq_der": "400 km de altura",
+     "ins": [
+      [
+       62,
+       0.3
+      ],
+      [
+       74,
+       1.2
+      ],
+      [
+       86,
+       2.0
+      ],
+      [
+       92,
+       0.8
+      ],
+      [
+       98,
+       2.8
+      ],
+      [
+       104,
+       1.6
+      ],
+      [
+       110,
+       3.2
+      ]
+     ]
+    }
+   ],
+   "gfx": [
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "abajo",
+       "f": 0,
+       "dim": 0.6
+      },
+      {
+       "w": "todo",
+       "f": 3
+      },
+      {
+       "w": "parece",
+       "f": 8
+      },
+      {
+       "w": "quieto",
+       "f": 14,
+       "dim": 0.75
+      }
+     ],
+     "font": "SemiBold",
+     "tracking": -0.03,
+     "modo": "justificado",
+     "y": 0.915,
+     "size": 0.06,
+     "dur": 30
+    },
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "arriba",
+       "f": 0,
+       "dim": 0.6
+      },
+      {
+       "w": "van",
+       "f": 5
+      },
+      {
+       "w": "a",
+       "f": 9,
+       "dim": 0.75
+      }
+     ],
+     "font": "SemiBold",
+     "tracking": -0.03,
+     "modo": "justificado",
+     "y": 0.915,
+     "size": 0.06,
+     "start": 30
+    },
+    {
+     "type": "kt_cifra",
+     "start": 42,
+     "cap": 0.41,
+     "y": 0.45,
+     "x": 0.5,
+     "ancho": 0.84,
+     "gap": 0.03,
+     "color": "#f6f5f0",
+     "parts": [
+      {
+       "t": "8",
+       "f": 0,
+       "font": "Black",
+       "color": "#ff7a1a"
+      },
+      {
+       "t": "km/s",
+       "f": 7,
+       "font": "Black"
+      }
+     ]
+    },
+    {
+     "type": "kt_bajo",
+     "start": 42,
+     "y": 0.73,
+     "size": 0.058,
+     "font": "SemiBold",
+     "words": [
+      {
+       "w": "ocho",
+       "x": 0.13,
+       "f": 3
+      },
+      {
+       "w": "kilómetros",
+       "x": 0.36,
+       "f": 9
+      },
+      {
+       "w": "por",
+       "x": 0.62,
+       "f": 15
+      },
+      {
+       "w": "segundo",
+       "x": 0.75,
+       "f": 19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "kt_paneles",
+   "dur": 44,
+   "clean": true,
+   "paneles": [
+    {
+     "src": "src/desierto.mp4",
+     "in": 1.6,
+     "f": -200,
+     "etq_izq": "De día",
+     "bn": 0.8,
+     "cam": {
+      "s": [
+       1.1,
+       1.16
+      ]
+     }
+    },
+    {
+     "src": "src/costa.mp4",
+     "in": 1.5,
+     "f": -100,
+     "etq_izq": "De noche",
+     "cam": {
+      "s": [
+       1.15,
+       1.22
+      ]
+     }
+    },
+    {
+     "src": "src/amanece.mp4",
+     "in": 2.6,
+     "f": 0,
+     "etq_izq": {
+      "t": "Amanece",
+      "f": 5,
+      "teclea": true
+     },
+     "cam": {
+      "s": [
+       1.05,
+       1.1
+      ],
+      "y": 0.04
+     }
+    }
+   ],
+   "gfx": [
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "todo",
+       "f": 0,
+       "dim": 0.6
+      },
+      {
+       "w": "en la misma",
+       "f": 8
+      },
+      {
+       "w": "vuelta",
+       "f": 20
+      }
+     ],
+     "font": "SemiBold",
+     "tracking": -0.03,
+     "modo": "justificado",
+     "y": 0.915,
+     "size": 0.06
+    },
+    {
+     "type": "kt_cifra",
+     "start": 24,
+     "cap": 0.2,
+     "x": 0.816,
+     "y": 0.57,
+     "ancho": 0.25,
+     "color": "#f6f5f0",
+     "parts": [
+      {
+       "t": "90",
+       "f": 0,
+       "font": "Black"
+      }
+     ]
+    },
+    {
+     "type": "kt_bajo",
+     "start": 26,
+     "y": 0.725,
+     "size": 0.036,
+     "font": "SemiBold",
+     "words": [
+      {
+       "w": "minutos",
+       "x": 0.775,
+       "f": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "kt_circular",
+   "dur": 26,
+   "clean": true,
+   "vel": 1.5,
+   "rx": 24,
+   "ry": -22,
+   "escala": [
+    [
+     0,
+     1.7
+    ],
+    [
+     25,
+     1.12,
+     "linear"
+    ]
+   ],
+   "y": 0.47,
+   "font": "SemiBold",
+   "icono_color": "#ff7a1a",
+   "fondo": "#0c1220",
+   "anillos": [
+    {
+     "t": "amanece",
+     "r": 0.44,
+     "size": 0.25,
+     "ang": 60,
+     "font": "Black",
+     "color": "#ff7a1a"
+    },
+    {
+     "t": "anochece",
+     "r": 0.44,
+     "size": 0.2,
+     "ang": 235,
+     "font": "Black"
+    },
+    {
+     "t": "otra",
+     "r": 0.27,
+     "size": 0.11,
+     "ang": 330
+    },
+    {
+     "t": "vez",
+     "r": 0.27,
+     "size": 0.11,
+     "ang": 20
+    },
+    {
+     "t": "y otra",
+     "r": 0.16,
+     "size": 0.07,
+     "ang": 170
+    }
+   ]
+  },
+  {
+   "scene": "kt_titular",
+   "dur": 43,
+   "clean": true,
+   "src": "src/am_03.jpg",
+   "font": "ExtraBold",
+   "acento": 1,
+   "kicker": "B I T Á C O R A  D E  Ó R B I T A",
+   "pie": "D A T O :  N A S A",
+   "fondo": "#0c1220",
+   "lineas": [
+    "HOY EL SOL SALE",
+    [
+     {
+      "t": "DIECISÉIS",
+      "caja": "#ff7a1a",
+      "color": "#0b0b0d"
+     },
+     {
+      "t": " VECES"
+     }
+    ]
+   ],
+   "cam_k": [
+    [
+     0,
+     2.3,
+     0,
+     0.5,
+     -3,
+     8,
+     0
+    ],
+    [
+     7,
+     0.64,
+     0,
+     0,
+     4,
+     -10,
+     0,
+     "out_expo"
+    ],
+    [
+     12,
+     0.62,
+     0,
+     0,
+     0,
+     0,
+     0,
+     "linear"
+    ],
+    [
+     21,
+     2.0,
+     0.1,
+     0.5,
+     2,
+     -8,
+     0,
+     "in"
+    ],
+    [
+     33,
+     2.2,
+     -0.05,
+     0.5,
+     -4,
+     5,
+     0,
+     "linear"
+    ],
+    [
+     42,
+     2.5,
+     -0.2,
+     0.45,
+     -7,
+     10,
+     0,
+     "in"
+    ]
+   ]
+  },
+  {
+   "src": "src/saludo.mp4",
+   "in": 0.2,
+   "dur": 34,
+   "clean": true,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.1
+    ],
+    "x": 0
+   },
+   "gfx": [
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "¿Y tú,",
+       "f": 0,
+       "caja": "#07080b"
+      },
+      {
+       "w": "cuántos",
+       "f": 6,
+       "caja": "#07080b"
+      },
+      {
+       "w": "viste",
+       "f": 12,
+       "caja": "#07080b"
+      },
+      {
+       "w": "hoy?",
+       "f": 17,
+       "caja": "#07080b"
+      }
+     ],
+     "font": "SemiBold",
+     "tracking": -0.03,
+     "modo": "cuartos",
+     "y": 0.8,
+     "size": 0.07,
+     "gap": 0.02
+    }
+   ]
+  },
+  {
+   "scene": "kt_texto_video",
+   "dur": 24,
+   "clean": true,
+   "src": "src/amanece.mp4",
+   "in": 2.2,
+   "speed": 1.8,
+   "t": "NINGUNO",
+   "font": "Black",
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "y": 0.02
+   },
+   "ancho": 0.92,
+   "alto": 0.62,
+   "pixel": 10,
+   "estira_v": 1.6,
+   "accent": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "invert_pure"
+   ]
+  },
+  {
+   "scene": "kt_negro",
+   "dur": 40,
+   "clean": true,
+   "gfx": [
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "mañana",
+       "f": 0
+      },
+      {
+       "w": "sale",
+       "f": 6
+      },
+      {
+       "w": "otro.",
+       "f": 12,
+       "color": "#ff7a1a"
+      }
+     ],
+     "font": "SemiBold",
+     "tracking": -0.03,
+     "modo": "cuartos",
+     "y": 0.5,
+     "size": 0.075,
+     "gap": 0.022,
+     "halo": 0.8
+    }
+   ]
+  },
+  {
+   "scene": "kt_negro",
+   "dur": 60,
+   "clean": true,
+   "gfx": [
+    {
+     "type": "kt_logo",
+     "t": "AI",
+     "sub": "L A B   S C H O O L",
+     "color": "#f6f5f0",
+     "color_sub": "#ff7a1a",
+     "frames": 60,
+     "cap": 0.11,
+     "crece": 0.12,
+     "y": 0.36
+    },
+    {
+     "type": "kt_barra",
+     "start": 8,
+     "frames": 30,
+     "y": 0.58,
+     "w": 0.16,
+     "color": "#ff7a1a",
+     "color2": "#ffb46b"
+    },
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "Comenta",
+       "f": 14
+      },
+      {
+       "w": "ÓRBITA",
+       "f": 20,
+       "color": "#ff7a1a",
+       "font": "Black"
+      },
+      {
+       "w": "y",
+       "f": 30
+      },
+      {
+       "w": "síguenos",
+       "f": 34
+      }
+     ],
+     "font": "SemiBold",
+     "tracking": -0.03,
+     "modo": "centro",
+     "y": 0.72,
+     "size": 0.07,
+     "gap": 0.022
+    }
+   ]
+  }
+ ],
+ "gfx": [
+  {
+   "type": "kt_cifra",
+   "start": 137,
+   "dur": 61,
+   "cap": 0.34,
+   "y": 0.5,
+   "ancho": 0.86,
+   "color": "#f6f5f0",
+   "parts": [
+    {
+     "t": "1",
+     "f": 4,
+     "font": "ExtraBold",
+     "color": "#ff7a1a"
+    },
+    {
+     "t": "6",
+     "f": 10,
+     "font": "ExtraBold",
+     "color": "#ff7a1a"
+    },
+    {
+     "t": " vueltas",
+     "f": 20,
+     "font": "Black",
+     "stretch": true
+    }
+   ],
+   "arriba": {
+    "t": "Son",
+    "f": 1,
+    "font": "SemiBold",
+    "color": "#f6f5f0"
+   },
+   "abajo": {
+    "t": "en 24 horas.",
+    "f": 36,
+    "font": "SemiBold",
+    "color": "#f6f5f0"
+   },
+   "zoom": [
+    50,
+    1.12,
+    9
+   ]
+  }
+ ]
+}

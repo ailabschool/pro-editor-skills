@@ -12,159 +12,76 @@
  },
  "shots": [
   {
-   "scene": "kt_resalte",
-   "dur": 31,
+   "scene": "kt_detras",
+   "dur": 46,
    "clean": true,
-   "cada": 2,
-   "flips": [
-    1,
-    3,
-    9,
-    14,
-    16,
-    22,
-    29
-   ],
-   "caja_f": 9,
-   "caja_vel": 0.55,
-   "caja": "#0b0b0d",
-   "etiqueta": {
-    "t": "sumó"
+   "src": "src/amanece.mp4",
+   "matte": "src/horizonte_m.png",
+   "in": 0.5,
+   "speed": 1.75,
+   "cam": {
+    "s": [
+     1.03,
+     1.1
+    ],
+    "y": 0.04,
+    "x": 0
    },
-   "variantes": [
+   "fondo": "color",
+   "textos": [
     {
-     "antes": "estima",
-     "clave": "53 millones",
-     "despues": "de copias",
-     "linea2": "en ingresos",
-     "font": "Inter-Medium"
-    },
-    {
-     "antes": "llegó a",
-     "clave": "53 millones",
-     "despues": "unidades",
-     "linea2": "y ya es un récord histórico",
-     "font": "Inter-SemiBold"
-    },
-    {
-     "antes": "alcanzó",
-     "clave": "53 millones",
-     "despues": "en ventas",
-     "linea2": "abiertos. Sin embargo, el",
-     "font": "Inter-Medium"
-    },
-    {
-     "antes": "y suma",
-     "clave": "53 millones",
-     "despues": "",
-     "linea2": "en una semana",
-     "font": "Inter-SemiBold"
-    },
-    {
-     "antes": "El modelo",
-     "clave": "53 millones",
-     "despues": "de descargas",
-     "linea2": "domina la industria",
-     "font": "PTSerif-Regular"
-    },
-    {
-     "antes": "estima",
-     "clave": "53 millones",
-     "despues": "en un fin",
-     "linea2": "están en laptops",
-     "font": "PTSerif-Bold"
-    },
-    {
-     "antes": "estima",
-     "clave": "53 millones",
-     "despues": "de copias",
-     "linea2": "en ingresos",
-     "font": "Inter-Medium"
-    },
-    {
-     "antes": "llegó a",
-     "clave": "53 millones",
-     "despues": "unidades",
-     "linea2": "y ya es un récord histórico",
-     "font": "Inter-SemiBold"
-    },
-    {
-     "antes": "alcanzó",
-     "clave": "53 millones",
-     "despues": "en ventas",
-     "linea2": "abiertos. Sin embargo, el",
-     "font": "Inter-Medium"
-    },
-    {
-     "antes": "y suma",
-     "clave": "53 millones",
-     "despues": "",
-     "linea2": "en una semana",
-     "font": "Inter-SemiBold"
-    },
-    {
-     "antes": "El modelo",
-     "clave": "53 millones",
-     "despues": "de descargas",
-     "linea2": "domina la industria",
-     "font": "PTSerif-Regular"
-    },
-    {
-     "antes": "estima",
-     "clave": "53 millones",
-     "despues": "en un fin",
-     "linea2": "están en laptops",
-     "font": "PTSerif-Bold"
-    },
-    {
-     "antes": "estima",
-     "clave": "53 millones",
-     "despues": "de copias",
-     "linea2": "en ingresos",
-     "font": "Inter-Medium"
-    },
-    {
-     "antes": "llegó a",
-     "clave": "53 millones",
-     "despues": "unidades",
-     "linea2": "y ya es un récord histórico",
-     "font": "Inter-SemiBold"
-    },
-    {
-     "antes": "alcanzó",
-     "clave": "53 millones",
-     "despues": "en ventas",
-     "linea2": "abiertos. Sin embargo, el",
-     "font": "Inter-Medium"
-    },
-    {
-     "antes": "y suma",
-     "clave": "53 millones",
-     "despues": "",
-     "linea2": "en una semana",
-     "font": "Inter-SemiBold"
-    },
-    {
-     "antes": "El modelo",
-     "clave": "53 millones",
-     "despues": "de descargas",
-     "linea2": "domina la industria",
-     "font": "PTSerif-Regular"
-    },
-    {
-     "antes": "estima",
-     "clave": "53 millones",
-     "despues": "en un fin",
-     "linea2": "están en laptops",
-     "font": "PTSerif-Bold"
+     "t": "16",
+     "f": -9,
+     "x": 0.335,
+     "y": 0.262,
+     "cap": 0.4,
+     "font": "Inter-SemiBold",
+     "color": "#f6f5f0",
+     "sube": [
+      0.3,
+      30
+     ],
+     "halo": 0.45
     }
-   ]
-  },
-  {
-   "scene": "kt_negro",
-   "dur": 9,
-   "clean": true,
+   ],
    "accent": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
     "",
     "",
     "",
@@ -180,133 +97,333 @@
      "type": "kt_fila",
      "words": [
       {
-       "w": "sumó"
+       "w": "amaneceres",
+       "f": -3,
+       "font": "Inter-SemiBold",
+       "tracking": -0.05
+      }
+     ],
+     "font": "Inter-Medium",
+     "tracking": -0.055,
+     "modo": "centro",
+     "y": 0.7,
+     "size": 0.13,
+     "sombra": 0.55
+    },
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "cada",
+       "f": 12
       },
       {
-       "w": "53 millones",
+       "w": "día",
+       "f": 18
+      }
+     ],
+     "font": "Inter-Medium",
+     "tracking": -0.055,
+     "modo": "centro",
+     "y": 0.835,
+     "size": 0.08,
+     "gap": 0.018,
+     "sombra": 0.7
+    }
+   ]
+  },
+  {
+   "scene": "kt_resalte",
+   "dur": 31,
+   "clean": true,
+   "cada": 2,
+   "flips": [
+    1,
+    3,
+    9,
+    14,
+    16,
+    22,
+    29
+   ],
+   "caja_f": 7,
+   "caja_vel": 0.6,
+   "caja": "#0b0b0d",
+   "etiqueta": {
+    "t": "cada"
+   },
+   "variantes": [
+    {
+     "antes": "rodea la Tierra",
+     "clave": "90 minutos",
+     "despues": "sin parar",
+     "linea2": "a unos 400 kilómetros de altura",
+     "font": "Inter-Medium"
+    },
+    {
+     "antes": "una vuelta en",
+     "clave": "90 minutos",
+     "despues": "y otra más",
+     "linea2": "de día, de noche y de día",
+     "font": "Inter-SemiBold"
+    },
+    {
+     "antes": "tarda solo",
+     "clave": "90 minutos",
+     "despues": "en volver",
+     "linea2": "al mismo lado del planeta",
+     "font": "Inter-Medium"
+    },
+    {
+     "antes": "da la vuelta en",
+     "clave": "90 minutos",
+     "despues": "completa",
+     "linea2": "lo que dura una película",
+     "font": "Inter-SemiBold"
+    },
+    {
+     "antes": "cada órbita dura",
+     "clave": "90 minutos",
+     "despues": "más o menos",
+     "linea2": "y vuelve a empezar",
+     "font": "PTSerif-Regular"
+    },
+    {
+     "antes": "cuenta otros",
+     "clave": "90 minutos",
+     "despues": "de vuelo",
+     "linea2": "sobre mares y desiertos",
+     "font": "PTSerif-Bold"
+    },
+    {
+     "antes": "rodea la Tierra",
+     "clave": "90 minutos",
+     "despues": "sin parar",
+     "linea2": "a unos 400 kilómetros de altura",
+     "font": "Inter-Medium"
+    },
+    {
+     "antes": "una vuelta en",
+     "clave": "90 minutos",
+     "despues": "y otra más",
+     "linea2": "de día, de noche y de día",
+     "font": "Inter-SemiBold"
+    },
+    {
+     "antes": "tarda solo",
+     "clave": "90 minutos",
+     "despues": "en volver",
+     "linea2": "al mismo lado del planeta",
+     "font": "Inter-Medium"
+    },
+    {
+     "antes": "da la vuelta en",
+     "clave": "90 minutos",
+     "despues": "completa",
+     "linea2": "lo que dura una película",
+     "font": "Inter-SemiBold"
+    },
+    {
+     "antes": "cada órbita dura",
+     "clave": "90 minutos",
+     "despues": "más o menos",
+     "linea2": "y vuelve a empezar",
+     "font": "PTSerif-Regular"
+    },
+    {
+     "antes": "cuenta otros",
+     "clave": "90 minutos",
+     "despues": "de vuelo",
+     "linea2": "sobre mares y desiertos",
+     "font": "PTSerif-Bold"
+    },
+    {
+     "antes": "rodea la Tierra",
+     "clave": "90 minutos",
+     "despues": "sin parar",
+     "linea2": "a unos 400 kilómetros de altura",
+     "font": "Inter-Medium"
+    },
+    {
+     "antes": "una vuelta en",
+     "clave": "90 minutos",
+     "despues": "y otra más",
+     "linea2": "de día, de noche y de día",
+     "font": "Inter-SemiBold"
+    },
+    {
+     "antes": "tarda solo",
+     "clave": "90 minutos",
+     "despues": "en volver",
+     "linea2": "al mismo lado del planeta",
+     "font": "Inter-Medium"
+    },
+    {
+     "antes": "da la vuelta en",
+     "clave": "90 minutos",
+     "despues": "completa",
+     "linea2": "lo que dura una película",
+     "font": "Inter-SemiBold"
+    },
+    {
+     "antes": "cada órbita dura",
+     "clave": "90 minutos",
+     "despues": "más o menos",
+     "linea2": "y vuelve a empezar",
+     "font": "PTSerif-Regular"
+    },
+    {
+     "antes": "cuenta otros",
+     "clave": "90 minutos",
+     "despues": "de vuelo",
+     "linea2": "sobre mares y desiertos",
+     "font": "PTSerif-Bold"
+    }
+   ]
+  },
+  {
+   "scene": "kt_negro",
+   "dur": 12,
+   "clean": true,
+   "accent": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "invert_pure"
+   ],
+   "gfx": [
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "cada"
+      },
+      {
+       "w": "90 minutos",
        "big": 2.0,
        "font": "Inter-SemiBold",
        "tracking": -0.065,
-       "color": "#f6f5f0"
+       "color": "#ffb21a"
       },
       {
-       "w": "descargas"
+       "w": "una vuelta"
       }
      ],
      "font": "Inter-Medium",
      "tracking": -0.055,
      "modo": "centro",
      "size": 0.06,
-     "gap": 0.036
+     "gap": 0.036,
+     "interlinea": 1.75
     }
    ]
   },
   {
    "scene": "kt_detras",
-   "dur": 42,
+   "dur": 48,
    "clean": true,
-   "src": "src/conferencista.mp4",
-   "matte": "src/conferencista_matte.mp4",
-   "in": 1.0,
+   "src": "src/astronauta.jpg",
+   "matte": "src/astronauta_m.png",
    "cam": {
     "s": [
      1.0,
-     1.2
-    ],
-    "x": [
-     0.03,
-     -0.03
+     1.04
     ]
    },
-   "fondo": "bn",
-   "borde": "#ffc21a",
-   "sujeto_f": 11,
-   "sujeto_look": {
-    "stops": [
-     [
-      0,
-      "#120b07"
-     ],
-     [
-      0.5,
-      "#a8643a"
-     ],
-     [
-      1,
-      "#ffe6c4"
-     ]
+   "cam_sujeto": {
+    "s": [
+     0.8,
+     0.86
     ],
-    "mix": 0.7
+    "x": [
+     0.028,
+     0.036
+    ],
+    "y": [
+     -0.125,
+     -0.173
+    ]
    },
+   "fondo_src": "src/nubes.mp4",
+   "fondo_in": 0.4,
+   "cam_fondo": {
+    "s": [
+     1.3,
+     1.08
+    ],
+    "y": 0
+   },
+   "fondo": "bn",
+   "borde": "#ffb21a",
+   "sujeto_f": 5,
    "caja": [
     [
      9,
-     0.47,
-     0.47,
-     0.53,
-     0.53
+     0.4,
+     0.4,
+     0.6,
+     0.6
     ],
     [
      11,
-     0.43,
-     0.25,
-     0.57,
-     0.62
+     0.36,
+     0.24,
+     0.64,
+     0.66
     ],
     [
      17,
-     0.37,
-     0.2,
-     0.63,
-     0.76
+     0.3,
+     0.16,
+     0.7,
+     0.8
     ],
     [
-     19,
-     0.12,
+     20,
      0.1,
-     0.92,
-     0.95
+     0.1,
+     0.9,
+     0.94
     ],
     [
-     21,
-     0.21,
-     0.52,
-     0.83,
-     0.92
-    ],
-    [
-     29,
+     23,
+     0.05,
      0.08,
-     0.55,
-     0.92,
-     0.92
+     0.95,
+     0.94
     ],
     [
-     41,
+     47,
+     0.05,
      0.08,
-     0.55,
-     0.92,
-     0.92
+     0.95,
+     0.94
     ]
    ],
    "textos": [
     {
-     "t": "siete",
+     "t": "otra",
      "f": 21,
-     "x": 0.05,
-     "y": 0.3,
-     "cap": 0.2,
-     "font": "Inter-SemiBold",
-     "color": "#f6f5f0"
+     "x": 0.022,
+     "y": 0.34,
+     "cap": 0.225,
+     "font": "Inter-SemiBold"
     },
     {
-     "t": "días",
-     "f": 29,
-     "x": 0.56,
-     "y": 0.2,
-     "cap": 0.2,
-     "font": "Inter-SemiBold",
-     "color": "#f6f5f0"
+     "t": "vez",
+     "f": 28,
+     "x": 0.712,
+     "y": 0.34,
+     "cap": 0.225,
+     "font": "Inter-SemiBold"
     }
    ],
    "accent": [
@@ -351,6 +468,12 @@
     "",
     "",
     "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
     "invert_pure"
    ],
    "gfx": [
@@ -358,994 +481,1040 @@
      "type": "kt_fila",
      "words": [
       {
-       "w": "en",
+       "w": "y",
        "f": 0
       },
       {
-       "w": "sus",
-       "f": 5
+       "w": "el Sol",
+       "f": 4
       },
       {
-       "w": "primeros",
-       "f": 9
+       "w": "sale",
+       "f": 10
       }
      ],
      "font": "Inter-Medium",
      "tracking": -0.055,
      "modo": "centro",
-     "size": 0.06,
-     "gap": 0.03
+     "y": 0.84,
+     "size": 0.07,
+     "gap": 0.03,
+     "sombra": 0.8
     }
    ]
   },
   {
-   "src": "src/manos_cheque.mp4",
+   "src": "src/nubes.mp4",
    "in": 0.0,
    "dur": 3,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.35,
+     1.4000000000000001
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/oficina.mp4",
-   "in": 1.37,
-   "dur": 2,
-   "look": {
-    "stops": [
-     [
-      0,
-      "#050606"
-     ],
-     [
-      0.6,
-      "#474943"
-     ],
-     [
-      1,
-      "#a3a195"
-     ]
-    ],
-    "mix": 1
-   },
-   "cam": {
-    "s": [
-     1.5,
-     1.56
-    ]
-   },
-   "clean": true,
-   "fx": {
-    "dof": {
-     "strength": 0.5
-    }
-   }
-  },
-  {
-   "src": "src/manos_cheque.mp4",
-   "in": 2.74,
+   "src": "src/costa.mp4",
+   "in": 0.5,
    "dur": 3,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
      1.5,
-     1.56
+     1.55
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/oficina.mp4",
-   "in": 4.11,
-   "dur": 2,
-   "look": {
-    "stops": [
-     [
-      0,
-      "#050606"
-     ],
-     [
-      0.6,
-      "#474943"
-     ],
-     [
-      1,
-      "#a3a195"
-     ]
-    ],
-    "mix": 1
-   },
-   "cam": {
-    "s": [
-     1.5,
-     1.56
-    ]
-   },
-   "clean": true,
-   "fx": {
-    "dof": {
-     "strength": 0.5
-    }
-   }
-  },
-  {
-   "src": "src/manos_cheque.mp4",
-   "in": 5.48,
+   "src": "src/desierto.mp4",
+   "in": 0.2,
    "dur": 3,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.35,
+     1.4000000000000001
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/oficina.mp4",
-   "in": 0.35000000000000053,
+   "src": "src/aurora.mp4",
+   "in": 1.2,
+   "dur": 2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.4,
+     1.45
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/noche.mp4",
+   "in": 0.5,
    "dur": 3,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.4,
+     1.45
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/manos_cheque.mp4",
-   "in": 1.7200000000000006,
-   "dur": 2,
-   "look": {
-    "stops": [
-     [
-      0,
-      "#050606"
-     ],
-     [
-      0.6,
-      "#474943"
-     ],
-     [
-      1,
-      "#a3a195"
-     ]
-    ],
-    "mix": 1
-   },
-   "cam": {
-    "s": [
-     1.5,
-     1.56
-    ]
-   },
-   "clean": true,
-   "fx": {
-    "dof": {
-     "strength": 0.5
-    }
-   }
-  },
-  {
-   "src": "src/oficina.mp4",
-   "in": 3.09,
+   "src": "src/sol.mp4",
+   "in": 0.4,
    "dur": 3,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.35,
+     1.4000000000000001
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/manos_cheque.mp4",
-   "in": 4.460000000000001,
+   "src": "src/azul.mp4",
+   "in": 0.1,
    "dur": 2,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.2,
+     1.25
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/oficina.mp4",
-   "in": 5.830000000000002,
-   "dur": 2,
-   "look": {
-    "stops": [
-     [
-      0,
-      "#050606"
-     ],
-     [
-      0.6,
-      "#474943"
-     ],
-     [
-      1,
-      "#a3a195"
-     ]
-    ],
-    "mix": 1
-   },
-   "cam": {
-    "s": [
-     1.5,
-     1.56
-    ]
-   },
-   "clean": true,
-   "fx": {
-    "dof": {
-     "strength": 0.5
-    }
-   }
-  },
-  {
-   "src": "src/manos_cheque.mp4",
-   "in": 0.7000000000000011,
+   "src": "src/caja.mp4",
+   "in": 0.6,
    "dur": 3,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.4,
+     1.45
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/oficina.mp4",
-   "in": 2.0700000000000003,
+   "src": "src/nubes.mp4",
+   "in": 0.7,
    "dur": 2,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.35,
+     1.4000000000000001
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/manos_cheque.mp4",
-   "in": 3.4400000000000013,
+   "src": "src/costa.mp4",
+   "in": 1.2,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.5,
+     1.55
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/desierto.mp4",
+   "in": 0.9,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.35,
+     1.4000000000000001
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/aurora.mp4",
+   "in": 1.9,
+   "dur": 2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#04060a"
+     ],
+     [
+      0.55,
+      "#26323f"
+     ],
+     [
+      1,
+      "#a9b4bc"
+     ]
+    ],
+    "mix": 0.62
+   },
+   "cam": {
+    "s": [
+     1.4,
+     1.45
+    ]
+   },
+   "clean": true,
+   "fx": {
+    "dof": {
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "src": "src/noche.mp4",
+   "in": 1.2,
    "dur": 5,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.4,
+     1.45
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/oficina.mp4",
-   "in": 4.810000000000002,
+   "src": "src/sol.mp4",
+   "in": 1.1,
    "dur": 3,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.35,
+     1.4000000000000001
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/manos_cheque.mp4",
-   "in": 6.18,
+   "src": "src/azul.mp4",
+   "in": 0.1,
    "dur": 3,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.2,
+     1.25
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/oficina.mp4",
-   "in": 1.0500000000000007,
+   "src": "src/caja.mp4",
+   "in": 1.3,
    "dur": 4,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.4,
+     1.45
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/manos_cheque.mp4",
-   "in": 2.4200000000000017,
+   "src": "src/nubes.mp4",
+   "in": 1.4,
    "dur": 3,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.35,
+     1.4000000000000001
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/oficina.mp4",
-   "in": 3.7900000000000027,
+   "src": "src/costa.mp4",
+   "in": 1.9,
    "dur": 2,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
      1.5,
-     1.56
+     1.55
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/manos_cheque.mp4",
-   "in": 5.160000000000004,
+   "src": "src/desierto.mp4",
+   "in": 1.6,
    "dur": 3,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.35,
+     1.4000000000000001
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/oficina.mp4",
-   "in": 0.030000000000001137,
+   "src": "src/aurora.mp4",
+   "in": 2.6,
    "dur": 2,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.4,
+     1.45
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/manos_cheque.mp4",
-   "in": 1.4000000000000021,
+   "src": "src/noche.mp4",
+   "in": 1.9,
    "dur": 3,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.4,
+     1.45
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
-   "src": "src/oficina.mp4",
-   "in": 2.770000000000003,
+   "src": "src/sol.mp4",
+   "in": 1.8,
    "dur": 1,
    "look": {
     "stops": [
      [
       0,
-      "#050606"
+      "#04060a"
      ],
      [
-      0.6,
-      "#474943"
+      0.55,
+      "#26323f"
      ],
      [
       1,
-      "#a3a195"
+      "#a9b4bc"
      ]
     ],
-    "mix": 1
+    "mix": 0.62
    },
    "cam": {
     "s": [
-     1.5,
-     1.56
+     1.35,
+     1.4000000000000001
     ]
    },
    "clean": true,
    "fx": {
     "dof": {
-     "strength": 0.5
+     "strength": 0.4
     }
    }
   },
   {
    "scene": "kt_negro",
-   "dur": 49,
+   "dur": 52,
    "clean": true,
    "gfx": [
     {
      "type": "kt_iconos",
-     "cols": 6,
-     "rows": 3,
-     "box": [
-      0.13,
-      0.08,
-      0.87,
-      0.9
+     "srcs": [
+      "src/am_01.jpg",
+      "src/am_02.jpg",
+      "src/am_03.jpg",
+      "src/am_04.jpg",
+      "src/am_05.jpg",
+      "src/am_06.jpg",
+      "src/am_07.jpg",
+      "src/am_08.jpg",
+      "src/am_09.jpg",
+      "src/am_10.jpg",
+      "src/am_11.jpg",
+      "src/am_12.jpg",
+      "src/am_13.jpg",
+      "src/am_14.jpg",
+      "src/am_15.jpg",
+      "src/am_16.jpg"
      ],
-     "paso": 1,
-     "dispersa": 26,
+     "cols": 4,
+     "rows": 4,
+     "box": [
+      0.17,
+      0.06,
+      0.83,
+      0.94
+     ],
+     "celda": 1.28,
+     "paso": 1.5,
+     "dispersa": 38,
      "abre": 0.5,
-     "deriva": 0.14,
-     "fuera": 34,
-     "fuera_paso": 1.4
+     "deriva": 0.1,
+     "fuera": 46,
+     "fuera_paso": 2.2
     },
     {
      "type": "kt_cifra",
-     "start": 20,
-     "dur": 22,
-     "cap": 0.15,
+     "start": 33,
+     "dur": 19,
+     "cap": 0.17,
+     "y": 0.5,
+     "ancho": 0.88,
      "parts": [
       {
-       "t": "por completo",
+       "t": "uno tras otro",
        "f": 0,
        "font": "Inter-SemiBold",
        "stretch": true
       }
      ]
-    },
-    {
-     "type": "kt_grafica",
-     "start": 30,
-     "frames": 17,
-     "pts": [
-      [
-       0,
-       0.84
-      ],
-      [
-       0.05,
-       0.72
-      ],
-      [
-       0.1,
-       0.7
-      ],
-      [
-       0.15,
-       0.47
-      ],
-      [
-       0.2,
-       0.5
-      ],
-      [
-       0.24,
-       0.3
-      ],
-      [
-       0.29,
-       0.24
-      ],
-      [
-       0.33,
-       0.1
-      ],
-      [
-       0.37,
-       0.32
-      ],
-      [
-       0.41,
-       0.2
-      ],
-      [
-       0.45,
-       0.28
-      ],
-      [
-       0.49,
-       0.26
-      ],
-      [
-       0.53,
-       0.62
-      ],
-      [
-       0.57,
-       1.0
-      ]
-     ],
-     "caida": 12
     }
    ],
    "post": [
     {
      "type": "kt_glitch",
-     "start": 22,
-     "dur": 27,
-     "fuerza": 1.0
+     "start": 36,
+     "dur": 16,
+     "fuerza": 0.8
     }
    ]
   },
   {
-   "src": "src/cohete.mp4",
-   "in": 2.0,
-   "dur": 11,
+   "src": "src/sol.mp4",
+   "in": 0.2,
+   "dur": 36,
    "clean": true,
-   "cam": {
-    "s": [
-     1.25,
-     1.3
-    ],
-    "x": [
-     0.2,
-     0.2
-    ]
-   },
    "look": {
     "stops": [
      [
       0,
-      "#020203"
+      "#030406"
      ],
      [
-      0.62,
-      "#3b2a21"
+      0.6,
+      "#3a4450"
      ],
      [
       1,
-      "#ffd39a"
+      "#c9ccca"
      ]
     ],
-    "mix": 0.85
+    "mix": 0.45,
+    "gamma": 1.25
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.22
+    ],
+    "x": [
+     -0.02,
+     0.02
+    ]
    },
    "gfx": [
     {
      "type": "kt_grafica",
-     "frames": 1,
+     "frames": 28,
      "pts": [
       [
        0,
-       0.84
-      ],
-      [
-       0.05,
-       0.72
-      ],
-      [
-       0.1,
-       0.7
-      ],
-      [
-       0.15,
-       0.47
-      ],
-      [
-       0.2,
-       0.5
-      ],
-      [
-       0.24,
-       0.3
-      ],
-      [
-       0.29,
-       0.24
-      ],
-      [
-       0.33,
-       0.1
-      ],
-      [
-       0.37,
-       0.32
-      ],
-      [
-       0.41,
-       0.2
-      ],
-      [
-       0.45,
-       0.28
-      ],
-      [
-       0.49,
-       0.26
-      ],
-      [
-       0.53,
        0.62
       ],
       [
-       0.57,
-       1.0
+       0.04,
+       0.5
+      ],
+      [
+       0.08,
+       0.36
+      ],
+      [
+       0.12,
+       0.26
+      ],
+      [
+       0.16,
+       0.22
+      ],
+      [
+       0.2,
+       0.26
+      ],
+      [
+       0.24,
+       0.36
+      ],
+      [
+       0.28,
+       0.5
+      ],
+      [
+       0.32,
+       0.62
+      ],
+      [
+       0.36,
+       0.74
+      ],
+      [
+       0.4,
+       0.82
+      ],
+      [
+       0.44,
+       0.85
+      ],
+      [
+       0.48,
+       0.82
+      ],
+      [
+       0.52,
+       0.74
+      ],
+      [
+       0.56,
+       0.62
+      ],
+      [
+       0.6,
+       0.5
+      ],
+      [
+       0.64,
+       0.36
+      ],
+      [
+       0.68,
+       0.26
+      ],
+      [
+       0.72,
+       0.22
+      ],
+      [
+       0.76,
+       0.26
+      ],
+      [
+       0.8,
+       0.36
+      ],
+      [
+       0.84,
+       0.5
+      ],
+      [
+       0.88,
+       0.62
+      ],
+      [
+       0.92,
+       0.74
+      ],
+      [
+       0.96,
+       0.82
+      ],
+      [
+       1.0,
+       0.85
       ]
      ],
-     "caida": 12
+     "tramos": [
+      [
+       0,
+       "#ffb21a"
+      ],
+      [
+       8,
+       "#3f8cff"
+      ],
+      [
+       14,
+       "#ffb21a"
+      ],
+      [
+       22,
+       "#3f8cff"
+      ]
+     ],
+     "grosor": 0.008
     },
     {
      "type": "kt_fila",
      "words": [
       {
-       "w": "contrarreloj",
-       "f": 0,
-       "color": "#8fc1e6"
+       "w": "día",
+       "f": 3,
+       "color": "#ffb21a",
+       "font": "Inter-SemiBold"
+      },
+      {
+       "w": "noche",
+       "f": 11,
+       "color": "#8fbcff",
+       "font": "Inter-SemiBold"
+      },
+      {
+       "w": "día",
+       "f": 18,
+       "color": "#ffb21a",
+       "font": "Inter-SemiBold"
+      },
+      {
+       "w": "noche",
+       "f": 26,
+       "color": "#8fbcff",
+       "font": "Inter-SemiBold"
       }
      ],
      "font": "Inter-Medium",
      "tracking": -0.055,
-     "modo": "centro",
-     "x": 0.74,
-     "size": 0.085
+     "modo": "cuartos",
+     "y": 0.5,
+     "size": 0.075,
+     "sombra": 0.8
     }
    ],
    "post": [
@@ -1359,65 +1528,78 @@
   },
   {
    "scene": "kt_negro",
-   "dur": 80,
+   "dur": 64,
    "clean": true,
    "gfx": [
     {
      "type": "kt_codigo",
-     "dur": 28,
+     "dur": 26,
      "cursor": [
-      24,
-      28
+      22,
+      26
      ],
      "words": [
       {
-       "w": "todo",
+       "w": "¿y qué",
        "f": 0
       },
       {
-       "w": "por culpa",
-       "f": 8
+       "w": "hora",
+       "f": 6
       },
       {
-       "w": "de",
-       "f": 12
+       "w": "es",
+       "f": 10
       },
       {
-       "w": "[un]",
-       "f": 18,
-       "color": "#35d07f"
+       "w": "[allá]?",
+       "f": 15,
+       "color": "#ffb21a"
       }
      ]
     },
     {
      "type": "kt_estela",
-     "start": 30,
-     "size": 0.21,
-     "y": 0.5,
+     "start": 28,
+     "dur": 36,
+     "figura": "sol",
+     "size": 0.23,
+     "y": 0.42,
      "xk": [
       [
        0,
-       0.27
+       0.14
       ],
       [
        9,
-       0.27
+       0.14
       ],
       [
        10,
-       0.4
+       0.26
       ]
      ],
      "estela_f": 10,
-     "dx": 0.027
+     "dx": 0.03,
+     "colores": [
+      "#f6f5f0",
+      "#ffd98a",
+      "#ffb21a",
+      "#ff7a1a",
+      "#d8431f",
+      "#7a2a6a",
+      "#26368f"
+     ]
     },
     {
      "type": "kt_estela",
-     "start": 58,
-     "size": 0.21,
-     "y": 0.5,
+     "start": 40,
+     "dur": 24,
+     "figura": "sol",
+     "size": 0.23,
+     "y": 0.42,
      "modo": "solido",
-     "borde": "#ffc21a",
+     "borde": "#3f8cff",
      "xk": [
       [
        0,
@@ -1425,62 +1607,68 @@
       ],
       [
        4,
-       0.8
+       0.84
       ],
       [
        12,
-       0.68
+       0.74
       ],
       [
        20,
-       0.64
+       0.7
       ]
      ],
-     "estela_f": 12,
+     "estela_f": 10,
      "dx": 0.022,
      "colores": [
-      "#f6f5f0",
-      "#ffc21a",
-      "#ff8a1a",
-      "#e8301a"
+      "#dfeaff",
+      "#8fbcff",
+      "#3f8cff",
+      "#1e4fa8"
      ]
+    },
+    {
+     "type": "kt_descifra",
+     "start": 38,
+     "dur": 26,
+     "t": "HORA UNIVERSAL|PARA TODOS",
+     "y": 0.7,
+     "size": 0.046,
+     "frames": 16,
+     "cursor": "#ffb21a"
     }
    ],
    "post": [
     {
      "type": "kt_glitch",
-     "start": 30,
-     "dur": 50,
-     "fuerza": 0.7,
+     "start": 28,
+     "dur": 36,
+     "fuerza": 0.6,
      "inv": [
-      9,
       10,
-      13,
-      14,
-      46,
-      47,
-      48,
-      49
+      11,
+      34,
+      35
      ],
      "barras": 2,
-     "bloques": 5
+     "bloques": 4
     }
    ]
   },
   {
-   "src": "src/consola.mp4",
-   "in": 0.5,
-   "dur": 20,
+   "src": "src/noche.mp4",
+   "in": 0.3,
+   "dur": 24,
    "look": "none",
    "clean": true,
    "cam": {
     "s": [
-     1.0,
-     1.3
+     1.02,
+     1.16
     ],
     "x": [
-     -0.04,
-     0.05
+     -0.03,
+     0.03
     ]
    },
    "gfx": [
@@ -1488,82 +1676,97 @@
      "type": "kt_fila",
      "words": [
       {
-       "w": "El",
+       "w": "Siempre",
        "f": 0
       },
       {
-       "w": "día",
+       "w": "hay",
        "f": 6
       },
       {
-       "w": "uno",
-       "f": 14
+       "w": "alguien",
+       "f": 12
       }
      ],
      "font": "Inter-Medium",
      "tracking": -0.055,
      "modo": "cuartos",
-     "size": 0.066
+     "y": 0.5,
+     "size": 0.07,
+     "sombra": 0.9
     }
    ]
   },
   {
    "scene": "kt_detras",
-   "dur": 30,
+   "dur": 38,
    "clean": true,
-   "src": "src/conferencista.mp4",
-   "matte": "src/conferencista_matte.mp4",
-   "in": 4.0,
+   "src": "src/estacion_foto.jpg",
+   "matte": "src/estacion_m.png",
    "cam": {
     "s": [
      1.0,
-     1.12
-    ],
-    "x": [
-     0.02,
-     -0.02
+     1.05
     ]
    },
-   "fondo": "trama",
-   "borde": "#ffe21a",
-   "sujeto_look": {
-    "stops": [
-     [
-      0,
-      "#120b07"
-     ],
-     [
-      0.5,
-      "#a8643a"
-     ],
-     [
-      1,
-      "#ffe6c4"
-     ]
+   "cam_sujeto": {
+    "s": [
+     0.8,
+     0.87
     ],
-    "mix": 0.7
+    "x": [
+     0.03,
+     0.02
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "rz": [
+     0,
+     2.4
+    ]
    },
+   "fondo_src": "src/aurora.mp4",
+   "fondo_in": 1.6,
+   "cam_fondo": {
+    "s": [
+     1.35,
+     1.15
+    ],
+    "y": 0.05
+   },
+   "fondo": "color",
+   "borde": "#ffb21a",
    "textos": [
     {
-     "t": "Marzo",
+     "t": "desde",
      "f": 0,
-     "x": 0.0,
-     "y": 0.16,
-     "cap": 0.21,
+     "x": 0.045,
+     "y": 0.17,
+     "cap": 0.13,
      "font": "Inter-SemiBold",
      "mosaico": false
     },
     {
-     "t": "12",
-     "f": 14,
-     "x": 0.78,
-     "y": 0.16,
-     "cap": 0.21,
+     "t": "2000",
+     "f": 10,
+     "x": 0.045,
+     "y": 0.55,
+     "cap": 0.5,
      "font": "Inter-SemiBold",
      "color": "#f6f5f0"
     }
    ],
    "accent": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
     "",
     "",
     "",
@@ -1598,7 +1801,7 @@
   },
   {
    "scene": "kt_negro",
-   "dur": 20,
+   "dur": 28,
    "clean": true,
    "color": "#efede8",
    "vineta": 0.25,
@@ -1619,29 +1822,39 @@
     "",
     "",
     "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
     "invert_pure",
-    "invert_pure"
+    "invert_pure",
+    ""
    ],
    "gfx": [
     {
      "type": "kt_logo",
-     "t": "A1",
-     "sub": "L A B  D E  E J E M P L O",
-     "frames": 20,
-     "cap": 0.075,
-     "crece": 0.5,
+     "t": "ISS",
+     "sub": "E S T A C I Ó N  E S P A C I A L",
+     "frames": 28,
+     "cap": 0.2,
+     "crece": 0.35,
      "datos": [
       {
-       "k": "Modelos",
-       "v": "12",
+       "k": "Países",
+       "v": "15",
        "lado": -1,
-       "f": 8
+       "f": 7
       },
       {
-       "k": "Usuarios",
-       "v": "53 M",
+       "k": "De punta a punta",
+       "v": "109 m",
        "lado": 1,
-       "f": 11
+       "f": 10
       }
      ]
     }
@@ -1653,63 +1866,65 @@
    "clean": true,
    "paneles": [
     {
-     "src": "src/oficina.mp4",
-     "in": 0.5,
+     "src": "src/desierto.mp4",
+     "in": 0.1,
+     "f": -40,
      "cam": {
       "s": [
-       1.05,
-       1.2
-      ],
-      "x": [
-       -0.02,
-       0.03
+       1.02,
+       1.12
       ]
      },
      "look": {
       "stops": [
        [
         0,
-        "#0a0605"
+        "#030303"
        ],
        [
-        0.5,
-        "#9a5a34"
+        0.6,
+        "#57402c"
        ],
        [
         1,
-        "#ffd9b0"
+        "#d9c3a8"
        ]
       ],
-      "mix": 0.55
+      "mix": 0.2,
+      "gamma": 1.3
      },
-     "etq_izq": "Versión laptop",
+     "etq_izq": "De día",
+     "etq_der": "400 km de altura",
      "ins": [
       [
-       58,
-       2.5
+       62,
+       0.3
       ],
       [
-       69,
-       4.0
+       74,
+       1.2
       ],
       [
-       80,
-       5.5
+       86,
+       2.0
       ],
       [
-       91,
-       6.2
+       92,
+       0.8
       ],
       [
-       97,
-       6.8
+       98,
+       2.8
       ],
       [
-       102,
-       7.4
+       104,
+       1.6
+      ],
+      [
+       110,
+       3.2
       ]
-     ],
-     "f": -40
+     ]
     }
    ],
    "gfx": [
@@ -1717,21 +1932,21 @@
      "type": "kt_fila",
      "words": [
       {
-       "w": "era",
+       "w": "abajo",
        "f": 0,
        "dim": 0.6
       },
       {
-       "w": "una",
-       "f": 2
+       "w": "todo",
+       "f": 3
       },
       {
-       "w": "presentación",
+       "w": "parece",
        "f": 8
       },
       {
-       "w": "rota",
-       "f": 16,
+       "w": "quieto",
+       "f": 14,
        "dim": 0.75
       }
      ],
@@ -1740,23 +1955,23 @@
      "modo": "justificado",
      "y": 0.915,
      "size": 0.06,
-     "dur": 32
+     "dur": 30
     },
     {
      "type": "kt_fila",
      "words": [
       {
-       "w": "arrastrándose",
+       "w": "arriba",
        "f": 0,
        "dim": 0.6
       },
       {
-       "w": "a",
-       "f": 10
+       "w": "van",
+       "f": 5
       },
       {
-       "w": "solo",
-       "f": 12,
+       "w": "a",
+       "f": 9,
        "dim": 0.75
       }
      ],
@@ -1765,56 +1980,57 @@
      "modo": "justificado",
      "y": 0.915,
      "size": 0.06,
-     "start": 32
+     "start": 30
     },
     {
      "type": "kt_cifra",
-     "start": 50,
+     "start": 42,
      "cap": 0.41,
-     "y": 0.5,
-     "x": 0.537,
-     "ancho": 0.86,
+     "y": 0.45,
+     "x": 0.5,
+     "ancho": 0.84,
      "gap": 0.03,
      "color": "#f6f5f0",
      "parts": [
       {
-       "t": "2",
+       "t": "8",
        "f": 0,
-       "font": "Inter-SemiBold"
+       "font": "Inter-SemiBold",
+       "color": "#ffb21a"
       },
       {
-       "t": "TPS",
-       "f": 8,
+       "t": "km/s",
+       "f": 7,
        "font": "Inter-SemiBold"
       }
      ]
     },
     {
      "type": "kt_bajo",
-     "start": 50,
-     "y": 0.707,
+     "start": 42,
+     "y": 0.73,
      "size": 0.058,
      "font": "Inter-Medium",
      "words": [
       {
-       "w": "dos",
-       "x": 0.108,
-       "f": 0
+       "w": "ocho",
+       "x": 0.13,
+       "f": 3
       },
       {
-       "w": "tokens",
-       "x": 0.34,
-       "f": 6
+       "w": "kilómetros",
+       "x": 0.36,
+       "f": 9
       },
       {
        "w": "por",
-       "x": 0.52,
-       "f": 14
+       "x": 0.62,
+       "f": 15
       },
       {
        "w": "segundo",
-       "x": 0.715,
-       "f": 18
+       "x": 0.75,
+       "f": 19
       }
      ]
     }
@@ -1822,61 +2038,50 @@
   },
   {
    "scene": "kt_paneles",
-   "dur": 36,
+   "dur": 44,
    "clean": true,
    "paneles": [
     {
-     "src": "src/oficina.mp4",
-     "in": 0.5,
+     "src": "src/desierto.mp4",
+     "in": 1.6,
+     "f": -200,
+     "etq_izq": "De día",
+     "bn": 0.8,
+     "cam": {
+      "s": [
+       1.1,
+       1.16
+      ]
+     }
+    },
+    {
+     "src": "src/costa.mp4",
+     "in": 1.5,
+     "f": -100,
+     "etq_izq": "De noche",
+     "cam": {
+      "s": [
+       1.15,
+       1.22
+      ]
+     }
+    },
+    {
+     "src": "src/amanece.mp4",
+     "in": 2.6,
+     "f": 0,
+     "etq_izq": {
+      "t": "Amanece",
+      "f": 5,
+      "teclea": true
+     },
      "cam": {
       "s": [
        1.05,
-       1.2
+       1.1
       ],
-      "x": [
-       -0.02,
-       0.03
-      ]
-     },
-     "look": {
-      "stops": [
-       [
-        0,
-        "#0a0605"
-       ],
-       [
-        0.5,
-        "#9a5a34"
-       ],
-       [
-        1,
-        "#ffd9b0"
-       ]
-      ],
-      "mix": 0.55
-     },
-     "etq_izq": "Versión laptop",
-     "ins": [],
-     "f": -200,
-     "bn": 0.6,
-     "etq_der": "2 TPS"
-    },
-    {
-     "src": "src/manos_cheque.mp4",
-     "in": 2.0,
-     "f": -100,
-     "etq_izq": "Versión nube",
-     "etq_der": {
-      "t": "40 TPS",
-      "f": 112,
-      "teclea": true
-     },
-     "bn": 0.9
-    },
-    {
-     "src": "src/consola.mp4",
-     "in": 3.0,
-     "f": 0
+      "y": 0.04
+     }
     }
    ],
    "gfx": [
@@ -1884,17 +2089,17 @@
      "type": "kt_fila",
      "words": [
       {
-       "w": "ya",
+       "w": "todo",
        "f": 0,
        "dim": 0.6
       },
       {
-       "w": "superaba",
-       "f": 12
+       "w": "en la misma",
+       "f": 8
       },
       {
-       "w": "a todos",
-       "f": 32
+       "w": "vuelta",
+       "f": 20
       }
      ],
      "font": "Inter-Medium",
@@ -1908,12 +2113,12 @@
      "start": 24,
      "cap": 0.2,
      "x": 0.816,
-     "y": 0.47,
+     "y": 0.57,
      "ancho": 0.25,
      "color": "#f6f5f0",
      "parts": [
       {
-       "t": "30",
+       "t": "90",
        "f": 0,
        "font": "Inter-SemiBold"
       }
@@ -1922,24 +2127,14 @@
     {
      "type": "kt_bajo",
      "start": 26,
-     "y": 0.625,
-     "size": 0.03,
+     "y": 0.725,
+     "size": 0.036,
      "font": "Inter-Medium",
      "words": [
       {
-       "w": "tokens",
-       "x": 0.73,
+       "w": "minutos",
+       "x": 0.775,
        "f": 0
-      },
-      {
-       "w": "por",
-       "x": 0.8,
-       "f": 4
-      },
-      {
-       "w": "segundo",
-       "x": 0.84,
-       "f": 6
       }
      ]
     }
@@ -1947,82 +2142,82 @@
   },
   {
    "scene": "kt_circular",
-   "dur": 22,
+   "dur": 26,
    "clean": true,
-   "vel": 1.3,
+   "vel": 1.5,
    "rx": 24,
    "ry": -22,
    "escala": [
     [
      0,
-     2.1
+     1.7
     ],
     [
-     21,
-     1.45,
+     25,
+     1.12,
      "linear"
     ]
    ],
    "y": 0.47,
    "font": "Inter-Medium",
-   "icono_color": "#d05ad6",
+   "icono_color": "#ffb21a",
+   "fondo": "#0c1220",
    "anillos": [
     {
-     "t": "esperar",
+     "t": "amanece",
      "r": 0.44,
-     "size": 0.27,
-     "ang": 66,
+     "size": 0.25,
+     "ang": 60,
      "font": "Inter-SemiBold",
-     "color": "#f6f5f0"
+     "color": "#ffb21a"
     },
     {
-     "t": "a",
-     "r": 0.4,
+     "t": "anochece",
+     "r": 0.44,
      "size": 0.2,
-     "ang": 335
+     "ang": 235,
+     "font": "Inter-SemiBold"
     },
     {
-     "t": "usuarios",
-     "r": 0.36,
-     "size": 0.12,
-     "ang": 255
+     "t": "otra",
+     "r": 0.27,
+     "size": 0.11,
+     "ang": 330
     },
     {
-     "t": "PC",
-     "r": 0.2,
-     "size": 0.09,
-     "ang": 185
+     "t": "vez",
+     "r": 0.27,
+     "size": 0.11,
+     "ang": 20
     },
     {
-     "t": "querían",
-     "r": 0.13,
-     "size": 0.05,
-     "ang": 70
+     "t": "y otra",
+     "r": 0.16,
+     "size": 0.07,
+     "ang": 170
     }
    ]
   },
   {
    "scene": "kt_titular",
-   "dur": 41,
+   "dur": 43,
    "clean": true,
-   "src": "src/tierra.mp4",
-   "in": 4.0,
+   "src": "src/am_03.jpg",
    "font": "Archivo-62-800",
-   "kicker": "N O T I C I A S",
-   "pie": "E J E M P L O   |   V Í A :  A R C H I V O",
+   "acento": 1,
+   "kicker": "B I T Á C O R A  D E  Ó R B I T A",
+   "pie": "D A T O :  N A S A",
+   "fondo": "#0c1220",
    "lineas": [
-    "MODELO ABIERTO",
+    "HOY EL SOL SALE",
     [
      {
-      "t": "LLEGA "
-     },
-     {
-      "t": "A LAPTOPS",
+      "t": "DIECISÉIS",
       "caja": "#0b0b0d",
       "color": "#f6f5f0"
      },
      {
-      "t": " EN 2027"
+      "t": " VECES"
      }
     ]
    ],
@@ -2047,7 +2242,7 @@
      "out_expo"
     ],
     [
-     10,
+     12,
      0.62,
      0,
      0,
@@ -2057,7 +2252,7 @@
      "linear"
     ],
     [
-     19,
+     21,
      2.0,
      0.1,
      0.5,
@@ -2067,7 +2262,7 @@
      "in"
     ],
     [
-     31,
+     33,
      2.2,
      -0.05,
      0.5,
@@ -2077,7 +2272,7 @@
      "linear"
     ],
     [
-     40,
+     42,
      2.5,
      -0.2,
      0.45,
@@ -2089,76 +2284,82 @@
    ]
   },
   {
-   "src": "src/cohete.mp4",
-   "in": 0.5,
-   "dur": 18,
+   "src": "src/saludo.mp4",
+   "in": 0.2,
+   "dur": 34,
    "clean": true,
+   "look": "none",
    "cam": {
     "s": [
      1.0,
-     1.22
+     1.1
     ],
-    "y": [
-     0.03,
-     -0.03
-    ]
-   },
-   "look": {
-    "stops": [
-     [
-      0,
-      "#05070c"
-     ],
-     [
-      0.6,
-      "#4a5a78"
-     ],
-     [
-      1,
-      "#e8d6c8"
-     ]
-    ],
-    "mix": 0.55,
-    "gamma": 1.25
+    "x": 0
    },
    "gfx": [
     {
      "type": "kt_fila",
      "words": [
       {
-       "w": "podían",
-       "f": 0
+       "w": "¿Y tú,",
+       "f": 0,
+       "caja": "#07080b"
       },
       {
-       "w": "cobrar",
-       "f": 2
+       "w": "cuántos",
+       "f": 6,
+       "caja": "#07080b"
       },
       {
-       "w": "dos",
-       "f": 6
+       "w": "viste",
+       "f": 12,
+       "caja": "#07080b"
       },
       {
-       "w": "veces.",
-       "f": 8
+       "w": "hoy?",
+       "f": 17,
+       "caja": "#07080b"
       }
      ],
      "font": "Inter-Medium",
      "tracking": -0.055,
      "modo": "cuartos",
-     "size": 0.05,
-     "sombra": 0.6
+     "y": 0.8,
+     "size": 0.07,
+     "gap": 0.02
     }
    ]
   },
   {
    "scene": "kt_texto_video",
-   "dur": 16,
+   "dur": 24,
    "clean": true,
-   "src": "src/cohete.mp4",
-   "in": 1.3,
-   "t": "PERO NO",
+   "src": "src/amanece.mp4",
+   "in": 2.2,
+   "speed": 1.8,
+   "t": "NINGUNO",
    "font": "Archivo-62-900",
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "y": 0.02
+   },
+   "ancho": 0.92,
+   "alto": 0.62,
+   "pixel": 10,
+   "estira_v": 1.6,
    "accent": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
     "",
     "",
     "",
@@ -2175,36 +2376,65 @@
     "",
     "invert_pure"
    ]
+  },
+  {
+   "scene": "kt_negro",
+   "dur": 40,
+   "clean": true,
+   "gfx": [
+    {
+     "type": "kt_fila",
+     "words": [
+      {
+       "w": "mañana",
+       "f": 0
+      },
+      {
+       "w": "sale",
+       "f": 6
+      },
+      {
+       "w": "otro.",
+       "f": 12,
+       "color": "#ffb21a"
+      }
+     ],
+     "font": "Inter-Medium",
+     "tracking": -0.055,
+     "modo": "cuartos",
+     "y": 0.5,
+     "size": 0.075,
+     "gap": 0.022,
+     "halo": 0.8
+    }
+   ]
   }
  ],
  "gfx": [
   {
    "type": "kt_cifra",
-   "start": 82,
-   "dur": 59,
-   "cap": 0.3,
+   "start": 137,
+   "dur": 61,
+   "cap": 0.34,
    "y": 0.5,
-   "ancho": 0.935,
+   "ancho": 0.86,
    "color": "#f6f5f0",
    "parts": [
     {
-     "t": "4",
-     "f": 6,
-     "font": "Archivo-125-800"
+     "t": "1",
+     "f": 4,
+     "font": "Archivo-125-800",
+     "color": "#ffb21a"
     },
     {
-     "t": ".",
-     "f": 16,
-     "font": "Archivo-125-800"
+     "t": "6",
+     "f": 10,
+     "font": "Archivo-125-800",
+     "color": "#ffb21a"
     },
     {
-     "t": "7",
-     "f": 22,
-     "font": "Archivo-125-800"
-    },
-    {
-     "t": " millones",
-     "f": 30,
+     "t": " vueltas",
+     "f": 20,
      "font": "Inter-SemiBold",
      "stretch": true
     }
@@ -2216,14 +2446,14 @@
     "color": "#f6f5f0"
    },
    "abajo": {
-    "t": "de consultas.",
-    "f": 43,
+    "t": "en 24 horas.",
+    "f": 36,
     "font": "Inter-Medium",
     "color": "#f6f5f0"
    },
    "zoom": [
     50,
-    1.14,
+    1.12,
     9
    ]
   }

@@ -1,0 +1,33 @@
+{
+ "archivos": [
+  {
+   "a": "src/persona.webp",
+   "script": "hacer_estudio.py",
+   "ayuda": "necesita mediapipe e internet; las capas ya vienen en src/"
+  },
+  {
+   "a": "src/micro.webp",
+   "script": "hacer_estudio.py",
+   "ayuda": "necesita mediapipe e internet; las capas ya vienen en src/"
+  },
+  {
+   "a": "src/izquierda.webp",
+   "script": "hacer_estudio.py",
+   "ayuda": "necesita mediapipe e internet; las capas ya vienen en src/"
+  },
+  {
+   "a": "src/derecha.webp",
+   "script": "hacer_estudio.py",
+   "ayuda": "necesita mediapipe e internet; las capas ya vienen en src/"
+  },
+  {
+   "a": "src/mesa.webp",
+   "script": "hacer_estudio.py",
+   "ayuda": "necesita mediapipe e internet; las capas ya vienen en src/"
+  },
+  {
+   "a": "src/manos.jpg",
+   "url": "https://images.unsplash.com/photo-1581547848545-a75a2634ba23?w=1400&q=88&fm=jpg"
+  }
+ ]
+}
