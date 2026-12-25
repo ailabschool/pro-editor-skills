@@ -3,63 +3,130 @@
  "h": 1080,
  "fps": 24,
  "finish": {
-  "vignette": 0.18,
-  "grain": 0.018,
-  "bloom": 0,
+  "vignette": 0.22,
+  "grain": 0.022,
+  "bloom": 0.1,
   "soft": 0,
   "ca": 0,
   "cap": 1.0,
   "scanlines": 0,
-  "saturation": 0.74,
-  "contrast": 1.06,
-  "pivot": 110
+  "saturation": 1.0,
+  "contrast": 1.0
  },
  "shots": [
   {
-   "scene": "cc_negativo_numero",
-   "dur": 31,
-   "img": "src/pintura_cielo_tiepolo.jpg",
-   "crop": [
-    0.05,
-    0.08,
-    0.95,
-    0.92
-   ],
-   "numero": "1956",
-   "at": 6,
-   "size": 0.56,
-   "y": 0.53,
-   "tracking": -0.07,
-   "kind": "black",
-   "planeta": "src/tierra_nasa_as08.jpg",
-   "planeta_crop": [
-    0.5,
-    0.22,
-    0.78,
-    0.52
-   ],
-   "planeta_x": 0.66,
-   "planeta_h": 0.5,
+   "src": "src/ella_cerca.mp4",
+   "in": 1.18,
+   "dur": 20,
    "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.568,
+     "temp": 0.02,
+     "sat": 0.96,
+     "contraste": 1.04,
+     "pivote": 0.34,
+     "negro": 0.018,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "hombro": 0.62
+    }
+   ],
+   "cam": {
+    "s": [
+     1.1,
+     1.1165
+    ],
+    "x": [
+     -0.05,
+     -0.0583
+    ],
+    "y": [
+     0.05,
+     0.0583
+    ]
+   },
    "gfx": [
     {
      "type": "cc_texto",
      "start": 0,
      "items": [
       {
-       "t": "El año es",
+       "t": "Tus",
+       "at": 0,
+       "x": 0.19,
+       "y": 0.43,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      },
+      {
+       "t": "manos",
+       "at": 0,
+       "x": 0.83,
+       "y": 0.43,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/masa.mp4",
+   "in": 0.4,
+   "dur": 10,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.366,
+     "temp": 0.14,
+     "sat": 0.92,
+     "contraste": 1.25,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "cae": [
+      0.45,
+      0.55,
+      0.55,
+      0.75
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0075
+    ],
+    "x": [
+     -0.0,
+     0.0038
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "saben",
        "at": 0,
        "x": 0.5,
-       "y": 0.235,
-       "size": 0.082,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "y",
-       "at": 26,
-       "x": 0.5,
-       "y": 0.8,
+       "y": 0.735,
        "size": 0.084,
        "color": "#ffffff",
        "kind": "black"
@@ -70,217 +137,112 @@
    ]
   },
   {
-   "scene": "cc_papel",
-   "dur": 15,
+   "src": "src/guitarra.mp4",
+   "in": 0.9,
+   "dur": 11,
    "look": "none",
-   "capas": [
+   "post": [
     {
-     "img": "src/grabado_retrato_pirckheimer.jpg",
-     "crop": [
-      0.08,
-      0.03,
-      0.58,
-      0.68
-     ],
-     "box": [
-      0.455,
-      0.5,
-      0.37,
-      null
-     ],
-     "sombra": 0
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.456,
+     "temp": 0.06,
+     "sat": 0.92,
+     "contraste": 1.14,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
     }
    ],
+   "cam": {
+    "s": [
+     1.05,
+     1.0587
+    ],
+    "x": [
+     -0.025,
+     -0.0293
+    ],
+    "y": [
+     -0.0025,
+     -0.0029
+    ]
+   },
    "gfx": [
     {
      "type": "cc_texto",
      "start": 0,
      "items": [
       {
-       "t": "este señor",
+       "t": "algo",
        "at": 0,
-       "x": 0.35,
-       "y": 0.69,
+       "x": 0.36,
+       "y": 0.3,
        "size": 0.084,
        "color": "#ffffff",
        "kind": "black"
       }
      ],
      "adapta": true
-    },
-    {
-     "type": "cc_flecha",
-     "start": 7,
-     "x": 0.2525,
-     "y": 0.53,
-     "size": 0.0638,
-     "adapta": true
     }
    ]
   },
   {
-   "scene": "cc_papel",
-   "dur": 30,
+   "src": "src/ella_media.mp4",
+   "in": 0.5,
+   "dur": 10,
    "look": "none",
-   "capas": [
+   "post": [
     {
-     "img": "src/grabado_retrato_pirckheimer.jpg",
-     "crop": [
-      0.06,
-      0.07,
-      0.6,
-      0.52
-     ],
-     "box": [
-      0.3425,
-      0.53,
-      0.62,
-      null
-     ],
-     "sombra": 0,
-     "mezcla": "multiplicar"
-    }
-   ],
-   "gfx": [
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "bautiza",
-       "at": 0,
-       "x": 0.575,
-       "y": 0.37,
-       "size": 0.084,
-       "color": "#141414",
-       "kind": "black",
-       "shadow": 0,
-       "anchor": "l"
-      },
-      {
-       "t": "la",
-       "at": 8,
-       "x": 0.5675,
-       "y": 0.465,
-       "size": 0.084,
-       "color": "#141414",
-       "kind": "black",
-       "shadow": 0,
-       "anchor": "l"
-      },
-      {
-       "t": "inteligencia",
-       "at": 12,
-       "x": 0.575,
-       "y": 0.56,
-       "size": 0.084,
-       "color": "#dc2d21",
-       "kind": "black",
-       "shadow": 0,
-       "anchor": "l"
-      },
-      {
-       "t": "artificial.",
-       "at": 22,
-       "x": 0.59,
-       "y": 0.655,
-       "size": 0.084,
-       "color": "#141414",
-       "kind": "black",
-       "shadow": 0,
-       "anchor": "l"
-      }
-     ],
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "scene": "cc_papel",
-   "dur": 29,
-   "look": "none",
-   "papel": "#e4e2e3",
-   "capas": [
-    {
-     "img": "src/grabado_imprenta_nova_reperta.jpg",
-     "box": [
-      0.65,
-      0.62,
-      2.3,
-      null
-     ],
-     "sombra": 0,
-     "mezcla": "multiplicar",
-     "pasos": [
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.568,
+     "temp": 0.02,
+     "sat": 0.96,
+     "contraste": 1.04,
+     "pivote": 0.34,
+     "negro": 0.018,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "hombro": 0.62,
+     "ventanas": [
       [
-       4,
-       [
-        0.44,
-        0.4,
-        1.7,
-        null
-       ]
-      ],
-      [
-       8,
-       [
-        0.5,
-        0.5,
-        1.04,
-        null
-       ]
+       0.5,
+       1.0,
+       0.16,
+       0.22,
+       0.55
       ]
      ]
     }
    ],
-   "gfx": [
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "Una idea",
-       "at": 10,
-       "x": 0.71,
-       "y": 0.22,
-       "size": 0.084,
-       "color": "#141414",
-       "kind": "black",
-       "shadow": 0
-      }
-     ],
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "src": "src/grabado_taller_nova_reperta.jpg",
-   "dur": 12,
    "cam": {
     "s": [
-     1.55,
-     1.6
+     1.3,
+     1.3098
     ],
     "x": [
-     0.12,
-     0.12
+     -0.0975,
+     -0.0982
     ],
     "y": [
-     0.05,
-     0.05
+     0.085,
+     0.0865
     ]
    },
-   "look": "none",
    "gfx": [
     {
      "type": "cc_texto",
      "start": 0,
      "items": [
       {
-       "t": "aprender,",
+       "t": "que tú",
        "at": 0,
-       "x": 0.44,
-       "y": 0.37,
+       "x": 0.5,
+       "y": 0.735,
        "size": 0.084,
        "color": "#ffffff",
        "kind": "black"
@@ -291,25 +253,59 @@
    ]
   },
   {
-   "src": "src/imprenta_making_books.mp4",
-   "dur": 16,
+   "src": "src/ella_media.mp4",
+   "in": 0.9166666666666667,
+   "dur": 11,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.568,
+     "temp": 0.02,
+     "sat": 0.96,
+     "contraste": 1.04,
+     "pivote": 0.34,
+     "negro": 0.018,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "hombro": 0.62,
+     "ventanas": [
+      [
+       0.5,
+       1.0,
+       0.16,
+       0.22,
+       0.55
+      ]
+     ]
+    }
+   ],
    "cam": {
     "s": [
-     1.05,
-     1.08
+     1.5,
+     1.5124
+    ],
+    "x": [
+     -0.1125,
+     -0.1134
+    ],
+    "y": [
+     0.115,
+     0.1169
     ]
    },
-   "look": "none",
    "gfx": [
     {
      "type": "cc_texto",
      "start": 0,
      "items": [
       {
-       "t": "máquinas",
+       "t": "no puedes",
        "at": 0,
        "x": 0.5,
-       "y": 0.6,
+       "y": 0.735,
        "size": 0.084,
        "color": "#ffffff",
        "kind": "black"
@@ -317,29 +313,368 @@
      ],
      "adapta": true
     }
-   ],
-   "in": 0.4
+   ]
   },
   {
-   "src": "src/pintura_segadores_bruegel.jpg",
-   "dur": 14,
+   "src": "src/ella_media.mp4",
+   "in": 1.375,
+   "dur": 16,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.568,
+     "temp": 0.02,
+     "sat": 0.96,
+     "contraste": 1.04,
+     "pivote": 0.34,
+     "negro": 0.018,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "hombro": 0.62,
+     "ventanas": [
+      [
+       0.5,
+       1.0,
+       0.16,
+       0.22,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.86,
+     1.8823
+    ],
+    "x": [
+     -0.1395,
+     -0.1412
+    ],
+    "y": [
+     0.169,
+     0.1723
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "explicar.",
+       "at": 0,
+       "x": 0.5,
+       "y": 0.745,
+       "size": 0.135,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/piano.mp4",
+   "in": 0.6,
+   "dur": 6,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.232,
+     "temp": 0.0,
+     "sat": 0.92,
+     "contraste": 1.14,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
    "cam": {
     "s": [
      1.0,
-     1.02
+     1.0045
+    ],
+    "x": [
+     -0.0,
+     -0.0022
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "src": "src/cuchillo.mp4",
+   "in": 0.5,
+   "dur": 6,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.963,
+     "temp": 0.2,
+     "sat": 0.55,
+     "contraste": 1.3,
+     "pivote": 0.34,
+     "negro": 0.03,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "cae": [
+      0.55,
+      0.5,
+      0.45,
+      0.8
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.25,
+     1.2556
+    ],
+    "x": [
+     -0.0625,
+     -0.0628
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "src": "src/vidrio.mp4",
+   "in": 0.5,
+   "dur": 6,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.694,
+     "temp": 0.1,
+     "sat": 0.9,
+     "contraste": 1.35,
+     "pivote": 0.34,
+     "negro": 0.03,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "cae": [
+      0.52,
+      0.5,
+      0.5,
+      0.75
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0045
+    ],
+    "x": [
+     -0.0,
+     -0.0022
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "src": "src/dibujo.mp4",
+   "in": 0.4,
+   "dur": 6,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.829,
+     "temp": 0.24,
+     "sat": 0.8,
+     "contraste": 1.3,
+     "pivote": 0.34,
+     "negro": 0.04,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "cae": [
+      0.45,
+      0.5,
+      0.5,
+      0.8
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.1,
+     1.105
+    ],
+    "x": [
+     0.05,
+     0.0525
+    ],
+    "y": [
+     -0.005,
+     -0.0052
+    ]
+   }
+  },
+  {
+   "src": "src/mano_moto.mp4",
+   "in": 0.5,
+   "dur": 6,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.4,
+     "temp": -0.02,
+     "sat": 0.92,
+     "contraste": 1.14,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0045
+    ],
+    "x": [
+     -0.0,
+     0.0022
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "src": "src/cafe.mp4",
+   "in": 0.4,
+   "dur": 7,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.851,
+     "temp": 0.14,
+     "sat": 0.8,
+     "contraste": 1.25,
+     "pivote": 0.34,
+     "negro": 0.03,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "cae": [
+      0.52,
+      0.5,
+      0.5,
+      0.7
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0052
+    ],
+    "x": [
+     -0.0,
+     -0.0026
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "src": "src/ella_mesa.mp4",
+   "in": 0.4,
+   "dur": 24,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.568,
+     "temp": 0.02,
+     "sat": 0.96,
+     "contraste": 1.04,
+     "pivote": 0.34,
+     "negro": 0.018,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "hombro": 0.62,
+     "ventanas": [
+      [
+       0.5,
+       1.0,
+       0.16,
+       0.22,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.62,
+     1.6492
+    ],
+    "x": [
+     -0.0729,
+     -0.0742
+    ],
+    "y": [
+     0.0782,
+     0.0814
     ]
    },
-   "look": "none",
    "gfx": [
     {
      "type": "cc_texto",
      "start": 0,
      "items": [
       {
-       "t": "que piensan",
+       "t": "Haz",
        "at": 0,
-       "x": 0.37,
-       "y": 0.4,
+       "x": 0.19,
+       "y": 0.43,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      },
+      {
+       "t": "la prueba:",
+       "at": 6,
+       "x": 0.82,
+       "y": 0.43,
        "size": 0.084,
        "color": "#ffffff",
        "kind": "black"
@@ -350,353 +685,358 @@
    ]
   },
   {
-   "src": "src/pintura_segadores_bruegel.jpg",
-   "dur": 20,
+   "src": "src/nudo.mp4",
+   "in": 0.5,
+   "dur": 15,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.896,
+     "temp": 0.22,
+     "sat": 0.85,
+     "contraste": 1.3,
+     "pivote": 0.34,
+     "negro": 0.04,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "cae": [
+      0.52,
+      0.45,
+      0.48,
+      0.85
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0112
+    ],
+    "x": [
+     -0.0,
+     -0.0056
+    ],
+    "y": [
+     -0.0,
+     0.0009
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "explícame",
+       "at": 0,
+       "x": 0.5,
+       "y": 0.735,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/nudo.mp4",
+   "in": 4.6,
+   "dur": 14,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.896,
+     "temp": 0.22,
+     "sat": 0.85,
+     "contraste": 1.3,
+     "pivote": 0.34,
+     "negro": 0.04,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "cae": [
+      0.5,
+      0.45,
+      0.5,
+      0.8
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.75,
+     1.7684
+    ],
+    "x": [
+     -0.0875,
+     -0.0884
+    ],
+    "y": [
+     0.055,
+     0.0561
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "un nudo",
+       "at": 0,
+       "x": 0.5,
+       "y": 0.735,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/ella_mesa.mp4",
+   "in": 2.5,
+   "dur": 33,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.568,
+     "temp": 0.02,
+     "sat": 0.96,
+     "contraste": 1.04,
+     "pivote": 0.34,
+     "negro": 0.018,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "hombro": 0.62,
+     "ventanas": [
+      [
+       0.5,
+       1.0,
+       0.16,
+       0.22,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.16,
+     1.1887
+    ],
+    "x": [
+     -0.0638,
+     -0.0654
+    ],
+    "y": [
+     0.0192,
+     0.0226
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "sin mover",
+       "at": 0,
+       "x": 0.17,
+       "y": 0.43,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      },
+      {
+       "t": "las manos.",
+       "at": 13,
+       "x": 0.83,
+       "y": 0.43,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/ella_cerca.mp4",
+   "in": 0.02,
+   "dur": 17,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.568,
+     "temp": 0.02,
+     "sat": 0.96,
+     "contraste": 1.04,
+     "pivote": 0.34,
+     "negro": 0.018,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "hombro": 0.62
+    }
+   ],
+   "cam": {
+    "s": [
+     1.14,
+     1.1545
+    ],
+    "x": [
+     0.0285,
+     0.0173
+    ],
+    "y": [
+     0.028,
+     0.0309
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "¿Ves?",
+       "at": 3,
+       "x": 0.5,
+       "y": 0.735,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/grabado_taller_hd.jpg",
+   "in": 0,
+   "dur": 12,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.806,
+     "temp": 0.16,
+     "sat": 0.8,
+     "contraste": 1.3,
+     "pivote": 0.34,
+     "negro": 0.03,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "cae": [
+      0.5,
+      0.5,
+      0.5,
+      0.8
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     2.4,
+     2.4216
+    ],
+    "x": [
+     -0.7,
+     -0.7108
+    ],
+    "y": [
+     0.0557,
+     0.0565
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "Se llama",
+       "at": 0,
+       "x": 0.5,
+       "y": 0.74,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/grabado_taller_hd.jpg",
+   "in": 0,
+   "dur": 12,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.806,
+     "temp": 0.16,
+     "sat": 0.8,
+     "contraste": 1.3,
+     "pivote": 0.34,
+     "negro": 0.03,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "cae": [
+      0.5,
+      0.5,
+      0.5,
+      0.8
+     ]
+    }
+   ],
    "cam": {
     "s": [
      2.1,
-     2.14
+     2.1189
     ],
     "x": [
-     0.22,
-     0.22
+     -0.147,
+     -0.1483
     ],
     "y": [
-     -0.42,
-     -0.42
+     -0.1674,
+     -0.1689
     ]
    },
-   "look": "none",
    "gfx": [
     {
      "type": "cc_texto",
      "start": 0,
      "items": [
       {
-       "t": "como nosotros",
-       "at": 0,
-       "x": 0.55,
-       "y": 0.4,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black"
-      }
-     ],
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "scene": "cc_cabeza",
-   "src": "src/conferencista_grand_design.mp4",
-   "in": 0.5,
-   "s": 1.18,
-   "dur": 3,
-   "look": "none",
-   "gfx": [
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "a una escala",
-       "at": 1,
-       "x": 0.5,
-       "y": 0.718,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black"
-      }
-     ],
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "scene": "cc_cabeza",
-   "src": "src/conferencista_grand_design.mp4",
-   "in": 0.625,
-   "s": 1.0,
-   "dur": 47,
-   "look": "none",
-   "gfx": [
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "a una escala",
+       "t": "memoria",
        "at": 0,
        "x": 0.5,
-       "y": 0.718,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 12
-      },
-      {
-       "t": "que el mundo",
-       "at": 12,
-       "x": 0.5,
-       "y": 0.718,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 22
-      },
-      {
-       "t": "nunca había",
-       "at": 22,
-       "x": 0.5,
-       "y": 0.718,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 30
-      },
-      {
-       "t": "visto",
-       "at": 30,
-       "x": 0.5,
-       "y": 0.718,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 36
-      },
-      {
-       "t": "antes.",
-       "at": 36,
-       "x": 0.5,
-       "y": 0.718,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black"
-      }
-     ],
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "src": "src/grabado_taller_nova_reperta.jpg",
-   "dur": 25,
-   "cam": {
-    "s": [
-     1.04,
-     1.08
-    ]
-   },
-   "look": "none",
-   "gfx": [
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "En",
-       "at": 0,
-       "x": 0.34,
-       "y": 0.365,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "70",
-       "at": 11,
-       "x": 0.58,
-       "y": 0.37,
-       "size": 0.19,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "años,",
-       "at": 19,
-       "x": 0.57,
-       "y": 0.445,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black"
-      }
-     ],
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "scene": "cc_cabeza",
-   "src": "src/conferencista_grand_design.mp4",
-   "in": 3.0,
-   "s": 1.0,
-   "dur": 46,
-   "look": "none",
-   "gfx": [
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "100",
-       "at": 0,
-       "x": 0.19,
-       "y": 0.645,
-       "size": 0.053,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "alumnos",
-       "at": 20,
-       "x": 0.19,
-       "y": 0.68,
-       "size": 0.053,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "se volvieron",
-       "at": 34,
-       "x": 0.5,
-       "y": 0.718,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "¡mira!",
-       "at": 34,
-       "x": 0.8,
-       "y": 0.4,
-       "size": 0.075,
-       "color": "#ffffff",
-       "kind": "black",
-       "detras": true
-      }
-     ],
-     "adapta": true
-    },
-    {
-     "type": "cc_libros",
-     "start": 12,
-     "modo": "monton",
-     "n": 7,
-     "cada": 3,
-     "zona": [
-      0.05,
-      0.27,
-      0.77,
-      0.95
-     ],
-     "size": 0.07,
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "scene": "cc_cabeza",
-   "src": "src/conferencista_grand_design.mp4",
-   "in": 4.916666666666667,
-   "s": 1.0,
-   "dur": 27,
-   "look": "none",
-   "gfx": [
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "100",
-       "at": 0,
-       "x": 0.19,
-       "y": 0.645,
-       "size": 0.053,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "alumnos",
-       "at": 0,
-       "x": 0.19,
-       "y": 0.68,
-       "size": 0.053,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "se volvieron",
-       "at": 0,
-       "x": 0.5,
-       "y": 0.718,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "2.000.000",
-       "at": 0,
-       "x": 0.955,
-       "y": 0.49,
-       "size": 0.135,
-       "color": "#ffffff",
-       "kind": "black",
-       "rot": 90
-      }
-     ],
-     "adapta": true
-    },
-    {
-     "type": "cc_libros",
-     "start": 0,
-     "modo": "monton",
-     "n": 7,
-     "cada": 0,
-     "zona": [
-      0.05,
-      0.27,
-      0.77,
-      0.95
-     ],
-     "size": 0.07,
-     "adapta": true
-    },
-    {
-     "type": "cc_libros",
-     "start": 4,
-     "modo": "chorro",
-     "n": 30,
-     "cada": 1,
-     "zona": [
-      0.8,
-      0.99,
-      0,
-      0.95
-     ],
-     "size": 0.075,
-     "vel": 0.018,
-     "seed": 5,
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "scene": "cc_cabeza",
-   "src": "src/conferencista_grand_design.mp4",
-   "in": 9.0,
-   "s": 1.0,
-   "dur": 6,
-   "look": "none",
-   "gfx": [
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "aprendiendo",
-       "at": 0,
-       "x": 0.5,
-       "y": 0.718,
+       "y": 0.74,
        "size": 0.084,
        "color": "#ffffff",
        "kind": "black"
@@ -708,592 +1048,55 @@
   },
   {
    "scene": "cc_papel",
-   "dur": 40,
-   "look": "none",
-   "capas": [
-    {
-     "img": "src/mapa_urbano_monte.jpg",
-     "crop": [
-      0.3,
-      0.14,
-      0.7,
-      0.62
-     ],
-     "box": [
-      0.5,
-      0.5,
-      0.5,
-      0.9
-     ],
-     "borde": "rasgado",
-     "sombra": 0.45
-    }
-   ],
-   "pines": [
-    {
-     "x": 0.47,
-     "y": 0.4,
-     "at": 17
-    },
-    {
-     "x": 0.55,
-     "y": 0.52,
-     "at": 18
-    },
-    {
-     "x": 0.4,
-     "y": 0.58,
-     "at": 19
-    },
-    {
-     "x": 0.6,
-     "y": 0.36,
-     "at": 19
-    },
-    {
-     "x": 0.52,
-     "y": 0.3,
-     "at": 20
-    },
-    {
-     "x": 0.36,
-     "y": 0.44,
-     "at": 21
-    },
-    {
-     "x": 0.63,
-     "y": 0.6,
-     "at": 21
-    },
-    {
-     "x": 0.45,
-     "y": 0.68,
-     "at": 22
-    },
-    {
-     "x": 0.57,
-     "y": 0.73,
-     "at": 23
-    },
-    {
-     "x": 0.33,
-     "y": 0.3,
-     "at": 23
-    },
-    {
-     "x": 0.67,
-     "y": 0.44,
-     "at": 24
-    },
-    {
-     "x": 0.42,
-     "y": 0.8,
-     "at": 25
-    },
-    {
-     "x": 0.61,
-     "y": 0.82,
-     "at": 26
-    },
-    {
-     "x": 0.5,
-     "y": 0.62,
-     "at": 27
-    }
-   ],
-   "gfx": [
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "aprendiendo",
-       "at": 0,
-       "x": 0.5,
-       "y": 0.51,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 3
-      },
-      {
-       "t": "y enseñando",
-       "at": 3,
-       "x": 0.5,
-       "y": 0.51,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 17
-      },
-      {
-       "t": "en todo",
-       "at": 17,
-       "x": 0.5,
-       "y": 0.51,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 25
-      },
-      {
-       "t": "el mundo.",
-       "at": 25,
-       "x": 0.5,
-       "y": 0.51,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black"
-      }
-     ],
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "scene": "cc_papel",
-   "dur": 45,
-   "look": "none",
-   "capas": [
-    {
-     "img": "src/periodico_1770_a.jpg",
-     "box": [
-      0.3275,
-      0.52,
-      0.32,
-      0.93
-     ],
-     "at": 1,
-     "sombra": 0.4
-    },
-    {
-     "img": "src/manuscrito_hoja_1.jpg",
-     "box": [
-      0.5,
-      0.5,
-      0.34,
-      0.93
-     ],
-     "at": 5,
-     "sombra": 0.4
-    },
-    {
-     "img": "src/periodico_1770_b.jpg",
-     "box": [
-      0.605,
-      0.48,
-      0.33,
-      0.9
-     ],
-     "at": 9,
-     "sombra": 0.4
-    },
-    {
-     "img": "src/manuscrito_hoja_2.jpg",
-     "box": [
-      0.455,
-      0.53,
-      0.4,
-      0.86
-     ],
-     "at": 17,
-     "sombra": 0.4
-    },
-    {
-     "img": "src/manuscrito_hoja_3.jpg",
-     "box": [
-      0.635,
-      0.5,
-      0.35,
-      0.9
-     ],
-     "at": 21,
-     "sombra": 0.4
-    },
-    {
-     "img": "src/periodico_1770_a.jpg",
-     "box": [
-      0.395,
-      0.5,
-      0.33,
-      0.92
-     ],
-     "at": 25,
-     "sombra": 0.4
-    },
-    {
-     "img": "src/manuscrito_hoja_1.jpg",
-     "box": [
-      0.545,
-      0.51,
-      0.3,
-      0.9
-     ],
-     "at": 29,
-     "sombra": 0.4
-    },
-    {
-     "img": "src/manuscrito_hoja_2.jpg",
-     "box": [
-      0.4775,
-      0.5,
-      0.36,
-      0.84
-     ],
-     "at": 34,
-     "sombra": 0.4
-    }
-   ],
-   "gfx": [
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "Pero eso",
-       "at": 0,
-       "x": 0.5,
-       "y": 0.51,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 9
-      },
-      {
-       "t": "también",
-       "at": 9,
-       "x": 0.5,
-       "y": 0.51,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 17
-      },
-      {
-       "t": "creó",
-       "at": 17,
-       "x": 0.5,
-       "y": 0.51,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 25
-      },
-      {
-       "t": "un gran",
-       "at": 25,
-       "x": 0.5,
-       "y": 0.51,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 33
-      },
-      {
-       "t": "problema...",
-       "at": 33,
-       "x": 0.5,
-       "y": 0.51,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black"
-      }
-     ],
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "scene": "cc_articulo",
-   "dur": 18,
-   "look": "none",
-   "img": "src/grabado_retrato_erasmo.jpg",
-   "crop": [
-    0.45,
-    0.02,
-    0.95,
-    0.45
-   ],
-   "cam_s": [
-    1.12,
-    1.15
-   ],
-   "cam_x": [
-    -0.1,
-    -0.11
-   ],
-   "cam_y": [
-    0.06,
-    0.055
-   ],
-   "foco": [
-    0.66,
-    0.45
-   ],
-   "dof": 0.8,
-   "gfx": [
-    {
-     "type": "cc_flecha",
-     "start": 0,
-     "x": 0.58,
-     "y": 0.52,
-     "size": 0.065,
-     "adapta": true
-    },
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "este señor",
-       "at": 0,
-       "x": 0.52,
-       "y": 0.6,
-       "size": 0.09,
-       "color": "#111111",
-       "kind": "black",
-       "shadow": 0
-      },
-      {
-       "t": "propuso",
-       "at": 7,
-       "x": 0.51,
-       "y": 0.675,
-       "size": 0.09,
-       "color": "#111111",
-       "kind": "black",
-       "shadow": 0
-      }
-     ],
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "scene": "cc_papel",
-   "dur": 26,
-   "look": "none",
-   "cam_s": [
-    1.0,
-    1.04
-   ],
-   "capas": [
-    {
-     "img": "src/grabado_retrato_erasmo.jpg",
-     "crop": [
-      0.4,
-      0.02,
-      0.92,
-      0.33
-     ],
-     "box": [
-      0.5,
-      0.5,
-      1.0,
-      1.0
-     ],
-     "sombra": 0
-    }
-   ],
-   "gfx": [
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "que",
-       "at": 3,
-       "x": 0.23,
-       "y": 0.25,
-       "size": 0.075,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "era",
-       "at": 3,
-       "x": 0.23,
-       "y": 0.32,
-       "size": 0.075,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "hora",
-       "at": 11,
-       "x": 0.23,
-       "y": 0.395,
-       "size": 0.075,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "de",
-       "at": 19,
-       "x": 0.23,
-       "y": 0.47,
-       "size": 0.075,
-       "color": "#ffffff",
-       "kind": "black"
-      },
-      {
-       "t": "aprender",
-       "at": 23,
-       "x": 0.23,
-       "y": 0.545,
-       "size": 0.075,
-       "color": "#ffffff",
-       "kind": "black"
-      }
-     ],
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "scene": "cc_articulo",
-   "dur": 49,
-   "look": "none",
-   "modo": "resaltado",
-   "img": "src/pintura_musicos_caravaggio.jpg",
-   "crop": [
-    0.0,
-    0.0,
-    1,
-    0.6
-   ],
-   "frase": "aprender de los datos",
-   "hl_at": 3,
-   "hl_fin": 44,
-   "cam_s": [
-    1.55,
-    1.58
-   ],
-   "cam_x": [
-    0.16,
-    0.155
-   ],
-   "cam_y": [
-    0.16,
-    0.16
-   ],
-   "foco": [
-    0.42,
-    0.5
-   ],
-   "dof": 0.55
-  },
-  {
-   "scene": "cc_cabeza",
-   "src": "src/conferencista_grand_design.mp4",
-   "in": 10.0,
-   "s": 1.0,
-   "dur": 70,
-   "look": "none",
-   "gfx": [
-    {
-     "type": "cc_telefono",
-     "start": 0,
-     "dur": 9,
-     "frames": 9,
-     "x": [
-      0.72,
-      1.3
-     ],
-     "y": 0.62,
-     "h": 0.64,
-     "rz": -14,
-     "video": "src/multitud_achievement.mp4",
-     "adapta": true
-    },
-    {
-     "type": "cc_texto",
-     "start": 0,
-     "items": [
-      {
-       "t": "o",
-       "at": 2,
-       "x": 0.5,
-       "y": 0.718,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 8
-      },
-      {
-       "t": "como dicen",
-       "at": 8,
-       "x": 0.5,
-       "y": 0.718,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 20
-      },
-      {
-       "t": "los ingenieros,",
-       "at": 20,
-       "x": 0.5,
-       "y": 0.718,
-       "size": 0.084,
-       "color": "#ffffff",
-       "kind": "black",
-       "until": 48
-      },
-      {
-       "t": "el",
-       "at": 48,
-       "x": 0.27,
-       "y": 0.52,
-       "size": 0.17,
-       "color": "#ffffff",
-       "kind": "script",
-       "shadow": 0.03
-      },
-      {
-       "t": "Aprendizaje",
-       "at": 56,
-       "x": 0.6,
-       "y": 0.52,
-       "size": 0.17,
-       "color": "#ffffff",
-       "kind": "script",
-       "shadow": 0.03
-      }
-     ],
-     "adapta": true
-    }
-   ]
-  },
-  {
-   "scene": "cc_chat",
    "dur": 28,
    "look": "none",
-   "escribe": "Hola a los dos",
-   "cps": 0.6,
+   "papel": "#d9d3c8",
+   "arruga": 0.35,
+   "cam_s": [
+    1.0,
+    1.02
+   ],
+   "capas": [
+    {
+     "img": "src/grabado_taller_hd.jpg",
+     "crop": [
+      0.025,
+      0.03,
+      0.972,
+      0.905
+     ],
+     "box": [
+      0.335,
+      0.5,
+      0.755,
+      null
+     ],
+     "sombra": 0.3
+    }
+   ],
    "gfx": [
     {
      "type": "cc_texto",
      "start": 0,
      "items": [
       {
-       "t": "están",
-       "at": 1,
-       "x": 0.4,
-       "y": 0.27,
-       "size": 0.09,
-       "color": "#111111",
+       "t": "memoria",
+       "at": 0,
+       "x": 0.655,
+       "y": 0.46,
+       "size": 0.084,
+       "color": "#141414",
        "kind": "black",
        "shadow": 0,
        "anchor": "l"
       },
       {
-       "t": "cambiando...",
-       "at": 7,
-       "x": 0.47,
-       "y": 0.35,
-       "size": 0.09,
-       "color": "#111111",
+       "t": "procedimental.",
+       "at": 3,
+       "x": 0.655,
+       "y": 0.555,
+       "size": 0.08,
+       "color": "#dc2d21",
        "kind": "black",
        "shadow": 0,
        "anchor": "l"
@@ -1304,30 +1107,267 @@
    ]
   },
   {
-   "scene": "cc_alambre",
-   "dur": 13,
+   "src": "src/panadero.mp4",
+   "in": 0.3,
+   "dur": 18,
    "look": "none",
-   "rz": 28,
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.624,
+     "temp": 0.16,
+     "sat": 0.92,
+     "contraste": 1.14,
+     "pivote": 0.34,
+     "negro": 0.03,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0135
+    ],
+    "x": [
+     -0.0,
+     -0.0068
+    ],
+    "y": [
+     -0.0,
+     0.002
+    ]
+   },
    "gfx": [
     {
      "type": "cc_texto",
      "start": 0,
      "items": [
       {
-       "t": "hechas por",
+       "t": "La del panadero",
        "at": 0,
        "x": 0.5,
-       "y": 0.718,
+       "y": 0.735,
        "size": 0.084,
        "color": "#ffffff",
-       "kind": "black",
-       "until": 3
-      },
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/masa_golpe.mp4",
+   "in": 0.45,
+   "dur": 18,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.344,
+     "temp": 0.16,
+     "sat": 0.92,
+     "contraste": 1.25,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "cae": [
+      0.6,
+      0.55,
+      0.5,
+      0.75
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.05,
+     1.0642
+    ],
+    "x": [
+     -0.025,
+     -0.0321
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
       {
-       "t": "personas",
-       "at": 3,
+       "t": "que ya no mide.",
+       "at": 0,
+       "x": 0.29,
+       "y": 0.74,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/mecanico.mp4",
+   "in": 0.4,
+   "dur": 17,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.68,
+     "temp": 0.0,
+     "sat": 0.92,
+     "contraste": 1.14,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0128
+    ],
+    "x": [
+     -0.0,
+     0.0
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "La del mecánico",
+       "at": 0,
        "x": 0.5,
-       "y": 0.718,
+       "y": 0.5,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/mano_moto2.mp4",
+   "in": 0.3,
+   "dur": 8,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.456,
+     "temp": 0.0,
+     "sat": 0.92,
+     "contraste": 1.14,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
+   "cam": {
+    "s": [
+     1.1,
+     1.1066
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "que oye",
+       "at": 0,
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/faro.mp4",
+   "in": 0.45,
+   "dur": 15,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.03,
+     "temp": 0.1,
+     "sat": 0.85,
+     "contraste": 1.25,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0112
+    ],
+    "x": [
+     -0.0,
+     0.0056
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "la falla.",
+       "at": 0,
+       "x": 0.8,
+       "y": 0.2,
        "size": 0.084,
        "color": "#ffffff",
        "kind": "black"
@@ -1339,33 +1379,823 @@
   },
   {
    "src": "src/pintura_musicos_caravaggio.jpg",
-   "dur": 12,
+   "in": 0,
+   "dur": 8,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.064,
+     "temp": 0.06,
+     "sat": 0.95,
+     "contraste": 1.1,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
    "cam": {
     "s": [
-     0.99,
-     0.99
-    ],
-    "rz": [
-     -8,
-     -8
+     1.9,
+     1.9114
     ],
     "x": [
-     0.02,
-     0.02
+     0.399,
+     0.4014
+    ],
+    "y": [
+     -0.3348,
+     -0.3367
     ]
    },
-   "look": "none",
    "gfx": [
     {
      "type": "cc_texto",
      "start": 0,
      "items": [
       {
-       "t": "de esfuerzo,",
+       "t": "La de quien toca",
        "at": 0,
        "x": 0.5,
-       "y": 0.718,
+       "y": 0.735,
        "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/piano_cerca.mp4",
+   "in": 0.4,
+   "dur": 11,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.176,
+     "temp": 0.0,
+     "sat": 0.92,
+     "contraste": 1.14,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0083
+    ],
+    "x": [
+     -0.0,
+     0.0
+    ],
+    "y": [
+     -0.0,
+     0.0008
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "La de quien toca",
+       "at": 0,
+       "x": 0.5,
+       "y": 0.735,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/bateria.mp4",
+   "in": 0.1,
+   "dur": 18,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.456,
+     "temp": 0.05,
+     "sat": 0.92,
+     "contraste": 1.14,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0135
+    ],
+    "x": [
+     -0.0,
+     0.0068
+    ],
+    "y": [
+     -0.0,
+     0.0007
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "sin mirar.",
+       "at": 0,
+       "x": 0.62,
+       "y": 0.24,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/ella_perfil.mp4",
+   "in": 0.9,
+   "dur": 26,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.523,
+     "temp": 0.0,
+     "sat": 0.95,
+     "contraste": 1.1,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0195
+    ],
+    "x": [
+     -0.0,
+     0.0098
+    ],
+    "y": [
+     -0.0,
+     0.0016
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "Y eso",
+       "at": 0,
+       "x": 0.72,
+       "y": 0.26,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black",
+       "until": 9
+      },
+      {
+       "t": "no se aprende",
+       "at": 9,
+       "x": 0.72,
+       "y": 0.26,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/celular.mp4",
+   "in": 0.3,
+   "dur": 17,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.176,
+     "temp": 0.06,
+     "sat": 0.92,
+     "contraste": 1.14,
+     "pivote": 0.34,
+     "negro": 0.012,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0128
+    ],
+    "x": [
+     -0.0,
+     -0.0064
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "mirando.",
+       "at": 0,
+       "x": 0.8,
+       "y": 0.8,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/barro_mal.mp4",
+   "in": 0.5,
+   "dur": 12,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.366,
+     "temp": 0.2,
+     "sat": 0.9,
+     "contraste": 1.34,
+     "pivote": 0.34,
+     "negro": 0.045,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "tinte": 0.06,
+     "cae": [
+      0.58,
+      0.4,
+      0.5,
+      0.8
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.009
+    ],
+    "x": [
+     -0.0,
+     -0.0045
+    ],
+    "y": [
+     -0.0,
+     0.0007
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "Primero",
+       "at": 0,
+       "x": 0.3,
+       "y": 0.36,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/barro_lucha.mp4",
+   "in": 0.7,
+   "dur": 17,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.075,
+     "temp": 0.2,
+     "sat": 0.9,
+     "contraste": 1.34,
+     "pivote": 0.34,
+     "negro": 0.045,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "tinte": 0.06,
+     "cae": [
+      0.55,
+      0.45,
+      0.5,
+      0.8
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.25,
+     1.2659
+    ],
+    "x": [
+     -0.075,
+     -0.076
+    ],
+    "y": [
+     0.0125,
+     0.0133
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "sale mal.",
+       "at": 0,
+       "x": 0.5,
+       "y": 0.735,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/taller_barro.mp4",
+   "in": 1.0,
+   "dur": 10,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.176,
+     "temp": 0.16,
+     "sat": 0.85,
+     "contraste": 1.25,
+     "pivote": 0.34,
+     "negro": 0.03,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0075
+    ],
+    "x": [
+     -0.0,
+     0.0
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "Luego,",
+       "at": 0,
+       "x": 0.5,
+       "y": 0.735,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/barro_abre.mp4",
+   "in": 0.7,
+   "dur": 14,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.12,
+     "temp": 0.2,
+     "sat": 0.9,
+     "contraste": 1.34,
+     "pivote": 0.34,
+     "negro": 0.045,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "tinte": 0.06,
+     "cae": [
+      0.52,
+      0.5,
+      0.5,
+      0.8
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.1,
+     1.1116
+    ],
+    "x": [
+     -0.05,
+     -0.0558
+    ],
+    "y": [
+     -0.005,
+     -0.0056
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "menos mal.",
+       "at": 0,
+       "x": 0.25,
+       "y": 0.735,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/barro_cilindro.mp4",
+   "in": 0.4,
+   "dur": 15,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.963,
+     "temp": 0.2,
+     "sat": 0.9,
+     "contraste": 1.34,
+     "pivote": 0.34,
+     "negro": 0.045,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "tinte": 0.06,
+     "cae": [
+      0.52,
+      0.5,
+      0.5,
+      0.8
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.0112
+    ],
+    "x": [
+     -0.0,
+     -0.0056
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "Y un día",
+       "at": 0,
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/cuello_vasija.mp4",
+   "in": 0.9,
+   "dur": 38,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 0.963,
+     "temp": 0.2,
+     "sat": 0.9,
+     "contraste": 1.34,
+     "pivote": 0.34,
+     "negro": 0.045,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "tinte": 0.06,
+     "cae": [
+      0.58,
+      0.42,
+      0.5,
+      0.8
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.12,
+     1.1519
+    ],
+    "x": [
+     -0.056,
+     -0.0576
+    ],
+    "y": [
+     0.006,
+     0.0076
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "sale",
+       "at": 0,
+       "x": 0.22,
+       "y": 0.6,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      },
+      {
+       "t": "sola.",
+       "at": 10,
+       "x": 0.29,
+       "y": 0.79,
+       "size": 0.34,
+       "color": "#ffffff",
+       "kind": "script",
+       "shadow": 0.02
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/ella_mesa.mp4",
+   "in": 5.0,
+   "dur": 34,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.568,
+     "temp": 0.02,
+     "sat": 0.96,
+     "contraste": 1.04,
+     "pivote": 0.34,
+     "negro": 0.018,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "hombro": 0.62,
+     "ventanas": [
+      [
+       0.5,
+       1.0,
+       0.16,
+       0.22,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.3,
+     1.3332
+    ],
+    "x": [
+     -0.1456,
+     -0.1666
+    ],
+    "y": [
+     0.011,
+     -0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "¿Qué",
+       "at": 0,
+       "x": 0.21,
+       "y": 0.24,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      },
+      {
+       "t": "quieres",
+       "at": 7,
+       "x": 0.8,
+       "y": 0.24,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      },
+      {
+       "t": "que",
+       "at": 16,
+       "x": 0.19,
+       "y": 0.47,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      },
+      {
+       "t": "aprendan",
+       "at": 21,
+       "x": 0.82,
+       "y": 0.47,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      }
+     ],
+     "adapta": true
+    }
+   ]
+  },
+  {
+   "src": "src/ella_mesa.mp4",
+   "in": 6.416666666666667,
+   "dur": 37,
+   "look": "none",
+   "post": [
+    {
+     "type": "cc_etalon",
+     "pre": true,
+     "exp": 1.568,
+     "temp": 0.02,
+     "sat": 0.96,
+     "contraste": 1.04,
+     "pivote": 0.34,
+     "negro": 0.018,
+     "sombras": "#16383f",
+     "luces": "#ffc98a",
+     "fuerza": 0.22,
+     "hombro": 0.62,
+     "ventanas": [
+      [
+       0.5,
+       1.0,
+       0.16,
+       0.22,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "cam": {
+    "s": [
+     1.52,
+     1.5622
+    ],
+    "x": [
+     -0.228,
+     -0.2811
+    ],
+    "y": [
+     0.0112,
+     -0.0019
+    ]
+   },
+   "gfx": [
+    {
+     "type": "cc_texto",
+     "start": 0,
+     "items": [
+      {
+       "t": "¿Qué",
+       "at": 0,
+       "x": 0.21,
+       "y": 0.24,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      },
+      {
+       "t": "quieres",
+       "at": 0,
+       "x": 0.8,
+       "y": 0.24,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      },
+      {
+       "t": "que",
+       "at": 0,
+       "x": 0.19,
+       "y": 0.47,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      },
+      {
+       "t": "aprendan",
+       "at": 0,
+       "x": 0.82,
+       "y": 0.47,
+       "size": 0.084,
+       "color": "#ffffff",
+       "kind": "black"
+      },
+      {
+       "t": "tus manos?",
+       "at": 0,
+       "x": 0.5,
+       "y": 0.755,
+       "size": 0.115,
        "color": "#ffffff",
        "kind": "black"
       }

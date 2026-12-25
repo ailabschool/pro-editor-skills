@@ -13,116 +13,446 @@
  "shots": [
   {
    "scene": "tb_plano",
-   "dur": 537,
-   "src": "src/conferencista_grand_design_1720.mp4",
-   "in": 0.0,
+   "dur": 204,
+   "src": "src/h_mano.mp4",
+   "in": 0.25,
    "plate_cam": {
-    "s": 1.14,
-    "x": -0.05,
-    "y": 0.095
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": 0.0,
+    "y": 0.165
    },
    "etalonaje": {
-    "exposicion": 0.86,
-    "vineta": 0.4
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
+   },
+   "ancla": 1.0,
+   "luz": {
+    "halo": 0.13,
+    "borde": 0.42,
+    "radio": 0.04
    },
    "mascara": {
     "modelo": "multiclase",
-    "suaviza": 0.0025,
-    "contrae": 0.001
+    "sombras": 0.55,
+    "limpia": true,
+    "tiempo": true,
+    "contorno": 0.003,
+    "umbral": 0.56,
+    "rampa": 0.12,
+    "suaviza": 0.001,
+    "zona": [
+     0.24,
+     0,
+     0.76,
+     0.92
+    ],
+    "quita": [
+     {
+      "poli": [
+       [
+        0.25,
+        0
+       ],
+       [
+        0.45,
+        0
+       ],
+       [
+        0.458,
+        0.25
+       ],
+       [
+        0.43,
+        0.33
+       ],
+       [
+        0.25,
+        0.35
+       ]
+      ],
+      "a": 2.05
+     },
+     {
+      "poli": [
+       [
+        0.25,
+        0
+       ],
+       [
+        0.45,
+        0
+       ],
+       [
+        0.458,
+        0.25
+       ],
+       [
+        0.43,
+        0.33
+       ],
+       [
+        0.25,
+        0.35
+       ]
+      ],
+      "de": 2.78
+     },
+     [
+      [
+       0.585,
+       0
+      ],
+      [
+       0.588,
+       0.2
+      ],
+      [
+       0.603,
+       0.235
+      ],
+      [
+       0.613,
+       0.28
+      ],
+      [
+       0.632,
+       0.38
+      ],
+      [
+       0.68,
+       0.47
+      ],
+      [
+       0.705,
+       0.53
+      ],
+      [
+       0.73,
+       0.6
+      ],
+      [
+       1,
+       0.6
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    ]
    },
    "frases": [
     {
+     "texto": "NADIE PIERDE",
      "fuente": "didona",
+     "peso": 900,
+     "optico": 11,
      "tracking": 0.05,
-     "start": 35,
-     "dur": 43,
-     "color": "#ff0000",
-     "estados": "auto",
-     "texto": "NO ES",
      "caja": [
-      0.07,
-      0.035,
-      0.93,
-      0.10500000000000001
-     ]
-    },
-    {
-     "fuente": "didona",
-     "tracking": 0.05,
-     "start": 35,
-     "dur": 43,
+      0.06,
+      0.135,
+      0.94,
+      0.305
+     ],
      "color": "#ff0000",
-     "estados": "auto",
-     "texto": "MAGIA",
-     "caja": [
-      0.07,
-      0.11900000000000001,
-      0.93,
-      0.18900000000000003
-     ]
-    },
-    {
-     "fuente": "didona",
-     "tracking": 0.05,
-     "start": 78,
-     "dur": 156,
-     "color": "#ff0000",
-     "estados": "relevo",
-     "texto": "ES",
-     "caja": [
-      0.07,
-      0.035,
-      0.36,
-      0.10500000000000001
-     ]
-    },
-    {
-     "fuente": "didona",
-     "tracking": 0.05,
-     "start": 78,
-     "dur": 156,
-     "color": "#ff0000",
-     "estados": "relevo",
-     "texto": "DISCIPLINA",
-     "caja": [
-      0.07,
-      0.11900000000000001,
-      0.93,
-      0.18900000000000003
+     "start": 0,
+     "dur": 204,
+     "estados": [
+      [
+       9,
+       "color",
+       1,
+       0
+      ],
+      [
+       2,
+       "off",
+       0,
+       0
+      ],
+      [
+       1,
+       "in",
+       0.3,
+       0.01
+      ],
+      [
+       1,
+       "in",
+       1,
+       0.003
+      ],
+      [
+       1,
+       "in",
+       0.25,
+       0.01
+      ],
+      [
+       1,
+       "in",
+       0.55,
+       0.005
+      ],
+      [
+       1,
+       "in",
+       1,
+       0
+      ],
+      [
+       5,
+       "color",
+       1,
+       0
+      ],
+      [
+       6,
+       "in",
+       1,
+       0
+      ],
+      [
+       0,
+       "color",
+       1,
+       0
+      ]
      ],
      "sub": {
-      "texto": "un prompt cada mañana",
+      "texto": "en la última jugada",
       "estilo": "caligrafica",
-      "x": 0.075,
-      "y": 0.7,
-      "alto": 0.05,
-      "detras": false,
-      "start": 53,
-      "estados": "sub"
+      "x": 0.5,
+      "ancla": "c",
+      "y": 0.725,
+      "alto": 0.046,
+      "grosor": 0.008,
+      "start": 62,
+      "estados": "sub",
+      "detras": false
      }
-    },
+    }
+   ],
+   "sombra": [
+    0.02,
+    0.28
+   ]
+  },
+  {
+   "scene": "tb_plano",
+   "dur": 44,
+   "src": "src/mano_pieza.mp4",
+   "in": 0.35,
+   "plate_cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": 0.25
+   },
+   "etalonaje": {
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
+   }
+  },
+  {
+   "scene": "tb_plano",
+   "dur": 26,
+   "src": "src/reloj.mp4",
+   "in": 0.0,
+   "plate_cam": {
+    "s": [
+     1.0,
+     1.04
+    ]
+   },
+   "etalonaje": {
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
+   }
+  },
+  {
+   "scene": "tb_plano",
+   "dur": 170,
+   "src": "src/m_retrato.mp4",
+   "in": 0.45,
+   "plate_cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": -0.26,
+    "y": 0.2
+   },
+   "etalonaje": {
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
+   },
+   "ancla": 1.0,
+   "luz": {
+    "halo": 0.13,
+    "borde": 0.42,
+    "radio": 0.04
+   },
+   "mascara": {
+    "modelo": "multiclase",
+    "sombras": 0.55,
+    "limpia": true,
+    "tiempo": true,
+    "contorno": 0.003,
+    "umbral": 0.42,
+    "rampa": 0.12,
+    "suaviza": 0.001,
+    "zona": [
+     0.12,
+     0,
+     1,
+     1
+    ]
+   },
+   "frases": [
     {
-     "texto": "A DIARIO",
-     "fuente": "sans",
-     "start": 234,
-     "dur": 83,
+     "texto": "SE PIERDE",
+     "fuente": "didona",
+     "peso": 900,
+     "optico": 11,
+     "tracking": 0.05,
      "caja": [
-      0.07,
-      0.05,
-      0.93,
-      0.165
+      0.06,
+      0.135,
+      0.94,
+      0.305
      ],
-     "ajuste": "ancho",
      "color": "#ff0000",
+     "start": 10,
+     "dur": 160,
+     "estados": "auto",
+     "sub": {
+      "texto": "mucho antes",
+      "estilo": "caligrafica",
+      "x": 0.71,
+      "ancla": "c",
+      "y": 0.7,
+      "alto": 0.046,
+      "grosor": 0.008,
+      "start": 46,
+      "estados": "sub",
+      "detras": false
+     }
+    }
+   ],
+   "sombra": [
+    0.02,
+    0.28
+   ]
+  },
+  {
+   "scene": "tb_plano",
+   "dur": 46,
+   "src": "src/mano_alfil.mp4",
+   "in": 0.55,
+   "plate_cam": {
+    "s": [
+     1.0,
+     1.05
+    ]
+   },
+   "etalonaje": {
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
+   }
+  },
+  {
+   "scene": "tb_plano",
+   "dur": 138,
+   "src": "src/h_prisa.mp4",
+   "in": 0.3,
+   "plate_cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": 0.46,
+    "y": 0.12
+   },
+   "etalonaje": {
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
+   },
+   "ancla": 1.0,
+   "luz": {
+    "halo": 0.13,
+    "borde": 0.42,
+    "radio": 0.04
+   },
+   "mascara": {
+    "modelo": "multiclase",
+    "sombras": 0.55,
+    "limpia": true,
+    "tiempo": true,
+    "contorno": 0.003,
+    "umbral": 0.42,
+    "rampa": 0.12,
+    "suaviza": 0.001,
+    "zona": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "quita": [
+     [
+      [
+       0.62,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0.52
+      ],
+      [
+       0.62,
+       0.52
+      ]
+     ]
+    ]
+   },
+   "frases": [
+    {
+     "texto": "LA PRISA",
+     "fuente": "sans",
+     "caja": [
+      0.06,
+      0.145,
+      0.94,
+      0.275
+     ],
+     "color": "#ff0000",
+     "start": 4,
+     "dur": 134,
      "estados": "golpe",
      "sub": {
-      "texto": "AUNQUE NADIE MIRE.",
+      "texto": "JUEGA EN TU CONTRA.",
       "estilo": "sans",
-      "x": 0.075,
-      "y": 0.71,
-      "alto": 0.026,
+      "x": 0.5,
+      "ancla": "c",
+      "y": 0.715,
+      "alto": 0.024,
       "detras": false,
-      "start": 38,
+      "start": 30,
       "estados": [
        [
         4,
@@ -150,70 +480,482 @@
        ]
       ]
      }
-    },
-    {
-     "fuente": "didona",
-     "tracking": 0.05,
-     "start": 380,
-     "dur": 155,
-     "color": "#ff0000",
-     "estados": "tras_hueco",
-     "texto": "LA IA",
-     "caja": [
-      0.07,
-      0.035,
-      0.93,
-      0.10500000000000001
-     ]
-    },
-    {
-     "fuente": "didona",
-     "tracking": 0.05,
-     "start": 380,
-     "dur": 155,
-     "color": "#ff0000",
-     "estados": "tras_hueco",
-     "texto": "PREMIA",
-     "caja": [
-      0.07,
-      0.11900000000000001,
-      0.93,
-      0.18900000000000003
-     ],
-     "sub": {
-      "texto": "al que no se rinde",
-      "estilo": "caligrafica",
-      "x": 0.075,
-      "y": 0.7,
-      "alto": 0.05,
-      "detras": false,
-      "start": 37,
-      "estados": "sub_suave"
-     }
     }
    ],
-   "marca": {
-    "texto": "AI LAB SCHOOL ©",
-    "x": 0.5,
-    "y": 0.745,
-    "alto": 0.0068,
-    "tracking": 0.3,
-    "opacidad": 1
+   "sombra": [
+    0.02,
+    0.28
+   ]
+  },
+  {
+   "scene": "tb_plano",
+   "dur": 92,
+   "src": "src/h_ojos.mp4",
+   "in": 0.55,
+   "plate_cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": 0.1
+   },
+   "etalonaje": {
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
    }
   },
   {
+   "scene": "tb_plano",
+   "dur": 176,
+   "src": "src/m_mesa.mp4",
+   "in": 1.0,
+   "plate_cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": -0.22,
+    "y": 0.165
+   },
+   "etalonaje": {
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
+   },
+   "ancla": 1.0,
+   "luz": {
+    "halo": 0.13,
+    "borde": 0.42,
+    "radio": 0.04
+   },
+   "mascara": {
+    "modelo": "multiclase",
+    "sombras": 0.55,
+    "limpia": true,
+    "tiempo": true,
+    "contorno": 0.003,
+    "umbral": 0.42,
+    "rampa": 0.12,
+    "suaviza": 0.001,
+    "zona": [
+     0.27,
+     0,
+     0.8,
+     0.94
+    ],
+    "quita": [
+     [
+      [
+       0.2,
+       0
+      ],
+      [
+       0.545,
+       0
+      ],
+      [
+       0.515,
+       0.09
+      ],
+      [
+       0.505,
+       0.16
+      ],
+      [
+       0.507,
+       0.24
+      ],
+      [
+       0.515,
+       0.31
+      ],
+      [
+       0.525,
+       0.36
+      ],
+      [
+       0.5,
+       0.385
+      ],
+      [
+       0.2,
+       0.385
+      ]
+     ]
+    ]
+   },
+   "frases": [
+    {
+     "texto": "EL QUE ESPERA",
+     "fuente": "didona",
+     "peso": 900,
+     "optico": 11,
+     "tracking": 0.05,
+     "caja": [
+      0.06,
+      0.135,
+      0.94,
+      0.305
+     ],
+     "color": "#ff0000",
+     "start": 14,
+     "dur": 162,
+     "estados": "tras_hueco",
+     "sub": {
+      "texto": "también está jugando",
+      "estilo": "caligrafica",
+      "x": 0.5,
+      "ancla": "c",
+      "y": 0.725,
+      "alto": 0.046,
+      "grosor": 0.008,
+      "start": 44,
+      "estados": "sub",
+      "detras": false
+     }
+    }
+   ],
+   "sombra": [
+    0.02,
+    0.28
+   ]
+  },
+  {
+   "scene": "tb_plano",
+   "dur": 38,
+   "src": "src/m_piensa.mp4",
+   "in": 0.1,
+   "plate_cam": {
+    "s": [
+     1.0,
+     1.02
+    ],
+    "x": -0.12,
+    "y": 0.255
+   },
+   "etalonaje": {
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
+   },
+   "ancla": 1.0,
+   "luz": {
+    "halo": 0.13,
+    "borde": 0.42,
+    "radio": 0.04
+   },
+   "mascara": {
+    "modelo": "multiclase",
+    "sombras": 0.55,
+    "limpia": true,
+    "tiempo": true,
+    "contorno": 0.003,
+    "umbral": 0.42,
+    "rampa": 0.12,
+    "suaviza": 0.001,
+    "zona": [
+     0.12,
+     0,
+     1,
+     1
+    ]
+   },
+   "frases": [
+    {
+     "texto": "MIRA",
+     "fuente": "sans",
+     "caja": [
+      0.07,
+      0.135,
+      0.93,
+      0.285
+     ],
+     "color": "#ff0000",
+     "start": 0,
+     "dur": 38,
+     "estados": [
+      [
+       1,
+       "in",
+       0.5,
+       0.008
+      ],
+      [
+       2,
+       "in",
+       1,
+       0
+      ],
+      [
+       0,
+       "color",
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "sombra": [
+    0.08,
+    0.36
+   ]
+  },
+  {
+   "scene": "tb_plano",
+   "dur": 38,
+   "src": "src/h_perfil.mp4",
+   "in": 2.0,
+   "plate_cam": {
+    "s": [
+     1.0,
+     1.02
+    ],
+    "x": -0.1,
+    "y": 0.2
+   },
+   "etalonaje": {
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
+   },
+   "ancla": 1.0,
+   "luz": {
+    "halo": 0.13,
+    "borde": 0.42,
+    "radio": 0.04
+   },
+   "mascara": {
+    "modelo": "multiclase",
+    "sombras": 0.55,
+    "limpia": true,
+    "tiempo": true,
+    "contorno": 0.003,
+    "umbral": 0.42,
+    "rampa": 0.12,
+    "suaviza": 0.001,
+    "zona": [
+     0.05,
+     0,
+     1,
+     1
+    ]
+   },
+   "frases": [
+    {
+     "texto": "PIENSA",
+     "fuente": "sans",
+     "caja": [
+      0.06,
+      0.14,
+      0.94,
+      0.295
+     ],
+     "color": "#ff0000",
+     "start": 0,
+     "dur": 38,
+     "estados": [
+      [
+       1,
+       "in",
+       0.5,
+       0.008
+      ],
+      [
+       2,
+       "in",
+       1,
+       0
+      ],
+      [
+       0,
+       "color",
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "sombra": [
+    0.02,
+    0.28
+   ]
+  },
+  {
+   "scene": "tb_plano",
+   "dur": 48,
+   "src": "src/m_mueve.mp4",
+   "in": 0.6,
+   "plate_cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": -0.78,
+    "y": 0.18
+   },
+   "etalonaje": {
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
+   },
+   "ancla": 1.0,
+   "luz": {
+    "halo": 0.13,
+    "borde": 0.42,
+    "radio": 0.04
+   },
+   "mascara": {
+    "modelo": "multiclase",
+    "sombras": 0.55,
+    "limpia": true,
+    "tiempo": true,
+    "contorno": 0.003,
+    "umbral": 0.42,
+    "rampa": 0.12,
+    "suaviza": 0.001,
+    "zona": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "frases": [
+    {
+     "texto": "MUEVE",
+     "fuente": "sans",
+     "caja": [
+      0.06,
+      0.14,
+      0.94,
+      0.3
+     ],
+     "color": "#ff0000",
+     "start": 0,
+     "dur": 48,
+     "estados": [
+      [
+       1,
+       "in",
+       0.5,
+       0.008
+      ],
+      [
+       2,
+       "in",
+       1,
+       0
+      ],
+      [
+       0,
+       "color",
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "sombra": [
+    0.02,
+    0.28
+   ]
+  },
+  {
+   "scene": "tb_plano",
+   "dur": 34,
+   "src": "src/mano_reloj.mp4",
+   "in": 0.35,
+   "plate_cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": 0.1
+   },
+   "etalonaje": {
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
+   }
+  },
+  {
+   "scene": "tb_plano",
+   "dur": 152,
+   "src": "src/h_turno.mp4",
+   "in": 0.5,
+   "plate_cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": 0.3,
+    "y": 0.06
+   },
+   "etalonaje": {
+    "mix": 0.3,
+    "exposicion": 0.94,
+    "vineta": 0.42
+   },
+   "ancla": 1.0,
+   "luz": {
+    "halo": 0.13,
+    "borde": 0.42,
+    "radio": 0.04
+   },
+   "mascara": {
+    "modelo": "multiclase",
+    "sombras": 0.55,
+    "limpia": true,
+    "tiempo": true,
+    "contorno": 0.003,
+    "umbral": 0.42,
+    "rampa": 0.12,
+    "suaviza": 0.001,
+    "zona": [
+     0,
+     0,
+     0.8,
+     1
+    ]
+   },
+   "frases": [
+    {
+     "texto": "TU TURNO",
+     "fuente": "didona",
+     "peso": 900,
+     "optico": 11,
+     "tracking": 0.05,
+     "caja": [
+      0.06,
+      0.135,
+      0.94,
+      0.33
+     ],
+     "color": "#ff0000",
+     "start": 12,
+     "dur": 140,
+     "estados": "auto"
+    }
+   ],
+   "sombra": [
+    0,
+    0.2
+   ]
+  },
+  {
    "scene": "tb_cierre",
-   "dur": 121,
+   "dur": 96,
    "clean": true,
    "lineas": [
     {
-     "texto": "AI LAB™",
+     "texto": "AI LAB SCHOOL",
      "fuente": "ExtraBold",
      "x": 0.5,
      "y": 0.51,
-     "alto": 0.027,
+     "alto": 0.018,
      "start": 1,
-     "cada": 1.6
+     "cada": 1.8
     }
    ]
   }

@@ -3,78 +3,133 @@
  "h": 1080,
  "fps": 24,
  "finish": {
-  "vignette": 0,
-  "grain": 0.03,
-  "bloom": 0,
-  "soft": 0,
-  "ca": 0,
-  "cap": 1.0
+  "vignette": 0.32,
+  "grain": 0.045,
+  "bloom": 0.16,
+  "soft": 0.35,
+  "ca": 0.0008,
+  "cap": 1.0,
+  "contrast": 1.04,
+  "pivot": 80,
+  "saturation": 1.0
  },
  "shots": [
   {
-   "src": "src/cabeza_sound_tests.mp4",
+   "src": "src/habla_a.mp4",
+   "in": 2.3,
    "dur": 5,
-   "in": 0.4,
-   "finish": {
-    "vignette": 0,
-    "grain": 0,
-    "bloom": 0,
-    "soft": 0,
-    "ca": 0,
-    "cap": 1.0
-   },
-   "cam": {
-    "s": [
-     1.2,
-     1.2
-    ],
-    "x": [
-     -0.098,
-     -0.098
-    ],
-    "y": [
-     -0.098,
-     -0.098
-    ]
-   },
    "look": {
     "stops": [
      [
       0,
-      "#15110e"
+      "#040202"
+     ],
+     [
+      0.2,
+      "#160d0a"
      ],
      [
       0.5,
-      "#8a7d6c"
+      "#7a4b36"
+     ],
+     [
+      0.78,
+      "#dba680"
      ],
      [
       1,
-      "#efe7da"
+      "#fff0da"
      ]
     ],
-    "mix": 1,
-    "gamma": 1.0
-   }
+    "gamma": 0.62,
+    "mix": 0.52
+   },
+   "fx": {
+    "gain": 1.42
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.02
+    ],
+    "x": 0,
+    "y": 0
+   },
+   "post": [
+    {
+     "type": "tc_piso",
+     "pre": true,
+     "y0": 0.55,
+     "y1": 1.15,
+     "color": "#080404"
+    }
+   ],
+   "gfx": []
   },
   {
    "scene": "tc_rafaga_caras",
    "dur": 38,
    "imgs": [
-    "src/retrato_05_cma144976.jpg",
-    "src/retrato_01_cma127573.jpg",
-    "src/retrato_07_cma157105.jpg",
-    "src/retrato_08_cma97167.jpg",
-    "src/retrato_03_cma153406.jpg",
-    "src/retrato_04_cma122348.jpg",
-    "src/retrato_11_cma119701.jpg",
-    "src/retrato_06_cma152263.jpg",
-    "src/retrato_09_cma150086.jpg",
-    "src/retrato_13_cma97156.jpg",
-    "src/retrato_00_cma125246.jpg",
-    "src/retrato_12_cma302194.jpg",
-    "src/retrato_02_cma149423.jpg",
-    "src/retrato_10_cma155822.jpg",
-    "src/retrato_14_cma139730.jpg"
+    {
+     "src": "src/boxeador.mp4",
+     "t": 0.3
+    },
+    {
+     "src": "src/contrabajo.mp4",
+     "t": 0.3
+    },
+    {
+     "src": "src/boxeadora.mp4",
+     "t": 0.5
+    },
+    {
+     "src": "src/microfono.mp4",
+     "t": 0.3
+    },
+    {
+     "src": "src/cantante.mp4",
+     "t": 0.4
+    },
+    {
+     "src": "src/esquina.mp4",
+     "t": 0.4
+    },
+    {
+     "src": "src/saxofon.mp4",
+     "t": 0.4
+    },
+    {
+     "src": "src/vendas_cara.mp4",
+     "t": 0.2
+    },
+    {
+     "src": "src/audifonos.mp4",
+     "t": 0.5
+    },
+    {
+     "src": "src/pizza.mp4",
+     "t": 3.7
+    },
+    {
+     "src": "src/cuerdas.mp4",
+     "t": 1.7
+    },
+    {
+     "src": "src/examen.mp4",
+     "t": 0.6
+    },
+    {
+     "src": "src/rincon.mp4",
+     "t": 0.6
+    },
+    {
+     "src": "src/cansado.mp4",
+     "t": 1.0
+    },
+    {
+     "src": "src/golpe.mp4",
+     "t": 0.9
+    }
    ],
    "durs": [
     3,
@@ -100,370 +155,2456 @@
     17,
     22,
     28,
-    29,
-    32,
-    33,
-    34
+    32
    ],
    "looks": [
-    null,
-    "bw",
-    null,
-    null,
-    null,
-    null,
-    "bw"
+    {
+     "stops": [
+      [
+       0,
+       "#040202"
+      ],
+      [
+       0.22,
+       "#180e0b"
+      ],
+      [
+       0.52,
+       "#7b4f38"
+      ],
+      [
+       0.8,
+       "#dcae84"
+      ],
+      [
+       1,
+       "#fff2df"
+      ]
+     ],
+     "gamma": 0.86,
+     "mix": 0.5
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#040202"
+      ],
+      [
+       0.22,
+       "#180e0b"
+      ],
+      [
+       0.52,
+       "#7b4f38"
+      ],
+      [
+       0.8,
+       "#dcae84"
+      ],
+      [
+       1,
+       "#fff2df"
+      ]
+     ],
+     "gamma": 0.86,
+     "mix": 0.5
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#030303"
+      ],
+      [
+       0.35,
+       "#2d2b2a"
+      ],
+      [
+       0.72,
+       "#aea9a3"
+      ],
+      [
+       1,
+       "#f5f1ea"
+      ]
+     ],
+     "gamma": 0.85,
+     "mix": 1
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#040202"
+      ],
+      [
+       0.22,
+       "#180e0b"
+      ],
+      [
+       0.52,
+       "#7b4f38"
+      ],
+      [
+       0.8,
+       "#dcae84"
+      ],
+      [
+       1,
+       "#fff2df"
+      ]
+     ],
+     "gamma": 0.86,
+     "mix": 0.5
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#040202"
+      ],
+      [
+       0.22,
+       "#180e0b"
+      ],
+      [
+       0.52,
+       "#7b4f38"
+      ],
+      [
+       0.8,
+       "#dcae84"
+      ],
+      [
+       1,
+       "#fff2df"
+      ]
+     ],
+     "gamma": 0.86,
+     "mix": 0.5
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#030303"
+      ],
+      [
+       0.35,
+       "#2d2b2a"
+      ],
+      [
+       0.72,
+       "#aea9a3"
+      ],
+      [
+       1,
+       "#f5f1ea"
+      ]
+     ],
+     "gamma": 0.85,
+     "mix": 1
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#040202"
+      ],
+      [
+       0.22,
+       "#180e0b"
+      ],
+      [
+       0.52,
+       "#7b4f38"
+      ],
+      [
+       0.8,
+       "#dcae84"
+      ],
+      [
+       1,
+       "#fff2df"
+      ]
+     ],
+     "gamma": 0.86,
+     "mix": 0.5
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#040202"
+      ],
+      [
+       0.22,
+       "#180e0b"
+      ],
+      [
+       0.52,
+       "#7b4f38"
+      ],
+      [
+       0.8,
+       "#dcae84"
+      ],
+      [
+       1,
+       "#fff2df"
+      ]
+     ],
+     "gamma": 0.86,
+     "mix": 0.5
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#040202"
+      ],
+      [
+       0.22,
+       "#180e0b"
+      ],
+      [
+       0.52,
+       "#7b4f38"
+      ],
+      [
+       0.8,
+       "#dcae84"
+      ],
+      [
+       1,
+       "#fff2df"
+      ]
+     ],
+     "gamma": 0.86,
+     "mix": 0.5
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#030303"
+      ],
+      [
+       0.35,
+       "#2d2b2a"
+      ],
+      [
+       0.72,
+       "#aea9a3"
+      ],
+      [
+       1,
+       "#f5f1ea"
+      ]
+     ],
+     "gamma": 0.85,
+     "mix": 1
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#040202"
+      ],
+      [
+       0.22,
+       "#180e0b"
+      ],
+      [
+       0.52,
+       "#7b4f38"
+      ],
+      [
+       0.8,
+       "#dcae84"
+      ],
+      [
+       1,
+       "#fff2df"
+      ]
+     ],
+     "gamma": 0.86,
+     "mix": 0.5
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#030303"
+      ],
+      [
+       0.35,
+       "#2d2b2a"
+      ],
+      [
+       0.72,
+       "#aea9a3"
+      ],
+      [
+       1,
+       "#f5f1ea"
+      ]
+     ],
+     "gamma": 0.85,
+     "mix": 1
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#040202"
+      ],
+      [
+       0.22,
+       "#180e0b"
+      ],
+      [
+       0.52,
+       "#7b4f38"
+      ],
+      [
+       0.8,
+       "#dcae84"
+      ],
+      [
+       1,
+       "#fff2df"
+      ]
+     ],
+     "gamma": 0.86,
+     "mix": 0.5
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#040202"
+      ],
+      [
+       0.22,
+       "#180e0b"
+      ],
+      [
+       0.52,
+       "#7b4f38"
+      ],
+      [
+       0.8,
+       "#dcae84"
+      ],
+      [
+       1,
+       "#fff2df"
+      ]
+     ],
+     "gamma": 0.86,
+     "mix": 0.5
+    },
+    {
+     "stops": [
+      [
+       0,
+       "#040202"
+      ],
+      [
+       0.22,
+       "#180e0b"
+      ],
+      [
+       0.52,
+       "#7b4f38"
+      ],
+      [
+       0.8,
+       "#dcae84"
+      ],
+      [
+       1,
+       "#fff2df"
+      ]
+     ],
+     "gamma": 0.86,
+     "mix": 0.5
+    }
    ],
    "ojos": [
     0.5,
-    0.3
+    0.31
    ],
-   "alto_cara": 0.155,
-   "enderezar": 0.0,
+   "alto_cara": 0.19,
+   "enderezar": 0.35,
    "fondo": {
-    "giro": 20,
+    "giro": 16,
     "zoom": 0.12
    },
    "fondo_inicial": {
-    "src": "src/cabeza_sound_tests.mp4",
-    "in": 0.6
+    "src": "src/habla_a.mp4",
+    "in": 2.5
    },
-   "grano": 0.05,
-   "nitidez": 0.6,
+   "grano": 0.02,
+   "nitidez": 0.5,
    "look": "none",
    "ventana": {
-    "ancho": 0.82,
-    "arriba": 0.16,
-    "abajo": 0.48
+    "ancho": 0.98,
+    "arriba": 0.24,
+    "abajo": 0.5
    }
   },
   {
-   "src": "src/cabeza_sound_tests.mp4",
-   "dur": 81,
-   "in": 1.8,
-   "finish": {
-    "vignette": 0,
-    "grain": 0,
-    "bloom": 0,
-    "soft": 0,
-    "ca": 0,
-    "cap": 1.0
-   },
-   "cam": {
-    "s": [
-     1.0,
-     1.0
-    ]
-   },
+   "src": "src/habla_b.mp4",
+   "in": 0.3,
+   "dur": 74,
    "look": {
     "stops": [
      [
       0,
-      "#15110e"
+      "#040202"
+     ],
+     [
+      0.2,
+      "#160d0a"
      ],
      [
       0.5,
-      "#8a7d6c"
+      "#7a4b36"
+     ],
+     [
+      0.78,
+      "#dba680"
      ],
      [
       1,
-      "#efe7da"
+      "#fff0da"
      ]
     ],
-    "mix": 1,
-    "gamma": 1.0
+    "gamma": 0.62,
+    "mix": 0.52
    },
+   "fx": {
+    "gain": 1.42
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.02
+    ],
+    "x": 0,
+    "y": 0
+   },
+   "post": [
+    {
+     "type": "tc_piso",
+     "pre": true,
+     "y0": 0.55,
+     "y1": 1.15,
+     "color": "#080404"
+    }
+   ],
    "gfx": [
     {
      "type": "tc_tarjetas",
-     "start": 0,
-     "auto": {
-      "srcs": [
-       "src/tarjeta_a00_cma159467.jpg",
-       "src/tarjeta_a01_cma162786.jpg",
-       "src/tarjeta_a02_cma167668.jpg",
-       "src/tarjeta_a03_cma169038.jpg",
-       "src/tarjeta_a04_cma285671.jpg",
-       "src/tarjeta_a05_cma307214.jpg",
-       "src/tarjeta_a06_cma313232.jpg",
-       "src/tarjeta_a07_cma325419.jpg",
-       "src/tarjeta_b00_cma313228.jpg",
-       "src/tarjeta_b01_cma127571.jpg",
-       "src/tarjeta_b02_cma153753.jpg",
-       "src/tarjeta_b03_cma151298.jpg",
-       "src/tarjeta_b04_cma449707.jpg",
-       "src/tarjeta_b05_cma135238.jpg",
-       "src/tarjeta_b06_cma167142.jpg",
-       "src/tarjeta_b07_cma150507.jpg"
-      ],
-      "n": 20,
-      "cada": 2,
-      "inicio": 0,
-      "zona": [
-       0.0,
-       0.46,
-       1.0,
-       1.0
-      ],
-      "evitar": [
-       0.36,
-       0.0,
-       0.64,
-       0.56
-      ],
-      "tam": [
-       [
-        0.125,
-        0.3
+     "base": "cuadro",
+     "tarjetas": [
+      {
+       "src": "src/guitarra.mp4",
+       "vivo": true,
+       "f": 0,
+       "x": 0.02,
+       "y": 0.5,
+       "w": 0.13,
+       "h": 0.28,
+       "in": 0.5,
+       "recorte": [
+        0.35,
+        0.5,
+        1.0
        ],
-       [
-        0.19,
-        0.44
-       ]
-      ],
-      "fases": 2,
-      "semilla": 7,
-      "looks": [
-       "bw",
-       "bw",
-       "bw",
-       "bw",
-       "bw",
-       "bw",
-       "bw",
-       "bw"
-      ]
-     }
+       "look": {
+        "stops": [
+         [
+          0,
+          "#030303"
+         ],
+         [
+          0.35,
+          "#2d2b2a"
+         ],
+         [
+          0.72,
+          "#aea9a3"
+         ],
+         [
+          1,
+          "#f5f1ea"
+         ]
+        ],
+        "gamma": 0.85,
+        "mix": 1
+       },
+       "empuje": 0.035,
+       "z": 0
+      },
+      {
+       "src": "src/piano.mp4",
+       "vivo": true,
+       "f": 2,
+       "x": 0.17,
+       "y": 0.66,
+       "w": 0.14,
+       "h": 0.3,
+       "in": 0.3,
+       "recorte": [
+        0.5,
+        0.5,
+        1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#030303"
+         ],
+         [
+          0.35,
+          "#2d2b2a"
+         ],
+         [
+          0.72,
+          "#aea9a3"
+         ],
+         [
+          1,
+          "#f5f1ea"
+         ]
+        ],
+        "gamma": 0.85,
+        "mix": 1
+       },
+       "empuje": 0.035,
+       "z": 1
+      },
+      {
+       "src": "src/masa.mp4",
+       "vivo": true,
+       "f": 4,
+       "x": 0.31,
+       "y": 0.6,
+       "w": 0.12,
+       "h": 0.27,
+       "in": 1.0,
+       "recorte": [
+        0.5,
+        0.55,
+        1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#030303"
+         ],
+         [
+          0.35,
+          "#2d2b2a"
+         ],
+         [
+          0.72,
+          "#aea9a3"
+         ],
+         [
+          1,
+          "#f5f1ea"
+         ]
+        ],
+        "gamma": 0.85,
+        "mix": 1
+       },
+       "empuje": 0.035,
+       "z": 2
+      },
+      {
+       "src": "src/vendas.mp4",
+       "vivo": true,
+       "f": 6,
+       "x": 0.58,
+       "y": 0.56,
+       "w": 0.13,
+       "h": 0.3,
+       "in": 1.0,
+       "recorte": [
+        0.5,
+        0.4,
+        1.1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#030303"
+         ],
+         [
+          0.35,
+          "#2d2b2a"
+         ],
+         [
+          0.72,
+          "#aea9a3"
+         ],
+         [
+          1,
+          "#f5f1ea"
+         ]
+        ],
+        "gamma": 0.85,
+        "mix": 1
+       },
+       "empuje": 0.035,
+       "z": 3
+      },
+      {
+       "src": "src/taller.mp4",
+       "vivo": true,
+       "f": 8,
+       "x": 0.72,
+       "y": 0.68,
+       "w": 0.14,
+       "h": 0.28,
+       "in": 0.5,
+       "recorte": [
+        0.75,
+        0.5,
+        1.2
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#030303"
+         ],
+         [
+          0.35,
+          "#2d2b2a"
+         ],
+         [
+          0.72,
+          "#aea9a3"
+         ],
+         [
+          1,
+          "#f5f1ea"
+         ]
+        ],
+        "gamma": 0.85,
+        "mix": 1
+       },
+       "empuje": 0.035,
+       "z": 4
+      },
+      {
+       "src": "src/barro.mp4",
+       "vivo": true,
+       "f": 10,
+       "x": 0.86,
+       "y": 0.52,
+       "w": 0.13,
+       "h": 0.29,
+       "in": 0.3,
+       "recorte": [
+        0.5,
+        0.5,
+        1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#030303"
+         ],
+         [
+          0.35,
+          "#2d2b2a"
+         ],
+         [
+          0.72,
+          "#aea9a3"
+         ],
+         [
+          1,
+          "#f5f1ea"
+         ]
+        ],
+        "gamma": 0.85,
+        "mix": 1
+       },
+       "empuje": 0.035,
+       "z": 5
+      },
+      {
+       "src": "src/patineta.mp4",
+       "vivo": true,
+       "f": 12,
+       "x": 0.45,
+       "y": 0.7,
+       "w": 0.13,
+       "h": 0.27,
+       "in": 0.9,
+       "recorte": [
+        0.45,
+        0.5,
+        1.1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#030303"
+         ],
+         [
+          0.35,
+          "#2d2b2a"
+         ],
+         [
+          0.72,
+          "#aea9a3"
+         ],
+         [
+          1,
+          "#f5f1ea"
+         ]
+        ],
+        "gamma": 0.85,
+        "mix": 1
+       },
+       "empuje": 0.035,
+       "z": 6
+      },
+      {
+       "src": "src/examen.mp4",
+       "vivo": true,
+       "f": 14,
+       "x": 0.06,
+       "y": 0.74,
+       "w": 0.13,
+       "h": 0.25,
+       "in": 2.0,
+       "recorte": [
+        0.42,
+        0.45,
+        1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#030303"
+         ],
+         [
+          0.35,
+          "#2d2b2a"
+         ],
+         [
+          0.72,
+          "#aea9a3"
+         ],
+         [
+          1,
+          "#f5f1ea"
+         ]
+        ],
+        "gamma": 0.85,
+        "mix": 1
+       },
+       "empuje": 0.035,
+       "z": 7
+      },
+      {
+       "src": "src/rincon.mp4",
+       "vivo": true,
+       "f": 16,
+       "x": 0.0,
+       "y": 0.58,
+       "w": 0.19,
+       "h": 0.42,
+       "in": 0.3,
+       "recorte": [
+        0.5,
+        0.45,
+        1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 8
+      },
+      {
+       "src": "src/tambor.mp4",
+       "vivo": true,
+       "f": 18,
+       "x": 0.6,
+       "y": 0.6,
+       "w": 0.19,
+       "h": 0.4,
+       "in": 0.4,
+       "recorte": [
+        0.5,
+        0.5,
+        1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 9
+      },
+      {
+       "src": "src/audifonos.mp4",
+       "vivo": true,
+       "f": 20,
+       "x": 0.17,
+       "y": 0.52,
+       "w": 0.16,
+       "h": 0.36,
+       "in": 0.2,
+       "recorte": [
+        0.45,
+        0.45,
+        1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 10
+      },
+      {
+       "src": "src/pizza.mp4",
+       "vivo": true,
+       "f": 22,
+       "x": 0.8,
+       "y": 0.46,
+       "w": 0.2,
+       "h": 0.38,
+       "in": 0.5,
+       "recorte": [
+        0.55,
+        0.4,
+        1.1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 11
+      },
+      {
+       "src": "src/contrabajo.mp4",
+       "vivo": true,
+       "f": 24,
+       "x": 0.32,
+       "y": 0.63,
+       "w": 0.18,
+       "h": 0.37,
+       "in": 6.6,
+       "recorte": [
+        0.5,
+        0.5,
+        1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 12
+      },
+      {
+       "src": "src/baile.mp4",
+       "vivo": true,
+       "f": 26,
+       "x": 0.76,
+       "y": 0.7,
+       "w": 0.18,
+       "h": 0.3,
+       "in": 1.0,
+       "recorte": [
+        0.45,
+        0.5,
+        1.2
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 13
+      },
+      {
+       "src": "src/cuerdas.mp4",
+       "vivo": true,
+       "f": 28,
+       "x": 0.48,
+       "y": 0.66,
+       "w": 0.17,
+       "h": 0.34,
+       "in": 0.3,
+       "recorte": [
+        0.5,
+        0.4,
+        1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 14
+      },
+      {
+       "src": "src/barro.mp4",
+       "vivo": true,
+       "f": 30,
+       "x": 0.13,
+       "y": 0.74,
+       "w": 0.2,
+       "h": 0.26,
+       "in": 2.4,
+       "recorte": [
+        0.5,
+        0.5,
+        1.3
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 15
+      }
+     ]
+    },
+    {
+     "type": "tc_subtitulo",
+     "color": "#f6efe4",
+     "x": 0.73,
+     "y0": 0.22,
+     "size": 0.031,
+     "paso": 0.035,
+     "frases": [
+      {
+       "t": "Eso no sale\nen los videos.",
+       "f": 4,
+       "hasta": 34
+      },
+      {
+       "t": "Nadie sube\nel intento uno.",
+       "f": 34,
+       "hasta": 74
+      }
+     ]
     }
    ]
   },
   {
    "src": "black",
-   "dur": 62,
+   "color": "#030202",
+   "dur": 58,
    "look": "none",
    "gfx": [
     {
      "type": "tc_tarjetas",
-     "start": 0,
+     "base": "cuadro",
      "tarjetas": [
       {
-       "src": "src/pintura_incendio_cma122351.jpg",
+       "src": "src/salon.mp4",
+       "vivo": true,
        "f": 0,
        "x": 0.4,
        "y": 0.3,
        "w": 0.2,
        "h": 0.4,
-       "z": 3,
+       "in": 0.2,
        "recorte": [
         0.5,
-        0.42,
-        2.0
-       ]
+        0.6,
+        1.4
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 3,
+       "sincro": true
       },
       {
-       "src": "src/pintura_incendio_cma122351.jpg",
+       "src": "src/salon.mp4",
+       "vivo": true,
        "f": 1,
        "x": 0.62,
        "y": 0.58,
        "w": 0.17,
        "h": 0.25,
-       "z": 4,
+       "in": 0.2,
        "recorte": [
-        0.62,
-        0.78,
-        3.2
-       ]
+        0.3,
+        0.85,
+        2.4
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 4,
+       "sincro": true
       },
       {
-       "src": "src/pintura_incendio_cma122351.jpg",
+       "src": "src/salon.mp4",
+       "vivo": true,
        "f": 2,
        "x": 0.16,
        "y": 0.1,
        "w": 0.17,
        "h": 0.38,
-       "z": 1,
+       "in": 0.2,
        "recorte": [
         0.22,
-        0.62,
-        2.6
-       ]
+        0.45,
+        2.0
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 1,
+       "sincro": true
       },
       {
-       "src": "src/pintura_incendio_cma122351.jpg",
+       "src": "src/salon.mp4",
+       "vivo": true,
        "f": 2,
        "x": 0.22,
-       "y": 0.72,
+       "y": 0.7,
        "w": 0.4,
        "h": 0.25,
-       "z": 0,
+       "in": 0.2,
        "recorte": [
         0.45,
-        0.6,
-        1.25
-       ]
+        0.55,
+        1.0
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 0,
+       "sincro": true
       },
       {
-       "src": "src/pintura_incendio_cma122351.jpg",
+       "src": "src/salon.mp4",
+       "vivo": true,
        "f": 4,
        "x": 0.3,
        "y": 0.08,
        "w": 0.37,
        "h": 0.21,
-       "z": 5,
+       "in": 0.2,
        "recorte": [
         0.5,
-        0.28,
-        1.5
-       ]
+        0.3,
+        1.2
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 5,
+       "sincro": true
       },
       {
-       "src": "src/pintura_incendio_cma122351.jpg",
+       "src": "src/salon.mp4",
+       "vivo": true,
        "f": 4,
        "x": 0.72,
        "y": 0.06,
        "w": 0.145,
        "h": 0.32,
-       "z": 6,
+       "in": 0.2,
        "recorte": [
-        0.7,
-        0.4,
-        3.6
-       ]
+        0.6,
+        0.45,
+        2.6
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 6,
+       "sincro": true
       }
-     ],
-     "base": "cuadro"
+     ]
     },
     {
      "type": "tc_palabras",
      "modo": "parrafo",
-     "start": 0,
+     "x": 0.065,
+     "y0": 0.57,
+     "size": 0.04,
+     "paso": 0.042,
+     "espacio": 0.32,
+     "color": "#f6efe4",
      "lineas": [
       [
        [
-        "Porque",
+        "Subimos",
         0
        ],
        [
-        "querer",
-        5
+        "el",
+        6
        ],
        [
-        "aprender",
+        "día",
+        9
+       ]
+      ],
+      [
+       [
+        "en",
+        17
+       ],
+       [
+        "que",
+        20
+       ],
+       [
+        "por",
+        24
+       ],
+       [
+        "fin",
+        28
+       ]
+      ],
+      [
+       [
+        "salió.",
+        36
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/habla_a.mp4",
+   "in": 5.9,
+   "dur": 58,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040202"
+     ],
+     [
+      0.2,
+      "#160d0a"
+     ],
+     [
+      0.5,
+      "#7a4b36"
+     ],
+     [
+      0.78,
+      "#dba680"
+     ],
+     [
+      1,
+      "#fff0da"
+     ]
+    ],
+    "gamma": 0.62,
+    "mix": 0.52
+   },
+   "fx": {
+    "gain": 1.42
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.02
+    ],
+    "x": 0,
+    "y": 0
+   },
+   "post": [
+    {
+     "type": "tc_piso",
+     "pre": true,
+     "y0": 0.55,
+     "y1": 1.15,
+     "color": "#080404"
+    }
+   ],
+   "gfx": [
+    {
+     "type": "tc_tarjetas",
+     "base": "cuadro",
+     "tarjetas": [
+      {
+       "src": "src/examen.mp4",
+       "vivo": true,
+       "f": 10,
+       "x": 0.6,
+       "y": 0.12,
+       "w": 0.24,
+       "h": 0.4,
+       "in": 1.0,
+       "recorte": [
+        0.45,
+        0.5,
+        1.05
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#030303"
+         ],
+         [
+          0.35,
+          "#2d2b2a"
+         ],
+         [
+          0.72,
+          "#aea9a3"
+         ],
+         [
+          1,
+          "#f5f1ea"
+         ]
+        ],
+        "gamma": 0.85,
+        "mix": 1
+       },
+       "empuje": 0.035,
+       "z": 0
+      },
+      {
+       "src": "src/cantante.mp4",
+       "vivo": true,
+       "f": 32,
+       "x": 0.7,
+       "y": 0.42,
+       "w": 0.26,
+       "h": 0.46,
+       "in": 0.4,
+       "recorte": [
+        0.52,
+        0.4,
+        1.05
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 1
+      }
+     ]
+    },
+    {
+     "type": "tc_subtitulo",
+     "color": "#f6efe4",
+     "x": 0.115,
+     "y0": 0.8,
+     "size": 0.031,
+     "paso": 0.035,
+     "frases": [
+      {
+       "t": "Comparas\ntu día uno",
+       "f": 6,
+       "hasta": 30
+      },
+      {
+       "t": "con su\ndía mil.",
+       "f": 30,
+       "hasta": 58
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "tc_muro",
+   "dur": 86,
+   "gfx": [
+    {
+     "type": "tc_tarjetas",
+     "base": "cuadro",
+     "tarjetas": [
+      {
+       "src": "src/harina.mp4",
+       "vivo": true,
+       "f": 0,
+       "x": 0.055,
+       "y": 0.09,
+       "w": 0.25,
+       "h": 0.56,
+       "in": 0.2,
+       "recorte": [
+        0.5,
+        0.55,
+        1.0
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "luz": 1.22,
+       "z": 0
+      },
+      {
+       "src": "src/acorde.mp4",
+       "vivo": true,
+       "f": 27,
+       "x": 0.375,
+       "y": 0.33,
+       "w": 0.25,
+       "h": 0.58,
+       "in": 0.3,
+       "recorte": [
+        0.6,
+        0.5,
+        1.05
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#030303"
+         ],
+         [
+          0.35,
+          "#2d2b2a"
+         ],
+         [
+          0.72,
+          "#aea9a3"
+         ],
+         [
+          1,
+          "#f5f1ea"
+         ]
+        ],
+        "gamma": 0.85,
+        "mix": 1
+       },
+       "empuje": 0.035,
+       "luz": 1.7,
+       "z": 1
+      },
+      {
+       "src": "src/golpe.mp4",
+       "vivo": true,
+       "f": 54,
+       "x": 0.695,
+       "y": 0.09,
+       "w": 0.25,
+       "h": 0.56,
+       "in": 0.1,
+       "recorte": [
+        0.36,
+        0.35,
+        1.1
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "z": 2
+      }
+     ]
+    },
+    {
+     "type": "tc_palabras",
+     "modo": "parrafo",
+     "x": 0.055,
+     "y0": 0.755,
+     "size": 0.04,
+     "paso": 0.043,
+     "espacio": 0.32,
+     "color": "#f6efe4",
+     "lineas": [
+      [
+       [
+        "el",
+        3
+       ],
+       [
+        "pan",
+        6
+       ]
+      ],
+      [
+       [
+        "que",
+        11
+       ],
+       [
+        "no",
         14
        ]
       ],
       [
        [
-        "todo",
-        25
+        "subió",
+        17
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "tc_palabras",
+     "modo": "parrafo",
+     "x": 0.375,
+     "y0": 0.175,
+     "size": 0.04,
+     "paso": 0.043,
+     "espacio": 0.32,
+     "color": "#f6efe4",
+     "lineas": [
+      [
+       [
+        "el",
+        30
        ],
        [
-        "a la vez",
-        29
-       ],
-       [
-        "también",
+        "acorde",
         33
        ]
       ],
       [
        [
-        "puede",
-        39
+        "que",
+        38
+       ]
+      ],
+      [
+       [
+        "zumbó",
+        42
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "tc_palabras",
+     "modo": "parrafo",
+     "x": 0.695,
+     "y0": 0.755,
+     "size": 0.04,
+     "paso": 0.043,
+     "espacio": 0.32,
+     "color": "#f6efe4",
+     "lineas": [
+      [
+       [
+        "el",
+        56
        ],
        [
-        "frenarte",
-        46
+        "golpe",
+        59
+       ]
+      ],
+      [
+       [
+        "que",
+        64
+       ],
+       [
+        "no",
+        67
+       ]
+      ],
+      [
+       [
+        "viste",
+        70
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/nudillos.mp4",
+   "in": 0.5,
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040202"
+     ],
+     [
+      0.22,
+      "#180e0b"
+     ],
+     [
+      0.52,
+      "#7b4f38"
+     ],
+     [
+      0.8,
+      "#dcae84"
+     ],
+     [
+      1,
+      "#fff2df"
+     ]
+    ],
+    "gamma": 0.86,
+    "mix": 0.5
+   },
+   "fx": {
+    "gain": 1.1
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0710000000000002
+    ],
+    "x": [
+     0.010000000000000009,
+     0.010000000000000009
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "tc_subtitulo",
+     "color": "#ffffff",
+     "x": 0.5,
+     "y0": 0.505,
+     "size": 0.04,
+     "paso": 0.03,
+     "peso": "Inter-SemiBold",
+     "frases": [
+      {
+       "t": "otra",
+       "f": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/boxeadora.mp4",
+   "in": 1.3,
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040202"
+     ],
+     [
+      0.22,
+      "#180e0b"
+     ],
+     [
+      0.52,
+      "#7b4f38"
+     ],
+     [
+      0.8,
+      "#dcae84"
+     ],
+     [
+      1,
+      "#fff2df"
+     ]
+    ],
+    "gamma": 0.86,
+    "mix": 0.5
+   },
+   "fx": {
+    "gain": 1.1
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0710000000000002
+    ],
+    "x": [
+     0.010000000000000009,
+     0.010000000000000009
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "tc_subtitulo",
+     "color": "#ffffff",
+     "x": 0.5,
+     "y0": 0.505,
+     "size": 0.04,
+     "paso": 0.03,
+     "peso": "Inter-SemiBold",
+     "frases": [
+      {
+       "t": "vez",
+       "f": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/tambor.mp4",
+   "in": 0.9,
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040202"
+     ],
+     [
+      0.22,
+      "#180e0b"
+     ],
+     [
+      0.52,
+      "#7b4f38"
+     ],
+     [
+      0.8,
+      "#dcae84"
+     ],
+     [
+      1,
+      "#fff2df"
+     ]
+    ],
+    "gamma": 0.86,
+    "mix": 0.5
+   },
+   "fx": {
+    "gain": 1.1
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0710000000000002
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "tc_subtitulo",
+     "color": "#ffffff",
+     "x": 0.5,
+     "y0": 0.505,
+     "size": 0.04,
+     "paso": 0.03,
+     "peso": "Inter-SemiBold",
+     "frases": [
+      {
+       "t": "otra",
+       "f": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/patineta.mp4",
+   "in": 0.5,
+   "dur": 9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040202"
+     ],
+     [
+      0.22,
+      "#180e0b"
+     ],
+     [
+      0.52,
+      "#7b4f38"
+     ],
+     [
+      0.8,
+      "#dcae84"
+     ],
+     [
+      1,
+      "#fff2df"
+     ]
+    ],
+    "gamma": 0.86,
+    "mix": 0.5
+   },
+   "fx": {
+    "gain": 0.62
+   },
+   "cam": {
+    "s": [
+     1.18,
+     1.2389999999999999
+    ],
+    "x": [
+     0.08999999999999997,
+     0.08999999999999997
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "tc_subtitulo",
+     "color": "#ffffff",
+     "x": 0.5,
+     "y0": 0.505,
+     "size": 0.04,
+     "paso": 0.03,
+     "peso": "Inter-SemiBold",
+     "frases": [
+      {
+       "t": "vez",
+       "f": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "tc_muro",
+   "dur": 52,
+   "gfx": [
+    {
+     "type": "tc_tarjetas",
+     "base": "cuadro",
+     "tarjetas": [
+      {
+       "src": "src/vendas.mp4",
+       "vivo": true,
+       "f": 0,
+       "x": 0.31,
+       "y": 0.09,
+       "w": 0.38,
+       "h": 0.82,
+       "in": 0.2,
+       "recorte": [
+        0.5,
+        0.5,
+        1.0
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "luz": 1.1,
+       "z": 0
+      }
+     ]
+    },
+    {
+     "type": "tc_subtitulo",
+     "color": "#f6efe4",
+     "x": 0.5,
+     "y0": 0.66,
+     "size": 0.03,
+     "peso": "Inter-SemiBold",
+     "frases": [
+      {
+       "t": "Primero van",
+       "f": 4
+      }
+     ]
+    },
+    {
+     "type": "tc_palabras",
+     "modo": "cartel",
+     "palabras": [
+      [
+       "CIEN",
+       9,
+       22
+      ],
+      [
+       "INTENTOS",
+       22,
+       36
+      ],
+      [
+       "MALOS.",
+       36,
+       60
+      ]
+     ],
+     "x": 0.5,
+     "y0": 0.84,
+     "ancho": 0.72,
+     "alto_max": 0.085,
+     "color": "#f6efe4"
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "color": "#030202",
+   "dur": 54,
+   "look": "none",
+   "gfx": [
+    {
+     "type": "tc_tarjetas",
+     "base": "cuadro",
+     "tarjetas": [
+      {
+       "src": "src/baile.mp4",
+       "vivo": true,
+       "f": 0,
+       "x": 0.3,
+       "y": 0.08,
+       "w": 0.4,
+       "h": 0.62,
+       "in": 1.6,
+       "recorte": [
+        0.44,
+        0.5,
+        1.12
+       ],
+       "look": {
+        "stops": [
+         [
+          0,
+          "#040202"
+         ],
+         [
+          0.22,
+          "#180e0b"
+         ],
+         [
+          0.52,
+          "#7b4f38"
+         ],
+         [
+          0.8,
+          "#dcae84"
+         ],
+         [
+          1,
+          "#fff2df"
+         ]
+        ],
+        "gamma": 0.86,
+        "mix": 0.5
+       },
+       "empuje": 0.035,
+       "luz": 1.15,
+       "z": 0
+      }
+     ]
+    },
+    {
+     "type": "tc_palabras",
+     "modo": "parrafo",
+     "x": 0.285,
+     "y0": 0.7,
+     "size": 0.06,
+     "paso": 0.062,
+     "espacio": 0.32,
+     "color": "#f6efe4",
+     "lineas": [
+      [
+       [
+        "Empezar",
+        4
+       ],
+       [
+        "mal",
+        10
+       ]
+      ],
+      [
+       [
+        "también",
+        19
+       ],
+       [
+        "es",
+        25
+       ],
+       [
+        "empezar.",
+        29
        ]
       ]
      ],
-     "x": 0.07,
-     "y0": 0.555,
-     "paso": 0.037,
-     "size": 0.036,
-     "espacio": 0.4,
-     "over_finish": true
+     "cursiva": true
     }
    ]
+  },
+  {
+   "src": "src/habla_b.mp4",
+   "in": 7.4,
+   "dur": 60,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#040202"
+     ],
+     [
+      0.2,
+      "#160d0a"
+     ],
+     [
+      0.5,
+      "#7a4b36"
+     ],
+     [
+      0.78,
+      "#dba680"
+     ],
+     [
+      1,
+      "#fff0da"
+     ]
+    ],
+    "gamma": 0.62,
+    "mix": 0.52
+   },
+   "fx": {
+    "gain": 1.42
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.02
+    ],
+    "x": 0,
+    "y": 0
+   },
+   "post": [
+    {
+     "type": "tc_piso",
+     "pre": true,
+     "y0": 0.55,
+     "y1": 1.15,
+     "color": "#080404"
+    }
+   ],
+   "gfx": [
+    {
+     "type": "tc_subtitulo",
+     "color": "#f6efe4",
+     "x": 0.73,
+     "y0": 0.3,
+     "size": 0.031,
+     "paso": 0.035,
+     "frases": [
+      {
+       "t": "Hoy te toca\nel número uno.",
+       "f": 8,
+       "hasta": 60
+      }
+     ]
+    }
+   ],
+   "tout": {
+    "type": "fadeout",
+    "frames": 8,
+    "to": 1.0
+   }
   }
  ],
- "captions": [],
  "gfx": [
   {
    "type": "tc_palabras",
    "modo": "columnas",
    "start": 0,
-   "dur": 39,
+   "dur": 43,
    "over_finish": true,
    "palabras": [
     {
-     "w": "Con",
+     "w": "Todos",
      "f": 0,
      "col": 0,
      "lin": 0
     },
     {
-     "w": "IA",
+     "w": "ellos",
      "f": 5,
      "col": 1,
      "lin": 0
     },
     {
-     "w": "puedes",
-     "f": 14,
+     "w": "lo",
+     "f": 13,
      "col": 0,
      "lin": 1
     },
     {
-     "w": "ser",
-     "f": 23,
-     "col": 1,
-     "lin": 1
-    },
-    {
-     "w": "mil",
-     "f": 25,
+     "w": "hicieron",
+     "f": 16,
      "col": 0,
      "lin": 2
     },
     {
-     "w": "personas",
+     "w": "mal",
+     "f": 24,
+     "col": 1,
+     "lin": 1
+    },
+    {
+     "w": "primero",
      "f": 32,
      "col": 1,
      "lin": 2
     }
    ],
-   "x_izq": 0.215,
-   "x_der": 0.785,
-   "y0": 0.47,
+   "x_izq": 0.2,
+   "x_der": 0.8,
+   "y0": 0.5,
    "paso": 0.0585,
-   "size": 0.064
-  },
-  {
-   "type": "tc_subtitulo",
-   "start": 39,
-   "dur": 85,
-   "over_finish": true,
-   "x": 0.2,
-   "y0": 0.3,
-   "paso": 0.03,
-   "size": 0.03,
-   "frases": [
-    {
-     "t": "y aprender cosas que\nnunca imaginaste",
-     "f": 0,
-     "hasta": 35
-    },
-    {
-     "t": "sin empezar de cero",
-     "f": 35,
-     "hasta": 55
-    },
-    {
-     "t": "aunque hoy no sepas\nnada de código",
-     "f": 55
-    }
-   ]
+   "size": 0.064,
+   "sombra": 0.05
   }
  ]
 }

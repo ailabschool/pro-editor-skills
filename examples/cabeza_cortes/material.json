@@ -1,11 +1,32 @@
 {
- "aviso": "«The Grand Design» (Prelinger) no trae marca explícita de dominio público en su ficha: úsalo para probar; antes de publicar cámbialo por un clip tuyo o con licencia clara.",
+ "aviso": "Los clips son de Mixkit con «Stock Video Free License»: se pueden usar dentro de un video, también comercial, pero no se redistribuyen sueltos; por eso no vienen en el repo. Revisa la licencia en la ficha de cada clip (mixkit.co): los marcados «Restricted License» no sirven para una empresa ni para YouTube.",
  "archivos": [
-  {
-   "a": "src/conferencista_grand_design.mp4",
-   "item": "200768_The_Grand_Design_R2",
-   "ini": "04:04",
-   "dur": 18
-  }
+  {"a": "src/ella_cerca.mp4", "url": "https://assets.mixkit.co/videos/52193/52193-1080.mp4", "ini": 1.0, "dur": 5.4},
+  {"a": "src/ella_mesa.mp4", "url": "https://assets.mixkit.co/videos/52191/52191-1080.mp4", "ini": 4.6, "dur": 8.2},
+  {"a": "src/ella_media.mp4", "url": "https://assets.mixkit.co/videos/52184/52184-1080.mp4", "ini": 3.0, "dur": 5.0},
+  {"a": "src/ella_perfil.mp4", "url": "https://assets.mixkit.co/videos/52188/52188-1080.mp4", "ini": 7.6, "dur": 3.4},
+  {"a": "src/masa.mp4", "url": "https://assets.mixkit.co/videos/42467/42467-1080.mp4", "ini": 5.2, "dur": 2.0},
+  {"a": "src/guitarra.mp4", "url": "https://assets.mixkit.co/videos/42824/42824-1080.mp4", "ini": 1.8, "dur": 2.2},
+  {"a": "src/piano.mp4", "url": "https://assets.mixkit.co/videos/44140/44140-1080.mp4", "ini": 5.6, "dur": 2.4},
+  {"a": "src/dibujo.mp4", "url": "https://assets.mixkit.co/videos/2858/2858-1080.mp4", "ini": 3.4, "dur": 1.6},
+  {"a": "src/cuchillo.mp4", "url": "https://assets.mixkit.co/videos/43055/43055-1080.mp4", "ini": 2.0, "dur": 1.6},
+  {"a": "src/bateria.mp4", "url": "https://assets.mixkit.co/videos/44135/44135-1080.mp4", "ini": 5.0, "dur": 2.0},
+  {"a": "src/cuello_vasija.mp4", "url": "https://assets.mixkit.co/videos/1980/1980-1080.mp4", "ini": 8.6, "dur": 3.4},
+  {"a": "src/mano_moto.mp4", "url": "https://assets.mixkit.co/videos/41934/41934-1080.mp4", "ini": 2.4, "dur": 2.0},
+  {"a": "src/nudo.mp4", "url": "https://assets.mixkit.co/videos/41030/41030-1080.mp4", "ini": 3.0, "dur": 6.4},
+  {"a": "src/panadero.mp4", "url": "https://assets.mixkit.co/videos/42463/42463-1080.mp4", "ini": 0.5, "dur": 2.4},
+  {"a": "src/masa_golpe.mp4", "url": "https://assets.mixkit.co/videos/42466/42466-1080.mp4", "ini": 3.2, "dur": 2.0},
+  {"a": "src/mecanico.mp4", "url": "https://assets.mixkit.co/videos/41935/41935-1080.mp4", "ini": 1.6, "dur": 2.2},
+  {"a": "src/piano_cerca.mp4", "url": "https://assets.mixkit.co/videos/44143/44143-1080.mp4", "ini": 2.0, "dur": 2.2},
+  {"a": "src/celular.mp4", "url": "https://assets.mixkit.co/videos/4915/4915-1080.mp4", "ini": 2.0, "dur": 2.0},
+  {"a": "src/barro_mal.mp4", "url": "https://assets.mixkit.co/videos/40013/40013-1080.mp4", "ini": 0.6, "dur": 2.2},
+  {"a": "src/barro_lucha.mp4", "url": "https://assets.mixkit.co/videos/1973/1973-1080.mp4", "ini": 6.0, "dur": 2.6},
+  {"a": "src/barro_abre.mp4", "url": "https://assets.mixkit.co/videos/1974/1974-1080.mp4", "ini": 4.4, "dur": 2.6},
+  {"a": "src/barro_cilindro.mp4", "url": "https://assets.mixkit.co/videos/1977/1977-1080.mp4", "ini": 6.0, "dur": 2.2},
+  {"a": "src/taller_barro.mp4", "url": "https://assets.mixkit.co/videos/40014/40014-1080.mp4", "ini": 2.4, "dur": 2.4},
+  {"a": "src/faro.mp4", "url": "https://assets.mixkit.co/videos/41944/41944-1080.mp4", "ini": 3.2, "dur": 2.2},
+  {"a": "src/mano_moto2.mp4", "url": "https://assets.mixkit.co/videos/41934/41934-1080.mp4", "ini": 7.2, "dur": 2.0},
+  {"a": "src/vidrio.mp4", "url": "https://assets.mixkit.co/videos/4175/4175-1080.mp4", "ini": 3.0, "dur": 2.0},
+  {"a": "src/cafe.mp4", "url": "https://assets.mixkit.co/videos/810/810-1080.mp4", "ini": 11.5, "dur": 2.0}
  ]
 }

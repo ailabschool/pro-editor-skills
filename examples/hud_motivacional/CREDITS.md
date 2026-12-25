@@ -1,7 +1,41 @@
 # Créditos del material (hud_motivacional)
 
-Nada del reel de referencia (Instagram De9p0GAKVAV) se reutiliza ni se imita: ni las personas, ni sus tomas, ni los cuadros de la pared,
-ni las palabras o el texto del HUD. Todo es dominio público / CC0 o generado por código. El texto en pantalla es propio (aprender IA).
+Nada del reel de referencia (De9p0GAKVAV) se reutiliza: ni personas, ni tomas, ni sus palabras. El texto en pantalla es propio.
+
+## Lo que usa el video
+
+Tomas de **Mixkit** (mixkit.co), con la *Mixkit Stock Video Free License*: se pueden usar dentro de un video, también comercial, pero **no redistribuir como clip suelto**. Por eso ni los clips ni lo que sale de ellos (`p_*_mate.mp4`, `t_*.jpg`) vienen en el repo: los trae y los calcula `python3 kit/material.py examples/hud_motivacional`. Consultadas el 25 de diciembre de 2026; la licencia puede cambiar, revísala antes de publicar: https://mixkit.co/license/
+
+Las personas son modelos del rodaje, sin identificar. Las palabras son del narrador, no de ellas.
+
+| Archivo | Toma | Desde (s) | Dura (s) | Licencia |
+|---|---|---|---|---|
+| `src/p_frente.mp4` | https://mixkit.co/free-stock-video/intimidating-face-of-a-martial-arts-fighter-40995/ | 1.5 | 1.1 | Free (tiene 1080p) ¹ |
+| `src/p_venda.mp4` | https://mixkit.co/free-stock-video/girl-putting-a-bandage-on-her-hands-before-a-fight-40987/ | 3.3 | 1.6 | Free (tiene 1080p) ¹ |
+| `src/p_guante.mp4` | https://mixkit.co/free-stock-video/person-putting-on-gloves-for-mixed-martial-arts-40994/ | 0.6 | 1.4 | Free (tiene 1080p) ¹ |
+| `src/p_herida.mp4` | https://mixkit.co/free-stock-video/face-of-a-fighter-exhausted-during-a-fight-40988/ | 0.2 | 1.6 | Free (aviso de Mixkit) |
+| `src/p_sudor.mp4` | https://mixkit.co/free-stock-video/look-of-an-exhausted-mixed-martial-arts-fighter-40978/ | 2.6 | 1.6 | Free (aviso de Mixkit) |
+| `src/p_golpe1.mp4` | https://mixkit.co/free-stock-video/point-of-view-fighting-in-a-ring-against-a-girl-40980/ | 0.3 | 1.6 | Free (tiene 1080p) ¹ |
+| `src/p_golpe2.mp4` | https://mixkit.co/free-stock-video/intense-mixed-martial-arts-combat-between-two-women-40985/ | 4.8 | 1.6 | Free (aviso de Mixkit) |
+| `src/p_golpe3.mp4` | https://mixkit.co/free-stock-video/point-of-view-fighting-in-a-ring-against-a-girl-40980/ | 3.0 | 2.2 | Free (tiene 1080p) ¹ |
+| `src/p_golpe4.mp4` | https://mixkit.co/free-stock-video/point-of-view-fighting-in-a-ring-against-a-woman-40984/ | 0.4 | 2.0 | Free (aviso de Mixkit) |
+| `src/p_reja.mp4` | https://mixkit.co/free-stock-video/two-women-fighting-on-the-edge-of-a-ring-40982/ | 2.4 | 2.0 | Free (aviso de Mixkit) |
+| `src/p_sentada.mp4` | https://mixkit.co/free-stock-video/mixed-martial-arts-fighter-sitting-in-a-ring-40983/ | 2.0 | 6.4 | Free (tiene 1080p) ¹ |
+| `src/p_mirada.mp4` | https://mixkit.co/free-stock-video/face-of-a-fighter-exhausted-during-a-fight-40988/ | 7.6 | 3.4 | Free (aviso de Mixkit) |
+| `src/p_rostro.mp4` | https://mixkit.co/free-stock-video/look-of-an-exhausted-mixed-martial-arts-fighter-40978/ | 14.6 | 2.5 | Free (aviso de Mixkit) |
+| `src/p_calienta.mp4` | https://mixkit.co/free-stock-video/female-fighter-spinning-in-a-ring-to-warm-up-40986/ | 14.2 | 2.4 | Free (aviso de Mixkit) |
+| `src/p_perfil.mp4` | https://mixkit.co/free-stock-video/young-wrestler-woman-warming-up-on-a-ring-40976/ | 15.0 | 3.6 | Free (tiene 1080p) ¹ |
+| `src/p_espalda.mp4` | https://mixkit.co/free-stock-video/young-wrestler-woman-warming-up-on-a-ring-40976/ | 8.0 | 4.2 | Free (tiene 1080p) ¹ |
+| `src/p_puno.mp4` | https://mixkit.co/free-stock-video/female-fighter-spinning-in-a-ring-to-warm-up-40986/ | 16.6 | 2.2 | Free (aviso de Mixkit) |
+| `src/p_amanece.mp4` | https://mixkit.co/free-stock-video/silhouette-of-woman-stretching-her-arms-780/ | 7.2 | 2.75 | Free (aviso de Mixkit) |
+
+¹ No tengo guardado el aviso `copyrightNotice` de esa ficha; el clip sí existe en 1080p, y en Mixkit los de licencia restringida solo salen en 720p (comprobado en 24 clips con aviso: 12 libres y 12 restringidos, 24 aciertos). Confírmalo en su página antes de publicar.
+
+Mates: MediaPipe (Apache-2.0). Marco, rótulos, palabras, franjas y túnel: `kit/fx/hm_hud_motivacional.py`.
+
+## Material de la versión anterior (ya no lo usa el EDL)
+
+Se conserva en `src/` porque es de dominio público o CC0 y sirve para probar las demás escenas del plugin.
 
 | Archivo | Título | Autor / fuente | Licencia declarada | URL |
 |---|---|---|---|---|
@@ -26,11 +60,4 @@ ni las palabras o el texto del HUD. Todo es dominio público / CC0 o generado po
 | `src/tarjeta_b06_cma167142.jpg` | Portrait of a Man (1880) | Gustave Caillebotte · Cleveland Museum of Art | CC0 (Open Access) | https://clevelandart.org/art/2009.157 |
 | `src/pintura_incendio_cma122351.jpg` | The Burning of the Houses of Lords and Commons, 16 October 1834 (1835) | J. M. W. Turner · Cleveland Museum of Art | CC0 (Open Access) | https://clevelandart.org/art/1942.647 |
 
-Generado por código (`kit/fx/hm_hud_motivacional.py`, sin fuente externa): planos y dibujos técnicos, pizarra y trama de gis, marco HUD con sus
-etiquetas, palabras rojas, calendario, pared roja, banda de luz, chispas, estela y luna, cerros, renglones de código, caja de ojos.
-
 Tipografías (SIL OFL 1.1): Inter, Montserrat y Shadows Into Light (`kit/fonts/`), UnifrakturCook e IBM Plex Mono (`kit/fonts/hm/`).
-
-Notas: los títulos Prelinger se apoyan en la etiqueta de dominio público del propio archive.org (no verificada película por película).
-Los clips de persona, el cielo y las pinturas se copiaron de otros ejemplos de este repo (`perfil_biografico`, `siluetas_contraste`,
-`tarjetas_cabeza`); las pinturas se redujeron a 420 px. Los dos clips de fuego se bajaron para este ejemplo.

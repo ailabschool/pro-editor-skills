@@ -1,172 +1,172 @@
-"""Reconstrucción de «cabeza parlante con cortes de apoyo» (ref. DbDyLzSRqMI) — 4 tramos con sus tiempos exactos:
-A 16.417–33.333 s · B 40.958–47.75 s · C 53.875–55.042 s · D 72.875–73.417 + 73.958–74.458 s  (622 cuadros, 24 fps, 1440×1080).
-Material de dominio público en src/ (ver CREDITS.md); textos propios en español.
-Uso: python3 build_edl.py && python3 ../../kit/proedit.py edl.json out.mp4   (o --still N out.png)
-     python3 build_edl.py --formato 16:9  -> edl_169.json (1920×1080)   |   --formato 9:16 -> edl_916.json (1080×1920)
-En 9:16 cambian las posiciones (F(nativo, vertical)): lo que iba lado a lado se apila y el texto queda en el área segura."""
+"""«Lo que saben tus manos»: video-ensayo de cabeza parlante con cortes de apoyo filmados (gramática medida en DbDyLzSRqMI).
+
+Una persona conversa en un estudio de luz cálida (cuatro encuadres del mismo rodaje) y cada idea se corta a una toma real de
+manos trabajando, de 0.25 a 1.2 s. El subtítulo es de 1 a 3 palabras, chico, y cambia de lugar: a los lados de la cara, sobre el
+pecho, sobre la toma, apilado junto al grabado, en cursiva en el remate y acumulado alrededor de la cara en el cierre.
+
+  python3 ../../kit/material.py .             baja y corta los clips (Mixkit, licencia gratuita; no vienen en el repo)
+  python3 build_edl.py --formato 16:9         -> edl_169.json (1920×1080)
+  python3 build_edl.py --formato 9:16         -> edl_916.json (1080×1920)
+  python3 build_edl.py                        -> edl.json     (1440×1080, el 4:3 de la referencia)
+  python3 ../../kit/proedit.py edl_169.json --sheet hoja.jpg --every 12
+
+Para hacer el tuyo: cambia GUION (la lista de planos del final) y los clips de material.json. Lo demás son las medidas del estilo.
+"""
 import json, os, argparse
 _ap = argparse.ArgumentParser(); _ap.add_argument("--formato", choices=["4:3", "16:9", "9:16"], default="4:3")
 FMT = _ap.parse_args().formato
-WH = {"4:3": (1440, 1080), "16:9": (1920, 1080), "9:16": (1080, 1920)}[FMT]
+W, H = {"4:3": (1440, 1080), "16:9": (1920, 1080), "9:16": (1080, 1920)}[FMT]
 OUT = {"4:3": "edl.json", "16:9": "edl_169.json", "9:16": "edl_916.json"}[FMT]
 V = FMT == "9:16"
 
-def F(nat, v):
-    """Valor según formato: nativo/16:9 o vertical."""
-    return v if V else nat
+def F(h, v):
+    """Valor según formato: apaisado o vertical."""
+    return v if V else h
 
 BLANCO, OSCURO, ROJO = "#ffffff", "#141414", "#dc2d21"
-SUB = 0.084          # tamaño del subtítulo (fracción del alto): «l» = 0.052 H, x-height 0.035 H medidas
-Y_CAB = 0.718        # alto del subtítulo sobre la persona (centro)
-HEAD = "src/conferencista_grand_design.mp4"
+SUB = 0.084                    # subtítulo: fracción del alto en apaisado; en vertical, de 1.15 × ancho ("adapta")
+Y_CAB = F(.735, .655)          # alto del subtítulo sobre el pecho de quien habla
+
+# ------------------------------------------------------------------ luz: una sola intención para todos los clips
+def luz(exp=1.0, temp=.10, sat=.92, contraste=1.14, **kw):
+    d = {"type": "cc_etalon", "pre": True, "exp": round(exp * 1.12, 3), "temp": temp, "sat": sat, "contraste": contraste, "pivote": .34,
+         "negro": .012, "sombras": "#16383f", "luces": "#ffc98a", "fuerza": .22}
+    d.update(kw)
+    return d
+
+ELLA = dict(exp=1.40, temp=.02, sat=.96, contraste=1.04, negro=.018, hombro=.62)      # el estudio viene oscuro: se abre sin quemar la piel
+
+# ------------------------------------------------------------------ ayudas
+def encuadre(fx, fy, s=1.0, cx=.5, cy=None, asp=16 / 9):
+    """Cámara que pone el punto (fx, fy) del material (proporción asp) en (cx, cy) del cuadro con zoom s, sin orillas vacías."""
+    cy = fy if cy is None else cy
+    kx = max(1.0, asp / (W / H)) * s; ky = max(1.0, (W / H) / asp) * s
+    lim = lambda v, k: max(-(k - 1) / 2, min((k - 1) / 2, v))
+    return round(lim(cx - (.5 + (fx - .5) * kx), kx), 4), round(lim(cy - (.5 + (fy - .5) * ky), ky), 4)
 
 def T(t, at=0, until=None, x=.5, y=Y_CAB, size=SUB, color=BLANCO, kind="black", **kw):
     d = {"t": t, "at": at, "x": x, "y": y, "size": size, "color": color, "kind": kind}
     if until is not None:
         d["until"] = until
-    if color != BLANCO:
+    if color == OSCURO:
         d.setdefault("shadow", 0)
     d.update(kw)
     return d
 
-def texto(*items, **kw):
-    g = {"type": "cc_texto", "start": 0, "items": list(items)}
-    g.update(kw)
-    return g
+def sec(*words, **kw):
+    """Subtítulo que se reemplaza en el mismo lugar: (texto, cuadro), …; cada uno dura hasta que entra el siguiente."""
+    return [T(w, f, words[j + 1][1] if j + 1 < len(words) else None, **kw) for j, (w, f) in enumerate(words)]
 
-def sec(*words, y=Y_CAB, x=.5, size=SUB, color=BLANCO, end=None):
-    """Subtítulo que se reemplaza: words = [(texto, cuadro), ...]; cada uno dura hasta el siguiente."""
-    out = []
-    for j, (w, f) in enumerate(words):
-        nx = words[j + 1][1] if j + 1 < len(words) else end
-        out.append(T(w, f, nx, x=x, y=y, size=size, color=color))
-    return out
-
-def head(dur, t_in, s=1.0, gfx=(), **kw):
-    d = {"scene": "cc_cabeza", "src": HEAD, "in": t_in, "s": s, "dur": dur, "look": "none", "gfx": list(gfx)}
+def toma(clip, dur, t, foco=(.5, .5), s=1.0, v=None, cy=None, cx=.5, foco1=None, items=(), lz=None, empuje=.018, asp=16 / 9, **kw):
+    """Toma filmada. foco = punto del clip que manda en el encuadre; v = {foco, s, cy, cx} distintos en vertical;
+    foco1 = punto que manda al final (la cámara acompaña a quien se mueve); empuje = cuánto crece por segundo (0.018 = 1.8 %/s:
+    lo justo para que no esté quieta)."""
+    o = dict(foco=foco, foco1=foco1, s=s, cy=cy, cx=cx)
+    if V and v:
+        o.update(v)
+    s0, s1 = o["s"], o["s"] * (1 + empuje * dur / 24)
+    x0, y0 = encuadre(*o["foco"], s0, o["cx"], o["cy"], asp); x1, y1 = encuadre(*(o["foco1"] or o["foco"]), s1, o["cx"], o["cy"], asp)
+    d = {"src": f"src/{clip}" + ("" if "." in clip else ".mp4"), "in": t, "dur": dur, "look": "none", "post": [lz or luz()],
+         "cam": {"s": [round(s0, 4), round(s1, 4)], "x": [x0, x1], "y": [y0, y1]}}
+    if items:
+        d["gfx"] = [{"type": "cc_texto", "start": 0, "items": list(items)}]
     d.update(kw)
     return d
 
-def img(src, dur, cam, gfx=(), **kw):
-    d = {"src": src, "dur": dur, "cam": cam, "look": "none", "gfx": list(gfx)}
-    d.update(kw)
-    return d
+# los cuatro encuadres de quien habla: dónde está la cara en cada clip, a qué alto queda y qué vaso blanco se apaga ("ventanas")
+def cerca(dur, t, items=(), s=1.14, foco=(.60, .25), fin=None, **kw):
+    return toma("ella_cerca", dur, t, foco, s, dict(s=1.0, cy=None), cy=.30, foco1=fin, items=items, lz=luz(**ELLA), **kw)
+def mesa(dur, t, items=(), s=1.62, foco=(.545, .39), cy=.40, sv=1.28, fv=None, fin=None, vaso=None, **kw):
+    vaso = F([[.5, 1.0, .16, .22, .55]], vaso or [[.5, .92, .36, .15, .45]])
+    return toma("ella_mesa", dur, t, foco, s, dict(foco=fv or foco, s=sv, cy=.36), cy=cy, foco1=fin, items=items, lz=luz(**ELLA, ventanas=vaso), **kw)
+def media(dur, t, items=(), s=1.30, **kw):
+    vaso = F([[.5, 1.0, .16, .22, .55]], [[.47, .97, .34, .13, .5]])
+    return toma("ella_media", dur, t, (.575, .35), s, dict(foco=(.565, .34), s=s * .82, cy=.33), cy=.39, items=items, lz=luz(**ELLA, ventanas=vaso), **kw)
+def perfil(dur, t, items=(), s=1.0, **kw):
+    return toma("ella_perfil", dur, t, (.44, .42), s, dict(foco=(.36, .42), s=1.0), items=items, lz=luz(1.36, .0, .95, 1.10), **kw)
 
-shots = []
-# ---------------- TRAMO A (16.417 – 33.333 s)
-shots.append({"scene": "cc_negativo_numero", "dur": 31, "img": "src/pintura_cielo_tiepolo.jpg", "crop": [.05, .08, .95, .92],
-              "numero": "1956", "at": 6, "size": .56, "y": .53, "tracking": -0.07, "kind": "black",
-              "planeta": "src/tierra_nasa_as08.jpg", "planeta_crop": [.50, .22, .78, .52], "planeta_x": .66, "planeta_h": .5,
-              "look": "none", "gfx": [texto(T("El año es", 0, None, y=F(.235, .35), size=.082), T("y", 26, None, y=F(.80, .70)))]})
-shots.append({"scene": "cc_papel", "dur": 15, "look": "none",
-              "capas": [{"img": "src/grabado_retrato_pirckheimer.jpg", "crop": [.08, .03, .58, .68], "box": F([.44, .5, .37, None], [.5, .45, .5, None]), "sombra": 0}],
-              "gfx": [texto(T("este señor", 0, None, x=F(.30, .5), y=F(.69, .72))),
-                      {"type": "cc_flecha", "start": 7, "x": F(.17, .07), "y": F(.53, .5), "size": F(.085, .12)}]})
-shots.append({"scene": "cc_papel", "dur": 30, "look": "none",
-              "capas": [{"img": "src/grabado_retrato_pirckheimer.jpg", "crop": [.06, .07, .60, .52], "box": F([.29, .53, .62, None], [.5, .32, .6, None]),
-                         "sombra": 0, "mezcla": "multiplicar"}],
-              "gfx": [texto(T("bautiza", 0, None, x=F(.60, .2), y=F(.37, .585), color=OSCURO, anchor="l"),
-                            T("la", 8, None, x=F(.59, .19), y=F(.465, .64), color=OSCURO, anchor="l"),
-                            T("inteligencia", 12, None, x=F(.60, .2), y=F(.56, .695), color=ROJO, anchor="l"),
-                            T("artificial.", 22, None, x=F(.62, .22), y=F(.655, .75), color=OSCURO, anchor="l"))]})
-shots.append({"scene": "cc_papel", "dur": 29, "look": "none", "papel": "#e4e2e3",
-              "capas": [{"img": "src/grabado_imprenta_nova_reperta.jpg", "box": F([.70, .62, 2.3, None], [.9, .6, 3.2, None]), "sombra": 0, "mezcla": "multiplicar",
-                         "pasos": F([[4, [.42, .40, 1.7, None]], [8, [.5, .5, 1.04, None]]], [[4, [.3, .42, 2.2, None]], [8, [.5, .5, 1.3, None]]])}],
-              "gfx": [texto(T("Una idea", 10, None, x=F(.78, .5), y=F(.22, .2), color=OSCURO))]})
-shots.append(img("src/grabado_taller_nova_reperta.jpg", 12, {"s": [1.55, 1.6], "x": [.12, .12], "y": [.05, .05]},
-                 [texto(T("aprender,", 0, None, x=F(.44, .5), y=F(.37, .4)))]))
-shots.append(img("src/imprenta_making_books.mp4", 16, {"s": [1.05, 1.08]}, [texto(T("máquinas", 0, None, y=.60))], **{"in": 0.4}))
-shots.append(img("src/pintura_segadores_bruegel.jpg", 14, {"s": [1.0, 1.02]}, [texto(T("que piensan", 0, None, x=F(.37, .5), y=.40))]))
-shots.append(img("src/pintura_segadores_bruegel.jpg", 20, {"s": [2.1, 2.14], "x": [.22, .22], "y": [-.42, -.42]},
-                 [texto(T("como nosotros", 0, None, x=F(.55, .5), y=.40))]))
-shots.append(head(3, 0.5, 1.18, [texto(T("a una escala", 1, None))]))                              # empuje seco de 3 cuadros
-shots.append(head(47, 0.5 + 3 / 24, 1.0, [texto(*sec(("a una escala", 0), ("que el mundo", 12), ("nunca había", 22), ("visto", 30), ("antes.", 36)))]))
-shots.append(img("src/grabado_taller_nova_reperta.jpg", 25, {"s": [1.04, 1.08]},
-                 [texto(T("En", 0, None, x=F(.34, .27), y=.365), T("70", 11, None, x=F(.58, .57), y=.37, size=.19), T("años,", 19, None, x=F(.57, .56), y=F(.445, .455)))]))
-X100, Y100, YALU = F(.19, .22), F(.645, .60), F(.68, .635)
-ZONA = F([.05, .27, .77, .95], [.06, .40, .80, .93])
-shots.append(head(46, 3.0, 1.0, [texto(T("100", 0, None, x=X100, y=Y100, size=.053), T("alumnos", 20, None, x=X100, y=YALU, size=.053),
-                                       T("se volvieron", 34, None)),
-                                {"type": "cc_libros", "start": 12, "modo": "monton", "n": 7, "cada": 3, "zona": ZONA, "size": .07}]))
-shots.append(head(27, 3.0 + 46 / 24, 1.0, [texto(T("100", 0, None, x=X100, y=Y100, size=.053), T("alumnos", 0, None, x=X100, y=YALU, size=.053),
-                                                 T("se volvieron", 0, None), T("2.000.000", 0, None, x=F(.955, .93), y=F(.49, .42), size=F(.135, .12), rot=90)),
-                                           {"type": "cc_libros", "start": 0, "modo": "monton", "n": 7, "cada": 0, "zona": ZONA, "size": .07},
-                                           {"type": "cc_libros", "start": 4, "modo": "chorro", "n": 30, "cada": 1, "zona": [.80, .99, 0, .95],
-                                            "size": .075, "vel": .018, "seed": 5}]))
-shots.append(head(6, 9.0, 1.0, [texto(T("aprendiendo", 0, None))]))
-shots.append({"scene": "cc_papel", "dur": 40, "look": "none",
-              "capas": [{"img": "src/mapa_urbano_monte.jpg", "crop": [.30, .14, .70, .62], "box": [.5, .5, .50, .9], "borde": "rasgado", "sombra": .45}],
-              "pines": [{"x": x, "y": y, "at": a} for (x, y, a) in [(.47, .40, 17), (.55, .52, 18), (.40, .58, 19), (.60, .36, 19), (.52, .30, 20),
-                                                                     (.36, .44, 21), (.63, .60, 21), (.45, .68, 22), (.57, .73, 23), (.33, .30, 23),
-                                                                     (.67, .44, 24), (.42, .80, 25), (.61, .82, 26), (.50, .62, 27)]],
-              "gfx": [texto(*sec(("aprendiendo", 0), ("y enseñando", 3), ("en todo", 17), ("el mundo.", 25), y=.51))]})
-paginas = [("src/periodico_1770_a.jpg", [.27, .52, .32, .93], 1), ("src/manuscrito_hoja_1.jpg", [.50, .50, .34, .93], 5),
-           ("src/periodico_1770_b.jpg", [.64, .48, .33, .9], 9), ("src/manuscrito_hoja_2.jpg", [.44, .53, .40, .86], 17),
-           ("src/manuscrito_hoja_3.jpg", [.68, .5, .35, .9], 21), ("src/periodico_1770_a.jpg", [.36, .5, .33, .92], 25),
-           ("src/manuscrito_hoja_1.jpg", [.56, .51, .30, .9], 29), ("src/manuscrito_hoja_2.jpg", [.47, .5, .36, .84], 34)]
-shots.append({"scene": "cc_papel", "dur": 45, "look": "none",
-              "capas": [{"img": p, "box": b, "at": a, "sombra": .4} for p, b, a in paginas],
-              "gfx": [texto(*sec(("Pero eso", 0), ("también", 9), ("creó", 17), ("un gran", 25), ("problema...", 33), y=.51))]})
-# ---------------- TRAMO B (40.958 – 47.75 s)
-shots.append({"scene": "cc_articulo", "dur": 18, "look": "none", "img": "src/grabado_retrato_erasmo.jpg", "crop": [.45, .02, .95, .45],
-              "cam_s": [1.12, 1.15], "cam_x": [-.10, -.11], "cam_y": [.06, .055], "foco": [.66, .45], "dof": .8,
-              "gfx": [{"type": "cc_flecha", "start": 0, "x": F(.58, .06), "y": F(.52, .40), "size": F(.065, .11)},
-                      texto(T("este señor", 0, None, x=F(.52, .5), y=F(.60, .70), size=.09, color="#111111"),
-                            T("propuso", 7, None, x=F(.51, .5), y=F(.675, .757), size=.09, color="#111111"))]})
-shots.append(dict({"scene": "cc_papel", "dur": 26, "look": "none", "cam_s": [1.0, 1.04],
-                   "capas": [{"img": "src/grabado_retrato_erasmo.jpg", "crop": [.40, .02, .92, .33], "box": [.5, .5, 1.0, 1.0], "sombra": 0}]},
-                  gfx=
-                 [texto(T("que", 3, None, x=F(.14, .25), y=F(.25, .22), size=.075), T("era", 3, None, x=F(.14, .25), y=F(.32, .275), size=.075),
-                        T("hora", 11, None, x=F(.14, .25), y=F(.395, .33), size=.075), T("de", 19, None, x=F(.14, .25), y=F(.47, .385), size=.075),
-                        T("aprender", 23, None, x=F(.14, .25), y=F(.545, .44), size=.075))]))
-shots.append({"scene": "cc_articulo", "dur": 49, "look": "none", "modo": "resaltado", "img": "src/pintura_musicos_caravaggio.jpg",
-              "crop": [.0, .0, 1, .6], "frase": "aprender de los datos", "hl_at": 3, "hl_fin": 44,
-              "cam_s": [1.55, 1.58], "cam_x": [.16, .155], "cam_y": [.16, .16], "foco": [.42, .5], "dof": .55})
-shots.append(head(70, 10.0, 1.0, [{"type": "cc_telefono", "start": 0, "dur": 9, "frames": 9, "x": [.72, 1.3], "y": .62, "h": .64,
-                                   "rz": -14, "video": "src/multitud_achievement.mp4"},
-                                  texto(*sec(("o", 2), ("como dicen", 8), ("los ingenieros,", 20), end=48),
-                                        T("el", 48, None, x=F(.27, .5), y=F(.52, .46), size=F(.17, .15), kind="script", shadow=.03),
-                                        T("Aprendizaje", 56, None, x=F(.60, .5), y=F(.52, .56), size=F(.17, .15), kind="script", shadow=.03))]))
-# ---------------- TRAMO C (53.875 – 55.042 s)
-shots.append({"scene": "cc_chat", "dur": 28, "look": "none", "escribe": "Hola a los dos", "cps": .6,
-              "gfx": [texto(T("están", 1, None, x=F(.40, .20), y=F(.27, .185), size=.09, color="#111111", anchor="l"),
-                            T("cambiando...", 7, None, x=F(.47, .26), y=F(.35, .245), size=.09, color="#111111", anchor="l"))]})
-# ---------------- TRAMO D (72.875 – 73.417 s y 73.958 – 74.458 s)
-shots.append({"scene": "cc_alambre", "dur": 13, "look": "none", "rz": 28,
-              "gfx": [texto(*sec(("hechas por", 0), ("personas", 3)))]})
-shots.append(img("src/pintura_musicos_caravaggio.jpg", 12, {"s": [.99, .99], "rz": [-8, -8], "x": [.02, .02]},
-                 [texto(T("de esfuerzo,", 0, None))]))
+IZQ, DER = F(.19, .19), F(.82, .80)      # palabras a los lados de la cara
+YL = F(.43, .515)
+OFICIO = dict(sat=.86, contraste=1.26, negro=.03)      # tomas de taller: menos color, sombra más honda
+def barro(exp, x, y, **kw):
+    """El torno viene parejo y gris: se calienta y se deja caer la luz alrededor de las manos."""
+    return luz(exp, .20, .9, 1.34, negro=.045, tinte=.06, cae=[x, y, .50, .80], **kw)
+GRAB = "grabado_taller_hd.jpg"
+ASP_CARAV = 1.2876
+XG = {"16:9": .655, "9:16": .07, "4:3": .13}[FMT]          # orilla izquierda del rótulo junto al grabado
+PREGUNTA = [T("¿Qué", 0, x=F(.21, .17), y=F(.24, .17)), T("quieres", 7, x=F(.80, .78), y=F(.24, .17)),
+            T("que", 16, x=F(.19, .14), y=F(.47, .46)), T("aprendan", 21, x=F(.82, .77), y=F(.47, .515))]
 
-# texto detrás de la persona (máscara MediaPipe): una palabra lateral que el cuerpo tapa
-shots[11]["gfx"][0]["items"].append(T("¡mira!", 34, None, x=F(.80, .76), y=.40, size=.075, detras=True))
+# ------------------------------------------------------------------ GUION: un renglón por plano
+GUION = [
+    # gancho
+    cerca(20, 1.18, [T("Tus", 0, x=IZQ, y=YL), T("manos", 0, x=F(.83, .76), y=YL)], s=1.10, foco=(.585, .25), fin=(.64, .25)),
+    toma("masa", 10, .4, (.45, .5), 1.0, items=[T("saben")], lz=luz(1.22, .14, contraste=1.25, cae=[.45, .55, .55, .75])),
+    toma("guitarra", 11, .9, (.62, .55), 1.05, dict(foco=(.60, .55), s=1.05), items=[T("algo", x=F(.36, .5), y=F(.30, .26))], lz=luz(1.3, .06)),
+    media(10, .50, [T("que tú")]),
+    media(11, .50 + 10 / 24, [T("no puedes")], s=1.50),
+    media(16, .50 + 21 / 24, [T("explicar.", size=F(.135, .14), y=F(.745, .69))], s=1.86),
+    # ráfaga: seis oficios en un segundo y medio, sin una palabra
+    toma("piano", 6, .6, (.6, .5), 1.0, dict(foco=(.62, .5)), lz=luz(1.1, .0)),
+    toma("cuchillo", 6, .5, (.55, .5), 1.25, dict(foco=(.6, .5), s=1.1), lz=luz(.86, .20, .55, 1.3, negro=.03, cae=[.55, .5, .45, .8])),
+    toma("vidrio", 6, .5, (.55, .5), 1.0, dict(foco=(.60, .5)), lz=luz(.62, .10, .9, 1.35, negro=.03, cae=[.52, .5, .5, .75])),
+    toma("dibujo", 6, .4, (.45, .55), 1.1, dict(foco=(.36, .55)), lz=luz(.74, .24, .8, 1.3, negro=.04, cae=[.45, .5, .5, .8])),
+    toma("mano_moto", 6, .5, (.45, .5), 1.0, dict(foco=(.45, .5)), lz=luz(1.25, -.02)),
+    toma("cafe", 7, .4, (.55, .5), 1.0, dict(foco=(.52, .5)), lz=luz(.76, .14, .8, 1.25, negro=.03, cae=[.52, .5, .5, .7])),
+    # la prueba
+    mesa(24, .40, [T("Haz", 0, x=IZQ, y=YL), T("la prueba:", 6, x=F(.82, .765), y=YL)]),
+    toma("nudo", 15, .5, (.55, .42), 1.0, dict(foco=(.53, .42)), items=[T("explícame")], lz=luz(.80, .22, .85, 1.3, negro=.04, cae=[.52, .45, .48, .85])),
+    toma("nudo", 14, 4.6, (.55, .44), 1.75, dict(foco=(.55, .44), s=1.5), cy=.45, items=[T("un nudo")], lz=luz(.80, .22, .85, 1.3, negro=.04, cae=[.5, .45, .5, .8])),
+    mesa(33, 2.50, [T("sin mover", 0, None, x=F(.17, .5), y=F(YL, .60)), T("las manos.", 13, x=F(.83, .5), y=F(YL, .655))], s=1.16, foco=(.555, .38), cy=.38, sv=1.0, vaso=[[.55, .85, .32, .22, .42]]),
+    cerca(17, .02, [T("¿Ves?", 3)], foco=(.475, .30), fin=(.485, .30)),
+    # el nombre: el grabado de cerca, y luego sobre papel con la palabra en rojo
+    toma(GRAB, 12, 0, (.90, .47), 2.4, dict(foco=(.905, .47), s=2.0, cy=.42), cy=.46, asp=1.338, items=[T("Se llama", y=F(.74, .655))], lz=luz(.72, .16, .8, 1.3, negro=.03, cae=[.5, .5, .5, .8])),
+    toma(GRAB, 12, 0, (.57, .56), 2.1, dict(foco=(.575, .55), s=1.9, cy=.45), cy=.5, asp=1.338, items=[T("memoria", y=F(.74, .655))], lz=luz(.72, .16, .8, 1.3, negro=.03, cae=[.5, .5, .5, .8])),
+    {"scene": "cc_papel", "dur": 28, "look": "none", "papel": "#d9d3c8", "arruga": .35, "cam_s": [1.0, 1.02],
+     "capas": [{"img": "src/" + GRAB, "crop": [.025, .03, .972, .905], "box": F([.335, .5, .755, None], [.5, .36, .90, None]) if FMT != "4:3" else [.5, .39, .74, None], "sombra": .30}],
+     "gfx": [{"type": "cc_texto", "start": 0, "items": [
+         T("memoria", 0, x=XG, y=F(.46, .60) if FMT != "4:3" else .845, color=OSCURO, anchor="l"),
+         T("procedimental.", 3, x=XG, y=F(.555, .655) if FMT != "4:3" else .935, size=F(.080, .118), color=ROJO, shadow=0, anchor="l")]}]},
+    # tres oficios
+    toma("panadero", 18, .3, (.52, .35), 1.0, dict(foco=(.55, .4)), items=[T("La del panadero")], lz=luz(1.45, .16, negro=.03)),
+    toma("masa_golpe", 18, .45, (.6, .5), 1.05, dict(foco=(.68, .5)), items=[T("que ya no mide.", x=F(.29, .5), y=F(.74, .70))], lz=luz(1.2, .16, contraste=1.25, cae=[.6, .55, .5, .75])),
+    toma("mecanico", 17, .4, (.5, .5), 1.0, dict(foco=(.45, .5)), items=[T("La del mecánico", y=F(.5, .5))], lz=luz(1.5, .0)),
+    toma("mano_moto2", 8, .3, (.5, .5), 1.1, dict(foco=(.48, .5)), items=[T("que oye", y=F(.5, .5))], lz=luz(1.3, .0)),
+    toma("faro", 15, .45, (.42, .5), 1.0, dict(foco=(.41, .5)), items=[T("la falla.", x=F(.80, .5), y=F(.20, .20))], lz=luz(.92, .10, .85, 1.25)),
+    toma("pintura_musicos_caravaggio.jpg", 8, 0, (.29, .62), 1.9, dict(foco=(.25, .62), s=1.5, cy=.48), cy=.48, asp=ASP_CARAV, items=[T("La de quien toca")], lz=luz(.95, .06, .95, 1.1)),
+    toma("piano_cerca", 11, .4, (.5, .4), 1.0, items=[T("La de quien toca")], lz=luz(1.05, .0)),
+    toma("bateria", 18, .1, (.42, .45), 1.0, dict(foco=(.36, .45)), items=[T("sin mirar.", x=F(.62, .5), y=F(.24, .30))], lz=luz(1.3, .05)),
+    # el giro
+    perfil(26, .9, [T("Y eso", 0, 9, x=F(.72, .5), y=F(.26, Y_CAB)), T("no se aprende", 9, x=F(.72, .5), y=F(.26, Y_CAB))]),
+    toma("celular", 17, .3, (.52, .5), 1.0, dict(foco=(.55, .5)), items=[T("mirando.", x=F(.80, .5), y=F(.80, .74))], lz=luz(1.05, .06)),
+    # la escalera: mal, menos mal, sola
+    toma("barro_mal", 12, .5, (.60, .42), 1.0, dict(foco=(.57, .45)), items=[T("Primero", x=F(.30, .5), y=F(.36, .66))], lz=barro(1.22, .58, .4)),
+    toma("barro_lucha", 17, .7, (.56, .45), 1.25, dict(foco=(.56, .45), s=1.1), items=[T("sale mal.")], lz=barro(.96, .55, .45)),
+    toma("taller_barro", 10, 1.0, (.50, .5), 1.0, dict(foco=(.50, .5)), items=[T("Luego,")], lz=luz(1.05, .16, .85, 1.25, negro=.03)),
+    toma("barro_abre", 14, .7, (.60, .55), 1.1, dict(foco=(.60, .55), s=1.05), items=[T("menos mal.", x=F(.25, .5))], lz=barro(1.0, .52, .5)),
+    toma("barro_cilindro", 15, .4, (.54, .5), 1.0, dict(foco=(.54, .5)), items=[T("Y un día", y=F(.5, .5))], lz=barro(.86, .52, .5)),
+    toma("cuello_vasija", 38, .9, (.55, .45), 1.12, dict(foco=(.57, .45), s=1.0), items=[
+        T("sale", 0, x=F(.22, .27), y=F(.60, .575)), T("sola.", 10, x=F(.29, .5), y=F(.79, .67), size=F(.34, .36), kind="script", shadow=.02)], lz=barro(.86, .58, .42)),
+    # cierre: la pregunta se queda alrededor de la cara; un reencuadre seco para la última
+    mesa(34, 5.0, PREGUNTA, s=1.30, foco=(.612, .43), fin=(.645, .44), cy=.42, sv=1.04, vaso=[[.40, .85, .42, .26, .40]]),
+    mesa(37, 5.0 + 34 / 24, [dict(q, at=0) for q in PREGUNTA] + [T("tus manos?", 0, y=F(.755, .665), size=F(.115, .125))],
+         s=1.52, foco=(.650, .44), fin=(.685, .45), cy=.42, sv=1.20, vaso=[[.40, .87, .46, .27, .38]]),
+]
 
-if FMT == "16:9":
-    # los planos de papel se componen en 4:3 (las capas miden alto × 4/3): sus x se cierran hacia el centro para que
-    # imagen, texto y flecha conserven la distancia medida; el resto de planos llena el ancho tal cual.
-    PX = lambda x: round(.5 + (x - .5) * .75, 4)
-    for sh in shots:
-        if sh.get("scene") != "cc_papel":
-            continue
-        for c in sh.get("capas", []):
-            if not (c["box"][2] >= .98 and (c["box"][3] or 0) >= .98):
-                c["box"] = [PX(c["box"][0])] + list(c["box"][1:])
-                c["pasos"] = [[f, [PX(b[0])] + list(b[1:])] for f, b in c.get("pasos", [])]
-                if not c["pasos"]:
-                    del c["pasos"]
-        for g in sh.get("gfx", []):
-            if g["type"] == "cc_texto":
-                for it in g["items"]:
-                    it["x"] = PX(it.get("x", .5))
-            elif g["type"] == "cc_flecha":
-                g["x"], g["size"] = PX(g["x"]), round(g["size"] * .75, 4)
-
-if FMT != "4:3":      # "adapta": los gráficos cc_* miden y se acomodan para el formato (sin la clave no cambian nada)
-    for sh in shots:
-        for g in sh.get("gfx", []):
+shots = GUION
+for sh in shots:
+    for g in sh.get("gfx", []):
+        if FMT != "4:3":
             g["adapta"] = True
 
-edl = {"w": WH[0], "h": WH[1], "fps": 24,
-       "finish": {"vignette": .18, "grain": .018, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0, "scanlines": 0, "saturation": .74, "contrast": 1.06, "pivot": 110},
+edl = {"w": W, "h": H, "fps": 24,
+       "finish": {"vignette": .22, "grain": .022, "bloom": .10, "soft": 0, "ca": 0, "cap": 1.0, "scanlines": 0, "saturation": 1.0, "contrast": 1.0},
        "shots": shots, "captions": [], "gfx": []}
 json.dump(edl, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), OUT), "w"), ensure_ascii=False, indent=1)
-print(OUT, "cuadros:", sum(s["dur"] for s in shots), "planos:", len(shots))
+n = sum(s["dur"] for s in shots)
+print(OUT, "cuadros:", n, f"({n / 24:.1f} s)", "planos:", len(shots), f"({len(shots) / (n / 24):.2f} por segundo)")
+if __name__ == "__main__" and os.environ.get("TIEMPOS"):
+    g = 0
+    for s in shots:
+        print(f"{g / 24:6.2f}  {s['dur']:3d}  {s.get('src', s.get('scene'))[4:]:22s} ", " / ".join(i["t"] for gx in s.get("gfx", []) for i in gx.get("items", [])))
+        g += s["dur"]

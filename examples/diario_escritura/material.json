@@ -1,29 +1,247 @@
 {
- "aviso": "«Computer Calculator for Math and Science» (Prelinger) no trae marca explícita de dominio público en su ficha: úsalo para probar; antes de publicar cámbialo por material tuyo o con licencia clara.",
+ "aviso": "Clips de Mixkit (licencia gratuita de Mixkit): se pueden usar dentro de un video, también comercial, pero no redistribuir sueltos. Por eso no vienen en el repo: este comando los baja de su fuente y los corta igual.",
  "archivos": [
   {
-   "a": "src/mano_escribe.mp4",
-   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
-   "ini": "00:58",
-   "dur": 4
+   "a": "src/reloj.mp4",
+   "url": "https://assets.mixkit.co/videos/28900/28900-2160.mp4",
+   "ini": 2.0,
+   "dur": 4.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
   },
   {
-   "a": "src/alumna_clase.mp4",
-   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
-   "ini": "14:26",
-   "dur": 6
+   "a": "src/cama.mp4",
+   "url": "https://assets.mixkit.co/videos/51399/51399-2160.mp4",
+   "ini": 3.0,
+   "dur": 5.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
   },
   {
-   "a": "src/pizarron.mp4",
-   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
-   "ini": "15:58",
-   "dur": 4
+   "a": "src/mirada.mp4",
+   "url": "https://assets.mixkit.co/videos/51390/51390-2160.mp4",
+   "ini": 15.2,
+   "dur": 5.2,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
   },
   {
-   "a": "src/teclas.mp4",
-   "item": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
-   "ini": "05:26",
-   "dur": 3
+   "a": "src/ventana.mp4",
+   "url": "https://assets.mixkit.co/videos/51393/51393-2160.mp4",
+   "ini": 8.4,
+   "dur": 5.2,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/telefono.mp4",
+   "url": "https://assets.mixkit.co/videos/51396/51396-2160.mp4",
+   "ini": 0.3,
+   "dur": 4.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/perfil.mp4",
+   "url": "https://assets.mixkit.co/videos/51401/51401-2160.mp4",
+   "ini": 3.0,
+   "dur": 4.4,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/sala_v.mp4",
+   "url": "https://assets.mixkit.co/videos/51404/51404-1080.mp4",
+   "ini": 0.2,
+   "dur": 6.0,
+   "tam": [
+    1080,
+    1920
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/sala_h.mp4",
+   "url": "https://assets.mixkit.co/videos/51403/51403-2160.mp4",
+   "ini": 4.0,
+   "dur": 6.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/pluma.mp4",
+   "url": "https://assets.mixkit.co/videos/42655/42655-2160.mp4",
+   "ini": 2.5,
+   "dur": 4.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/techo.mp4",
+   "url": "https://assets.mixkit.co/videos/51383/51383-2160.mp4",
+   "ini": 0.3,
+   "dur": 3.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cierra.mp4",
+   "url": "https://assets.mixkit.co/videos/51385/51385-2160.mp4",
+   "ini": 11.2,
+   "dur": 5.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/buro.mp4",
+   "url": "https://assets.mixkit.co/videos/1793/1793-1080.mp4",
+   "ini": 1.0,
+   "dur": 4.4,
+   "tam": [
+    1080,
+    1920
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/diario_v.mp4",
+   "url": "https://assets.mixkit.co/videos/4953/4953-1080.mp4",
+   "ini": 1.6,
+   "dur": 4.0,
+   "tam": [
+    1080,
+    1920
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/diario_h.mp4",
+   "url": "https://assets.mixkit.co/videos/4951/4951-2160.mp4",
+   "ini": 1.4,
+   "dur": 4.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/resorte.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/99909/1717715134/99909-video-2160.mp4",
+   "ini": 1.4,
+   "dur": 3.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/renglones.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/99890/1717186770/99890-video-2160.mp4",
+   "ini": 1.0,
+   "dur": 4.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cenital.mp4",
+   "url": "https://assets.mixkit.co/videos/51400/51400-2160.mp4",
+   "ini": 6.6,
+   "dur": 2.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/laptop.mp4",
+   "url": "https://assets.mixkit.co/videos/51388/51388-2160.mp4",
+   "ini": 3.0,
+   "dur": 2.4,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/almohada.mp4",
+   "url": "https://assets.mixkit.co/videos/51394/51394-2160.mp4",
+   "ini": 0.8,
+   "dur": 2.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/manos_cara.mp4",
+   "url": "https://assets.mixkit.co/videos/51324/51324-2160.mp4",
+   "ini": 4.0,
+   "dur": 2.4,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/abrazo.mp4",
+   "url": "https://assets.mixkit.co/videos/51387/51387-2160.mp4",
+   "ini": 6.6,
+   "dur": 2.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/lampara.mp4",
+   "url": "https://assets.mixkit.co/videos/51402/51402-2160.mp4",
+   "ini": 3.6,
+   "dur": 5.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
   }
  ]
 }

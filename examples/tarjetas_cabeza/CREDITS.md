@@ -1,6 +1,47 @@
-# Créditos del material (tarjetas_cabeza)
+# Créditos del ejemplo `tarjetas_cabeza` («El intento uno»)
 
-Todo es de dominio público / CC0 o generado por código. Nada del reel original (DfTSYM_NBV7) se reutiliza: ni la persona, ni las imágenes, ni los textos.
+Todo lo filmado viene de **Mixkit** (https://mixkit.co), con licencia **Mixkit Stock Video Free License** (https://mixkit.co/license/#videoFree): se puede usar gratis dentro de un video, también comercial y sin atribución, pero **no se puede redistribuir el clip suelto**. Por eso los clips no están en el repo: `python3 kit/material.py examples/tarjetas_cabeza` los baja de su fuente y los corta igual. La licencia de cada ficha se comprobó una por una el 25 de diciembre de 2026.
+
+> **Ojo con Mixkit:** no todo ahí es de uso comercial. Los clips que solo se ofrecen en 720p suelen traer «Mixkit Restricted License» (uso personal). Mira la licencia en la ficha antes de usar uno nuevo.
+
+Las personas que aparecen son modelos de esas tomas. La pieza no las identifica ni les atribuye lo que dice el texto: el texto es de quien narra, y «lo hicieron mal primero» habla de cualquiera que aprendió un oficio, no de ellas.
+
+Nada del reel de referencia (DfTSYM_NBV7) se reutiliza: ni la persona, ni las imágenes, ni los textos. El fondo carmesí se genera por código (`tc_muro`).
+
+| Archivo | Título en Mixkit | Licencia | Desde, dura | Ficha |
+|---|---|---|---|---|
+| `src/habla_a.mp4` | A trio of young women chatting on a podcast | Free | 0.2 s, 8.6 s | https://mixkit.co/free-stock-video/a-trio-of-young-women-chatting-on-a-podcast-52179/ |
+| `src/habla_b.mp4` | Three young ladies chatting on a podcast | Free | 0.4 s, 11.2 s | https://mixkit.co/free-stock-video/three-young-ladies-chatting-on-a-podcast-52180/ |
+| `src/boxeador.mp4` | Portrait of a boxer training | Free | 0.2 s, 2.0 s | https://mixkit.co/free-stock-video/portrait-of-a-boxer-training-40955/ |
+| `src/contrabajo.mp4` | Talented bassist playing double bass | Free | 0.3 s, 9.4 s | https://mixkit.co/free-stock-video/talented-bassist-playing-double-bass-50335/ |
+| `src/boxeadora.mp4` | Female boxer punching a boxing bag | Free | 0.4 s, 4.6 s | https://mixkit.co/free-stock-video/female-boxer-punching-a-boxing-bag-40270/ |
+| `src/microfono.mp4` | Portrait of a man talking in a podcast | Free | 3.8 s, 2.0 s | https://mixkit.co/free-stock-video/portrait-of-a-man-talking-in-a-podcast-44041/ |
+| `src/esquina.mp4` | Wetting a boxer between rounds | Free | 5.6 s, 2.0 s | https://mixkit.co/free-stock-video/wetting-a-boxer-between-rounds-40965/ |
+| `src/cantante.mp4` | Talented female singer in a fancy old place | Free | 5.6 s, 3.4 s | https://mixkit.co/free-stock-video/talented-female-singer-in-a-fancy-old-place-50326/ |
+| `src/pizza.mp4` | Chef doing acrobatics with the dough of a pizza | Free | 0.0 s, 5.0 s | https://mixkit.co/free-stock-video/chef-doing-acrobatics-with-the-dough-of-a-pizza-42472/ |
+| `src/vendas_cara.mp4` | Portrait of an amateur boxer while training | Free | 1.2 s, 2.0 s | https://mixkit.co/free-stock-video/portrait-of-an-amateur-boxer-while-training-40256/ |
+| `src/saxofon.mp4` | Musician emotionally playing a saxophone | Free | 8.8 s, 2.0 s | https://mixkit.co/free-stock-video/musician-emotionally-playing-a-saxophone-50337/ |
+| `src/audifonos.mp4` | Face of a man talking while recording a podcast | Free | 1.4 s, 3.4 s | https://mixkit.co/free-stock-video/face-of-a-man-talking-while-recording-a-podcast-44031/ |
+| `src/cuerdas.mp4` | Female boxer resting after her training | Free | 3.8 s, 3.4 s | https://mixkit.co/free-stock-video/female-boxer-resting-after-her-training-40264/ |
+| `src/golpe.mp4` | Boxer is knocked out when getting hit in a ring | Free | 0.0 s, 3.4 s | https://mixkit.co/free-stock-video/boxer-is-knocked-out-when-getting-hit-in-a-ring-40969/ |
+| `src/cansado.mp4` | Injured boxer sitting in the ring | Free | 1.0 s, 5.0 s | https://mixkit.co/free-stock-video/injured-boxer-sitting-in-the-ring-40962/ |
+| `src/rincon.mp4` | Boxer waiting for his next round | Free | 1.0 s, 4.6 s | https://mixkit.co/free-stock-video/boxer-waiting-for-his-next-round-40964/ |
+| `src/examen.mp4` | Student in a classroom writing in her notebook | Free | 3.4 s, 5.4 s | https://mixkit.co/free-stock-video/student-in-a-classroom-writing-in-her-notebook-28326/ |
+| `src/guitarra.mp4` | Playing chords on the electric guitar in the dark | Free | 2.2 s, 4.0 s | https://mixkit.co/free-stock-video/playing-chords-on-the-electric-guitar-in-the-dark-42843/ |
+| `src/piano.mp4` | Hand playing the piano | Free | 2.0 s, 4.0 s | https://mixkit.co/free-stock-video/hand-playing-the-piano-3287/ |
+| `src/masa.mp4` | Hands of a baker kneading a dough | Free | 5.6 s, 4.0 s | https://mixkit.co/free-stock-video/hands-of-a-baker-kneading-a-dough-42467/ |
+| `src/vendas.mp4` | Man bandaging his hand before boxing | Free | 2.4 s, 5.0 s | https://mixkit.co/free-stock-video/man-bandaging-his-hand-before-boxing-4596/ |
+| `src/taller.mp4` | A carpenter working at his workshop  | Free | 2.0 s, 4.0 s | https://mixkit.co/free-stock-video/a-carpenter-working-at-his-workshop-771/ |
+| `src/barro.mp4` | Woman using pottery wheel | Free | 1.6 s, 5.0 s | https://mixkit.co/free-stock-video/woman-using-pottery-wheel-1974/ |
+| `src/patineta.mp4` | Boy skating with a skateboard in a park with ramps | Free | 3.8 s, 5.0 s | https://mixkit.co/free-stock-video/boy-skating-with-a-skateboard-in-a-park-with-ramps-34389/ |
+| `src/tambor.mp4` | Close view of a drummer playing with great technique | Free | 6.0 s, 4.0 s | https://mixkit.co/free-stock-video/close-view-of-a-drummer-playing-with-great-technique-50334/ |
+| `src/salon.mp4` | Spiritful Band: Talented Musicians in Ornate Setting | Free | 0.2 s, 5.0 s | https://mixkit.co/free-stock-video/spiritful-band-talented-musicians-in-ornate-setting-50307/ |
+| `src/harina.mp4` | A chef covering dough with flour | Free | 0.2 s, 5.4 s | https://mixkit.co/free-stock-video/a-chef-covering-dough-with-flour-1669/ |
+| `src/acorde.mp4` | Man playing guitar in the dark | Free | 4.6 s, 5.4 s | https://mixkit.co/free-stock-video/man-playing-guitar-in-the-dark-42845/ |
+| `src/nudillos.mp4` | Preparing pizza dough | Free | 1.0 s, 4.0 s | https://mixkit.co/free-stock-video/preparing-pizza-dough-42468/ |
+| `src/baile.mp4` | Woman dancing in an old abandoned place | Free | 0.4 s, 5.6 s | https://mixkit.co/free-stock-video/woman-dancing-in-an-old-abandoned-place-43210/ |
+
+## Material de la versión anterior (sigue en `src/`, ya no se usa en el EDL)
 
 | Archivo | Título | Autor / fuente | Licencia declarada | URL |
 |---|---|---|---|---|

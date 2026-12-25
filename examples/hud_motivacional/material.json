@@ -1,0 +1,199 @@
+{
+ "aviso": "Clips de Mixkit (Mixkit Stock Video Free License): se pueden usar dentro de un video, pero no redistribuir sueltos; por eso no vienen en el repo y este comando los baja, los corta y calcula los mates.",
+ "archivos": [
+  {
+   "a": "src/p_frente.mp4",
+   "url": "https://assets.mixkit.co/videos/40995/40995-1080.mp4",
+   "ini": 1.5,
+   "dur": 1.1,
+   "fps": 24
+  },
+  {
+   "a": "src/p_venda.mp4",
+   "url": "https://assets.mixkit.co/videos/40987/40987-1080.mp4",
+   "ini": 3.3,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/p_guante.mp4",
+   "url": "https://assets.mixkit.co/videos/40994/40994-1080.mp4",
+   "ini": 0.6,
+   "dur": 1.4,
+   "fps": 24
+  },
+  {
+   "a": "src/p_herida.mp4",
+   "url": "https://assets.mixkit.co/videos/40988/40988-1080.mp4",
+   "ini": 0.2,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/p_sudor.mp4",
+   "url": "https://assets.mixkit.co/videos/40978/40978-1080.mp4",
+   "ini": 2.6,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/p_golpe1.mp4",
+   "url": "https://assets.mixkit.co/videos/40980/40980-1080.mp4",
+   "ini": 0.3,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/p_golpe2.mp4",
+   "url": "https://assets.mixkit.co/videos/40985/40985-1080.mp4",
+   "ini": 4.8,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/p_golpe3.mp4",
+   "url": "https://assets.mixkit.co/videos/40980/40980-1080.mp4",
+   "ini": 3.0,
+   "dur": 2.2,
+   "fps": 24
+  },
+  {
+   "a": "src/p_golpe4.mp4",
+   "url": "https://assets.mixkit.co/videos/40984/40984-1080.mp4",
+   "ini": 0.4,
+   "dur": 2.0,
+   "fps": 24
+  },
+  {
+   "a": "src/p_reja.mp4",
+   "url": "https://assets.mixkit.co/videos/40982/40982-1080.mp4",
+   "ini": 2.4,
+   "dur": 2.0,
+   "fps": 24
+  },
+  {
+   "a": "src/p_sentada.mp4",
+   "url": "https://assets.mixkit.co/videos/40983/40983-1080.mp4",
+   "ini": 2.0,
+   "dur": 6.4,
+   "fps": 24
+  },
+  {
+   "a": "src/p_mirada.mp4",
+   "url": "https://assets.mixkit.co/videos/40988/40988-1080.mp4",
+   "ini": 7.6,
+   "dur": 3.4,
+   "fps": 24
+  },
+  {
+   "a": "src/p_rostro.mp4",
+   "url": "https://assets.mixkit.co/videos/40978/40978-1080.mp4",
+   "ini": 14.6,
+   "dur": 2.5,
+   "fps": 24
+  },
+  {
+   "a": "src/p_calienta.mp4",
+   "url": "https://assets.mixkit.co/videos/40986/40986-1080.mp4",
+   "ini": 14.2,
+   "dur": 2.4,
+   "fps": 24
+  },
+  {
+   "a": "src/p_perfil.mp4",
+   "url": "https://assets.mixkit.co/videos/40976/40976-1080.mp4",
+   "ini": 15.0,
+   "dur": 3.6,
+   "fps": 24
+  },
+  {
+   "a": "src/p_espalda.mp4",
+   "url": "https://assets.mixkit.co/videos/40976/40976-1080.mp4",
+   "ini": 8.0,
+   "dur": 4.2,
+   "fps": 24
+  },
+  {
+   "a": "src/p_puno.mp4",
+   "url": "https://assets.mixkit.co/videos/40986/40986-1080.mp4",
+   "ini": 16.6,
+   "dur": 2.2,
+   "fps": 24
+  },
+  {
+   "a": "src/p_amanece.mp4",
+   "url": "https://assets.mixkit.co/videos/780/780-1080.mp4",
+   "ini": 7.2,
+   "dur": 2.75,
+   "fps": 24
+  },
+  {
+   "a": "src/p_frente_mate.mp4",
+   "mate_de": "src/p_frente.mp4",
+   "con": "hacer_mate.py",
+   "ayuda": "necesita mediapipe: pip install mediapipe"
+  },
+  {
+   "a": "src/p_espalda_mate.mp4",
+   "mate_de": "src/p_espalda.mp4",
+   "con": "hacer_mate.py",
+   "ayuda": "necesita mediapipe: pip install mediapipe"
+  },
+  {
+   "a": "src/t_01.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_02.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_03.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_04.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_05.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_06.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_07.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_08.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_09.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_10.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_11.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_12.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_13.jpg",
+   "script": "hacer_tarjetas.py"
+  },
+  {
+   "a": "src/t_14.jpg",
+   "script": "hacer_tarjetas.py"
+  }
+ ]
+}

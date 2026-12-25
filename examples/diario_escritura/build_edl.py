@@ -1,141 +1,186 @@
-"""Diario cinematográfico con letra manuscrita (referencia DXFPWGTkXUW) -> edl.json
-Uso:  python3 build_edl.py            # reconstrucción (rojo #f3380b, 687 cuadros a 30 fps = 22.9 s)
-      python3 build_edl.py --ailab    # versión AI Lab School (naranja #ff7a1a, título solo en el gancho, CTA)
-      python3 build_edl.py --formato 16:9 [--ailab]   # horizontal 1920×1080 -> edl_169.json / edl_ailab_169.json
-      python3 ../../kit/proedit.py edl.json --still 80 prueba.png
-Tiempos: cada tramo copia los cuadros exactos del original (ver TRAMOS)."""
+"""Diario cinematográfico con letra manuscrita -> edl.json (9:16) / edl_169.json (16:9)
+Uso:  python3 build_edl.py                          # vertical 1080×1920  -> edl.json
+      python3 build_edl.py --formato 16:9           # horizontal 1920×1080 -> edl_169.json
+      python3 build_edl.py --formato 16:9 --ailab   # acento naranja de AI Lab School -> edl_ailab_169.json
+      python3 ../../kit/proedit.py edl.json --sheet hoja.jpg --every 12
+Pieza: «Doce en punto». No te falta sueño: te sobran pendientes. Dáselos al papel.
+24 cuadros por segundo. Cada plano dice en qué segundo del clip entra (`en`) y a qué punto de la toma mira (u, v = 0..1),
+por separado para cada formato: así el encuadre vertical se decide, no se recorta."""
 import json, sys
 
 AILAB = "--ailab" in sys.argv
 FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "9:16"
 assert FORMATO in ("16:9", "9:16"), "--formato 16:9 | 9:16"
-ROJO_TXT = "#ff7a1a" if AILAB else "#f3380b"
+V = FORMATO == "9:16"
+W, H = (1080, 1920) if V else (1920, 1080)
+ROJO = "#ff7a1a" if AILAB else "#f3380b"
+BLANCO = "#fff6ec"
 
-# Etalonajes monocromos (LUT sobre luminancia). Sombras negras, medios rojo-naranja, altas ámbar.
-ROJO = {"stops": [[0, "#030000"], [.22, "#2a0400"], [.5, "#8a1602"], [.78, "#cf3a0a"], [1, "#f08a45"]], "gamma": 1.25}
-ROJO_OSC = {"stops": [[0, "#020000"], [.3, "#1c0200"], [.6, "#5c0d02"], [.85, "#a8300f"], [1, "#e8d3bf"]], "gamma": 1.5}
-AMBAR = {"stops": [[0, "#060200"], [.3, "#3a1300"], [.55, "#8a4203"], [.8, "#c98016"], [1, "#f2bc4c"]], "gamma": 1.2}
-FRIO = {"stops": [[0, "#04060a"], [.35, "#252c38"], [.7, "#8b8f96"], [1, "#e4e1da"]], "gamma": 1.1}
-CALIDO = {"stops": [[0, "#050202"], [.35, "#3a1d14"], [.7, "#b58a6c"], [1, "#fbe9d2"]], "gamma": 1.2}
-if AILAB:   # misma receta, tono corrido al naranja de marca
-    ROJO = {"stops": [[0, "#030100"], [.22, "#2c0b00"], [.5, "#8f3204"], [.78, "#e0620f"], [1, "#ff9a4a"]], "gamma": 1.25}
+# ------------------------------------------------------------------ un solo color para todo el material
+# Mapa sobre la luz de la toma: negro de verdad, medios rojo quemado, altas durazno. `mix` < 1 deja respirar la piel.
+def look(gamma, mix=.92, alto="#ffc894", medio="#d0440f", bajo="#5c1204"):
+    if AILAB:
+        medio, bajo = "#c4560f", "#4a1c04"
+    return {"stops": [[0, "#020000"], [.16, "#150302"], [.42, bajo], [.72, medio], [1, alto]], "gamma": gamma, "mix": mix}
 
-FIN = {"vignette": .55, "grain": .05, "bloom": .18, "soft": .45, "ca": .0012, "cap": 1.0, "contrast": 1.0, "saturation": .8}
-FONDO = ["#c4500c", "#7a2a04"] if AILAB else ["#a42606", "#6c1202"]
-HALO = {"type": "jw_halacion", "fuerza": .3, "pre": True}
+NOCHE = look(.5)                                        # tomas a oscuras: se levantan los medios sin tocar el negro
+PIEL = look(.54, .88, "#ffd2a4", "#d04e1a")
+LAMPARA = look(.92, .82, "#ffd9a0", "#d2611c", "#5a1c06")   # ya hay luz en el cuarto: el rojo se vuelve ámbar
+PAPEL = look(1.45, .8, "#ffd3a0", "#c25a20", "#4a1606")
+FRIO = {"stops": [[0, "#010101"], [.2, "#0a0909"], [.5, "#5a3f33"], [.8, "#d8a988"], [1, "#fff0dc"]], "gamma": .72, "mix": .5}   # respiro: piel casi natural, para que mande la palabra roja
+RELOJ = {"stops": [[0, "#020000"], [.3, "#3a0a04"], [.7, "#d8300c"], [1, "#ffd0b0"]], "gamma": 1.0, "mix": .3}
 
-# Tramos del original (cuadros a 29.97 fps) que se rehacen, en orden. La comparación usa estos mismos tramos.
-TRAMOS = [(0, 150), (150, 229), (348, 455), (455, 584), (751, 875), (944, 993), (1167, 1216)]
+FIN = {"vignette": .5, "grain": .055, "bloom": .22, "soft": .45, "ca": .0014, "cap": 1.0, "contrast": 1.0, "saturation": 1.0}
+HALO = {"type": "jw_halacion", "fuerza": .32, "umbral": 150, "pre": True}
+REL = (3.1605, 1.0) if V else (1.0, 1.0)                 # cuánto mide una toma 16:9 respecto al cuadro (ancho, alto)
 
 S = []
-def plano(**k):
-    k.setdefault("post", [dict(HALO)])
-    S.append(k)
-    return k
+def cam(u, v, s, rel=REL, rz=0, ease="out"):
+    """Cámara que mira al punto (u, v) de la toma. Cada valor puede ser fijo o [desde, hasta]. Nunca enseña el borde."""
+    par = lambda a: a if isinstance(a, list) else [a, a]
+    U, Y, Z = par(u), par(v), par(s)
+    lim = lambda c, r, z: max(-(r * z - 1) / 2, min((r * z - 1) / 2, c)) if r * z > 1 else c
+    x = [round(lim((.5 - U[j]) * rel[0] * Z[j], rel[0], Z[j]), 4) for j in (0, 1)]
+    y = [round(lim((.5 - Y[j]) * rel[1] * Z[j], rel[1], Z[j]), 4) for j in (0, 1)]
+    return {"s": Z, "x": x, "y": y, "rz": rz, "ease": ease}
 
-HOJA_AMBAR = dict(papel="#d9952e", tinta="#3a1c04", renglon=.034, fuente="rapida", por=7, cuadricula=False, fringe=0)
-HOJA_PIEL = dict(papel="#c08a5e", tinta="#1e0c06", renglon=.085, fuente="mano", por=3, fringe=4)
+def plano(src, dur, en=0, v=None, h=None, lk=NOCHE, rel=REL, **k):
+    """v / h = (u, v, s) del encuadre vertical y del horizontal."""
+    u, y, s = (v if V else h) or v or h
+    p = {"src": f"src/{src}.mp4", "in": en, "dur": dur, "look": lk, "cam": cam(u, y, s, rel, k.pop("rz", 0), k.pop("ease", "linear")),
+         "post": [dict(HALO)] + k.pop("post", [])}
+    p.update(k)
+    S.append(p)
+    return p
 
-# ------------------------------------------------------------------ tramo 1: gancho (orig. 0-150)
-plano(src="src/mano_escribe.mp4", **{"in": .4}, dur=8, look=ROJO_OSC, cam={"s": [1.5, 2.2], "rz": [-18, -10]}, fx={"zblur": [.05, .22]})
-plano(scene="jw_hojas", dur=8, **dict(HOJA_AMBAR, renglon=.2, fuente="mano", por=2, semilla=4), zoom=[1.6, 1.75], giro=[-24, -20],
-      foco=1.6, foco_ancho=.12, look=AMBAR, fx={"gain": [1.25, 1.25]})
-plano(src="black", color="#0b0706", dur=2, post=[])
-plano(scene="jw_hojas", dur=6, **dict(HOJA_AMBAR, semilla=2), zoom=[1.0, 1.02], foco=.2, fx={"gain": [.85, .7]},
-      gfx=[{"type": "jw_garabatos", "start": 3, "gordo": True, "n": 4, "grosor": 3, "opacity": 1, "region": [.3, .25, .7, .75], "seed": 7}])
-cu = plano(scene="jw_cuaderno", dur=126, zoom=[1.0, 1.10], destello=2, fondo=FONDO, gfx=[
-    {"type": "jw_garabatos", "start": 0, "dur": 4, "gordo": True, "n": 4, "grosor": 3, "opacity": .9, "region": [.25, .2, .75, .8], "seed": 3},
-    {"type": "jw_garabatos", "start": 4, "dur": 26, "n": 3, "grosor": 1, "opacity": .75, "region": [.1, .3, .85, .62], "seed": 5},
-    # letra manuscrita: empieza en el cuadro 53 del original, completa en ~80, sale 96-102
-    {"type": "jw_manuscrita", "texto": "este es mi diario", "fuente": "mano", "alto": .054, "grosor": 1, "x": .5, "y": .338,
-     "inicio": 0, "start": 29, "dur": 49, "vel": 22, "garabato": 2, "fade_out": 6},
-    # subtítulo blanco que se acumula con el borde izquierdo fijo: 112, 122, 130, 137 -> corte en 148
-    {"type": "jw_palabra", "modo": "acumula", "start": 88, "dur": 36, "color": "#ffffff", "cap": .024, "y": .666, "halo": .2,
-     "palabras": [[0, "LO"], [10, "ESCRIBO"], [18, "CADA"], [25, "DÍA"]]},
-])
-if AILAB:   # título solo en el gancho
-    cu["gfx"].append({"type": "title", "text": "TU DIARIO DE IA", "weight": "ExtraBold", "size": .034, "color": "#ffffff",
-                      "x": .5, "y": .2, "start": 6, "dur": 80, "fade_in": 4, "fade_out": 6})
+def negro(dur, **k):
+    p = {"scene": "jw_negro", "dur": dur, "post": [], **k}
+    S.append(p)
+    return p
 
-# ------------------------------------------------------------------ tramo 2: palabra roja por corte (orig. 150-229)
-plano(src="src/alumna_clase.mp4", **{"in": .3}, dur=42, look=FRIO, cam={"s": [1.25, 1.32], "y": [.04, .04]},
-      gfx=[{"type": "jw_palabra", "color": ROJO_TXT, "palabras": [[0, "DUDAS"]]}])
-plano(src="src/mano_escribe.mp4", **{"in": 1.2}, speed=.6, dur=37, look=AMBAR, cam={"s": [1.5, 1.56], "x": [.06, .06]},
-      fx={"dof": {"strength": 1.2, "focus": .5, "width": .3}},
-      gfx=[{"type": "jw_palabra", "color": ROJO_TXT, "palabras": [[0, "PRISA"]]}])
+def sobre(plano_, pts, q=.08, rel=REL):
+    """Pasa puntos de la toma (0..1) al cuadro ya encuadrado, para que un trazo caiga justo sobre la persona."""
+    c = plano_["cam"]
+    m = lambda a: a[0] + (a[1] - a[0]) * q
+    z = m(c["s"])
+    return [[round(.5 + (a - .5) * rel[0] * z + m(c["x"]), 4), round(.5 + (b - .5) * rel[1] * z + m(c["y"]), 4)] for a, b in pts]
 
-# ------------------------------------------------------------------ tramo 3 (orig. 348-455): negro 4 f + plano, plano rojo, látigo de hojas
-plano(src="black", color="#070605", dur=4, post=[], gfx=[{"type": "jw_palabra", "color": ROJO_TXT, "palabras": [[0, "IDEAS"]]}])
-plano(src="src/teclas.mp4", **{"in": .3}, dur=30, look=CALIDO, cam={"s": [1.3, 1.34]},
-      gfx=[{"type": "jw_palabra", "color": ROJO_TXT, "palabras": [[0, "IDEAS"]]}])
-plano(src="src/manos_cheque.mp4", **{"in": 2.0}, dur=39, look=ROJO_OSC, cam={"s": [1.45, 1.5]},
-      gfx=[{"type": "jw_palabra", "color": ROJO_TXT, "palabras": [[0, "GANAS"]]}])
-plano(scene="jw_hojas", dur=9, **dict(HOJA_PIEL, semilla=11), zoom=[1.3, 1.3], pan_y=[-.5, .1], latigo=[150, 30], latigo_ang=90, foco=.3)
-plano(scene="jw_hojas", dur=4, **dict(HOJA_PIEL, semilla=11), zoom=[1.3, 1.3], pan_y=[.1, .12], pan_x=[-.1, -.1], foco=.5)
-plano(scene="jw_hojas", dur=2, **dict(HOJA_PIEL, semilla=12), zoom=[1.3, 1.3], pan_x=[-.3, .3], latigo=[120, 120], latigo_ang=0, foco=.3)
-H_FIN = dict(HOJA_PIEL, semilla=13, texto=["lo que", "ya entendí", "Aprender.", "se vuelve", "mío."], renglon=.085,
-             zoom=[1.28, 1.32], giro=[-3, -3], foco=.9, foco_ancho=.34, dur=19)
-plano(scene="jw_hojas", **H_FIN, latigo=[40, 0], latigo_ang=0)
+roja = lambda *pal, **k: {"type": "jw_palabra", "color": ROJO, "palabras": [list(x) for x in pal], **k}
+def pluma(texto, x, y, alto, start=0, **k):
+    """Letra de diario: letra por letra con variación, a dos cuadros por dibujo."""
+    return {"type": "jw_manuscrita", "texto": texto, "fuente": "pluma", "suelto": 1, "color": BLANCO, "x": x, "y": y, "alto": alto,
+            "start": start, "vel": 20, "garabato": 2, **k}
+def trazo(tipo, x, y, w, h, start=0, frames=10, **k):
+    return {"type": "jw_trazo", "tipo": tipo, "x": x, "y": y, "w": w, "h": h, "start": start, "frames": frames, "color": BLANCO, **k}
 
-# ------------------------------------------------------------------ tramo 4 (orig. 455-584): columna + látigo
-plano(src="src/pizarron.mp4", **{"in": .5}, speed=.5, dur=100, look=ROJO, cam={"s": [1.2, 1.26]}, gfx=[
-    {"type": "jw_residuo", "hoja": H_FIN, "frames": 12},
-    {"type": "jw_columna", "palabras": ["ES", "LA", "FORMA", "MÁS", "CLARA", "DE", "PENSAR"], "entradas": [33, 39, 45, 52, 62, 73, 79]},
-])
-plano(scene="jw_hojas", dur=6, **dict(HOJA_PIEL, papel="#b9a37c", semilla=21), zoom=[1.8, 1.8], giro=[-35, -35], pan_x=[-.3, .3],
-      latigo=[160, 160], latigo_ang=35, foco=.2)
-plano(src="src/mano_escribe.mp4", **{"in": 2.2}, dur=10, look=AMBAR, cam={"s": [1.7, 1.74], "x": [.08, .08]})
-plano(scene="jw_hojas", dur=4, **dict(HOJA_PIEL, papel="#b8b2a8", tinta="#22262c", fuente="firma", renglon=.11, por=2, semilla=22),
-      zoom=[1.5, 1.5], giro=[8, 8], latigo=[60, 0], latigo_ang=20, foco=.3)
-plano(scene="jw_hojas", dur=9, **dict(HOJA_AMBAR, renglon=.3, fuente="mano", por=1, semilla=23), zoom=[2.2, 2.3], giro=[70, 74],
-      foco=2.2, foco_ancho=.05, look=AMBAR, fx={"gain": [1.3, 1.3]})
+# ================================================================== 1 · gancho: cuatro cortes en menos de un segundo
+BORDE = {"type": "jw_vineta", "pre": True, "x": .5, "y": .5, "rx": .62 if V else .56, "ry": .2 if V else .26, "suave": .9}   # funde a negro el filo de la toma
+plano("reloj", 9, .2, (.595, .42, [.86, .79]), (.60, .42, [1.7, 1.5]), RELOJ, rz=[-6, -3], ease="out", fx={"zblur": [.10, 0], "gain": 1.45}, post=[BORDE] if V else [])
+plano("mirada", 7, 1.0, (.60, .40, [1.7, 1.95]), (.60, .40, [2.3, 2.6]), NOCHE)
+S.append({"src": "black", "color": "#030100", "dur": 2, "post": []})
+plano("reloj", 5, 1.95, (.60, .42, [1.75, 1.7]), (.60, .42, [3.2, 3.1]), RELOJ, rz=4, fx={"gain": [1.8, 1.1]},
+      gfx=[{"type": "jw_garabatos", "gordo": True, "n": 3, "grosor": 3, "opacity": .9, "color": BLANCO, "region": [.3, .3, .7, .7], "seed": 7}])
 
-# ------------------------------------------------------------------ tramo 5 (orig. 751-875): firma, barrido, número
-plano(scene="jw_negro", dur=76, post=[], gfx=[
-    {"type": "jw_firma", "texto": "Constancia", "alto": .105, "y": .47, "dur": 55, "acento": "#e0141c"},
-    {"type": "jw_garabatos", "start": 4, "dur": 50, "n": 2, "opacity": .45, "region": [.08, .25, .9, .78], "seed": 9},
-    {"type": "jw_manuscrita", "texto": "me dio voz", "modo": "reemplaza", "fuente": "mano", "alto": .05, "grosor": 1, "y": .5,
-     "start": 55, "dur": 20, "vel": 30, "garabato": 2, "pausa": 2, "garabato_h": 1.2},
-    {"type": "jw_garabatos", "start": 55, "dur": 20, "n": 2, "opacity": .5, "color": "#e0141c", "region": [.3, .5, .7, .8], "seed": 2},
-    {"type": "jw_garabatos", "start": 75, "dur": 1, "gordo": True, "n": 2, "grosor": 2, "opacity": .9, "region": [.4, .4, .6, .5], "seed": 4},
-])
-plano(scene="jw_barras", dur=4, colores=["#1b222b", "#2b3440", "#0b0d10", "#39424e"], vel=90, post=[
-        {"type": "jw_falla", "start": 2, "dur": 2, "sec": ["rojo", "estirado"]}],
-      gfx=[{"type": "jw_manuscrita", "texto": "Claridad", "fuente": "mano", "alto": .085, "grosor": 1, "y": .52, "garabato": 0, "vel": 400, "dur": 3}])
-plano(scene="jw_barras", dur=22, vel=75, semilla=8)
-plano(scene="jw_velocimetro", dur=22, valor=[1, 21], rotulo="día", post=[])
+# ================================================================== 2 · las doce: la pluma encierra la hora
+plano("reloj", 38, 2.2, (.60, .42, [.60, .66]), (.60, .42, [1.0, 1.08]), RELOJ, fx={"gain": 1.5 if V else 1.2}, post=[BORDE] if V else [], gfx=[
+    trazo("circulo", .5 if V else .56, .5 if V else .44, .8 if V else .42, .16 if V else .42, 3, 12, seed=4, fade_out=4, giro=-6),
+    pluma("otra vez.", .5 if V else .5, .335 if V else .84, .074, 13, fade_out=5, seed=2, grosor=1)])
 
-# ------------------------------------------------------------------ tramo 6 (orig. 944-993): viñeta + rótulo manuscrito que cambia
-plano(src="src/alumna_clase.mp4", **{"in": 2.6}, dur=49, look=FRIO, cam={"s": [1.0, 1.03]}, fx={"gain": [.8, .8]},
-      post=[{"type": "jw_vineta", "pre": True, "y": .642, "rx": .36, "ry": .173}],
-      gfx=[{"type": "jw_manuscrita", "texto": "Memoria", "fuente": "mano", "alto": .085, "grosor": 1, "y": .41, "garabato": 4, "vel": 50,
-            "garabato_h": 1.6, "dur": 24},
-           {"type": "jw_manuscrita", "texto": "esta Página.", "modo": "reemplaza", "fuente": "mano", "alto": .085, "grosor": 1, "y": .41,
-            "start": 24, "dur": 23, "garabato": 4, "vel": 60, "garabato_h": 1.6},
-           {"type": "jw_garabatos", "start": 47, "dur": 2, "gordo": True, "n": 1, "grosor": 2, "opacity": 1, "region": [.3, .39, .6, .43]},
-           {"type": "jw_garabatos", "start": 0, "dur": 10, "n": 2, "opacity": .6, "region": [.1, .3, .85, .6], "seed": 6}])
+# ================================================================== 3 · la cama desde arriba: el plano más largo, casi quieto
+plano("cama", 45, 1.5, (.60, .40, [1.12, 1.22]), (.56, .46, [1.06, 1.14]), NOCHE, gfx=[
+    {"type": "jw_palabra", "modo": "acumula", "start": 8, "color": "#ffffff", "cap": .022, "x": .5, "y": .69 if V else .84, "halo": .25,
+     "palabras": [[0, "NO"], [6, "TE"], [11, "FALTA"], [20, "SUEÑO."]]}])
 
-# ------------------------------------------------------------------ tramo 7 (orig. 1167-1216): cierre manuscrito con chispas
-CTA = "comenta diario\ny síguenos..." if AILAB else "lee la\ndescripción..."
-plano(scene="jw_negro", dur=49, post=[], gfx=[
-    {"type": "jw_chispas", "start": 0, "frames": 12, "n": 30},
-    {"type": "jw_manuscrita", "texto": CTA, "fuente": "mano", "alto": .06, "x": .5, "y": .47, "start": 14, "dur": 35,
-     "vel": 40, "garabato": 2, "subraya": True, "tachar": 5, "interlinea": .95},
-    {"type": "jw_garabatos", "start": 36, "dur": 10, "n": 1, "opacity": .6, "region": [.25, .56, .45, .68], "seed": 12},
-])
+# ================================================================== 4 · una palabra roja por idea, dos planos por palabra
+AIRE = {"gain": 1.45}
+def palabra(w, a, b_):
+    """La palabra se queda quieta mientras el plano de abajo corta: así se lee y a la vez no se detiene."""
+    for src, dur, en, v, h, lk in (a, b_):
+        plano(src, dur, en, v, h, lk, fx={"gain": 2.0} if src == "abrazo" else dict(AIRE) if lk is FRIO else {}, gfx=[roja((0, w))])
 
-edl = {"w": 1080, "h": 1920, "fps": 30, "finish": FIN, "shots": S}
-out = "edl.json"
-if FORMATO == "16:9":
-    # El plugin mide letra y trazos contra 1.5 × lado corto (1620 px) y rehace cuaderno, hoja y viñeta; aquí solo se separa
-    # del cuaderno (que en horizontal ocupa y 0.28–0.72) la letra que iba encima y debajo de él.
-    edl["w"], edl["h"], out = 1920, 1080, "edl_ailab_169.json" if AILAB else "edl_169.json"
-    for g in cu["gfx"]:
-        if g["type"] == "jw_manuscrita":
-            g["y"] = .17
-        if g["type"] == "title":                       # título del motor: fracción del alto
-            g.update(size=.05, y=.075)
-        if g["type"] == "jw_palabra":
-            g["y"] = .86
+palabra("TE SOBRAN", ("techo", 16, .55, (.47, .46, [1.04, 1.12]), (.5, .46, [1.04, 1.1]), FRIO),
+        ("cenital", 11, 1.15, (.47, .42, [1.1, 1.14]), (.5, .46, [1.1, 1.14]), NOCHE))
+palabra("CUENTAS", ("ventana", 14, 1.75, (.585, .44, [1.06, 1.0]), (.56, .46, [1.12, 1.06]), look(.44)),
+        ("laptop", 10, .9, (.68, .6, [1.15, 1.2]), (.62, .56, [1.15, 1.2]), FRIO))
+palabra("PENDIENTES", ("telefono", 13, 2.5, (.68, .5, [1.0, 1.06]), (.60, .5, [1.06, 1.12]), FRIO),
+        ("almohada", 10, .7, (.62, .42, [1.12, 1.16]), (.56, .36, [1.22, 1.26]), look(.72, .9)))
+palabra("DISCULPAS", ("mirada", 16, 1.9, (.585, .46, [1.02, 1.08]), (.54, .48, [1.04, 1.1]), PIEL),
+        ("manos_cara", 11, .5, (.56, .42, [1.12, 1.18]), (.54, .44, [1.12, 1.18]), look(.52, .7)))
+palabra("MIEDOS", ("abrazo", 12, .7, (.78, .45, [1.1, 1.16]), (.64, .46, [1.12, 1.18]), FRIO),
+        ("perfil", 15, 1.75, (.48, .46, [1.0, 1.05]), (.52, .5, [1.03, 1.08]), look(.5, .7)))
+# segunda vuelta en eco: los mismos planos, más cerca y de tres cuadros
+for j, (c, en, u, y, w, lk) in enumerate([("ventana", 2.2, .60, .40, "CUENTAS", look(.44)), ("telefono", 3.3, .66, .42, "PENDIENTES", FRIO),
+                                          ("mirada", 3.0, .60, .42, "DISCULPAS", PIEL), ("perfil", 2.3, .50, .42, "MIEDOS", look(.5, .7))]):
+    plano(c, 3, en, (u, y, 1.5 + .12 * j), (u, y, 1.7 + .14 * j), lk, rz=[-3, 3][j % 2], fx={"zblur": .05 + .03 * j, "gain": 1.45 if lk is FRIO else 1.1}, gfx=[roja((0, w))])
+S.append({"src": "black", "color": "#020000", "dur": 4, "post": []})
+
+# ================================================================== 5 · deja el celular y prende la luz: dos parpadeos y se queda
+VELA = look(1.05, .9, "#ffd9a8", "#c9591a", "#4a1606")
+prende = [(2, [.5, .9]), (3, [.03, .02]), (2, [1.05, .9]), (2, [.05, .03]), (19, [1.08, 1.0])]
+t = .35
+for n, g in prende:
+    plano("buro", n, round(t, 3), (.5, .5, [1.0, 1.0]), (.5, .565, [.42, .42]), VELA, rel=(1.0, 1.0) if V else (1.0, 3.1605), fx={"gain": g},
+          post=[] if V else [{"type": "tc_piso", "pre": True, "lado": "der", "y0": .595, "y1": .70, "color": "#030100"},
+                             {"type": "tc_piso", "pre": True, "lado": "izq", "y0": .405, "y1": .30, "color": "#030100"}])   # apaisado: la lámpara entera, sola en lo negro
+    t += n / 24
+if V:
+    plano("sala_v", 17, 1.0, v=(.5, .5, [1.0, 1.05]), lk=look(.72, .72, "#ffd9a0", "#c9591a", "#541a06"), rel=(1.0, 1.0))
+else:
+    plano("sala_h", 17, 4.6, h=(.47, .5, [1.06, 1.12]), lk=look(.72, .72, "#ffd9a0", "#c9591a", "#541a06"))
+S[-1]["gfx"] = []
+
+# ================================================================== 6 · la frase en columna sobre la silueta
+PERFIL = [(.406, .015), (.391, .077), (.385, .139), (.378, .2), (.356, .244), (.334, .275), (.327, .29), (.332, .312), (.347, .327), (.345, .347), (.336, .375),
+          (.345, .398), (.334, .417), (.341, .44), (.341, .478), (.347, .509), (.378, .528), (.412, .552), (.43, .602), (.456, .671), (.477, .733),
+          (.479, .775), (.46, .833), (.443, .926), (.431, .99)]                  # frente, nariz, labios, cuello: medido sobre la toma
+col = plano("lampara", 78, 2.2, (.415, .5, [1.0, 1.07]), (.5, .5, [1.0, 1.06]), LAMPARA)
+col["gfx"] = [
+    {"type": "jw_trazo", "tipo": "puntos", "puntos": sobre(col, PERFIL), "frames": 13, "dur": 22, "borra": 7, "color": BLANCO, "grosor": .003, "seed": 6},
+    {"type": "jw_columna", "palabras": ["TU", "CABEZA", "REPITE", "LO QUE", "TEME", "OLVIDAR"], "entradas": [17, 24, 32, 42, 49, 57],
+     "y0": .15 if V else .12, "paso": .128 if V else .152, "cap": .0208, "x": .56 if V else .53}]
+
+# ================================================================== 7 · látigo de cuadernos y la mano que escribe, ya bajo la lámpara
+NOCTURNA = look(.92, .94, "#ffd9a8", "#cf5f1f", "#521806")
+def lampara(src, dur, en, enc, poza, rel=REL, **k):
+    p = {"scene": "jw_bajo_lampara", "src": f"src/{src}.mp4", "in": en, "dur": dur, "encuadre": cam(*enc, rel), "poza": poza, "look": NOCTURNA,
+         "post": [dict(HALO)] + k.pop("post", []), **k}
+    S.append(p)
+    return p
+
+plano("pluma", 5, 1.0, ([.75, .55], .6, 1.25), ([.7, .5], .6, 1.5), look(1.3, .94, "#ffd3a0", "#c25a20", "#4a1606"), fx={"mblur": [.14, .02]})
+lampara("resorte", 7, .8, (.60, .42, [1.05, 1.1]) if V else (.58, .45, [1.05, 1.1]), [.45, .5, .75, .42] if V else [.5, .45, .5, .7])
+lampara("renglones", 5, .1, ([.60, .66], .5, 1.3) if V else ([.55, .62], .5, 1.3), [.5, .5, .8, .45] if V else [.55, .5, .5, .7])
+if V:
+    lampara("diario_v", 46, .6, (.5, .5, [1.0, 1.08]), [.52, .64, .85, .40], (1.0, 1.0))
+else:
+    lampara("diario_h", 46, .6, (.36, .92, [2.3, 2.45]), [.48, .62, .55, .75])
+S[-1]["gfx"] = [roja((0, "ASÍ QUE"), (13, "DÁSELO"), (25, "AL PAPEL."), y=.42 if V else .24)]
+lampara("renglones", 18, 1.4, (.55, .5, [1.0, 1.06]) if V else (.62, .5, [1.0, 1.06]), [.5, .48, .8, .42] if V else [.6, .5, .5, .7])
+
+# ================================================================== 8 · la lista: se anota y se tacha
+lista = negro(54)
+G = lista["gfx"] = []
+ys = [.265, .40, .535, .67] if V else [.19, .40, .61, .82]
+xs = [.42, .53, .46, .58] if V else [.36, .55, .42, .62]
+an = [.54, .80, .70, .50] if V else [.22, .33, .29, .21]
+for j, w in enumerate(["cuentas", "pendientes", "disculpas", "miedos"]):
+    G.append(pluma(w, xs[j], ys[j], .092, j * 7, vel=44, garabato=2, seed=11 + j, fade_out=4, grosor=1))
+    G.append(trazo("tacha", xs[j], ys[j], an[j], .045 if V else .08, 33 + j * 4, 5, color=ROJO, grosor=.0038, seed=3 + j, fade_out=4))
+G.append({"type": "jw_garabatos", "start": 2, "dur": 26, "n": 2, "opacity": .3, "color": BLANCO, "region": [.08, .16, .92, .8], "seed": 5})
+
+# ================================================================== 9 · firma: la misma palabra en varias manos, y se cierran los ojos
+negro(40, gfx=[{"type": "jw_firma", "texto": "suéltalo", "fuente": "pluma", "suelto": 1, "seed": 5, "alto": .118, "y": .47, "acento": ROJO, "color": BLANCO,
+                "guion": [["garabato", 4], ["fina", 12], ["fina", 2, "firma", 1.9], ["fina", 2, "mano", 1.15], ["tenue", 2], ["fina", 2, "rapida", 1.5],
+                          ["roja", 2, "firma", 2.6], ["fina", 2, "mano", 1.4], ["fina", 12]]},
+               {"type": "jw_garabatos", "start": 4, "dur": 32, "n": 2, "opacity": .4, "color": BLANCO, "region": [.08, .22, .92, .78], "seed": 9}])
+S[-1]["post"] = [{"type": "jw_tinta", "start": a, "dur": 2, "papel": "#e0641a" if AILAB else "#d2400f"} for a in (16, 24)]
+plano("cierra", 52, 1.9, (.555, [.5, .62], [1.06, 1.2]), (.53, [.5, .58], [1.06, 1.16]), look(.62, .72, "#ffd9a8", "#c25f24", "#4a1808"), ease="inout",
+      tout={"type": "fadeout", "frames": 9, "to": 1.0}, gfx=[
+    pluma("buenas noches.", .5, .72 if V else .84, .066, 10, vel=18, seed=21, fade_out=8, grosor=1)])
+
+edl = {"w": W, "h": H, "fps": 24, "finish": FIN, "shots": S}
+out = "edl.json" if V else "edl_ailab_169.json" if AILAB else "edl_169.json"
+if V and AILAB:
+    out = "edl_ailab.json"
 json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(out + ":", sum(s["dur"] for s in S), "cuadros,", len(S), "planos", "(AI Lab School)" if AILAB else "")
+print(out + ":", sum(s["dur"] for s in S), "cuadros,", len(S), "planos,", round(sum(s["dur"] for s in S) / 24, 1), "s")
