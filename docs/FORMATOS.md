@@ -2,6 +2,8 @@
 
 Cada imagen muestra tres momentos del ejemplo de la skill: arriba en horizontal (1920×1080) y abajo en vertical (1080×1920), renderizados con el mismo motor y el mismo material. El formato del reel de referencia es el original; el otro es la recomposición. Donde el repo público no trae un clip (ver `CREDITS.md` de cada ejemplo) se ve un clip de oficina en su lugar.
 
+**Atajos:** [todas en una lámina](galeria/todas.jpg) · [las 30 ediciones completas, animadas](PARTITURAS.md) · [skills de proceso, con ejemplo](#skills-de-proceso)
+
 ## [`animacion-papel-rojo-negro`](../skills/animacion-papel-rojo-negro)
 
 ![animacion-papel-rojo-negro en 16:9 y 9:16](../skills/animacion-papel-rojo-negro/formatos.jpg)
@@ -162,6 +164,46 @@ Ejemplo: [`examples/glitch_terminal/edl_169.json`](../examples/glitch_terminal/e
 
 Ejemplo: [`examples/paridad/g_cierre/edl.json`](../examples/paridad/g_cierre/edl.json) (16:9) · [`examples/paridad/g_cierre/edl_916.json`](../examples/paridad/g_cierre/edl_916.json) (9:16)
 
+## [`hipercorte-editorial-partituras`](../skills/hipercorte-editorial-partituras)
+
+![hipercorte-editorial-partituras en 16:9 y 9:16](../skills/hipercorte-editorial-partituras/formatos.jpg)
+
+![hipercorte-editorial-partituras en movimiento: 16:9 y 9:16](galeria/nuevas/hipercorte-editorial-partituras.webp)
+
+Ejemplo: [`examples/hipercorte_editorial/edl.json`](../examples/hipercorte_editorial/edl.json) (16:9) · [`examples/hipercorte_editorial/edl_916.json`](../examples/hipercorte_editorial/edl_916.json) (9:16)
+
+## [`historia-con-evidencia`](../skills/historia-con-evidencia)
+
+![historia-con-evidencia en 16:9 y 9:16](../skills/historia-con-evidencia/formatos.jpg)
+
+![historia-con-evidencia en movimiento: 16:9 y 9:16](galeria/nuevas/historia-con-evidencia.webp)
+
+Ejemplo: [`examples/historia_con_evidencia/edl_turco.json`](../examples/historia_con_evidencia/edl_turco.json) (16:9) · [`examples/historia_con_evidencia/edl_turco_916.json`](../examples/historia_con_evidencia/edl_turco_916.json) (9:16)
+
+## [`hud-y-diagramas-sobre-la-toma`](../skills/hud-y-diagramas-sobre-la-toma)
+
+![hud-y-diagramas-sobre-la-toma en 16:9 y 9:16](../skills/hud-y-diagramas-sobre-la-toma/formatos.jpg)
+
+![hud-y-diagramas-sobre-la-toma en movimiento: 16:9 y 9:16](galeria/nuevas/hud-y-diagramas-sobre-la-toma.webp)
+
+Ejemplo: [`examples/hud_diagramas/edl_169.json`](../examples/hud_diagramas/edl_169.json) (16:9) · [`examples/hud_diagramas/edl_916.json`](../examples/hud_diagramas/edl_916.json) (9:16)
+
+## [`insertos-generados`](../skills/insertos-generados)
+
+![insertos-generados en 16:9 y 9:16](../skills/insertos-generados/formatos.jpg)
+
+![insertos-generados en movimiento: 16:9 y 9:16](galeria/nuevas/insertos-generados.webp)
+
+Ejemplo: [`examples/insertos_generados/edl_169.json`](../examples/insertos_generados/edl_169.json) (16:9) · [`examples/insertos_generados/edl_916.json`](../examples/insertos_generados/edl_916.json) (9:16)
+
+## [`interfaz-simulada-recorrido`](../skills/interfaz-simulada-recorrido)
+
+![interfaz-simulada-recorrido en 16:9 y 9:16](../skills/interfaz-simulada-recorrido/formatos.jpg)
+
+![interfaz-simulada-recorrido en movimiento: 16:9 y 9:16](galeria/nuevas/interfaz-simulada-recorrido.webp)
+
+Ejemplo: [`examples/interfaz_simulada/edl_169.json`](../examples/interfaz_simulada/edl_169.json) (16:9) · [`examples/interfaz_simulada/edl_916.json`](../examples/interfaz_simulada/edl_916.json) (9:16)
+
 ## [`kinetic-typography-video-ensayo`](../skills/kinetic-typography-video-ensayo)
 
 ![kinetic-typography-video-ensayo en 16:9 y 9:16](../skills/kinetic-typography-video-ensayo/formatos.jpg)
@@ -226,6 +268,14 @@ Ejemplo: [`examples/demo-hipercorte/edl.json`](../examples/demo-hipercorte/edl.j
 
 Ejemplo: [`examples/palabra_viaje/edl_169.json`](../examples/palabra_viaje/edl_169.json) (16:9) · [`examples/palabra_viaje/edl_916.json`](../examples/palabra_viaje/edl_916.json) (9:16)
 
+## [`montaje-por-bloques`](../skills/montaje-por-bloques)
+
+![montaje-por-bloques en 16:9 y 9:16](../skills/montaje-por-bloques/formatos.jpg)
+
+![montaje-por-bloques en movimiento: 16:9 y 9:16](galeria/nuevas/montaje-por-bloques.webp)
+
+Ejemplo: [`examples/montaje_bloques/edl_169.json`](../examples/montaje_bloques/edl_169.json) (16:9) · [`examples/montaje_bloques/edl_916.json`](../examples/montaje_bloques/edl_916.json) (9:16)
+
 ## [`montaje-relleno-fractal`](../skills/montaje-relleno-fractal)
 
 ![montaje-relleno-fractal en 16:9 y 9:16](../skills/montaje-relleno-fractal/formatos.jpg)
@@ -266,6 +316,38 @@ Ejemplo: [`examples/retro_editorial/edl_169.json`](../examples/retro_editorial/e
 
 Ejemplo: [`examples/ojo_pez/edl_169.json`](../examples/ojo_pez/edl_169.json) (16:9) · [`examples/ojo_pez/edl_916.json`](../examples/ojo_pez/edl_916.json) (9:16)
 
+## [`piezas-de-datos`](../skills/piezas-de-datos)
+
+![piezas-de-datos en 16:9 y 9:16](../skills/piezas-de-datos/formatos.jpg)
+
+![piezas-de-datos en movimiento: 16:9 y 9:16](galeria/nuevas/piezas-de-datos.webp)
+
+Ejemplo: [`examples/piezas_datos/edl_169.json`](../examples/piezas_datos/edl_169.json) (16:9) · [`examples/piezas_datos/edl_916.json`](../examples/piezas_datos/edl_916.json) (9:16)
+
+## [`piezas-de-union`](../skills/piezas-de-union)
+
+![piezas-de-union en 16:9 y 9:16](../skills/piezas-de-union/formatos.jpg)
+
+![piezas-de-union en movimiento: 16:9 y 9:16](galeria/nuevas/piezas-de-union.webp)
+
+Ejemplo: [`examples/piezas_union/edl_169.json`](../examples/piezas_union/edl_169.json) (16:9) · [`examples/piezas_union/edl_916.json`](../examples/piezas_union/edl_916.json) (9:16)
+
+## [`piezas-de-voz`](../skills/piezas-de-voz)
+
+![piezas-de-voz en 16:9 y 9:16](../skills/piezas-de-voz/formatos.jpg)
+
+![piezas-de-voz en movimiento: 16:9 y 9:16](galeria/nuevas/piezas-de-voz.webp)
+
+Ejemplo: [`examples/piezas_voz/edl_169.json`](../examples/piezas_voz/edl_169.json) (16:9) · [`examples/piezas_voz/edl_916.json`](../examples/piezas_voz/edl_916.json) (9:16)
+
+## [`portadas-y-cierres`](../skills/portadas-y-cierres)
+
+![portadas-y-cierres en 16:9 y 9:16](../skills/portadas-y-cierres/formatos.jpg)
+
+![portadas-y-cierres en movimiento: 16:9 y 9:16](galeria/nuevas/portadas-y-cierres.webp)
+
+Ejemplo: [`examples/portadas_cierres/edl_169.json`](../examples/portadas_cierres/edl_169.json) (16:9) · [`examples/portadas_cierres/edl_916.json`](../examples/portadas_cierres/edl_916.json) (9:16)
+
 ## [`portal-iris-zoom`](../skills/portal-iris-zoom)
 
 ![portal-iris-zoom en 16:9 y 9:16](../skills/portal-iris-zoom/formatos.jpg)
@@ -273,6 +355,14 @@ Ejemplo: [`examples/ojo_pez/edl_169.json`](../examples/ojo_pez/edl_169.json) (16
 ![portal-iris-zoom en movimiento: 16:9 y 9:16](galeria/portal-iris-zoom-formatos.gif)
 
 Ejemplo: [`examples/portal_iris/edl.json`](../examples/portal_iris/edl.json) (16:9) · [`examples/portal_iris/edl_916.json`](../examples/portal_iris/edl_916.json) (9:16)
+
+## [`recetas-de-ritmo-por-edl`](../skills/recetas-de-ritmo-por-edl)
+
+![recetas-de-ritmo-por-edl en 16:9 y 9:16](../skills/recetas-de-ritmo-por-edl/formatos.jpg)
+
+![recetas-de-ritmo-por-edl en movimiento: 16:9 y 9:16](galeria/nuevas/recetas-de-ritmo-por-edl.webp)
+
+Ejemplo: [`examples/ritmo_recetas/edl_169.json`](../examples/ritmo_recetas/edl_169.json) (16:9) · [`examples/ritmo_recetas/edl_916.json`](../examples/ritmo_recetas/edl_916.json) (9:16)
 
 ## [`recomendacion-dia-n-cartel`](../skills/recomendacion-dia-n-cartel)
 
@@ -370,6 +460,22 @@ Ejemplo: [`examples/palabra_detras/edl.json`](../examples/palabra_detras/edl.jso
 
 Ejemplo: [`examples/subtitulo_repartido/edl_169.json`](../examples/subtitulo_repartido/edl_169.json) (16:9) · [`examples/subtitulo_repartido/edl_916.json`](../examples/subtitulo_repartido/edl_916.json) (9:16)
 
+## [`tecleo-matriz-de-puntos`](../skills/tecleo-matriz-de-puntos)
+
+![tecleo-matriz-de-puntos en 16:9 y 9:16](../skills/tecleo-matriz-de-puntos/formatos.jpg)
+
+![tecleo-matriz-de-puntos en movimiento: 16:9 y 9:16](galeria/nuevas/tecleo-matriz-de-puntos.webp)
+
+Ejemplo: [`examples/tecleo_matriz/edl_169.json`](../examples/tecleo_matriz/edl_169.json) (16:9) · [`examples/tecleo_matriz/edl_916.json`](../examples/tecleo_matriz/edl_916.json) (9:16)
+
+## [`texto-y-escena`](../skills/texto-y-escena)
+
+![texto-y-escena en 16:9 y 9:16](../skills/texto-y-escena/formatos.jpg)
+
+![texto-y-escena en movimiento: 16:9 y 9:16](galeria/nuevas/texto-y-escena.webp)
+
+Ejemplo: [`examples/texto_escena/edl_169.json`](../examples/texto_escena/edl_169.json) (16:9) · [`examples/texto_escena/edl_916.json`](../examples/texto_escena/edl_916.json) (9:16)
+
 ## [`tinta-particulas-tipografia`](../skills/tinta-particulas-tipografia)
 
 ![tinta-particulas-tipografia en 16:9 y 9:16](../skills/tinta-particulas-tipografia/formatos.jpg)
@@ -394,6 +500,14 @@ Ejemplo: [`examples/rectangulos_revelado/edl_169.json`](../examples/rectangulos_
 
 Ejemplo: [`examples/paridad/a_apertura/edl.json`](../examples/paridad/a_apertura/edl.json) (16:9) · [`examples/paridad/a_apertura/edl_916.json`](../examples/paridad/a_apertura/edl_916.json) (9:16)
 
+## [`transiciones-generales-por-codigo`](../skills/transiciones-generales-por-codigo)
+
+![transiciones-generales-por-codigo en 16:9 y 9:16](../skills/transiciones-generales-por-codigo/formatos.jpg)
+
+![transiciones-generales-por-codigo en movimiento: 16:9 y 9:16](galeria/nuevas/transiciones-generales-por-codigo.webp)
+
+Ejemplo: [`examples/transiciones_generales/edl_169.json`](../examples/transiciones_generales/edl_169.json) (16:9) · [`examples/transiciones_generales/edl_916.json`](../examples/transiciones_generales/edl_916.json) (9:16)
+
 ## [`video-ensayo-perfil-biografico`](../skills/video-ensayo-perfil-biografico)
 
 ![video-ensayo-perfil-biografico en 16:9 y 9:16](../skills/video-ensayo-perfil-biografico/formatos.jpg)
@@ -410,3 +524,54 @@ Ejemplo: [`examples/perfil_biografico/edl.json`](../examples/perfil_biografico/e
 
 Ejemplo: [`examples/zoom_infinito/edl_169.json`](../examples/zoom_infinito/edl_169.json) (16:9) · [`examples/zoom_infinito/edl_916.json`](../examples/zoom_infinito/edl_916.json) (9:16)
 
+## Skills de proceso
+
+No tienen un «look» propio: preparan, ordenan, dan sonido o revisan. Esto es lo que entregan.
+
+### [`estructuras-por-tipo-de-video`](../skills/estructuras-por-tipo-de-video)
+
+![estructuras-por-tipo-de-video: ejemplo](../skills/estructuras-por-tipo-de-video/estructuras.jpg)
+
+### [`que-estilos-combinan`](../skills/que-estilos-combinan)
+
+![que-estilos-combinan: ejemplo](../skills/que-estilos-combinan/parejas.jpg)
+
+### [`como-encajar-bloques`](../skills/como-encajar-bloques)
+
+![como-encajar-bloques: ejemplo](../skills/como-encajar-bloques/ejemplo.jpg)
+
+### [`preparar-material-propio`](../skills/preparar-material-propio)
+
+![preparar-material-propio: ejemplo](../skills/preparar-material-propio/ejemplo.jpg)
+
+### [`voz-a-palabras-json`](../skills/voz-a-palabras-json)
+
+![voz-a-palabras-json: ejemplo](../skills/voz-a-palabras-json/ejemplo.jpg)
+
+### [`diseno-sonoro-partitura`](../skills/diseno-sonoro-partitura)
+
+![diseno-sonoro-partitura: ejemplo](../skills/diseno-sonoro-partitura/ejemplo.jpg)
+
+### [`diseno-sonoro-por-cortes`](../skills/diseno-sonoro-por-cortes)
+
+![diseno-sonoro-por-cortes: ejemplo](../skills/diseno-sonoro-por-cortes/ejemplo.jpg)
+
+### [`vhs-filtros-analogicos`](../skills/vhs-filtros-analogicos)
+
+![vhs-filtros-analogicos: ejemplo](../skills/vhs-filtros-analogicos/looks.jpg)
+
+### [`revision-y-exportacion-final`](../skills/revision-y-exportacion-final)
+
+![revision-y-exportacion-final: ejemplo](../skills/revision-y-exportacion-final/ejemplo.jpg)
+
+### [`ingenieria-inversa-video-a-skill`](../skills/ingenieria-inversa-video-a-skill)
+
+![ingenieria-inversa-video-a-skill: ejemplo](../skills/ingenieria-inversa-video-a-skill/ejemplo.jpg)
+
+### [`reels-motivacionales`](../skills/reels-motivacionales)
+
+![reels-motivacionales: ejemplo](../skills/reels-motivacionales/ejemplo.jpg)
+
+### [`guion-reels-motivacionales`](../skills/guion-reels-motivacionales)
+
+![guion-reels-motivacionales: ejemplo](../skills/guion-reels-motivacionales/ejemplo.jpg)

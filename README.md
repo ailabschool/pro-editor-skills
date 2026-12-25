@@ -3,7 +3,7 @@
 
 **83 skills para que un agente edite video por código**, en horizontal y en vertical, con el nivel de los mejores editores de reels y documentales cortos.
 
-[Lo nuevo](#lo-nuevo) · [Galería de estilos](#galería-de-estilos) · [Encuentra tu skill](#encuentra-tu-skill) · [Arma un video con bloques](#bloques-arma-un-video-con-varias-skills) · [Uso rápido](#uso-rápido)
+[Empieza aquí](#empieza-aquí) · [Lo nuevo](#lo-nuevo) · [Galería de estilos](#galería-de-estilos) · [Encuentra tu skill](#encuentra-tu-skill) · [Arma un video con bloques](#bloques-arma-un-video-con-varias-skills) · [Uso rápido](#uso-rápido)
 
 ## Lo nuevo
 
@@ -64,6 +64,18 @@ Cada una muestra el mismo ejemplo en **16:9 y 9:16**. Toca la imagen para abrir 
 Cada estilo sale de la ingeniería inversa, cuadro por cuadro, de un video de referencia: se mide (cortes, curvas de cámara, colores, retículas, tipografía), se reconstruye en el motor `kit/proedit.py` y se guarda como skill. El material de los ejemplos es de uso libre y el texto es propio; nunca son cuadros del reel original.
 
 <!-- /portada -->
+## Empieza aquí
+
+| Si quieres… | Haz esto |
+|---|---|
+| **Ver cómo se ve cada skill** | [Todas en una lámina](docs/galeria/todas.jpg) · [cada una en movimiento, 16:9 y 9:16](docs/FORMATOS.md) · [las 30 ediciones completas, animadas](docs/PARTITURAS.md) |
+| **Que un agente edite por ti** | Dale este repo y pídele que empiece por [`pro-editor-router`](skills/pro-editor-router): elige la skill según lo que pidas |
+| **Rehacer una edición completa ya** | `python3 kit/replica.py 12` (video terminado con sonido, sin buscar material) |
+| **Instalar una skill en Claude** | Descarga su `.skill` de [`dist/`](dist). Si viene en partes, júntalas: `cat dist/NOMBRE.skill.part* > NOMBRE.skill` |
+| **Comprobar que tu máquina da lo mismo** | `python3 kit/verificar.py examples/EJEMPLO` debe terminar en «Todo listo» |
+
+Necesitas Python 3 y ffmpeg: `pip install opencv-python numpy pillow mediapipe`.
+
 ## Bloques: arma un video con varias skills
 
 Cada skill es un **bloque** y embona con las demás. Un montaje se escribe como una lista de bloques; el ensamblador los une aunque tengan otros cuadros por segundo, elige cada transición midiendo los dos cuadros que se tocan y avisa si algo no cuadra.
@@ -91,9 +103,30 @@ python3 kit/bloques.py montaje.json --formato 9:16 --render     # arma, revisa y
 
 ## Partituras: la edición completa de 30 videos
 
-Una **partitura** guarda la edición de un video entero, sin su contenido: cuadros por plano, transición, cámara, color, sonido y tipo de escena. El motor la vuelve a tocar con tu tema y tu material, en 16:9, 9:16 o 4:3. Hay 30, completas (39 minutos, 3,539 planos).
+Una **partitura** guarda la edición de un video entero, sin su contenido: cuadros por plano, transición, cámara, color, sonido y tipo de escena. El motor la vuelve a tocar con tu tema y tu material, en 16:9, 9:16 o 4:3. Hay 30, completas: 39 minutos y 3,539 planos medidos cuadro por cuadro.
 
-![La misma edición en horizontal y en vertical](docs/galeria/ligera/hipercorte-editorial-partituras-formatos.jpg)
+<table>
+<tr><td align="center" valign="top" width="33%"><a href="docs/PARTITURAS.md#5"><img src="docs/partituras/05.webp" width="280" alt="Réplica 5: El alcalde y la compuerta de Fudai"></a><br><sub>5 · El alcalde y la compuerta de Fudai</sub></td><td align="center" valign="top" width="33%"><a href="docs/PARTITURAS.md#12"><img src="docs/partituras/12.webp" width="280" alt="Réplica 12: El foco de 1901 y el cártel de los focos"></a><br><sub>12 · El foco de 1901 y el cártel de los focos</sub></td><td align="center" valign="top" width="33%"><a href="docs/PARTITURAS.md#2"><img src="docs/partituras/02.webp" width="280" alt="Réplica 2: Las programadoras de la ENIAC"></a><br><sub>2 · Las programadoras de la ENIAC</sub></td></tr>
+<tr><td align="center" valign="top" width="33%"><a href="docs/PARTITURAS.md#9"><img src="docs/partituras/09.webp" width="280" alt="Réplica 9: La foto de Bruselas, 1927"></a><br><sub>9 · La foto de Bruselas, 1927</sub></td><td align="center" valign="top" width="33%"><a href="docs/PARTITURAS.md#24"><img src="docs/partituras/24.webp" width="280" alt="Réplica 24: Cómo recordar lo que estudias"></a><br><sub>24 · Cómo recordar lo que estudias</sub></td><td align="center" valign="top" width="33%"><a href="docs/PARTITURAS.md#30"><img src="docs/partituras/30.webp" width="280" alt="Réplica 30: Parmentier y la papa vigilada"></a><br><sub>30 · Parmentier y la papa vigilada</sub></td></tr>
+</table>
+
+**[Mira las 30, animadas de principio a fin y en los dos formatos →](docs/PARTITURAS.md)**
+
+### Úsalas en tres pasos
+
+1. **Mira y elige** en [docs/PARTITURAS.md](docs/PARTITURAS.md); cada una dice qué la distingue, cuánto dura y cuántos planos tiene.
+2. **Rehazla completa** para ver y oír cómo funciona. El material y la voz de muestra ya vienen en el repo:
+   ```bash
+   python3 kit/replica.py --lista                       # las 30
+   python3 kit/replica.py 12                            # la 12, con sonido
+   python3 kit/replica.py 12 --formato 16:9 --p 1080    # la misma edición en el otro formato
+   ```
+3. **Hazla tuya.** Copia la partitura, cambia textos y etiquetas de material, y pon tu voz:
+   ```bash
+   python3 kit/partitura.py mi_partitura.json --lib mi_material --formato 9:16 -o edl.json --p 1080
+   python3 kit/proedit.py edl.json mudo.mp4
+   python3 kit/sonido_partitura.py edl.json mudo.mp4 -o final.mp4 --voz mi_voz.wav
+   ```
 
 | Skill | Para qué |
 |---|---|
@@ -101,21 +134,28 @@ Una **partitura** guarda la edición de un video entero, sin su contenido: cuadr
 | [`diseno-sonoro-partitura`](skills/diseno-sonoro-partitura) | Efectos, silencios y música original según la relación medida entre transición y sonido. |
 | [`historia-con-evidencia`](skills/historia-con-evidencia) | El estilo de casa: piezas propias que muestran la prueba. Tres ejemplos completos. |
 
-```bash
-python3 kit/partitura.py references/hipercorte-editorial/partituras/<id>.json --lib mi_material --formato 9:16 -o edl.json --p 1080
-python3 kit/proedit.py edl.json mudo.mp4
-python3 kit/sonido_partitura.py edl.json mudo.mp4 -o final.mp4 --voz voz.wav --efectos references/hipercorte-editorial/sonido/<id>.json
-```
+### Qué es real y qué es muestra
 
-[Síntesis y tabla de las 30](references/hipercorte-editorial/SINTESIS.md) · [Escenas](references/hipercorte-editorial/CATALOGO.md) · [Sonido medido](references/hipercorte-editorial/SONIDO.md) · [Paridad](references/hipercorte-editorial/PARIDAD.md)
+| | Réplicas (30) | Piezas propias (3) |
+|---|---|---|
+| Edición | Medida de un video de referencia | Nuestra |
+| Hechos del guion | Reales y [revisados con fuentes](references/hipercorte-editorial/DATOS.md); la 29 es ficción | Reales y [revisados](examples/historia_con_evidencia/CREDITS.md) |
+| Titulares, periódicos y documentos en pantalla | **Recreaciones.** Cámbialos antes de publicar | Grabados y fotos reales, con crédito |
+| Personas en pantalla | Archivo genérico; no son las de la historia | Igual, salvo los retratos rotulados |
+| Voz | Sintética, de muestra | Sintética, final |
+| Material | [Dominio público, CC0 y NASA](material/hipercorte/CREDITS.md) | [Dominio público, CC0 y NASA](examples/historia_con_evidencia/CREDITS.md) |
 
-**Tres piezas propias hechas con esto** (copias ligeras a 720p, con voz provisional):
+Los videos de referencia no están aquí: solo sus medidas.
 
-| Pieza | De qué va | 16:9 | 9:16 |
-|---|---|---|---|
-| El jugador escondido | la máquina de ajedrez de 1770 que llevaba una persona adentro | [ver](examples/historia_con_evidencia/videos/1-el-jugador-escondido-16x9.mp4) | [ver](examples/historia_con_evidencia/videos/1-el-jugador-escondido-9x16.mp4) |
-| La secretaria y la máquina | ELIZA, el chatbot de 1966 | [ver](examples/historia_con_evidencia/videos/2-la-secretaria-y-la-maquina-16x9.mp4) | [ver](examples/historia_con_evidencia/videos/2-la-secretaria-y-la-maquina-9x16.mp4) |
-| La primera foto | la primera imagen digital, 1957 | [ver](examples/historia_con_evidencia/videos/3-la-primera-foto-16x9.mp4) | [ver](examples/historia_con_evidencia/videos/3-la-primera-foto-9x16.mp4) |
+### Tres piezas propias, terminadas
+
+<table>
+<tr><td align="center" valign="top" width="33%"><img src="docs/partituras/pieza-1.webp" width="280" alt="El jugador escondido"><br><b>El jugador escondido</b><br><sub>la máquina de ajedrez de 1770 que llevaba una persona adentro</sub><br><a href="examples/historia_con_evidencia/videos/1-el-jugador-escondido-16x9.mp4">16:9</a> · <a href="examples/historia_con_evidencia/videos/1-el-jugador-escondido-9x16.mp4">9:16</a></td><td align="center" valign="top" width="33%"><img src="docs/partituras/pieza-2.webp" width="280" alt="La secretaria y la máquina"><br><b>La secretaria y la máquina</b><br><sub>ELIZA, el chatbot de 1966</sub><br><a href="examples/historia_con_evidencia/videos/2-la-secretaria-y-la-maquina-16x9.mp4">16:9</a> · <a href="examples/historia_con_evidencia/videos/2-la-secretaria-y-la-maquina-9x16.mp4">9:16</a></td><td align="center" valign="top" width="33%"><img src="docs/partituras/pieza-3.webp" width="280" alt="La primera foto"><br><b>La primera foto</b><br><sub>la primera imagen digital, 1957</sub><br><a href="examples/historia_con_evidencia/videos/3-la-primera-foto-16x9.mp4">16:9</a> · <a href="examples/historia_con_evidencia/videos/3-la-primera-foto-9x16.mp4">9:16</a></td></tr>
+</table>
+
+Con voz, efectos y música; copias a 720p.
+
+**Para profundizar:** [síntesis de los 30](references/hipercorte-editorial/SINTESIS.md) · [catálogo de escenas](references/hipercorte-editorial/CATALOGO.md) · [sonido medido](references/hipercorte-editorial/SONIDO.md) · [qué tan igual quedó cada una](references/hipercorte-editorial/PARIDAD.md) · [datos y fuentes](references/hipercorte-editorial/DATOS.md)
 
 ## Encuentra tu skill
 
@@ -195,6 +235,8 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 | Carpeta | Para qué |
 |---|---|
 | `kit/proedit.py` | Motor: lee un EDL en JSON y escribe el MP4. Python + OpenCV + Pillow + ffmpeg. 16:9 y 9:16. |
+| `kit/replica.py` | Rehace completa cualquiera de las 30 réplicas, con sonido, en 16:9, 9:16 o 4:3. |
+| `material/hipercorte/` | 182 clips y fotos libres con etiquetas y origen ([créditos](material/hipercorte/CREDITS.md)): la biblioteca de las réplicas; sirve también para tus videos. |
 | `kit/ritmo.py` | Recetas de ritmo que transforman un EDL (ráfaga, parpadeo, contraplano, eco, cierre, frases). |
 | `kit/fx/tg_transiciones.py` | 10 transiciones generales (`tin.type`: `tg_iris`, `tg_fuga`, `tg_quemado`, `tg_rasgado`, `tg_mancha`, `tg_garabatos`, `tg_persiana`, `tg_radial`, `tg_tapa`, `tg_temblor`). |
 | `kit/bloques.py` | Ensamblador de bloques, plantillas por tipo de video y consulta de combinaciones. |
@@ -293,6 +335,13 @@ Las skills de estilo hacen la imagen. Estas cuatro cubren lo que falta antes y d
 
 Los filtros y el motor son de [VHS Productions](https://github.com/dmitrykurash/vhs-productions), de Dmitry Kurash, bajo licencia MIT; la skill lo descarga de su repositorio y no lo copia. Créditos, aviso de licencia y la nota sobre Remotion para uso de empresa: [`skills/vhs-filtros-analogicos/CREDITS.md`](skills/vhs-filtros-analogicos/CREDITS.md).
 
+Lo que entrega cada una, con salidas reales:
+
+<table>
+<tr><td width="50%"><a href="skills/voz-a-palabras-json"><img src="skills/voz-a-palabras-json/ejemplo.jpg" alt="La voz con cada palabra en su segundo"></a></td><td width="50%"><a href="skills/preparar-material-propio"><img src="skills/preparar-material-propio/ejemplo.jpg" alt="Una toma horizontal pasada a 9:16, mate y 1:1"></a></td></tr>
+<tr><td width="50%"><a href="skills/diseno-sonoro-partitura"><img src="skills/diseno-sonoro-partitura/ejemplo.jpg" alt="Qué suena en cada corte"></a></td><td width="50%"><a href="skills/revision-y-exportacion-final"><img src="skills/revision-y-exportacion-final/ejemplo.jpg" alt="El reporte de revisión"></a></td></tr>
+</table>
+
 El orden completo de los nueve pasos está en [`pro-editor-router`](skills/pro-editor-router/SKILL.md).
 
 ## Para que te salga igual que la referencia
@@ -355,6 +404,7 @@ Material: `/examples/demo-hipercorte/CREDITS.md` y `examples/paridad/a_apertura/
 ## Reglas del repo
 
 - Una skill por técnica o por estilo completo; el estilo completo solo orquesta a las de técnica.
+- **Ninguna skill sin ejemplo a la vista:** su `SKILL.md` enseña una imagen de su salida y aparece en [docs/FORMATOS.md](docs/FORMATOS.md). `python3 kit/ejemplos.py` dice cuáles faltan.
 - Todo número de una skill sale de una medición guardada en `references/`.
 - Los videos de referencia no se guardan ni se copian sus textos, personas, marcas o logotipos: se copia la gramática.
 - Toda skill funciona en 16:9 y en 9:16: su ejemplo trae el EDL de ambos formatos y su `SKILL.md` la sección «Formatos».
