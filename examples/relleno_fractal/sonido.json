@@ -1,0 +1,26 @@
+{
+ "idea": "Con los ojos cerrados se oye por dentro: cada figura que se llena trae un brillo distinto y la silueta sola no trae nada. En el campo abierto entra el aire.",
+ "dur": 15.5,
+ "musica": {
+  "titulo": "River Flow", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/594/594.mp3",
+  "tramos": [
+   {"de": 0, "a": 3.333, "ini": 111.55, "vol": 0, "que": "cierras los ojos"},
+   {"de": 3.333, "a": 9.583, "vol": -1, "que": "negro, ¿no?"},
+   {"de": 9.583, "a": 15.5, "vol": 1, "sale": 1.8, "que": "estaba adentro"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.14, "url": "https://assets.mixkit.co/active_storage/sfx/557/557.wav", "vol": -4, "pico": 0.05, "antes": 0.02, "cola": 0.7, "que": "se abre el ojo"},
+  {"s": 1.52, "url": "https://assets.mixkit.co/active_storage/sfx/2350/2350.wav", "vol": -12, "pan": -0.3, "pico": 0.45, "antes": 0.2, "cola": 0.8, "que": "se llena la cabeza"},
+  {"s": 2.35, "url": "https://assets.mixkit.co/active_storage/sfx/871/871.wav", "vol": -14, "pan": 0.3, "pico": 0.32, "antes": 0.1, "cola": 0.6, "que": "las manos"},
+  {"s": 3.35, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -6, "pico": 0.035, "antes": 0.02, "cola": 0.5, "que": "negro"},
+  {"s": 4.77, "url": "https://assets.mixkit.co/active_storage/sfx/2350/2350.wav", "vol": -12, "pan": 0.1, "vel": 0.95, "pico": 0.45, "antes": 0.2, "cola": 0.9, "que": "se llena la cara"},
+  {"s": 5.85, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -12, "pan": -0.3, "pico": 0.72, "antes": 0.35, "cola": 0.4, "que": "otra vez"},
+  {"s": 7.6, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -7, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "la ventana"},
+  {"s": 9.6, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": -0.3, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ráfaga"},
+  {"s": 10.1, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": 0.3, "vel": 1.04, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ráfaga"},
+  {"s": 10.64, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 0, "pico": 0.17, "antes": 0.08, "cola": 1.2, "baja": 2, "que": "el campo"},
+  {"s": 10.8, "url": "https://assets.mixkit.co/active_storage/sfx/1172/1172.wav", "vol": -10, "pan": 0.2, "pico": 8.0, "antes": 0.1, "cola": 4.6, "sale": 1.8, "que": "el aire"}
+ ],
+ "sale": 1.4
+}

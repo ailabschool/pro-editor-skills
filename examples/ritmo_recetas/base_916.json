@@ -1,180 +1,384 @@
 {
  "w": 1080,
  "h": 1920,
- "fps": 30,
+ "fps": 24,
  "finish": {
-  "vignette": 0.1,
-  "grain": 0,
-  "bloom": 0,
+  "vignette": 0.16,
+  "grain": 0.05,
+  "bloom": 0.05,
   "soft": 0,
   "ca": 0,
   "cap": 1.0
  },
  "shots": [
   {
-   "src": "src/nubes_atardecer.mp4",
-   "dur": 48,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "src": "src/habitacion.mp4",
+   "in": 0.6,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     0.09480000000000009,
+     0.09480000000000009
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    }
   },
   {
-   "src": "src/canon_aereo_desert_view.mp4",
-   "dur": 54,
+   "src": "src/perfil.mp4",
    "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.22119999999999987,
+     -0.22119999999999987
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    }
   },
   {
-   "src": "src/rio_rapido_pinos.mp4",
-   "dur": 60,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "src": "src/jardin.mp4",
+   "in": 0.4,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     0.09480000000000009,
+     0.09480000000000009
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    }
   },
   {
-   "src": "src/risco_redwall_cielo.mp4",
-   "dur": 54,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "src": "src/rostro.mp4",
+   "in": 1.6,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.5688000000000002,
+     -0.5688000000000002
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    }
   },
   {
-   "src": "src/acantilado_excursionistas.mp4",
-   "dur": 90,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "src": "src/mascara.mp4",
+   "in": 0.4,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.31599999999999995,
+     -0.31599999999999995
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    }
   },
   {
-   "src": "src/canon_cielo_bruma.mp4",
-   "dur": 60,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "src": "src/grito.mp4",
+   "in": 1.2,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     0.06320000000000006,
+     0.06320000000000006
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    }
   }
  ],
- "captions": [
+ "captions": [],
+ "gfx": [
   {
-   "f": 4,
-   "w": "Un",
-   "new": true
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 0,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
   },
   {
-   "f": 10,
-   "w": "montaje"
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 20,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
   },
   {
-   "f": 18,
-   "w": "base"
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 40,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
   },
   {
-   "f": 106,
-   "w": "seis",
-   "new": true
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 60,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
   },
   {
-   "f": 114,
-   "w": "planos"
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 80,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
   },
   {
-   "f": 122,
-   "w": "largos"
-  },
-  {
-   "f": 150,
-   "clear": true
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 100,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
   }
- ],
- "gfx": []
+ ]
 }

@@ -1,659 +1,2395 @@
 {
  "w": 1080,
  "h": 1920,
- "fps": 30,
+ "fps": 24,
  "finish": {
-  "vignette": 0.1,
-  "grain": 0,
-  "bloom": 0,
+  "vignette": 0.16,
+  "grain": 0.05,
+  "bloom": 0.05,
   "soft": 0,
   "ca": 0,
   "cap": 1.0
  },
  "shots": [
   {
-   "src": "src/nubes_atardecer.mp4",
-   "dur": 48,
+   "src": "src/habitacion.mp4",
+   "in": 0.6,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.09480000000000009,
+     0.09480000000000009
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/perfil.mp4",
    "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.22119999999999987,
+     -0.22119999999999987
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    }
   },
   {
-   "src": "src/rio_vuelo_canon.mp4",
-   "dur": 5,
-   "in": 0.2,
-   "look": "none",
-   "clean": true,
+   "src": "src/jardin.mp4",
+   "in": 0.4,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.08
+     1.04
     ],
     "x": [
-     0,
-     0
+     0.09480000000000009,
+     0.09480000000000009
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    }
   },
   {
-   "src": "src/risco_redwall_sol.mp4",
-   "dur": 5,
-   "in": 0.2,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.08,
-     1.0
+   "src": "src/rostro.mp4",
+   "in": 1.6,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
     ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   }
-  },
-  {
-   "src": "src/canon_cielo_bruma.mp4",
-   "dur": 5,
-   "in": 0.2,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.0,
-     1.08
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   }
-  },
-  {
-   "src": "src/rio_rapido_detalle.mp4",
-   "dur": 5,
-   "in": 0.2,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.08,
-     1.0
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   }
-  },
-  {
-   "src": "src/risco_redwall_cielo.mp4",
-   "dur": 5,
-   "in": 0.2,
-   "look": "none",
-   "clean": true,
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.08
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.5688000000000002,
+     -0.5688000000000002
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    }
   },
   {
-   "src": "src/nubes_atardecer.mp4",
-   "dur": 5,
-   "in": 0.2,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.08,
-     1.0
+   "src": "src/mascara.mp4",
+   "in": 0.4,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
     ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   }
-  },
-  {
-   "src": "src/canon_aereo_desert_view.mp4",
-   "dur": 24,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.31599999999999995,
+     -0.31599999999999995
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/grito.mp4",
+   "in": 1.2,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.06320000000000006,
+     0.06320000000000006
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/dormidos.mp4",
+   "in": 0.2,
+   "dur": 40,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060509"
+     ],
+     [
+      0.3,
+      "#4a4560"
+     ],
+     [
+      0.7,
+      "#d2c8d0"
+     ],
+     [
+      1,
+      "#ffffff"
+     ]
+    ],
+    "mix": 0.35,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.09480000000000009,
+     -0.09480000000000009
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/habitacion.mp4",
+   "dur": 4,
+   "in": 2.4,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "clean": false,
+   "cam": {
+    "s": [
+     2.3,
+     2.415
+    ],
+    "x": [
+     -1.3809199999999997,
+     -1.3809199999999997
+    ],
+    "y": [
+     0.02,
+     0.02
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/perfil.mp4",
+   "dur": 4,
+   "in": 0.5,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "clean": false,
+   "cam": {
+    "s": [
+     1.9,
+     1.9949999999999999
+    ],
+    "x": [
+     -0.7204799999999997,
+     -0.7204799999999997
+    ],
+    "y": [
+     0.05,
+     0.05
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/jardin.mp4",
+   "dur": 4,
+   "in": 0.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "clean": false,
+   "cam": {
+    "s": [
+     1.6,
+     1.6800000000000002
+    ],
+    "x": [
+     -0.35391999999999996,
+     -0.35391999999999996
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/grito.mp4",
+   "dur": 4,
+   "in": 0.1,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "clean": false,
+   "cam": {
+    "s": [
+     1.5,
+     1.5750000000000002
+    ],
+    "x": [
+     0.09480000000000009,
+     0.09480000000000009
+    ],
+    "y": [
+     0.12,
+     0.12
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/rostro.mp4",
+   "dur": 4,
+   "in": 0.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "clean": false,
+   "cam": {
+    "s": [
+     2.0,
+     2.1
+    ],
+    "x": [
+     -1.2640000000000002,
+     -1.2640000000000002
+    ],
+    "y": [
+     -0.25,
+     -0.25
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/jardin.mp4",
+   "dur": 4,
+   "in": 2.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "clean": false,
+   "cam": {
+    "s": [
+     2.0,
+     2.1
+    ],
+    "x": [
+     0.18960000000000019,
+     0.18960000000000019
+    ],
+    "y": [
+     0.08,
+     0.08
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/habitacion.mp4",
+   "in": 0.6,
+   "dur": 18,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.09480000000000009,
+     0.09480000000000009
+    ],
+    "y": [
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
-   "skip": 30
+   "skip": 24
   },
   {
-   "src": "src/rio_rapido_pinos.mp4",
-   "dur": 44,
+   "src": "src/perfil.mp4",
    "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "dur": 15,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.22119999999999987,
+     -0.22119999999999987
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
    "skip": 0
   },
   {
-   "src": "src/risco_redwall_cielo.mp4",
-   "dur": 2,
+   "src": "src/mascara.mp4",
+   "dur": 3,
+   "in": 0.8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "clean": false,
+   "cam": {
+    "s": [
+     1.25,
+     1.3
+    ],
+    "x": [
+     -0.3949999999999999,
+     -0.3949999999999999
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/perfil.mp4",
    "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "dur": 26,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.22119999999999987,
+     -0.22119999999999987
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "skip": 18
+  },
+  {
+   "src": "src/jardin.mp4",
+   "in": 0.4,
+   "dur": 22,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.09480000000000009,
+     0.09480000000000009
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/rostro.mp4",
+   "in": 1.6,
+   "dur": 18,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.5688000000000002,
+     -0.5688000000000002
+    ],
+    "y": [
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
    "skip": 0
   },
   {
-   "src": "src/rio_rapido_pinos.mp4",
+   "src": "src/mascara.mp4",
+   "in": 0.4,
    "dur": 2,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.31599999999999995,
+     -0.31599999999999995
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
-   "skip": 46
+   "skip": 0
   },
   {
-   "src": "src/risco_redwall_cielo.mp4",
+   "src": "src/rostro.mp4",
+   "in": 1.6,
    "dur": 2,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.5688000000000002,
+     -0.5688000000000002
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "skip": 20
+  },
+  {
+   "src": "src/mascara.mp4",
+   "in": 0.4,
+   "dur": 2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.31599999999999995,
+     -0.31599999999999995
+    ],
+    "y": [
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
    "skip": 4
   },
   {
-   "src": "src/rio_rapido_pinos.mp4",
+   "src": "src/rostro.mp4",
+   "in": 1.6,
    "dur": 2,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.5688000000000002,
+     -0.5688000000000002
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
-   "skip": 50
+   "skip": 24
   },
   {
-   "src": "src/risco_redwall_cielo.mp4",
+   "src": "src/mascara.mp4",
+   "in": 0.4,
    "dur": 2,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.31599999999999995,
+     -0.31599999999999995
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
    "skip": 8
   },
   {
-   "src": "src/rio_rapido_pinos.mp4",
+   "src": "src/rostro.mp4",
+   "in": 1.6,
    "dur": 2,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.5688000000000002,
+     -0.5688000000000002
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
-   "skip": 54
+   "skip": 28
   },
   {
-   "src": "src/risco_redwall_cielo.mp4",
+   "src": "src/mascara.mp4",
+   "in": 0.4,
    "dur": 2,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.31599999999999995,
+     -0.31599999999999995
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
    "skip": 12
   },
   {
-   "src": "src/rio_rapido_pinos.mp4",
+   "src": "src/rostro.mp4",
+   "in": 1.6,
    "dur": 2,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.5688000000000002,
+     -0.5688000000000002
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
-   "skip": 58
+   "skip": 32
   },
   {
-   "src": "src/risco_redwall_cielo.mp4",
-   "dur": 54,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
+   "src": "src/mascara.mp4",
+   "in": 0.4,
+   "dur": 20,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     -0.31599999999999995,
+     -0.31599999999999995
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    },
    "skip": 0
   },
   {
-   "src": "src/acantilado_excursionistas.mp4",
-   "dur": 22,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.0,
-     1.06
+   "src": "black",
+   "color": "#030303",
+   "dur": 5
+  },
+  {
+   "src": "src/grito.mp4",
+   "in": 1.2,
+   "dur": 18,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
     ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
+    "mix": 1.0,
+    "gamma": 0.95
    },
-   "skip": 0
-  },
-  {
-   "src": "src/rio_rapido_detalle.mp4",
-   "dur": 5,
-   "in": 0.0,
-   "look": "none",
-   "clean": true
-  },
-  {
-   "src": "src/acantilado_excursionistas.mp4",
-   "dur": 22,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
    "cam": {
     "s": [
      1.0,
-     1.06
+     1.04
     ],
     "x": [
-     0,
-     0
+     0.06320000000000006,
+     0.06320000000000006
     ],
     "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   },
-   "skip": 27
-  },
-  {
-   "src": "src/rio_rapido_detalle.mp4",
-   "dur": 5,
-   "in": 0.7,
-   "look": "none",
-   "clean": true
-  },
-  {
-   "src": "src/acantilado_excursionistas.mp4",
-   "dur": 36,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.0,
-     1.06
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   },
-   "skip": 54
-  },
-  {
-   "src": "src/canon_cielo_bruma.mp4",
-   "dur": 60,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.0,
-     1.06
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear"
    }
   },
   {
-   "src": "src/nubes_atardecer.mp4",
-   "dur": 8,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.0,
-     1.06
+   "src": "src/grito.mp4",
+   "in": 1.2,
+   "dur": 9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
     ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
+    "mix": 1.0,
+    "gamma": 0.95
    },
-   "skip": 0
-  },
-  {
-   "src": "src/rio_vuelo_canon.mp4",
-   "dur": 5,
-   "in": 0.2,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.0,
-     1.08
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   },
-   "skip": 0
-  },
-  {
-   "src": "src/risco_redwall_sol.mp4",
-   "dur": 5,
-   "in": 0.2,
-   "look": "none",
-   "clean": true,
-   "cam": {
-    "s": [
-     1.08,
-     1.0
-    ],
-    "x": [
-     0,
-     0
-    ],
-    "y": [
-     0,
-     0
-    ],
-    "ease": "linear"
-   },
-   "skip": 0
-  },
-  {
-   "src": "src/nubes_atardecer.mp4",
-   "dur": 93,
-   "in": 0.3,
-   "look": "none",
-   "clean": true,
    "cam": {
     "s": [
      1.22,
-     1.2932000000000001
+     1.2688
     ],
     "x": [
-     0,
-     0
+     0.06320000000000006,
+     0.06320000000000006
     ],
     "y": [
-     0,
-     0
+     0.0,
+     0.0
     ],
     "ease": "linear",
     "rz": [
-     11,
-     11
+     9,
+     9
     ]
    },
    "accent": [
-    "invert",
     "invert"
    ]
+  },
+  {
+   "src": "src/susto.mp4",
+   "in": 0.5,
+   "dur": 26,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060509"
+     ],
+     [
+      0.3,
+      "#4a4560"
+     ],
+     [
+      0.7,
+      "#d2c8d0"
+     ],
+     [
+      1,
+      "#ffffff"
+     ]
+    ],
+    "mix": 0.35,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.1,
+     1.14
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/susto_cerca.mp4",
+   "in": 0.15,
+   "dur": 22,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060509"
+     ],
+     [
+      0.3,
+      "#4a4560"
+     ],
+     [
+      0.7,
+      "#d2c8d0"
+     ],
+     [
+      1,
+      "#ffffff"
+     ]
+    ],
+    "mix": 0.35,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.5688000000000002,
+     -0.5688000000000002
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/habitacion.mp4",
+   "dur": 4,
+   "in": 2.4,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "clean": false,
+   "cam": {
+    "s": [
+     2.3,
+     2.415
+    ],
+    "x": [
+     -1.3809199999999997,
+     -1.3809199999999997
+    ],
+    "y": [
+     0.02,
+     0.02
+    ],
+    "ease": "linear"
+   },
+   "skip": 0
+  },
+  {
+   "src": "src/perfil.mp4",
+   "dur": 4,
+   "in": 0.5,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "clean": false,
+   "cam": {
+    "s": [
+     1.9,
+     1.9949999999999999
+    ],
+    "x": [
+     -0.7204799999999997,
+     -0.7204799999999997
+    ],
+    "y": [
+     0.05,
+     0.05
+    ],
+    "ease": "linear"
+   },
+   "skip": 0
+  },
+  {
+   "src": "src/jardin.mp4",
+   "dur": 4,
+   "in": 0.2,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030303"
+     ],
+     [
+      0.05,
+      "#121211"
+     ],
+     [
+      0.22,
+      "#77746f"
+     ],
+     [
+      0.5,
+      "#d8d3ca"
+     ],
+     [
+      1,
+      "#fffaf0"
+     ]
+    ],
+    "mix": 1.0,
+    "gamma": 0.95
+   },
+   "clean": false,
+   "cam": {
+    "s": [
+     1.6,
+     1.6800000000000002
+    ],
+    "x": [
+     -0.35391999999999996,
+     -0.35391999999999996
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "skip": 0
+  },
+  {
+   "src": "src/aplauso.mp4",
+   "in": 0.8,
+   "dur": 38,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060509"
+     ],
+     [
+      0.3,
+      "#4a4560"
+     ],
+     [
+      0.7,
+      "#d2c8d0"
+     ],
+     [
+      1,
+      "#ffffff"
+     ]
+    ],
+    "mix": 0.35,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.31599999999999995,
+     0.31599999999999995
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/aplauso.mp4",
+   "in": 3.9,
+   "dur": 38,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#060509"
+     ],
+     [
+      0.3,
+      "#4a4560"
+     ],
+     [
+      0.7,
+      "#d2c8d0"
+     ],
+     [
+      1,
+      "#ffffff"
+     ]
+    ],
+    "mix": 0.35,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.8,
+     1.86
+    ],
+    "x": [
+     -1.4788800000000002,
+     -1.4788800000000002
+    ],
+    "y": [
+     -0.12,
+     -0.12
+    ],
+    "ease": "linear"
+   }
   }
  ],
- "captions": [
+ "captions": [],
+ "gfx": [
   {
-   "f": 4,
-   "w": "Un",
-   "new": true
+   "type": "title",
+   "text": "la misma escena, dos veces",
+   "start": 0,
+   "dur": 38,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09",
+   "fade_in": 1,
+   "fade_out": 3,
+   "max_w": 0.9
   },
   {
-   "f": 10,
-   "w": "montaje"
+   "type": "title",
+   "text": "primero, todo dura lo mismo",
+   "start": 42,
+   "dur": 40,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09",
+   "fade_in": 1,
+   "fade_out": 3,
+   "max_w": 0.9
   },
   {
-   "f": 18,
-   "w": "base"
+   "type": "title",
+   "text": "y la sala se duerme",
+   "start": 124,
+   "dur": 34,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09",
+   "fade_in": 1,
+   "fade_out": 3,
+   "max_w": 0.9
   },
   {
-   "f": 106,
-   "w": "seis",
-   "new": true
+   "type": "title",
+   "text": "las mismas tomas, con otro ritmo",
+   "start": 186,
+   "dur": 60,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09",
+   "fade_in": 1,
+   "fade_out": 3,
+   "max_w": 0.9
   },
   {
-   "f": 114,
-   "w": "planos"
+   "type": "title",
+   "text": "el miedo no está en la toma",
+   "start": 420,
+   "dur": 32,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09",
+   "fade_in": 1,
+   "fade_out": 3,
+   "max_w": 0.9
   },
   {
-   "f": 122,
-   "w": "largos"
+   "type": "title",
+   "text": "está en el corte",
+   "start": 452,
+   "dur": 38,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.072,
+   "weight": "fonts/InstrumentSerif-Italic.ttf",
+   "tracking": -0.03,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09",
+   "fade_in": 1,
+   "fade_out": 0,
+   "max_w": 0.9
   },
   {
-   "f": 150,
-   "clear": true
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 0,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 20,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 40,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 60,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 80,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 100,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "40 cuadros",
+   "start": 120,
+   "dur": 40,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "4 cuadros",
+   "start": 160,
+   "dur": 4,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "4 cuadros",
+   "start": 164,
+   "dur": 4,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "4 cuadros",
+   "start": 168,
+   "dur": 4,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "4 cuadros",
+   "start": 172,
+   "dur": 4,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "4 cuadros",
+   "start": 176,
+   "dur": 4,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "4 cuadros",
+   "start": 180,
+   "dur": 4,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "18 cuadros",
+   "start": 184,
+   "dur": 18,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "15 cuadros",
+   "start": 202,
+   "dur": 15,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "3 cuadros",
+   "start": 217,
+   "dur": 3,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "26 cuadros",
+   "start": 220,
+   "dur": 26,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "22 cuadros",
+   "start": 246,
+   "dur": 22,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "18 cuadros",
+   "start": 268,
+   "dur": 18,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "2 cuadros",
+   "start": 286,
+   "dur": 2,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "2 cuadros",
+   "start": 288,
+   "dur": 2,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "2 cuadros",
+   "start": 290,
+   "dur": 2,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "2 cuadros",
+   "start": 292,
+   "dur": 2,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "2 cuadros",
+   "start": 294,
+   "dur": 2,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "2 cuadros",
+   "start": 296,
+   "dur": 2,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "2 cuadros",
+   "start": 298,
+   "dur": 2,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "2 cuadros",
+   "start": 300,
+   "dur": 2,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "20 cuadros",
+   "start": 302,
+   "dur": 20,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "18 cuadros",
+   "start": 327,
+   "dur": 18,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "9 cuadros",
+   "start": 345,
+   "dur": 9,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "26 cuadros",
+   "start": 354,
+   "dur": 26,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "22 cuadros",
+   "start": 380,
+   "dur": 22,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "4 cuadros",
+   "start": 402,
+   "dur": 4,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "4 cuadros",
+   "start": 406,
+   "dur": 4,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "4 cuadros",
+   "start": 410,
+   "dur": 4,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "38 cuadros",
+   "start": 414,
+   "dur": 38,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
+  },
+  {
+   "type": "title",
+   "text": "38 cuadros",
+   "start": 452,
+   "dur": 38,
+   "anchor": "l",
+   "x": 0.075,
+   "y": 0.15,
+   "size": 0.034,
+   "weight": "Inter-SemiBold",
+   "tracking": -0.02,
+   "color": "#fff6e6",
+   "glow": 0.14,
+   "glow_color": "#0b0a09"
   }
- ],
- "gfx": []
+ ]
 }

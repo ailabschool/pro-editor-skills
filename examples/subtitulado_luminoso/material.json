@@ -28,6 +28,58 @@
   {
    "a": "src/manos.jpg",
    "url": "https://images.unsplash.com/photo-1581547848545-a75a2634ba23?w=1400&q=88&fm=jpg"
+  },
+  {
+   "a": "src/conductora_medio.mp4",
+   "url": "https://assets.mixkit.co/videos/52187/52187-2160.mp4",
+   "ini": 8.6,
+   "dur": 3.7,
+   "vel": 1.25,
+   "fps": 30,
+   "tam": [
+    2560,
+    1440
+   ],
+   "ayuda": "necesita internet y ffmpeg; o pon ahí un clip tuyo con ese nombre"
+  },
+  {
+   "a": "src/conductora_cerca.mp4",
+   "url": "https://assets.mixkit.co/videos/52197/52197-2160.mp4",
+   "ini": 9.6,
+   "dur": 2.4,
+   "vel": 1.25,
+   "fps": 30,
+   "tam": [
+    2560,
+    1440
+   ],
+   "ayuda": "necesita internet y ffmpeg; o pon ahí un clip tuyo con ese nombre"
+  },
+  {
+   "a": "src/conductora_sonrie.mp4",
+   "url": "https://assets.mixkit.co/videos/52196/52196-2160.mp4",
+   "ini": 12.9,
+   "dur": 2.2,
+   "vel": 1.25,
+   "fps": 30,
+   "tam": [
+    2560,
+    1440
+   ],
+   "ayuda": "necesita internet y ffmpeg; o pon ahí un clip tuyo con ese nombre"
+  },
+  {
+   "a": "src/anota.mp4",
+   "url": "https://assets.mixkit.co/videos/50110/50110-1080.mp4",
+   "ini": 2.2,
+   "dur": 1.8,
+   "vel": 1.25,
+   "fps": 30,
+   "tam": [
+    1920,
+    1080
+   ],
+   "ayuda": "necesita internet y ffmpeg; o pon ahí un clip tuyo con ese nombre"
   }
  ]
 }

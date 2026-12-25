@@ -1,0 +1,37 @@
+{
+ "idea": "Espacio y sangre: chispas de metal en «hierro», un golpe hondo cuando mueren las estrellas y un segundo casi vacío. Con «laten» entra un corazón y la pieza termina con él.",
+ "dur": 20.133,
+ "musica": {
+  "titulo": "Moon Walk", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/609/609.mp3",
+  "tramos": [
+   {"de": 0, "a": 10.0, "ini": 96.91, "vel": 0.992, "vol": 0, "que": "nace"},
+   {"de": 10.0, "a": 11.1, "vol": -5, "agudos": 500, "sale": 0.3, "que": "murieron"},
+   {"de": 11.467, "a": 17.2, "vol": 0, "entra": 0.05, "que": "cruza el espacio"},
+   {"de": 17.2, "a": 20.133, "vol": -3, "sale": 1.6, "que": "llevas el cielo por dentro"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.04, "cola": 0.9, "que": "fuego"},
+  {"s": 0.42, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -12, "pan": -0.4, "pico": 0.11, "antes": 0.08, "cola": 0.25, "que": "manos"},
+  {"s": 1.35, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "tu"},
+  {"s": 2.02, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -3, "pico": 0.035, "antes": 0.02, "cola": 0.55, "que": "sangre"},
+  {"s": 3.22, "url": "https://assets.mixkit.co/active_storage/sfx/2603/2603.wav", "vol": -7, "pan": 0.2, "antes": 0.05, "cola": 1.0, "sale": 0.15, "que": "hierro: chispas"},
+  {"s": 3.22, "url": "https://assets.mixkit.co/active_storage/sfx/833/833.wav", "vol": -8, "pan": -0.2, "pico": 0.17, "antes": 0.04, "cola": 0.7, "que": "hierro"},
+  {"s": 5.08, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -13, "pan": 0.3, "pico": 0.16, "antes": 0.12, "cola": 0.3, "que": "dentro"},
+  {"s": 6.69, "url": "https://assets.mixkit.co/active_storage/sfx/1143/1143.wav", "vol": -4, "pico": 0.555, "antes": 0.15, "cola": 1.1, "baja": 2, "que": "estrellas"},
+  {"s": 8.82, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "negativo"},
+  {"s": 10.02, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 1, "vel": 0.92, "pico": 0.17, "antes": 0.08, "cola": 1.1, "que": "murieron"},
+  {"s": 11.55, "url": "https://assets.mixkit.co/active_storage/sfx/2603/2603.wav", "vol": -11, "pan": -0.4, "pico": 3.0, "antes": 0.05, "cola": 1.0, "sale": 0.3, "que": "chispas, lejos"},
+  {"s": 12.69, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -12, "pan": 0.4, "pico": 0.72, "antes": 0.4, "cola": 0.5, "que": "cruza el espacio"},
+  {"s": 14.42, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -5, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "hoy"},
+  {"s": 15.09, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": 0, "pico": 0.035, "antes": 0.02, "cola": 0.24, "sale": 0.06, "que": "laten"},
+  {"s": 15.35, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -4, "pico": 0.035, "antes": 0.02, "cola": 0.24, "sale": 0.06, "que": "laten"},
+  {"s": 15.62, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": 0, "pico": 0.035, "antes": 0.02, "cola": 0.24, "sale": 0.06, "que": "laten"},
+  {"s": 15.89, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -4, "pico": 0.035, "antes": 0.02, "cola": 0.24, "sale": 0.06, "que": "laten"},
+  {"s": 16.55, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -1, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "en ti"},
+  {"s": 17.6, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -4, "pico": 0.035, "antes": 0.02, "cola": 0.55, "que": "late"},
+  {"s": 18.4, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -6, "pico": 0.035, "antes": 0.02, "cola": 0.55, "que": "late"}
+ ],
+ "calla": [[11.2, 11.44]],
+ "sale": 1.0
+}

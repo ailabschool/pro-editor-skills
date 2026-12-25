@@ -153,7 +153,7 @@ def _petalos(w, h):
 def _arcos(w, h):
     X, Y, x, y = _malla(w, h)
     u = min(w, h)
-    d = np.hypot(x - w * .78, y - h * .95) / u
+    d = np.hypot(x - w * (.86 if w > h else .78), y - h * .95) / u
     a = _plano(w, h, "#f4f5f7")
     b = (np.sin(d * 46) > 0) * (d < .82)
     m = np.clip((np.sin(d * 46)) * 4, 0, 1)[..., None] * (d < .82)[..., None]
@@ -176,7 +176,7 @@ def _geo(w, h):                                         # bloques de color
     im = Image.new("RGB", (w, h), "#f6f1e7")
     d = ImageDraw.Draw(im)
     c = int(min(w, h) * .2)
-    cs = ["#ef4e3a", "#1f49d8", "#f7b500", "#0f9d76", "#f39bbd", "#141414"]
+    cs = ["#d2552f", "#2a2d33", "#cfc6b6", "#8d8a83", "#e3a06a", "#141414"]
     r = np.random.RandomState(12)
     x0 = w - c * 3 if w > h else 0
     y0 = 0 if w > h else h - c * 3
@@ -247,12 +247,12 @@ SITIOS = [  # (fondo, marca, titular, bajada, botón, tinta, acento, fuente, tam
     (_vidrio, "brasa", "Decide con\ntodo a la vista", "Datos que se entienden solos", "Probar", "#fff4ec", "#ffffff", SANS, .112, True),
     (_menta, "costura", "Pagos que\nembonan", "Cobra sin salir de tu tienda", "Empezar", "#ffffff", "#ffffff", SANS, .13, False),
     (_montes, "altura", "Sobre\nlas nubes", "Refugios a tres mil metros", "Ver rutas", "#fff6ee", "#ffffff", SERIF, .165, True),
-    (_geo, "bloque", "Juega en\nserio", "Mobiliario para salones", "Cotizar", "#141414", "#ef4e3a", GORDA, .135, False),
+    (_geo, "bloque", "Juega en\nserio", "Mobiliario para salones", "Cotizar", "#141414", "#ef4e3a", "fa/AbrilFatface-Regular.ttf", .15, False),
     (_malva, "orbe", "Ingeniería\ncreativa", "Equipos chicos, ideas enormes", "Hablemos", "#ffffff", "#ffffff", SANS, .118, False),
     (_noche, "vigilia", "Descansa.\nYa quedó.", "Tareas que se hacen de noche", "Activar", "#eef4ff", "#ffffff", SERIF, .15, False),
     (_petalos, "jardín", "Abre poco\na poco", "Meditación en cinco minutos", "Comenzar", "#17324d", "#17324d", SERIF, .15, False),
-    (_arcos, "pauta", "Un mes en\ndiez minutos", "Planea, asigna y olvídate", "Crear plan", "#0b1020", "#1b3fe0", GORDA, .10, False),
-    (lambda w, h: _plano(w, h, "#f5c518"), "sobremesa", "Buen trabajo,\nbuena mesa", "Cocina de barrio desde 1998", "Reservar", "#1a1206", "#1a1206", ITAL, .17, True),
+    (_arcos, "pauta", "Un mes en\ndiez minutos", "Planea, asigna y olvídate", "Crear plan", "#0b1020", "#1b3fe0", "sis/InterDisplay-SemiBold.otf", .108, False),
+    (lambda w, h: _plano(w, h, "#d9d3c6"), "sobremesa", "Buen trabajo,\nbuena mesa", "Cocina de barrio desde 1998", "Reservar", "#1a1206", "#1a1206", ITAL, .17, True),
     (lambda w, h: _degr(_malla(w, h)[1], "#fbf7ef", "#f3e6d2"), "papel", "Menos trámite,\nmás oficio", "Expedientes que se llenan solos", "Ver demo", "#2b2018", "#8a4b1f", SERIF, .155, True),
 ]
 
@@ -300,9 +300,26 @@ def _sitio(n, w, h):
         for q, t in enumerate(("Entradas", "Reservas", "Pendientes")):
             a = (mx + q * (cw + g), h * (.765 if not v else .72), mx + q * (cw + g) + cw, h * .93)
             d.rounded_rectangle(a, 14, fill="#ffffff" if n != 14 else "#1a1206")
-            d.text((a[0] + 20, a[1] + 18), t, font=_f("Montserrat-Medium.ttf", .022 * u), fill="#6a5a4a" if n != 14 else "#f5c518")
+            d.text((a[0] + 20, a[1] + 18), t, font=_f("Montserrat-Medium.ttf", .022 * u), fill="#6a5a4a" if n != 14 else "#cfc6b6")
             d.text((a[0] + 20, a[1] + 18 + .034 * u), ("128", "46", "9")[q], font=_f(SERIF, .075 * u), fill="#2b2018" if n != 14 else "#fff3c4")
     return im
+
+
+# Paleta de las capturas: la misma del video (papel gris, hueso, tinta, noche) y una sola familia de acento, la brasa de la
+# llama. Cada sitio dice cuánta saturación conserva y hacia qué tinta se inclinan sus sombras y sus luces.
+HUMO, BRASA, NOCHE = (.16, "#0c0d10", "#eceae5"), (.62, "#120b08", "#f1e9de"), (.40, "#080b14", "#e6e9ee")
+PALETA = {0: NOCHE, 1: BRASA, 2: NOCHE, 3: HUMO, 4: HUMO, 5: BRASA, 6: BRASA, 7: HUMO, 8: NOCHE, 9: BRASA, 10: HUMO, 11: NOCHE, 12: HUMO,
+          13: HUMO, 14: HUMO, 15: HUMO}
+
+
+def _etalona(im, n):
+    sat, tinta, papel = PALETA[n]
+    a = np.asarray(im).astype(np.float32)
+    y = (a @ np.array([.299, .587, .114], np.float32))[..., None]
+    a = y + (a - y) * sat
+    t = y / 255.0
+    base = _hex(tinta) * (1 - t) + _hex(papel) * t           # tinta en las sombras, papel en las luces: nunca blanco ni negro puros
+    return Image.fromarray(np.clip(base + (a - y) * .92, 0, 255).astype(np.uint8))
 
 
 def sitios():
@@ -314,7 +331,7 @@ def sitios():
             rel = "src/sitios/%02d%s.jpg" % (n, suf)
             par.append(rel)
             if not os.path.exists(os.path.join(HERE, rel)):
-                _sitio(n, w, h).save(os.path.join(HERE, rel), quality=90)
+                _etalona(_sitio(n, w, h), n).save(os.path.join(HERE, rel), quality=90)
         out.append(par)
     return out
 
@@ -329,7 +346,8 @@ def edl(formato="16:9", ailab=False):
     ac = {"acento": [26, 122, 255]} if ailab else {}          # naranja #ff7a1a en BGR
     papel = {"papel": "#f3eee6"} if ailab else {}
     estelas = ["#ff7a1a", "#ffb020", "#ff4d2e", "#ffd166"] if ailab else ["#1f3fe0", "#5a2be0", "#c427c8", "#ff2f86"]
-    anillo = {"colores_a": ["#ff7a1a", "#ff4d1f", "#ff8f3a"], "colores_b": ["#ff7a1a", "#ff3a1f", "#ff8a24", "#ff5a1a"]} if ailab else {}
+    anillo = {"colores_a": ["#ff7a1a", "#ff4d1f", "#ff8f3a"], "colores_b": ["#ff7a1a", "#ff3a1f", "#ff8a24", "#ff5a1a"]} if ailab else {
+        "colores_a": ["#5163da", "#9753d7", "#c746c6", "#bc48cd", "#6c59e4", "#5163da"], "colores_b": ["#f28a4d", "#e9527c", "#f28750", "#de4c80"]}   # un 24 % menos saturados que los del plugin
     campo = {"cuantas": 38}
     if ailab:                                                  # sin la llama rosada: todo en la gama de la marca
         campo["paletas"] = [["#ea6218", "#f4ac5c", "#eedec6", "#e0cce6"], ["#f03c14", "#f4884e", "#eed0b4", "#ecc4ba"]]
@@ -344,7 +362,7 @@ def edl(formato="16:9", ailab=False):
     fondos = [(esc if H_ else cel)[n] for n in (0, 1, 2, 3, 4, 6, 11, 9, 8, 13, 10, 15)]
     shots = [
         # 0–47    cuenta tecleada sobre papel; los dígitos ruedan
-        T(scene="tm_tecleo", dur=48, texto="Idea 199", cada=3, cursor="_", tam=.30 * k if H_ else .235 * k, deriva=.045, renglones=1,
+        T(scene="tm_tecleo", dur=48, texto="Idea 199", cada=3, cursor="_", tam=.30 * k if H_ else .205 * k, deriva=.045, renglones=1,
           rueda={"en": 27, "a": "Idea 200", "paso": 3, "dur": 13}, **papel),
         # 48–95   golpe: letras en cajas sobre un arco
         T(scene="tm_golpe", dur=48, texto="IDEA 200", alto=.42 if H_ else .44, curva=.13, giro=18, sale=8, **ac),

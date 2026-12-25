@@ -701,19 +701,26 @@
    "ajusta": false,
    "items": [
     {
-     "type": "cutout",
+     "type": "toma",
      "at": 0,
-     "src": "src/taza_arriba.jpg",
-     "mate": "src/taza_arriba_mate.png",
-     "x": 0.745,
-     "y": 0.5,
-     "size": 0.72,
-     "every": 4,
-     "wob": 10,
-     "edge": 0.0,
-     "sombra": 0.4,
-     "sube": 7,
-     "crece": 0.06
+     "src": "src/vertido.mp4",
+     "in": 0.1,
+     "x0": 0.47,
+     "x1": 1,
+     "y0": 0,
+     "y1": 1,
+     "lado": "i",
+     "diag": 0.05,
+     "diag_y": 0,
+     "zoom": [
+      1.0,
+      1.08
+     ],
+     "foco": [
+      0.36,
+      0.5
+     ],
+     "filo": "#e9e2cf"
     },
     {
      "type": "block",
@@ -749,7 +756,7 @@
      "dur": 5,
      "x0": 0.055,
      "y0": 0.418,
-     "x1": 0.4,
+     "x1": 0.36,
      "y1": 0.418,
      "color": "#b8221f",
      "w": 0.0032
@@ -759,7 +766,7 @@
      "x": 0.08,
      "y": 0.575,
      "align": "l",
-     "size": 0.1,
+     "size": 0.088,
      "gap": 0.36,
      "color": "#b8221f",
      "lines": [
@@ -795,7 +802,7 @@
     "type": "re_iris",
     "frames": 6,
     "color": "#c62a22",
-    "x": 0.745,
+    "x": 0.7,
     "y": 0.5,
     "r": 0.24
    }
@@ -1142,6 +1149,27 @@
    "ajusta": false,
    "items": [
     {
+     "type": "toma",
+     "at": 0,
+     "src": "src/chorro.mp4",
+     "in": 0.1,
+     "luz": 1.4,
+     "x0": 0.575,
+     "x1": 1,
+     "y0": 0,
+     "y1": 1,
+     "lado": "i",
+     "zoom": [
+      1.0,
+      1.07
+     ],
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "filo": "#a08a4e"
+    },
+    {
      "type": "block",
      "x": 0.055,
      "y": 0.215,
@@ -1174,9 +1202,9 @@
     },
     {
      "type": "block",
-     "x": 0.945,
-     "y": 0.53,
-     "align": "r",
+     "x": 0.055,
+     "y": 0.52,
+     "align": "l",
      "size": 0.062,
      "gap": 0.36,
      "color": "#ffffff",
@@ -1193,10 +1221,10 @@
     },
     {
      "type": "block",
-     "x": 0.93,
-     "y": 0.67,
-     "align": "r",
-     "size": 0.112,
+     "x": 0.082,
+     "y": 0.665,
+     "align": "l",
+     "size": 0.078,
      "gap": 0.34,
      "color": "#f0c04a",
      "lines": [
@@ -1227,8 +1255,7 @@
    "plata": 0.5,
    "guides": {
     "h": [
-     0.418,
-     0.846
+     0.418
     ],
     "v": []
    }
@@ -1316,23 +1343,6 @@
        ]
       }
      ]
-    },
-    {
-     "type": "block",
-     "x": 0.945,
-     "y": 0.8,
-     "align": "r",
-     "size": 0.026,
-     "color": "#a08a4e",
-     "grain": 0,
-     "lines": [
-      [
-       [
-        "TU MARCA AQUÍ",
-        24
-       ]
-      ]
-     ]
     }
    ],
    "clean": true,
@@ -1343,9 +1353,7 @@
    "ancho": 1.13,
    "plata": 0.5,
    "guides": {
-    "h": [
-     0.735
-    ],
+    "h": [],
     "v": []
    }
   }

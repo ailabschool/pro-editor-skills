@@ -1,0 +1,28 @@
+{
+ "archivos": [
+  {
+   "a": "src/vertido.mp4",
+   "url": "https://assets.mixkit.co/videos/816/816-1080.mp4",
+   "ini": 2.0,
+   "dur": 2.0,
+   "fps": 30,
+   "tam": [
+    1920,
+    -2
+   ],
+   "ayuda": "necesita internet y ffmpeg; o pon ahí un clip tuyo con ese nombre"
+  },
+  {
+   "a": "src/chorro.mp4",
+   "url": "https://assets.mixkit.co/videos/41865/41865-1080.mp4",
+   "ini": 4.0,
+   "dur": 2.2,
+   "fps": 30,
+   "tam": [
+    1080,
+    -2
+   ],
+   "ayuda": "necesita internet y ffmpeg; o pon ahí un clip tuyo con ese nombre"
+  }
+ ]
+}

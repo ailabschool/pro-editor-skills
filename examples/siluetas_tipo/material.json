@@ -1,4 +1,131 @@
 {
- "aviso": "El material de este ejemplo ya viene completo en src/; no hay nada que bajar. Créditos en CREDITS.md.",
- "archivos": []
+ "aviso": "Las tomas de Mixkit se pueden usar dentro de tu video, pero su licencia no permite repartir el clip suelto: por eso se bajan aparte y no vienen en el repo. Créditos y enlaces en CREDITS.md.",
+ "archivos": [
+  {
+   "a": "src/hombre_humo.mp4",
+   "url": "https://assets.mixkit.co/videos/948/948-1080.mp4",
+   "ini": 10.6,
+   "dur": 5.6,
+   "fps": 24
+  },
+  {
+   "a": "src/hombre_sol.mp4",
+   "url": "https://assets.mixkit.co/videos/597/597-1080.mp4",
+   "ini": 11.8,
+   "dur": 6.4,
+   "fps": 30
+  },
+  {
+   "a": "src/brazos_luz.mp4",
+   "url": "https://assets.mixkit.co/videos/1036/1036-1080.mp4",
+   "ini": 16.2,
+   "dur": 4.6,
+   "fps": 24
+  },
+  {
+   "a": "src/foco_brazos.mp4",
+   "url": "https://assets.mixkit.co/videos/1027/1027-1080.mp4",
+   "ini": 6.4,
+   "dur": 4.0,
+   "fps": 24
+  },
+  {
+   "a": "src/foco_cerca.mp4",
+   "url": "https://assets.mixkit.co/videos/1027/1027-1080.mp4",
+   "ini": 16.0,
+   "dur": 4.0,
+   "fps": 24
+  },
+  {
+   "a": "src/cae.mp4",
+   "url": "https://assets.mixkit.co/videos/1039/1039-1080.mp4",
+   "ini": 20.4,
+   "dur": 5.6,
+   "fps": 24
+  },
+  {
+   "a": "src/pecho_cerca.mp4",
+   "url": "https://assets.mixkit.co/videos/48186/48186-1080.mp4",
+   "ini": 0.0,
+   "dur": 4.0,
+   "fps": 24
+  },
+  {
+   "a": "src/pecho_abre.mp4",
+   "url": "https://assets.mixkit.co/videos/48232/48232-1080.mp4",
+   "ini": 7.4,
+   "dur": 4.6,
+   "fps": 24
+  },
+  {
+   "a": "src/perfil_neon.mp4",
+   "url": "https://assets.mixkit.co/videos/868/868-1080.mp4",
+   "ini": 0.4,
+   "dur": 6.6,
+   "fps": 30
+  },
+  {
+   "a": "src/manos.mp4",
+   "url": "https://assets.mixkit.co/videos/40938/40938-1080.mp4",
+   "ini": 0.4,
+   "dur": 3.0,
+   "fps": 24
+  },
+  {
+   "a": "src/manos_cruce.mp4",
+   "url": "https://assets.mixkit.co/videos/40938/40938-1080.mp4",
+   "ini": 4.6,
+   "dur": 3.0,
+   "fps": 24
+  },
+  {
+   "a": "src/bailarin_rojo.mp4",
+   "url": "https://assets.mixkit.co/videos/51758/51758-1080.mp4",
+   "ini": 4.0,
+   "dur": 8.0,
+   "fps": 24
+  },
+  {
+   "a": "src/corredora.mp4",
+   "url": "https://assets.mixkit.co/videos/40756/40756-1080.mp4",
+   "ini": 0.6,
+   "dur": 3.0,
+   "fps": 24
+  },
+  {
+   "a": "src/chispas_alto.mp4",
+   "url": "https://assets.mixkit.co/videos/683/683-1080.mp4",
+   "ini": 1.4,
+   "dur": 2.6,
+   "fps": 24
+  },
+  {
+   "a": "src/chispas_centro.mp4",
+   "url": "https://assets.mixkit.co/videos/682/682-1080.mp4",
+   "ini": 4.0,
+   "dur": 2.6,
+   "fps": 24
+  },
+  {
+   "a": "src/chispas_lluvia.mp4",
+   "url": "https://assets.mixkit.co/videos/681/681-1080.mp4",
+   "ini": 6.0,
+   "dur": 4.0,
+   "fps": 24
+  },
+  {
+   "a": "src/via_lactea.mp4",
+   "url": "https://assets.mixkit.co/videos/1610/1610-1080.mp4",
+   "ini": 2.0,
+   "dur": 6.0,
+   "fps": 30
+  },
+  {
+   "a": "src/noche_azul.mp4",
+   "url": "https://assets.mixkit.co/videos/4124/4124-1080.mp4",
+   "ini": 7.0,
+   "dur": 4.0,
+   "fps": 30
+  }
+ ]
 }

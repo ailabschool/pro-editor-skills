@@ -684,19 +684,26 @@
    "ajusta": false,
    "items": [
     {
-     "type": "cutout",
+     "type": "toma",
      "at": 0,
-     "src": "src/taza_arriba.jpg",
-     "mate": "src/taza_arriba_mate.png",
-     "x": 0.52,
-     "y": 0.625,
-     "size": 0.34,
-     "every": 4,
-     "wob": 10,
-     "edge": 0.0,
-     "sombra": 0.4,
-     "sube": 7,
-     "crece": 0.06
+     "src": "src/vertido.mp4",
+     "in": 0.1,
+     "x0": 0,
+     "x1": 1,
+     "y0": 0.45,
+     "y1": 1,
+     "lado": "r",
+     "diag": 0,
+     "diag_y": 0.03,
+     "zoom": [
+      1.0,
+      1.08
+     ],
+     "foco": [
+      0.3,
+      0.5
+     ],
+     "filo": "#e9e2cf"
     },
     {
      "type": "block",
@@ -740,7 +747,7 @@
     {
      "type": "block",
      "x": 0.115,
-     "y": 0.325,
+     "y": 0.335,
      "align": "l",
      "size": 0.056,
      "gap": 0.36,
@@ -776,8 +783,8 @@
     "type": "re_iris",
     "frames": 6,
     "color": "#101010",
-    "x": 0.52,
-    "y": 0.625,
+    "x": 0.5,
+    "y": 0.7,
     "r": 0.24
    }
   },
@@ -1104,9 +1111,30 @@
    "ajusta": false,
    "items": [
     {
+     "type": "toma",
+     "at": 0,
+     "src": "src/chorro.mp4",
+     "in": 0.1,
+     "luz": 1.4,
+     "x0": 0,
+     "x1": 1,
+     "y0": 0.47,
+     "y1": 1,
+     "lado": "r",
+     "zoom": [
+      1.0,
+      1.07
+     ],
+     "foco": [
+      0.5,
+      0.52
+     ],
+     "filo": "#ff7a1a"
+    },
+    {
      "type": "block",
      "x": 0.085,
-     "y": 0.2,
+     "y": 0.15,
      "align": "l",
      "size": 0.0355,
      "gap": 0.36,
@@ -1136,9 +1164,9 @@
     },
     {
      "type": "block",
-     "x": 0.915,
-     "y": 0.49,
-     "align": "r",
+     "x": 0.085,
+     "y": 0.275,
+     "align": "l",
      "size": 0.0355,
      "gap": 0.36,
      "color": "#ffffff",
@@ -1156,9 +1184,9 @@
     {
      "type": "block",
      "x": 0.5,
-     "y": 0.58,
+     "y": 0.36,
      "align": "c",
-     "size": 0.068,
+     "size": 0.046,
      "gap": 0.34,
      "color": "#ff7a1a",
      "lines": [
@@ -1167,29 +1195,17 @@
         [
          "DOS",
          24
-        ]
-       ]
-      },
-      {
-       "words": [
+        ],
         [
          "VECES",
          29
         ]
-       ]
+       ],
+       "brackets": {
+        "pad": 0.32
+       }
       }
      ]
-    },
-    {
-     "type": "brackets",
-     "at": 29,
-     "x0": 0.125,
-     "x1": 0.875,
-     "y0": 0.553,
-     "y1": 0.767,
-     "color": "#ff7a1a",
-     "w": 0.006,
-     "arm": 0.014
     }
    ],
    "clean": true,
@@ -1199,8 +1215,7 @@
    "guide_color": "#ffffff",
    "guides": {
     "h": [
-     0.43,
-     0.79
+     0.252
     ],
     "v": []
    }

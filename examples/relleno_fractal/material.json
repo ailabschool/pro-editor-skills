@@ -1,0 +1,14 @@
+{
+ "aviso": "Clips de Mixkit (Free License) y Coverr: se pueden usar dentro de un video, pero no repartir sueltos; por eso no vienen en el repo y este comando los baja y corta.",
+ "archivos": [
+  {"a": "src/r_ojo.mp4", "url": "https://assets.mixkit.co/videos/367/367-1080.mp4", "ini": 3.6, "dur": 2.6},
+  {"a": "src/r_cara.mp4", "url": "https://assets.mixkit.co/videos/32641/32641-1080.mp4", "ini": 0.5, "dur": 8.0},
+  {"a": "src/r_parpado.mp4", "url": "https://assets.mixkit.co/videos/52051/52051-2160.mp4", "ini": 0.7, "dur": 1.6, "tam": [3840, 2160]},
+  {"a": "src/r_perfil.mp4", "url": "https://assets.mixkit.co/videos/42842/42842-1080.mp4", "ini": 12.0, "dur": 3.4},
+  {"a": "src/r_manos.mp4", "url": "https://assets.mixkit.co/videos/40938/40938-1080.mp4", "ini": 0.0, "dur": 12.8},
+  {"a": "src/r_sol.mp4", "url": "https://assets.mixkit.co/videos/597/597-1080.mp4", "ini": 12.0, "dur": 6.0},
+  {"a": "src/r_corre.mp4", "url": "https://assets.mixkit.co/videos/40756/40756-1080.mp4", "ini": 11.0, "dur": 3.0},
+  {"a": "src/r_cuarto.mp4", "url": "https://cdn.coverr.co/videos/coverr-silhouette-of-a-man-by-the-balcony-2834/1080p.mp4", "ini": 2.0, "dur": 6.0},
+  {"a": "src/r_campo.mp4", "url": "https://cdn.coverr.co/videos/coverr-man-walking-across-a-field-3622/1080p.mp4", "ini": 9.0, "dur": 9.0}
+ ]
+}

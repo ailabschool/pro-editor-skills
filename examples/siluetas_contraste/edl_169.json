@@ -12,426 +12,872 @@
  },
  "shots": [
   {
-   "scene": "sa_blanco",
-   "dur": 7,
+   "scene": "sa_silueta_reel",
+   "src": "src/cielo.mp4",
+   "in": 1.0,
+   "speed": 0.6,
+   "camara": {
+    "s": [
+     1.05,
+     1.09
+    ]
+   },
+   "natural": {
+    "mapa": "cielo_gris"
+   },
+   "curva": [
+    2.45,
+    0.0135
+   ],
+   "figuras": [
+    {
+     "src": "src/el_patada.mp4",
+     "alto": 1.292,
+     "ancla": [
+      0.57,
+      0.975
+     ],
+     "x": 0.64,
+     "y": 0.855,
+     "tiempo": [
+      [
+       0,
+       0.15
+      ],
+      [
+       43,
+       0.86
+      ],
+      [
+       57,
+       0.98
+      ]
+     ]
+    }
+   ],
+   "patron": [
+    [
+     43,
+     "silueta"
+    ],
+    [
+     5,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x0": 0.5,
+      "y0": 0,
+      "x1": 0.68,
+      "y1": 1,
+      "dentro": "claro"
+     }
+    ],
+    [
+     5,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x0": 0.44,
+      "y0": 0.5,
+      "x1": 0.9,
+      "y1": 1,
+      "dentro": "negativo"
+     }
+    ],
+    [
+     5,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x0": 0.52,
+      "y0": 0.06,
+      "x1": 0.92,
+      "y1": 0.62,
+      "dentro": "color"
+     }
+    ]
+   ],
+   "suelo": {
+    "y": 0.835,
+    "curva": 0.03
+   },
+   "sol": {
+    "src": "src/luna.mp4",
+    "disco": [
+     0.4766,
+     0.4102,
+     0.1954
+    ],
+    "in": 0.2,
+    "x": 0.31,
+    "y": 0.36,
+    "r": 0.2
+   },
+   "rojo": "#cf121a",
+   "tope": "#e2261f",
+   "dur": 58,
    "clean": true,
    "look": "none"
   },
   {
-   "scene": "sa_figura",
-   "dur": 12,
+   "scene": "sa_figuras",
+   "fondo": 253,
+   "figuras": [
+    {
+     "src": "src/ella_guardia.mp4",
+     "alto": 0.4779,
+     "ancla": [
+      0.54,
+      0.998
+     ],
+     "x": 0.435,
+     "y": 0.845,
+     "in": 0.1,
+     "flip": true
+    },
+    {
+     "src": "src/el_guardia.mp4",
+     "alto": 0.4701,
+     "ancla": [
+      0.48,
+      0.978
+     ],
+     "x": 0.575,
+     "y": 0.845,
+     "in": 0.1
+    }
+   ],
+   "silueta": true,
+   "dur": 36,
    "clean": true,
-   "look": "none",
-   "modo": "cruz"
+   "look": "none"
   },
   {
-   "scene": "sa_contador",
-   "dur": 15,
-   "clean": true,
-   "look": "none",
-   "base": "0:15",
-   "base2": "0:14",
-   "baja": 13,
-   "escala": 0.82,
-   "dx": 0.03,
-   "dy": 0.0,
-   "sacudida": {
-    "px": 2,
-    "cada": 1,
-    "eje": "xy"
-   }
-  },
-  {
-   "scene": "sa_plano",
+   "scene": "sa_figuras",
+   "fondo": 0,
+   "figuras": [
+    {
+     "src": "src/manos.mp4",
+     "in": 0.85,
+     "alto": 1.0,
+     "ancla": [
+      0.52,
+      0.5
+     ],
+     "x": 0.66,
+     "y": 0.5,
+     "mate": {
+      "cierra": 0.07,
+      "tapa": 1
+     }
+    }
+   ],
+   "tono": [
+    14,
+    120,
+    0.75
+   ],
    "dur": 16,
    "clean": true,
-   "look": "none",
-   "src": "src/cohete.mp4",
-   "in": 0.2,
-   "sacudida": {
-    "deriva": [
-     0,
-     0.6
-    ],
-    "cada": 3
-   },
-   "umbral": {
-    "contraste": 2.4,
-    "pivote": 185,
-    "bloom": 0.55,
-    "radio": 0.028
-   },
-   "niveles": [
-    0.31,
-    0.44
-   ]
+   "look": "none"
   },
   {
-   "scene": "sa_plano",
+   "scene": "sa_figuras",
+   "fondo": 253,
+   "figuras": [
+    {
+     "src": "src/ella_saluda.mp4",
+     "in": 0.5,
+     "alto": 1.04,
+     "ancla": [
+      0.5,
+      0.49
+     ],
+     "x": 0.5,
+     "y": 0.5,
+     "mate": {
+      "cierra": 0.07,
+      "tapa": 1
+     }
+    }
+   ],
+   "tono": [
+    10,
+    130,
+    0.75
+   ],
    "dur": 14,
    "clean": true,
-   "look": "none",
-   "src": "src/fabrica.mp4",
-   "in": 1.3,
-   "speed": 0.5,
-   "camara": {
-    "s": [
-     1.25,
-     1.25
+   "look": "none"
+  },
+  {
+   "scene": "sa_figuras",
+   "fondo": {
+    "src": "src/onda.mp4",
+    "in": 1.45,
+    "niveles": [
+     0.1,
+     0.42
     ]
    },
-   "umbral": {
-    "contraste": 1.9,
-    "pivote": 60,
-    "bloom": 0.55,
-    "radio": 0.028,
-    "gamma": 0.6
-   },
-   "sacudida": {
-    "golpes": [
-     [
-      7,
-      0,
-      52,
-      2
+   "figuras": [],
+   "dur": 14,
+   "clean": true,
+   "look": "none"
+  },
+  {
+   "scene": "sa_figuras",
+   "fondo": 0,
+   "figuras": [
+    {
+     "src": "src/el_saluda.mp4",
+     "alto": 0.9481,
+     "ancla": [
+      0.485,
+      0.995
      ],
-     [
-      9,
-      41,
-      48,
-      2
-     ],
-     [
-      11,
-      28,
-      52,
-      1
-     ],
-     [
-      12,
-      16,
-      54,
-      2
-     ]
+     "x": 0.66,
+     "y": 0.95,
+     "in": 0.45
+    }
+   ],
+   "tono": [
+    8,
+    135,
+    0.85
+   ],
+   "dur": 18,
+   "clean": true,
+   "look": "none"
+  },
+  {
+   "scene": "sa_figuras",
+   "fondo": {
+    "src": "src/nubes.mp4",
+    "in": 0.3,
+    "speed": 2.0,
+    "niveles": [
+     0.1,
+     0.5
     ]
    },
-   "niveles": [
-    0.17,
-    0.54
-   ]
-  },
-  {
-   "scene": "sa_plano",
-   "dur": 17,
+   "figuras": [],
+   "dur": 16,
    "clean": true,
-   "look": "none",
-   "src": "src/multitud.mp4",
-   "in": 0.2,
-   "sacudida": {
-    "deriva": [
-     0,
-     -0.35
-    ],
-    "cada": 2
-   },
-   "umbral": {
-    "contraste": 1.9,
-    "pivote": 100,
-    "bloom": 0.55,
-    "radio": 0.028
-   },
-   "niveles": [
-    0.31,
-    0.31
-   ]
+   "look": "none"
   },
   {
-   "scene": "sa_plano",
+   "scene": "sa_figuras",
+   "fondo": 0,
+   "figuras": [
+    {
+     "src": "src/distancia.mp4",
+     "in": 0.55,
+     "alto": 1.0,
+     "ancla": [
+      0.36,
+      0.5
+     ],
+     "x": 0.5,
+     "y": 0.5,
+     "mate": {
+      "cierra": 0.07,
+      "tapa": 1
+     }
+    }
+   ],
+   "tono": [
+    8,
+    135,
+    0.85
+   ],
+   "dur": 18,
+   "clean": true,
+   "look": "none"
+  },
+  {
+   "scene": "sa_figuras",
+   "fondo": 0,
+   "figuras": [
+    {
+     "src": "src/puno.mp4",
+     "in": 0.05,
+     "alto": 1.35,
+     "ancla": [
+      0.5,
+      0.45
+     ],
+     "x": 0.66,
+     "y": 0.55,
+     "mate": {
+      "cierra": 0.07,
+      "tapa": 1
+     }
+    }
+   ],
+   "tono": [
+    10,
+    95,
+    0.8
+   ],
    "dur": 14,
    "clean": true,
-   "look": "none",
-   "src": "src/nubes_atardecer.mp4",
-   "in": 0.2,
-   "umbral": {
-    "contraste": 1.9,
-    "pivote": 70,
-    "bloom": 0.55,
-    "radio": 0.028,
-    "gamma": 0.7
-   },
-   "niveles": [
-    0.18,
-    0.45
-   ]
-  },
-  {
-   "scene": "sa_plano",
-   "dur": 14,
-   "clean": true,
-   "look": "none",
-   "src": "src/radar.mp4",
-   "in": 0.2,
-   "umbral": {
-    "contraste": 1.5,
-    "pivote": 140,
-    "bloom": 0.55,
-    "radio": 0.028
-   },
-   "niveles": [
-    0.21,
-    0.07
-   ]
+   "look": "none"
   },
   {
    "scene": "sa_letreros",
-   "dur": 7,
-   "clean": true,
-   "look": "none",
-   "palabra": "ALERTA",
-   "cuenta": [
-    2,
-    2,
-    2,
-    4,
-    5,
-    5,
-    8
-   ]
-  },
-  {
-   "scene": "sa_espiral",
+   "palabra": "YA",
+   "acumula": true,
+   "cada": 2,
+   "de": 0,
+   "max": 4,
    "dur": 7,
    "clean": true,
    "look": "none"
   },
   {
-   "scene": "sa_figura",
-   "dur": 6,
+   "scene": "sa_figuras",
+   "fondo": 0,
+   "figuras": [
+    {
+     "src": "src/puno.mp4",
+     "in": 0.3,
+     "alto": 3.4,
+     "ancla": [
+      0.495,
+      0.385
+     ],
+     "x": 0.5,
+     "y": 0.5,
+     "mate": {
+      "cierra": 0.07,
+      "tapa": 1
+     }
+    }
+   ],
+   "tono": [
+    8,
+    85,
+    0.8
+   ],
+   "dur": 10,
    "clean": true,
-   "look": "none",
-   "modo": "cruz",
-   "valor": 210,
-   "umbral": {
-    "contraste": 1.9,
-    "pivote": 118,
-    "bloom": 0.2,
-    "radio": 0.028
-   }
+   "look": "none"
   },
   {
-   "scene": "sa_plano",
-   "dur": 8,
-   "clean": true,
-   "look": "none",
-   "src": "src/conferencista.mp4",
-   "in": 1.0,
-   "camara": {
-    "s": [
-     1.9,
-     1.9
-    ],
-    "y": [
-     0.12,
-     0.12
-    ]
-   },
-   "umbral": {
-    "contraste": 1.5,
-    "pivote": 110,
-    "bloom": 0.55,
-    "radio": 0.028
-   },
-   "niveles": [
-    0.2,
-    0.29
-   ]
-  },
-  {
-   "scene": "sa_plano",
-   "dur": 6,
-   "clean": true,
-   "look": "none",
-   "src": "src/conferencista.mp4",
-   "in": 4.0,
-   "flip": true,
-   "camara": {
-    "s": [
-     1.3,
-     1.3
-    ],
-    "y": [
+   "scene": "sa_figuras",
+   "fondo": {
+    "src": "src/onda.mp4",
+    "in": 0.75,
+    "niveles": [
      0.05,
-     0.05
+     0.55
     ]
    },
-   "umbral": {
-    "contraste": 1.9,
-    "pivote": 100,
-    "bloom": 0.55,
-    "radio": 0.028
-   },
-   "niveles": [
-    0.31,
-    0.35
-   ]
-  },
-  {
-   "scene": "sa_figura",
+   "figuras": [],
    "dur": 8,
-   "clean": true,
-   "look": "none",
-   "modo": "busto"
-  },
-  {
-   "scene": "sa_ojo",
-   "dur": 14,
    "clean": true,
    "look": "none"
   },
   {
-   "scene": "sa_plano",
-   "dur": 7,
+   "scene": "sa_figuras",
+   "fondo": 0,
+   "figuras": [
+    {
+     "src": "src/manos.mp4",
+     "in": 0.1,
+     "alto": 3.4,
+     "ancla": [
+      0.5,
+      0.345
+     ],
+     "x": 0.5,
+     "y": 0.5,
+     "mate": {
+      "cierra": 0.07,
+      "tapa": 1
+     }
+    }
+   ],
+   "tono": [
+    8,
+    95,
+    0.8
+   ],
+   "dur": 8,
    "clean": true,
-   "look": "none",
-   "src": "src/fabrica.mp4",
-   "in": 0.5,
-   "umbral": {
-    "contraste": 1.9,
-    "pivote": 150,
-    "bloom": 0.55,
-    "radio": 0.028
-   },
-   "niveles": [
-    0.64,
-    0.06
-   ]
+   "look": "none"
   },
   {
-   "scene": "sa_plano",
+   "scene": "sa_letreros",
+   "palabra": "YA",
+   "acumula": true,
+   "cada": 2,
+   "de": 3,
+   "max": 9,
    "dur": 7,
    "clean": true,
-   "look": "none",
-   "src": "src/tierra.mp4",
-   "in": 0.2,
-   "sacudida": {
-    "px": 1.5,
-    "cada": 2
-   },
-   "umbral": {
-    "contraste": 1.9,
-    "pivote": 135,
-    "bloom": 0.55,
-    "radio": 0.028
-   },
-   "niveles": [
-    0.43,
-    0.24
-   ]
+   "look": "none"
   },
   {
-   "scene": "sa_plano",
-   "dur": 7,
-   "clean": true,
-   "look": "none",
-   "src": "src/barco.mp4",
-   "in": 0.3,
-   "umbral": {
-    "contraste": 1.9,
-    "pivote": 120,
-    "bloom": 0.55,
-    "radio": 0.028
+   "scene": "sa_figuras",
+   "fondo": {
+    "src": "src/onda.mp4",
+    "in": 1.02,
+    "niveles": [
+     0.1,
+     0.45
+    ]
    },
-   "niveles": [
-    0.44,
-    0.31
-   ]
-  },
-  {
-   "scene": "sa_espiral",
+   "figuras": [],
    "dur": 9,
    "clean": true,
-   "look": "none",
-   "modo": "rayos",
-   "estrobo": {
-    "cada": 1,
-    "gain": 0.35
-   }
+   "look": "none"
   },
   {
-   "scene": "sa_esfera",
-   "dur": 6,
+   "scene": "sa_contador",
+   "cuenta": [
+    0,
+    0
+   ],
+   "rotulo": "TIEMPO REAL",
+   "dur": 10,
    "clean": true,
    "look": "none"
   },
   {
-   "scene": "sa_plano",
-   "dur": 7,
+   "scene": "sa_figuras",
+   "fondo": 0,
+   "figuras": [
+    {
+     "src": "src/ella_patada.mp4",
+     "alto": 1.1672,
+     "ancla": [
+      0.712,
+      0.934
+     ],
+     "x": 0.5,
+     "y": 0.8,
+     "tiempo": [
+      [
+       0,
+       1.24
+      ],
+      [
+       12,
+       1.74
+      ]
+     ]
+    }
+   ],
+   "tono": [
+    8,
+    125,
+    0.8
+   ],
+   "dur": 13,
    "clean": true,
-   "look": "none",
-   "src": "src/huracan.mp4",
-   "in": 0.2,
-   "umbral": {
-    "contraste": 1.9,
-    "pivote": 125,
-    "bloom": 0.55,
-    "radio": 0.028
-   },
-   "niveles": [
-    0.46,
-    0.2
-   ]
+   "look": "none"
   },
   {
-   "scene": "sa_figura",
-   "dur": 8,
-   "clean": true,
-   "look": "none",
-   "modo": "lejos"
-  },
-  {
-   "scene": "sa_plano",
-   "dur": 6,
-   "clean": true,
-   "look": "none",
-   "src": "src/tierra.mp4",
-   "in": 1.2,
-   "flip": true,
+   "scene": "sa_silueta_reel",
+   "src": "src/cielo.mp4",
+   "in": 2.6,
+   "speed": 0.6,
    "camara": {
     "s": [
-     1.4,
-     1.4
-    ],
-    "y": [
-     -0.3,
-     -0.3
+     1.05,
+     1.09
     ]
    },
-   "sacudida": {
-    "golpes": [
-     [
-      2,
-      0,
-      2,
-      4
+   "natural": {
+    "mapa": "cielo_gris"
+   },
+   "curva": [
+    2.45,
+    0.0135
+   ],
+   "figuras": [
+    {
+     "src": "src/ella_patada.mp4",
+     "alto": 1.0568,
+     "ancla": [
+      0.712,
+      0.934
+     ],
+     "x": 0.275,
+     "y": 0.85,
+     "tiempo": [
+      [
+       0,
+       1.74
+      ],
+      [
+       59,
+       1.9
+      ]
      ]
+    },
+    {
+     "src": "src/el_patada.mp4",
+     "alto": 1.4159,
+     "ancla": [
+      0.57,
+      0.975
+     ],
+     "x": 0.73,
+     "y": 0.86,
+     "tiempo": [
+      [
+       0,
+       1.24
+      ],
+      [
+       59,
+       1.72
+      ]
+     ]
+    }
+   ],
+   "patron": [
+    [
+     45,
+     "silueta"
+    ],
+    [
+     5,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x0": 0.4,
+      "y0": 0,
+      "x1": 0.6,
+      "y1": 0.82,
+      "dentro": "claro"
+     }
+    ],
+    [
+     5,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x0": 0.1,
+      "y0": 0.34,
+      "x1": 0.52,
+      "y1": 1,
+      "dentro": "negativo"
+     }
+    ],
+    [
+     5,
+     "silueta",
+     {
+      "tipo": "rect",
+      "x0": 0.46,
+      "y0": 0.04,
+      "x1": 0.97,
+      "y1": 0.74,
+      "dentro": "color"
+     }
+    ]
+   ],
+   "suelo": {
+    "y": 0.835,
+    "curva": 0.03
+   },
+   "sol": {
+    "src": "src/luna.mp4",
+    "disco": [
+     0.4766,
+     0.4102,
+     0.1954
+    ],
+    "in": 0.2,
+    "x": 0.5,
+    "y": 0.3,
+    "r": [
+     0.215,
+     0.235
     ]
    },
-   "umbral": {
-    "contraste": 2.4,
-    "pivote": 150,
-    "bloom": 0.55,
-    "radio": 0.028
-   },
-   "niveles": [
-    0.37,
-    0.36
-   ]
-  },
-  {
-   "scene": "sa_blanco",
-   "dur": 1,
+   "rojo": "#cf121a",
+   "tope": "#e2261f",
+   "dur": 60,
    "clean": true,
    "look": "none"
+  },
+  {
+   "scene": "sa_silueta_reel",
+   "src": "src/cielo.mp4",
+   "in": 0.2,
+   "speed": 0.6,
+   "camara": {
+    "s": [
+     1.05,
+     1.09
+    ]
+   },
+   "natural": {
+    "mapa": "cielo_gris"
+   },
+   "curva": [
+    2.45,
+    0.0135
+   ],
+   "figuras": [
+    {
+     "src": "src/ella_guardia.mp4",
+     "alto": 0.4779,
+     "ancla": [
+      0.54,
+      0.998
+     ],
+     "x": 0.435,
+     "y": 0.845,
+     "in": 0.1,
+     "flip": true
+    },
+    {
+     "src": "src/el_guardia.mp4",
+     "alto": 0.4701,
+     "ancla": [
+      0.48,
+      0.978
+     ],
+     "x": 0.575,
+     "y": 0.845,
+     "in": 0.1
+    }
+   ],
+   "patron": [
+    [
+     49,
+     "color"
+    ],
+    [
+     5,
+     "color",
+     {
+      "tipo": "rect",
+      "x0": 0.4,
+      "y0": 0.55,
+      "x1": 0.61,
+      "y1": 0.9,
+      "dentro": "silueta"
+     }
+    ],
+    [
+     5,
+     "color",
+     {
+      "tipo": "rect",
+      "x0": 0.24,
+      "y0": 0.38,
+      "x1": 0.78,
+      "y1": 0.95,
+      "dentro": "silueta"
+     }
+    ],
+    [
+     5,
+     "color",
+     {
+      "tipo": "rect",
+      "x0": 0,
+      "y0": 0.22,
+      "x1": 1,
+      "y1": 0.86,
+      "dentro": "silueta"
+     }
+    ],
+    [
+     49,
+     "silueta"
+    ]
+   ],
+   "suelo": {
+    "y": 0.837,
+    "curva": 0.02
+   },
+   "sol": {
+    "src": "src/luna.mp4",
+    "disco": [
+     0.4766,
+     0.4102,
+     0.1954
+    ],
+    "in": 0.2,
+    "x": 0.505,
+    "y": 0.4,
+    "r": 0.13
+   },
+   "rojo": "#cf121a",
+   "tope": "#e2261f",
+   "dur": 113,
+   "clean": true,
+   "look": "none"
+  }
+ ],
+ "gfx": [
+  {
+   "type": "sa_texto",
+   "text": "¿Cuánto dura una patada?",
+   "start": 5,
+   "dur": 53,
+   "weight": "fonts/kt/Archivo-var.ttf",
+   "tracking": -0.005,
+   "size": 0.05,
+   "x": 0.5,
+   "y": 0.905,
+   "color": "#ffffff"
+  },
+  {
+   "type": "sa_texto",
+   "text": "Menos que esta pregunta.",
+   "start": 61,
+   "dur": 33,
+   "weight": "fonts/kt/Archivo-var.ttf",
+   "tracking": -0.005,
+   "size": 0.05,
+   "x": 0.5,
+   "y": 0.93,
+   "color": "#0b0b0b"
+  },
+  {
+   "type": "sa_texto",
+   "text": "Lo largo es lo de antes.",
+   "start": 97,
+   "dur": 13,
+   "weight": "fonts/kt/Archivo-var.ttf",
+   "tracking": -0.005,
+   "size": 0.05,
+   "x": 0.24,
+   "y": 0.5,
+   "color": "#ffffff"
+  },
+  {
+   "type": "sa_texto",
+   "text": "Lo largo es lo de antes.",
+   "start": 110,
+   "dur": 28,
+   "weight": "fonts/kt/Archivo-var.ttf",
+   "tracking": -0.005,
+   "size": 0.05,
+   "caja": "#000000",
+   "x": 0.5,
+   "y": 0.9,
+   "color": "#ffffff"
+  },
+  {
+   "type": "sa_texto",
+   "text": "El saludo.",
+   "start": 139,
+   "dur": 17,
+   "weight": "fonts/kt/Archivo-var.ttf",
+   "tracking": -0.005,
+   "size": 0.05,
+   "x": 0.24,
+   "y": 0.5,
+   "color": "#ffffff"
+  },
+  {
+   "type": "sa_texto",
+   "text": "El aire.",
+   "start": 157,
+   "dur": 15,
+   "weight": "fonts/kt/Archivo-var.ttf",
+   "tracking": -0.005,
+   "size": 0.05,
+   "caja": "#000000",
+   "x": 0.5,
+   "y": 0.9,
+   "color": "#ffffff"
+  },
+  {
+   "type": "sa_texto",
+   "text": "La distancia.",
+   "start": 173,
+   "dur": 17,
+   "weight": "fonts/kt/Archivo-var.ttf",
+   "tracking": -0.005,
+   "size": 0.05,
+   "x": 0.74,
+   "y": 0.28,
+   "color": "#ffffff"
+  },
+  {
+   "type": "sa_texto",
+   "text": "Y no moverte",
+   "start": 191,
+   "dur": 13,
+   "weight": "fonts/kt/Archivo-var.ttf",
+   "tracking": -0.005,
+   "size": 0.05,
+   "x": 0.24,
+   "y": 0.5,
+   "color": "#ffffff"
+  },
+  {
+   "type": "sa_texto",
+   "text": "cuando todo te empuja.",
+   "start": 221,
+   "dur": 32,
+   "weight": "fonts/kt/Archivo-var.ttf",
+   "tracking": -0.005,
+   "size": 0.05,
+   "caja": "#000000",
+   "x": 0.5,
+   "y": 0.9,
+   "color": "#ffffff"
+  },
+  {
+   "type": "sa_reloj",
+   "start": 263,
+   "dur": 24,
+   "corre": 13,
+   "cuenta": [
+    0,
+    50
+   ],
+   "x": 0.5,
+   "y": 0.905,
+   "size": 0.05
+  },
+  {
+   "type": "sa_texto",
+   "text": "Medio segundo.",
+   "start": 287,
+   "dur": 49,
+   "weight": "fonts/kt/Archivo-var.ttf",
+   "tracking": -0.005,
+   "size": 0.05,
+   "x": 0.5,
+   "y": 0.905,
+   "color": "#ffffff"
+  },
+  {
+   "type": "sa_texto",
+   "text": "Y otra vez,",
+   "start": 344,
+   "dur": 22,
+   "weight": "fonts/kt/Archivo-var.ttf",
+   "tracking": -0.005,
+   "size": 0.05,
+   "x": 0.5,
+   "y": 0.93,
+   "color": "#ffffff"
+  },
+  {
+   "type": "sa_texto",
+   "text": "quietos.",
+   "start": 366,
+   "dur": 30,
+   "weight": "fonts/kt/Archivo-var.ttf",
+   "tracking": -0.005,
+   "size": 0.05,
+   "x": 0.5,
+   "y": 0.93,
+   "color": "#ffffff"
   }
  ]
 }

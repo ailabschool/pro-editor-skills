@@ -78,53 +78,42 @@
    ]
   },
   {
-   "scene": "sl_estudio",
-   "plano": "medio",
+   "src": "src/conductora_medio.mp4",
+   "in": 0.1,
    "dur": 105,
-   "lado": 0.25,
-   "zoom": [
-    1.0,
-    1.05
-   ],
-   "ease": "linear",
-   "deriva": [
-    -0.012,
-    0.006
-   ],
-   "cx": 0.62,
-   "cy": 0.25,
-   "capas": [
-    {
-     "src": "src/persona.webp",
-     "z": 0.35,
-     "respira": 0.0022,
-     "luz": 0.66,
-     "x": 0.6,
-     "y": 0.9,
-     "alto": 0.91
-    },
-    {
-     "src": "src/micro.webp",
-     "z": 0.95,
-     "luz": 0.85,
-     "vaiven": 0.12,
-     "x": -0.46,
-     "y": 0.545,
-     "alto": 0.235
-    }
-   ],
-   "polvo": 0.7,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0.031604938271604974,
+     0.033501234567901265
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
    "post": [
     {
      "type": "sl_etalon",
      "pre": true,
-     "saturacion": 0.92,
-     "ganancia": 0.92,
-     "lateral": 0.3,
+     "saturacion": 0.62,
+     "ganancia": 1.2,
+     "negro": -9,
+     "tinte": [
+      1.07,
+      1.0,
+      0.95
+     ],
+     "lateral": 0.34,
      "abajo": [
       0.5,
-      0.86
-     ]
+      0.84
+     ],
+     "abajo_min": 0.06
     },
     {
      "type": "sl_destello",
@@ -136,7 +125,8 @@
       0.08
      ]
     }
-   ]
+   ],
+   "speed": 0.8
   }
  ],
  "gfx": [
@@ -166,12 +156,12 @@
     {
      "desde": 13,
      "hasta": 16,
-     "y": 0.663
+     "y": 0.7080000000000001
     },
     {
      "desde": 17,
      "hasta": 19,
-     "y": 0.663,
+     "y": 0.7080000000000001,
      "fin": 210
     }
    ],
@@ -301,8 +291,10 @@
      "nombre": "AI LAB SCHOOL",
      "cargo": "Cursos de IA para profesionales",
      "x": 0.1028,
-     "y0": 0.4625,
-     "y1": 0.588,
+     "y0": 0.558,
+     "y1": 0.662,
+     "y_nombre": 0.607,
+     "y_cargo": 0.638,
      "tx": 0.1565
     }
    ],

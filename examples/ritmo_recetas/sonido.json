@@ -1,0 +1,32 @@
+{
+ "idea": "La primera vuelta solo tiene el proyector: por eso aburre. La segunda trae la misma escena con música, silencio y golpe, y ahí sí asusta. El sonido hace lo mismo que dice el texto.",
+ "dur": 20.417,
+ "musica": {
+  "titulo": "Fright Night", "autor": "Michael Ramir C.", "url": "https://assets.mixkit.co/music/871/871.mp3",
+  "tramos": [
+   {"de": 7.667, "a": 13.417, "ini": 76.8, "vel": 0.98, "vol": 0, "entra": 0.15, "sale": 0.03, "que": "la misma escena, con ritmo"},
+   {"de": 13.625, "a": 14.75, "vol": 3, "entra": 0.004, "sale": 0.05, "que": "el grito"},
+   {"de": 17.25, "a": 20.417, "vol": -10, "agudos": 700, "sale": 1.2, "que": "la película termina, lejos"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/1441/1441.wav", "vol": -6, "pico": 2.0, "antes": 0.04, "cola": 6.6, "sale": 0.05, "que": "el proyector, y nada más"},
+  {"s": 5.6, "url": "https://assets.mixkit.co/active_storage/sfx/1914/1914.wav", "vol": -9, "pan": 0.25, "pico": 0.47, "antes": 0.3, "cola": 1.0, "sale": 0.3, "que": "la sala se duerme"},
+  {"s": 6.68, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -8, "pan": -0.3, "vel": 1, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ráfaga"},
+  {"s": 6.84, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -8, "pan": 0.3, "vel": 0.97, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ráfaga"},
+  {"s": 7.01, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -8, "pan": -0.3, "vel": 1.04, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ráfaga"},
+  {"s": 7.18, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -8, "pan": 0.3, "vel": 1, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ráfaga"},
+  {"s": 7.34, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -8, "pan": -0.3, "vel": 0.97, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ráfaga"},
+  {"s": 7.51, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -8, "pan": 0.3, "vel": 1.04, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ráfaga"},
+  {"s": 9.06, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -4, "pico": 0.015, "antes": 0.01, "cola": 0.4, "que": "la máscara, tres cuadros"},
+  {"s": 10.27, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -4, "pico": 0.035, "antes": 0.02, "cola": 0.5, "que": "latido"},
+  {"s": 11.19, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -2, "pico": 0.035, "antes": 0.02, "cola": 0.5, "que": "latido"},
+  {"s": 12.56, "url": "https://assets.mixkit.co/active_storage/sfx/790/790.wav", "vol": -7, "pico": 2.54, "antes": 0.66, "cola": 0.02, "que": "sube"},
+  {"s": 12.6, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -1, "pico": 0.17, "antes": 0.02, "cola": 0.8, "que": "la máscara"},
+  {"s": 13.64, "url": "https://assets.mixkit.co/active_storage/sfx/565/565.wav", "vol": 3, "pico": 0.07, "antes": 0.01, "cola": 1.0, "baja": 2, "que": "el grito"},
+  {"s": 14.78, "url": "https://assets.mixkit.co/active_storage/sfx/964/964.wav", "vol": -3, "pan": 0.2, "antes": 0.2, "cola": 0.6, "que": "la sala se asusta"},
+  {"s": 17.27, "url": "https://assets.mixkit.co/active_storage/sfx/354/354.wav", "vol": 1, "pan": -0.1, "pico": 2.63, "antes": 0.3, "cola": 3.0, "sale": 1.2, "que": "aplauden"}
+ ],
+ "calla": [[13.45, 13.6]],
+ "sale": 1.0
+}

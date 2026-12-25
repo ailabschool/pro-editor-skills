@@ -1,0 +1,26 @@
+{
+ "idea": "La subida se oye de cerca: mano, pie, cuerda y viento. La música crece hasta «volteas», baja con «miedo» y se queda cálida cuando aparece el otro.",
+ "dur": 23.583,
+ "musica": {
+  "titulo": "Classical vibes 2", "autor": "Grigoriy Nuzhny", "url": "https://assets.mixkit.co/music/682/682.mp3",
+  "tramos": [
+   {"de": 0, "a": 12.333, "ini": 21.2, "vel": 1.03, "vol": 0, "que": "la pared"},
+   {"de": 12.333, "a": 16.083, "vol": 1, "que": "volteas"},
+   {"de": 16.083, "a": 19.583, "vol": -2, "que": "alguien tenía la cuerda"},
+   {"de": 19.583, "a": 23.583, "vol": 0, "sale": 1.8, "que": "entre dos"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/1238/1238.wav", "vol": -14, "pico": 10.0, "antes": 0.04, "cola": 6.5, "sale": 1.0, "que": "viento y aves"},
+  {"s": 8.95, "url": "https://assets.mixkit.co/active_storage/sfx/1269/1269.wav", "vol": -7, "pan": 0.2, "pico": 0.24, "antes": 0.08, "cola": 0.35, "que": "la mano en la piedra"},
+  {"s": 9.85, "url": "https://assets.mixkit.co/active_storage/sfx/1269/1269.wav", "vol": -6, "pan": -0.2, "pico": 0.79, "antes": 0.08, "cola": 0.4, "que": "el pie"},
+  {"s": 10.85, "url": "https://assets.mixkit.co/active_storage/sfx/1269/1269.wav", "vol": -7, "pan": 0.1, "vel": 1.05, "pico": 2.04, "antes": 0.08, "cola": 0.4, "que": "la otra mano"},
+  {"s": 12.35, "url": "https://assets.mixkit.co/active_storage/sfx/1238/1238.wav", "vol": -10, "pan": -0.2, "pico": 40.0, "antes": 0.3, "cola": 3.4, "sale": 1.2, "que": "el vacío"},
+  {"s": 12.92, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -4, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "volteas"},
+  {"s": 15.45, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -3, "pico": 0.035, "antes": 0.02, "cola": 0.5, "que": "miedo"},
+  {"s": 18.99, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -10, "pan": 0.3, "pico": 0.35, "antes": 0.2, "cola": 0.3, "que": "la cuerda corre"},
+  {"s": 20.17, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -7, "pico": 0.015, "antes": 0.01, "cola": 0.6, "que": "dos"},
+  {"s": 21.02, "url": "https://assets.mixkit.co/active_storage/sfx/17/17.wav", "vol": -14, "pan": -0.3, "pico": 0.14, "antes": 0.05, "cola": 2.3, "sale": 1.0, "que": "anochece"}
+ ],
+ "sale": 1.4
+}

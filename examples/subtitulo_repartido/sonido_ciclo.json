@@ -1,0 +1,24 @@
+{
+ "idea": "El motor es el ruido que calla la cabeza. Está debajo de todo hasta «apagas el motor»: ahí se van él y la música juntos, y queda el viento.",
+ "dur": 21.625,
+ "musica": {
+  "titulo": "The Long Road", "autor": "Ahjay Stelino", "url": "https://assets.mixkit.co/music/52/52.mp3",
+  "tramos": [
+   {"de": 0, "a": 16.95, "ini": 65.91, "vel": 1.02, "vol": 0, "sale": 0.35, "que": "mientras corre"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/2725/2725.wav", "vol": -12, "pan": 0.3, "pico": 2.0, "antes": 0.04, "cola": 2.95, "agudos": 1500, "sale": 0.1, "que": "el motor, lejos"},
+  {"s": 3.02, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -10, "pan": -0.2, "pico": 0.35, "antes": 0.15, "cola": 0.3, "que": "el casco"},
+  {"s": 4.31, "url": "https://assets.mixkit.co/active_storage/sfx/2724/2724.wav", "vol": -6, "pan": -0.1, "pico": 0.6, "antes": 0.1, "cola": 1.6, "sale": 0.3, "que": "arranca"},
+  {"s": 6.06, "url": "https://assets.mixkit.co/active_storage/sfx/2725/2725.wav", "vol": -14, "pan": 0.4, "pico": 8.0, "antes": 0.05, "cola": 2.5, "agudos": 1500, "sale": 0.1, "que": "no vas a ningún lado"},
+  {"s": 8.64, "url": "https://assets.mixkit.co/active_storage/sfx/2722/2722.wav", "vol": -8, "pan": -0.3, "pico": 2.5, "antes": 0.1, "cola": 1.9, "sale": 0.15, "que": "la rueda"},
+  {"s": 10.64, "url": "https://assets.mixkit.co/active_storage/sfx/2732/2732.wav", "vol": -9, "pan": 0.3, "pico": 2.14, "antes": 0.4, "cola": 0.8, "sale": 0.3, "que": "cruza"},
+  {"s": 11.81, "url": "https://assets.mixkit.co/active_storage/sfx/2725/2725.wav", "vol": -12, "pan": -0.2, "pico": 10.0, "antes": 0.05, "cola": 4.4, "agudos": 2000, "sale": 0.4, "que": "sigue"},
+  {"s": 17.04, "url": "https://assets.mixkit.co/active_storage/sfx/2726/2726.wav", "vol": -7, "pico": 9.8, "antes": 0.7, "cola": 1.0, "sale": 0.5, "que": "se apaga el motor"},
+  {"s": 17.1, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -7, "pan": 0.1, "pico": 0.275, "antes": 0.05, "cola": 0.2, "que": "la llave"},
+  {"s": 17.81, "url": "https://assets.mixkit.co/active_storage/sfx/1172/1172.wav", "vol": -9, "pan": -0.1, "pico": 8.0, "antes": 0.5, "cola": 3.7, "sale": 1.6, "que": "el viento"},
+  {"s": 19.9, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -10, "pico": 0.015, "antes": 0.01, "cola": 0.8, "que": "ya no arranca"}
+ ],
+ "sale": 1.2
+}

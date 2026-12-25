@@ -13,7 +13,7 @@
  "shots": [
   {
    "scene": "sl_estudio",
-   "dur": 138,
+   "dur": 90,
    "piso": 0.742,
    "cx": 0.62,
    "cy": 0.7,
@@ -47,7 +47,7 @@
    ],
    "zoom": [
     1.26,
-    1.0
+    1.02
    ],
    "ease": "out",
    "post": [
@@ -62,74 +62,96 @@
       0.8,
       1.0
      ]
-    },
-    {
-     "type": "sl_destello",
-     "start": 136,
-     "curva": [
-      0.045,
-      0.37
-     ]
     }
    ]
   },
   {
-   "scene": "sl_estudio",
-   "plano": "medio",
-   "dur": 41,
-   "lado": 0.42,
-   "zoom": [
-    1.0,
-    1.035
-   ],
-   "ease": "linear",
-   "deriva": [
-    -0.012,
-    0.006
-   ],
-   "cx": 0.62,
-   "cy": 0.25,
-   "capas": [
-    {
-     "src": "src/persona.webp",
-     "z": 0.35,
-     "respira": 0.0022,
-     "luz": 0.66,
-     "x": 0.8,
-     "y": 1.34,
-     "alto": 1.36
-    },
-    {
-     "src": "src/micro.webp",
-     "z": 0.95,
-     "luz": 0.85,
-     "vaiven": 0.12,
-     "x": 0.165,
-     "y": 0.86,
-     "alto": 0.37
-    }
-   ],
-   "polvo": 0.7,
+   "src": "src/conductora_medio.mp4",
+   "in": 0.1,
+   "dur": 48,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     -0.0,
+     0.015000000000000036
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
    "post": [
     {
      "type": "sl_etalon",
      "pre": true,
-     "saturacion": 0.92,
-     "ganancia": 0.92,
-     "lateral": 0.3,
+     "saturacion": 0.62,
+     "ganancia": 0.98,
+     "negro": -9,
+     "tinte": [
+      1.07,
+      1.0,
+      0.95
+     ],
+     "lateral": 0.52,
      "abajo": [
-      0.8,
-      1.05
-     ]
+      0.62,
+      1.06
+     ],
+     "abajo_min": 0.06
+    }
+   ]
+  },
+  {
+   "src": "src/conductora_cerca.mp4",
+   "in": 0.15,
+   "dur": 41,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     -0.0,
+     0.015000000000000036
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true,
+     "saturacion": 0.62,
+     "ganancia": 0.98,
+     "negro": -9,
+     "tinte": [
+      1.07,
+      1.0,
+      0.95
+     ],
+     "lateral": 0.52,
+     "abajo": [
+      0.62,
+      1.06
+     ],
+     "abajo_min": 0.06
     },
     {
      "type": "sl_destello",
      "start": 0,
      "curva": [
-      0.9,
-      0.35,
-      0.1
-     ]
+      0.62,
+      0.22,
+      0.06
+     ],
+     "tono": "rojo"
     },
     {
      "type": "sl_destello",
@@ -137,7 +159,8 @@
      "curva": [
       0.045,
       0.37
-     ]
+     ],
+     "tono": "rojo"
     }
    ]
   },
@@ -201,7 +224,8 @@
       0.9,
       0.25,
       0.08
-     ]
+     ],
+     "tono": "rojo"
     }
    ],
    "fase": 200
@@ -262,8 +286,48 @@
    "fase": 260
   },
   {
+   "src": "src/conductora_medio.mp4",
+   "in": 1.75,
+   "dur": 22,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.12,
+     1.1500000000000001
+    ],
+    "x": [
+     0.060000000000000026,
+     0.069
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true,
+     "saturacion": 0.62,
+     "ganancia": 0.98,
+     "negro": -9,
+     "tinte": [
+      1.07,
+      1.0,
+      0.95
+     ],
+     "lateral": 0.52,
+     "abajo": [
+      0.62,
+      1.06
+     ],
+     "abajo_min": 0.06
+    }
+   ]
+  },
+  {
    "scene": "sl_estudio",
-   "dur": 150,
+   "dur": 36,
    "piso": 0.742,
    "cx": 0.62,
    "cy": 0.7,
@@ -297,6 +361,101 @@
    ],
    "zoom": [
     1.18,
+    1.05
+   ],
+   "ease": "out",
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true,
+     "saturacion": 0.8,
+     "ganancia": 1.0,
+     "negro": -3,
+     "lateral": 0.3,
+     "abajo": [
+      0.8,
+      1.0
+     ]
+    }
+   ],
+   "fase": 330
+  },
+  {
+   "src": "src/conductora_cerca.mp4",
+   "in": 1.0,
+   "dur": 26,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.08,
+     1.11
+    ],
+    "x": [
+     0.0400000000000001,
+     0.05500000000000007
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "sl_etalon",
+     "pre": true,
+     "saturacion": 0.62,
+     "ganancia": 0.98,
+     "negro": -9,
+     "tinte": [
+      1.07,
+      1.0,
+      0.95
+     ],
+     "lateral": 0.52,
+     "abajo": [
+      0.62,
+      1.06
+     ],
+     "abajo_min": 0.06
+    }
+   ]
+  },
+  {
+   "scene": "sl_estudio",
+   "dur": 66,
+   "piso": 0.742,
+   "cx": 0.62,
+   "cy": 0.7,
+   "capas": [
+    {
+     "src": "src/izquierda.webp",
+     "x": 0.565,
+     "y": 0.752,
+     "alto": 0.25,
+     "z": 0.5,
+     "refleja": 0.5,
+     "vaiven": 0.5
+    },
+    {
+     "src": "src/derecha.webp",
+     "x": 0.862,
+     "y": 0.752,
+     "alto": 0.25,
+     "z": 0.5,
+     "refleja": 0.5,
+     "vaiven": 0.45
+    },
+    {
+     "src": "src/mesa.webp",
+     "x": 0.714,
+     "y": 0.757,
+     "alto": 0.215,
+     "z": 0.55,
+     "refleja": 0.4
+    }
+   ],
+   "zoom": [
+    1.14,
     1.0
    ],
    "ease": "out",
@@ -315,63 +474,53 @@
     },
     {
      "type": "sl_destello",
-     "start": 148,
+     "start": 64,
      "curva": [
       0.045,
       0.37
-     ]
+     ],
+     "tono": "rojo"
     }
    ],
-   "fase": 330
+   "fase": 390
   },
   {
-   "scene": "sl_estudio",
-   "plano": "medio",
+   "src": "src/conductora_sonrie.mp4",
+   "in": 0.1,
    "dur": 45,
-   "lado": 0.42,
-   "zoom": [
-    1.0,
-    1.05
-   ],
-   "ease": "linear",
-   "deriva": [
-    -0.012,
-    0.006
-   ],
-   "cx": 0.62,
-   "cy": 0.25,
-   "capas": [
-    {
-     "src": "src/persona.webp",
-     "z": 0.35,
-     "respira": 0.0022,
-     "luz": 0.66,
-     "x": 0.775,
-     "y": 1.62,
-     "alto": 1.66
-    },
-    {
-     "src": "src/micro.webp",
-     "z": 0.95,
-     "luz": 0.85,
-     "vaiven": 0.12,
-     "x": 0.115,
-     "y": 0.99,
-     "alto": 0.43
-    }
-   ],
-   "polvo": 0.7,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.12,
+     1.1700000000000002
+    ],
+    "x": [
+     0.060000000000000026,
+     0.08500000000000002
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
    "post": [
     {
      "type": "sl_etalon",
      "pre": true,
-     "saturacion": 0.92,
-     "ganancia": 0.92,
-     "lateral": 0.3,
+     "saturacion": 0.62,
+     "ganancia": 0.98,
+     "negro": -9,
+     "tinte": [
+      1.07,
+      1.0,
+      0.95
+     ],
+     "lateral": 0.52,
      "abajo": [
-      0.8,
-      1.05
-     ]
+      0.62,
+      1.06
+     ],
+     "abajo_min": 0.06
     },
     {
      "type": "sl_destello",
@@ -381,10 +530,10 @@
       0.9,
       0.25,
       0.08
-     ]
+     ],
+     "tono": "rojo"
     }
-   ],
-   "fase": 90
+   ]
   },
   {
    "src": "black",
@@ -406,43 +555,43 @@
    "frases": [
     {
      "desde": 0,
-     "hasta": 3,
+     "hasta": 4,
      "y": 0.86,
-     "fin": 96
+     "fin": 90
     },
     {
-     "desde": 4,
-     "hasta": 6,
+     "desde": 5,
+     "hasta": 5,
      "y": 0.86,
      "fin": 113
     },
     {
-     "desde": 7,
-     "hasta": 8,
+     "desde": 6,
+     "hasta": 6,
      "y": 0.86,
      "fin": 138
     },
     {
-     "desde": 9,
-     "hasta": 13,
+     "desde": 7,
+     "hasta": 11,
      "y": 0.86,
      "fin": 179
     },
     {
-     "desde": 14,
-     "hasta": 18,
+     "desde": 12,
+     "hasta": 16,
      "y": 0.86,
      "fin": 210
     },
     {
-     "desde": 19,
-     "hasta": 19,
+     "desde": 17,
+     "hasta": 17,
      "y": 0.86,
      "fin": 241
     },
     {
-     "desde": 20,
-     "hasta": 23,
+     "desde": 18,
+     "hasta": 21,
      "y": 0.5184,
      "fin": 303,
      "modo": "repartida",
@@ -452,37 +601,33 @@
      "x1": 0.4624
     },
     {
-     "desde": 24,
-     "hasta": 26,
+     "desde": 22,
+     "hasta": 24,
      "y": 0.86,
-     "fin": 333
+     "fin": 329
     },
     {
-     "desde": 27,
-     "hasta": 27,
+     "desde": 25,
+     "hasta": 25,
      "y": 0.86,
      "fin": 361,
      "salida": 3
     },
     {
-     "desde": 28,
-     "hasta": 31,
-     "y": 0.5472,
-     "fin": 411,
-     "modo": "abierta",
-     "mundo": true,
-     "salida": 2,
-     "x": 0.27
+     "desde": 26,
+     "hasta": 29,
+     "y": 0.86,
+     "fin": 387
     },
     {
-     "desde": 32,
-     "hasta": 36,
+     "desde": 30,
+     "hasta": 34,
      "y": 0.86,
      "fin": 453
     },
     {
-     "desde": 37,
-     "hasta": 38,
+     "desde": 35,
+     "hasta": 36,
      "y": 0.66,
      "fin": 498,
      "px": 0.047,
@@ -493,16 +638,16 @@
      "x": 0.27
     },
     {
-     "desde": 39,
-     "hasta": 40,
+     "desde": 37,
+     "hasta": 38,
      "y": 0.755,
      "fin": 498,
      "px": 0.025,
      "x": 0.27
     },
     {
-     "desde": 41,
-     "hasta": 42,
+     "desde": 39,
+     "hasta": 40,
      "y": 0.475,
      "fin": 540,
      "salida": 8,
@@ -510,8 +655,8 @@
      "marca": 1
     },
     {
-     "desde": 43,
-     "hasta": 46,
+     "desde": 41,
+     "hasta": 44,
      "y": 0.56,
      "fin": 540,
      "salida": 8,
@@ -520,21 +665,22 @@
     }
    ],
    "cursiva": [
-    3,
-    8,
-    18,
-    37,
-    38
+    4,
+    6,
+    16,
+    28,
+    35,
+    36
    ],
    "rojas": [
-    34,
-    44
+    32,
+    42
    ],
    "elementos": [
     {
      "tipo": "pastel",
      "f0": -6,
-     "f1": 138,
+     "f1": 90,
      "x": 0.2796,
      "y": 0.4056,
      "r": 0.0885,
@@ -574,8 +720,8 @@
     },
     {
      "tipo": "guia",
-     "f0": 22,
-     "f1": 138,
+     "f0": 20,
+     "f1": 90,
      "dibujo": 14,
      "puntos": [
       [
@@ -592,15 +738,15 @@
       ]
      ],
      "texto": "hacer",
-     "f_texto": 34,
+     "f_texto": 32,
      "entrada_texto": 14,
      "tx": 0.4026,
      "ty": 0.1712
     },
     {
      "tipo": "guia",
-     "f0": 56,
-     "f1": 138,
+     "f0": 44,
+     "f1": 90,
      "dibujo": 12,
      "puntos": [
       [
@@ -617,7 +763,7 @@
       ]
      ],
      "texto": "leer",
-     "f_texto": 67,
+     "f_texto": 54,
      "entrada_texto": 4,
      "tx": 0.1526,
      "ty": 0.5672
@@ -678,15 +824,17 @@
      "f0": 270,
      "f1": 303,
      "x": 0.2675,
-     "y": 0.6272,
-     "alto": 0.104,
+     "y": 0.6048,
+     "alto": 0.088,
      "salida": 2,
      "z": 2
     },
     {
      "tipo": "imagen",
-     "src": "src/manos.jpg",
-     "f0": 306,
+     "src": "src/anota.mp4",
+     "zoom_img": 1.25,
+     "desat": 0.35,
+     "f0": 326,
      "f1": 361,
      "x": 0.266,
      "y": 0.144,
@@ -703,7 +851,7 @@
     {
      "tipo": "clave",
      "texto": "errores",
-     "f0": 335,
+     "f0": 336,
      "f1": 361,
      "x": 0.27,
      "y": 0.5888,
@@ -726,8 +874,8 @@
      "f0": 388,
      "f1": 411,
      "x": 0.27,
-     "y": 0.6336,
-     "alto": 0.074,
+     "y": 0.5856,
+     "alto": 0.062,
      "espacio": 0.12,
      "salida": 2
     },
@@ -783,10 +931,10 @@
    "zoom": [
     {
      "f0": 0,
-     "f1": 138,
+     "f1": 90,
      "s": [
       1.2,
-      1.0
+      1.02
      ],
      "cy": 0.4,
      "cx": 0.27
@@ -812,7 +960,17 @@
      "cy": 0.4
     },
     {
-     "f0": 303,
+     "f0": 325,
+     "f1": 361,
+     "s": [
+      1.12,
+      1.03
+     ],
+     "cx": 0.27,
+     "cy": 0.4
+    },
+    {
+     "f0": 387,
      "f1": 453,
      "s": [
       1.1,

@@ -1,0 +1,115 @@
+{
+ "aviso": "Tomas de Mixkit con licencia gratuita (Mixkit Stock Video Free License). Se bajan de su fuente; no van dentro del paquete. Detalle en CREDITS.md.",
+ "archivos": [
+  {
+   "a": "src/habitacion.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100556/1726601952/100556-video-1080.mp4",
+   "ini": 1.0,
+   "dur": 4.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/perfil.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100558/1726602069/100558-video-1080.mp4",
+   "ini": 0.2,
+   "dur": 3.8,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/jardin.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100565/1726602535/100565-video-1080.mp4",
+   "ini": 1.0,
+   "dur": 3.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/rostro.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100578/1726604282/100578-video-1080.mp4",
+   "ini": 0.4,
+   "dur": 4.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/mascara.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100562/1726602265/100562-video-1080.mp4",
+   "ini": 2.4,
+   "dur": 2.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/grito.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100572/1726603246/100572-video-1080.mp4",
+   "ini": 2.6,
+   "dur": 3.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/dormidos.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100302/1722634526/100302-video-1080.mp4",
+   "ini": 1.0,
+   "dur": 2.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/susto.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100281/1722631436/100281-video-1080.mp4",
+   "ini": 2.6,
+   "dur": 2.8,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/susto_cerca.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100295/1722633667/100295-video-1080.mp4",
+   "ini": 0.0,
+   "dur": 2.2,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/aplauso.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100306/1722634833/100306-video-1080.mp4",
+   "ini": 0.6,
+   "dur": 6.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Créditos del material (retro_editorial)
 
-Fotos de Wikimedia Commons, recortadas, reducidas y con textura de impresión. Vienen completas en `src/`. Nada sale del reel de
+Fotos de Wikimedia Commons, recortadas, reducidas y con textura de impresión. Vienen completas en `src/`; las dos tomas filmadas se bajan aparte (abajo). Nada sale del reel de
 referencia (Dgkd_jJS0pW): ni cuadros, ni personas, ni marcas, ni textos.
 
 | Archivo (`src/`) | Título en Commons | Autor | Licencia |
@@ -24,6 +24,9 @@ referencia (Dgkd_jJS0pW): ni cuadros, ni personas, ni marcas, ni textos.
 | `taza_barro.jpg`, `taza_barro_mate.png` | [Café de olla .jpg](https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_olla_.jpg) | ProtoplasmaKid | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `taza_verde.jpg`, `taza_verde_mate.png` | [Cafe Poznan cup.jpg](https://commons.wikimedia.org/wiki/File:Cafe_Poznan_cup.jpg) | MOs810 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `taza_blanca.jpg`, `taza_blanca_mate.png` | [¡Viva México en Xochimilco! 113.jpg](https://commons.wikimedia.org/wiki/File:%C2%A1Viva_M%C3%A9xico_en_Xochimilco!_113.jpg) | Cristina Zapata Pérez | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+
+## Tomas filmadas (Mixkit, Stock Video Free License)
+`src/vertido.mp4` ([816](https://mixkit.co/free-stock-video/816/)) y `src/chorro.mp4` ([41865](https://mixkit.co/free-stock-video/41865/)). La [licencia](https://mixkit.co/license/) permite usarlas dentro de un video, no redistribuir el clip suelto: tráelas con `python3 kit/material.py examples/retro_editorial`.
 
 **Si publicas un video con estas fotos**, da crédito a sus autores en la descripción; las que son CC BY-SA piden además que tu versión
 de esa imagen se comparta con la misma licencia. Para una pieza comercial lo más simple es usar tus propias fotos.

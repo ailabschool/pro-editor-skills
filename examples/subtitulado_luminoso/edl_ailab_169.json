@@ -83,53 +83,42 @@
    ]
   },
   {
-   "scene": "sl_estudio",
-   "plano": "medio",
+   "src": "src/conductora_medio.mp4",
+   "in": 0.1,
    "dur": 105,
-   "lado": 0.42,
-   "zoom": [
-    1.0,
-    1.05
-   ],
-   "ease": "linear",
-   "deriva": [
-    -0.012,
-    0.006
-   ],
-   "cx": 0.62,
-   "cy": 0.25,
-   "capas": [
-    {
-     "src": "src/persona.webp",
-     "z": 0.35,
-     "respira": 0.0022,
-     "luz": 0.66,
-     "x": 0.8,
-     "y": 1.34,
-     "alto": 1.36
-    },
-    {
-     "src": "src/micro.webp",
-     "z": 0.95,
-     "luz": 0.85,
-     "vaiven": 0.12,
-     "x": 0.165,
-     "y": 0.86,
-     "alto": 0.37
-    }
-   ],
-   "polvo": 0.7,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     -0.0,
+     0.030000000000000013
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
    "post": [
     {
      "type": "sl_etalon",
      "pre": true,
-     "saturacion": 0.92,
-     "ganancia": 0.92,
-     "lateral": 0.3,
+     "saturacion": 0.62,
+     "ganancia": 0.98,
+     "negro": -9,
+     "tinte": [
+      1.07,
+      1.0,
+      0.95
+     ],
+     "lateral": 0.52,
      "abajo": [
-      0.8,
-      1.05
-     ]
+      0.62,
+      1.06
+     ],
+     "abajo_min": 0.06
     },
     {
      "type": "sl_destello",
@@ -141,7 +130,8 @@
       0.08
      ]
     }
-   ]
+   ],
+   "speed": 0.8
   }
  ],
  "gfx": [

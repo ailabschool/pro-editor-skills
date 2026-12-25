@@ -198,7 +198,21 @@
    "tam": 0.15,
    "puntos": 15,
    "traza": 30,
-   "cambia": 46
+   "cambia": 46,
+   "colores_a": [
+    "#5163da",
+    "#9753d7",
+    "#c746c6",
+    "#bc48cd",
+    "#6c59e4",
+    "#5163da"
+   ],
+   "colores_b": [
+    "#f28a4d",
+    "#e9527c",
+    "#f28750",
+    "#de4c80"
+   ]
   },
   {
    "scene": "tm_cohete",

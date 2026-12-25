@@ -110,14 +110,14 @@ def montar(V, marca):
         tono("MEDIO", 38, 52, "#a9602f" if not marca else "#ff9a50"), tono("OSCURO", 52, 99, "#8c3a26" if not marca else ORO),
     ], guides=h({"h": [.049, .951], "v": [.53]}, {"h": [], "v": []})))
 
-    # 7 · crema rociada: taza vista desde arriba, óvalo a mano
+    # 7 · crema rociada + media pantalla FILMADA: el agua que cae
     s.append(tarjeta(46, CREMA, [
-        {"type": "cutout", "at": 0, "src": "src/taza_arriba.jpg", "mate": "src/taza_arriba_mate.png", "x": h(.745, .52), "y": h(.5, .625), "size": h(.72, .34),
-         "every": 4, "wob": 10, "edge": .0, "sombra": .4, "sube": 7, "crece": .06},
+        {"type": "toma", "at": 0, "src": "src/vertido.mp4", "in": .1, "x0": h(.47, 0), "x1": 1, "y0": h(0, .45), "y1": 1, "lado": h("i", "r"), "diag": h(.05, 0), "diag_y": h(0, .03),
+         "zoom": [1.0, 1.08], "foco": [h(.36, .3), .5], "filo": "#e9e2cf"},
         T(X, h(.215, .17), CH, [("AGUA", 0)], [("CALIENTE", 5)], color=TROJO, grain=0),
-        linea(11, X, h(.418, .272), h(.4, .6), dur=5),
-        T(h(.08, .115), h(.575, .325), h(.1, .056), {"words": [("Y", 15), ("LISTO", 19)], "oval": {"dur": 7, "at": 21, "w": h(.0038, .0022)}}, color=TROJO, grain=.1),
-    ], tex="aerosol", tin={"type": "re_iris", "frames": 6, "color": ROJO, "x": h(.745, .52), "y": h(.5, .625), "r": .24}))
+        linea(11, X, h(.418, .272), h(.36, .6), dur=5),
+        T(h(.08, .115), h(.575, .335), h(.088, .056), {"words": [("Y", 15), ("LISTO", 19)], "oval": {"dur": 7, "at": 21, "w": h(.0038, .0022)}}, color=TROJO, grain=.1),
+    ], tex="aerosol", tin={"type": "re_iris", "frames": 6, "color": ROJO, "x": h(.7, .5), "y": h(.5, .7), "r": .24}))
 
     # 8 · panel verde en diagonal con el mismo objeto impreso en grande; la taza cambia de variante
     tz = [["src/%s.jpg" % n, "src/%s_mate.png" % n] for n in ("jarro", "taza_barro", "taza_verde", "taza_blanca")]
@@ -144,15 +144,16 @@ def montar(V, marca):
         *([linea(22, .315, .69, .52, color=HILO)] if not V else []),
     ]))
 
-    # 10 · negro: esquinas opuestas con corchetes
+    # 10 · negro + media pantalla FILMADA: el chorro en la taza; la frase se apila del lado libre y cierra entre corchetes
     s.append(tarjeta(52, NEGRO, [
-        T(X, h(.215, .2), CH, [("LA", 0), ("PRÓXIMA", 3)], [("TAZA", 9)]),
-        T(1 - X, h(.53, .49), CH, [("MÍRALA", 17)], al="r"),
-        T(h(.93, .5), h(.67, .58), h(.112, .068), *([{"words": [("DOS", 24), ("VECES", 29)], "brackets": {"pad": .32}}] if not V else [[("DOS", 24)], [("VECES", 29)]]), al=h("r", "c"), color=ORO, gap=.34),
-        *([{"type": "brackets", "at": 29, "x0": .125, "x1": .875, "y0": .553, "y1": .767, "color": ORO, "w": .006, "arm": .014}] if V else []),
-    ], guides=G))
+        {"type": "toma", "at": 0, "src": "src/chorro.mp4", "in": .1, "luz": 1.4, "x0": h(.575, 0), "x1": 1, "y0": h(0, .47), "y1": 1, "lado": h("i", "r"),
+         "zoom": [1.0, 1.07], "foco": [.5, h(.5, .52)], "filo": "#a08a4e" if not marca else "#ff7a1a"},
+        T(X, h(.215, .15), CH, [("LA", 0), ("PRÓXIMA", 3)], [("TAZA", 9)]),
+        T(X, h(.52, .275), CH, [("MÍRALA", 17)]),
+        T(h(.082, .5), h(.665, .36), h(.078, .046), {"words": [("DOS", 24), ("VECES", 29)], "brackets": {"pad": .32}}, al=h("l", "c"), color=ORO, gap=.34),
+    ], guides={"h": [h(.418, .252)], "v": []}))
 
-    # 11 · cierre: el gancho en espejo, otro objeto y tu marca
+    # 11 · cierre: el gancho en espejo, con otro objeto
     s.append(tarjeta(54, NEGRO, [
         {"type": "panel", "at": 0, "x0": 0, "x1": h(.53, 1), "y0": 0, "y1": h(1, .55), "lado": h("d", "a"), "color": "#a8261f" if not marca else OCRE, "color2": "#7c2a1c" if not marca else OCRE2, "modo": "oxido",
          "zig": h(.115, .12), "picos": h(4, 3), "doblez": .03},
@@ -160,9 +161,9 @@ def montar(V, marca):
          "edge": 0, "sombra": .5, "star": {"r": h(.4, .225), "color": "#d9962a" if not marca else "#101010", "gira": .04}},
         T(1 - X, h(.3, .61), CL, [("SALUD", 4)], al="r", color=ORO),
         T(1 - X, h(.485, .71), CH, [("CON", 12), ("CAFÉ.", 15)], al="r"),
-        {"type": "block", "x": 1 - X, "y": h(.8, .775), "align": "r", "size": h(.026, .0155), "color": HILO if not marca else "#ffffff", "grain": 0,
-         "lines": [[["AI LAB SCHOOL" if marca else "TU MARCA AQUÍ", 24]]]},
-    ], guides={"h": [h(.735, .757)], "v": []}))
+        *([{"type": "block", "x": 1 - X, "y": h(.8, .775), "align": "r", "size": h(.026, .0155), "color": "#ffffff", "grain": 0,      # aquí va tu nombre, en chico
+            "lines": [[["AI LAB SCHOOL", 24]]]}] if marca else []),
+    ], guides={"h": [h(.735, .757)] if marca else [], "v": []}))
 
     W, H = (1080, 1920) if V else (1920, 1080)
     return {"w": W, "h": H, "fps": FPS, "finish": {"vignette": 0, "grain": 0, "bloom": 0, "soft": 0, "ca": 0, "scanlines": 0}, "shots": s}

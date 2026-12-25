@@ -1,4 +1,31 @@
-"""Los dos planos del estudio (escena sl_estudio), con su encuadre para 9:16 y para 16:9. Lo usan build_edl.py y build_edl_ailab.py."""
+"""Los planos del estudio, con su encuadre para 9:16 y para 16:9. Lo usan build_edl.py y build_edl_ailab.py.
+  general()  mesa larga por capas (escena sl_estudio): deja libre la zona de los gráficos
+  persona()  la conductora, FILMADA: es lo que hace que parezca un programa y no una lámina
+  medio()    lo mismo armado con una foto recortada; solo por si no tienes clip (se nota quieto)"""
+
+# clip: (cx, cy, escala) = punto de la toma que queda al centro, en 9:16 y en 16:9
+ENCUADRE = {"medio":  ("src/conductora_medio.mp4",  (.49, .50, 1.00), (.44, .50, 1.00)),
+            "cerca":  ("src/conductora_cerca.mp4",  (.52, .50, 1.00), (.40, .50, 1.00)),
+            "sonrie": ("src/conductora_sonrie.mp4", (.52, .50, 1.00), (.36, .50, 1.12))}
+
+def persona(dur, plano, ini=0.0, v169=False, empuje=.03, aprieta=1.0, **k):
+    """Plano filmado de la conductora con la luz del reel: gris azulado, costados hundidos y el tercio de abajo en negro, que es
+    donde vive el subtítulo. Escucha y reacciona: la voz es de fuera de cuadro. aprieta > 1 cierra el encuadre."""
+    src, v, h = ENCUADRE[plano]
+    cx, cy, z = h if v169 else v
+    z *= aprieta
+    W, H = (1920, 1080) if v169 else (1080, 1920)
+    def xy(q):
+        w, a = q * max(W, H * 16 / 9), q * max(H, W * 9 / 16)
+        lx, ly = (w - W) / 2, (a - H) / 2
+        return max(-lx, min(lx, (.5 - cx) * w)) / W, max(-ly, min(ly, (.5 - cy) * a)) / H
+    a, b = xy(z), xy(z + empuje)
+    s = {"src": src, "in": ini, "dur": dur, "look": "none", "cam": {"s": [z, z + empuje], "x": [a[0], b[0]], "y": [a[1], b[1]]},
+         "post": [{"type": "sl_etalon", "pre": True, "saturacion": .62, "ganancia": .98 if v169 else (1.2 if plano == "medio" else 1.05), "negro": -9, "tinte": [1.07, 1.0, .95], "lateral": .52 if v169 else .34,
+                   "abajo": [.62, 1.06] if v169 else [.50, .84], "abajo_min": .06}]}
+    s["post"] += k.pop("post", [])
+    s.update(k)
+    return s
 
 def general(dur, zoom, v169=False, **k):
     """Mesa larga con dos personas de perfil; el tercio de arriba (o la izquierda en 16:9) queda libre para los gráficos."""

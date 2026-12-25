@@ -1,7 +1,7 @@
 {
  "w": 1080,
  "h": 1920,
- "fps": 24,
+ "fps": 25,
  "finish": {
   "vignette": 0,
   "grain": 0,
@@ -12,33 +12,61 @@
  },
  "shots": [
   {
-   "scene": "sa_silueta_roja",
-   "dur": 144,
+   "scene": "sa_silueta_reel",
+   "dur": 150,
    "clean": true,
    "look": "none",
-   "src": "src/conferencista.mp4",
-   "matte": "src/conferencista_matte.mp4",
-   "in": 0.2,
+   "src": "src/cielo.mp4",
+   "in": 1.0,
+   "speed": 0.6,
    "camara": {
     "s": [
-     1.0,
-     1.05
+     1.05,
+     1.09
     ]
    },
-   "rojo": "#e60000",
-   "sol": {
-    "x": 0.7,
-    "y": 0.24,
-    "r": 0.15,
-    "color": "#ff5a4a"
+   "natural": {
+    "mapa": "cielo_gris"
    },
+   "curva": [
+    2.45,
+    0.0135
+   ],
+   "rojo": "#cf121a",
+   "tope": "#e2261f",
+   "figuras": [
+    {
+     "src": "src/el_patada.mp4",
+     "tiempo": [
+      [
+       0,
+       0.15
+      ],
+      [
+       60,
+       0.95
+      ],
+      [
+       84,
+       1.26
+      ],
+      [
+       144,
+       1.76
+      ]
+     ],
+     "alto": 0.9912,
+     "ancla": [
+      0.57,
+      0.975
+     ],
+     "x": 0.5,
+     "y": 0.705
+    }
+   ],
    "patron": [
     [
-     30,
-     "color"
-    ],
-    [
-     4,
+     34,
      "silueta"
     ],
     [
@@ -52,88 +80,75 @@
     [
      4,
      "color"
+    ],
+    [
+     14,
+     "silueta"
     ],
     [
      8,
      "silueta",
      {
       "tipo": "franja",
-      "de": 0.5,
-      "a": 0.5,
+      "de": 0.2,
+      "a": 0.8,
       "ancho": 0.2
      }
     ],
     [
-     8,
-     "silueta",
-     {
-      "tipo": "lineal",
-      "de": 0,
-      "a": 1,
-      "ease": "out"
-     }
+     5,
+     "color"
     ],
     [
-     16,
+     31,
      "silueta"
     ],
     [
-     4,
-     "color"
-    ],
-    [
-     4,
+     5,
      "silueta",
      {
       "tipo": "rect",
-      "x": 0.5,
-      "y": 0.56,
-      "w": 0.6,
-      "h": 0.2
+      "x0": 0.4,
+      "y0": 0,
+      "x1": 0.72,
+      "y1": 1,
+      "dentro": "claro"
      }
     ],
     [
-     4,
+     5,
      "silueta",
      {
       "tipo": "rect",
-      "x": 0.5,
-      "y": 0.56,
-      "w": 0.9,
-      "h": 0.34
+      "x0": 0.2,
+      "y0": 0.4,
+      "x1": 0.9,
+      "y1": 0.8,
+      "dentro": "negativo"
      }
-    ],
-    [
-     6,
-     "silueta",
-     {
-      "tipo": "lineal",
-      "ang": 90,
-      "de": 0,
-      "a": 1
-     }
-    ],
-    [
-     4,
-     "color"
-    ],
-    [
-     4,
-     "silueta"
-    ],
-    [
-     4,
-     "color"
     ],
     [
      36,
-     "silueta"
+     "color"
     ]
    ],
-   "banda": [
-    0.29,
-    0.71
-   ]
+   "suelo": {
+    "y": 0.69,
+    "curva": 0.025
+   },
+   "sol": {
+    "src": "src/luna.mp4",
+    "in": 0.2,
+    "disco": [
+     0.4766,
+     0.4102,
+     0.1954
+    ],
+    "x": 0.32,
+    "y": 0.24,
+    "r": 0.2
+   }
   }
- ]
+ ],
+ "gfx": []
 }

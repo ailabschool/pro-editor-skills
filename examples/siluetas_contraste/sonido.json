@@ -1,0 +1,29 @@
+{
+ "idea": "Un tambor contenido que se detiene justo cuando la patada arranca. El golpe suena una sola vez, después de medio segundo sin nada.",
+ "dur": 17.96,
+ "musica": {
+  "titulo": "Epical Drums 04", "autor": "Grigoriy Nuzhny", "url": "https://assets.mixkit.co/music/679/679.mp3",
+  "tramos": [
+   {"de": 0, "a": 10.12, "ini": 97.89, "vel": 1.0, "vol": 0, "que": "lo de antes"},
+   {"de": 11.04, "a": 13.44, "ini": 98.91, "vol": 1, "entra": 0.004, "que": "la patada"},
+   {"de": 13.44, "a": 17.96, "vol": -6, "agudos": 900, "sale": 2.0, "que": "quietos"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -4, "pico": 0.17, "antes": 0.04, "cola": 1.0, "que": "el sol rojo"},
+  {"s": 2.34, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -9, "pan": 0.2, "pico": 0.325, "antes": 0.12, "cola": 0.3, "que": "cambio a blanco"},
+  {"s": 5.0, "url": "https://assets.mixkit.co/active_storage/sfx/3179/3179.wav", "vol": -6, "pan": -0.1, "pico": 0.125, "antes": 0.05, "cola": 1.0, "que": "la gota"},
+  {"s": 5.54, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -13, "pan": 0.2, "pico": 0.16, "antes": 0.12, "cola": 0.4, "que": "el saludo"},
+  {"s": 6.26, "url": "https://assets.mixkit.co/active_storage/sfx/1474/1474.wav", "vol": -9, "pan": -0.3, "pico": 1.065, "antes": 0.3, "cola": 0.4, "que": "el aire"},
+  {"s": 8.18, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -3, "pico": 0.015, "antes": 0.01, "cola": 0.3, "que": "ya"},
+  {"s": 8.86, "url": "https://assets.mixkit.co/active_storage/sfx/3179/3179.wav", "vol": -9, "vel": 1.05, "pico": 0.125, "antes": 0.05, "cola": 0.5, "que": "la gota"},
+  {"s": 9.5, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -2, "vel": 0.95, "pico": 0.015, "antes": 0.01, "cola": 0.3, "que": "ya"},
+  {"s": 10.54, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -7, "pico": 0.61, "antes": 0.03, "cola": 0.12, "que": "el reloj corre"},
+  {"s": 10.79, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -7, "vel": 1.04, "pico": 0.61, "antes": 0.03, "cola": 0.12, "que": "el reloj corre"},
+  {"s": 11.05, "url": "https://assets.mixkit.co/active_storage/sfx/2163/2163.wav", "vol": 1, "pan": 0.1, "pico": 0.515, "antes": 0.25, "cola": 0.7, "que": "la patada"},
+  {"s": 11.06, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 0, "pico": 0.17, "antes": 0.02, "cola": 1.2, "baja": 2, "que": "la patada"},
+  {"s": 13.46, "url": "https://assets.mixkit.co/active_storage/sfx/1789/1789.wav", "vol": -14, "pico": 5.0, "antes": 0.05, "cola": 4.4, "sale": 2.0, "que": "quietos"}
+ ],
+ "calla": [[10.14, 10.45]],
+ "sale": 1.5
+}

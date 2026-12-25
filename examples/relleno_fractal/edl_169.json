@@ -3,118 +3,272 @@
  "h": 1080,
  "fps": 24,
  "finish": {
-  "vignette": 0.4,
-  "grain": 0.02,
-  "bloom": 0.1,
-  "soft": 0.5,
+  "vignette": 0.35,
+  "grain": 0.03,
+  "bloom": 0.12,
+  "soft": 0.4,
   "ca": 0,
-  "cap": 0.95
+  "cap": 0.97
  },
  "shots": [
   {
-   "scene": "rf_escena",
-   "dur": 19,
-   "fx": {
-    "gain": 0.6,
-    "dof": {
-     "strength": 0.6,
-     "axis": "x",
-     "focus": 0.45,
-     "width": 0.55
-    }
-   },
-   "fondo": {
-    "tipo": "ojo",
-    "cx": 0.45,
-    "cy": 0.53,
-    "r_iris": 0.105,
-    "pupila": 0.34,
-    "aperturas": [
-     0,
-     0,
-     0,
-     0.45,
-     1
-    ]
-   },
-   "relleno": {
-    "pluma": 1.0,
-    "escala": 1.0,
-    "modo": "reemplazar",
-    "cuadros": 1,
-    "fase": 2,
-    "limbo": {
-     "k": 0.5,
-     "px": 14
-    }
-   },
-   "cam": {
-    "s": [
-     1.0,
-     1.025
-    ],
-    "x": [
-     0,
-     -0.004
-    ],
-    "y": [
-     0,
-     0
-    ]
-   },
+   "scene": "rf_toma",
+   "dur": 3,
+   "src": "src/r_parpado.mp4",
    "look": "none",
-   "finish": {
-    "contrast": 1.9,
-    "saturation": 1.12,
-    "pivot": 60,
-    "vignette": 0.7,
-    "grain": 0.025,
-    "bloom": 0.1,
-    "soft": 0.6,
-    "ca": 0,
-    "cap": 0.95
-   }
-  },
-  {
-   "scene": "rf_escena",
-   "dur": 19,
-   "fondo": {
-    "tipo": "blanco",
-    "color": "#fcfafd"
-   },
-   "sujeto": {
-    "src": "src/silueta_perfil_met430048.png",
-    "flip": true,
-    "x": [
-     0.33,
-     0.335
+   "in": 0.5,
+   "encuadre": {
+    "foco": [
+     0.375,
+     0.305
     ],
-    "y": 0.7,
-    "s": 1.18,
-    "render": "negro"
+    "en": [
+     0.46,
+     0.5
+    ],
+    "zoom": [
+     4.4,
+     4.4
+    ]
+   },
+   "color": {
+    "stops": [
+     [
+      0,
+      "#050101"
+     ],
+     [
+      0.3,
+      "#3a0e07"
+     ],
+     [
+      0.62,
+      "#a8482a"
+     ],
+     [
+      1,
+      "#f6c9a2"
+     ]
+    ],
+    "mix": 0.72,
+    "gamma": 1.25
+   },
+   "sombra": {
+    "x": 0.36,
+    "y": 0.5,
+    "r": 0.75,
+    "k": 1.0
    },
    "mascara": {
-    "modo": "umbral",
-    "thr": 110,
-    "inv": true,
-    "mayor": 1
+    "modo": "circulo",
+    "cx": 0.5,
+    "cy": 0.5,
+    "r": 0.01
+   },
+   "gfx": []
+  },
+  {
+   "scene": "rf_toma",
+   "dur": 33,
+   "src": "src/r_ojo.mp4",
+   "look": "none",
+   "in": 1.0,
+   "speed": 0.8,
+   "mascara": {
+    "modo": "ojo",
+    "cx": 0.58,
+    "cy": 0.4,
+    "r": 0.13,
+    "pupila": 0.36
+   },
+   "encuadre": {
+    "foco": [
+     0.58,
+     0.4
+    ],
+    "en": [
+     0.46,
+     0.5
+    ],
+    "zoom": [
+     2.0,
+     2.12
+    ]
+   },
+   "color": {
+    "stops": [
+     [
+      0,
+      "#050101"
+     ],
+     [
+      0.3,
+      "#3a0e07"
+     ],
+     [
+      0.62,
+      "#a8482a"
+     ],
+     [
+      1,
+      "#f6c9a2"
+     ]
+    ],
+    "mix": 0.72,
+    "gamma": 1.25
+   },
+   "sombra": {
+    "x": 0.52,
+    "y": 0.5,
+    "r": 0.62,
+    "k": 1.0
    },
    "relleno": {
-    "pluma": 2.5,
+    "secuencia": [
+     "L",
+     "S",
+     "C",
+     "G",
+     "P",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "S",
+     "C",
+     "G",
+     "P",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "S",
+     "C",
+     "G",
+     "P",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "S",
+     "C",
+     "G",
+     "P",
+     "Z"
+    ],
+    "pluma": 1.0,
+    "escala": 1.0,
+    "limbo": {
+     "k": 0.55,
+     "px": 16
+    }
+   },
+   "gfx": [
+    {
+     "type": "title",
+     "text": "¿Qué ves",
+     "x": 0.5,
+     "y": 0.87,
+     "start": 10,
+     "dur": 23,
+     "size": 0.05,
+     "weight": "Inter-Medium",
+     "tracking": -0.02,
+     "color": "#f3efe6",
+     "fade_in": 2,
+     "max_w": 0.84
+    }
+   ]
+  },
+  {
+   "scene": "rf_toma",
+   "dur": 20,
+   "src": "src/r_perfil.mp4",
+   "look": "none",
+   "in": 2.45,
+   "speed": 0.9,
+   "fondo": "#fbf9fb",
+   "sujeto": "#0a0a0c",
+   "mascara": {
+    "modo": "umbral",
+    "thr": 120,
+    "inv": true,
+    "mayor": 1,
+    "zona": [
+     0.43,
+     0,
+     1,
+     1
+    ],
+    "cierra": 6
+   },
+   "encuadre": {
+    "foco": [
+     0.66,
+     0.5
+    ],
+    "en": [
+     0.6,
+     0.5
+    ],
+    "zoom": [
+     0.98,
+     1.0
+    ]
+   },
+   "relleno": {
+    "secuencia": [
+     "G",
+     "P",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "S",
+     "C",
+     "G",
+     "P",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "S",
+     "C",
+     "G",
+     "P"
+    ],
+    "pluma": 1.6,
     "escala": 1.12,
-    "modo": "reemplazar",
-    "cuadros": 1,
-    "fase": 7,
     "borde": {
-     "color": "#fcfafd",
-     "k": 0.45,
+     "color": "#fbf9fb",
+     "k": 0.4,
      "px": 8
     }
    },
-   "look": "none",
+   "gfx": [
+    {
+     "type": "title",
+     "text": "cuando cierras",
+     "x": 0.2,
+     "y": 0.5,
+     "start": 0,
+     "dur": 20,
+     "size": 0.05,
+     "weight": "Inter-Medium",
+     "tracking": -0.02,
+     "color": "#17161a",
+     "fade_in": 2,
+     "max_w": 0.84
+    }
+   ],
    "finish": {
     "vignette": 0,
-    "grain": 0.015,
+    "grain": 0.018,
     "bloom": 0,
     "soft": 0.3,
     "ca": 0,
@@ -122,137 +276,91 @@
    }
   },
   {
-   "scene": "rf_escena",
-   "dur": 18,
-   "src": "src/clip_06_office.mp4",
-   "in": 1.0,
-   "plate_cam": {
-    "s": [
-     2.4,
-     2.4
-    ],
-    "x": [
-     -0.8,
-     -0.8
-    ],
-    "y": [
-     0.32,
-     0.32
-    ]
-   },
-   "mascara": {
-    "modo": "persona",
-    "mayor": 1
-   },
-   "relleno": {
-    "pluma": 1.0,
-    "escala": 1.12,
-    "modo": "reemplazar",
-    "cuadros": 1,
-    "fase": 0
-   },
-   "look": "none",
-   "look_base": {
-    "stops": [
-     [
-      0,
-      "#120407"
-     ],
-     [
-      0.45,
-      "#5e2f3c"
-     ],
-     [
-      0.8,
-      "#b98a8a"
-     ],
-     [
-      1,
-      "#f1d6cc"
-     ]
-    ],
-    "mix": 1,
-    "gamma": 1.0
-   },
-   "fx": {
-    "dof": {
-     "strength": 0.6,
-     "axis": "x",
-     "focus": 0.62,
-     "width": 0.35
-    }
-   },
-   "finish": {
-    "vignette": 0.5,
-    "grain": 0.02,
-    "bloom": 0.15,
-    "soft": 0.7,
-    "ca": 0,
-    "cap": 0.92
-   }
-  },
-  {
-   "scene": "rf_escena",
+   "scene": "rf_toma",
    "dur": 24,
+   "src": "src/r_manos.mp4",
+   "look": "none",
+   "in": 1.6,
    "fondo": {
     "tipo": "estrellas",
     "cx": 0.5,
-    "cy": 0.47
+    "cy": 0.42,
+    "brillo": 30
    },
-   "sujeto": {
-    "proc": "mano",
-    "copias": [
-     {
-      "x": 0.07,
-      "y": 0.82,
-      "s": 0.21,
-      "rz": -25,
-      "brazo": 3.5
-     },
-     {
-      "x": 0.84,
-      "y": 0.2,
-      "s": 0.15,
-      "rz": 195,
-      "flip": true,
-      "brazo": 3.5
-     }
+   "sujeto": "#050506",
+   "mascara": {
+    "modo": "umbral",
+    "thr": 95,
+    "inv": true,
+    "mayor": 2
+   },
+   "encuadre": {
+    "foco": [
+     0.55,
+     0.62
+    ],
+    "en": [
+     0.5,
+     0.62
+    ],
+    "zoom": [
+     1.0,
+     1.04
     ]
    },
    "relleno": {
+    "secuencia": [
+     "W",
+     "L",
+     "S",
+     "C",
+     "G",
+     "P",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "S",
+     "C",
+     "G",
+     "P",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "S",
+     "C",
+     "G",
+     "P"
+    ],
     "pluma": 1.0,
-    "escala": 1.12,
-    "modo": "reemplazar",
-    "cuadros": 1,
-    "fase": 0
+    "escala": 1.12
    },
-   "look": "none",
-   "finish": {
-    "vignette": 0.3,
-    "grain": 0.02,
-    "bloom": 0.2,
-    "soft": 0.5,
-    "ca": 0,
-    "cap": 0.95
-   }
+   "gfx": [
+    {
+     "type": "title",
+     "text": "los ojos?",
+     "x": 0.5,
+     "y": 0.13,
+     "start": 0,
+     "dur": 24,
+     "size": 0.05,
+     "weight": "Inter-Medium",
+     "tracking": -0.02,
+     "color": "#f3efe6",
+     "fade_in": 2,
+     "max_w": 0.84
+    }
+   ]
   },
   {
-   "scene": "rf_escena",
-   "dur": 27,
-   "fondo": {
-    "tipo": "halo",
-    "cx": 0.49,
-    "cy": 0.5,
-    "r": 0.36
-   },
-   "sujeto": {
-    "src": "src/clip_06_office.mp4",
-    "in": 7.0,
-    "x": 0.47,
-    "y": 0.8,
-    "s": 0.78,
-    "render": "negro"
-   },
+   "scene": "rf_toma",
+   "dur": 34,
+   "src": "src/r_cara.mp4",
+   "look": "none",
+   "in": 0.4,
    "mascara": {
     "modo": "multiclase",
     "clases": [
@@ -261,121 +369,823 @@
      3,
      4
     ],
+    "mayor": 1,
+    "afina": true
+   },
+   "encuadre": {
+    "foco": [
+     0.5,
+     0.45
+    ],
+    "en": [
+     0.5,
+     0.47
+    ],
+    "zoom": [
+     1.12,
+     1.18
+    ]
+   },
+   "color": {
+    "stops": [
+     [
+      0,
+      "#08040a"
+     ],
+     [
+      0.35,
+      "#3a2233"
+     ],
+     [
+      0.7,
+      "#9a7280"
+     ],
+     [
+      1,
+      "#e9d3cb"
+     ]
+    ],
+    "mix": 0.8,
+    "gamma": 1.0
+   },
+   "relleno": {
+    "secuencia": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "pluma": 1.0,
+    "escala": 1.12
+   },
+   "gfx": [
+    {
+     "type": "title",
+     "text": "Negro,",
+     "x": 0.2,
+     "y": 0.5,
+     "start": 4,
+     "dur": 30,
+     "size": 0.05,
+     "weight": "Inter-Medium",
+     "tracking": -0.02,
+     "color": "#f3efe6",
+     "fade_in": 2,
+     "max_w": 0.84
+    },
+    {
+     "type": "title",
+     "text": "no es.",
+     "x": 0.82,
+     "y": 0.5,
+     "start": 14,
+     "dur": 20,
+     "size": 0.05,
+     "weight": "Inter-Medium",
+     "tracking": -0.02,
+     "color": "#f3efe6",
+     "fade_in": 2,
+     "max_w": 0.84
+    }
+   ]
+  },
+  {
+   "scene": "rf_toma",
+   "dur": 26,
+   "src": "src/r_cara.mp4",
+   "look": "none",
+   "in": 1.9,
+   "mascara": {
+    "modo": "multiclase",
+    "clases": [
+     3
+    ],
+    "mayor": 1,
+    "afina": true,
+    "cierra": 9
+   },
+   "encuadre": {
+    "foco": [
+     0.5,
+     0.45
+    ],
+    "en": [
+     0.5,
+     0.47
+    ],
+    "zoom": [
+     1.18,
+     1.22
+    ]
+   },
+   "color": {
+    "stops": [
+     [
+      0,
+      "#08040a"
+     ],
+     [
+      0.35,
+      "#3a2233"
+     ],
+     [
+      0.7,
+      "#9a7280"
+     ],
+     [
+      1,
+      "#e9d3cb"
+     ]
+    ],
+    "mix": 0.8,
+    "gamma": 1.0
+   },
+   "relleno": {
+    "secuencia": [
+     "S",
+     "C",
+     "G",
+     "P",
+     "-",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "-",
+     "-",
+     "S",
+     "C",
+     "G",
+     "P",
+     "-",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L",
+     "S",
+     "C",
+     "G",
+     "P"
+    ],
+    "pluma": 1.0,
+    "escala": 1.12
+   },
+   "gfx": []
+  },
+  {
+   "scene": "rf_toma",
+   "dur": 42,
+   "src": "src/r_sol.mp4",
+   "look": "none",
+   "in": 0.3,
+   "mascara": {
+    "modo": "umbral",
+    "thr": 70,
+    "inv": true,
+    "mayor": 1,
+    "zona": [
+     0.35,
+     0,
+     1,
+     1
+    ],
+    "cierra": 4
+   },
+   "color": {
+    "stops": [
+     [
+      0,
+      "#03050b"
+     ],
+     [
+      0.35,
+      "#14283f"
+     ],
+     [
+      0.7,
+      "#4f7f9c"
+     ],
+     [
+      1,
+      "#cfe6ea"
+     ]
+    ],
+    "mix": 0.9,
+    "gamma": 1.1
+   },
+   "encuadre": {
+    "foco": [
+     0.5,
+     0.5
+    ],
+    "en": [
+     0.5,
+     0.5
+    ],
+    "foco_fin": [
+     0.5,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "relleno": {
+    "secuencia": [
+     "R",
+     "W",
+     "L",
+     "S",
+     "C",
+     "G",
+     "P",
+     "Z",
+     "K",
+     "-",
+     "R",
+     "W",
+     "L",
+     "S",
+     "-",
+     "C",
+     "G",
+     "P",
+     "-",
+     "-",
+     "-",
+     "Z",
+     "K",
+     "R",
+     "-",
+     "-",
+     "-",
+     "W",
+     "L",
+     "S",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "pluma": 1.0,
+    "escala": 1.12
+   },
+   "gfx": [
+    {
+     "type": "title",
+     "text": "Se llaman",
+     "x": 0.24,
+     "y": 0.87,
+     "start": 2,
+     "dur": 10,
+     "size": 0.05,
+     "weight": "Inter-Medium",
+     "tracking": -0.02,
+     "color": "#ffffff",
+     "fade_in": 2,
+     "max_w": 0.84
+    },
+    {
+     "type": "title",
+     "text": "fosfenos.",
+     "x": 0.24,
+     "y": 0.85,
+     "start": 12,
+     "dur": 30,
+     "size": 0.1,
+     "weight": "Inter-SemiBold",
+     "tracking": -0.02,
+     "color": "#ffffff",
+     "fade_in": 2,
+     "max_w": 0.84
+    }
+   ]
+  },
+  {
+   "scene": "rf_toma",
+   "dur": 48,
+   "src": "src/r_cuarto.mp4",
+   "look": "none",
+   "in": 1.0,
+   "mascara": {
+    "modo": "multiclase",
+    "clases": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "mayor": 1,
+    "aclara": 0.55
+   },
+   "color": {
+    "stops": [
+     [
+      0,
+      "#08040a"
+     ],
+     [
+      0.35,
+      "#3a2233"
+     ],
+     [
+      0.7,
+      "#9a7280"
+     ],
+     [
+      1,
+      "#e9d3cb"
+     ]
+    ],
+    "mix": 0.8,
+    "gamma": 1.0
+   },
+   "encuadre": {
+    "foco": [
+     0.5,
+     0.5
+    ],
+    "en": [
+     0.5,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.06
+    ]
+   },
+   "relleno": {
+    "secuencia": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "C",
+     "G",
+     "P",
+     "Z",
+     "-",
+     "-",
+     "K",
+     "R",
+     "W",
+     "L",
+     "S",
+     "-",
+     "C",
+     "G",
+     "P",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L"
+    ],
+    "pluma": 1.0,
+    "escala": 1.12
+   },
+   "gfx": [
+    {
+     "type": "title",
+     "text": "La luz no viene",
+     "x": 0.115,
+     "y": 0.47,
+     "start": 0,
+     "dur": 23,
+     "size": 0.05,
+     "weight": "Inter-Medium",
+     "tracking": -0.02,
+     "color": "#f3efe6",
+     "fade_in": 2,
+     "max_w": 0.84
+    },
+    {
+     "type": "title",
+     "text": "de afuera.",
+     "x": 0.115,
+     "y": 0.53,
+     "start": 6,
+     "dur": 17,
+     "size": 0.05,
+     "weight": "Inter-Medium",
+     "tracking": -0.02,
+     "color": "#f3efe6",
+     "fade_in": 2,
+     "max_w": 0.84
+    },
+    {
+     "type": "title",
+     "text": "La enciendes tú.",
+     "x": 0.115,
+     "y": 0.5,
+     "start": 24,
+     "dur": 24,
+     "size": 0.05,
+     "weight": "Inter-Medium",
+     "tracking": -0.02,
+     "color": "#f3efe6",
+     "fade_in": 2,
+     "max_w": 0.84
+    }
+   ]
+  },
+  {
+   "scene": "rf_toma",
+   "dur": 6,
+   "src": "src/r_corre.mp4",
+   "look": "none",
+   "in": 0.8,
+   "mascara": {
+    "modo": "umbral",
+    "thr": 90,
+    "inv": true,
     "mayor": 1
    },
+   "encuadre": {
+    "foco": [
+     0.42,
+     0.5
+    ],
+    "en": [
+     0.5,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "color": {
+    "stops": [
+     [
+      0,
+      "#03050b"
+     ],
+     [
+      0.35,
+      "#14283f"
+     ],
+     [
+      0.7,
+      "#4f7f9c"
+     ],
+     [
+      1,
+      "#cfe6ea"
+     ]
+    ],
+    "mix": 0.9,
+    "gamma": 1.1
+   },
    "relleno": {
-    "pluma": 1.0,
-    "escala": 1.12,
-    "modo": "reemplazar",
-    "cuadros": 1,
     "secuencia": [
+     "R",
+     "W",
+     "L",
      "S",
+     "C",
+     "G"
+    ],
+    "pluma": 1.0,
+    "escala": 1.12
+   },
+   "gfx": []
+  },
+  {
+   "scene": "rf_toma",
+   "dur": 6,
+   "src": "src/r_manos.mp4",
+   "look": "none",
+   "in": 5.2,
+   "mascara": {
+    "modo": "umbral",
+    "thr": 95,
+    "inv": true,
+    "mayor": 2
+   },
+   "encuadre": {
+    "foco": [
+     0.5,
+     0.55
+    ],
+    "en": [
+     0.5,
+     0.55
+    ],
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "fondo": "#050506",
+   "relleno": {
+    "secuencia": [
+     "L",
+     "S",
+     "C",
+     "G",
+     "P",
+     "Z"
+    ],
+    "pluma": 1.0,
+    "escala": 1.12
+   },
+   "gfx": []
+  },
+  {
+   "scene": "rf_toma",
+   "dur": 6,
+   "src": "src/r_perfil.mp4",
+   "look": "none",
+   "in": 2.4,
+   "mascara": {
+    "modo": "umbral",
+    "thr": 120,
+    "inv": true,
+    "mayor": 1,
+    "zona": [
+     0.43,
+     0,
+     1,
+     1
+    ],
+    "cierra": 6
+   },
+   "encuadre": {
+    "foco": [
+     0.72,
+     0.5
+    ],
+    "en": [
+     0.5,
+     0.55
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "fondo": "#fbf9fb",
+   "relleno": {
+    "secuencia": [
      "C",
      "G",
      "P",
      "Z",
      "K",
-     "R",
-     "W",
-     "L",
-     "-",
-     "S",
-     "C",
-     "G",
-     "P",
-     "-",
-     "C",
-     "G",
-     "P",
-     "-",
-     "-",
-     "-",
-     "C",
-     "G",
-     "P",
-     "-",
-     "-",
-     "-"
-    ]
+     "R"
+    ],
+    "pluma": 1.0,
+    "escala": 1.12
    },
-   "look": "none",
+   "gfx": [],
    "finish": {
-    "vignette": 0.4,
-    "grain": 0.02,
-    "bloom": 0.2,
-    "soft": 0.5,
+    "vignette": 0,
+    "grain": 0.018,
+    "bloom": 0,
+    "soft": 0.3,
     "ca": 0,
-    "cap": 0.95
+    "cap": 1
    }
   },
   {
-   "scene": "rf_escena",
+   "scene": "rf_toma",
+   "dur": 6,
+   "src": "src/r_manos.mp4",
+   "look": "none",
+   "in": 9.0,
+   "mascara": {
+    "modo": "umbral",
+    "thr": 95,
+    "inv": true,
+    "mayor": 2
+   },
+   "encuadre": {
+    "foco": [
+     0.5,
+     0.6
+    ],
+    "en": [
+     0.5,
+     0.6
+    ],
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "fondo": "#050506",
+   "relleno": {
+    "secuencia": [
+     "P",
+     "Z",
+     "K",
+     "R",
+     "W",
+     "L"
+    ],
+    "pluma": 1.0,
+    "escala": 1.12
+   },
+   "gfx": []
+  },
+  {
+   "scene": "rf_toma",
    "dur": 1,
-   "fondo": {
-    "tipo": "campo",
-    "horizonte": 0.68,
-    "invierte": true,
-    "destello": {
-     "cx": 0.52,
-     "cy": 0.66,
-     "r": 0.1,
-     "k": 1.0
-    }
+   "src": "src/r_campo.mp4",
+   "look": "none",
+   "in": 2.95,
+   "invierte": true,
+   "destello": {
+    "cx": 0.5,
+    "cy": 0.45,
+    "r": 0.1,
+    "k": 1.0
    },
-   "sujeto": {
-    "proc": "caminante",
-    "x": 0.53,
-    "y": 0.985,
-    "s": 0.37
-   },
-   "relleno": {
-    "pluma": 1.0,
-    "escala": 1.12,
-    "modo": "reemplazar",
-    "cuadros": 1,
-    "secuencia": [
-     "-"
+   "encuadre": {
+    "foco": [
+     0.52,
+     0.5
+    ],
+    "en": [
+     0.5,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.0
     ]
    },
-   "look": "none",
-   "clean": true
+   "mascara": {
+    "modo": "multiclase",
+    "clases": [
+     4
+    ],
+    "mayor": 1,
+    "cierra": 7
+   },
+   "color": {
+    "stops": [
+     [
+      0,
+      "#06080d"
+     ],
+     [
+      0.3,
+      "#12222e"
+     ],
+     [
+      0.62,
+      "#256478"
+     ],
+     [
+      1,
+      "#4f9aa8"
+     ]
+    ],
+    "mix": 0.93,
+    "gamma": 1.0
+   },
+   "relleno": {
+    "secuencia": [
+     "-"
+    ],
+    "pluma": 1.0,
+    "escala": 1.12
+   },
+   "gfx": []
   },
   {
-   "scene": "rf_escena",
-   "dur": 84,
-   "fondo": {
-    "tipo": "campo",
-    "horizonte": 0.68
+   "scene": "rf_toma",
+   "dur": 117,
+   "src": "src/r_campo.mp4",
+   "look": "none",
+   "in": 3.0,
+   "speed": 1.2,
+   "encuadre": {
+    "foco": [
+     0.52,
+     0.5
+    ],
+    "en": [
+     0.5,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ]
    },
-   "sujeto": {
-    "proc": "caminante",
-    "x": 0.53,
-    "x_fin": 0.545,
-    "y": 0.985,
-    "y_fin": 0.95,
-    "s": 0.37,
-    "s_fin": 0.32,
-    "periodo": 26
+   "mascara": {
+    "modo": "multiclase",
+    "clases": [
+     4
+    ],
+    "mayor": 1,
+    "cierra": 7
+   },
+   "color": {
+    "stops": [
+     [
+      0,
+      "#06080d"
+     ],
+     [
+      0.3,
+      "#12222e"
+     ],
+     [
+      0.62,
+      "#256478"
+     ],
+     [
+      1,
+      "#4f9aa8"
+     ]
+    ],
+    "mix": 0.93,
+    "gamma": 1.0
    },
    "relleno": {
-    "pluma": 1.0,
-    "escala": 1.12,
-    "modo": "reemplazar",
-    "cuadros": 1,
     "secuencia": [
+     "Z",
+     "K",
+     "R",
+     "W",
+     "-",
+     "-",
+     "L",
+     "S",
      "C",
      "G",
      "P",
-     "K",
      "-",
      "-",
      "Z",
      "K",
      "R",
      "W",
+     "-",
+     "-",
+     "-",
+     "-",
      "L",
-     "-",
-     "-",
      "S",
      "C",
      "G",
@@ -388,11 +1198,14 @@
      "K",
      "R",
      "W",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
      "L",
-     "-",
-     "-",
-     "-",
-     "-",
      "S",
      "C",
      "G",
@@ -404,22 +1217,24 @@
      "-",
      "-",
      "-",
+     "-",
      "Z",
      "K",
      "R",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
      "W",
      "L",
-     "-",
-     "-",
-     "-",
-     "-",
-     "-",
-     "-",
-     "-",
-     "-",
-     "C",
-     "G",
-     "P",
+     "S",
      "-",
      "-",
      "-",
@@ -431,9 +1246,19 @@
      "-",
      "-",
      "-",
-     "R",
-     "W",
-     "L",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
      "-",
      "-",
      "-",
@@ -447,17 +1272,54 @@
      "-",
      "-",
      "-"
-    ]
+    ],
+    "pluma": 1.0,
+    "escala": 1.12
    },
-   "look": "none",
-   "finish": {
-    "vignette": 0.35,
-    "grain": 0.03,
-    "bloom": 0.1,
-    "soft": 0.5,
-    "ca": 0,
-    "cap": 0.95
-   }
+   "gfx": [
+    {
+     "type": "title",
+     "text": "Abres los ojos y se van.",
+     "x": 0.5,
+     "y": 0.09,
+     "start": 14,
+     "dur": 42,
+     "size": 0.05,
+     "weight": "Inter-Medium",
+     "tracking": -0.02,
+     "color": "#f3efe6",
+     "fade_in": 2,
+     "max_w": 0.84
+    },
+    {
+     "type": "title",
+     "text": "Nadie más ha visto",
+     "x": 0.5,
+     "y": 0.09,
+     "start": 68,
+     "dur": 18,
+     "size": 0.05,
+     "weight": "Inter-Medium",
+     "tracking": -0.02,
+     "color": "#f3efe6",
+     "fade_in": 2,
+     "max_w": 0.84
+    },
+    {
+     "type": "title",
+     "text": "los tuyos.",
+     "x": 0.5,
+     "y": 0.09,
+     "start": 86,
+     "dur": 31,
+     "size": 0.05,
+     "weight": "Inter-Medium",
+     "tracking": -0.02,
+     "color": "#f3efe6",
+     "fade_in": 2,
+     "max_w": 0.84
+    }
+   ]
   }
  ]
 }

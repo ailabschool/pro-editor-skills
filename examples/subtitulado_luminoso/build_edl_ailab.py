@@ -8,7 +8,7 @@ Con tu voz: cambia palabras_ailab.json por la salida de faster-whisper (word_tim
 de "cursiva" / "rojas" y los cuadros de los elementos.
 """
 import json, os, sys
-from estudio import general, medio
+from estudio import general, persona
 FPS = 30
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
@@ -26,7 +26,7 @@ def edl(v169=False):
     sub_y = 0.80 if v169 else 0.654
     # frases por índice de palabra (corte en la puntuación); sin "frases" el plugin corta solo cada 4 palabras
     frases = [{"desde": 0, "hasta": 4, "y": sub_y}, {"desde": 5, "hasta": 8, "y": sub_y}, {"desde": 9, "hasta": 12, "y": sub_y},
-              {"desde": 13, "hasta": 16, "y": sub_y + (0.0 if v169 else 0.009)}, {"desde": 17, "hasta": 19, "y": sub_y + (0.0 if v169 else 0.009), "fin": 210}]
+              {"desde": 13, "hasta": 16, "y": sub_y + (0.0 if v169 else 0.054)}, {"desde": 17, "hasta": 19, "y": sub_y + (0.0 if v169 else 0.054), "fin": 210}]
     if v169:   # en 16:9 los gráficos van a la izquierda/arriba y el texto un poco mayor (tamaños = fracción del alto)
         pie = {"x": 0.27, "y": 0.36, "r": 0.15}
         guia1 = [[0.3497, 0.36], [0.43, 0.36], [0.43, 0.17]]; t1 = (0.43, 0.145)
@@ -42,7 +42,7 @@ def edl(v169=False):
         clave = {"x": 0.5, "y": 0.30, "alto": 0.13}
         est = {}
         pxl, pxg = 0.0257, 0.0289
-        rot = {"x": 0.1028, "y0": 0.4625, "y1": 0.588, "tx": 0.1565}
+        rot = {"x": 0.1028, "y0": 0.558, "y1": 0.662, "y_nombre": 0.607, "y_cargo": 0.638, "tx": 0.1565}
     el = [
         # gancho: el único "título" del video es la palabra clave naranja
         dict({"tipo": "clave", "palabras": [[3, "La"], [9, "IA"]], "f0": 3, "f1": 44, "salida": 5}, **clave),
@@ -58,7 +58,7 @@ def edl(v169=False):
             "zoom": [{"f0": 0, "f1": 105, "s": [1.08, 1.0]}]}          # un solo alejamiento, sin zooms repetidos
     shots = [general(105, [1.10, 1.0], v169, post=[{"type": "sl_destello", "start": 0, "curva": [0.45, 0.18, 0.06]},
                                                    {"type": "sl_destello", "start": 103, "curva": [0.045, 0.37]}]),
-             medio(105, [1.0, 1.05], v169, post=[{"type": "sl_destello", "start": 0, "curva": [0.95, 0.90, 0.25, 0.08]}])]
+             persona(105, "medio", .1, v169, empuje=.06, speed=.8, post=[{"type": "sl_destello", "start": 0, "curva": [0.95, 0.90, 0.25, 0.08]}])]
     return {"w": W, "h": H, "fps": FPS, "finish": {"vignette": 0, "grain": 0.02, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0},
             "shots": shots, "gfx": [capa]}
 

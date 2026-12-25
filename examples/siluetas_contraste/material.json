@@ -1,16 +1,83 @@
 {
- "aviso": "«The Grand Design» (Prelinger) no trae marca explícita de dominio público en su ficha: úsalo para probar; antes de publicar cámbialo por un clip tuyo o con licencia clara.",
+ "aviso": "Tomas de Mixkit (Stock Video Free License): se pueden usar dentro de un video, también comercial, pero no redistribuir sueltas; por eso no vienen en el repo y este comando las baja y las corta igual. Detalle por clip en CREDITS.md.",
  "archivos": [
   {
-   "a": "src/conferencista.mp4",
-   "item": "200768_The_Grand_Design_R2",
-   "ini": "04:04",
-   "dur": 18
+   "a": "src/ella_patada.mp4",
+   "url": "https://assets.mixkit.co/videos/49610/49610-1080.mp4",
+   "ini": 4.6,
+   "dur": 3.0
   },
   {
-   "a": "src/conferencista_matte.mp4",
-   "mate_de": "src/conferencista.mp4",
-   "args": false
+   "a": "src/el_patada.mp4",
+   "url": "https://assets.mixkit.co/videos/49630/49630-1080.mp4",
+   "ini": 0.2,
+   "dur": 3.6
+  },
+  {
+   "a": "src/manos.mp4",
+   "url": "https://assets.mixkit.co/videos/49614/49614-1080.mp4",
+   "ini": 0.0,
+   "dur": 4.4
+  },
+  {
+   "a": "src/ella_saluda.mp4",
+   "url": "https://assets.mixkit.co/videos/49613/49613-1080.mp4",
+   "ini": 0.2,
+   "dur": 4.8
+  },
+  {
+   "a": "src/el_saluda.mp4",
+   "url": "https://assets.mixkit.co/videos/49705/49705-1080.mp4",
+   "ini": 0.1,
+   "dur": 4.4
+  },
+  {
+   "a": "src/distancia.mp4",
+   "url": "https://assets.mixkit.co/videos/49622/49622-1080.mp4",
+   "ini": 2.4,
+   "dur": 2.0
+  },
+  {
+   "a": "src/puno.mp4",
+   "url": "https://assets.mixkit.co/videos/49638/49638-1080.mp4",
+   "ini": 0.0,
+   "dur": 2.6
+  },
+  {
+   "a": "src/onda.mp4",
+   "url": "https://assets.mixkit.co/videos/110/110-1080.mp4",
+   "ini": 13.2,
+   "dur": 2.4
+  },
+  {
+   "a": "src/nubes.mp4",
+   "url": "https://assets.mixkit.co/videos/3139/3139-1080.mp4",
+   "ini": 0.0,
+   "dur": 6.0
+  },
+  {
+   "a": "src/cielo.mp4",
+   "url": "https://assets.mixkit.co/videos/118/118-1080.mp4",
+   "ini": 0.4,
+   "dur": 7.0
+  },
+  {
+   "a": "src/el_guardia.mp4",
+   "url": "https://assets.mixkit.co/videos/49630/49630-1080.mp4",
+   "ini": 4.2,
+   "dur": 2.6
+  },
+  {
+   "a": "src/ella_guardia.mp4",
+   "url": "https://assets.mixkit.co/videos/49704/49704-1080.mp4",
+   "ini": 8.2,
+   "dur": 2.6
+  },
+  {
+   "a": "src/luna.mp4",
+   "url": "https://assets.mixkit.co/videos/4433/4433-1080.mp4",
+   "ini": 11.0,
+   "dur": 3.2
   }
  ]
 }
