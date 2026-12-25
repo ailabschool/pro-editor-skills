@@ -1,78 +1,96 @@
-"""Reconstrucción de las 6 escenas del reel DdRkI5hMu64 (relleno fractal en máscara) -> edl.json.
-Duraciones y patrón prendido/apagado medidos cuadro a cuadro (references/DdRkI5hMu64/analisis.md).
-Uso: python3 build_edl.py && python3 ../../kit/proedit.py edl.json salida.mp4
-     python3 build_edl.py --formato 16:9   -> edl_169.json (1920x1080)
-     python3 build_edl.py --formato 9:16   -> edl_916.json (1080x1920; sujetos recolocados, ver V más abajo)"""
+"""«¿Qué ves cuando cierras los ojos?»: relleno fractal sobre gente filmada. Escribe edl_169.json, edl_916.json y edl.json (3:2).
+  python3 ../../kit/material.py .            # baja y corta los clips (una vez)
+  python3 build_edl.py                       # los tres formatos   ·   --formato 16:9 | 9:16 | 3:2 para uno
+Cada plano se compone aparte para cada formato: `h(…, v=…)`. El ritmo de prendido y apagado es el medido en la referencia."""
 import json, os, argparse
-_ap = argparse.ArgumentParser(); _ap.add_argument("--formato", choices=["3:2", "16:9", "9:16"], default="3:2")
-FMT = _ap.parse_args().formato
-V = FMT == "9:16"
 D = os.path.dirname(os.path.abspath(__file__))
-S = "src/"   # clip de dominio público (ver CREDITS.md)
-CICLO = ["S", "C", "G", "P", "Z", "K", "R", "W", "L"]
+FPS = 24
+CICLO = ["R", "W", "L", "S", "C", "G", "P", "Z", "K"]          # mandala, marfil, cobre, abismo, cian, oro, lavanda, espiral, rosa
 
-def seq(txt):
-    """'C G P K - - Z' -> lista de estilos por cuadro ('-' = apagado)."""
-    return txt.split()
+def patron(txt, fase=0):
+    """'1111 00 111 0' -> estilo por cuadro: 1 = la siguiente textura del ciclo, 0 = apagado."""
+    o, n = [], fase
+    for c in txt.replace(" ", ""):
+        o.append(CICLO[n % 9] if c == "1" else "-"); n += c == "1"
+    return o
 
-HALO = seq("S C G P Z K R W L - S C G P - C G P - - - C G P - - -")                    # cuadros 80-106
-CAMPO = seq("C G P K - - Z K R W L - - S C G P - - - - Z K R W L - - - - S C G P - - - - - - - "
-            "Z K R W L - - - - - - - - C G P - - - - - - - - - - - R W L " + "- " * 13)  # cuadros 108-191
-assert len(HALO) == 27 and len(CAMPO) == 84, (len(HALO), len(CAMPO))
+def hace(FMT):
+    V = FMT == "9:16"
+    v = lambda a, b: b if V else a
+    W, H = {"3:2": (1620, 1080), "16:9": (1920, 1080), "9:16": (1080, 1920)}[FMT]
+    px = v(.05, .033)
+    planos = []
+    def rel(txt, fase=0, **k):
+        return dict({"secuencia": patron(txt, fase), "pluma": 1.0, "escala": 1.12}, **k)
+    def txt(t, x, y, ini=0, dur=None, color="#f3efe6", **k):
+        return dict({"type": "title", "text": t, "x": x, "y": y, "start": ini, "dur": dur or 999, "size": px, "weight": "Inter-Medium",
+                     "tracking": -.02, "color": color, "fade_in": 2, "max_w": .84}, **k)
+    def pon(dur, src, relleno=None, gfx=(), fin=None, **k):
+        s = {"scene": "rf_toma", "dur": dur, "src": f"src/{src}.mp4", "look": "none", **k}
+        if relleno: s["relleno"] = relleno
+        s["gfx"] = [dict(g, dur=min(g["dur"], dur - g["start"])) for g in gfx]
+        if fin: s["finish"] = fin
+        planos.append(s)
+    CLARO = {"vignette": 0, "grain": .018, "bloom": 0, "soft": .3, "ca": 0, "cap": 1}
+    ROJO = {"stops": [[0, "#050101"], [.3, "#3a0e07"], [.62, "#a8482a"], [1, "#f6c9a2"]], "mix": .72, "gamma": 1.25}
+    NOCHE = {"stops": [[0, "#03050b"], [.35, "#14283f"], [.7, "#4f7f9c"], [1, "#cfe6ea"]], "mix": .9, "gamma": 1.1}
+    AZUL = {"stops": [[0, "#06080d"], [.3, "#12222e"], [.62, "#256478"], [1, "#4f9aa8"]], "mix": .93, "gamma": 1.0}
+    MALVA = {"stops": [[0, "#08040a"], [.35, "#3a2233"], [.7, "#9a7280"], [1, "#e9d3cb"]], "mix": .8, "gamma": 1.0}
+    # --- 1. el párpado (3 cuadros) y el ojo que se abre ya encendido
+    ojo_en = dict(foco=[.58, .40], en=v([.46, .5], [.5, .46]))
+    pon(3, "r_parpado", **{"in": .5}, encuadre={"foco": [.375, .305], "en": v([.46, .5], [.5, .46]), "zoom": v([4.4, 4.4], [2.7, 2.7])}, color=ROJO,
+        sombra={"x": v(.36, .4), "y": .5, "r": .75, "k": 1.0}, mascara={"modo": "circulo", "cx": .5, "cy": .5, "r": .01})
+    pon(33, "r_ojo", rel("1" * 33, 2, limbo={"k": .55, "px": 16}, escala=1.0), **{"in": 1.0, "speed": .8},
+        mascara={"modo": "ojo", "cx": .58, "cy": .40, "r": .13, "pupila": .36}, encuadre=dict(ojo_en, zoom=v([2.0, 2.12], [1.28, 1.36])), color=ROJO,
+        sombra={"x": v(.52, .46), "y": .5, "r": v(.62, .7), "k": 1.0}, gfx=[txt("¿Qué ves", .5, v(.87, .7), 10)])
+    # --- 2. perfil sobre blanco
+    pon(20, "r_perfil", rel("1" * 20, 5, pluma=1.6, borde={"color": "#fbf9fb", "k": .4, "px": 8}), **{"in": 2.45, "speed": .9}, fondo="#fbf9fb", sujeto="#0a0a0c",
+        mascara={"modo": "umbral", "thr": 120, "inv": True, "mayor": 1, "zona": [.43, 0, 1, 1], "cierra": 6},
+        encuadre={"foco": [.66, .5], "en": v([.6, .5], [.5, .6]), "zoom": v([.98, 1.0], [.5, .515])}, fin=CLARO,
+        gfx=[txt("cuando cierras", v(.2, .5), v(.5, .24), 0, color="#17161a")])
+    # --- 3. manos sobre negro
+    pon(24, "r_manos", rel("1" * 24, 1), **{"in": 1.6}, fondo={"tipo": "estrellas", "cx": .5, "cy": .42, "brillo": 30}, sujeto="#050506",
+        mascara={"modo": "umbral", "thr": 95, "inv": True, "mayor": 2}, encuadre={"foco": [.55, .62], "en": v([.5, .62], [.5, .6]), "zoom": v([1.0, 1.04], [.53, .55])},
+        gfx=[txt("los ojos?", .5, v(.13, .2), 0)])
+    # --- 4. la cara, sin efecto: respiro
+    pon(34, "r_cara", **{"in": .4}, mascara={"modo": "multiclase", "clases": [1, 2, 3, 4], "mayor": 1, "afina": True},
+        relleno=rel("0" * 34), encuadre={"foco": [.5, .45], "en": v([.5, .47], [.5, .45]), "zoom": v([1.12, 1.18], [1.0, 1.05])}, color=MALVA,
+        gfx=[txt("Negro,", v(.2, .5), v(.5, .69), 4), txt("no es.", v(.82, .5), v(.5, .735), 14)])
+    pon(26, "r_cara", rel("1111 0 11111 00 1111 0 111111111", 3), **{"in": 1.9}, mascara={"modo": "multiclase", "clases": [3], "mayor": 1, "afina": True, "cierra": 9},
+        encuadre={"foco": [.5, .45], "en": v([.5, .47], [.5, .45]), "zoom": v([1.18, 1.22], [1.05, 1.08])}, color=MALVA)
+    # --- 5. contraluz con el sol hecho luna: tiene nombre
+    HALO = "111111111 0 1111 0 111 000 111 000 111 00000000"
+    pon(42, "r_sol", rel(HALO, 0), **{"in": .3}, mascara={"modo": "umbral", "thr": 70, "inv": True, "mayor": 1, "zona": [.35, 0, 1, 1], "cierra": 4}, color=NOCHE,
+        encuadre={"foco": [.5, .5], "en": [.5, .5], "foco_fin": v([.5, .5], [.56, .5]), "zoom": v([1.0, 1.05], [1.0, 1.04])},
+        gfx=[txt("Se llaman", v(.24, .5), v(.87, .19), 2, 10, color="#ffffff"), txt("fosfenos.", v(.24, .5), v(.85, .19), 12, color="#ffffff", size=px * 2, weight="Inter-SemiBold")])
+    # --- 6. el cuarto: no entra luz
+    pon(48, "r_cuarto", rel("0" * 22 + "1111 00 11111 0 11111111", 4), **{"in": 1.0}, mascara={"modo": "multiclase", "clases": [1, 2, 3, 4, 5], "mayor": 1, "aclara": .55}, color=MALVA,
+        encuadre={"foco": [.5, .5], "en": [.5, .5], "zoom": v([1.0, 1.06], [1.0, 1.05])},
+        gfx=[txt("La luz no viene", v(.115, .74), v(.47, .17), 0, 23, color=v("#f3efe6", "#1a1118")), txt("de afuera.", v(.115, .74), v(.53, .205), 6, 17, color=v("#f3efe6", "#1a1118")),
+             txt("La enciendes tú.", v(.115, .74), v(.5, .185), 24, color=v("#f3efe6", "#1a1118"))])
+    # --- 7. ráfaga
+    for k, (src, ini, m, enc, fo) in enumerate([
+        ("r_corre", .8, {"modo": "umbral", "thr": 90, "inv": True, "mayor": 1}, {"foco": [.42, .5], "en": [.5, .5], "zoom": [1.0, 1.0]}, None),
+        ("r_manos", 5.2, {"modo": "umbral", "thr": 95, "inv": True, "mayor": 2}, {"foco": [.5, .55], "en": [.5, .55], "zoom": v([1, 1], [.62, .62])}, "#050506"),
+        ("r_perfil", 2.4, {"modo": "umbral", "thr": 120, "inv": True, "mayor": 1, "zona": [.43, 0, 1, 1], "cierra": 6}, {"foco": v([.72, .5], [.66, .5]), "en": [.5, .55], "zoom": v([1.0, 1.0], [.54, .54])}, "#fbf9fb"),
+        ("r_manos", 9.0, {"modo": "umbral", "thr": 95, "inv": True, "mayor": 2}, {"foco": [.5, .6], "en": [.5, .6], "zoom": v([1, 1], [.62, .62])}, "#050506")]):
+        x = {"fondo": fo} if fo else {"color": NOCHE}
+        pon(6, src, rel("111111", k * 2), **{"in": ini}, mascara=m, encuadre=enc, fin=CLARO if fo == "#fbf9fb" else None, **x)
+    # --- 8. destello de 1 cuadro y el campo: se van apagando
+    campo = dict(mascara={"modo": "multiclase", "clases": [4], "mayor": 1, "cierra": 7}, color=AZUL)
+    enc = {"foco": [.52, .5], "en": [.5, .5], "zoom": v([1.0, 1.0], [1.0, 1.0])}
+    pon(1, "r_campo", **{"in": 2.95}, invierte=True, destello={"cx": .5, "cy": .45, "r": .1, "k": 1.0}, relleno=rel("0"), encuadre=enc, **campo)
+    CAMPO = "1111 00 11111 00 1111 0000 11111 0000 1111 0000000 11111 00000000 111 00000000000 111 " + "0" * 37
+    pon(117, "r_campo", rel(CAMPO, 7), **{"in": 3.0, "speed": 1.2}, encuadre=enc, gfx=[
+        txt("Abres los ojos y se van.", .5, v(.09, .155), 14, 42), txt("Nadie más ha visto", .5, v(.09, .155), 68, 18), txt("los tuyos.", .5, v(.09, .155), 86)], **campo)
+    edl = {"w": W, "h": H, "fps": FPS, "finish": {"vignette": .35, "grain": .03, "bloom": .12, "soft": .4, "ca": 0, "cap": .97}, "shots": planos}
+    for s in planos:
+        s["dur"] = int(s["dur"])
+    n = {"3:2": "edl.json", "16:9": "edl_169.json", "9:16": "edl_916.json"}[FMT]
+    json.dump(edl, open(os.path.join(D, n), "w"), indent=1, ensure_ascii=False)
+    print(n, sum(s["dur"] for s in planos), "cuadros", round(sum(s["dur"] for s in planos) / FPS, 2), "s")
 
-REL = {"pluma": 1.0, "escala": 1.12, "modo": "reemplazar", "cuadros": 1}
-
-def rel(**k):
-    d = dict(REL); d.update(k); return d
-
-shots = [
-    # 1 OJO (0-18): ojo macro generado por código (no hay material PD útil); párpado cerrado 0-2, medio 3, abierto 4
-    {"scene": "rf_escena", "dur": 19, "fx": {"gain": .6, "dof": {"strength": 0.6, "axis": "x", "focus": 0.5 if V else 0.45, "width": 0.55}}, "fondo": {"tipo": "ojo", "cx": .45, "cy": .47 if V else .53, "r_iris": .105, "pupila": .34,
-                                                "aperturas": [0, 0, 0, .45, 1]},
-     "relleno": rel(fase=2, escala=1.0, pluma=1.0, limbo={"k": .5, "px": 14}),
-     "cam": {"s": [1.0, 1.025], "x": [0, -.004], "y": [0, 0]}, "look": "none",
-     "finish": {"contrast": 1.9, "saturation": 1.12, "pivot": 60, "vignette": .7, "grain": .025, "bloom": .1, "soft": .6, "ca": 0, "cap": .95}},
-    # 2 PERFIL (19-37): silueta de perfil sobre blanco, relleno siempre prendido
-    {"scene": "rf_escena", "dur": 19, "fondo": {"tipo": "blanco", "color": "#fcfafd"},
-     "sujeto": {"src": "src/silueta_perfil_met430048.png", "flip": True, **({"x": [.22, .225], "y": .68, "s": 1.5} if V else {"x": [.33, .335], "y": .7, "s": 1.18}), "render": "negro"},
-     "mascara": {"modo": "umbral", "thr": 110, "inv": True, "mayor": 1},
-     "relleno": rel(fase=7, pluma=2.5, borde={"color": "#fcfafd", "k": .45, "px": 8}), "look": "none",
-     "finish": {"vignette": 0, "grain": .015, "bloom": 0, "soft": .3, "ca": 0, "cap": 1}},
-    # 3 CUARTO (38-55): persona sentada en un cuarto en penumbra rosada; relleno siempre prendido
-    {"scene": "rf_escena", "dur": 18, "src": S + "clip_06_office.mp4", "in": 1.0,
-     "plate_cam": {"s": [1.5, 1.5], "x": [-1.06, -1.06], "y": [.1, .1]} if V else {"s": [2.4, 2.4], "x": [-.8, -.8], "y": [.32, .32]},
-     "mascara": {"modo": "persona", "mayor": 1},
-     "relleno": rel(fase=0), "look": "none",
-     "look_base": {"stops": [[0, "#120407"], [.45, "#5e2f3c"], [.8, "#b98a8a"], [1, "#f1d6cc"]], "mix": 1, "gamma": 1.0},
-     "fx": {"dof": {"strength": .6, "axis": "x", "focus": .62, "width": .35}},
-     "finish": {"vignette": .5, "grain": .02, "bloom": .15, "soft": .7, "ca": 0, "cap": .92}},
-    # 4 MANOS (56-79): siluetas de mano señalando dibujadas desde 21 puntos (pose tipo MediaPipe), una abajo-izq. y otra arriba-der.
-    {"scene": "rf_escena", "dur": 24, "fondo": {"tipo": "estrellas", "cx": .5, "cy": .47},
-     "sujeto": {"proc": "mano", "copias": [{"x": .12, "y": .7, "s": .3, "rz": -35, "brazo": 3.5},
-                                           {"x": .86, "y": .24, "s": .22, "rz": 205, "flip": True, "brazo": 3.5}] if V else
-                                          [{"x": .07, "y": .82, "s": .21, "rz": -25, "brazo": 3.5},
-                                           {"x": .84, "y": .2, "s": .15, "rz": 195, "flip": True, "brazo": 3.5}]},
-     "relleno": rel(fase=0), "look": "none",
-     "finish": {"vignette": .3, "grain": .02, "bloom": .2, "soft": .5, "ca": 0, "cap": .95}},
-    # 5 HALO (80-106): silueta negra a contraluz de un halo cian-lavanda; patrón prendido/apagado medido
-    {"scene": "rf_escena", "dur": 27, "fondo": {"tipo": "halo", "cx": .49, "cy": .5, "r": .44 if V else .36},
-     "sujeto": {"src": S + "clip_06_office.mp4", "in": 7.0, **({"x": .47, "y": .76, "s": 1.35} if V else {"x": .47, "y": .8, "s": .78}), "render": "negro"},
-     "mascara": {"modo": "multiclase", "clases": [1, 2, 3, 4], "mayor": 1},
-     "relleno": rel(secuencia=HALO), "look": "none",
-     "finish": {"vignette": .4, "grain": .02, "bloom": .2, "soft": .5, "ca": 0, "cap": .95}},
-    # destello de 1 cuadro (107): el plano del campo INVERTIDO (cielo salmón, suelo casi blanco) + estallido de luz en el horizonte
-    {"scene": "rf_escena", "dur": 1, "fondo": {"tipo": "campo", "horizonte": .68, "invierte": True,
-                                               "destello": {"cx": .52, "cy": .66, "r": .1, "k": 1.0}},
-     "sujeto": {"proc": "caminante", "x": .53, "y": .985, "s": .6 if V else .37}, "relleno": rel(secuencia=["-"]), "look": "none", "clean": True},
-    # 6 CAMPO (108-191): caminante de espaldas generado (ciclo de paso, camisa clara + pantalón oscuro) que se aleja despacio
-    {"scene": "rf_escena", "dur": 84, "fondo": {"tipo": "campo", "horizonte": .68},
-     "sujeto": {"proc": "caminante", "x": .53, "x_fin": .545, "y": .985, "y_fin": .95, "s": .6 if V else .37, "s_fin": .52 if V else .32, "periodo": 26},
-     "relleno": rel(secuencia=CAMPO), "look": "none",
-     "finish": {"vignette": .35, "grain": .03, "bloom": .1, "soft": .5, "ca": 0, "cap": .95}},
-]
-WH = {"3:2": (1620, 1080), "16:9": (1920, 1080), "9:16": (1080, 1920)}[FMT]
-OUT = {"3:2": "edl.json", "16:9": "edl_169.json", "9:16": "edl_916.json"}[FMT]
-edl = {"w": WH[0], "h": WH[1], "fps": 24,
-       "finish": {"vignette": .4, "grain": .02, "bloom": .1, "soft": .5, "ca": 0, "cap": .95}, "shots": shots}
-json.dump(edl, open(os.path.join(D, OUT), "w"), indent=1, ensure_ascii=False)
-print(OUT + ":", sum(s["dur"] for s in shots), "cuadros")
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(); a.add_argument("--formato", choices=["3:2", "16:9", "9:16"]); f = a.parse_args().formato
+    for x in [f] if f else ["16:9", "9:16", "3:2"]:
+        hace(x)

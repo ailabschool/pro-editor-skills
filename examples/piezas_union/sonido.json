@@ -1,0 +1,25 @@
+{
+ "idea": "La pieza se calla para oír un la. Suena solo, luego se suman los demás, y la música que entra ya está en esa nota.",
+ "dur": 19.583,
+ "musica": {
+  "titulo": "Classical 2", "autor": "Jonny S.", "url": "https://assets.mixkit.co/music/709/709.mp3",
+  "tramos": [
+   {"de": 0, "a": 2.0, "ini": 77.0, "vel": 0.97, "vol": -6, "agudos": 900, "sale": 0.2, "que": "antes de empezar"},
+   {"de": 9.417, "a": 12.792, "ini": 86.13, "vel": 0.97, "vol": -3, "entra": 1.0, "que": "se van sumando"},
+   {"de": 12.792, "a": 16.583, "vol": 1, "que": "juntos"},
+   {"de": 16.583, "a": 19.583, "vol": -1, "sale": 1.8, "que": "cuando todos escuchan"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -7, "pico": 0.015, "antes": 0.01, "cola": 0.6, "que": "la pregunta"},
+  {"s": 2.1, "url": "https://assets.mixkit.co/active_storage/sfx/2376/2376.wav", "vol": -8, "pan": 0.2, "pico": 0.43, "antes": 0.05, "cola": 0.4, "que": "la resina en el arco"},
+  {"s": 3.2, "url": "https://assets.mixkit.co/active_storage/sfx/3199/3199.wav", "vol": -14, "pico": 2.0, "antes": 0.1, "cola": 2.4, "sale": 0.4, "que": "la sala"},
+  {"s": 5.77, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -11, "pan": -0.3, "pico": 0.11, "antes": 0.08, "cola": 0.35, "que": "primero"},
+  {"s": 6.62, "url": "https://assets.mixkit.co/active_storage/sfx/2279/2279.wav", "vol": -2, "vel": 0.841, "pico": 0.67, "antes": 0.45, "cola": 1.5, "sale": 0.5, "que": "el la"},
+  {"s": 8.05, "url": "https://assets.mixkit.co/active_storage/sfx/2279/2279.wav", "vol": -5, "pan": 0.35, "vel": 0.841, "pico": 0.67, "antes": 0.45, "cola": 1.5, "sale": 0.6, "que": "el la, otra vez"},
+  {"s": 10.98, "url": "https://assets.mixkit.co/active_storage/sfx/1104/1104.wav", "vol": -8, "pan": -0.2, "pico": 0.14, "antes": 0.08, "cola": 0.3, "que": "la partitura"},
+  {"s": 12.81, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "juntos"},
+  {"s": 16.6, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -7, "pico": 0.015, "antes": 0.01, "cola": 0.8, "que": "escuchan"}
+ ],
+ "sale": 1.4
+}

@@ -1,0 +1,30 @@
+{
+ "idea": "La pupila respira, traga y suelta. Todo lo que pasa adentro suena de golpe y se corta en seco al parpadear; la segunda ventana se abre despacio, sola, con el túnel creciendo.",
+ "dur": 13.125,
+ "musica": {
+  "titulo": "Vertigo", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/597/597.mp3",
+  "tramos": [
+   {"de": 0, "a": 2.5, "ini": 99.6, "vel": 0.96, "vol": -5, "agudos": 900, "que": "mira bien"},
+   {"de": 2.542, "a": 5.583, "vol": 1, "entra": 0.004, "que": "todo pasa frente a ti"},
+   {"de": 5.583, "a": 6.9, "vol": -3, "agudos": 1200, "sale": 0.1, "que": "sale del ojo"},
+   {"de": 8.083, "a": 11.875, "vol": 0, "entra": 1.2, "sale": 0.02, "que": "una sola cosa"}
+  ]
+ },
+ "efectos": [
+  {"s": 1.05, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "pan": -0.1, "pico": 0.115, "antes": 0.03, "cola": 0.05, "que": "la pupila tiembla"},
+  {"s": 1.11, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -9, "pico": 0.115, "antes": 0.03, "cola": 0.05, "que": "tiembla"},
+  {"s": 1.17, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -8, "pan": 0.1, "pico": 0.115, "antes": 0.03, "cola": 0.05, "que": "tiembla"},
+  {"s": 2.52, "url": "https://assets.mixkit.co/active_storage/sfx/1465/1465.wav", "vol": -5, "pico": 1.57, "antes": 1.3, "cola": 0.02, "que": "sube"},
+  {"s": 2.55, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 1, "pico": 0.17, "antes": 0.01, "cola": 0.9, "baja": 2, "que": "cuadro completo"},
+  {"s": 2.76, "url": "https://assets.mixkit.co/active_storage/sfx/1346/1346.wav", "vol": -9, "pan": -0.3, "pico": 1.06, "antes": 0.1, "cola": 0.6, "graves": 200, "que": "fuego"},
+  {"s": 3.44, "url": "https://assets.mixkit.co/active_storage/sfx/2603/2603.wav", "vol": -12, "pan": 0.3, "antes": 0.05, "cola": 0.35, "que": "chispas"},
+  {"s": 4.8, "url": "https://assets.mixkit.co/active_storage/sfx/2110/2110.wav", "vol": -9, "pan": -0.2, "pico": 1.5, "antes": 0.05, "cola": 0.7, "sale": 0.15, "que": "la gente"},
+  {"s": 5.02, "url": "https://assets.mixkit.co/active_storage/sfx/3179/3179.wav", "vol": -9, "pan": 0.2, "pico": 0.125, "antes": 0.05, "cola": 0.5, "que": "la gota"},
+  {"s": 5.6, "url": "https://assets.mixkit.co/active_storage/sfx/1474/1474.wav", "vol": -8, "pico": 1.065, "antes": 0.15, "cola": 0.8, "que": "barrido hacia atrás"},
+  {"s": 7.22, "url": "https://assets.mixkit.co/active_storage/sfx/557/557.wav", "vol": -2, "pico": 0.05, "antes": 0.03, "cola": 0.7, "que": "parpadea"},
+  {"s": 10.2, "url": "https://assets.mixkit.co/active_storage/sfx/2463/2463.wav", "vol": -10, "pan": 0.1, "antes": 1.8, "cola": 1.67, "sale": 0.02, "que": "el túnel"},
+  {"s": 10.69, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -4, "pico": 0.17, "antes": 0.1, "cola": 1.0, "que": "el túnel completo"},
+  {"s": 11.89, "url": "https://assets.mixkit.co/active_storage/sfx/557/557.wav", "vol": -5, "vel": 1.05, "pico": 0.05, "antes": 0.01, "cola": 0.5, "que": "párpado"}
+ ],
+ "sale": 0.3
+}

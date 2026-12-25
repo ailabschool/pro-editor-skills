@@ -2,99 +2,20 @@
  "w": 1920,
  "h": 1080,
  "fps": 24,
- "finish": {
-  "grain": 0,
-  "vignette": 0,
-  "bloom": 0,
-  "soft": 0,
-  "ca": 0,
-  "cap": 1
- },
+ "finish": {"grain": 0.036, "vignette": 0.36, "bloom": 0.2, "soft": 0.4, "ca": 0.001, "cap": 0.98, "contrast": 1.1, "pivot": 78, "saturation": 1.0},
+ "piel_edl": {"como": "montaje-documental-archivo-tipografico", "alinea": "l", "lugar": "izq", "finish": {"grain": 0.036, "vignette": 0.36, "bloom": 0.2, "soft": 0.4, "ca": 0.001, "cap": 0.98, "contrast": 1.1, "pivot": 78, "saturation": 1.0}},
  "shots": [
-  {
-   "scene": "bl_pregunta",
-   "piel": "edit-motivacional-palabra-gotica",
-   "dur": 72,
-   "clean": true,
-   "acabado": true,
-   "texto": "¿A qué le tienes *miedo*?",
-   "respuesta": "a nada",
-   "cuando": 50
-  },
-  {
-   "scene": "bl_cita",
-   "piel": "montaje-documental-archivo-tipografico",
-   "dur": 96,
-   "clean": true,
-   "acabado": true,
-   "texto": "La herramienta no te reemplaza. Te *reemplaza* quien sí la usa.",
-   "autor": "Voz de ejemplo",
-   "cargo": "cambia el nombre por el real"
-  },
-  {
-   "scene": "bl_lista",
-   "piel": "comparativa-boceto-final",
-   "dur": 110,
-   "clean": true,
-   "acabado": true,
-   "titulo": "Tres reglas para *empezar*",
-   "puntos": [
-    "Una sola tarea",
-    "Un ejemplo bueno",
-    "Revisa antes de enviar"
-   ]
-  },
-  {
-   "scene": "bl_definicion",
-   "piel": "documental-filosofia-grabado",
-   "dur": 96,
-   "clean": true,
-   "acabado": true,
-   "palabra": "criterio",
-   "clase": "sustantivo",
-   "texto": "Saber qué *no* hacer aunque se pueda.",
-   "nota": "definición propia"
-  },
-  {
-   "scene": "bl_capitulo",
-   "piel": "montaje-tarjetas-apiladas",
-   "dur": 60,
-   "clean": true,
-   "acabado": true,
-   "numero": 2,
-   "de": 4,
-   "titulo": "El *primer* error",
-   "etiqueta": "Parte"
-  },
-  {
-   "scene": "bl_lista",
-   "piel": "cuaderno-mapa-mental-dibujado",
-   "dur": 110,
-   "clean": true,
-   "acabado": true,
-   "titulo": "Lo que *falta*",
-   "puntos": [
-    "Preguntar mejor",
-    "Borrar la mitad",
-    "Firmarlo"
-   ]
-  },
-  {
-   "scene": "bl_pregunta",
-   "piel": "montaje-relleno-fractal",
-   "dur": 60,
-   "clean": true,
-   "acabado": true,
-   "texto": "¿Lo ves *tú* o lo ve la máquina?"
-  },
-  {
-   "scene": "bl_cita",
-   "piel": "ensayo-visual-objetos-tipografia",
-   "dur": 84,
-   "clean": true,
-   "acabado": true,
-   "texto": "Casi nunca lo piensas *dos veces*.",
-   "autor": "Voz de ejemplo"
-  }
+  {"src": "src/pera.mp4", "in": 0.6, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "cam": {"s": [1.02, 1.07], "x": [0, 0], "y": [0, 0]}, "dur": 14, "post": [{"tono": "azul", "cuanto": 0.7, "type": "bl_apaga", "pre": true}]},
+  {"src": "src/cara.mp4", "in": 0.8, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "cam": {"s": [1.04, 1.08], "x": [0, 0], "y": [0, 0]}, "dur": 14, "post": [{"tono": "azul", "cuanto": 0.7, "type": "bl_apaga", "pre": true}]},
+  {"src": "src/pincel.mp4", "in": 1.0, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "cam": {"s": [1.1, 1.15], "x": [-0.04, -0.04], "y": [0, 0]}, "dur": 10, "post": [{"tono": "azul", "cuanto": 0.7, "type": "bl_apaga", "pre": true}]},
+  {"scene": "bl_pregunta", "dur": 58, "clean": true, "acabado": true, "texto": "¿Cuántos cuadros hay|debajo de *este*?", "lugar": "izq", "toma": {"src": "src/cuadro.mp4", "in": 0.4, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "apaga": {"tono": "azul", "cuanto": 0.7}, "cam": {"s": [1.02, 1.08], "x": [-0.02, -0.02], "y": [0, 0]}, "luz": 0.86}},
+  {"scene": "bl_capitulo", "dur": 48, "clean": true, "acabado": true, "numero": 1, "de": 3, "etiqueta": "Parte", "titulo": "Lo que quedó|*debajo*", "lugar": "izq", "toma": {"src": "src/taller.mp4", "in": 0.4, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "apaga": {"tono": "azul", "cuanto": 0.7}, "cam": {"s": [1.0, 1.05], "x": [0, 0], "y": [0, 0]}, "luz": 0.76}},
+  {"scene": "bl_definicion", "dur": 84, "clean": true, "acabado": true, "piel": {"como": "tinta-particulas-tipografia", "finish": {"grain": 0.036, "vignette": 0.12, "bloom": 0, "soft": 0.4, "ca": 0.001, "cap": 0.98, "contrast": 1.04, "pivot": 78, "saturation": 1.0}}, "palabra": "arrepentimiento", "clase": "sustantivo masculino, en pintura", "texto": "corrección del pintor que, con los años, *vuelve a asomarse*.", "lugar": "izq", "toma": {"src": "src/cara.mp4", "in": 2.2, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "apaga": {"tono": "azul", "cuanto": 0.7}, "cam": {"s": [1.34, 1.4], "x": [0.15, 0.15], "y": [0.05, 0.05]}}},
+  {"src": "src/paleta.mp4", "in": 0.8, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "cam": {"s": [1.05, 1.1], "x": [0, 0], "y": [0, 0]}, "dur": 10, "post": [{"tono": "azul", "cuanto": 0.7, "type": "bl_apaga", "pre": true}]},
+  {"src": "src/contrapicado.mp4", "in": 0.8, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "cam": {"s": [1.04, 1.08], "x": [0, 0], "y": [0, 0]}, "dur": 10, "post": [{"tono": "azul", "cuanto": 0.7, "type": "bl_apaga", "pre": true}]},
+  {"src": "src/pincel.mp4", "in": 3.0, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "cam": {"s": [1.35, 1.42], "x": [-0.1, -0.1], "y": [0.03, 0.03]}, "dur": 9, "post": [{"tono": "azul", "cuanto": 0.7, "type": "bl_apaga", "pre": true}]},
+  {"scene": "bl_cita", "dur": 76, "clean": true, "acabado": true, "texto": "Echando a perder|se *aprende*.", "autor": "Refrán popular", "comillas": false, "lugar": "izq", "toma": {"src": "src/ventana.mp4", "in": 0.4, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "apaga": {"tono": "azul", "cuanto": 0.7}, "cam": {"s": [1.03, 1.09], "x": [-0.01, -0.01], "y": [0, 0]}, "luz": 0.72}},
+  {"scene": "bl_lista", "dur": 90, "clean": true, "acabado": true, "titulo": "Pintar es", "golpes": [7, 32, 57], "lugar": "izq", "puntos": [{"texto": "mirar,", "toma": {"src": "src/cara.mp4", "in": 4.0, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "apaga": {"tono": "azul", "cuanto": 0.7}, "cam": {"s": [1.2, 1.25], "x": [0.08, 0.08], "y": [0, 0]}, "luz": 0.66}}, {"texto": "borrar", "toma": {"src": "src/retoque.mp4", "in": 0.8, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "apaga": {"tono": "azul", "cuanto": 0.7}, "cam": {"s": [1.12, 1.18], "x": [0.02, 0.02], "y": [0, 0]}, "luz": 0.84}}, {"texto": "y *volver a mirar*.", "toma": {"src": "src/mira.mp4", "in": 1.0, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "apaga": {"tono": "azul", "cuanto": 0.7}, "cam": {"s": [1.04, 1.1], "x": [-0.02, -0.02], "y": [0, 0]}, "luz": 0.84}}]},
+  {"scene": "bl_pregunta", "dur": 84, "clean": true, "acabado": true, "texto": "¿Cuántos cuadros hay|debajo de *este*?", "respuesta": "Los que hicieron *falta*.", "cuando": 36, "lugar": "izq", "lugar_respuesta": "izq", "toma": {"src": "src/estudio.mp4", "in": 1.0, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "apaga": {"tono": "azul", "cuanto": 0.7}, "cam": {"s": [1.03, 1.07], "x": [0, 0], "y": [0, 0]}, "luz": 0.84}, "toma_respuesta": {"src": "src/cuadro.mp4", "in": 4.2, "look": {"stops": [[0, "#080304"], [0.26, "#2b1915"], [0.54, "#8d6a4d"], [0.8, "#dcc198"], [1, "#fdf1dc"]], "gamma": 0.9, "mix": 0.46}, "apaga": {"tono": "azul", "cuanto": 0.7}, "cam": {"s": [1.22, 1.34], "x": [-0.06, -0.06], "y": [0.02, 0.02]}, "luz": 0.95}}
  ]
 }

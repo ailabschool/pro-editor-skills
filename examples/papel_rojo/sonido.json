@@ -1,0 +1,36 @@
+{
+ "idea": "Mandolina traviesa para un gato que no pide permiso. El plan suena a pluma sobre papel; cuando la pata empuja la taza la música se detiene a mirar, y solo vuelve después del golpe, como si nada.",
+ "dur": 25.2,
+ "musica": {
+  "titulo": "Sicilian Coffee", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/613/613.mp3",
+  "tramos": [
+   {"de": 0, "a": 10.4, "ini": 17.51, "vel": 1.02, "vol": -1, "que": "el plan perfecto"},
+   {"de": 10.4, "a": 14.4, "vol": 1, "sale": 0.05, "que": "el imprevisto"},
+   {"de": 17.067, "a": 21.467, "vol": 0, "que": "vuelve como si nada"},
+   {"de": 21.467, "a": 25.2, "vol": -2, "sale": 1.5, "que": "deja un hueco"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.03, "url": "https://assets.mixkit.co/active_storage/sfx/2996/2996.wav", "vol": -6, "pico": 0.13, "antes": 0.03, "cola": 0.25, "que": "tenías"},
+  {"s": 0.42, "url": "https://assets.mixkit.co/active_storage/sfx/2996/2996.wav", "vol": -8, "vel": 1.06, "pico": 0.13, "antes": 0.03, "cola": 0.2, "que": "un"},
+  {"s": 0.82, "url": "https://assets.mixkit.co/active_storage/sfx/2996/2996.wav", "vol": -7, "vel": 0.96, "pico": 0.13, "antes": 0.03, "cola": 0.2, "que": "plan"},
+  {"s": 2.69, "url": "https://assets.mixkit.co/active_storage/sfx/3194/3194.wav", "vol": -8, "pan": 0.2, "pico": 1.1, "antes": 0.05, "cola": 0.3, "que": "la manecilla"},
+  {"s": 3.36, "url": "https://assets.mixkit.co/active_storage/sfx/2370/2370.wav", "vol": -8, "pan": -0.2, "pico": 0.03, "antes": 0.02, "cola": 1.6, "que": "traza la cuadrícula"},
+  {"s": 5.55, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -6, "pan": 0.1, "pico": 0.61, "antes": 0.04, "cola": 0.6, "sale": 0.05, "que": "seis en punto"},
+  {"s": 6.4, "url": "https://assets.mixkit.co/active_storage/sfx/2376/2376.wav", "vol": -8, "pan": -0.2, "pico": 0.43, "antes": 0.1, "cola": 0.45, "que": "sube la escalera"},
+  {"s": 7.15, "url": "https://assets.mixkit.co/active_storage/sfx/2368/2368.wav", "vol": -9, "pan": 0.2, "pico": 0.08, "antes": 0.03, "cola": 1.6, "que": "el calendario"},
+  {"s": 9.02, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -3, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "cae la pata"},
+  {"s": 10.42, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 0, "pico": 0.17, "antes": 0.1, "cola": 1.2, "baja": 2, "que": "EL IMPREVISTO"},
+  {"s": 13.62, "url": "https://assets.mixkit.co/active_storage/sfx/1105/1105.wav", "vol": -9, "pan": -0.2, "pico": 0.33, "antes": 0.15, "cola": 0.3, "que": "página"},
+  {"s": 15.05, "url": "https://assets.mixkit.co/active_storage/sfx/1527/1527.wav", "vol": -6, "pan": -0.1, "antes": 0.4, "cola": 0.45, "que": "empuja la taza"},
+  {"s": 15.86, "url": "https://assets.mixkit.co/active_storage/sfx/759/759.wav", "vol": 1, "pan": -0.3, "antes": 0.05, "cola": 1.0, "que": "la taza llega al piso"},
+  {"s": 17.09, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -4, "vel": 1.08, "pico": 0.17, "antes": 0.06, "cola": 0.7, "que": "huellas"},
+  {"s": 17.62, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -7, "pan": 0.3, "pico": 0.035, "antes": 0.02, "cola": 0.3, "que": "más huellas"},
+  {"s": 18.55, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -7, "pan": 0.2, "pico": 0.325, "antes": 0.12, "cola": 0.4, "que": "mal plan"},
+  {"s": 19.85, "url": "https://assets.mixkit.co/active_storage/sfx/2382/2382.wav", "vol": -7, "pan": -0.2, "pico": 0.34, "antes": 0.15, "cola": 0.5, "que": "arranca las etiquetas"},
+  {"s": 21.5, "url": "https://assets.mixkit.co/active_storage/sfx/2370/2370.wav", "vol": -9, "pan": 0.2, "pico": 0.03, "antes": 0.02, "cola": 0.9, "que": "otro calendario, con hueco"},
+  {"s": 24.2, "url": "https://assets.mixkit.co/active_storage/sfx/3194/3194.wav", "vol": -10, "pico": 1.1, "antes": 0.5, "cola": 0.3, "que": "deja un hueco"}
+ ],
+ "calla": [[14.45, 14.6], [15.62, 15.79]],
+ "sale": 1.2
+}

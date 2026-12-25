@@ -1,0 +1,203 @@
+{
+ "aviso": "Clips de Mixkit con licencia «Free»: se pueden usar dentro de un video, también comercial, pero no redistribuir sueltos. Por eso no vienen en el repo: este comando los baja de su fuente y los corta igual.",
+ "archivos": [
+  {
+   "a": "src/pera.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100467/1724284980/100467-video-1080.mp4",
+   "ini": 1.0,
+   "dur": 4.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cara.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100470/1724285157/100470-video-1080.mp4",
+   "ini": 1.0,
+   "dur": 6.2,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/pincel.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100456/1724284431/100456-video-1080.mp4",
+   "ini": 0.8,
+   "dur": 5.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cuadro.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100483/1724285693/100483-video-1080.mp4",
+   "ini": 0.4,
+   "dur": 8.2,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/taller.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100453/1724284293/100453-video-1080.mp4",
+   "ini": 0.4,
+   "dur": 5.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/lienzo.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100454/1724284344/100454-video-1080.mp4",
+   "ini": 0.4,
+   "dur": 6.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/paleta.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100459/1724284605/100459-video-1080.mp4",
+   "ini": 1.0,
+   "dur": 3.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/contrapicado.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100493/1725308633/100493-video-1080.mp4",
+   "ini": 1.0,
+   "dur": 3.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/ventana.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100457/1724284479/100457-video-1080.mp4",
+   "ini": 0.4,
+   "dur": 7.2,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/mira.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100484/1724285743/100484-video-1080.mp4",
+   "ini": 0.1,
+   "dur": 5.8,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/retoque.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100486/1724285804/100486-video-1080.mp4",
+   "ini": 3.0,
+   "dur": 5.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/estudio.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100485/1724285772/100485-video-1080.mp4",
+   "ini": 0.4,
+   "dur": 6.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/espalda_v.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100487/1724285849/100487-video-1080.mp4",
+   "ini": 1.0,
+   "dur": 4.6,
+   "tam": [
+    1080,
+    1920
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/mano_v.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100488/1724285900/100488-video-1080.mp4",
+   "ini": 1.0,
+   "dur": 5.4,
+   "tam": [
+    1080,
+    1920
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/lado_v.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100489/1724285937/100489-video-1080.mp4",
+   "ini": 1.0,
+   "dur": 6.4,
+   "tam": [
+    1080,
+    1920
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/paleta_v.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100490/1724285970/100490-video-1080.mp4",
+   "ini": 1.0,
+   "dur": 4.6,
+   "tam": [
+    1080,
+    1920
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/bodegon_v.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100492/1724286028/100492-video-1080.mp4",
+   "ini": 0.4,
+   "dur": 7.2,
+   "tam": [
+    1080,
+    1920
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/caballete_v.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100495/1725308820/100495-video-1080.mp4",
+   "ini": 2.0,
+   "dur": 8.4,
+   "tam": [
+    1080,
+    1920
+   ],
+   "fps": 24
+  }
+ ]
+}

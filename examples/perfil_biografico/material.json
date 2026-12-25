@@ -1,0 +1,247 @@
+{
+ "aviso": "Clips de Mixkit con licencia «Free»: se pueden usar dentro de un video, también comercial, pero no redistribuir sueltos. Por eso no vienen en el repo: este comando los baja de su fuente y los corta igual.",
+ "archivos": [
+  {
+   "a": "src/banda.mp4",
+   "url": "https://assets.mixkit.co/videos/50312/50312-2160.mp4",
+   "ini": 0.4,
+   "dur": 4.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cantante.mp4",
+   "url": "https://assets.mixkit.co/videos/50326/50326-2160.mp4",
+   "ini": 4.2,
+   "dur": 3.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/sax.mp4",
+   "url": "https://assets.mixkit.co/videos/50315/50315-2160.mp4",
+   "ini": 1.0,
+   "dur": 3.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/teclas.mp4",
+   "url": "https://assets.mixkit.co/videos/50330/50330-2160.mp4",
+   "ini": 0.4,
+   "dur": 3.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/platillo.mp4",
+   "url": "https://assets.mixkit.co/videos/50334/50334-2160.mp4",
+   "ini": 0.2,
+   "dur": 3.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/paneo.mp4",
+   "url": "https://assets.mixkit.co/videos/50320/50320-2160.mp4",
+   "ini": 2.0,
+   "dur": 5.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/abajo.mp4",
+   "url": "https://assets.mixkit.co/videos/50322/50322-2160.mp4",
+   "ini": 2.0,
+   "dur": 3.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/rostro.mp4",
+   "url": "https://assets.mixkit.co/videos/50335/50335-2160.mp4",
+   "ini": 0.2,
+   "dur": 4.2,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cuerdas.mp4",
+   "url": "https://assets.mixkit.co/videos/50336/50336-2160.mp4",
+   "ini": 4.6,
+   "dur": 4.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/mano.mp4",
+   "url": "https://assets.mixkit.co/videos/50335/50335-2160.mp4",
+   "ini": 6.4,
+   "dur": 3.2,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cuerpo.mp4",
+   "url": "https://assets.mixkit.co/videos/50314/50314-2160.mp4",
+   "ini": 1.6,
+   "dur": 5.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/voz.mp4",
+   "url": "https://assets.mixkit.co/videos/50327/50327-2160.mp4",
+   "ini": 11.6,
+   "dur": 3.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/medio.mp4",
+   "url": "https://assets.mixkit.co/videos/50316/50316-2160.mp4",
+   "ini": 1.0,
+   "dur": 4.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/solo.mp4",
+   "url": "https://assets.mixkit.co/videos/50337/50337-2160.mp4",
+   "ini": 9.2,
+   "dur": 2.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/perfil.mp4",
+   "url": "https://assets.mixkit.co/videos/50321/50321-2160.mp4",
+   "ini": 3.0,
+   "dur": 4.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/dos.mp4",
+   "url": "https://assets.mixkit.co/videos/50309/50309-2160.mp4",
+   "ini": 0.6,
+   "dur": 5.4,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/pianista.mp4",
+   "url": "https://assets.mixkit.co/videos/50318/50318-2160.mp4",
+   "ini": 0.4,
+   "dur": 4.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/canta.mp4",
+   "url": "https://assets.mixkit.co/videos/50324/50324-2160.mp4",
+   "ini": 4.0,
+   "dur": 3.4,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/pie.mp4",
+   "url": "https://assets.mixkit.co/videos/50333/50333-2160.mp4",
+   "ini": 0.4,
+   "dur": 3.4,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/redoble.mp4",
+   "url": "https://assets.mixkit.co/videos/50332/50332-2160.mp4",
+   "ini": 3.0,
+   "dur": 3.4,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/ronda.mp4",
+   "url": "https://assets.mixkit.co/videos/50307/50307-2160.mp4",
+   "ini": 7.6,
+   "dur": 5.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/nota.mp4",
+   "url": "https://assets.mixkit.co/videos/50328/50328-2160.mp4",
+   "ini": 1.2,
+   "dur": 3.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  }
+ ]
+}

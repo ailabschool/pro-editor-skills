@@ -1,0 +1,14 @@
+{
+ "aviso": "Los clips son de Coverr (https://coverr.co/license): se pueden usar gratis dentro de un video, también comercial, pero no se redistribuyen sueltos; por eso no vienen en el repo. Se comprobó en la página de cada uno que no es premium ni está hecho con IA.",
+ "archivos": [
+  {"a": "src/jauria.mp4", "url": "https://cdn.coverr.co/videos/coverr-men-skateboarding-1766/1080p.mp4", "ini": 13.2, "dur": 4.8, "fps": 24},
+  {"a": "src/calle.mp4", "url": "https://cdn.coverr.co/videos/coverr-men-skateboarding-1766/1080p.mp4", "ini": 19.2, "dur": 2.9, "fps": 24},
+  {"a": "src/grupo.mp4", "url": "https://cdn.coverr.co/videos/coverr-skating-near-the-mountains-3158/1080p.mp4", "ini": 4.2, "dur": 3.4, "fps": 24},
+  {"a": "src/bajada.mp4", "url": "https://cdn.coverr.co/videos/coverr-three-men-skateboarding-6508/1080p.mp4", "ini": 0.4, "dur": 2.8, "fps": 24},
+  {"a": "src/bosque.mp4", "url": "https://cdn.coverr.co/videos/coverr-riding-a-skateboard-on-the-road-in-a-forest-7315/1080p.mp4", "ini": 0.0, "dur": 5.6, "fps": 24},
+  {"a": "src/abierto.mp4", "url": "https://cdn.coverr.co/videos/coverr-skateboarding-7253/1080p.mp4", "ini": 8.8, "dur": 5.6, "fps": 24},
+  {"a": "src/curva.mp4", "url": "https://cdn.coverr.co/videos/coverr-three-men-skateboarding-6508/1080p.mp4", "ini": 6.0, "dur": 3.2, "fps": 24},
+  {"a": "src/ultimo.mp4", "url": "https://cdn.coverr.co/videos/coverr-men-skateboarding-1766/1080p.mp4", "ini": 17.0, "dur": 2.4, "fps": 24},
+  {"a": "src/espalda.mp4", "url": "https://cdn.coverr.co/videos/coverr-skating-near-the-mountains-3158/1080p.mp4", "ini": 14.6, "dur": 1.3, "fps": 24}
+ ]
+}

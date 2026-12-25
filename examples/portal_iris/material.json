@@ -1,0 +1,89 @@
+{
+ "aviso": "Clips de Mixkit (Mixkit Stock Video Free License): se pueden usar dentro de un video, pero no redistribuir sueltos; por eso no vienen en el repo y este comando los baja y los corta.",
+ "archivos": [
+  {
+   "a": "src/ojo.mp4",
+   "url": "https://assets.mixkit.co/videos/4257/4257-1080.mp4",
+   "ini": 0.9,
+   "dur": 5.3,
+   "fps": 24
+  },
+  {
+   "a": "src/tunel.mp4",
+   "url": "https://assets.mixkit.co/videos/2026/2026-1080.mp4",
+   "ini": 6.6,
+   "dur": 6.2,
+   "fps": 24
+  },
+  {
+   "a": "src/gota.mp4",
+   "url": "https://assets.mixkit.co/videos/110/110-1080.mp4",
+   "ini": 21.4,
+   "dur": 2.2,
+   "fps": 24
+  },
+  {
+   "a": "src/ola.mp4",
+   "url": "https://assets.mixkit.co/videos/1081/1081-1080.mp4",
+   "ini": 2.6,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/fuego.mp4",
+   "url": "https://assets.mixkit.co/videos/684/684-1080.mp4",
+   "ini": 5.8,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/gente.mp4",
+   "url": "https://assets.mixkit.co/videos/4401/4401-1080.mp4",
+   "ini": 3.6,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/luces.mp4",
+   "url": "https://assets.mixkit.co/videos/3909/3909-1080.mp4",
+   "ini": 5.2,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/chispa.mp4",
+   "url": "https://assets.mixkit.co/videos/4415/4415-1080.mp4",
+   "ini": 39.4,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/mano.mp4",
+   "url": "https://assets.mixkit.co/videos/3916/3916-1080.mp4",
+   "ini": 3.6,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/publico.mp4",
+   "url": "https://assets.mixkit.co/videos/4269/4269-1080.mp4",
+   "ini": 2.4,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/jinete.mp4",
+   "url": "https://assets.mixkit.co/videos/1143/1143-1080.mp4",
+   "ini": 6.0,
+   "dur": 1.6,
+   "fps": 24
+  },
+  {
+   "a": "src/danza.mp4",
+   "url": "https://assets.mixkit.co/videos/867/867-1080.mp4",
+   "ini": 13.4,
+   "dur": 1.6,
+   "fps": 24
+  }
+ ]
+}

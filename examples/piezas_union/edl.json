@@ -2,180 +2,23 @@
  "w": 1920,
  "h": 1080,
  "fps": 24,
- "finish": {
-  "grain": 0,
-  "vignette": 0,
-  "bloom": 0,
-  "soft": 0,
-  "ca": 0,
-  "cap": 1
- },
+ "finish": {"grain": 0.032, "vignette": 0.36, "bloom": 0.24, "soft": 0.35, "ca": 0.001, "cap": 0.98, "contrast": 1.12, "pivot": 84, "saturation": 1.04},
+ "piel_edl": {"como": "kinetic-typography-video-ensayo", "alinea": "l", "lugar": "izq", "acento": "#e7b271", "apagado": "#c3cbd2", "finish": {"grain": 0.032, "vignette": 0.36, "bloom": 0.24, "soft": 0.35, "ca": 0.001, "cap": 0.98, "contrast": 1.12, "pivot": 84, "saturation": 1.04}, "fondo": {"tipo": "estudio", "color": "#05080f", "luces": ["#16263c"], "x": 0.3, "y": 0.3, "rx": 0.55, "ry": 0.7, "fuerza": 0.85}},
  "shots": [
-  {
-   "src": "src/rio_rapido_pinos.mp4",
-   "dur": 72,
-   "look": "none",
-   "cam": {
-    "s": [
-     1.03,
-     1.1
-    ]
-   },
-   "finish": {
-    "grain": 0.03,
-    "vignette": 0.3,
-    "bloom": 0.15,
-    "soft": 0.3,
-    "ca": 0.001,
-    "cap": 0.96
-   },
-   "gfx": [
-    {
-     "type": "bl_rotulo",
-     "piel": "ai-lab-school",
-     "nombre": "Río Tronador",
-     "cargo": "Lugar de ejemplo",
-     "start": 6,
-     "dur": 60,
-     "over_finish": true
-    }
-   ]
-  },
-  {
-   "scene": "bl_puente",
-   "piel": "montaje-collage-papel",
-   "dur": 20,
-   "forma": "rasgado",
-   "clean": true,
-   "texto": "mientras"
-  },
-  {
-   "scene": "bl_tarjeta",
-   "piel": "montaje-collage-papel",
-   "dur": 66,
-   "clean": true,
-   "acabado": true,
-   "imagen": {
-    "src": "src/canon_aereo_desert_view.mp4"
-   },
-   "titulo": "La primera *vista*",
-   "pie": "Desde el mirador, sin prisa."
-  },
-  {
-   "scene": "bl_puente",
-   "piel": "animacion-papel-rojo-negro",
-   "dur": 18,
-   "forma": "tinta",
-   "clean": true,
-   "texto": "entonces"
-  },
-  {
-   "scene": "bl_tarjeta",
-   "piel": "ensayo-visual-objetos-tipografia",
-   "dur": 60,
-   "clean": true,
-   "acabado": true,
-   "imagen": {
-    "src": "src/rio_rapido_pinos.mp4",
-    "look": "bw"
-   },
-   "titulo": "Salió *movida*",
-   "pie": "Y por eso se quedó.",
-   "lado": "izq"
-  },
-  {
-   "scene": "bl_puente",
-   "piel": "montaje-biografia-texto-grande",
-   "dur": 16,
-   "forma": "barras",
-   "clean": true
-  },
-  {
-   "src": "src/nubes_atardecer.mp4",
-   "dur": 72,
-   "look": "none",
-   "cam": {
-    "s": [
-     1.03,
-     1.1
-    ]
-   },
-   "finish": {
-    "grain": 0.03,
-    "vignette": 0.3,
-    "bloom": 0.15,
-    "soft": 0.3,
-    "ca": 0.001,
-    "cap": 0.96
-   },
-   "gfx": [
-    {
-     "type": "bl_ficha",
-     "piel": "montaje-biografia-texto-grande",
-     "valor": 2700,
-     "sufijo": " m",
-     "texto": "de altura, dato de ejemplo",
-     "esquina": "ad",
-     "start": 6,
-     "dur": 60,
-     "over_finish": true
-    }
-   ]
-  },
-  {
-   "scene": "bl_puente",
-   "piel": "portal-iris-zoom",
-   "dur": 14,
-   "forma": "circulo",
-   "clean": true
-  },
-  {
-   "scene": "bl_cierre",
-   "piel": "portal-iris-zoom",
-   "dur": 54,
-   "clean": true,
-   "acabado": true,
-   "texto": "Mira *otra vez*",
-   "marca": "Tu marca",
-   "cuenta": "@tucuenta"
-  },
-  {
-   "scene": "bl_puente",
-   "piel": "transicion-rectangulos-revelado",
-   "dur": 16,
-   "forma": "ventanas",
-   "clean": true
-  },
-  {
-   "scene": "bl_cierre",
-   "piel": "transicion-rectangulos-revelado",
-   "dur": 54,
-   "clean": true,
-   "acabado": true,
-   "texto": "Sigue la *serie*",
-   "marca": "Tu marca",
-   "cuenta": "@tucuenta"
-  },
-  {
-   "scene": "bl_puente",
-   "piel": "cinematic-text-behind-character",
-   "dur": 20,
-   "forma": "disolver",
-   "clean": true,
-   "texto": "hoy"
-  },
-  {
-   "scene": "bl_cierre",
-   "piel": "cinematic-text-behind-character",
-   "dur": 60,
-   "clean": true,
-   "acabado": true,
-   "toma": {
-    "src": "src/nubes_atardecer.mp4"
-   },
-   "texto": "Comenta *YA*",
-   "marca": "Tu marca",
-   "cuenta": "@tucuenta"
-  }
+  {"scene": "bl_pregunta", "dur": 50, "clean": true, "acabado": true, "texto": "¿Cuándo empieza|la *música*?", "espera": 0, "lugar": "abajo-izq", "toma": {"src": "src/estuche.mp4", "in": 0.5, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.02, 1.08], "x": [-0.02, -0.02], "y": [0, 0]}, "luz": 0.84, "desde": 8}},
+  {"src": "src/resina.mp4", "in": 0.5, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.06, 1.1], "x": [0, 0], "y": [0, 0]}, "dur": 13},
+  {"src": "src/silueta.mp4", "in": 2.4, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.04, 1.08], "x": [0.02, 0.02], "y": [0, 0]}, "dur": 13},
+  {"src": "src/trio.mp4", "in": 0.5, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.0, 1.05], "x": [0, 0], "y": [0, 0]}, "gfx": [{"type": "bl_rotulo", "start": 7, "dur": 50, "nombre": "Sala de grabación", "cargo": "11:40 de la noche, antes de la toma", "lado": "izq", "over_finish": true}], "dur": 62},
+  {"scene": "bl_puente", "dur": 20, "clean": true, "forma": "disolver", "texto": "primero"},
+  {"src": "src/mano.mp4", "in": 0.5, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.02, 1.08], "x": [-0.01, -0.01], "y": [0, 0]}, "gfx": [{"type": "bl_ficha", "start": 8, "dur": 56, "valor": 440, "sufijo": " Hz", "texto": "el *la* con el que todos afinan", "esquina": "ad", "over_finish": true}], "dur": 68},
+  {"src": "src/cara.mp4", "in": 0.6, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.02, 1.06], "x": [0, 0], "y": [0, 0]}, "dur": 13},
+  {"src": "src/ella.mp4", "in": 1.0, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.03, 1.07], "x": [0, 0], "y": [0, 0]}, "dur": 12},
+  {"src": "src/volutas.mp4", "in": 1.2, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.02, 1.07], "x": [0, 0], "y": [0, 0]}, "dur": 12},
+  {"scene": "bl_tarjeta", "dur": 44, "clean": true, "acabado": true, "toma": {"src": "src/sala.mp4", "in": 1.6, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.1, 1.14], "x": [0, 0], "y": [0, 0]}, "luz": 0.4, "luz_inicio": 0.4, "desenfoque": 0.018}, "imagen": {"src": "src/partitura.mp4", "in": 0.4, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.42, 1.52], "x": [0.02, 0.02], "y": [0, 0]}}, "titulo": "La misma *partitura*", "pie": "Un compás antes, nadie habla.", "marco": "ninguno", "lado": "der"},
+  {"scene": "bl_puente", "dur": 22, "clean": true, "forma": "luz", "texto": "juntos"},
+  {"src": "src/perfil.mp4", "in": 0.8, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.0, 1.04], "x": [0, 0], "y": [0, 0]}, "dur": 30},
+  {"src": "src/cuerpo.mp4", "in": 0.6, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.04, 1.08], "x": [0, 0], "y": [0, 0]}, "dur": 13},
+  {"src": "src/sala.mp4", "in": 0.4, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.0, 1.05], "x": [0, 0], "y": [0, 0]}, "dur": 26},
+  {"scene": "bl_cierre", "dur": 72, "clean": true, "acabado": true, "texto": "Cuando todos|*escuchan*.", "lugar": "der", "toma": {"src": "src/espalda.mp4", "in": 0.8, "look": {"stops": [[0, "#02050b"], [0.24, "#101a2b"], [0.52, "#7a5d47"], [0.8, "#dfbd90"], [1, "#fff3df"]], "gamma": 0.92, "mix": 0.34}, "cam": {"s": [1.02, 1.08], "x": [-0.03, -0.03], "y": [0, 0]}, "luz": 0.84}}
  ]
 }

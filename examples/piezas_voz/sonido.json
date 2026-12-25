@@ -1,0 +1,27 @@
+{
+ "idea": "Un taller de pintura casi en silencio: pincel, papel y una cuerda que no resuelve. La pregunta final se queda sin música un instante y la respuesta la trae de vuelta.",
+ "dur": 21.125,
+ "musica": {
+  "titulo": "Classical vibes 5", "autor": "Grigoriy Nuzhny", "url": "https://assets.mixkit.co/music/688/688.mp3",
+  "tramos": [
+   {"de": 0, "a": 19.0, "ini": 8.11, "vel": 0.988, "vol": 0, "sale": 0.1, "que": "el taller"},
+   {"de": 19.125, "a": 21.125, "vol": 1, "entra": 0.01, "sale": 0.9, "que": "la respuesta"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.1, "url": "https://assets.mixkit.co/active_storage/sfx/2370/2370.wav", "vol": -10, "pan": 0.25, "pico": 0.03, "antes": 0.02, "cola": 0.5, "agudos": 4500, "que": "pincel"},
+  {"s": 1.2, "url": "https://assets.mixkit.co/active_storage/sfx/2367/2367.wav", "vol": -11, "pan": -0.2, "pico": 0.07, "antes": 0.04, "cola": 0.35, "agudos": 4500, "que": "pincel"},
+  {"s": 1.6, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "pico": 0.015, "antes": 0.01, "cola": 0.6, "que": "la pregunta"},
+  {"s": 4.02, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -4, "pico": 0.17, "antes": 0.1, "cola": 1.1, "que": "parte uno"},
+  {"s": 6.03, "url": "https://assets.mixkit.co/active_storage/sfx/1105/1105.wav", "vol": -8, "pan": -0.2, "pico": 0.33, "antes": 0.2, "cola": 0.35, "que": "el diccionario"},
+  {"s": 9.92, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -11, "pan": 0.3, "pico": 0.325, "antes": 0.12, "cola": 0.3, "que": "corte"},
+  {"s": 10.73, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -13, "pan": 0.2, "pico": 0.16, "antes": 0.12, "cola": 0.4, "que": "la cita"},
+  {"s": 14.18, "url": "https://assets.mixkit.co/active_storage/sfx/2376/2376.wav", "vol": -7, "pan": -0.15, "pico": 0.43, "antes": 0.05, "cola": 0.3, "que": "mirar"},
+  {"s": 15.22, "url": "https://assets.mixkit.co/active_storage/sfx/2382/2382.wav", "vol": -8, "pan": 0.15, "pico": 0.34, "antes": 0.1, "cola": 0.4, "que": "borrar"},
+  {"s": 16.26, "url": "https://assets.mixkit.co/active_storage/sfx/2370/2370.wav", "vol": -8, "pico": 0.03, "antes": 0.02, "cola": 0.6, "agudos": 5000, "que": "volver"},
+  {"s": 17.65, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "vel": 0.95, "pico": 0.015, "antes": 0.01, "cola": 0.6, "que": "otra vez la pregunta"},
+  {"s": 19.14, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.02, "cola": 1.2, "que": "la respuesta"}
+ ],
+ "calla": [[19.03, 19.11]],
+ "sale": 0.8
+}

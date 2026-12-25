@@ -361,9 +361,10 @@
    "look": "none",
    "texto": "DÍA 3",
    "etiqueta": "HERRAMIENTAS DE IA",
+   "fuente_etiqueta": "etiqueta",
+   "linea": "#262626",
    "color": "#ff7a1a",
    "fondo": "#0b0b0b",
-   "linea": "#262626",
    "fuente": "m-black",
    "tracking": -0.06,
    "estira": 1.0,
@@ -505,8 +506,8 @@
    "dur": 108,
    "look": "none",
    "src": "src/cartel_ailab.png",
-   "fondo": "#0b0b0b",
    "linea": "#262626",
+   "fondo": "#0b0b0b",
    "borde": 3,
    "borde_color": "#ff7a1a"
   },
@@ -830,12 +831,13 @@
      "t": "Comenta CLASE y síguenos"
     }
    ],
+   "sombra": 0.3,
+   "sombra_a": 0.9,
+   "sombra_color": "#000000",
    "fuente": "m-semibold",
    "tam": 0.021,
    "color": "#ffffff",
-   "tracking": -0.01,
-   "sombra_color": "#000000",
-   "sombra_a": 0.9
+   "tracking": -0.01
   },
   {
    "type": "rd_titulo",

@@ -1,0 +1,31 @@
+{
+ "idea": "Jazz de cocina con la sartén debajo: mientras hay agua, hierve; cuando se va, chisporrotea. Cada barra y cada fecha cae con un golpe seco de la tabla.",
+ "dur": 21.875,
+ "musica": {
+  "titulo": "Chill Bro", "autor": "Diego Nava", "url": "https://assets.mixkit.co/music/494/494.mp3",
+  "tramos": [
+   {"de": 0, "a": 19.542, "ini": 47.34, "vel": 1.016, "vol": 0, "que": "la cocina"},
+   {"de": 19.542, "a": 21.875, "vol": 1, "sale": 1.0, "que": "llega el sabor"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/123/123.wav", "vol": -10, "pico": 2.0, "antes": 0.04, "cola": 2.3, "sale": 0.1, "que": "la sartén"},
+  {"s": 2.44, "url": "https://assets.mixkit.co/active_storage/sfx/136/136.wav", "vol": -8, "pan": -0.25, "antes": 0.05, "cola": 0.45, "sale": 0.05, "que": "corta"},
+  {"s": 2.95, "url": "https://assets.mixkit.co/active_storage/sfx/1817/1817.wav", "vol": -12, "pan": 0.2, "pico": 10.0, "antes": 0.05, "cola": 0.5, "sale": 0.1, "que": "cae a la olla"},
+  {"s": 3.9, "url": "https://assets.mixkit.co/active_storage/sfx/3179/3179.wav", "vol": -6, "pan": 0.1, "antes": 0.05, "cola": 1.2, "que": "es agua"},
+  {"s": 6.73, "url": "https://assets.mixkit.co/active_storage/sfx/3135/3135.wav", "vol": -8, "pan": -0.2, "antes": 0.04, "cola": 0.4, "que": "la mantequilla"},
+  {"s": 7.1, "url": "https://assets.mixkit.co/active_storage/sfx/1804/1804.wav", "vol": -9, "pan": 0.2, "antes": 0.05, "cola": 0.35, "que": "enciende la estufa"},
+  {"s": 7.9, "url": "https://assets.mixkit.co/active_storage/sfx/1817/1817.wav", "vol": -10, "pan": -0.4, "pico": 12.0, "antes": 0.05, "cola": 1.5, "sale": 0.3, "que": "cien grados: hierve"},
+  {"s": 9.6, "url": "https://assets.mixkit.co/active_storage/sfx/123/123.wav", "vol": -7, "pan": 0.4, "pico": 5.0, "antes": 0.2, "cola": 1.6, "sale": 0.15, "que": "ciento cuarenta: se dora"},
+  {"s": 11.59, "url": "https://assets.mixkit.co/active_storage/sfx/2184/2184.wav", "vol": -10, "pan": -0.3, "antes": 0.03, "cola": 0.25, "que": "lechuga"},
+  {"s": 12.34, "url": "https://assets.mixkit.co/active_storage/sfx/2184/2184.wav", "vol": -9, "pan": -0.1, "antes": 0.03, "cola": 0.25, "que": "segunda barra"},
+  {"s": 13.05, "url": "https://assets.mixkit.co/active_storage/sfx/2184/2184.wav", "vol": -9, "pan": 0.1, "antes": 0.03, "cola": 0.25, "que": "tercera barra"},
+  {"s": 13.76, "url": "https://assets.mixkit.co/active_storage/sfx/2184/2184.wav", "vol": -7, "pan": 0.3, "antes": 0.03, "cola": 0.25, "que": "última barra"},
+  {"s": 15.22, "url": "https://assets.mixkit.co/active_storage/sfx/1382/1382.wav", "vol": -9, "pan": -0.3, "pico": 0.17, "antes": 0.05, "cola": 0.3, "que": "1912"},
+  {"s": 16.51, "url": "https://assets.mixkit.co/active_storage/sfx/1382/1382.wav", "vol": -9, "pan": 0, "pico": 0.17, "antes": 0.05, "cola": 0.3, "que": "1953"},
+  {"s": 17.8, "url": "https://assets.mixkit.co/active_storage/sfx/1382/1382.wav", "vol": -9, "pan": 0.3, "pico": 0.17, "antes": 0.05, "cola": 0.3, "que": "tercera fecha"},
+  {"s": 19.06, "url": "https://assets.mixkit.co/active_storage/sfx/123/123.wav", "vol": -7, "pico": 8.0, "antes": 0.05, "cola": 2.0, "sale": 0.8, "que": "dorado"},
+  {"s": 19.56, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "primero se va el agua"}
+ ],
+ "sale": 0.8
+}

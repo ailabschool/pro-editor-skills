@@ -4,7 +4,8 @@
  "musica": {
   "titulo": "Fragments Of Bangkok", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/625/625.mp3",
   "tramos": [
-   {"de": 0, "a": 17.5, "ini": 144.11, "vel": 1.0, "vol": 0, "sale": 0.6, "que": "un solo tramo"}
+   {"de": 0, "a": 10.167, "ini": 144.11, "vel": 1.0, "vol": 0, "que": "un solo tramo"},
+   {"de": 10.167, "a": 17.5, "vol": 4, "sale": 0.6, "que": "la pista baja aquí; se compensa"}
   ]
  },
  "efectos": [

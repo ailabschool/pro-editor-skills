@@ -4,14 +4,14 @@
  "musica": {
   "titulo": "Jazz 1", "autor": "Francisco Alvear", "url": "https://assets.mixkit.co/music/639/639.mp3",
   "tramos": [
-   {"de": 0, "a": 10.417, "ini": 39.65, "vol": 0, "que": "la banda completa"},
+   {"de": 0, "a": 10.417, "ini": 39.62, "vol": -1, "entra": 0.04, "que": "la banda completa"},
    {"de": 10.417, "a": 11.0, "vol": 2, "graves": 420, "sale": 0.04, "que": "sin contrabajo"},
    {"de": 11.542, "a": 13.79, "vol": 4, "graves": 420, "entra": 0.02, "sale": 0.05, "que": "los demás, flacos"},
-   {"de": 14.417, "a": 21.5, "ini": 4.385, "vol": 2, "entra": 0.004, "sale": 1.2, "agudos": 520, "que": "vuelve el contrabajo, solo"}
+   {"de": 14.417, "a": 21.5, "ini": 4.385, "vol": -1, "entra": 0.004, "sale": 1.2, "agudos": 3000, "que": "vuelve el contrabajo, solo"}
   ]
  },
  "efectos": [
-  {"s": 0.04, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pico": 0.12, "antes": 0.03, "cola": 0.3, "que": "arranca"},
+  {"s": 0.06, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -12, "pico": 0.12, "antes": 0.03, "cola": 0.3, "que": "arranca"},
   {"s": 1.79, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -14, "pan": 0.3, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "al de atrás"},
   {"s": 4.6, "url": "https://assets.mixkit.co/active_storage/sfx/1436/1436.wav", "vol": -7, "pico": 0.78, "antes": 0.06, "cola": 0.3, "que": "negativo"},
   {"s": 4.72, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -1, "pico": 0.17, "antes": 0.03, "cola": 1.2, "baja": 2, "que": "EL BAJO"},
@@ -19,7 +19,7 @@
   {"s": 9.52, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -14, "pan": 0.2, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "una prueba"},
   {"s": 10.42, "url": "https://assets.mixkit.co/active_storage/sfx/1808/1808.wav", "vol": -3, "pico": 0.275, "antes": 0.05, "cola": 0.25, "que": "interruptor"},
   {"s": 13.02, "url": "https://assets.mixkit.co/active_storage/sfx/1105/1105.wav", "vol": -16, "pan": 0.2, "pico": 0.33, "antes": 0.1, "cola": 0.3, "que": "el ritmo pierde el piso"},
-  {"s": 14.43, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 0, "pico": 0.17, "antes": 0.06, "cola": 1.1, "que": "regresa"},
+  {"s": 14.43, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 0, "graves": 60, "pico": 0.17, "antes": 0.06, "cola": 1.1, "que": "regresa"},
   {"s": 16.0, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -13, "pan": -0.2, "pico": 0.35, "antes": 0.2, "cola": 0.3, "que": "mosaico"},
   {"s": 17.9, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -12, "pan": 0.2, "pico": 0.17, "antes": 0.08, "cola": 0.3, "que": "la foto"}
  ],

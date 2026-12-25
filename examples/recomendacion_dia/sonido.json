@@ -1,0 +1,27 @@
+{
+ "idea": "Una caricatura de 1953 pide una banda de swing y un proyector. La ráfaga del principio no lleva un golpe por corte, lleva el rodar de la película; los golpes se guardan para las tarjetas.",
+ "dur": 23.375,
+ "musica": {
+  "titulo": "Swing is the Answer", "autor": "Diego Nava", "url": "https://assets.mixkit.co/music/526/526.mp3",
+  "tramos": [
+   {"de": 0, "a": 5.79, "ini": 56.35, "vel": 0.96, "vol": -1, "que": "la clase más brillante"},
+   {"de": 5.79, "a": 14.375, "vol": 0, "que": "día tres"},
+   {"de": 14.375, "a": 18.875, "vol": -4, "agudos": 3000, "que": "el cartel"},
+   {"de": 18.875, "a": 23.375, "vol": 0, "sale": 1.2, "que": "dibujos y metáforas"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/1442/1442.wav", "vol": -9, "pan": 0.2, "pico": 5.0, "antes": 0.04, "cola": 3.06, "sale": 0.04, "que": "la película corre"},
+  {"s": 3.14, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -3, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "se detiene"},
+  {"s": 4.1, "url": "https://assets.mixkit.co/active_storage/sfx/1474/1474.wav", "vol": -10, "pan": 0.4, "pico": 1.065, "antes": 0.35, "cola": 0.7, "que": "pasa el avión"},
+  {"s": 5.81, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -1, "pico": 0.17, "antes": 0.08, "cola": 1.0, "baja": 2, "que": "día tres"},
+  {"s": 7.56, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -12, "pan": -0.3, "pico": 0.11, "antes": 0.08, "cola": 0.25, "que": "corte"},
+  {"s": 10.73, "url": "https://assets.mixkit.co/active_storage/sfx/3108/3108.wav", "vol": -13, "vel": 0.944, "pan": 0.2, "pico": 0.225, "antes": 0.1, "cola": 0.9, "que": "el sistema solar"},
+  {"s": 12.31, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": -0.2, "pico": 0.12, "antes": 0.03, "cola": 0.15, "que": "corte"},
+  {"s": 14.39, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "vel": 1.05, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "A de Átomo"},
+  {"s": 16.9, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -10, "pan": 0.2, "pico": 0.61, "antes": 0.03, "cola": 0.7, "sale": 0.05, "que": "quince minutos"},
+  {"s": 18.9, "url": "https://assets.mixkit.co/active_storage/sfx/1105/1105.wav", "vol": -10, "pan": -0.2, "pico": 0.33, "antes": 0.15, "cola": 0.3, "que": "el mapa"},
+  {"s": 21.77, "url": "https://assets.mixkit.co/active_storage/sfx/358/358.wav", "vol": -16, "pan": 0.2, "pico": 4.0, "antes": 0.05, "cola": 1.4, "sale": 0.6, "que": "la ciudad"}
+ ],
+ "sale": 1.0
+}

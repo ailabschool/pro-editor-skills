@@ -1,88 +1,132 @@
-"""Reconstrucción completa (175 cuadros, 23.976 fps) del reel DfSJ2P5hE-3 «portal en el iris» -> edl.json.
-Tiempos, radios y cadencia medidos cuadro a cuadro (references/DfSJ2P5hE-3/analisis.md).
+#!/usr/bin/env python3
+"""«Un parpadeo»: portal en el iris con un ojo filmado en macro. Escribe los EDL de los dos formatos.
 
-  python3 build_edl.py            # reconstrucción fiel (sin borde ni texto)
-  python3 build_edl.py --ailab    # versión AI Lab School: aro naranja #ff7a1a + una palabra en Montserrat en el gancho
-  python3 build_edl.py --formato 9:16 [--ailab]   # vertical 1080×1920 -> edl_916.json / edl_ailab_916.json
-  python3 ../../kit/proedit.py edl.json --still 44 cuadro.png
-  python3 ../../kit/proedit.py edl.json salida.mp4
-"""
-import json, os, sys
-D = os.path.dirname(os.path.abspath(__file__))
-AILAB = "--ailab" in sys.argv
-FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "16:9"
-assert FORMATO in ("16:9", "9:16"), "--formato 16:9 | 9:16"
-V = FORMATO == "9:16"       # en vertical el plugin mide radios y barrido contra el ancho (lado corto): RADIO y PAN no cambian
+    python3 build_edl.py                    # edl.json (16:9) y edl_ailab.json
+    python3 build_edl.py --formato 9:16     # edl_916.json y edl_ailab_916.json
 
-# ---- cámara: radio de la pupila/ventana en altos de cuadro (escala del ojo = r / 0.117)
-RADIO = [[0, .117], [8, .117], [22, .118], [23, .119], [32, .131],                       # espera con respiración (+1 %)
-         [36, .212], [38, .272], [40, .320], [42, .372], [44, .420], [46, .455], [48, .523], [52, .616], [54, .675],
-         [56, .694], [57, .745], [59, .764], [60, .780],                                # empuje: ~+0.0235 H por cuadro
-         [118, .820], [120, .790], [122, .763], [124, .717], [126, .690], [128, .651], [130, .617], [132, .567],
-         [134, .535], [136, .502], [138, .464], [140, .423], [142, .386], [144, .345], [146, .314], [147, .296],
-         [148, .277], [149, .256], [150, .238], [151, .207], [152, .180], [153, .161], [154, .145], [155, .130],
-         [156, .117], [174, .117]]                                                      # regreso: ~-0.0185 H por cuadro
-# ---- látigo vertical (en altos de cuadro): piel/ceja arriba -> ojo en 5 cuadros, y de vuelta al final
-PAN = [[0, 1.5], [3, 1.47], [4, 1.2], [5, .62], [6, .30], [7, .08], [8, 0], [166, 0], [167, .08], [168, .30], [169, .62],
-       [170, 1.2], [171, 1.47], [174, 1.5]]
+La pupila es la ventana. Primera zambullida: todo lo que has visto, en ráfaga, y todo rima con el iris (anillos, chispas,
+rayos). El ojo parpadea de verdad. Segunda zambullida: una sola cosa, la salida de un túnel. La luz es el párpado que se abre y
+el último cuadro es el primero: se repite sin corte. Radios y cadencia medidos en el reel (references/DfSJ2P5hE-3/analisis.md)."""
+import argparse, json, os
 
-def tres(f, item, vars_=("pos", "neg", "pos"), paso=2, zs=(1, 1, 1)):
-    """Un plano de la ráfaga = 3 variantes × 2 cuadros."""
-    return [[f + j * paso, dict(item, var=v, **({"z": zs[j]} if zs[j] != 1 else {}))] for j, v in enumerate(vars_)]
+AQUI = os.path.dirname(os.path.abspath(__file__))
+F = 1 / 24.0
 
-S = "src/"
-VENAS_A = {"gen": "venas", "seed": 3}
-VENAS_B = {"gen": "venas", "seed": 8, "raices": [[-.05, .1, .45]], "grosor": .09}
-MULT = {"gen": "multitud"}
-TUNEL = {"gen": "tunel"}
-COSTILLAS = {"gen": "imagen", "src": S + "cma_140473.jpg", "recorte": [.0, .05, .55, .95], "espejo": True}
-DESNUDOS = {"gen": "imagen", "src": S + "cma_143142.jpg", "recorte": [.05, .08, .95, .92]}
-ESQUELETOS = {"gen": "imagen", "src": S + "cma_157194.jpg", "recorte": [.02, .05, .98, .9], "inv": True}
+# ---- la toma del ojo: centro de la pupila medido en el clip [segundo, x, y]
+PUPILA = [[round(c * F, 3), x, y] for c, x, y in (
+    (0, .499, .474), (27, .498, .474), (36, .496, .481), (42, .492, .486), (48, .491, .484), (57, .492, .485), (60, .479, .483), (66, .477, .480),
+    (69, .489, .476), (76, .488, .475), (81, .488, .474), (90, .492, .476), (96, .496, .483), (105, .492, .488), (111, .485, .490), (120, .476, .496))]
+# ---- qué cuadro del clip se ve en cada cuadro de la pieza (el parpadeo es el filmado, a su velocidad)
+RELOJ = [[f, round(c * F, 3)] for f, c in ((0, 36), (24, 57), (60, 62), (134, 68), (164, 72), (171, 79), (192, 100), (262, 111), (285, 6), (315, 36), (327, 47))]
+RELOJ.insert(8, [284.99, round(111 * F, 3)])
+VEN, LLENO, DUR = [[25, 166], [194, 256]], [[61, 134], [256, 285]], 315
 
-C = []
-# -- entrada: la pupila parpadea blanco/negro/blanco y se vuelve ventana (cada imagen dura 2 cuadros)
-C += [[23, {"gen": "blanco"}], [24, {"gen": "negro"}], [25, {"gen": "blanco"}]]
-C += [[26, {"gen": "marmol", "seed": 1}], [28, {"gen": "marmol", "seed": 1, "var": "neg"}], [30, {"gen": "marmol", "seed": 4}]]
-C += tres(32, VENAS_A)
-C += tres(38, {"gen": "nube"})
-C += tres(44, MULT) + [[50, dict(MULT, seed=5)], [52, dict(MULT, seed=5, var="neg")], [54, dict(MULT, seed=5)]]
-C += [[56, {"gen": "ojo_ascii"}], [57, {"gen": "ojo_ascii", "var": "neg"}], [59, {"gen": "ojo_ascii"}]]
-# -- ráfaga a cuadro completo (61-117): 6 cuadros por plano = positivo / negativo (o gris) / positivo, 2 cuadros cada uno
-C += [[61, {"gen": "ojo_puntos"}], [63, {"gen": "ojo_puntos", "var": "neg"}], [65, {"gen": "ojo_puntos", "z": 1.25}], [66, {"gen": "ojo_puntos", "z": 1.5}]]
-C += [[67, {"gen": "malla", "z": 1.18}], [68, {"gen": "malla", "z": 1.05}], [69, {"gen": "malla", "var": "neg"}], [71, {"gen": "malla", "z": .97}]]
-C += [[73, {"gen": "manos_lineas", "z": 1.3, "blur": .004}], [74, {"gen": "manos_lineas"}], [75, {"gen": "manos_lineas", "var": "neg"}], [77, {"gen": "manos_lineas"}]]
-C += tres(79, {"gen": "figura_ondas"})
-C += [[85, dict(ESQUELETOS, recorte=[.3, .05, .8, .6])],                                   # 7 cuadros: disolvencia y simetría
-      [86, dict(ESQUELETOS, recorte=[.3, .05, .8, .6], mezcla=[dict(COSTILLAS, duotono=["#4a0f1e", "#f2ecec"]), .6])],
-      [87, dict(COSTILLAS, duotono=["#4a0f1e", "#f2ecec"])], [88, COSTILLAS], [89, dict(COSTILLAS, bulto=.2)],
-      [90, dict(COSTILLAS, var="neg", z=1.25)], [91, dict(COSTILLAS, var="neg")]]
-C += [[92, dict(DESNUDOS, duotono=["#d8402a", "#1a2230"], inv=True)], [94, dict(DESNUDOS, var="osc")], [96, dict(DESNUDOS, pct=[20, 99])]]
-ACC = [[.3, .5, .42, "#b3261e", .85], [.72, .4, .4, "#3f6fb5", .8]]
-C += [[98, dict(ESQUELETOS, acentos=ACC)], [100, ESQUELETOS], [102, dict(ESQUELETOS, var="osc")]]
-C += [[104, TUNEL], [106, dict(TUNEL, var="gris")], [108, dict(TUNEL, var="neg")]]
-C += [[110, {"gen": "termico"}], [112, {"gen": "termico", "var": "osc"}], [114, {"gen": "termico", "var": "negc"}]]
-C += [[116, {"gen": "rayosx"}]]
-# -- regreso: la imagen vuelve a ser ventana (118) y encoge dentro de la pupila
-C += [[118, {"gen": "rayosx", "var": "gris"}], [120, {"gen": "rayosx", "var": "negc"}]]
-f = 122
-for base in (VENAS_A, VENAS_B, VENAS_A, VENAS_B):
-    C += tres(f, base, ("pos", "neg", "pos") if base is VENAS_A else ("pos", "neg", "pos")); f += 6
-C += [[146, TUNEL], [148, dict(TUNEL, var="gris")], [150, {"gen": "termico", "var": "osc"}]]
 
-shot = {"scene": "ip_portal", "dur": 175, "look": "none",
-        "ojo": {}, "radio": RADIO, "pan": PAN, "ventana": [23, 152], "lleno": [61, 118], "contenido": C, "dentado": .018,
-        "finish": {"vignette": 0, "grain": .012, "bloom": 0, "soft": 0, "ca": 0, "cap": 1}}
-edl = {"w": 1920, "h": 1080, "fps": 23.976, "finish": {"vignette": 0, "grain": .012, "bloom": 0, "soft": 0, "ca": 0, "cap": 1},
-       "shots": [shot]}
-if AILAB:
-    shot["borde"] = {"color": "#ff7a1a", "px": .007, "brillo": .5}
-    # una sola palabra, solo en el gancho (cuadros 8-22, antes de que la pupila se abra)
-    shot["gfx"] = [{"type": "title", "text": "MIRA", "size": .15, "weight": "Black", "color": "#ffffff", "x": .5, "y": .8,
-                    "start": 8, "dur": 15, "fade_in": 2, "fade_out": 0, "tracking": -.02, "shadow": .06}]
-if V:
-    edl["w"], edl["h"] = 1080, 1920
-    for g in shot.get("gfx", []):                          # el título del motor va en fracción del alto: mitad de tamaño y dentro del área segura
-        g.update(size=.085, y=.7)
-out = os.path.join(D, ("edl_ailab" if AILAB else "edl") + ("_916" if V else "") + ".json")
-json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("escrito", out, "| cambios de contenido:", len(C))
+def radios(r0):
+    """Radio de la ventana en lados cortos: respira, empuja +0.0235 por cuadro, corta en 0.77, regresa −0.0195 y frena."""
+    R = [[0, r0], [24, r0 * 1.03], [32, r0 * 1.10], [60, .77], [61, .77], [134, .82]]
+    R += [[164, r0 * 1.32], [167, r0 * 1.1], [170, r0], [193, r0 * 1.02], [214, r0 * 1.35], [236, .40], [255, .78], [285, r0 * 1.10], [314, r0]]
+    return [[f, round(r, 4)] for f, r in R]
+
+
+# ---- etalonaje: dos tintas sacadas del propio iris (oro y negro) y una plata fría
+ORO = {"stops": [[0, "#050302"], [.3, "#4a230a"], [.6, "#c47d22"], [.85, "#f2cf85"], [1, "#fff6e0"]], "mix": .9}
+PLATA = {"stops": [[0, "#030405"], [.4, "#3b4146"], [.75, "#a9aeb0"], [1, "#f6f5f1"]], "mix": 1}
+VERDE = {"stops": [[0, "#020504"], [.35, "#143f3c"], [.7, "#7dbcae"], [1, "#f1fbf4"]], "mix": .6}
+
+
+def tn(negro=.04, blanco=.95, gamma=1.2, sat=1.0, **luz):
+    return {"negro": negro, "blanco": blanco, "gamma": gamma, "sat": sat, **({"luz": luz} if luz else {})}
+
+
+def toma(n, seg, cam=None, t=None, vel=1.0):
+    return {"gen": "toma", "src": f"src/{n}.mp4", "in": seg, "speed": vel, "cam": cam or {"s": 1.0}, "tono": t or tn()}
+
+
+def z(t, k):
+    c = dict(t["cam"]); m = k
+    c["s"] = round(c["s"] * m, 3); c["x"] = round(c.get("x", 0) * m, 3); c["y"] = round(c.get("y", 0) * m, 3)
+    return dict(t, cam=c)
+
+
+def motivo(f, t, *estados):
+    """Un motivo de la ráfaga: el clip corre y cada 2 o 3 cuadros cambia de tinta, de signo o de tamaño.
+    estado = (cuadros, look, "pos"|"neg", escala)"""
+    out = []
+    for n, look, var, k in estados:
+        out.append([f, dict(z(t, k), desde=f if not out else out[0][0], look=look, var=var)]); f += n
+    return out
+
+
+def pieza(v):
+    c = lambda s=1.0, x=0, y=0: {"s": s, "x": x, "y": y}
+    # encuadres: el centro de cada motivo cae en la pupila
+    gota = toma("gota", .55, c(1.5, .02, -.10) if not v else c(1.0, .06, 0), tn(.10, .92, 1.9, 1, x=.5, y=.5, r=.25, hasta=.95, caida=.85, orilla="#0a0a0a"))
+    luces = toma("luces", .1, c(1.3, -.13, 0) if not v else c(1.0, -.42, 0), tn(.03, .8, .95, 1))
+    chispa = toma("chispa", 0, c(1.7, -.12, .34) if not v else c(1.5, -.34, .24), tn(.02, .85, .8, 1))
+    fuego = toma("fuego", .2, c(1.05), tn(.05, .85, 1.1, 1))
+    ola = toma("ola", .3, c(1.1), tn(.10, .95, 1.5, 1))
+    gente = toma("gente", .1, c(1.25, 0, -.08) if not v else c(1.1, 0, -.04), tn(.10, .9, 1.7, 1))
+    mano = toma("mano", .3, c(1.3, .05, .10) if not v else c(1.0, .55, 0), tn(.02, .55, .8, 1))
+    publico = toma("publico", .1, c(1.6, 0, -.24) if not v else c(1.35, 0, -.13), tn(.04, .85, 1.0, 1))
+    jinete = toma("jinete", .3, c(1.5, .0, -.02) if not v else c(1.2, .0, .0), tn(.05, .75, 1.3, 1))
+    danza = toma("danza", .3, c(1.25, -.08, 0) if not v else c(1.0, -.25, 0), tn(.10, .8, 1.5, 1))
+    P, N = "pos", "neg"
+    C = [[25, {"gen": "blanco"}], [26, {"gen": "negro"}], [27, {"gen": "blanco"}]]
+    # ventana chica: aquí sí van positivo y negativo cada 2 cuadros (ocupa menos de la cuarta parte)
+    C += motivo(28, luces, (2, PLATA, P, 1), (2, PLATA, N, 1), (2, ORO, P, 1))
+    C += motivo(34, gota, (2, PLATA, P, 1), (2, PLATA, N, 1), (2, PLATA, P, 1.2))
+    C += motivo(40, chispa, (2, ORO, P, 1), (2, PLATA, N, 1), (2, ORO, P, 1.25))
+    C += motivo(46, publico, (3, ORO, P, 1), (2, PLATA, P, 1.15), (3, ORO, P, 1.3))
+    C += motivo(54, luces, (3, ORO, P, 1), (7, PLATA, P, 1))
+    # a cuadro completo: cambia de tinta y de tamaño; un negativo por segundo, no más
+    C += motivo(61, luces, (2, PLATA, P, 1), (3, ORO, P, 1.25))
+    C += motivo(66, fuego, (3, ORO, P, 1), (2, PLATA, P, 1.15), (3, ORO, P, 1.3))
+    C += motivo(74, mano, (3, PLATA, P, 1), (2, ORO, P, 1.1), (3, PLATA, P, 1.25))
+    C += motivo(82, gente, (3, PLATA, P, 1), (2, PLATA, N, 1), (3, ORO, P, 1.2))
+    C += motivo(90, chispa, (3, ORO, P, 1), (2, PLATA, P, 1.2), (3, ORO, P, 1.4))
+    C += motivo(98, danza, (3, ORO, P, 1), (2, PLATA, P, 1.1), (4, ORO, P, 1.25))
+    C += motivo(107, ola, (3, PLATA, P, 1), (2, ORO, P, 1.1), (3, PLATA, P, 1.25))
+    C += motivo(115, publico, (2, ORO, P, 1), (3, ORO, P, 1.25))
+    C += motivo(120, jinete, (3, ORO, P, 1), (2, PLATA, P, 1.12), (4, ORO, P, 1.3))
+    C += motivo(129, gota, (3, PLATA, P, 1), (4, PLATA, P, 1.15))
+    # regreso: dos imágenes que se turnan mientras la ventana se cierra
+    for j, f in enumerate(range(136, 160, 6)):
+        C += motivo(f, (luces, gota)[j % 2], (2, (ORO, PLATA)[j % 2], P, 1), (2, PLATA, N if j > 1 else P, 1), (2, (ORO, PLATA)[j % 2], P, 1))
+    C += motivo(160, chispa, (2, ORO, P, 1), (4, PLATA, P, 1))
+    # segunda zambullida: un solo plano, sin cortes
+    tun = toma("tunel", 0.0, c(1.24, .0, -.115) if not v else c(1.16, .0, -.075), tn(.03, .92, 1.1, 1), 1.56)
+    C += [[194, dict(tun, desde=194, look=VERDE)]]
+
+    r0 = .108 if not v else .192
+    ojo = {"src": "src/ojo.mp4", "reloj": RELOJ, "pupila": PUPILA, "r_clip": .096, "r_pantalla": r0, "cx": .495, "cy": .48,
+           "tono": tn(.05, 1.0, 1.75, .92, x=.495, y=.48, r=.34 if not v else .5, hasta=1.05 if not v else 1.25, caida=.88, orilla="#1c0c08"),
+           "look": {"stops": [[0, "#040202"], [.35, "#5a3018"], [.7, "#a87a4c"], [1, "#7d7166"]], "mix": .3}}
+    return {"scene": "ip_portal", "dur": DUR, "look": "none", "ojo": ojo, "radio": radios(r0), "ventana": VEN, "lleno": LLENO,
+            "contenido": C, "dentado": .003, "escala_contenido": .5, "r_lleno": .77}
+
+
+def armar(v, marca=False):
+    p = pieza(v)
+    if marca:
+        NAR = {"stops": [[0, "#050302"], [.3, "#58240b"], [.6, "#e86d1a"], [.86, "#ffbe88"], [1, "#fff2e6"]], "mix": 1}
+        for _, it in p["contenido"]:
+            if it.get("look") in (ORO, VERDE):
+                it["look"] = NAR
+        x, tam = (.08, .031) if v else (.055, .054)
+        t = lambda txt, y, a, d, col="#ffffff", w="SemiBold": {"type": "title", "text": txt, "x": x, "y": y, "anchor": "l", "size": tam, "weight": w, "color": col,
+                                                                 "tracking": -.03, "start": a, "dur": d, "shadow": .3, "over_finish": True}
+        y = (.712, .752) if v else (.835, .905)
+        p["gfx"] = [t("Todo compite por tu mirada.", y[1], 0, 25), t("Elige", y[0], 172, 30), t("una sola cosa.", y[1], 178, 24, "#ff7a1a", "Bold")]
+    return {"w": 1080 if v else 1920, "h": 1920 if v else 1080, "fps": 24,
+            "finish": {"vignette": 0, "grain": .035, "bloom": 0, "soft": 0, "ca": 0, "cap": 1.0}, "shots": [p], "captions": [], "gfx": []}
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--formato", default="16:9", choices=["16:9", "9:16"])
+    v = ap.parse_args().formato == "9:16"
+    for n, marca in (("edl", False), ("edl_ailab", True)):
+        n += "_916.json" if v else ".json"
+        json.dump(armar(v, marca), open(os.path.join(AQUI, n), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(n, DUR, "cuadros")

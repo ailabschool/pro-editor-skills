@@ -1,0 +1,104 @@
+{
+ "aviso": "Clips de Mixkit (licencia gratuita de Mixkit): se pueden usar dentro de un video, también comercial, pero no redistribuir sueltos. Por eso no vienen en el repo: este comando los baja de su fuente y los corta igual.",
+ "archivos": [
+  {
+   "a": "src/ventana.mp4",
+   "url": "https://assets.mixkit.co/videos/3361/3361-2160.mp4",
+   "ini": 1.0,
+   "dur": 6.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/curva.mp4",
+   "url": "https://assets.mixkit.co/videos/3317/3317-2160.mp4",
+   "ini": 10.4,
+   "dur": 3.4,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/bosque.mp4",
+   "url": "https://assets.mixkit.co/videos/3410/3410-2160.mp4",
+   "ini": 0.6,
+   "dur": 5.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/abrazo.mp4",
+   "url": "https://assets.mixkit.co/videos/3341/3341-2160.mp4",
+   "ini": 0.0,
+   "dur": 3.4,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cabanas.mp4",
+   "url": "https://assets.mixkit.co/videos/3325/3325-2160.mp4",
+   "ini": 1.0,
+   "dur": 3.0,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/espera.mp4",
+   "url": "https://assets.mixkit.co/videos/3313/3313-2160.mp4",
+   "ini": 0.3,
+   "dur": 4.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cumbre.mp4",
+   "url": "https://assets.mixkit.co/videos/3335/3335-2160.mp4",
+   "ini": 0.4,
+   "dur": 4.6,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/fotos.mp4",
+   "url": "https://assets.mixkit.co/videos/3309/3309-2160.mp4",
+   "ini": 2.4,
+   "dur": 6.4,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/luna.mp4",
+   "url": "https://assets.mixkit.co/videos/3350/3350-2160.mp4",
+   "ini": 1.0,
+   "dur": 4.4,
+   "tam": [
+    2560,
+    1440
+   ],
+   "fps": 24
+  }
+ ]
+}

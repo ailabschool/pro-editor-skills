@@ -1,0 +1,27 @@
+{
+ "idea": "La patineta manda: rueda desde el primer cuadro y crece con la bajada. Cuando dice que la calle era la misma, la rueda se queda sola un momento y ya no da miedo.",
+ "dur": 21.0,
+ "musica": {
+  "titulo": "Billy the Kid", "autor": "Arulo", "url": "https://assets.mixkit.co/music/399/399.mp3",
+  "tramos": [
+   {"de": 0, "a": 11.933, "ini": 21.56, "vel": 0.97, "vol": 0, "que": "el miedo"},
+   {"de": 11.933, "a": 14.2, "vol": -9, "agudos": 400, "que": "la calle era la misma"},
+   {"de": 14.2, "a": 16.733, "vol": 0, "que": "lo que ves"},
+   {"de": 16.733, "a": 21.0, "vol": -3, "sale": 1.8, "que": "míralo otra vez"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/2101/2101.wav", "vol": -9, "pan": -0.2, "pico": 2.0, "antes": 0.04, "cola": 2.7, "sale": 0.2, "que": "ruedas"},
+  {"s": 1.69, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -12, "pan": 0.4, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "dobla"},
+  {"s": 2.95, "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav", "vol": -3, "pico": 0.265, "antes": 0.05, "cola": 0.5, "que": "suben a la patineta"},
+  {"s": 5.42, "url": "https://assets.mixkit.co/active_storage/sfx/2101/2101.wav", "vol": -7, "pan": 0.1, "pico": 3.0, "antes": 0.1, "cola": 2.0, "sale": 0.2, "que": "la bajada"},
+  {"s": 7.49, "url": "https://assets.mixkit.co/active_storage/sfx/1172/1172.wav", "vol": -13, "pan": -0.2, "pico": 5.0, "antes": 0.1, "cola": 4.2, "sale": 0.5, "que": "el aire"},
+  {"s": 7.49, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -4, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "más empinada"},
+  {"s": 11.95, "url": "https://assets.mixkit.co/active_storage/sfx/2101/2101.wav", "vol": -5, "pico": 1.5, "antes": 0.05, "cola": 2.2, "sale": 0.4, "que": "la misma calle"},
+  {"s": 14.22, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -9, "pan": 0.4, "pico": 0.72, "antes": 0.35, "cola": 0.4, "que": "la curva"},
+  {"s": 15.49, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -5, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "lo que ves"},
+  {"s": 16.75, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "vel": 0.95, "pico": 0.17, "antes": 0.08, "cola": 1.0, "que": "míralo otra vez"},
+  {"s": 17.0, "url": "https://assets.mixkit.co/active_storage/sfx/2094/2094.wav", "vol": -12, "pan": 0.4, "antes": 0.2, "cola": 1.6, "sale": 1.0, "que": "se aleja"}
+ ],
+ "sale": 1.4
+}

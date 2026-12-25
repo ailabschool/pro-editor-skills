@@ -360,7 +360,9 @@
    "dur": 42,
    "look": "none",
    "texto": "DÍA 3",
-   "etiqueta": "CLASES ANIMADAS"
+   "etiqueta": "CLASES ANIMADAS",
+   "fuente_etiqueta": "serif",
+   "linea": "#363535"
   },
   {
    "src": "src/atomo_rojo.mp4",
@@ -492,7 +494,13 @@
    "scene": "rd_tarjeta_cartel",
    "dur": 108,
    "look": "none",
-   "src": "src/cartel.png"
+   "src": "src/cartel.png",
+   "linea": "#363535",
+   "ancho": [
+    0.565,
+    0.64
+   ],
+   "y": 0.44
   },
   {
    "src": "src/mapa.mp4",
@@ -578,15 +586,15 @@
        6
       ],
       [
-       "quizá",
+       "una",
        9
       ],
       [
-       "la",
+       "de las",
        12
       ],
       [
-       "clase",
+       "clases",
        15
       ],
       [
@@ -594,22 +602,23 @@
        15
       ],
       [
-       "brillante",
+       "bonitas",
        21,
        true
       ]
      ]
     },
     {
-     "estilo": "grande",
+     "estilo": "serif2",
      "palabras": [
       [
-       "EN",
+       "en",
        39
       ],
       [
-       "ANIMACIÓN",
-       48
+       "animación",
+       48,
+       true
       ]
      ]
     },
@@ -617,11 +626,11 @@
      "estilo": "chica",
      "palabras": [
       [
-       "jamás",
+       "que",
        63
       ],
       [
-       "hecha",
+       "he visto",
        66
       ]
      ]
@@ -693,11 +702,11 @@
     },
     {
      "f": 24,
-     "t": "de compartir las mejores"
+     "t": "de compartir clases animadas"
     },
     {
      "f": 51,
-     "t": "clases animadas de la historia."
+     "t": "que vale la pena volver a ver."
     },
     {
      "f": 83,
@@ -751,7 +760,10 @@
      "f": 391,
      "t": "Así se debería explicar la IA."
     }
-   ]
+   ],
+   "sombra": 0.3,
+   "sombra_a": 0.95,
+   "sombra_color": "#0d0700"
   }
  ]
 }

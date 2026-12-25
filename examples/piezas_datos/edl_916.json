@@ -2,143 +2,21 @@
  "w": 1080,
  "h": 1920,
  "fps": 24,
- "finish": {
-  "grain": 0,
-  "vignette": 0,
-  "bloom": 0,
-  "soft": 0,
-  "ca": 0,
-  "cap": 1
- },
+ "finish": {"grain": 0.032, "vignette": 0.34, "bloom": 0.22, "soft": 0.35, "ca": 0.001, "cap": 0.98, "contrast": 1.16, "pivot": 92, "saturation": 1.0},
+ "piel_edl": {"como": "zoom-infinito-mosaico", "acento": "#e8b35c", "enfasis": {"tipo": "color", "color": "#ffe3b0", "fuente": "InstrumentSerif-Italic", "escala": 1.12, "tracking": -0.02}, "color_dato": "#e8b35c", "finish": {"grain": 0.032, "vignette": 0.34, "bloom": 0.22, "soft": 0.35, "ca": 0.001, "cap": 0.98, "contrast": 1.16, "pivot": 92, "saturation": 1.0}},
  "shots": [
-  {
-   "scene": "bl_dato",
-   "piel": "ai-lab-school",
-   "dur": 60,
-   "clean": true,
-   "acabado": true,
-   "valor": 73,
-   "sufijo": "%",
-   "texto": "de los equipos ya *usa IA* cada semana",
-   "grafica": "barra",
-   "etiqueta": "Adopción",
-   "fuente": "Dato de ejemplo"
-  },
-  {
-   "scene": "bl_dato",
-   "piel": "subtitulado-luminoso",
-   "dur": 60,
-   "clean": true,
-   "acabado": true,
-   "valor": 38,
-   "sufijo": "%",
-   "texto": "ya cambió *cómo trabaja*",
-   "grafica": "anillo",
-   "fuente": "Dato de ejemplo"
-  },
-  {
-   "scene": "bl_dato",
-   "piel": "kinetic-typography-video-ensayo",
-   "dur": 72,
-   "clean": true,
-   "acabado": true,
-   "valor": 62,
-   "sufijo": "%",
-   "texto": "lo prueba *una vez* y lo deja",
-   "grafica": "puntos",
-   "fuente": "Dato de ejemplo"
-  },
-  {
-   "scene": "bl_dato",
-   "piel": "animacion-papel-rojo-negro",
-   "dur": 54,
-   "clean": true,
-   "acabado": true,
-   "valor": 1200,
-   "prefijo": "$",
-   "texto": "al mes *en nada*",
-   "fuente": "Dato de ejemplo"
-  },
-  {
-   "scene": "bl_comparacion",
-   "piel": "cinematographic-text",
-   "dur": 84,
-   "clean": true,
-   "acabado": true,
-   "a": {
-    "valor": 6,
-    "sufijo": " h",
-    "texto": "cada reporte, a mano"
-   },
-   "b": {
-    "valor": 40,
-    "sufijo": " min",
-    "texto": "con un agente"
-   }
-  },
-  {
-   "scene": "bl_barras",
-   "piel": "montaje-collage-papel",
-   "dur": 84,
-   "clean": true,
-   "acabado": true,
-   "titulo": "Dónde se va *la semana*",
-   "fuente": "Dato de ejemplo",
-   "items": [
-    {
-     "texto": "Correo",
-     "valor": 11,
-     "sufijo": " h",
-     "clave": true
-    },
-    {
-     "texto": "Juntas",
-     "valor": 8,
-     "sufijo": " h"
-    },
-    {
-     "texto": "Trabajo real",
-     "valor": 5,
-     "sufijo": " h"
-    }
-   ]
-  },
-  {
-   "scene": "bl_linea",
-   "piel": "montaje-biografia-texto-grande",
-   "dur": 132,
-   "clean": true,
-   "acabado": true,
-   "titulo": "Historia corta",
-   "hitos": [
-    {
-     "cuando": "1956",
-     "texto": "Se le pone nombre a la *inteligencia artificial*"
-    },
-    {
-     "cuando": "1997",
-     "texto": "Una máquina gana al campeón de ajedrez"
-    },
-    {
-     "cuando": "2022",
-     "texto": "Cualquiera puede *platicar* con una"
-    }
-   ]
-  },
-  {
-   "scene": "bl_comparacion",
-   "piel": "comic-edit",
-   "dur": 60,
-   "clean": true,
-   "acabado": true,
-   "a": {
-    "valor": 3,
-    "texto": "intentos"
-   },
-   "b": {
-    "valor": 1,
-    "texto": "victoria"
-   }
-  }
+  {"scene": "bl_pregunta", "dur": 58, "clean": true, "acabado": true, "texto": "¿por qué no|*se doran*?", "espera": 0, "lugar": "abajo-izq", "toma": {"src": "src/sarten_setas.mp4", "in": 2.6, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "apaga": {"tono": "azul", "cuanto": 0.5}, "cam": {"s": [1.5, 1.38], "x": [0.26, 0.26], "y": [0.02, 0.02]}, "luz": 0.78, "desde": 6}},
+  {"src": "src/corte_setas.mp4", "in": 1.5, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "cam": {"s": [1.12, 1.18], "x": [0.1, 0.1], "y": [-0.05, -0.05]}, "dur": 12, "post": [{"tono": "azul", "cuanto": 0.5, "type": "bl_apaga", "pre": true}]},
+  {"src": "src/vierte_setas.mp4", "in": 0.9, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "cam": {"s": [1.1, 1.16], "x": [0.62, 0.62], "y": [0, 0]}, "dur": 14, "post": [{"tono": "azul", "cuanto": 0.5, "type": "bl_apaga", "pre": true}]},
+  {"src": "src/sarten_setas.mp4", "in": 6.2, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "cam": {"s": [1.02, 1.06], "x": [0.16, 0.16], "y": [0, 0]}, "dur": 9, "post": [{"tono": "azul", "cuanto": 0.5, "type": "bl_apaga", "pre": true}]},
+  {"scene": "bl_dato", "dur": 68, "clean": true, "acabado": true, "valor": 89, "sufijo": " %", "texto": "de una seta cruda|es *agua*", "forma": "pila", "lugar": "arriba-izq", "fuente": "USDA, FoodData Central", "toma": {"src": "src/corte_setas.mp4", "in": 2.9, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "apaga": {"tono": "azul", "cuanto": 0.5}, "cam": {"s": [1.04, 1.1], "x": [0.06, 0.06], "y": [0, 0]}, "luz": 0.66}},
+  {"src": "src/mantequilla.mp4", "in": 1.0, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "cam": {"s": [1.3, 1.36], "x": [0.1, 0.1], "y": [0, 0]}, "dur": 9, "post": [{"tono": "azul", "cuanto": 0.5, "type": "bl_apaga", "pre": true}]},
+  {"src": "src/estufa.mp4", "in": 0.6, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "cam": {"s": [1.06, 1.1], "x": [-0.62, -0.62], "y": [0, 0]}, "dur": 10, "post": [{"tono": "azul", "cuanto": 0.5, "type": "bl_apaga", "pre": true}]},
+  {"src": "src/sarten_setas.mp4", "in": 8.6, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "cam": {"s": [1.9, 1.98], "x": [0.42, 0.42], "y": [0.04, 0.04]}, "dur": 9, "post": [{"tono": "azul", "cuanto": 0.5, "type": "bl_apaga", "pre": true}]},
+  {"scene": "bl_comparacion", "dur": 82, "clean": true, "acabado": true, "a": {"valor": 100, "sufijo": " °C", "texto": "el agua hierve: se *cuecen*", "toma": {"src": "src/sarten_setas.mp4", "in": 0.6, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "apaga": {"tono": "azul", "cuanto": 0.5}, "cam": {"s": [1.15, 1.22], "x": [0.02, 0.02], "y": [0, 0]}}}, "b": {"valor": 140, "sufijo": " °C", "texto": "ya sin agua: se *doran*", "toma": {"src": "src/dorado.mp4", "in": 1.2, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "apaga": {"tono": "azul", "cuanto": 0.5}, "cam": {"s": [1.18, 1.26], "x": [0, 0], "y": [0, 0]}}}, "cuando": 0.34},
+  {"scene": "bl_barras", "dur": 90, "clean": true, "acabado": true, "titulo": "cuánta *agua* llevan", "de": 100, "fuente": "USDA, FoodData Central", "golpes": [7, 25, 42, 59], "lugar": "abajo-izq", "ancho": 0.5, "items": [{"texto": "Lechuga orejona", "valor": 95, "sufijo": " %", "toma": {"src": "src/lechuga.mp4", "in": 0.5, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "apaga": {"tono": "azul", "cuanto": 0.5}, "cam": {"s": [1.05, 1.1], "x": [0.22, 0.22], "y": [0, 0]}, "luz": 0.62}}, {"texto": "Cebolla", "valor": 89, "sufijo": " %", "toma": {"src": "src/cebolla.mp4", "in": 1.0, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "apaga": {"tono": "azul", "cuanto": 0.5}, "cam": {"s": [1.34, 1.4], "x": [-0.46, -0.46], "y": [-0.16, -0.16]}, "luz": 0.68}}, {"texto": "Seta", "valor": 89, "sufijo": " %", "clave": true, "toma": {"src": "src/corte_setas.mp4", "in": 4.4, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "apaga": {"tono": "azul", "cuanto": 0.5}, "cam": {"s": [1.2, 1.26], "x": [0.05, 0.05], "y": [0, 0]}, "luz": 0.62}}, {"texto": "Ajo", "valor": 59, "sufijo": " %", "toma": {"src": "src/ajo.mp4", "in": 1.2, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "apaga": {"tono": "azul", "cuanto": 0.5}, "cam": {"s": [1.05, 1.1], "x": [-0.25, -0.25], "y": [0, 0]}, "luz": 0.62}}]},
+  {"scene": "bl_linea", "dur": 96, "clean": true, "acabado": true, "golpes": [4, 35, 66], "altura": 0.66, "hitos": [{"cuando": "1912", "texto": "Maillard describe *por qué* algo se dora", "toma": {"src": "src/hogaza.mp4", "in": 0.8, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "apaga": {"tono": "azul", "cuanto": 0.5}, "cam": {"s": [1.08, 1.14], "x": [-0.1, -0.1], "y": [0, 0]}, "luz": 0.64}}, {"cuando": "1953", "texto": "Hodge ordena la reacción, paso por paso", "toma": {"src": "src/dorado.mp4", "in": 6.2, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "apaga": {"tono": "azul", "cuanto": 0.5}, "cam": {"s": [1.1, 1.16], "x": [0.05, 0.05], "y": [0, 0]}, "luz": 0.64}}, {"cuando": "hoy", "texto": "tú, frente al *sartén*", "toma": {"src": "src/estufa.mp4", "in": 2.4, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "apaga": {"tono": "azul", "cuanto": 0.5}, "cam": {"s": [1.04, 1.09], "x": [-0.62, -0.62], "y": [0, 0]}, "luz": 0.7}}]},
+  {"src": "src/dorado.mp4", "in": 1.7, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "cam": {"s": [1.3, 1.38], "x": [-0.12, -0.12], "y": [0, 0]}, "dur": 12, "post": [{"tono": "azul", "cuanto": 0.5, "type": "bl_apaga", "pre": true}]},
+  {"scene": "bl_cierre", "dur": 56, "clean": true, "acabado": true, "texto": "primero se va el agua.|luego llega el *sabor*.", "toma": {"src": "src/sarten_setas.mp4", "in": 9.0, "look": {"stops": [[0, "#050302"], [0.24, "#20150e"], [0.52, "#84644a"], [0.8, "#dcc09b"], [1, "#fdf4e4"]], "gamma": 0.88, "mix": 0.54}, "apaga": {"tono": "azul", "cuanto": 0.5}, "cam": {"s": [1.1, 1.02], "x": [0.16, 0.16], "y": [0, 0]}, "luz": 0.62}, "lugar": "centro"}
  ]
 }

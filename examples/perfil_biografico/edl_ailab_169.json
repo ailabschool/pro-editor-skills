@@ -3,59 +3,1252 @@
  "h": 1080,
  "fps": 24,
  "finish": {
-  "vignette": 0.3,
-  "grain": 0.03,
-  "bloom": 0.12,
-  "soft": 0.2,
-  "ca": 0,
+  "vignette": 0.34,
+  "grain": 0.035,
+  "bloom": 0.2,
+  "soft": 0.25,
+  "ca": 0.0008,
   "cap": 1.0,
-  "contrast": 1.12,
-  "saturation": 1.15
+  "contrast": 1.16,
+  "pivot": 84,
+  "saturation": 1.08
  },
  "shots": [
   {
-   "scene": "pb_columnas",
-   "dur": 48,
-   "srcs": [
-    "src/retrato_00_cma125246.jpg",
-    "src/tarjeta_a04_cma285671.jpg",
-    "src/retrato_02_cma149423.jpg",
-    "src/retrato_07_cma157105.jpg",
-    "src/retrato_05_cma144976.jpg",
-    "src/tarjeta_a03_cma169038.jpg",
-    "src/retrato_06_cma152263.jpg",
-    "src/retrato_10_cma155822.jpg",
-    "src/tarjeta_a01_cma162786.jpg"
-   ],
-   "paso": 5.4,
-   "flash": 28,
-   "filas": 1,
-   "clean": true,
-   "look": "none",
-   "gfx": [
+   "src": "src/banda.mp4",
+   "in": 0.3,
+   "dur": 13,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
     {
-     "type": "title",
-     "text": "BIOGRAFÍA DE UNA IDEA",
-     "size": 0.034,
-     "weight": "ExtraBold",
-     "color": "#ff7a1a",
-     "x": 0.5,
-     "y": 0.36,
-     "tracking": 0.08,
-     "start": 2,
-     "dur": 46,
-     "shadow": 0.08
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0.45,
+     "tapa": [
+      [
+       0,
+       0.6137,
+       0.8947,
+       0.0367,
+       0.0459
+      ],
+      [
+       6,
+       0.5983,
+       0.8993,
+       0.0367,
+       0.0459
+      ],
+      [
+       12,
+       0.58,
+       0.8997,
+       0.0367,
+       0.0459
+      ]
+     ]
     }
    ]
   },
   {
-   "src": "src/tierra.mp4",
-   "dur": 11,
-   "in": 0.2,
+   "src": "src/cantante.mp4",
+   "in": 0.3,
+   "dur": 13,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
+  },
+  {
+   "src": "src/sax.mp4",
+   "in": 0.5,
+   "dur": 9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
+  },
+  {
+   "src": "src/teclas.mp4",
+   "in": 0.6,
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 0.92
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.0867499999999999
+    ],
+    "x": [
+     0.025,
+     0.0434
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
+  },
+  {
+   "src": "src/platillo.mp4",
+   "in": 0.4,
+   "dur": 9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.0
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.0867499999999999
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
+  },
+  {
+   "src": "src/paneo.mp4",
+   "in": 0.35,
+   "dur": 58,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     -0.0,
+     0.0
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "speed": 1.55,
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0.25
+    }
+   ]
+  },
+  {
+   "src": "src/rostro.mp4",
+   "in": 1.0,
+   "dur": 3,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
+   "cam": {
+    "s": [
+     1.25,
+     1.29375
+    ],
+    "x": [
+     0.0625,
+     0.0647
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    },
+    {
+     "type": "pb_tinte",
+     "modo": "negativo_cian",
+     "pre": true
+    }
+   ]
+  },
+  {
+   "src": "src/abajo.mp4",
+   "in": 0.5,
+   "dur": 23,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 0.8
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     0.01,
+     0.0278
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "gfx": [
+    {
+     "type": "pb_titulo_rojo",
+     "text": "EL BAJO",
+     "color": "#ef6f14",
+     "w": 0.84,
+     "alto": 0.5,
+     "dur": 23,
+     "plano": true
+    }
+   ],
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
+  },
+  {
+   "scene": "pb_marco_luz",
+   "dur": 30,
+   "src": "src/rostro.mp4",
+   "in": 0.9,
+   "foco": [
+    0.45,
+    0.5
+   ],
+   "clean": true,
+   "contraste": 1.3,
+   "look": "none"
+  },
+  {
+   "src": "src/voz.mp4",
+   "in": 0.4,
+   "dur": 12,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     -0.01,
+     -0.0211
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
+  },
+  {
+   "src": "src/mano.mp4",
+   "in": 0.4,
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
    "cam": {
     "s": [
      1.04,
-     1.04
+     1.0764
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
+  },
+  {
+   "src": "src/solo.mp4",
+   "in": 0.5,
+   "dur": 11,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
+  },
+  {
+   "src": "src/cuerdas.mp4",
+   "in": 1.2,
+   "dur": 10,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
+  },
+  {
+   "src": "src/perfil.mp4",
+   "in": 0.2,
+   "dur": 9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
+   "cam": {
+    "s": [
+     1.04,
+     1.0764
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
+  },
+  {
+   "src": "src/cuerpo.mp4",
+   "in": 0.5,
+   "dur": 12,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
+   "cam": {
+    "s": [
+     1.04,
+     1.0764
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
+  },
+  {
+   "src": "src/dos.mp4",
+   "in": 0.3,
+   "dur": 22,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
+   "cam": {
+    "s": [
+     1.28,
+     1.3248
+    ],
+    "x": [
+     -0.14,
+     -0.159
+    ],
+    "y": [
+     0.0256,
+     0.0265
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0.45
+    }
+   ]
+  },
+  {
+   "src": "src/dos.mp4",
+   "in": 1.22,
+   "dur": 14,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 0.95
+   },
+   "cam": {
+    "s": [
+     1.325,
+     1.33825
+    ],
+    "x": [
+     -0.159,
+     -0.1606
+    ],
+    "y": [
+     0.0265,
+     0.0268
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0.45
+    },
+    {
+     "type": "tc_piso",
+     "pre": true,
+     "lado": "der",
+     "y0": 0.43,
+     "y1": 0.54,
+     "color": "#000000"
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "color": "#000000",
+   "dur": 13,
+   "clean": true,
+   "look": "none"
+  },
+  {
+   "src": "src/pianista.mp4",
+   "in": 0.5,
+   "dur": 17,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020306"
+     ],
+     [
+      0.3,
+      "#121a28"
+     ],
+     [
+      0.62,
+      "#4c617c"
+     ],
+     [
+      0.88,
+      "#b9cbdc"
+     ],
+     [
+      1,
+      "#f4f8ff"
+     ]
+    ],
+    "gamma": 0.92,
+    "mix": 0.94
+   },
+   "fx": {
+    "gain": 1.3
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     0.01,
+     0.0278
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": []
+  },
+  {
+   "src": "src/canta.mp4",
+   "in": 1.0,
+   "dur": 18,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020306"
+     ],
+     [
+      0.3,
+      "#121a28"
+     ],
+     [
+      0.62,
+      "#4c617c"
+     ],
+     [
+      0.88,
+      "#b9cbdc"
+     ],
+     [
+      1,
+      "#f4f8ff"
+     ]
+    ],
+    "gamma": 0.92,
+    "mix": 0.94
+   },
+   "fx": {
+    "gain": 1.3
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": []
+  },
+  {
+   "src": "src/pie.mp4",
+   "in": 0.6,
+   "dur": 10,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020306"
+     ],
+     [
+      0.3,
+      "#121a28"
+     ],
+     [
+      0.62,
+      "#4c617c"
+     ],
+     [
+      0.88,
+      "#b9cbdc"
+     ],
+     [
+      1,
+      "#f4f8ff"
+     ]
+    ],
+    "gamma": 0.92,
+    "mix": 0.94
+   },
+   "fx": {
+    "gain": 1.3
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0,
+     "suave": 0,
+     "tapa": [
+      [
+       0,
+       0.6622,
+       0.192,
+       0.0367,
+       0.0459
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/redoble.mp4",
+   "in": 0.8,
+   "dur": 9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#020306"
+     ],
+     [
+      0.3,
+      "#121a28"
+     ],
+     [
+      0.62,
+      "#4c617c"
+     ],
+     [
+      0.88,
+      "#b9cbdc"
+     ],
+     [
+      1,
+      "#f4f8ff"
+     ]
+    ],
+    "gamma": 0.92,
+    "mix": 0.94
+   },
+   "fx": {
+    "gain": 1.3
+   },
+   "cam": {
+    "s": [
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": []
+  },
+  {
+   "src": "black",
+   "color": "#000000",
+   "dur": 9,
+   "clean": true,
+   "look": "none"
+  },
+  {
+   "src": "black",
+   "color": "#000000",
+   "dur": 6,
+   "clean": true,
+   "look": "none"
+  },
+  {
+   "src": "src/cuerdas.mp4",
+   "in": 2.4,
+   "dur": 11,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.35
+   },
+   "cam": {
+    "s": [
+     1.05,
+     1.0867499999999999
+    ],
+    "x": [
+     -0.021,
+     -0.0217
+    ],
+    "y": [
+     0.0,
+     0.0
     ]
    },
    "accent": [
@@ -63,505 +1256,434 @@
    ],
    "post": [
     {
-     "type": "pb_tinte",
-     "modo": "azul_noche",
+     "type": "pb_limpia",
      "pre": true,
-     "contraste": 1.0
+     "azul": 0.25,
+     "suave": 0
     }
-   ],
-   "look": "none"
+   ]
   },
   {
-   "src": "src/crowd.mp4",
-   "dur": 7,
-   "in": 0.2,
+   "src": "src/mano.mp4",
+   "in": 1.6,
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
    "cam": {
     "s": [
-     1.04,
-     1.04
+     1.1,
+     1.1385
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
     ]
    },
    "post": [
     {
-     "type": "pb_tinte",
-     "modo": "bar",
-     "pre": true
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
     }
-   ],
-   "look": "none"
-  },
-  {
-   "src": "src/crowd.mp4",
-   "dur": 22,
-   "in": 0.5,
-   "cam": {
-    "s": [
-     1.04,
-     1.04
-    ]
-   },
-   "post": [
-    {
-     "type": "pb_tinte",
-     "modo": "bar",
-     "pre": true
-    }
-   ],
-   "gfx": [
-    {
-     "type": "pb_titulo_rojo",
-     "text": "APRENDER",
-     "w": 0.84,
-     "alto": 0.5,
-     "dur": 22,
-     "color": "#ff7a1a",
-     "crece": 0
-    }
-   ],
-   "look": "none"
-  },
-  {
-   "src": "src/joven2.mp4",
-   "dur": 4,
-   "in": 0.4,
-   "cam": {
-    "s": [
-     1.04,
-     1.04
-    ]
-   },
-   "post": [
-    {
-     "type": "pb_tinte",
-     "modo": "negativo_cian",
-     "pre": true
-    }
-   ],
-   "look": "none"
+   ]
   },
   {
    "scene": "pb_mosaico",
-   "dur": 22,
+   "dur": 24,
    "cols": 3,
    "rows": 2,
    "paso": 2,
    "orden": [
+    4,
     0,
-    1,
     2,
-    3,
     5,
-    4
+    1,
+    3
+   ],
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.12
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25
+    }
    ],
    "srcs": [
-    "src/joven.mp4",
-    "src/mayor.mp4",
-    "src/mujer.mp4",
-    "src/camisa.mp4",
-    "src/joven2.mp4",
-    "src/computers.mp4"
+    "src/cantante.mp4",
+    "src/platillo.mp4",
+    "src/sax.mp4",
+    "src/teclas.mp4",
+    "src/medio.mp4",
+    "src/nota.mp4"
    ],
    "ins": [
-    0.3,
-    0.3,
-    0.3,
-    0.3,
+    0.8,
+    1.0,
     1.2,
-    0.3
-   ],
-   "look": "none"
+    1.4,
+    0.6,
+    0.5
+   ]
   },
   {
-   "src": "src/computers.mp4",
-   "dur": 5,
-   "in": 0.8,
-   "cam": {
-    "s": [
-     1.04,
-     1.04
-    ]
-   },
-   "look": "none"
-  },
-  {
-   "src": "src/rocket.mp4",
-   "dur": 5,
-   "in": 0.8,
-   "cam": {
-    "s": [
-     1.04,
-     1.04
-    ]
-   },
-   "look": "none"
-  },
-  {
-   "src": "src/factory.mp4",
-   "dur": 5,
-   "in": 0.8,
-   "cam": {
-    "s": [
-     1.04,
-     1.04
-    ]
-   },
-   "look": "none"
-  },
-  {
-   "src": "src/tierra.mp4",
-   "dur": 5,
-   "in": 0.8,
-   "cam": {
-    "s": [
-     1.04,
-     1.04
-    ]
-   },
-   "look": "none"
-  },
-  {
-   "src": "src/camisa.mp4",
-   "dur": 5,
-   "in": 0.8,
-   "cam": {
-    "s": [
-     1.04,
-     1.04
-    ]
-   },
-   "look": "none"
-  },
-  {
-   "src": "src/crowd.mp4",
-   "dur": 5,
-   "in": 0.8,
-   "cam": {
-    "s": [
-     1.04,
-     1.04
-    ]
-   },
-   "look": "none"
-  },
-  {
-   "src": "src/mujer.mp4",
-   "dur": 16,
+   "src": "src/ronda.mp4",
    "in": 0.3,
+   "dur": 14,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
    "cam": {
     "s": [
-     1.04,
-     1.04
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
     ]
    },
    "post": [
     {
-     "type": "pb_tinte",
-     "modo": "rojo",
-     "pre": true
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0.3
     }
-   ],
-   "look": "none"
+   ]
+  },
+  {
+   "src": "src/medio.mp4",
+   "in": 0.3,
+   "dur": 14,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.08
+   },
+   "cam": {
+    "s": [
+     1.03,
+     1.06605
+    ],
+    "x": [
+     0.015,
+     0.033
+    ],
+    "y": [
+     0.0,
+     0.0
+    ]
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
   },
   {
    "scene": "pb_marco_luz",
-   "dur": 36,
-   "src": "src/mayor.mp4",
+   "dur": 24,
+   "src": "src/banda.mp4",
    "in": 0.2,
-   "fy": 0.45,
+   "foco": [
+    0.3,
+    0.5
+   ],
+   "zoom": 1.5,
    "clean": true,
-   "intro": [
-    {
-     "src": "src/retrato_10_cma155822.jpg"
-    },
-    {
-     "src": "src/retrato_02_cma149423.jpg"
-    },
-    {
-     "src": "src/retrato_05_cma144976.jpg",
-     "negro": true
-    },
-    {
-     "src": "src/retrato_00_cma125246.jpg",
-     "negro": true
-    }
-   ],
+   "contraste": 1.3,
    "look": "none"
   },
   {
-   "src": "src/joven2.mp4",
-   "dur": 14,
-   "in": 0.6,
-   "cam": {
-    "s": [
-     1.04,
-     1.04
-    ]
-   },
-   "post": [
-    {
-     "type": "pb_tinte",
-     "modo": "bar",
-     "pre": true
-    }
-   ],
-   "look": "none"
-  },
-  {
-   "src": "src/joven.mp4",
-   "dur": 12,
-   "in": 0.4,
-   "cam": {
-    "s": [
-     1.04,
-     1.04
-    ]
-   },
-   "post": [
-    {
-     "type": "pb_tinte",
-     "modo": "bar",
-     "pre": true
-    }
-   ],
-   "look": "none"
-  },
-  {
-   "src": "src/camisa.mp4",
-   "dur": 14,
-   "in": 0.9,
-   "cam": {
-    "s": [
-     1.04,
-     1.04
-    ]
-   },
-   "post": [
-    {
-     "type": "pb_tinte",
-     "modo": "bar",
-     "pre": true
-    }
-   ],
-   "look": "none"
-  },
-  {
-   "src": "src/computers.mp4",
-   "dur": 17,
-   "in": 1.0,
-   "cam": {
-    "s": [
-     1.3,
-     1.5
-    ],
-    "rz": [
-     -18,
-     -14
-    ]
-   },
-   "post": [
-    {
-     "type": "pb_tinte",
-     "modo": "verde",
-     "pre": true
-    }
-   ],
-   "look": "none"
-  },
-  {
-   "scene": "pb_textura",
-   "dur": 34,
-   "srcs": [
-    "src/mujer.mp4",
-    "src/joven.mp4",
-    "src/camisa.mp4"
-   ],
-   "in": 0.5,
-   "clean": true,
-   "look": "none"
-  },
-  {
-   "src": "black",
-   "color": "#000000",
-   "dur": 5,
-   "clean": true,
-   "look": "none"
-  },
-  {
-   "src": "src/ojo.jpg",
+   "src": "src/perfil.mp4",
+   "in": 1.4,
    "dur": 10,
-   "cam": {
-    "s": [
-     1.25,
-     1.34
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
     ],
-    "x": [
-     -0.02,
-     -0.02
-    ],
-    "y": [
-     0.03,
-     0.03
-    ]
-   },
-   "post": [
-    {
-     "type": "pb_tinte",
-     "modo": "bar",
-     "pre": true,
-     "contraste": 1.3
-    }
-   ],
-   "look": "none"
-  },
-  {
-   "src": "src/rocket.mp4",
-   "dur": 8,
-   "in": 2.6,
-   "cam": {
-    "s": [
-     1.04,
-     1.04
-    ]
+    "gamma": 0.8,
+    "mix": 0.34
    },
    "fx": {
-    "gain": [
-     1.5,
-     1.5
-    ]
+    "gain": 1.22
    },
-   "look": "none"
-  },
-  {
-   "scene": "pb_palabra",
-   "dur": 21,
-   "text": "práctica",
-   "sil": 7,
-   "rayas": 7,
-   "rayas_src": "src/factory.mp4",
-   "clean": true,
-   "size": 0.172,
-   "look": "none"
-  },
-  {
-   "scene": "pb_collage",
-   "dur": 35,
-   "clean": true,
-   "personas": [
-    {
-     "src": "src/joven2.mp4",
-     "matte": "src/joven2_matte.mp4",
-     "in": 0.3,
-     "dur": 7,
-     "fondo": "oscuro",
-     "fondo_src": "src/retrato_07_cma157105.jpg",
-     "x": 0.56
-    },
-    {
-     "src": "src/mayor.mp4",
-     "matte": "src/mayor_matte.mp4",
-     "in": 0.3,
-     "dur": 6,
-     "fondo": "oscuro",
-     "fondo_src": "src/retrato_07_cma157105.jpg",
-     "x": 0.52
-    },
-    {
-     "src": "src/mujer.mp4",
-     "matte": "src/mujer_matte.mp4",
-     "in": 0.3,
-     "dur": 6,
-     "x": 0.5
-    },
-    {
-     "src": "src/camisa.mp4",
-     "matte": "src/camisa_matte.mp4",
-     "in": 0.3,
-     "dur": 9,
-     "x": 0.5
-    },
-    {
-     "src": "src/joven.mp4",
-     "matte": "src/joven_matte.mp4",
-     "in": 0.3,
-     "dur": 7,
-     "x": 0.52
-    }
-   ],
-   "look": "none"
-  },
-  {
-   "src": "src/joven.mp4",
-   "dur": 11,
-   "in": 1.2,
    "cam": {
     "s": [
-     1.04,
-     1.04
+     1.06,
+     1.0971
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
     ]
    },
    "post": [
     {
-     "type": "pb_tinte",
-     "modo": "verde_claro",
-     "pre": true
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
     }
-   ],
-   "look": "none"
+   ]
   },
   {
-   "scene": "pb_billete",
-   "dur": 50,
-   "cada": 2,
-   "zoom": [
-    1.7,
-    2.9
-   ],
-   "look": "none"
-  },
-  {
-   "scene": "pb_carta",
-   "dur": 30,
-   "text": "TRUCO",
-   "letra": "IA",
-   "look": "none",
-   "color": "#ff7a1a"
-  },
-  {
-   "src": "src/mujer.mp4",
-   "dur": 20,
-   "in": 1.0,
+   "src": "src/abajo.mp4",
+   "in": 1.8,
+   "dur": 13,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
    "cam": {
     "s": [
-     1.04,
-     1.04
+     1.02,
+     1.0556999999999999
+    ],
+    "x": [
+     0.01,
+     0.0278
+    ],
+    "y": [
+     0.0,
+     0.0
     ]
    },
    "post": [
     {
-     "type": "pb_tv",
-     "pre": true
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
     }
-   ],
-   "look": "none"
+   ]
   },
   {
-   "src": "black",
-   "color": "#000000",
-   "dur": 3,
-   "clean": true,
-   "look": "none"
-  },
-  {
-   "scene": "pb_logo",
-   "dur": 98,
-   "grande": 26,
-   "fundido": 12,
-   "clean": true,
-   "look": "none",
-   "texto": "AI LAB SCHOOL",
-   "texto_size": 0.046,
-   "texto_y": 0.8,
-   "escala": 0.62
+   "src": "src/rostro.mp4",
+   "in": 0.1,
+   "dur": 52,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#030101"
+     ],
+     [
+      0.22,
+      "#170806"
+     ],
+     [
+      0.5,
+      "#7d3c20"
+     ],
+     [
+      0.78,
+      "#e6a568"
+     ],
+     [
+      1,
+      "#fff4de"
+     ]
+    ],
+    "gamma": 0.8,
+    "mix": 0.34
+   },
+   "fx": {
+    "gain": 1.22
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.1
+    ],
+    "x": [
+     -0.0,
+     0.05
+    ],
+    "y": [
+     -0.0,
+     0.0
+    ]
+   },
+   "tout": {
+    "type": "fadeout",
+    "frames": 9,
+    "to": 1.0
+   },
+   "post": [
+    {
+     "type": "pb_limpia",
+     "pre": true,
+     "azul": 0.25,
+     "suave": 0
+    }
+   ]
   }
  ],
  "captions": [],
@@ -569,273 +1691,266 @@
   {
    "type": "pb_sub",
    "start": 0,
-   "dur": 578,
+   "dur": 516,
    "over_finish": true,
    "caps": [
     {
-     "f": 2,
-     "t": "Esta es"
+     "f": 0,
+     "t": "Mira"
     },
     {
-     "f": 19,
-     "t": "la historia"
+     "f": 5,
+     "t": "a la banda."
     },
     {
-     "f": 36,
-     "t": "de una idea"
+     "f": 13,
+     "t": "Ves a"
     },
     {
-     "f": 49,
-     "t": "una idea",
-     "estilo": "grande"
+     "f": 18,
+     "t": "la cantante,",
+     "y": 0.66
     },
     {
-     "f": 59,
+     "f": 26,
+     "t": "al del sax,",
+     "x": 0.345,
+     "y": 0.66
+    },
+    {
+     "f": 35,
+     "t": "al del piano,"
+    },
+    {
+     "f": 43,
+     "t": "al de atrás."
+    },
+    {
+     "f": 52,
+     "t": ""
+    },
+    {
+     "f": 60,
+     "t": "Pero hay _uno_"
+    },
+    {
+     "f": 74,
      "t": "que nadie"
     },
     {
-     "f": 63,
-     "t": "quería"
+     "f": 86,
+     "t": "voltea a ver.",
+     "y": 0.66
     },
     {
-     "f": 66,
+     "f": 104,
      "t": ""
     },
     {
-     "f": 95,
-     "t": "con IA,",
-     "estilo": "grande"
+     "f": 113,
+     "t": ""
     },
     {
-     "f": 114,
-     "t": "Nació"
+     "f": 138,
+     "t": "Toca",
+     "estilo": "negro",
+     "y": 0.905
     },
     {
-     "f": 119,
-     "t": "entre"
-    },
-    {
-     "f": 122,
-     "t": "entre máquinas"
-    },
-    {
-     "f": 124,
-     "t": "enormes,"
-    },
-    {
-     "f": 129,
-     "t": "lejos"
-    },
-    {
-     "f": 132,
-     "t": "lejos de ti."
-    },
-    {
-     "f": 134,
-     "t": "Hasta"
-    },
-    {
-     "f": 137,
-     "t": "Hasta que"
-    },
-    {
-     "f": 139,
-     "t": "alguien"
-    },
-    {
-     "f": 144,
-     "t": "la quiso"
-    },
-    {
-     "f": 152,
-     "t": "probar."
-    },
-    {
-     "f": 160,
-     "t": "Y entre"
+     "f": 145,
+     "t": "el contrabajo.",
+     "estilo": "negro",
+     "y": 0.905
     },
     {
      "f": 166,
-     "t": "ellos"
+     "t": "No lleva"
     },
     {
-     "f": 174,
-     "t": "estaba"
+     "f": 172,
+     "t": "la melodía."
     },
     {
-     "f": 184,
-     "t": "don Luis."
+     "f": 178,
+     "t": "la melodía."
     },
     {
-     "f": 196,
-     "t": "_¿Cómo es_",
-     "y": 0.65
+     "f": 186,
+     "t": "No tiene",
+     "y": 0.66
     },
     {
-     "f": 201,
-     "t": "_¿Cómo es posible?_",
-     "y": 0.65
+     "f": 192,
+     "t": "_el solo._",
+     "y": 0.66,
+     "size": 0.085,
+     "halo": 1.5,
+     "color": "#fffdf8"
     },
     {
-     "f": 206,
-     "t": "_que una_",
-     "y": 0.65
+     "f": 197,
+     "t": "Nadie"
     },
     {
-     "f": 210,
-     "t": "_que una_ MÁQUINA",
-     "y": 0.65
+     "f": 207,
+     "t": "tararea"
     },
     {
-     "f": 217,
-     "t": "_aprenda_",
-     "y": 0.65
+     "f": 216,
+     "t": "su parte."
     },
     {
-     "f": 222,
-     "t": "¿¿sola??",
-     "estilo": "grande",
-     "y": 0.65
+     "f": 228,
+     "t": "Haz",
+     "y": 0.8
     },
     {
-     "f": 236,
-     "t": "Él"
+     "f": 233,
+     "t": "una prueba:",
+     "y": 0.8
     },
     {
-     "f": 241,
-     "t": "probó"
-    },
-    {
-     "f": 247,
-     "t": "un caso"
-    },
-    {
-     "f": 253,
-     "t": "como analista."
-    },
-    {
-     "f": 258,
-     "t": "Pero"
-    },
-    {
-     "f": 266,
-     "t": "había"
-    },
-    {
-     "f": 275,
-     "t": "un problema:"
-    },
-    {
-     "f": 287,
-     "t": "nadie"
-    },
-    {
-     "f": 292,
-     "t": "veía"
-    },
-    {
-     "f": 297,
-     "t": "lo mismo."
-    },
-    {
-     "f": 302,
-     "t": "Su primer intento",
-     "estilo": "negro"
-    },
-    {
-     "f": 310,
-     "t": "fue pura",
-     "estilo": "negro"
-    },
-    {
-     "f": 317,
+     "f": 245,
      "t": ""
+    },
+    {
+     "f": 250,
+     "t": "quítalo.",
+     "estilo": "grande",
+     "x": 0.725,
+     "halo": 0.6
+    },
+    {
+     "f": 264,
+     "t": ""
+    },
+    {
+     "f": 277,
+     "t": "El piano"
+    },
+    {
+     "f": 285,
+     "t": "suena solo."
+    },
+    {
+     "f": 294,
+     "t": "La voz",
+     "y": 0.66
+    },
+    {
+     "f": 303,
+     "t": "flota.",
+     "y": 0.66
+    },
+    {
+     "f": 312,
+     "t": "El ritmo"
+    },
+    {
+     "f": 322,
+     "t": "pierde"
     },
     {
      "f": 331,
-     "t": "Años preguntando"
+     "t": "el piso."
     },
     {
-     "f": 344,
-     "t": "a todos"
+     "f": 340,
+     "t": ""
     },
     {
-     "f": 366,
-     "t": "qué faltaba."
+     "f": 346,
+     "t": ""
     },
     {
-     "f": 377,
-     "t": "No era",
+     "f": 349,
+     "t": "Regresa"
+    },
+    {
+     "f": 357,
+     "t": "y todo"
+    },
+    {
+     "f": 365,
+     "t": "cae",
      "estilo": "negro"
     },
     {
-     "f": 387,
-     "t": "dinero.",
-     "estilo": "negro"
+     "f": 372,
+     "t": "en su lugar.",
+     "estilo": "grande"
+    },
+    {
+     "f": 389,
+     "t": "En cada"
+    },
+    {
+     "f": 396,
+     "t": "equipo"
     },
     {
      "f": 403,
-     "t": "Era tiempo",
-     "estilo": "negro"
+     "t": "hay",
+     "y": 0.66
     },
     {
-     "f": 415,
-     "t": "bien usado.",
-     "estilo": "negro"
+     "f": 407,
+     "t": "_uno así._",
+     "y": 0.66,
+     "size": 0.085,
+     "halo": 1.5,
+     "color": "#fffdf8"
     },
     {
-     "f": 427,
-     "t": "Ese es"
+     "f": 417,
+     "t": "No sale",
+     "estilo": "negro",
+     "y": 0.905
     },
     {
-     "f": 431,
-     "t": "el"
+     "f": 426,
+     "t": "en la foto.",
+     "estilo": "negro",
+     "y": 0.905
     },
     {
      "f": 441,
-     "t": "practicar,"
+     "t": "Sostiene"
     },
     {
-     "f": 457,
-     "t": "practicar,"
+     "f": 451,
+     "t": "todo.",
+     "estilo": "grande"
     },
     {
-     "f": 463,
-     "t": "una persona"
-    },
-    {
-     "f": 471,
-     "t": "a la vez."
-    },
-    {
-     "f": 477,
-     "t": "Toda la idea."
-    },
-    {
-     "f": 480,
+     "f": 464,
      "t": ""
     },
     {
-     "f": 516,
-     "t": "Comenta IDEA",
-     "y": 0.9,
-     "color": "#ff7a1a"
+     "f": 474,
+     "t": "Voltea",
+     "x": 0.21,
+     "y": 0.56
     },
     {
-     "f": 538,
-     "t": "y síguenos",
-     "y": 0.9
+     "f": 484,
+     "t": "_a verlo._",
+     "x": 0.21,
+     "y": 0.56,
+     "size": 0.085,
+     "halo": 1.5,
+     "color": "#fffdf8"
     },
     {
-     "f": 564,
+     "f": 510,
      "t": ""
     }
    ],
-   "size": 0.079,
+   "size": 0.076,
+   "gastado": 0,
    "fuente": "ExtraBold",
    "tracking": -0.035,
-   "color_grande": "#ff7a1a",
-   "gastado": 0
+   "color_grande": "#ff7a1a"
   }
  ]
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dibuja por código el «cartel» 2:3 de la tarjeta (nada de carteles reales con copyright).
-Uso: python3 hacer_cartel.py            -> src/cartel.png (paleta del ejemplo)
+Uso: python3 hacer_cartel.py            -> src/cartel.png (cuadro de la película + serif)
      python3 hacer_cartel.py ailab      -> src/cartel_ailab.png (naranja / negro / blanco, Montserrat)
 Cambia TITULO / BAJADA / colores y vuelve a correrlo."""
 import os, sys, math
@@ -12,12 +12,29 @@ W, H = 800, 1200
 ailab = len(sys.argv) > 1 and sys.argv[1] == "ailab"
 TITULO = "A DE ÁTOMO"
 BAJADA = "UNA CLASE ANIMADA · 1953"
-if ailab:
-    CIELO = [(20, 20, 20), (10, 10, 10)]; BANDA = (255, 122, 26); SOL = (255, 122, 26); TINTA = (255, 255, 255); ORBITA = (255, 255, 255)
-    COL_T = (0, 0, 0); COL_B = (0, 0, 0)
-else:
-    CIELO = [(238, 74, 28), (255, 208, 40)]; BANDA = (226, 40, 30); SOL = (58, 34, 44); TINTA = (255, 236, 150); ORBITA = (58, 34, 44)
-    COL_T = (255, 255, 255); COL_B = (255, 214, 60)
+CIELO = [(20, 20, 20), (10, 10, 10)]; BANDA = SOL = (255, 122, 26); TINTA = ORBITA = (255, 255, 255); COL_T = COL_B = (0, 0, 0)
+
+def cartel_pelicula():
+    """Cartel de la película: un cuadro suyo (el gigante de luz, dominio público) a sangre, con título en serif crema."""
+    import cv2, numpy as np
+    k = cv2.VideoCapture(os.path.join(HERE, "src", "gigante.mp4")); k.set(1, 20); ok, f = k.read()
+    f = f[10:950, 47:674]                                         # 2:3 con la figura al centro
+    f = cv2.resize(f, (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
+    f = cv2.addWeighted(f, 1.35, cv2.GaussianBlur(f, (0, 0), 2.2), -0.35, 0)
+    y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+    piso = np.clip((y - 0.64) / 0.15, 0, 1)                       # el suelo se funde a tinta para que el título respire
+    f = f * (1 - piso) + np.array([26, 14, 10], np.float32) * piso
+    r = np.random.default_rng(4)                                  # grano de impresión y desgaste leve
+    f = f * 1.06 + cv2.GaussianBlur(r.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 0.8)[..., None] * 9
+    im = Image.fromarray(np.clip(f, 0, 255).astype(np.uint8)[:, :, ::-1])
+    d = ImageDraw.Draw(im)
+    F = lambda n, t: ImageFont.truetype(os.path.join(FONTS, n), t)
+    d.text((W / 2, 1012), "A de Átomo", font=F("InstrumentSerif-Regular.ttf", 158), fill=(244, 226, 188), anchor="mm")
+    d.text((W / 2, 1118), "una clase animada, 1953", font=F("InstrumentSerif-Italic.ttf", 46), fill=(226, 116, 72), anchor="mm")
+    im.save(os.path.join(HERE, "src", "cartel.png"), optimize=True)
+
+if not ailab:
+    cartel_pelicula(); print("cartel: src/cartel.png"); sys.exit()
 
 im = Image.new("RGB", (W, H))
 d = ImageDraw.Draw(im)
@@ -71,6 +88,6 @@ for _ in range(9000):
     c = px[x, y]; k = random.choice((-18, 14))
     px[x, y] = tuple(max(0, min(255, v + k)) for v in c)
 os.makedirs(os.path.join(HERE, "src"), exist_ok=True)
-out = os.path.join(HERE, "src", "cartel_ailab.png" if ailab else "cartel.png")
+out = os.path.join(HERE, "src", "cartel_ailab.png")
 im.save(out, optimize=True)
 print("cartel:", out)

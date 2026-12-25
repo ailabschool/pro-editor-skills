@@ -1,0 +1,115 @@
+{
+ "aviso": "Clips de Mixkit con licencia «Free»: se pueden usar dentro de un video, también comercial, pero no redistribuir sueltos. Por eso no vienen en el repo: este comando los baja de su fuente y los corta igual.",
+ "archivos": [
+  {
+   "a": "src/corte_setas.mp4",
+   "url": "https://assets.mixkit.co/videos/43062/43062-1080.mp4",
+   "ini": 10.6,
+   "dur": 6.2,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/sarten_setas.mp4",
+   "url": "https://assets.mixkit.co/videos/43023/43023-1080.mp4",
+   "ini": 0.2,
+   "dur": 11.0,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/vierte_setas.mp4",
+   "url": "https://assets.mixkit.co/videos/43058/43058-1080.mp4",
+   "ini": 16.4,
+   "dur": 2.7,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/mantequilla.mp4",
+   "url": "https://assets.mixkit.co/videos/43026/43026-1080.mp4",
+   "ini": 4.6,
+   "dur": 3.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/dorado.mp4",
+   "url": "https://assets.mixkit.co/videos/43030/43030-1080.mp4",
+   "ini": 2.0,
+   "dur": 10.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/lechuga.mp4",
+   "url": "https://assets.mixkit.co/videos/43045/43045-1080.mp4",
+   "ini": 3.6,
+   "dur": 4.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/cebolla.mp4",
+   "url": "https://assets.mixkit.co/videos/43042/43042-1080.mp4",
+   "ini": 6.2,
+   "dur": 4.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/ajo.mp4",
+   "url": "https://assets.mixkit.co/videos/43055/43055-1080.mp4",
+   "ini": 8.6,
+   "dur": 4.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/hogaza.mp4",
+   "url": "https://assets.mixkit.co/videos/43039/43039-1080.mp4",
+   "ini": 0.4,
+   "dur": 5.4,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  },
+  {
+   "a": "src/estufa.mp4",
+   "url": "https://assets.mixkit.co/videos/43057/43057-1080.mp4",
+   "ini": 5.6,
+   "dur": 5.6,
+   "tam": [
+    1920,
+    1080
+   ],
+   "fps": 24
+  }
+ ]
+}

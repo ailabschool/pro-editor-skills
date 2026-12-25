@@ -1,5 +1,6 @@
 # Créditos del sonido
 
+
 Música y efectos reales de [Mixkit](https://mixkit.co). **No vienen en el repo**: `python3 kit/sonoriza.py examples/<este ejemplo>` los baja a una carpeta que git ignora. Licencia comprobada por id el 25 de diciembre de 2026.
 
 | Pista | Autor | Licencia (como la declara su ficha) | Dónde está |
