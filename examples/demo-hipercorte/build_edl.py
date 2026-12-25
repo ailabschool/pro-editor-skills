@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Genera edl.json de la demo. Los planos se escriben en orden y los subtítulos se anclan al plano donde arrancan.
+"""«El espejo de oro» — demo del documental de hipercorte con material moderno a color (NASA y ESA/Webb).
   python3 build_edl.py                    -> edl.json (16:9, 1920x1080)
-  python3 build_edl.py --formato 9:16     -> edl_916.json (1080x1920): títulos a la mitad (fracción del alto),
-                                             tarjetas más anchas, tablero de datos apilado y cierre dentro del área segura"""
+  python3 build_edl.py --formato 9:16     -> edl_916.json (1080x1920): otro encuadre por plano, tarjetas apiladas, títulos y
+                                             cifras dentro del área segura
+Los planos se escriben en orden y cada subtítulo se ancla al plano donde arranca: para usar tu contenido cambia src, textos y
+"in"; deja las duraciones y las curvas."""
 import json, sys
 FMT = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "16:9"
 assert FMT in ("16:9", "9:16"), "--formato 16:9 | 9:16"
@@ -10,91 +12,116 @@ VERT = FMT == "9:16"
 def hv(h, v): return v if VERT else h          # valor para horizontal / vertical
 S, C, G = [], [], []
 def at(): return sum(s["dur"] for s in S)
-def shot(**k): S.append(k); return at() - k["dur"]
+def shot(**k):
+    if "ini" in k: k["in"] = k.pop("ini")
+    S.append(k); return at() - k["dur"]
 def cap(f, words, gaps, **k):
     for n, w in enumerate(words):
         d = {"f": f + sum(gaps[:n]), "w": w}
         if n == 0: d["new"] = True; d.update(k)
         C.append(d)
-V = lambda n: f"src/clip_{n}.mp4"
+def clear(f): C.append({"f": f, "clear": True})
+V = lambda n: f"src/{n}.mp4"
+J = lambda n: f"src/{n}.jpg"
+enc = lambda s0, s1, x=0, y=0, **k: {"s": [s0, s1], "x": [x, x], "y": [y, y], **k}      # cámara casi quieta
 
-# 1. apertura: tarjeta luminosa que crece sobre un campo de fórmulas + título a la izquierda
-shot(src="black", color="#000002", dur=44,
-     gfx=[{"type": "textfield", "words": ["∫ f(x) dx", "E = mc²", "Δv = ve · ln(m0/m1)", "π", "∑", "1957", "1969", "F = ma", "λ", "2 3 5 7 11 13"]},
-          {"type": "title", "text": "La", "size": hv(.045, .03), "weight": "SemiBold", "x": hv(.052, .104), "y": hv(.50, .575), "anchor": "l", "start": 2, "fade_in": 1},
-          {"type": "title", "text": "carrera", "size": hv(.135, .09), "weight": "SemiBold", "x": hv(.05, .1), "y": hv(.585, .63), "anchor": "l", "start": 4, "fade_in": 1},
-          {"type": "title", "text": "espacial", "size": hv(.055, .037), "weight": "SemiBold", "x": hv(.23, .42), "y": hv(.665, .685), "anchor": "l", "start": 14, "fade_in": 1}],
-     cards=[{"src": V("02_earth"), "w": hv(.2, .34), "s": [1, 2.4], "x": hv(.12, 0), "y": hv(0, -.13), "border": 0, "shadow": 0, "pop": 1, "look": "cream"}])
-# 2. empuje exponencial con giro + contador que sigue corriendo a través del corte
-a = shot(src=V("02_earth"), dur=24, look="cream", cam={"s": [1.14, 7], "rz": [0, 30], "ease": "in_expo"})
-G.append({"type": "counter", "start": a + 9, "dur": 41, "from": 1, "step": 2.4, "to": 66, "label": "años", "label_at": 27, "y": .48, "fade_in": 1, **({"x": .44} if VERT else {})})
-shot(src=V("03_clouds"), dur=26, look="teal", cam={"s": [1.0, 1.12]})
-# 3. cuadro blanco + tarjetas inclinadas a cadencia escalonada
-a = shot(src=V("10_ocean"), dur=38, look="night", step=4, accent=["white"], cam={"s": [1.25, 1.1], "rz": [0, 8]}, fx={"zblur": .12},
-         cards=[{"src": V("06_office"), "w": hv(.46, .66), "x": hv(-.22, -.13), "y": hv(-.2, -.27), "rz": [-14, -6], "look": "night"},
-                {"src": V("09_computers"), "w": hv(.46, .66), "x": hv(.24, .14), "y": hv(-.12, -.12), "rz": [-14, -6], "look": "green", "start": 1},
-                {"src": V("07_printing"), "w": hv(.5, .72), "x": .0, "y": hv(.3, .2), "rz": [-14, -6], "look": "cream", "start": 2}])
-cap(a + 1, ["La", "IA", "tardó"], [6, 8])
-# 4. tablero de fechas con negativo de 1 cuadro
-a = shot(src="black", dur=20, accent=["invert"],
-         gfx=[{"type": "flip", "per": 1.5, "values": [["ENE", "02"], ["FEB", "05"], ["MAR", "08"], ["MAY", "13"], ["JUN", "14"], ["AGO", "19"], ["SEP", "21"], ["OCT", "25"], ["NOV", "29"], ["DIC", "31"]]}])
-cap(a + 1, ["doce", "meses"], [8])
-C.append({"f": a + 20, "clear": True})
-# 5. marca construida con puntos
-shot(src="black", dur=17, clean=True, gfx=[{"type": "wordbuild", "text": "AI LAB", "size": .3, "color": "#ff7a1a"}])
-# 6. corrida rápida con negativo solo del material a caballo del corte
-a = shot(src=V("05_factory"), dur=14, look="teal", fx={"inv_tail": 1})
-cap(a, ["en", "cambiar"], [5])
-shot(src=V("08_bank"), dur=7, look="cream", cam={"s": [1.3, 1.36], "x": [-.05, .05], "rz": [-6, -2]}, fx={"mblur": .012, "inv_head": 1, "dof": {"strength": 1}})
-a = shot(src=V("07_printing"), dur=8, look="cream", cam={"s": [1.05, 1.12]})
-cap(a - 3, ["tu", "oficina"], [5])
-shot(src=V("06_office"), dur=7, look="night")
-# 7. retícula crema -> espera oscura -> empuje de aterrizaje
-a = shot(src=V("02_earth"), dur=21, look="night", cam={"s": [.42, .42]}, fit="cover", tin={"type": "tiles", "frames": 6, "mode": "cream"})
-cap(a, ["Pero", "casi", "nadie"], [3, 5])
-a = shot(src=V("03_clouds"), dur=11, look="teal", cam={"s": [1, 4.5], "ease": "out_expo"}, **{"in": 2})
-cap(a, ["lo", "notó"], [6])
-# 8. ráfaga de un cuadro por clip, con etiqueta mono
-shot(burst=[V(n) for n in ("05_factory", "11_crowd", "09_computers", "12_horses", "01_rocket", "08_bank", "10_ocean", "06_office", "07_printing", "03_clouds", "02_earth", "12_horses")],
-     tags=["Fabrica-1952", "Multitud-plaza", "Radar-consola", "Rodeo-archivo", "Despegue-STS", "Cheque-banco", "Portaaviones", "Oficina-jefe", "Rotativa", "Huracan-orbita", "Tierra-limbo", "Rodeo-2"],
-     dur=12, look="teal")
-# 9. retícula desde negro y cambio por losetas a la versión con cajas de detección
-a = shot(src=V("11_crowd"), dur=10, look="teal", tin={"type": "tiles", "frames": 5, "mode": "black", "seams": .3})
-cap(a, ["Porque", "aprender"], [6])
-shot(src=V("11_crowd"), dur=17, look="bw", tin={"type": "tiles", "frames": 3, "mode": "swap"}, gfx=[{"type": "boxes", "n": 60}], **{"in": 10 / 24})
-# 10. tarjeta negra de énfasis: la línea crece 1 -> 1.62
-a = shot(src="black", color="#010306", dur=26)
-cap(a + 1, ["nunca", "fue", "suficiente"], [6, 8], grow=[1, 1.62])
-# 11. blanco + negativo y trío de cohetes de 8 cuadros
-a = shot(src=V("01_rocket"), dur=8, look="rocket", accent=["white", "invert"], cam={"s": [1, 1.03]})
-cap(a + 1, ["Hay", "que", "construir"], [5, 5])
-shot(src=V("01_rocket"), dur=8, look="rocket", cam={"s": [1.9, 1.96], "y": [.25, .22]}, **{"in": 2})
-shot(src=V("01_rocket"), dur=9, look="amber", cam={"s": [1.3, 1.34], "y": [-.1, -.14]}, **{"in": 4})
-# 12. siluetas con mapa de degradado + tartamudeo pixelado
-shot(src=V("12_horses"), dur=22, look="maroon", cam={"s": [1.05, 1.1]}, tout={"type": "pixel"})
-# 13. pantalla partida + título grande con banda de luz
-a = shot(split=[{"src": V("06_office"), "cam": {"s": [1.6, 1.64], "x": [.2, .2]}}, {"src": V("09_computers"), "look": "night"}], dur=24, look="teal",
-         gfx=[{"type": "title", "text": "inteligencia", "size": hv(.2, .1), "weight": "Bold", "y": hv(.56, .5), "start": 6, "fade_in": 1}, {"type": "band", "y0": .3, "y1": .45, "thick": hv(.12, .07), "alpha": .35}])
-cap(a, ["con"], [])
-C.append({"f": a + 6, "clear": True})
-# 14. archivo con ojo de pez y ventana poligonal
-shot(src=V("10_ocean"), dur=12, look="bw", fx={"barrel": .15})
-shot(src=V("05_factory"), dur=14, look="amber", fx={"matte": [[.42, .0], [1.0, .0], [1.0, .78], [.62, .9], [.36, .62], [.3, .2]], "gain": [.3, 1.0]})
-# 15. tablero de datos: barras blanco/naranja con líneas de barrido y telemetría
-a = shot(src="black", color="#010003", dur=28, tin={"type": "streak", "frames": 1},
-         gfx=[{"type": "bars", "values": [.92, .62, .81, .52, .92, .56], "colors": ["#bfbdbb", "#b16403"], "static": True, "scanlines": .04, "split": 5, "gap": 0, "x0": hv(.3, .12), "x1": hv(.5, .6), "base": hv(.98, .76), "height": hv(.6, .36)},
-              {"type": "telemetry", "x": hv(.56, .12), "y": hv(.45, .22), "lines": ["alumnos activos  {a}", "empresas  {w}", "horas ahorradas  {b}", "{p}%  00:00:{s:02d}  {f}fps"]},
-              {"type": "hud", "x": hv(.72, .78), "y": hv(.25, .58), "w": hv(.26, .28), "h": hv(.3, .2), "color": "#d08040"}])
-cap(a + 2, ["Es", "lo", "que", "enseñamos"], [4, 4, 5])
-# 16. llamada final, atenuación y cierre de marca que cruza el corte
-a = shot(src=V("01_rocket"), dur=42, look="teal", cam={"s": [1.0, 1.06]}, tout={"type": "fadeout", "frames": 8, "to": .3}, **{"in": 1})
-cap(a, ["Comenta", "IA"], [5])
-cap(a + 18, ["y", "síguenos"], [4])
-C.append({"f": a + 36, "clear": True})
-G.append({"type": "sting", "start": a + 34, "dur": 8 + 40, "fade_out": 13, "frames": 11, "color": "#ff7a1a", "x": hv(.36, .17)})
-G.append({"type": "title", "text": "AI Lab School", "size": hv(.09, .05), "weight": "Bold", "x": hv(.42, .28), "anchor": "l", "start": a + 40, "dur": 42, "fade_in": 6, "fade_out": 13})
-shot(src=V("02_earth"), dur=27, look="night", fx={"gain": [.7, .0]})
+# ------------------------------------------------------------------ color: sombras azul petróleo, oro que no se quema
+ORO = {"stops": [[0, "#02060d"], [.28, "#123044"], [.55, "#a9762f"], [.82, "#f3c877"], [1, "#fff3d8"]], "mix": .3}
+FRIO = {"stops": [[0, "#02050b"], [.35, "#1a4258"], [.7, "#9fb9bd"], [1, "#fbf3e2"]], "mix": .42}
+TINTA = {"stops": [[0, "#02060c"], [.4, "#175a6e"], [.75, "#8fc4bf"], [1, "#fff4dd"]], "mix": .8}
+FUEGO = {"stops": [[0, "#080306"], [.4, "#6b2f14"], [.75, "#f0a23c"], [1, "#fff2cf"]], "mix": .4}
+
+# 1. gancho: tarjeta luminosa que crece sobre un campo 3D de cifras del telescopio. El primer cuadro ya es la miniatura.
+APER = dict(src=V("espejo_abierto"), foco=[.5, .44], zoom=1.06, dentro=ORO, corre=hv(.09, 0), detras=J("tarantula"), detras_luz=.5,
+            campo=["6.5 m", "18 espejos", "λ = 0.6–28 µm", "−233 °C", "1 500 000 km", "48 g Au", "L2", "13 500 000 000", "E = hν",
+                   "z > 10", "40 K", "25 · 12 · 2021", "λ′ = λ (1 + z)", "c = 299 792 km/s"], campo_luz=1.25)
+shot(scene="ap_tarjeta", dur=44, desde=13, titulo=["El", "espejo", "de oro"], titulo_escala=hv(1.42, 1.3), ini=.1, **APER)
+# 2. zambullida al centro del espejo; el contador nace girado y cruza el corte
+a = shot(scene="ap_zambullida", dur=22, punto=[.47, .45], ini=.1 + 44 / 24, **APER)
+G.append({"type": "contador_relieve", "start": a + 9, "dur": 13 + 26, "de": 1, "a": 18, "cuadros": 24, "persp": 13, "sufijo": "espejos", "sufijo_en": 26,
+          "alto": hv(.32, .38), "x": hv(.46, .4)})
+# 3. panal de luz sobre la nebulosa
+shot(scene="panal", src=J("tarantula"), dur=26, luz=.95, reticula=.75, cam=enc(1.08, 1.2))
+# 4. blanco + negativo: tres tarjetas sobre túnel; la cámara empuja hacia el oro
+a = shot(scene="tarjetas_tunel", dur=32, accent=["white", "invert"], empuja=14,
+         srcs=[{"src": V("tecnicos"), "in": 1.0, "look": ORO, "foco": [.5, .3], "zoom": 1.2}, {"src": V("espejo_noche"), "look": ORO, "in": .4}, {"src": V("oro_macro"), "zoom": 1.15}])
+cap(a + 1, ["cubiertos", "con", "solo"], [6, 6])
+a = shot(src=V("oro_macro"), dur=13, ini=.35, look="none", cam=enc(1.2, 1.26), fx={"inv_tail": 1})
+cap(a, ["48", "gramos", "de oro"], [4, 4])
+# 5. plegado
+a = shot(src=V("espejo_doblado"), dur=15, look=ORO, cam=enc(1.0, 1.03))
+cap(a, ["Doblado", "como"], [7])
+a = shot(src=V("parasol_alto"), dur=11, look=FRIO, cam=enc(hv(1.12, 1.0), hv(1.12, 1.0), 0, hv(.05, 0)))
+cap(a, ["origami"], [])
+# 6. tablero de fechas con negativo de 1 cuadro -> trío de despegue con humo que fluye
+a = shot(src="black", dur=18, accent=["invert"],
+         gfx=[{"type": "flip", "per": 1.4, "color": "#8c999f", "values": [["ENE", "02"], ["MAR", "09"], ["ABR", "17"], ["MAY", "13"], ["JUN", "28"], ["AGO", "19"], ["SEP", "21"], ["OCT", "18"], ["NOV", "29"], ["DIC", "25"]]}])
+cap(a + 1, ["y en", "Navidad"], [7])
+HUMO = {"dir": [0, -.35], "amp": .05, "vel": 1.5, "desde": .42, "hasta": .62}
+a = shot(scene="foto_viva", src=J("despegue_vias"), dur=17, look=TINTA | {"mix": .25}, s=[hv(1.1, 1.05), hv(1.22, 1.14)], x=hv(.47, .52), y=[hv(.335, .5), hv(.29, .47)], amp=.05, mov=[0, .02],
+         flujo=HUMO, respira=.05, accent=["white"])
+cap(a, ["despegó"], [])
+shot(scene="foto_viva", src=J("despegue_fuego"), dur=8, look=FUEGO, s=[1.1, 1.22], x=hv(.5, .5), y=hv(.45, .5), amp=.05, flujo={"dir": [0, 1], "amp": .06, "vel": 2.4, "desde": .4, "hasta": .7}, respira=.09,
+     chispas={"n": 70, "color": "#ffc46a", "sube": 1.6})
+shot(scene="foto_viva", src=J("despegue_cielo"), dur=9, look=TINTA | {"mix": .35}, s=[1.0, 1.1], x=.5, y=[hv(.33, .5), hv(.29, .46)], amp=.03, flujo={"dir": [0, 1], "amp": .05, "vel": 2.4, "desde": .7, "hasta": .9}, fx={"inv_tail": 1})
+# 7. retícula crema -> espera oscura: el telescopio, diminuto
+a = shot(src=V("orbita"), dur=25, ini=.45, look="none", cam=enc(hv(1.25, 1.35), hv(1.38, 1.5), hv(-.03, -.09), .02), tin={"type": "tiles", "frames": 7, "mode": "cream", "color": "#e9dfc8"})
+cap(a + 1, ["a un", "millón y medio", "de kilómetros"], [5, 9])
+# 8. 344 puntos de rastreo reales sobre la toma aérea + conteo
+a = shot(scene="rastreo_puntos", src=V("parasol_aereo"), dur=38, ini=.2, n=344, llena=30, look_toma=FRIO, fondo=.74, cam=enc(1.0, 1.0),
+         etiquetas=hv(9, 6), tin={"type": "tiles", "frames": 4, "mode": "swap"})
+clear(a)
+G.append({"type": "contador_relieve", "start": a + 2, "dur": 36, "de": 1, "a": 344, "cuadros": 28, "alto": hv(.3, .33), "x": .5, "y": hv(.42, .42)})
+cap(a + 6, ["cosas", "podían", "fallar"], [6, 6], y=hv(.66, .56))
+# 9. tarjeta negra de énfasis
+a = shot(src="black", color="#010306", dur=28)
+cap(a + 1, ["y nadie", "podía", "repararlo"], [6, 7], grow=[1, hv(1.62, 1.4)])
+# 10. blanco + negativo y trío de 8 cuadros: se abre
+a = shot(src=V("parasol_vuelo"), dur=9, ini=.8, look=FRIO, accent=["white", "invert"], cam=enc(1.0, 1.02))
+cap(a + 2, ["Pero", "se", "abrió"], [7, 6])
+shot(src=V("espejo_noche"), dur=8, ini=.2, look=ORO, cam=enc(1.0, 1.02))
+shot(src=V("espejo_abierto"), dur=13, ini=.3, look=ORO, cam=enc(1.0, 1.04, hv(0, .02)), fx={"inv_tail": 1})
+# 11. match cut de círculos: 14 imágenes, la misma apertura
+OC = [("espejo_abierto", .43, .43, .42, .2), ("rueda", .635, .475, .40, 0), ("tecnicos", .5, .1, .5, 1.4), ("anillo", .235, .5, .36, 0), ("tarantula", .57, .56, .5, 0), ("espejo_noche", .5, .5, .62, .4),
+      ("rho", .52, .66, .34, 0), ("oro_macro", .5, .5, .5, .3), ("campo_profundo", .5, .5, .4, 0), ("espejo_doblado", .5, .5, .3, .6), ("acantilados", .4, .4, .4, 0), ("anillo", .765, .5, .36, 0), ("rueda", .635, .475, .34, 0), ("anillo", .235, .5, .34, 0)]
+a = shot(scene="ocular_propio", dur=30, diam=[hv(1.6, 1.5), hv(.92, .94)], giro=10,
+         discos=[{"src": (V if n in ("espejo_abierto", "tecnicos", "espejo_noche", "oro_macro", "espejo_doblado") else J)(n), "c": [x, y], "r": r, "in": t} for n, x, y, r, t in OC])
+cap(a + 1, ["Y", "miró"], [13])
+# 12. título de una palabra que cruza el corte: cámara térmica -> nube helada
+a = shot(src=V("tecnicos"), dur=13, ini=1.2, look="none", cam=enc(1.05, 1.1), post=[{"type": "termico", "sube": 1.75, "pre": True}], accent=["white"])
+clear(a)
+shot(scene="foto_viva", src=J("rho"), dur=13, look="none", s=[1.1, 1.2], x=.5, y=[.62, .58], amp=.04, mov=[.03, 0], chispas={"n": 40, "color": "#cfe3ff", "sube": .3}, fx={"gain": .62})
+G.append({"type": "title", "text": "infrarrojo", "size": hv(.235, .098), "weight": "Bold", "y": hv(.52, .47), "start": a, "dur": 26, "over_finish": True})
+G.append({"type": "band", "y0": .22, "y1": .74, "thick": hv(.1, .06), "alpha": .4, "start": a + 8, "dur": 18})
+# 13. muro de imágenes: retroceso 1 -> 0.22
+a = shot(scene="muro_tarjetas", dur=25, seed=11, look="none", tin={"type": "invert", "frames": 1},
+         srcs=[J("acantilados"), J("pilares"), J("rueda"), J("tarantula"), [V("espejo_abierto"), .4, ORO], J("rho"), J("campo_profundo"), J("anillo"), [V("tecnicos"), 1.2, ORO], J("acantilados"), J("pilares"), J("tarantula")])
+cap(a, ["luz", "de hace"], [8])
+# 14. campo profundo: empuje suave
+a = shot(scene="foto_viva", src=J("campo_profundo"), dur=24, look="none", s=[1.0, 1.42], x=.46, y=.48, amp=.0, ease="in", chispas={"n": 50, "color": "#ffe0b0", "sube": .2})
+cap(a, ["13 mil", "millones", "de años"], [6, 6])
+# 15. blanco + negativo -> la imagen: acantilados en 2.5D, gas que fluye
+a = shot(scene="foto_viva", src=J("acantilados"), dur=40, look="none", s=[hv(1.24, 1.16), hv(1.06, 1.0)], x=[hv(.46, .3), hv(.54, .4)], y=[.55, .5], amp=.09, mov=[-.05, .03],
+         flujo={"dir": [.6, -.5], "amp": .022, "vel": .6, "zona": "todo"}, chispas={"n": 80, "color": "#ffcf9a", "sube": .5}, respira=.03, accent=["white", "invert"])
+cap(a + 3, ["Esto", "fue", "lo que vio"], [6, 5])
+# 16. corrida final 8/8/8
+a = shot(scene="foto_viva", src=J("pilares"), dur=9, look="none", s=[1.05, 1.16], x=.55, y=[hv(.3, .5), hv(.26, .47)], amp=.07, flujo={"dir": [.4, -.6], "amp": .02, "vel": .8, "zona": "todo"})
+clear(a)
+shot(scene="foto_viva", src=J("rueda"), dur=8, look="none", s=[hv(1.0, 1.1), hv(1.12, 1.22)], x=hv(.52, .62), y=.47, amp=.02, mov=[.03, 0])
+shot(scene="foto_viva", src=J("tarantula"), dur=8, look="none", s=[1.16, 1.05], x=.56, y=.5, amp=.05, tout={"type": "tiles_in", "frames": 4, "color": "#e9dfc8"})
+# 17. llamada final, atenuación y cierre de marca que cruza el corte
+a = shot(scene="foto_viva", src=J("pilares"), dur=42, look="none", s=[hv(1.02, 1.2), hv(1.14, 1.32)], x=hv(.5, .5), y=[hv(.36, .33), hv(.28, .29)], amp=.07, flujo={"dir": [.4, -.6], "amp": .02, "vel": .6, "zona": "todo"},
+         chispas={"n": 80, "color": "#ffd9a6", "sube": .5}, tin={"type": "tiles", "frames": 5, "mode": "cream", "color": "#e9dfc8"}, tout={"type": "fadeout", "frames": 10, "to": .55})
+cap(a, ["Comenta", "ESPEJO"], [5])
+cap(a + 17, ["y", "síguenos"], [4])
+clear(a + 33)
+G.append({"type": "logo_cierre", "start": a + 32, "dur": 10 + 40, "fade_start": 37, "fade": 13})
+shot(scene="foto_viva", src=J("campo_profundo"), dur=27, look="none", s=[1.2, 1.3], x=.5, y=.5, amp=0, fx={"gain": [.4, .0]})
 shot(src="black", dur=13, clean=True)
 
-json.dump({"w": hv(1920, 1080), "h": hv(1080, 1920), "fps": 24, "shots": S, "captions": C, "gfx": G}, open(hv("edl.json", "edl_916.json"), "w"), ensure_ascii=False, indent=1)
+EDL = {"w": hv(1920, 1080), "h": hv(1080, 1920), "fps": 24,
+       "finish": {"vignette": .42, "grain": .03, "bloom": .32, "soft": .35, "ca": .002, "cap": .93, "contrast": 1.12, "saturation": 1.08},
+       "caption_style": {"size": hv(.064, .037), "weight": "SemiBold", "color": "#ffffff", "tracking": -0.035, "shadow": .06, "x": .5, "y": hv(.505, .5), "max_w": hv(.9, .84)},
+       "shots": S, "captions": C, "gfx": G}
+json.dump(EDL, open(hv("edl.json", "edl_916.json"), "w"), ensure_ascii=False, indent=1)
 print(len(S), "planos,", at(), "cuadros,", round(at() / 24, 1), "s")

@@ -1,99 +1,144 @@
 {
  "archivos": [
   {
-   "a": "src/clip_01_rocket.mp4",
-   "item": "SpaceShuttleLaunchAndLandingHighlights",
-   "ini": "00:53",
-   "dur": 8
+   "a": "src/tecnicos.mp4",
+   "url": "https://images-assets.nasa.gov/video/Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel/Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel~orig.mp4",
+   "ini": 15.5,
+   "dur": 3,
+   "tam": [
+    1920,
+    1080
+   ]
   },
   {
-   "a": "src/clip_02_earth.mp4",
-   "item": "NASAEarthObservations",
-   "fuente": "Earth-View_HDEV_Beauty Shots_299739.mp4",
-   "ini": "00:33",
-   "dur": 8
+   "a": "src/espejo_noche.mp4",
+   "url": "https://images-assets.nasa.gov/video/Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel/Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel~orig.mp4",
+   "ini": 28.3,
+   "dur": 2.6,
+   "tam": [
+    1920,
+    1080
+   ]
   },
   {
-   "a": "src/clip_03_clouds.mp4",
-   "item": "HurricaneFlorence180912",
-   "ini": "01:40",
-   "dur": 8
+   "a": "src/espejo_doblado.mp4",
+   "url": "https://images-assets.nasa.gov/video/Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel/Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel~orig.mp4",
+   "ini": 34.8,
+   "dur": 2.4,
+   "tam": [
+    1920,
+    1080
+   ]
   },
   {
-   "a": "src/clip_04_city_night.mp4",
-   "item": "Arteries1941",
-   "ini": "02:32.4",
-   "dur": 3.1,
-   "vel": 0.5
+   "a": "src/espejo_abierto.mp4",
+   "url": "https://images-assets.nasa.gov/video/Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel/Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel~orig.mp4",
+   "ini": 89.8,
+   "dur": 2.6,
+   "tam": [
+    1920,
+    1080
+   ]
   },
   {
-   "a": "src/clip_05_factory.mp4",
-   "item": "Achievem1955",
-   "ini": "03:15",
-   "dur": 8
+   "a": "src/parasol_aereo.mp4",
+   "url": "https://images-assets.nasa.gov/video/Webb_Beauty_Last%20Sunshield%20Deploy%20on%20Earth/Webb_Beauty_Last%20Sunshield%20Deploy%20on%20Earth~orig.mp4",
+   "ini": 32.8,
+   "dur": 3,
+   "tam": [
+    1920,
+    -2
+   ]
   },
   {
-   "a": "src/clip_06_office.mp4",
-   "item": "Usingthe1947",
-   "ini": "03:42",
-   "dur": 8
+   "a": "src/parasol_alto.mp4",
+   "url": "https://images-assets.nasa.gov/video/Webb_Beauty_Last%20Sunshield%20Deploy%20on%20Earth/Webb_Beauty_Last%20Sunshield%20Deploy%20on%20Earth~orig.mp4",
+   "ini": 40.8,
+   "dur": 2.2,
+   "tam": [
+    1920,
+    -2
+   ]
   },
   {
-   "a": "src/clip_07_printing.mp4",
-   "item": "MakingBo1947",
-   "ini": "06:40",
-   "dur": 8
+   "a": "src/parasol_vuelo.mp4",
+   "url": "https://images-assets.nasa.gov/video/Webb_Beauty_Last%20Sunshield%20Deploy%20on%20Earth/Webb_Beauty_Last%20Sunshield%20Deploy%20on%20Earth~orig.mp4",
+   "ini": 92.4,
+   "dur": 2.6,
+   "tam": [
+    1920,
+    -2
+   ]
   },
   {
-   "a": "src/clip_08_bank.mp4",
-   "item": "Usingthe1947",
-   "ini": "06:53",
-   "dur": 8
+   "a": "src/oro_macro.mp4",
+   "url": "https://images-assets.nasa.gov/video/Webb_Mirror_Phasing_ChamberA_Social_media-h264/Webb_Mirror_Phasing_ChamberA_Social_media-h264~orig.mp4",
+   "ini": 68.1,
+   "dur": 0.9,
+   "tam": [
+    1920,
+    1080
+   ]
   },
   {
-   "a": "src/clip_09_computers.mp4",
-   "item": "OnGuard1956",
-   "ini": "04:30",
-   "dur": 8
+   "a": "src/orbita.mp4",
+   "url": "https://images-assets.nasa.gov/video/Webb_Mirror_Phasing_ChamberA_Social_media-h264/Webb_Mirror_Phasing_ChamberA_Social_media-h264~orig.mp4",
+   "ini": 137.55,
+   "dur": 1.5,
+   "tam": [
+    1920,
+    1080
+   ]
   },
   {
-   "a": "src/clip_10_ocean.mp4",
-   "item": "navy_initiation_at_sea",
-   "ini": "02:27",
-   "dur": 8
+   "a": "src/acantilados.jpg",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2205a.jpg",
+   "ancho": 2600
   },
   {
-   "a": "src/clip_11_crowd.mp4",
-   "item": "Achievem1955",
-   "ini": "09:45",
-   "dur": 8
+   "a": "src/pilares.jpg",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2216b.jpg",
+   "ancho": 1328
   },
   {
-   "a": "src/clip_12_horses.mp4",
-   "item": "RenoRode1950",
-   "ini": "00:31",
-   "dur": 8
+   "a": "src/tarantula.jpg",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2212a.jpg",
+   "ancho": 1700
   },
   {
-   "a": "src/still_03_moon_earthrise.jpg",
-   "copia_de": "examples/cabeza_cortes/src/tierra_nasa_as08.jpg"
+   "a": "src/rueda.jpg",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2211a.jpg",
+   "ancho": 1500
   },
   {
-   "a": "src/still_05_newspaper.jpg",
-   "copia_de": "examples/cabeza_cortes/src/periodico_1770_a.jpg"
+   "a": "src/anillo.jpg",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2207a.jpg",
+   "ancho": 1900
   },
   {
-   "a": "src/still_06_map.jpg",
-   "copia_de": "examples/cabeza_cortes/src/mapa_urbano_monte.jpg"
+   "a": "src/campo_profundo.jpg",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2209a.jpg",
+   "ancho": 1470
   },
   {
-   "a": "src/still_04_blueprint.jpg",
-   "url": "https://archive.org/download/MSFC-0100980/0100980.jpg"
+   "a": "src/rho.jpg",
+   "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2316a.jpg",
+   "ancho": 1500
   },
   {
-   "a": "src/extra/mma_437664_portrait_of_a_man.jpg",
-   "url": "https://images.metmuseum.org/CRDImages/ep/original/175488.jpg",
-   "ancho": 1600
+   "a": "src/despegue_vias.jpg",
+   "url": "https://images-assets.nasa.gov/image/NHQ202112250015/NHQ202112250015~large.jpg",
+   "ancho": 1900
+  },
+  {
+   "a": "src/despegue_fuego.jpg",
+   "url": "https://images-assets.nasa.gov/image/NHQ202112250013/NHQ202112250013~large.jpg",
+   "ancho": 1900
+  },
+  {
+   "a": "src/despegue_cielo.jpg",
+   "url": "https://images-assets.nasa.gov/image/NHQ202112250006/NHQ202112250006~orig.jpg",
+   "ancho": 1481
   }
  ]
 }

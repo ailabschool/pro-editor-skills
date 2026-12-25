@@ -2,186 +2,377 @@
  "w": 1920,
  "h": 1080,
  "fps": 24,
+ "finish": {
+  "vignette": 0.42,
+  "grain": 0.03,
+  "bloom": 0.32,
+  "soft": 0.35,
+  "ca": 0.002,
+  "cap": 0.93,
+  "contrast": 1.12,
+  "saturation": 1.08
+ },
+ "caption_style": {
+  "size": 0.064,
+  "weight": "SemiBold",
+  "color": "#ffffff",
+  "tracking": -0.035,
+  "shadow": 0.06,
+  "x": 0.5,
+  "y": 0.505,
+  "max_w": 0.9
+ },
  "shots": [
   {
-   "src": "black",
-   "color": "#000002",
+   "scene": "ap_tarjeta",
    "dur": 44,
-   "gfx": [
-    {
-     "type": "textfield",
-     "words": [
-      "∫ f(x) dx",
-      "E = mc²",
-      "Δv = ve · ln(m0/m1)",
-      "π",
-      "∑",
-      "1957",
-      "1969",
-      "F = ma",
-      "λ",
-      "2 3 5 7 11 13"
-     ]
-    },
-    {
-     "type": "title",
-     "text": "La",
-     "size": 0.045,
-     "weight": "SemiBold",
-     "x": 0.052,
-     "y": 0.5,
-     "anchor": "l",
-     "start": 2,
-     "fade_in": 1
-    },
-    {
-     "type": "title",
-     "text": "carrera",
-     "size": 0.135,
-     "weight": "SemiBold",
-     "x": 0.05,
-     "y": 0.585,
-     "anchor": "l",
-     "start": 4,
-     "fade_in": 1
-    },
-    {
-     "type": "title",
-     "text": "espacial",
-     "size": 0.055,
-     "weight": "SemiBold",
-     "x": 0.23,
-     "y": 0.665,
-     "anchor": "l",
-     "start": 14,
-     "fade_in": 1
-    }
+   "desde": 13,
+   "titulo": [
+    "El",
+    "espejo",
+    "de oro"
    ],
-   "cards": [
-    {
-     "src": "src/clip_02_earth.mp4",
-     "w": 0.2,
-     "s": [
-      1,
-      2.4
+   "titulo_escala": 1.42,
+   "src": "src/espejo_abierto.mp4",
+   "foco": [
+    0.5,
+    0.44
+   ],
+   "zoom": 1.06,
+   "dentro": {
+    "stops": [
+     [
+      0,
+      "#02060d"
      ],
-     "x": 0.12,
-     "y": 0,
-     "border": 0,
-     "shadow": 0,
-     "pop": 1,
-     "look": "cream"
-    }
-   ]
+     [
+      0.28,
+      "#123044"
+     ],
+     [
+      0.55,
+      "#a9762f"
+     ],
+     [
+      0.82,
+      "#f3c877"
+     ],
+     [
+      1,
+      "#fff3d8"
+     ]
+    ],
+    "mix": 0.3
+   },
+   "corre": 0.09,
+   "detras": "src/tarantula.jpg",
+   "detras_luz": 0.5,
+   "campo": [
+    "6.5 m",
+    "18 espejos",
+    "λ = 0.6–28 µm",
+    "−233 °C",
+    "1 500 000 km",
+    "48 g Au",
+    "L2",
+    "13 500 000 000",
+    "E = hν",
+    "z > 10",
+    "40 K",
+    "25 · 12 · 2021",
+    "λ′ = λ (1 + z)",
+    "c = 299 792 km/s"
+   ],
+   "campo_luz": 1.25,
+   "in": 0.1
   },
   {
-   "src": "src/clip_02_earth.mp4",
-   "dur": 24,
-   "look": "cream",
-   "cam": {
-    "s": [
-     1.14,
-     7
+   "scene": "ap_zambullida",
+   "dur": 22,
+   "punto": [
+    0.47,
+    0.45
+   ],
+   "src": "src/espejo_abierto.mp4",
+   "foco": [
+    0.5,
+    0.44
+   ],
+   "zoom": 1.06,
+   "dentro": {
+    "stops": [
+     [
+      0,
+      "#02060d"
+     ],
+     [
+      0.28,
+      "#123044"
+     ],
+     [
+      0.55,
+      "#a9762f"
+     ],
+     [
+      0.82,
+      "#f3c877"
+     ],
+     [
+      1,
+      "#fff3d8"
+     ]
     ],
-    "rz": [
-     0,
-     30
-    ],
-    "ease": "in_expo"
-   }
+    "mix": 0.3
+   },
+   "corre": 0.09,
+   "detras": "src/tarantula.jpg",
+   "detras_luz": 0.5,
+   "campo": [
+    "6.5 m",
+    "18 espejos",
+    "λ = 0.6–28 µm",
+    "−233 °C",
+    "1 500 000 km",
+    "48 g Au",
+    "L2",
+    "13 500 000 000",
+    "E = hν",
+    "z > 10",
+    "40 K",
+    "25 · 12 · 2021",
+    "λ′ = λ (1 + z)",
+    "c = 299 792 km/s"
+   ],
+   "campo_luz": 1.25,
+   "in": 1.9333333333333333
   },
   {
-   "src": "src/clip_03_clouds.mp4",
+   "scene": "panal",
+   "src": "src/tarantula.jpg",
    "dur": 26,
-   "look": "teal",
+   "luz": 0.95,
+   "reticula": 0.75,
    "cam": {
     "s": [
-     1.0,
-     1.12
+     1.08,
+     1.2
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
     ]
    }
   },
   {
-   "src": "src/clip_10_ocean.mp4",
-   "dur": 38,
-   "look": "night",
-   "step": 4,
+   "scene": "tarjetas_tunel",
+   "dur": 32,
    "accent": [
-    "white"
+    "white",
+    "invert"
    ],
+   "empuja": 14,
+   "srcs": [
+    {
+     "src": "src/tecnicos.mp4",
+     "in": 1.0,
+     "look": {
+      "stops": [
+       [
+        0,
+        "#02060d"
+       ],
+       [
+        0.28,
+        "#123044"
+       ],
+       [
+        0.55,
+        "#a9762f"
+       ],
+       [
+        0.82,
+        "#f3c877"
+       ],
+       [
+        1,
+        "#fff3d8"
+       ]
+      ],
+      "mix": 0.3
+     },
+     "foco": [
+      0.5,
+      0.3
+     ],
+     "zoom": 1.2
+    },
+    {
+     "src": "src/espejo_noche.mp4",
+     "look": {
+      "stops": [
+       [
+        0,
+        "#02060d"
+       ],
+       [
+        0.28,
+        "#123044"
+       ],
+       [
+        0.55,
+        "#a9762f"
+       ],
+       [
+        0.82,
+        "#f3c877"
+       ],
+       [
+        1,
+        "#fff3d8"
+       ]
+      ],
+      "mix": 0.3
+     },
+     "in": 0.4
+    },
+    {
+     "src": "src/oro_macro.mp4",
+     "zoom": 1.15
+    }
+   ]
+  },
+  {
+   "src": "src/oro_macro.mp4",
+   "dur": 13,
+   "look": "none",
    "cam": {
     "s": [
-     1.25,
-     1.1
+     1.2,
+     1.26
     ],
-    "rz": [
+    "x": [
      0,
-     8
+     0
+    ],
+    "y": [
+     0,
+     0
     ]
    },
    "fx": {
-    "zblur": 0.12
+    "inv_tail": 1
    },
-   "cards": [
-    {
-     "src": "src/clip_06_office.mp4",
-     "w": 0.46,
-     "x": -0.22,
-     "y": -0.2,
-     "rz": [
-      -14,
-      -6
+   "in": 0.35
+  },
+  {
+   "src": "src/espejo_doblado.mp4",
+   "dur": 15,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02060d"
      ],
-     "look": "night"
-    },
-    {
-     "src": "src/clip_09_computers.mp4",
-     "w": 0.46,
-     "x": 0.24,
-     "y": -0.12,
-     "rz": [
-      -14,
-      -6
+     [
+      0.28,
+      "#123044"
      ],
-     "look": "green",
-     "start": 1
-    },
-    {
-     "src": "src/clip_07_printing.mp4",
-     "w": 0.5,
-     "x": 0.0,
-     "y": 0.3,
-     "rz": [
-      -14,
-      -6
+     [
+      0.55,
+      "#a9762f"
      ],
-     "look": "cream",
-     "start": 2
-    }
-   ]
+     [
+      0.82,
+      "#f3c877"
+     ],
+     [
+      1,
+      "#fff3d8"
+     ]
+    ],
+    "mix": 0.3
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "src": "src/parasol_alto.mp4",
+   "dur": 11,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02050b"
+     ],
+     [
+      0.35,
+      "#1a4258"
+     ],
+     [
+      0.7,
+      "#9fb9bd"
+     ],
+     [
+      1,
+      "#fbf3e2"
+     ]
+    ],
+    "mix": 0.42
+   },
+   "cam": {
+    "s": [
+     1.12,
+     1.12
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0.05,
+     0.05
+    ]
+   }
   },
   {
    "src": "black",
-   "dur": 20,
+   "dur": 18,
    "accent": [
     "invert"
    ],
    "gfx": [
     {
      "type": "flip",
-     "per": 1.5,
+     "per": 1.4,
+     "color": "#8c999f",
      "values": [
       [
        "ENE",
        "02"
       ],
       [
-       "FEB",
-       "05"
+       "MAR",
+       "09"
       ],
       [
-       "MAR",
-       "08"
+       "ABR",
+       "17"
       ],
       [
        "MAY",
@@ -189,7 +380,7 @@
       ],
       [
        "JUN",
-       "14"
+       "28"
       ],
       [
        "AGO",
@@ -201,7 +392,7 @@
       ],
       [
        "OCT",
-       "25"
+       "18"
       ],
       [
        "NOV",
@@ -209,394 +400,832 @@
       ],
       [
        "DIC",
-       "31"
+       "25"
       ]
      ]
     }
    ]
   },
   {
-   "src": "black",
+   "scene": "foto_viva",
+   "src": "src/despegue_vias.jpg",
    "dur": 17,
-   "clean": true,
-   "gfx": [
-    {
-     "type": "wordbuild",
-     "text": "AI LAB",
-     "size": 0.3,
-     "color": "#ff7a1a"
-    }
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02060c"
+     ],
+     [
+      0.4,
+      "#175a6e"
+     ],
+     [
+      0.75,
+      "#8fc4bf"
+     ],
+     [
+      1,
+      "#fff4dd"
+     ]
+    ],
+    "mix": 0.25
+   },
+   "s": [
+    1.1,
+    1.22
+   ],
+   "x": 0.47,
+   "y": [
+    0.335,
+    0.29
+   ],
+   "amp": 0.05,
+   "mov": [
+    0,
+    0.02
+   ],
+   "flujo": {
+    "dir": [
+     0,
+     -0.35
+    ],
+    "amp": 0.05,
+    "vel": 1.5,
+    "desde": 0.42,
+    "hasta": 0.62
+   },
+   "respira": 0.05,
+   "accent": [
+    "white"
    ]
   },
   {
-   "src": "src/clip_05_factory.mp4",
-   "dur": 14,
-   "look": "teal",
+   "scene": "foto_viva",
+   "src": "src/despegue_fuego.jpg",
+   "dur": 8,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#080306"
+     ],
+     [
+      0.4,
+      "#6b2f14"
+     ],
+     [
+      0.75,
+      "#f0a23c"
+     ],
+     [
+      1,
+      "#fff2cf"
+     ]
+    ],
+    "mix": 0.4
+   },
+   "s": [
+    1.1,
+    1.22
+   ],
+   "x": 0.5,
+   "y": 0.45,
+   "amp": 0.05,
+   "flujo": {
+    "dir": [
+     0,
+     1
+    ],
+    "amp": 0.06,
+    "vel": 2.4,
+    "desde": 0.4,
+    "hasta": 0.7
+   },
+   "respira": 0.09,
+   "chispas": {
+    "n": 70,
+    "color": "#ffc46a",
+    "sube": 1.6
+   }
+  },
+  {
+   "scene": "foto_viva",
+   "src": "src/despegue_cielo.jpg",
+   "dur": 9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02060c"
+     ],
+     [
+      0.4,
+      "#175a6e"
+     ],
+     [
+      0.75,
+      "#8fc4bf"
+     ],
+     [
+      1,
+      "#fff4dd"
+     ]
+    ],
+    "mix": 0.35
+   },
+   "s": [
+    1.0,
+    1.1
+   ],
+   "x": 0.5,
+   "y": [
+    0.33,
+    0.29
+   ],
+   "amp": 0.03,
+   "flujo": {
+    "dir": [
+     0,
+     1
+    ],
+    "amp": 0.05,
+    "vel": 2.4,
+    "desde": 0.7,
+    "hasta": 0.9
+   },
    "fx": {
     "inv_tail": 1
    }
   },
   {
-   "src": "src/clip_08_bank.mp4",
-   "dur": 7,
-   "look": "cream",
+   "src": "src/orbita.mp4",
+   "dur": 25,
+   "look": "none",
    "cam": {
     "s": [
-     1.3,
-     1.36
+     1.25,
+     1.38
     ],
     "x": [
-     -0.05,
-     0.05
+     -0.03,
+     -0.03
     ],
-    "rz": [
-     -6,
-     -2
+    "y": [
+     0.02,
+     0.02
     ]
    },
-   "fx": {
-    "mblur": 0.012,
-    "inv_head": 1,
-    "dof": {
-     "strength": 1
-    }
-   }
-  },
-  {
-   "src": "src/clip_07_printing.mp4",
-   "dur": 8,
-   "look": "cream",
-   "cam": {
-    "s": [
-     1.05,
-     1.12
-    ]
-   }
-  },
-  {
-   "src": "src/clip_06_office.mp4",
-   "dur": 7,
-   "look": "night"
-  },
-  {
-   "src": "src/clip_02_earth.mp4",
-   "dur": 21,
-   "look": "night",
-   "cam": {
-    "s": [
-     0.42,
-     0.42
-    ]
-   },
-   "fit": "cover",
    "tin": {
     "type": "tiles",
-    "frames": 6,
-    "mode": "cream"
-   }
+    "frames": 7,
+    "mode": "cream",
+    "color": "#e9dfc8"
+   },
+   "in": 0.45
   },
   {
-   "src": "src/clip_03_clouds.mp4",
-   "dur": 11,
-   "look": "teal",
-   "cam": {
-    "s": [
-     1,
-     4.5
+   "scene": "rastreo_puntos",
+   "src": "src/parasol_aereo.mp4",
+   "dur": 38,
+   "n": 344,
+   "llena": 30,
+   "look_toma": {
+    "stops": [
+     [
+      0,
+      "#02050b"
+     ],
+     [
+      0.35,
+      "#1a4258"
+     ],
+     [
+      0.7,
+      "#9fb9bd"
+     ],
+     [
+      1,
+      "#fbf3e2"
+     ]
     ],
-    "ease": "out_expo"
+    "mix": 0.42
    },
-   "in": 2
-  },
-  {
-   "burst": [
-    "src/clip_05_factory.mp4",
-    "src/clip_11_crowd.mp4",
-    "src/clip_09_computers.mp4",
-    "src/clip_12_horses.mp4",
-    "src/clip_01_rocket.mp4",
-    "src/clip_08_bank.mp4",
-    "src/clip_10_ocean.mp4",
-    "src/clip_06_office.mp4",
-    "src/clip_07_printing.mp4",
-    "src/clip_03_clouds.mp4",
-    "src/clip_02_earth.mp4",
-    "src/clip_12_horses.mp4"
-   ],
-   "tags": [
-    "Fabrica-1952",
-    "Multitud-plaza",
-    "Radar-consola",
-    "Rodeo-archivo",
-    "Despegue-STS",
-    "Cheque-banco",
-    "Portaaviones",
-    "Oficina-jefe",
-    "Rotativa",
-    "Huracan-orbita",
-    "Tierra-limbo",
-    "Rodeo-2"
-   ],
-   "dur": 12,
-   "look": "teal"
-  },
-  {
-   "src": "src/clip_11_crowd.mp4",
-   "dur": 10,
-   "look": "teal",
+   "fondo": 0.74,
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ]
+   },
+   "etiquetas": 9,
    "tin": {
     "type": "tiles",
-    "frames": 5,
-    "mode": "black",
-    "seams": 0.3
-   }
-  },
-  {
-   "src": "src/clip_11_crowd.mp4",
-   "dur": 17,
-   "look": "bw",
-   "tin": {
-    "type": "tiles",
-    "frames": 3,
+    "frames": 4,
     "mode": "swap"
    },
-   "gfx": [
-    {
-     "type": "boxes",
-     "n": 60
-    }
-   ],
-   "in": 0.4166666666666667
+   "in": 0.2
   },
   {
    "src": "black",
    "color": "#010306",
-   "dur": 26
+   "dur": 28
   },
   {
-   "src": "src/clip_01_rocket.mp4",
-   "dur": 8,
-   "look": "rocket",
+   "src": "src/parasol_vuelo.mp4",
+   "dur": 9,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02050b"
+     ],
+     [
+      0.35,
+      "#1a4258"
+     ],
+     [
+      0.7,
+      "#9fb9bd"
+     ],
+     [
+      1,
+      "#fbf3e2"
+     ]
+    ],
+    "mix": 0.42
+   },
    "accent": [
     "white",
     "invert"
    ],
    "cam": {
     "s": [
-     1,
-     1.03
+     1.0,
+     1.02
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
     ]
-   }
+   },
+   "in": 0.8
   },
   {
-   "src": "src/clip_01_rocket.mp4",
+   "src": "src/espejo_noche.mp4",
    "dur": 8,
-   "look": "rocket",
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02060d"
+     ],
+     [
+      0.28,
+      "#123044"
+     ],
+     [
+      0.55,
+      "#a9762f"
+     ],
+     [
+      0.82,
+      "#f3c877"
+     ],
+     [
+      1,
+      "#fff3d8"
+     ]
+    ],
+    "mix": 0.3
+   },
    "cam": {
     "s": [
-     1.9,
-     1.96
+     1.0,
+     1.02
+    ],
+    "x": [
+     0,
+     0
     ],
     "y": [
-     0.25,
-     0.22
+     0,
+     0
     ]
    },
-   "in": 2
+   "in": 0.2
   },
   {
-   "src": "src/clip_01_rocket.mp4",
-   "dur": 9,
-   "look": "amber",
+   "src": "src/espejo_abierto.mp4",
+   "dur": 13,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#02060d"
+     ],
+     [
+      0.28,
+      "#123044"
+     ],
+     [
+      0.55,
+      "#a9762f"
+     ],
+     [
+      0.82,
+      "#f3c877"
+     ],
+     [
+      1,
+      "#fff3d8"
+     ]
+    ],
+    "mix": 0.3
+   },
    "cam": {
     "s": [
-     1.3,
-     1.34
+     1.0,
+     1.04
+    ],
+    "x": [
+     0,
+     0
     ],
     "y": [
-     -0.1,
-     -0.14
+     0,
+     0
     ]
    },
-   "in": 4
+   "fx": {
+    "inv_tail": 1
+   },
+   "in": 0.3
   },
   {
-   "src": "src/clip_12_horses.mp4",
-   "dur": 22,
-   "look": "maroon",
+   "scene": "ocular_propio",
+   "dur": 30,
+   "diam": [
+    1.6,
+    0.92
+   ],
+   "giro": 10,
+   "discos": [
+    {
+     "src": "src/espejo_abierto.mp4",
+     "c": [
+      0.43,
+      0.43
+     ],
+     "r": 0.42,
+     "in": 0.2
+    },
+    {
+     "src": "src/rueda.jpg",
+     "c": [
+      0.635,
+      0.475
+     ],
+     "r": 0.4,
+     "in": 0
+    },
+    {
+     "src": "src/tecnicos.mp4",
+     "c": [
+      0.5,
+      0.1
+     ],
+     "r": 0.5,
+     "in": 1.4
+    },
+    {
+     "src": "src/anillo.jpg",
+     "c": [
+      0.235,
+      0.5
+     ],
+     "r": 0.36,
+     "in": 0
+    },
+    {
+     "src": "src/tarantula.jpg",
+     "c": [
+      0.57,
+      0.56
+     ],
+     "r": 0.5,
+     "in": 0
+    },
+    {
+     "src": "src/espejo_noche.mp4",
+     "c": [
+      0.5,
+      0.5
+     ],
+     "r": 0.62,
+     "in": 0.4
+    },
+    {
+     "src": "src/rho.jpg",
+     "c": [
+      0.52,
+      0.66
+     ],
+     "r": 0.34,
+     "in": 0
+    },
+    {
+     "src": "src/oro_macro.mp4",
+     "c": [
+      0.5,
+      0.5
+     ],
+     "r": 0.5,
+     "in": 0.3
+    },
+    {
+     "src": "src/campo_profundo.jpg",
+     "c": [
+      0.5,
+      0.5
+     ],
+     "r": 0.4,
+     "in": 0
+    },
+    {
+     "src": "src/espejo_doblado.mp4",
+     "c": [
+      0.5,
+      0.5
+     ],
+     "r": 0.3,
+     "in": 0.6
+    },
+    {
+     "src": "src/acantilados.jpg",
+     "c": [
+      0.4,
+      0.4
+     ],
+     "r": 0.4,
+     "in": 0
+    },
+    {
+     "src": "src/anillo.jpg",
+     "c": [
+      0.765,
+      0.5
+     ],
+     "r": 0.36,
+     "in": 0
+    },
+    {
+     "src": "src/rueda.jpg",
+     "c": [
+      0.635,
+      0.475
+     ],
+     "r": 0.34,
+     "in": 0
+    },
+    {
+     "src": "src/anillo.jpg",
+     "c": [
+      0.235,
+      0.5
+     ],
+     "r": 0.34,
+     "in": 0
+    }
+   ]
+  },
+  {
+   "src": "src/tecnicos.mp4",
+   "dur": 13,
+   "look": "none",
    "cam": {
     "s": [
      1.05,
      1.1
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
     ]
    },
-   "tout": {
-    "type": "pixel"
-   }
-  },
-  {
-   "split": [
+   "post": [
     {
-     "src": "src/clip_06_office.mp4",
-     "cam": {
-      "s": [
-       1.6,
-       1.64
-      ],
-      "x": [
-       0.2,
-       0.2
-      ]
-     }
-    },
-    {
-     "src": "src/clip_09_computers.mp4",
-     "look": "night"
+     "type": "termico",
+     "sube": 1.75,
+     "pre": true
     }
    ],
-   "dur": 24,
-   "look": "teal",
-   "gfx": [
-    {
-     "type": "title",
-     "text": "inteligencia",
-     "size": 0.2,
-     "weight": "Bold",
-     "y": 0.56,
-     "start": 6,
-     "fade_in": 1
-    },
-    {
-     "type": "band",
-     "y0": 0.3,
-     "y1": 0.45,
-     "thick": 0.12,
-     "alpha": 0.35
-    }
-   ]
+   "accent": [
+    "white"
+   ],
+   "in": 1.2
   },
   {
-   "src": "src/clip_10_ocean.mp4",
-   "dur": 12,
-   "look": "bw",
+   "scene": "foto_viva",
+   "src": "src/rho.jpg",
+   "dur": 13,
+   "look": "none",
+   "s": [
+    1.1,
+    1.2
+   ],
+   "x": 0.5,
+   "y": [
+    0.62,
+    0.58
+   ],
+   "amp": 0.04,
+   "mov": [
+    0.03,
+    0
+   ],
+   "chispas": {
+    "n": 40,
+    "color": "#cfe3ff",
+    "sube": 0.3
+   },
    "fx": {
-    "barrel": 0.15
+    "gain": 0.62
    }
   },
   {
-   "src": "src/clip_05_factory.mp4",
-   "dur": 14,
-   "look": "amber",
-   "fx": {
-    "matte": [
-     [
-      0.42,
-      0.0
-     ],
-     [
-      1.0,
-      0.0
-     ],
-     [
-      1.0,
-      0.78
-     ],
-     [
-      0.62,
-      0.9
-     ],
-     [
-      0.36,
-      0.62
-     ],
-     [
-      0.3,
-      0.2
-     ]
-    ],
-    "gain": [
-     0.3,
-     1.0
-    ]
-   }
-  },
-  {
-   "src": "black",
-   "color": "#010003",
-   "dur": 28,
+   "scene": "muro_tarjetas",
+   "dur": 25,
+   "seed": 11,
+   "look": "none",
    "tin": {
-    "type": "streak",
+    "type": "invert",
     "frames": 1
    },
-   "gfx": [
-    {
-     "type": "bars",
-     "values": [
-      0.92,
-      0.62,
-      0.81,
-      0.52,
-      0.92,
-      0.56
-     ],
-     "colors": [
-      "#bfbdbb",
-      "#b16403"
-     ],
-     "static": true,
-     "scanlines": 0.04,
-     "split": 5,
-     "gap": 0,
-     "x0": 0.3,
-     "x1": 0.5,
-     "base": 0.98,
-     "height": 0.6
-    },
-    {
-     "type": "telemetry",
-     "x": 0.56,
-     "y": 0.45,
-     "lines": [
-      "alumnos activos  {a}",
-      "empresas  {w}",
-      "horas ahorradas  {b}",
-      "{p}%  00:00:{s:02d}  {f}fps"
-     ]
-    },
-    {
-     "type": "hud",
-     "x": 0.72,
-     "y": 0.25,
-     "w": 0.26,
-     "h": 0.3,
-     "color": "#d08040"
-    }
+   "srcs": [
+    "src/acantilados.jpg",
+    "src/pilares.jpg",
+    "src/rueda.jpg",
+    "src/tarantula.jpg",
+    [
+     "src/espejo_abierto.mp4",
+     0.4,
+     {
+      "stops": [
+       [
+        0,
+        "#02060d"
+       ],
+       [
+        0.28,
+        "#123044"
+       ],
+       [
+        0.55,
+        "#a9762f"
+       ],
+       [
+        0.82,
+        "#f3c877"
+       ],
+       [
+        1,
+        "#fff3d8"
+       ]
+      ],
+      "mix": 0.3
+     }
+    ],
+    "src/rho.jpg",
+    "src/campo_profundo.jpg",
+    "src/anillo.jpg",
+    [
+     "src/tecnicos.mp4",
+     1.2,
+     {
+      "stops": [
+       [
+        0,
+        "#02060d"
+       ],
+       [
+        0.28,
+        "#123044"
+       ],
+       [
+        0.55,
+        "#a9762f"
+       ],
+       [
+        0.82,
+        "#f3c877"
+       ],
+       [
+        1,
+        "#fff3d8"
+       ]
+      ],
+      "mix": 0.3
+     }
+    ],
+    "src/acantilados.jpg",
+    "src/pilares.jpg",
+    "src/tarantula.jpg"
    ]
   },
   {
-   "src": "src/clip_01_rocket.mp4",
+   "scene": "foto_viva",
+   "src": "src/campo_profundo.jpg",
+   "dur": 24,
+   "look": "none",
+   "s": [
+    1.0,
+    1.42
+   ],
+   "x": 0.46,
+   "y": 0.48,
+   "amp": 0.0,
+   "ease": "in",
+   "chispas": {
+    "n": 50,
+    "color": "#ffe0b0",
+    "sube": 0.2
+   }
+  },
+  {
+   "scene": "foto_viva",
+   "src": "src/acantilados.jpg",
+   "dur": 40,
+   "look": "none",
+   "s": [
+    1.24,
+    1.06
+   ],
+   "x": [
+    0.46,
+    0.54
+   ],
+   "y": [
+    0.55,
+    0.5
+   ],
+   "amp": 0.09,
+   "mov": [
+    -0.05,
+    0.03
+   ],
+   "flujo": {
+    "dir": [
+     0.6,
+     -0.5
+    ],
+    "amp": 0.022,
+    "vel": 0.6,
+    "zona": "todo"
+   },
+   "chispas": {
+    "n": 80,
+    "color": "#ffcf9a",
+    "sube": 0.5
+   },
+   "respira": 0.03,
+   "accent": [
+    "white",
+    "invert"
+   ]
+  },
+  {
+   "scene": "foto_viva",
+   "src": "src/pilares.jpg",
+   "dur": 9,
+   "look": "none",
+   "s": [
+    1.05,
+    1.16
+   ],
+   "x": 0.55,
+   "y": [
+    0.3,
+    0.26
+   ],
+   "amp": 0.07,
+   "flujo": {
+    "dir": [
+     0.4,
+     -0.6
+    ],
+    "amp": 0.02,
+    "vel": 0.8,
+    "zona": "todo"
+   }
+  },
+  {
+   "scene": "foto_viva",
+   "src": "src/rueda.jpg",
+   "dur": 8,
+   "look": "none",
+   "s": [
+    1.0,
+    1.12
+   ],
+   "x": 0.52,
+   "y": 0.47,
+   "amp": 0.02,
+   "mov": [
+    0.03,
+    0
+   ]
+  },
+  {
+   "scene": "foto_viva",
+   "src": "src/tarantula.jpg",
+   "dur": 8,
+   "look": "none",
+   "s": [
+    1.16,
+    1.05
+   ],
+   "x": 0.56,
+   "y": 0.5,
+   "amp": 0.05,
+   "tout": {
+    "type": "tiles_in",
+    "frames": 4,
+    "color": "#e9dfc8"
+   }
+  },
+  {
+   "scene": "foto_viva",
+   "src": "src/pilares.jpg",
    "dur": 42,
-   "look": "teal",
-   "cam": {
-    "s": [
-     1.0,
-     1.06
-    ]
+   "look": "none",
+   "s": [
+    1.02,
+    1.14
+   ],
+   "x": 0.5,
+   "y": [
+    0.36,
+    0.28
+   ],
+   "amp": 0.07,
+   "flujo": {
+    "dir": [
+     0.4,
+     -0.6
+    ],
+    "amp": 0.02,
+    "vel": 0.6,
+    "zona": "todo"
+   },
+   "chispas": {
+    "n": 80,
+    "color": "#ffd9a6",
+    "sube": 0.5
+   },
+   "tin": {
+    "type": "tiles",
+    "frames": 5,
+    "mode": "cream",
+    "color": "#e9dfc8"
    },
    "tout": {
     "type": "fadeout",
-    "frames": 8,
-    "to": 0.3
-   },
-   "in": 1
+    "frames": 10,
+    "to": 0.55
+   }
   },
   {
-   "src": "src/clip_02_earth.mp4",
+   "scene": "foto_viva",
+   "src": "src/campo_profundo.jpg",
    "dur": 27,
-   "look": "night",
+   "look": "none",
+   "s": [
+    1.2,
+    1.3
+   ],
+   "x": 0.5,
+   "y": 0.5,
+   "amp": 0,
    "fx": {
     "gain": [
-     0.7,
+     0.4,
      0.0
     ]
    }
@@ -609,83 +1238,93 @@
  ],
  "captions": [
   {
-   "f": 95,
-   "w": "La",
+   "f": 93,
+   "w": "cubiertos",
    "new": true
   },
   {
-   "f": 101,
-   "w": "IA"
+   "f": 99,
+   "w": "con"
   },
   {
-   "f": 109,
-   "w": "tardó"
+   "f": 105,
+   "w": "solo"
   },
   {
-   "f": 133,
-   "w": "doce",
+   "f": 124,
+   "w": "48",
    "new": true
   },
   {
-   "f": 141,
-   "w": "meses"
+   "f": 128,
+   "w": "gramos"
+  },
+  {
+   "f": 132,
+   "w": "de oro"
+  },
+  {
+   "f": 137,
+   "w": "Doblado",
+   "new": true
+  },
+  {
+   "f": 144,
+   "w": "como"
   },
   {
    "f": 152,
+   "w": "origami",
+   "new": true
+  },
+  {
+   "f": 164,
+   "w": "y en",
+   "new": true
+  },
+  {
+   "f": 171,
+   "w": "Navidad"
+  },
+  {
+   "f": 181,
+   "w": "despegó",
+   "new": true
+  },
+  {
+   "f": 216,
+   "w": "a un",
+   "new": true
+  },
+  {
+   "f": 221,
+   "w": "millón y medio"
+  },
+  {
+   "f": 230,
+   "w": "de kilómetros"
+  },
+  {
+   "f": 240,
    "clear": true
   },
   {
-   "f": 169,
-   "w": "en",
-   "new": true
+   "f": 246,
+   "w": "cosas",
+   "new": true,
+   "y": 0.66
   },
   {
-   "f": 174,
-   "w": "cambiar"
+   "f": 252,
+   "w": "podían"
   },
   {
-   "f": 187,
-   "w": "tu",
-   "new": true
+   "f": 258,
+   "w": "fallar"
   },
   {
-   "f": 192,
-   "w": "oficina"
-  },
-  {
-   "f": 205,
-   "w": "Pero",
-   "new": true
-  },
-  {
-   "f": 208,
-   "w": "casi"
-  },
-  {
-   "f": 213,
-   "w": "nadie"
-  },
-  {
-   "f": 226,
-   "w": "lo",
-   "new": true
-  },
-  {
-   "f": 232,
-   "w": "notó"
-  },
-  {
-   "f": 249,
-   "w": "Porque",
-   "new": true
-  },
-  {
-   "f": 255,
-   "w": "aprender"
-  },
-  {
-   "f": 277,
-   "w": "nunca",
+   "f": 279,
+   "w": "y nadie",
    "new": true,
    "grow": [
     1,
@@ -693,108 +1332,151 @@
    ]
   },
   {
-   "f": 283,
-   "w": "fue"
+   "f": 285,
+   "w": "podía"
   },
   {
-   "f": 291,
-   "w": "suficiente"
-  },
-  {
-   "f": 303,
-   "w": "Hay",
-   "new": true
+   "f": 292,
+   "w": "repararlo"
   },
   {
    "f": 308,
-   "w": "que"
-  },
-  {
-   "f": 313,
-   "w": "construir"
-  },
-  {
-   "f": 349,
-   "w": "con",
+   "w": "Pero",
    "new": true
   },
   {
-   "f": 355,
+   "f": 315,
+   "w": "se"
+  },
+  {
+   "f": 321,
+   "w": "abrió"
+  },
+  {
+   "f": 337,
+   "w": "Y",
+   "new": true
+  },
+  {
+   "f": 350,
+   "w": "miró"
+  },
+  {
+   "f": 366,
    "clear": true
   },
   {
-   "f": 401,
-   "w": "Es",
+   "f": 392,
+   "w": "luz",
    "new": true
   },
   {
-   "f": 405,
-   "w": "lo"
+   "f": 400,
+   "w": "de hace"
   },
   {
-   "f": 409,
-   "w": "que"
+   "f": 417,
+   "w": "13 mil",
+   "new": true
   },
   {
-   "f": 414,
-   "w": "enseñamos"
+   "f": 423,
+   "w": "millones"
   },
   {
-   "f": 427,
+   "f": 429,
+   "w": "de años"
+  },
+  {
+   "f": 444,
+   "w": "Esto",
+   "new": true
+  },
+  {
+   "f": 450,
+   "w": "fue"
+  },
+  {
+   "f": 455,
+   "w": "lo que vio"
+  },
+  {
+   "f": 481,
+   "clear": true
+  },
+  {
+   "f": 506,
    "w": "Comenta",
    "new": true
   },
   {
-   "f": 432,
-   "w": "IA"
+   "f": 511,
+   "w": "ESPEJO"
   },
   {
-   "f": 445,
+   "f": 523,
    "w": "y",
    "new": true
   },
   {
-   "f": 449,
+   "f": 527,
    "w": "síguenos"
   },
   {
-   "f": 463,
+   "f": 539,
    "clear": true
   }
  ],
  "gfx": [
   {
-   "type": "counter",
+   "type": "contador_relieve",
    "start": 53,
-   "dur": 41,
-   "from": 1,
-   "step": 2.4,
-   "to": 66,
-   "label": "años",
-   "label_at": 27,
-   "y": 0.48,
-   "fade_in": 1
+   "dur": 39,
+   "de": 1,
+   "a": 18,
+   "cuadros": 24,
+   "persp": 13,
+   "sufijo": "espejos",
+   "sufijo_en": 26,
+   "alto": 0.32,
+   "x": 0.46
   },
   {
-   "type": "sting",
-   "start": 461,
-   "dur": 48,
-   "fade_out": 13,
-   "frames": 11,
-   "color": "#ff7a1a",
-   "x": 0.36
+   "type": "contador_relieve",
+   "start": 242,
+   "dur": 36,
+   "de": 1,
+   "a": 344,
+   "cuadros": 28,
+   "alto": 0.3,
+   "x": 0.5,
+   "y": 0.42
   },
   {
    "type": "title",
-   "text": "AI Lab School",
-   "size": 0.09,
+   "text": "infrarrojo",
+   "size": 0.235,
    "weight": "Bold",
-   "x": 0.42,
-   "anchor": "l",
-   "start": 467,
-   "dur": 42,
-   "fade_in": 6,
-   "fade_out": 13
+   "y": 0.52,
+   "start": 366,
+   "dur": 26,
+   "over_finish": true
+  },
+  {
+   "type": "band",
+   "y0": 0.22,
+   "y1": 0.74,
+   "thick": 0.1,
+   "alpha": 0.4,
+   "start": 374,
+   "dur": 18
+  },
+  {
+   "type": "logo_cierre",
+   "start": 538,
+   "dur": 50,
+   "fade_start": 37,
+   "fade": 13
   }
  ]
 }
