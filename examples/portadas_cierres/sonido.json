@@ -1,0 +1,42 @@
+{
+ "idea": "Funk seco de barrio con las herramientas del oficio encima: tijera donde se corta el título, máquina, capa y periódico. Todo calla un instante antes de «Seis cortes» y termina con el rechinido de la silla.",
+ "dur": 22.375,
+ "musica": {
+  "titulo": "Night Patrol", "autor": "Michael Ramir C.", "url": "https://assets.mixkit.co/music/853/853.mp3",
+  "tramos": [
+   {"de": 0, "a": 4.708, "ini": 47.31, "vel": 0.98, "vol": 0, "que": "desde el primer cuadro"},
+   {"de": 4.708, "a": 5.62, "vol": -5, "agudos": 700, "sale": 0.1, "que": "la capa lo tapa"},
+   {"de": 5.79, "a": 15.54, "vol": 0, "entra": 0.004, "que": "entra con el título"},
+   {"de": 15.54, "a": 17.958, "vol": -4, "agudos": 1800, "que": "baja para el periódico"},
+   {"de": 17.958, "a": 20.375, "vol": 0, "que": "vuelve con el cartel"},
+   {"de": 20.375, "a": 22.375, "vol": -3, "sale": 1.5, "que": "se va"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.06, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -4, "pico": 0.12, "antes": 0.04, "cola": 0.3, "que": "la trama se abre"},
+  {"s": 1.52, "url": "https://assets.mixkit.co/active_storage/sfx/2792/2792.wav", "vol": -11, "pan": 0.3, "pico": 0.035, "antes": 0.03, "cola": 0.4, "que": "la navaja"},
+  {"s": 3.87, "url": "https://assets.mixkit.co/active_storage/sfx/2378/2378.wav", "vol": -4, "pan": -0.2, "pico": 2.095, "antes": 0.04, "cola": 0.24, "sale": 0.02, "que": "tijera"},
+  {"s": 4.15, "url": "https://assets.mixkit.co/active_storage/sfx/2646/2646.wav", "vol": -13, "pan": 0.2, "pico": 0.125, "antes": 0.03, "cola": 0.26, "sale": 0.02, "que": "máquina"},
+  {"s": 5.55, "url": "https://assets.mixkit.co/active_storage/sfx/1490/1490.wav", "vol": -3, "pan": -0.3, "pico": 0.72, "antes": 0.6, "cola": 0.07, "que": "la capa vuela"},
+  {"s": 5.81, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 1, "pico": 0.17, "antes": 0.02, "cola": 1.2, "baja": 2, "que": "SEIS CORTES"},
+  {"s": 6.8, "url": "https://assets.mixkit.co/active_storage/sfx/2378/2378.wav", "vol": -2, "pan": 0.15, "pico": 2.095, "antes": 0.04, "cola": 0.5, "que": "se corta la palabra"},
+  {"s": 8.23, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -9, "pan": 0.3, "pico": 0.72, "antes": 0.3, "cola": 0.5, "que": "el muro de pantallas"},
+  {"s": 9.97, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -4, "pico": 0.015, "antes": 0.01, "cola": 0.6, "que": "la mirada"},
+  {"s": 11.2, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -7, "pico": 0.35, "antes": 0.2, "cola": 0.4, "que": "se abre el tríptico"},
+  {"s": 11.8, "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav", "vol": -7, "pan": -0.5, "pico": 0.265, "antes": 0.05, "cola": 0.4, "que": "el primero"},
+  {"s": 12.13, "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav", "vol": -6, "pico": 0.265, "antes": 0.05, "cola": 0.4, "que": "el de la boda"},
+  {"s": 12.47, "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav", "vol": -4, "pan": 0.5, "vel": 0.92, "pico": 0.265, "antes": 0.05, "cola": 0.6, "que": "el del adiós"},
+  {"s": 14.18, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -2, "vel": 1.1, "pico": 0.17, "antes": 0.1, "cola": 0.9, "que": "sale siendo otro"},
+  {"s": 15.6, "url": "https://assets.mixkit.co/active_storage/sfx/1097/1097.wav", "vol": -4, "pan": 0.25, "pico": 0.975, "antes": 0.12, "cola": 0.5, "que": "el periódico"},
+  {"s": 18.3, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -9, "pan": -0.5, "vel": 0.95, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "cae la tira 1"},
+  {"s": 18.38, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -8, "pan": -0.3, "vel": 0.98, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "cae la tira 2"},
+  {"s": 18.47, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -7, "pan": -0.1, "vel": 1.01, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "cae la tira 3"},
+  {"s": 18.55, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -6, "pan": 0.1, "vel": 1.04, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "cae la tira 4"},
+  {"s": 18.63, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -5, "pan": 0.3, "vel": 1.07, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "cae la tira 5"},
+  {"s": 18.72, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -4, "pan": 0.5, "vel": 1.1, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "cae la tira 6"},
+  {"s": 20.4, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "vel": 0.92, "pico": 0.17, "antes": 0.1, "cola": 1.3, "que": "la silla vacía"},
+  {"s": 20.95, "url": "https://assets.mixkit.co/active_storage/sfx/1016/1016.wav", "vol": -8, "pan": 0.25, "pico": 0.125, "antes": 0.05, "cola": 0.4, "que": "rechina la silla"}
+ ],
+ "calla": [[5.66, 5.77]],
+ "sale": 1.2
+}

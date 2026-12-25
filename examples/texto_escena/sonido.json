@@ -1,0 +1,30 @@
+{
+ "idea": "Piano de noche sobre la ciudad. Lo que se escribe suena a lápiz y lo que se tacha, a raya. Con «orgullo» pesa el grave; cuando se acercan las manos todo se calla y el piano vuelve con «perdón».",
+ "dur": 20.833,
+ "musica": {
+  "titulo": "Classical 7", "autor": "Jonny S.", "url": "https://assets.mixkit.co/music/714/714.mp3",
+  "tramos": [
+   {"de": 0, "a": 13.0, "ini": 51.75, "vel": 1.02, "vol": 0, "que": "piano desde el primer cuadro"},
+   {"de": 13.0, "a": 15.083, "vol": -3, "agudos": 900, "sale": 0.35, "que": "el orgullo lo tapa"},
+   {"de": 16.167, "a": 20.833, "vol": 1, "entra": 0.01, "sale": 1.6, "que": "vuelve con el amanecer"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/2678/2678.wav", "vol": -15, "pico": 15.0, "antes": 0.04, "cola": 13.0, "sale": 0.4, "que": "la ciudad, abajo"},
+  {"s": 1.6, "url": "https://assets.mixkit.co/active_storage/sfx/2605/2605.wav", "vol": -15, "pan": 0.3, "pico": 0.225, "antes": 0.15, "cola": 0.3, "que": "corte"},
+  {"s": 3.35, "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998.wav", "vol": -9, "pan": -0.1, "pico": 0.045, "antes": 0.02, "cola": 0.35, "agudos": 5000, "que": "se tacha «te amo»"},
+  {"s": 4.77, "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998.wav", "vol": -9, "pan": 0.1, "vel": 0.93, "pico": 0.045, "antes": 0.02, "cola": 0.35, "agudos": 5000, "que": "se tacha «adiós»"},
+  {"s": 6.68, "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav", "vol": -11, "pan": 0.15, "pico": 0.265, "antes": 0.1, "cola": 0.3, "que": "«no fue para tanto»"},
+  {"s": 7.85, "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav", "vol": -11, "pan": 0.2, "vel": 0.96, "pico": 0.265, "antes": 0.1, "cola": 0.3, "que": "«tú también»"},
+  {"s": 8.76, "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav", "vol": -10, "pan": 0.25, "vel": 0.92, "pico": 0.265, "antes": 0.1, "cola": 0.3, "que": "«luego hablamos»"},
+  {"s": 9.95, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -12, "pan": -0.4, "pico": 0.16, "antes": 0.12, "cola": 0.6, "que": "le da vueltas"},
+  {"s": 11.69, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -13, "pan": 0.4, "pico": 0.11, "antes": 0.08, "cola": 0.4, "que": "otra vuelta"},
+  {"s": 13.02, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 1, "pico": 0.17, "antes": 0.1, "cola": 1.5, "baja": 3, "que": "orgullo"},
+  {"s": 14.19, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -3, "pico": 0.035, "antes": 0.02, "cola": 0.5, "que": "latido"},
+  {"s": 15.12, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": -6, "pico": 0.035, "antes": 0.02, "cola": 0.5, "que": "latido"},
+  {"s": 16.93, "url": "https://assets.mixkit.co/active_storage/sfx/3109/3109.wav", "vol": -9, "pico": 0.07, "antes": 0.04, "cola": 1.6, "que": "perdón"},
+  {"s": 18.45, "url": "https://assets.mixkit.co/active_storage/sfx/17/17.wav", "vol": -15, "pan": 0.3, "pico": 0.14, "antes": 0.05, "cola": 2.2, "sale": 1.0, "que": "amanece"}
+ ],
+ "calla": [[15.66, 16.13]],
+ "sale": 1.2
+}

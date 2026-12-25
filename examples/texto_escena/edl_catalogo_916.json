@@ -1,0 +1,556 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.08,
+  "grain": 0.025,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "src": "black",
+   "color": "#050608",
+   "dur": 46
+  },
+  {
+   "src": "src/borde.mp4",
+   "in": 0.2,
+   "dur": 54,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010204"
+     ],
+     [
+      0.12,
+      "#11293c"
+     ],
+     [
+      0.45,
+      "#54432c"
+     ],
+     [
+      1,
+      "#d3a561"
+     ]
+    ],
+    "mix": 0.7,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.62,
+     0.62
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/v_ocaso.mp4",
+   "in": 0.4,
+   "dur": 13,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010204"
+     ],
+     [
+      0.12,
+      "#11293c"
+     ],
+     [
+      0.45,
+      "#54432c"
+     ],
+     [
+      1,
+      "#d3a561"
+     ]
+    ],
+    "mix": 0.7,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/v_manos.mp4",
+   "in": 0.1,
+   "dur": 13,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010204"
+     ],
+     [
+      0.12,
+      "#11293c"
+     ],
+     [
+      0.45,
+      "#54432c"
+     ],
+     [
+      1,
+      "#d3a561"
+     ]
+    ],
+    "mix": 0.7,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/v_manos.mp4",
+   "in": 1.4,
+   "dur": 13,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010204"
+     ],
+     [
+      0.12,
+      "#11293c"
+     ],
+     [
+      0.45,
+      "#54432c"
+     ],
+     [
+      1,
+      "#d3a561"
+     ]
+    ],
+    "mix": 0.7,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/v_rozan.mp4",
+   "in": 0.4,
+   "dur": 27,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010204"
+     ],
+     [
+      0.12,
+      "#11293c"
+     ],
+     [
+      0.45,
+      "#54432c"
+     ],
+     [
+      1,
+      "#d3a561"
+     ]
+    ],
+    "mix": 0.7,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/abrazo_alba.mp4",
+   "in": 1.4,
+   "dur": 46,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     -0.06,
+     -0.06
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/sola.mp4",
+   "in": 1.2,
+   "dur": 50,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010204"
+     ],
+     [
+      0.12,
+      "#11293c"
+     ],
+     [
+      0.45,
+      "#54432c"
+     ],
+     [
+      1,
+      "#d3a561"
+     ]
+    ],
+    "mix": 0.7,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.62,
+     0.62
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/v_apoya.mp4",
+   "in": 0.2,
+   "dur": 46,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010204"
+     ],
+     [
+      0.12,
+      "#11293c"
+     ],
+     [
+      0.45,
+      "#54432c"
+     ],
+     [
+      1,
+      "#d3a561"
+     ]
+    ],
+    "mix": 0.7,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/v_separan.mp4",
+   "in": 0.2,
+   "dur": 66,
+   "look": {
+    "stops": [
+     [
+      0,
+      "#010204"
+     ],
+     [
+      0.12,
+      "#0a1722"
+     ],
+     [
+      0.45,
+      "#2b2319"
+     ],
+     [
+      1,
+      "#6e5636"
+     ]
+    ],
+    "mix": 0.88,
+    "gamma": 1.0
+   },
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/separan.mp4",
+   "in": 0.6,
+   "dur": 48,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.02,
+     0.02
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "scene": "te_barrido",
+   "src": "src/v_ocaso.mp4",
+   "in": 1.6,
+   "dur": 54,
+   "texto": "empieza|tú",
+   "barre": 22,
+   "inicio": 1,
+   "alto": 0.32,
+   "fondo": "#e9dccb",
+   "ancho": 0.86
+  }
+ ],
+ "captions": [],
+ "gfx": [
+  {
+   "type": "te_rellena",
+   "start": 0,
+   "dur": 46,
+   "texto": "volver",
+   "relleno": "src/alba.mp4",
+   "in": 0.3,
+   "alto": 0.5,
+   "fuente": "serif",
+   "tracking": -0.02,
+   "oscurece": 0,
+   "foco_y": 0.12,
+   "niveles": [
+    90,
+    250
+   ],
+   "y": 0.47
+  },
+  {
+   "type": "te_cruza",
+   "start": 46,
+   "dur": 54,
+   "texto": "también se pide acercando la mano",
+   "color": "#fff6e4",
+   "cada": 6,
+   "inicio": 3,
+   "claves": [
+    "acercando"
+   ],
+   "y": 0.68
+  },
+  {
+   "type": "te_enumera",
+   "start": 100,
+   "dur": 66,
+   "nombres": [
+    "tarde",
+    "torpe",
+    "temblando",
+    "da igual"
+   ],
+   "tiempos": [
+    0,
+    13,
+    26,
+    39
+   ],
+   "color": "#fff6e4",
+   "parejo": false,
+   "y": 0.62
+  },
+  {
+   "type": "te_escalera",
+   "start": 166,
+   "dur": 46,
+   "niveles": [
+    "a veces es",
+    "un",
+    "abrazo"
+   ],
+   "tiempos": [
+    1,
+    4,
+    7,
+    12,
+    18
+   ],
+   "color": "#fff6e4",
+   "y": 0.48
+  },
+  {
+   "type": "te_orbita",
+   "start": 212,
+   "dur": 50,
+   "texto": "lo que callas también se oye",
+   "color": "#fff6e4",
+   "cada": 4,
+   "inicio": 2,
+   "x": 0.42,
+   "y": 0.47,
+   "radio": 0.38,
+   "desde": -150
+  },
+  {
+   "type": "te_recortes",
+   "start": 262,
+   "dur": 46,
+   "texto": "LO SIENTO",
+   "cada": 3,
+   "inicio": 2,
+   "semilla": 4,
+   "alto": 0.2,
+   "y": 0.6,
+   "velo": 0
+  },
+  {
+   "type": "te_fichas",
+   "start": 308,
+   "dur": 66,
+   "cada": 22,
+   "inicio": 0,
+   "y": 0.47,
+   "foco": 0,
+   "acento": "#fff6e4",
+   "pasos": [
+    {
+     "palabra": "escribe",
+     "iconos": [
+      "mensaje"
+     ],
+     "sub": "si no te sale la voz"
+    },
+    {
+     "palabra": "llama",
+     "iconos": [
+      "reloj"
+     ],
+     "sub": "aunque ya sea tarde"
+    },
+    {
+     "palabra": "ve",
+     "iconos": [
+      "flecha"
+     ],
+     "sub": "si todavía se puede"
+    }
+   ]
+  },
+  {
+   "type": "te_cielo",
+   "start": 374,
+   "dur": 48,
+   "texto": "todavía hay tiempo",
+   "color": "#e9dccb",
+   "cada": 5,
+   "inicio": 4,
+   "alto": 0.135,
+   "y": 0.18,
+   "mascara": "oscuro",
+   "umbral": 0.04,
+   "suave": 0.02,
+   "piso": true
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "idea": "Cada ventana es un obturador chico y cada vez que una llena el cuadro cae un golpe. La motociclista trae su motor: solo se oye mientras ella manda. En los apagones la música se corta un instante.",
+ "dur": 17.5,
+ "musica": {
+  "titulo": "Fragments Of Bangkok", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/625/625.mp3",
+  "tramos": [
+   {"de": 0, "a": 17.5, "ini": 144.11, "vel": 1.0, "vol": 0, "sale": 0.6, "que": "un solo tramo"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.04, "cola": 0.9, "que": "cara"},
+  {"s": 0.3, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -11, "pan": -0.45, "vel": 1, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 0.55, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -10, "pan": 0.35, "vel": 0.97, "pico": 0.17, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 0.97, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -9, "pan": -0.15, "vel": 1.04, "pico": 0.105, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 1.26, "url": "https://assets.mixkit.co/active_storage/sfx/1439/1439.wav", "vol": -11, "pan": 0.5, "vel": 1, "pico": 0.095, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 1.69, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -3, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "llena"},
+  {"s": 2.51, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": 0.1, "vel": 0.97, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 2.76, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -9, "pan": -0.45, "vel": 1.04, "pico": 0.17, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 3.01, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -11, "pan": 0.35, "vel": 1, "pico": 0.105, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 3.27, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -1, "pico": 0.17, "antes": 0.06, "cola": 0.9, "baja": 2, "que": "la moto llena"},
+  {"s": 3.27, "url": "https://assets.mixkit.co/active_storage/sfx/2724/2724.wav", "vol": -9, "pan": 0.2, "pico": 0.6, "antes": 0.1, "cola": 0.85, "sale": 0.08, "que": "la otra ya arrancó"},
+  {"s": 4.34, "url": "https://assets.mixkit.co/active_storage/sfx/1439/1439.wav", "vol": -10, "pan": -0.15, "vel": 0.97, "pico": 0.095, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 4.63, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pan": 0.5, "vel": 1.04, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 4.97, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -11, "pan": 0.1, "vel": 1, "pico": 0.17, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 5.44, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -3, "vel": 0.96, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "el guante"},
+  {"s": 5.44, "url": "https://assets.mixkit.co/active_storage/sfx/2728/2728.wav", "vol": -11, "pan": -0.2, "pico": 1.0, "antes": 0.05, "cola": 0.7, "sale": 0.06, "que": "acelera"},
+  {"s": 6.51, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -10, "pan": -0.45, "vel": 0.97, "pico": 0.105, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 6.84, "url": "https://assets.mixkit.co/active_storage/sfx/1439/1439.wav", "vol": -9, "pan": 0.35, "vel": 1.04, "pico": 0.095, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 7.22, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -11, "pan": -0.15, "vel": 1, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 7.56, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -4, "vel": 1.06, "pico": 0.17, "antes": 0.06, "cola": 0.7, "que": "mira"},
+  {"s": 8.47, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -10, "pan": 0.5, "vel": 0.97, "pico": 0.17, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 8.8, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -9, "pan": 0.1, "vel": 1.04, "pico": 0.105, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 9.13, "url": "https://assets.mixkit.co/active_storage/sfx/1439/1439.wav", "vol": -11, "pan": -0.45, "vel": 1, "pico": 0.095, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 9.52, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -2, "vel": 0.96, "pico": 0.17, "antes": 0.06, "cola": 0.9, "que": "se prende"},
+  {"s": 10.19, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -11, "pico": 0.11, "antes": 0.08, "cola": 0.25, "que": "cambio"},
+  {"s": 11.26, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -10, "pan": 0.35, "vel": 0.97, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 11.59, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -9, "pan": -0.15, "vel": 1.04, "pico": 0.17, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 11.84, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -11, "pan": 0.5, "vel": 1, "pico": 0.105, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 12.22, "url": "https://assets.mixkit.co/active_storage/sfx/1439/1439.wav", "vol": -10, "pan": 0.1, "vel": 0.97, "pico": 0.095, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 12.93, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pan": -0.45, "vel": 1.04, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 13.55, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -11, "pan": 0.35, "vel": 1, "pico": 0.17, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 13.77, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -3, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "llena"},
+  {"s": 14.27, "url": "https://assets.mixkit.co/active_storage/sfx/2721/2721.wav", "vol": -10, "pan": 0.2, "pico": 0.5, "antes": 0.05, "cola": 1.1, "sale": 0.1, "que": "quién maneja"},
+  {"s": 14.43, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -10, "pan": -0.15, "vel": 0.97, "pico": 0.105, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 14.8, "url": "https://assets.mixkit.co/active_storage/sfx/1439/1439.wav", "vol": -9, "pan": 0.5, "vel": 1.04, "pico": 0.095, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 15.13, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -11, "pan": 0.1, "vel": 1, "pico": 0.12, "antes": 0.03, "cola": 0.12, "que": "ventana"},
+  {"s": 16.19, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 1, "pico": 0.17, "antes": 0.08, "cola": 1.2, "baja": 3, "que": "no son dos"},
+  {"s": 16.39, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -10, "pan": -0.45, "vel": 0.97, "pico": 0.17, "antes": 0.03, "cola": 0.12, "que": "ventana"}
+ ],
+ "calla": [[1.58, 1.655], [5.29, 5.4], [7.42, 7.52], [9.42, 9.485], [13.42, 13.5], [15.42, 15.5]],
+ "sale": 0.5
+}

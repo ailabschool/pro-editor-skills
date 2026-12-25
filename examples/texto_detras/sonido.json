@@ -1,0 +1,38 @@
+{
+ "idea": "Duelo callado: reloj de fondo, una pieza que cae en cada jugada y el tambor solo cuando entra una frase. En MIRA / PIENSA / MUEVE la música se va y quedan tres golpes; la mano para el reloj y todo calla antes de TU TURNO.",
+ "dur": 21.7,
+ "musica": {
+  "titulo": "Vertigo", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/597/597.mp3",
+  "tramos": [
+   {"de": 0, "a": 14.93, "ini": 98.78, "vel": 1.036, "vol": -4, "sale": 0.05, "que": "bajo pulsado; se corta en MIRA"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.03, "url": "https://assets.mixkit.co/active_storage/sfx/557/557.wav", "vol": 1, "pico": 0.05, "antes": 0.05, "cola": 2.6, "baja": 3, "que": "NADIE PIERDE"},
+  {"s": 0.27, "url": "https://assets.mixkit.co/active_storage/sfx/2594/2594.wav", "vol": -16, "pan": -0.2, "pico": 0.13, "antes": 0.12, "cola": 0.22, "que": "el letrero parpadea"},
+  {"s": 0.6, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -14, "pan": 0.35, "pico": 0.61, "antes": 0.02, "cola": 3.4, "que": "reloj del salón"},
+  {"s": 1.5, "url": "https://assets.mixkit.co/active_storage/sfx/837/837.wav", "vol": -6, "pan": -0.1, "pico": 0.17, "antes": 0.1, "cola": 0.38, "que": "él asienta la pieza"},
+  {"s": 2.78, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -12, "pan": -0.5, "pico": 0.105, "antes": 0.1, "cola": 0.4, "que": "toca el reloj, fuera de cuadro"},
+  {"s": 3.58, "url": "https://assets.mixkit.co/active_storage/sfx/837/837.wav", "vol": -8, "pan": 0.1, "vel": 1.08, "pico": 0.17, "antes": 0.08, "cola": 0.36, "que": "el peón"},
+  {"s": 4.23, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -4, "pico": 2.61, "antes": 0.02, "cola": 0.42, "que": "tic del reloj en primer plano"},
+  {"s": 4.73, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 2, "pico": 0.17, "antes": 0.12, "cola": 2.4, "baja": 4, "que": "SE PIERDE"},
+  {"s": 7.68, "url": "https://assets.mixkit.co/active_storage/sfx/830/830.wav", "vol": -4, "pan": -0.15, "pico": 0.12, "antes": 0.08, "cola": 0.32, "que": "cae el alfil"},
+  {"s": 8.2, "url": "https://assets.mixkit.co/active_storage/sfx/1465/1465.wav", "vol": -12, "pico": 1.57, "antes": 0.32, "cola": 0.25, "que": "soplo hacia LA PRISA"},
+  {"s": 8.24, "url": "https://assets.mixkit.co/active_storage/sfx/565/565.wav", "vol": 2, "pico": 0.07, "antes": 0.05, "cola": 2.2, "baja": 4, "que": "LA PRISA"},
+  {"s": 10.6, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": 1, "pico": 0.035, "antes": 0.03, "cola": 0.6, "que": "su pulso, en los ojos"},
+  {"s": 11.42, "url": "https://assets.mixkit.co/active_storage/sfx/490/490.wav", "vol": 2, "vel": 0.97, "pico": 0.035, "antes": 0.03, "cola": 0.6, "que": "su pulso"},
+  {"s": 12.23, "url": "https://assets.mixkit.co/active_storage/sfx/557/557.wav", "vol": 2, "vel": 0.95, "pico": 0.05, "antes": 0.05, "cola": 2.2, "baja": 4, "que": "EL QUE ESPERA"},
+  {"s": 12.88, "url": "https://assets.mixkit.co/active_storage/sfx/837/837.wav", "vol": -3, "pan": 0.15, "vel": 0.95, "pico": 0.17, "antes": 0.08, "cola": 0.38, "que": "ella asienta la suya"},
+  {"s": 14.42, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -10, "pan": -0.5, "vel": 0.96, "pico": 0.105, "antes": 0.1, "cola": 0.36, "que": "ella toca el reloj"},
+  {"s": 14.94, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": 1, "pico": 0.065, "antes": 0.06, "cola": 0.62, "que": "MIRA"},
+  {"s": 15.57, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": 2, "vel": 0.97, "pico": 0.065, "antes": 0.06, "cola": 0.62, "que": "PIENSA"},
+  {"s": 16.21, "url": "https://assets.mixkit.co/active_storage/sfx/565/565.wav", "vol": 4, "pico": 0.07, "antes": 0.05, "cola": 1.0, "que": "MUEVE"},
+  {"s": 16.22, "url": "https://assets.mixkit.co/active_storage/sfx/830/830.wav", "vol": -3, "pan": 0.1, "pico": 0.12, "antes": 0.05, "cola": 0.34, "que": "la pieza, con el golpe"},
+  {"s": 17.07, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": 1, "pan": 0.1, "pico": 0.105, "antes": 0.1, "cola": 0.5, "que": "la mano para el reloj"},
+  {"s": 17.27, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -10, "pan": 0.35, "pico": 3.61, "antes": 0.02, "cola": 2.6, "que": "solo queda el reloj"},
+  {"s": 17.79, "url": "https://assets.mixkit.co/active_storage/sfx/498/498.wav", "vol": 3, "pico": 0.09, "antes": 0.08, "cola": 2.6, "que": "TU TURNO"},
+  {"s": 20.12, "url": "https://assets.mixkit.co/active_storage/sfx/557/557.wav", "vol": -3, "vel": 1.04, "pico": 0.05, "antes": 0.05, "cola": 1.5, "que": "la firma"}
+ ],
+ "calla": [[16.93, 17.0]],
+ "sale": 0.5
+}

@@ -1,0 +1,50 @@
+{
+ "idea": "De menos a más: cada cara es una foto y cada recuerdo una carta sobre la mesa; el pan, el acorde y el golpe suenan a lo que salió mal. La música llega a su punto alto en CIEN INTENTOS MALOS y se apaga sola para hablarle de cerca a quien mira.",
+ "dur": 21.583,
+ "musica": {
+  "titulo": "Home", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/551/551.mp3",
+  "tramos": [
+   {"de": 0, "a": 4.875, "ini": 110.19, "vel": 0.988, "vol": -6, "que": "abajo, detrás de las fotos"},
+   {"de": 4.875, "a": 9.708, "vol": -4, "que": "un escalón arriba"},
+   {"de": 9.708, "a": 13.292, "vol": -2.5, "que": "los tres recuerdos"},
+   {"de": 13.292, "a": 21.583, "vol": 0, "sale": 0.9, "que": "completa; su propio final cae en «Hoy te toca»"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.03, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -1, "pico": 0.17, "antes": 0.03, "cola": 1.0, "que": "Todos"},
+  {"s": 0.22, "url": "https://assets.mixkit.co/active_storage/sfx/1430/1430.wav", "vol": -9, "pan": -0.35, "pico": 0.14, "antes": 0.05, "cola": 0.25, "que": "cara"},
+  {"s": 0.55, "url": "https://assets.mixkit.co/active_storage/sfx/1434/1434.wav", "vol": -9, "pan": 0.35, "pico": 0.14, "antes": 0.05, "cola": 0.2, "que": "cara"},
+  {"s": 0.84, "url": "https://assets.mixkit.co/active_storage/sfx/1440/1440.wav", "vol": -9, "pan": -0.2, "pico": 0.17, "antes": 0.06, "cola": 0.22, "que": "cara"},
+  {"s": 1.13, "url": "https://assets.mixkit.co/active_storage/sfx/1133/1133.wav", "vol": -8, "pan": 0.2, "pico": 0.2, "antes": 0.05, "cola": 0.14, "que": "cara"},
+  {"s": 1.34, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -8, "pico": 0.12, "antes": 0.05, "cola": 0.3, "que": "primero"},
+  {"s": 1.8, "url": "https://assets.mixkit.co/active_storage/sfx/2001/2001.wav", "vol": -10.0, "pan": -0.5, "pico": 0.015, "antes": 0.012, "cola": 0.14, "vel": 0.94, "que": "carta"},
+  {"s": 1.967, "url": "https://assets.mixkit.co/active_storage/sfx/1994/1994.wav", "vol": -9.5, "pan": 0.4, "pico": 0.025, "antes": 0.02, "cola": 0.14, "vel": 1.0, "que": "carta"},
+  {"s": 2.133, "url": "https://assets.mixkit.co/active_storage/sfx/2002/2002.wav", "vol": -9.0, "pan": -0.2, "pico": 0.2, "antes": 0.04, "cola": 0.14, "vel": 1.06, "que": "carta"},
+  {"s": 2.3, "url": "https://assets.mixkit.co/active_storage/sfx/2001/2001.wav", "vol": -8.5, "pan": 0.55, "pico": 0.015, "antes": 0.012, "cola": 0.14, "vel": 0.97, "que": "carta"},
+  {"s": 2.467, "url": "https://assets.mixkit.co/active_storage/sfx/1994/1994.wav", "vol": -8.0, "pan": -0.5, "pico": 0.025, "antes": 0.02, "cola": 0.14, "vel": 1.03, "que": "carta"},
+  {"s": 2.633, "url": "https://assets.mixkit.co/active_storage/sfx/2002/2002.wav", "vol": -7.5, "pan": 0.4, "pico": 0.2, "antes": 0.04, "cola": 0.14, "vel": 0.94, "que": "carta"},
+  {"s": 2.8, "url": "https://assets.mixkit.co/active_storage/sfx/2001/2001.wav", "vol": -7.0, "pan": -0.2, "pico": 0.015, "antes": 0.012, "cola": 0.14, "vel": 1.0, "que": "carta"},
+  {"s": 2.967, "url": "https://assets.mixkit.co/active_storage/sfx/1994/1994.wav", "vol": -6.5, "pan": 0.55, "pico": 0.025, "antes": 0.02, "cola": 0.14, "vel": 1.06, "que": "carta"},
+  {"s": 3.05, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": -3, "vel": 1.05, "pico": 0.065, "antes": 0.05, "cola": 0.5, "que": "la última carta"},
+  {"s": 4.89, "url": "https://assets.mixkit.co/active_storage/sfx/1994/1994.wav", "vol": -6, "pan": 0.2, "pico": 0.025, "antes": 0.02, "cola": 0.2, "que": "el piano, en pedazos"},
+  {"s": 4.9, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "vel": 1.03, "pico": 0.17, "antes": 0.1, "cola": 1.2, "baja": 2, "que": "Subimos el día"},
+  {"s": 7.72, "url": "https://assets.mixkit.co/active_storage/sfx/2001/2001.wav", "vol": -7, "pan": -0.4, "pico": 0.015, "antes": 0.012, "cola": 0.2, "que": "tu día uno"},
+  {"s": 8.64, "url": "https://assets.mixkit.co/active_storage/sfx/2001/2001.wav", "vol": -6, "pan": 0.4, "vel": 0.94, "pico": 0.015, "antes": 0.012, "cola": 0.2, "que": "su día mil"},
+  {"s": 9.72, "url": "https://assets.mixkit.co/active_storage/sfx/2498/2498.wav", "vol": -4, "pan": 0.35, "vel": 0.92, "pico": 0.17, "antes": 0.05, "cola": 0.5, "que": "el pan que no subió"},
+  {"s": 10.84, "url": "https://assets.mixkit.co/active_storage/sfx/2324/2324.wav", "vol": -9, "pan": -0.4, "pico": 0.015, "antes": 0.012, "cola": 0.5, "que": "el acorde que zumbó"},
+  {"s": 11.97, "url": "https://assets.mixkit.co/active_storage/sfx/2164/2164.wav", "vol": -1, "pan": 0.35, "pico": 0.03, "antes": 0.03, "cola": 0.45, "que": "el golpe que no viste"},
+  {"s": 13.3, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -1, "pan": -0.15, "pico": 0.015, "antes": 0.015, "cola": 0.35, "que": "otra"},
+  {"s": 13.5, "url": "https://assets.mixkit.co/active_storage/sfx/2070/2070.wav", "vol": -1, "pan": 0.3, "pico": 0.01, "antes": 0.01, "cola": 0.2, "que": "la punta en el piso"},
+  {"s": 13.64, "url": "https://assets.mixkit.co/active_storage/sfx/2053/2053.wav", "vol": -1, "pan": 0.2, "pico": 0.085, "antes": 0.05, "cola": 0.5, "que": "vez"},
+  {"s": 13.97, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": 0, "pan": -0.15, "vel": 0.96, "pico": 0.015, "antes": 0.015, "cola": 0.35, "que": "otra"},
+  {"s": 14.05, "url": "https://assets.mixkit.co/active_storage/sfx/3194/3194.wav", "vol": -9, "pan": -0.3, "pico": 1.1, "antes": 0.05, "cola": 0.25, "que": "el pincel"},
+  {"s": 14.31, "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav", "vol": -3, "pan": 0.2, "pico": 0.265, "antes": 0.05, "cola": 0.35, "que": "vez"},
+  {"s": 14.68, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": 0, "pico": 0.065, "antes": 0.05, "cola": 0.45, "que": "Primero van"},
+  {"s": 15.05, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": 1, "vel": 1.03, "pico": 0.065, "antes": 0.05, "cola": 0.5, "que": "CIEN"},
+  {"s": 15.59, "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav", "vol": 2, "vel": 1.0, "pico": 0.065, "antes": 0.05, "cola": 0.5, "que": "INTENTOS"},
+  {"s": 16.18, "url": "https://assets.mixkit.co/active_storage/sfx/565/565.wav", "vol": 3, "pico": 0.07, "antes": 0.05, "cola": 1.6, "baja": 3, "que": "MALOS."},
+  {"s": 16.92, "url": "https://assets.mixkit.co/active_storage/sfx/1474/1474.wav", "vol": -11, "pan": -0.3, "pico": 1.065, "antes": 0.45, "cola": 0.7, "que": "el vuelo de la falda"},
+  {"s": 20.02, "url": "https://assets.mixkit.co/active_storage/sfx/2001/2001.wav", "vol": -5, "pico": 0.015, "antes": 0.012, "cola": 0.4, "que": "el número uno: una sola carta"}
+ ],
+ "sale": 0.6
+}

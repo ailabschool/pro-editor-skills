@@ -10,35 +10,37 @@ Nada del reel de referencia (DfTSYM_NBV7) se reutiliza: ni la persona, ni las im
 
 | Archivo | Título en Mixkit | Licencia | Desde, dura | Ficha |
 |---|---|---|---|---|
-| `src/habla_a.mp4` | A trio of young women chatting on a podcast | Free | 0.2 s, 8.6 s | https://mixkit.co/free-stock-video/a-trio-of-young-women-chatting-on-a-podcast-52179/ |
-| `src/habla_b.mp4` | Three young ladies chatting on a podcast | Free | 0.4 s, 11.2 s | https://mixkit.co/free-stock-video/three-young-ladies-chatting-on-a-podcast-52180/ |
+| `src/sofa_a.mp4` | Two friends sitting on a sofa while chatting | Free | 0.0 s, 7.2 s | https://mixkit.co/free-stock-video/two-friends-sitting-on-a-sofa-while-chatting-12120/ |
+| `src/sofa_b.mp4` | Woman chatting on the couch | Free | 3.6 s, 9.2 s | https://mixkit.co/free-stock-video/woman-chatting-on-the-couch-12121/ |
+| `src/sofa_v.mp4` | Girl listening to her friend | Free | 1.6 s, 5.0 s | https://mixkit.co/free-stock-video/girl-listening-to-her-friend-12132/ |
 | `src/boxeador.mp4` | Portrait of a boxer training | Free | 0.2 s, 2.0 s | https://mixkit.co/free-stock-video/portrait-of-a-boxer-training-40955/ |
-| `src/contrabajo.mp4` | Talented bassist playing double bass | Free | 0.3 s, 9.4 s | https://mixkit.co/free-stock-video/talented-bassist-playing-double-bass-50335/ |
+| `src/pintora.mp4` | Artist Focused on Painting Canvas | Free | 5.6 s, 2.0 s | https://mixkit.co/free-stock-video/artist-focused-on-painting-canvas-100470/ |
 | `src/boxeadora.mp4` | Female boxer punching a boxing bag | Free | 0.4 s, 4.6 s | https://mixkit.co/free-stock-video/female-boxer-punching-a-boxing-bag-40270/ |
-| `src/microfono.mp4` | Portrait of a man talking in a podcast | Free | 3.8 s, 2.0 s | https://mixkit.co/free-stock-video/portrait-of-a-man-talking-in-a-podcast-44041/ |
+| `src/violinista.mp4` | Woman playing the violin with skill | Free | 7.6 s, 5.0 s | https://mixkit.co/free-stock-video/woman-playing-the-violin-with-skill-657/ |
+| `src/bartender.mp4` | Skilled bartender preparing drinks at a bar | Free | 5.4 s, 5.0 s | https://mixkit.co/free-stock-video/skilled-bartender-preparing-drinks-at-a-bar-43983/ |
 | `src/esquina.mp4` | Wetting a boxer between rounds | Free | 5.6 s, 2.0 s | https://mixkit.co/free-stock-video/wetting-a-boxer-between-rounds-40965/ |
-| `src/cantante.mp4` | Talented female singer in a fancy old place | Free | 5.6 s, 3.4 s | https://mixkit.co/free-stock-video/talented-female-singer-in-a-fancy-old-place-50326/ |
-| `src/pizza.mp4` | Chef doing acrobatics with the dough of a pizza | Free | 0.0 s, 5.0 s | https://mixkit.co/free-stock-video/chef-doing-acrobatics-with-the-dough-of-a-pizza-42472/ |
+| `src/violin.mp4` | Man playing a violin indoors | Free | 9.6 s, 2.0 s | https://mixkit.co/free-stock-video/man-playing-a-violin-indoors-640/ |
 | `src/vendas_cara.mp4` | Portrait of an amateur boxer while training | Free | 1.2 s, 2.0 s | https://mixkit.co/free-stock-video/portrait-of-an-amateur-boxer-while-training-40256/ |
-| `src/saxofon.mp4` | Musician emotionally playing a saxophone | Free | 8.8 s, 2.0 s | https://mixkit.co/free-stock-video/musician-emotionally-playing-a-saxophone-50337/ |
-| `src/audifonos.mp4` | Face of a man talking while recording a podcast | Free | 1.4 s, 3.4 s | https://mixkit.co/free-stock-video/face-of-a-man-talking-while-recording-a-podcast-44031/ |
+| `src/bailarina.mp4` | Young ballerina rehearsing her moves | Free | 0.0 s, 2.0 s | https://mixkit.co/free-stock-video/young-ballerina-rehearsing-her-moves-43460/ |
 | `src/cuerdas.mp4` | Female boxer resting after her training | Free | 3.8 s, 3.4 s | https://mixkit.co/free-stock-video/female-boxer-resting-after-her-training-40264/ |
+| `src/arco.mp4` | Female fiddler playing in black and white | Free | 10.4 s, 2.0 s | https://mixkit.co/free-stock-video/female-fiddler-playing-in-black-and-white-44173/ |
 | `src/golpe.mp4` | Boxer is knocked out when getting hit in a ring | Free | 0.0 s, 3.4 s | https://mixkit.co/free-stock-video/boxer-is-knocked-out-when-getting-hit-in-a-ring-40969/ |
 | `src/cansado.mp4` | Injured boxer sitting in the ring | Free | 1.0 s, 5.0 s | https://mixkit.co/free-stock-video/injured-boxer-sitting-in-the-ring-40962/ |
 | `src/rincon.mp4` | Boxer waiting for his next round | Free | 1.0 s, 4.6 s | https://mixkit.co/free-stock-video/boxer-waiting-for-his-next-round-40964/ |
 | `src/examen.mp4` | Student in a classroom writing in her notebook | Free | 3.4 s, 5.4 s | https://mixkit.co/free-stock-video/student-in-a-classroom-writing-in-her-notebook-28326/ |
 | `src/guitarra.mp4` | Playing chords on the electric guitar in the dark | Free | 2.2 s, 4.0 s | https://mixkit.co/free-stock-video/playing-chords-on-the-electric-guitar-in-the-dark-42843/ |
 | `src/piano.mp4` | Hand playing the piano | Free | 2.0 s, 4.0 s | https://mixkit.co/free-stock-video/hand-playing-the-piano-3287/ |
-| `src/masa.mp4` | Hands of a baker kneading a dough | Free | 5.6 s, 4.0 s | https://mixkit.co/free-stock-video/hands-of-a-baker-kneading-a-dough-42467/ |
+| `src/dedos.mp4` | Female fiddler playing in black and white | Free | 1.0 s, 4.0 s | https://mixkit.co/free-stock-video/female-fiddler-playing-in-black-and-white-44173/ |
 | `src/vendas.mp4` | Man bandaging his hand before boxing | Free | 2.4 s, 5.0 s | https://mixkit.co/free-stock-video/man-bandaging-his-hand-before-boxing-4596/ |
 | `src/taller.mp4` | A carpenter working at his workshop  | Free | 2.0 s, 4.0 s | https://mixkit.co/free-stock-video/a-carpenter-working-at-his-workshop-771/ |
-| `src/barro.mp4` | Woman using pottery wheel | Free | 1.6 s, 5.0 s | https://mixkit.co/free-stock-video/woman-using-pottery-wheel-1974/ |
+| `src/lienzo.mp4` | Artist painting with focus on brush strokes and palette | Free | 0.6 s, 4.0 s | https://mixkit.co/free-stock-video/artist-painting-with-focus-on-brush-strokes-and-palette-100456/ |
 | `src/patineta.mp4` | Boy skating with a skateboard in a park with ramps | Free | 3.8 s, 5.0 s | https://mixkit.co/free-stock-video/boy-skating-with-a-skateboard-in-a-park-with-ramps-34389/ |
-| `src/tambor.mp4` | Close view of a drummer playing with great technique | Free | 6.0 s, 4.0 s | https://mixkit.co/free-stock-video/close-view-of-a-drummer-playing-with-great-technique-50334/ |
-| `src/salon.mp4` | Spiritful Band: Talented Musicians in Ornate Setting | Free | 0.2 s, 5.0 s | https://mixkit.co/free-stock-video/spiritful-band-talented-musicians-in-ornate-setting-50307/ |
+| `src/puntas.mp4` | Ballet dancer stepping on pointe | Free | 1.6 s, 4.4 s | https://mixkit.co/free-stock-video/ballet-dancer-stepping-on-pointe-43470/ |
+| `src/acuarela.mp4` | Hand of an artist with a brush when painting | Free | 0.6 s, 4.4 s | https://mixkit.co/free-stock-video/hand-of-an-artist-with-a-brush-when-painting-5197/ |
+| `src/estudio.mp4` | Artist in study with painting and decorum | Free | 0.4 s, 5.0 s | https://mixkit.co/free-stock-video/artist-in-study-with-painting-and-decorum-100484/ |
 | `src/harina.mp4` | A chef covering dough with flour | Free | 0.2 s, 5.4 s | https://mixkit.co/free-stock-video/a-chef-covering-dough-with-flour-1669/ |
 | `src/acorde.mp4` | Man playing guitar in the dark | Free | 4.6 s, 5.4 s | https://mixkit.co/free-stock-video/man-playing-guitar-in-the-dark-42845/ |
-| `src/nudillos.mp4` | Preparing pizza dough | Free | 1.0 s, 4.0 s | https://mixkit.co/free-stock-video/preparing-pizza-dough-42468/ |
+| `src/giro.mp4` | Ballerin spinning with grace in a room with a chandelier | Free | 6.4 s, 5.0 s | https://mixkit.co/free-stock-video/ballerin-spinning-with-grace-in-a-room-with-a-chandelier-50827/ |
 | `src/baile.mp4` | Woman dancing in an old abandoned place | Free | 0.4 s, 5.6 s | https://mixkit.co/free-stock-video/woman-dancing-in-an-old-abandoned-place-43210/ |
 
 ## Material de la versión anterior (sigue en `src/`, ya no se usa en el EDL)
