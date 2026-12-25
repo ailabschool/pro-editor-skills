@@ -51,6 +51,14 @@ python3 kit/sonido_partitura.py edl.json mudo.mp4 -o final.mp4 --voz voz.wav --e
 
 [Síntesis y tabla de las 30](references/hipercorte-editorial/SINTESIS.md) · [Escenas](references/hipercorte-editorial/CATALOGO.md) · [Sonido medido](references/hipercorte-editorial/SONIDO.md) · [Paridad](references/hipercorte-editorial/PARIDAD.md)
 
+**Tres piezas propias hechas con esto** (copias ligeras a 720p, con voz provisional):
+
+| Pieza | De qué va | 16:9 | 9:16 |
+|---|---|---|---|
+| El jugador escondido | la máquina de ajedrez de 1770 que llevaba una persona adentro | [ver](examples/historia_con_evidencia/videos/1-el-jugador-escondido-16x9.mp4) | [ver](examples/historia_con_evidencia/videos/1-el-jugador-escondido-9x16.mp4) |
+| La secretaria y la máquina | ELIZA, el chatbot de 1966 | [ver](examples/historia_con_evidencia/videos/2-la-secretaria-y-la-maquina-16x9.mp4) | [ver](examples/historia_con_evidencia/videos/2-la-secretaria-y-la-maquina-9x16.mp4) |
+| La primera foto | la primera imagen digital, 1957 | [ver](examples/historia_con_evidencia/videos/3-la-primera-foto-16x9.mp4) | [ver](examples/historia_con_evidencia/videos/3-la-primera-foto-9x16.mp4) |
+
 ## Encuentra tu skill
 
 ¿No sabes cuál cargar? El agente empieza en [`pro-editor-router`](skills/pro-editor-router). Para buscarla tú, hay dos entradas: por el reel que quieres imitar o por lo que quieres lograr. **Todas las skills editan en horizontal (16:9) y en vertical (9:16)**; cada `SKILL.md` tiene su sección «Formatos».
@@ -140,6 +148,7 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 | `dist/*.skill` | **Skills listas para instalar**: `montaje-documental-hipercorte.skill` (editar con este montaje; trae motor, plugins, fuentes, ejemplos y referencias) , `ingenieria-inversa-video-a-skill.skill` (convertir otro video de referencia en skills) y las 11 de videos motivacionales (sin sus ejemplos). |
 | `skills/montaje-documental-hipercorte` | La skill de montaje empaquetada (su `scripts/` es este `kit/` + `examples/`). |
 | `dist/montaje-relleno-fractal.skill.part*` | **Skill lista para instalar** del relleno fractal, partida en partes para subirla por la web: `cat dist/montaje-relleno-fractal.skill.part* > montaje-relleno-fractal.skill`. |
+| `dist/hipercorte-editorial-partituras.skill.part*` · `dist/historia-con-evidencia.skill.part*` · `dist/diseno-sonoro-partitura.skill` | **Skills listas para instalar** de las partituras. Las dos primeras van en partes: `cat dist/historia-con-evidencia.skill.part* > historia-con-evidencia.skill`. |
 | `skills/montaje-relleno-fractal` | Estilo «relleno fractal en máscara» (referencia DdRkI5hMu64): ojo, perfil, persona, manos, halo y caminante rellenos de texturas que cambian cada cuadro; reglas medidas, plantilla de 8 s y paleta de marca (`"paleta": true`). Plugins `kit/fx/relleno_fractal.py` y `kit/fx/texturas_fractales.py`; ejemplo en `examples/relleno_fractal/`; análisis en `references/DdRkI5hMu64/`. |
 | `skills/montaje-collage-papel` | Estilo «collage sobre papel» (referencia DfsWa0dpXb5): papel crema con motas, fotos y video en marcos que cambian por corte y escalan, subtítulo palabra por palabra, letra a mano y garabatos a 12 fps, recortes rasgados, personajes de papel, frases apiladas. Plugin `kit/fx/cp_collage_papel.py`; ejemplo `examples/collage_papel/`; análisis `references/DfsWa0dpXb5/`; instalable `dist/montaje-collage-papel.skill`. |
 | `skills/subtitulo-repartido-en-pantalla` · `skills/subtitulo-palabra-cambia-tipografia` | Subtítulo con el texto repartido en distintas partes de la pantalla y su variante con una palabra que cambia de tipografía (referencias DdNV-5dRAqI y Df_HqhsOl46). Plugin `kit/fx/sr_subtitulo_repartido.py`; ejemplo `examples/subtitulo_repartido/` en 16:9, 9:16 y 1:1; instalables en `dist/`. |

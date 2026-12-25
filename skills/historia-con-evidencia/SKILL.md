@@ -51,6 +51,8 @@ python3 ../../kit/proedit.py edl_turco_916.json mudo.mp4
 python3 ../../kit/sonido_partitura.py edl_turco_916.json mudo.mp4 -o final.mp4 --voz voz/turco.wav --caracter tension
 ```
 
+En el repo, las tres piezas terminadas (720p, voz provisional) están en `examples/historia_con_evidencia/videos/`.
+
 `python3 ../../kit/verificar.py .` confirma que tu máquina da lo mismo. La voz del ejemplo es provisional (edge-tts): para publicar, graba cada frase.
 
 ## Formatos: 16:9 y 9:16
