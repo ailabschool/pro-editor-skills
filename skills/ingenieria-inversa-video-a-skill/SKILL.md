@@ -7,6 +7,8 @@ description: "Úsala cuando den un video de referencia (enlace o archivo) y pida
 
 Convierte un video de referencia en (a) un análisis medido, (b) técnicas que funcionan en el motor de edición y (c) skills.
 
+![De un video a su medición y a una edición nueva en el otro formato](ejemplo.jpg)
+
 **Motor y repo.** El motor es `scripts/kit/proedit.py` de la skill `montaje-documental-hipercorte` (EDL JSON → MP4, con plugins en `scripts/kit/fx/`). Trabaja en una copia de esa carpeta `scripts/` como «repo» (o en el repo privado `ailabschool/pro-editor-skills`): ahí viven `kit/`, `examples/` y `references/`. En esta skill, `kit/...` quiere decir esa carpeta. Tiempo de pared medido en el primer caso (reel de 76 s): ~35 min.
 
 ## Pasos

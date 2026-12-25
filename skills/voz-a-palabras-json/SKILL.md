@@ -7,6 +7,8 @@ description: Úsala antes de cualquier skill de subtítulo o texto al ritmo de l
 
 Las skills de subtítulo (`subtitulo-repartido-en-pantalla`, `subtitulo-palabra-detras`, `subtitulado-luminoso`, `montaje-palabra-centrada-viaje` y otras) no escuchan la voz: leen un archivo con cada palabra y su tiempo. Si ese archivo está mal, el texto entra tarde, se encima o sale con faltas, aunque la skill de estilo esté perfecta. Esta skill produce ese archivo y lo deja comprobado.
 
+![La onda de la voz con cada palabra en su segundo y el JSON que sale](ejemplo.jpg)
+
 Formato que sale, en segundos desde el inicio del audio:
 
 ```json

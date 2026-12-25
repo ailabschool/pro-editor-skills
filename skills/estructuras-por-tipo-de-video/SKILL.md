@@ -10,7 +10,7 @@ python3 scripts/kit/bloques.py --plantilla                          # la lista
 python3 scripts/kit/bloques.py --plantilla biografia > montaje.json # el plan para llenar
 ```
 
-`estructuras.jpg` muestra las diez a escala de tiempo.
+![Las diez estructuras a escala de tiempo](estructuras.jpg)
 
 ## Cómo usarla
 1. Elige por **lo que el que mira debe hacer al final**, no por el tema: aprender (tutorial, papel), conocer (biografía, documental), entender (noticia, ensayo, dato), moverse (motivacional), comprar (venta), guardar (lista).

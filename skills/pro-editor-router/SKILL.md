@@ -8,6 +8,9 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 1. **¿Hay un video de referencia nuevo?** Carga `ingenieria-inversa-video-a-skill` y conviértelo en skills antes de editar.
 2. **¿El pedido se parece a un estilo ya medido?** Carga la skill de estilo; ella dice qué técnicas usar.
 3. **¿Solo falta una técnica?** Carga la skill de técnica.
+4. **¿No sabes cómo se ve cada una?** Mira la lámina de abajo. En movimiento y en los dos formatos: `docs/FORMATOS.md`. Las 30 ediciones completas: `docs/PARTITURAS.md`. Enséñasela a quien pide el video: elegir viendo es más rápido que elegir leyendo.
+
+![Un cuadro real de cada skill visual, con su nombre](../../docs/galeria/todas.jpg)
 
 ## El camino completo, de un guion a un video publicable
 

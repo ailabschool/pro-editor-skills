@@ -51,9 +51,14 @@ python3 ../../kit/proedit.py edl_turco_916.json mudo.mp4
 python3 ../../kit/sonido_partitura.py edl_turco_916.json mudo.mp4 -o final.mp4 --voz voz/turco.wav --caracter tension
 ```
 
-En el repo, las tres piezas terminadas (720p, voz provisional) están en `examples/historia_con_evidencia/videos/`.
+En el repo, las tres piezas terminadas (720p) están en `examples/historia_con_evidencia/videos/`, en los dos formatos.
 
-`python3 ../../kit/verificar.py .` confirma que tu máquina da lo mismo. La voz del ejemplo es provisional (edge-tts): para publicar, graba cada frase.
+`python3 ../../kit/verificar.py .` confirma que tu máquina da lo mismo.
+
+**La voz.** Los ejemplos llevan voz final (ElevenLabs, voz «Alejandro»), ya partida por frase con el segundo de cada palabra. Para tu historia:
+1. Escribe tus frases en `guiones.json` y arma con la voz de prueba gratis: `python3 voz.py` (la deja en `voz_prueba/`, sin tocar la final).
+2. Cuando el montaje funcione, graba o genera **toda la voz en una sola toma**: suena continua y no gastas créditos dos veces.
+3. Pártela por frase en `voz/<pieza>_NN.mp3`, saca los tiempos con `voz-a-palabras-json` y vuelve a correr `monta.py`. Los planos se ajustan solos.
 
 ## Formatos: 16:9 y 9:16
 

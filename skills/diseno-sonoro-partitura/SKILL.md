@@ -7,6 +7,8 @@ description: Úsala para ponerle diseño sonoro y música original a un video he
 
 `kit/sonido_partitura.py` lee el EDL, decide qué suena y cuándo, sintetiza efectos y música (sin muestras ni melodías de terceros) y mezcla la voz. Las proporciones salen de medir 30 videos con la voz separada; tabla completa en `references/hipercorte-editorial/SONIDO.md`.
 
+![Los primeros 22 segundos de una pieza: imagen, qué suena y por qué, voz, efectos y música](ejemplo.jpg)
+
 ```bash
 python3 kit/sonido_partitura.py edl.json mudo.mp4 -o final.mp4 --voz voz.wav --caracter tension   # tension | asombro | melancolia | impulso
 python3 kit/sonido_partitura.py edl.json --lista                                                  # qué sonaría, sin escribir nada
@@ -45,5 +47,7 @@ Para que sepa qué transición es cada una, cada plano lleva `"tr"`: `corte`, `b
 El odómetro suena a trinquete; la terminal, a teclas; el tablero, a papel y chinche; el reloj, a tictac; la palabra gigante, a impacto con cola grave; la tarjeta negra, a nada.
 
 ## Límites
+
+Óyelo terminado en `examples/historia_con_evidencia/videos/` (tres piezas con voz, efectos y música hechos con esto).
 
 El nombre de cada efecto se dedujo por reglas espectrales, no de oído; papel, metal, campana y tecleo aparecieron pocas veces. **Escucha la mezcla antes de publicar.** Si la voz se pierde, baja la música con `--caracter melancolia` o revisa que la voz venga limpia.

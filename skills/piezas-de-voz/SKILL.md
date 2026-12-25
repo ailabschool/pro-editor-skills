@@ -63,6 +63,8 @@ La pregunta va antes del dato o del capítulo. La definición, antes de discutir
 ## Formatos: 16:9 y 9:16
 `python3 build_edl.py --formato 16:9` o `--formato 9:16` (sin la opción, los dos). Los tamaños van en fracción del lado corto, el texto busca solo el cuerpo más grande que quepa con renglones parejos, y en vertical se queda en el área que no tapan los botones de Reels, TikTok o Shorts. También sirven 1:1 y 4:5. `formatos.jpg` muestra los dos principales.
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
 ## Qué hay en la skill
 - `scripts/kit/fx/bl_bloques.py`: las piezas. `scripts/kit/pieles.json`: las pieles. `scripts/kit/bloques.py`: el ensamblador. `scripts/kit/proedit.py`: el motor.
 - `scripts/examples/piezas_voz/`: ejemplo en los dos formatos, con su huella (`esperado.json`) y `CREDITS.md`.

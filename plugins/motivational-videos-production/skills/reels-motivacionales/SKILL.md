@@ -5,6 +5,8 @@ description: Úsala al empezar cualquier reel motivacional, inspiracional o de f
 
 # Reels motivacionales: por dónde empezar
 
+![Un cuadro de cada familia de reel motivacional, con el nombre de su skill](ejemplo.jpg)
+
 1. Escribe primero el texto con `guion-reels-motivacionales`: gancho de 0–3 s, reenganche, identificable → compartible y la estructura de 5 pasos.
 2. Elige el estilo con la tabla y carga su skill; define también si sale vertical (9:16) u horizontal (16:9). Cada una trae plantilla por código, receta de sonido (−14 LUFS, pico ≤ −1 dBTP), QA y entrega sin metadatos.
 3. Consigue el material con `referencias/busqueda-material.md` de esa skill. Para correr todas sus búsquedas de un jalón: `python3 scripts/buscar_material.py --lote plantillas/busquedas_material.json --salida material/candidatos`.

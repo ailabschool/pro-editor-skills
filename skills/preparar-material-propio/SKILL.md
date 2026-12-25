@@ -7,6 +7,8 @@ description: "Úsala antes de editar con cualquier skill de Pro Editor cuando el
 
 Los ejemplos de las skills traen clips ya limpios. Un video de celular casi nunca viene así: ritmo variable, girado en los metadatos, 4K en HEVC, 10 bits. Meterlo tal cual es la causa más común de cortes desfasados respecto a la voz, imagen de lado, planos estirados o renders lentísimos. Esta skill deja copias listas; **los originales no se tocan**.
 
+![La misma toma: el recorte que eligió, su versión 9:16, el mate de la persona y la 1:1](ejemplo.jpg)
+
 ## Antes de usarla
 
 `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH. MediaPipe busca a la persona para encuadrar y hace el mate; la primera vez baja dos modelos pequeños (necesita internet). Sin MediaPipe encuadra al centro y te lo dice.

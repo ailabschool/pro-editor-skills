@@ -7,6 +7,8 @@ description: Úsala al terminar cualquier video hecho por código (Pro Editor, m
 
 Un render que «terminó sin errores» no es un video listo. Esta skill abre el MP4 y lo mide: lo que una máquina puede decidir lo marca como OK, AVISO o FALLA; lo que no puede decidir (si un trazo en la orilla es texto cortado, si tu texto cae bajo los botones de la app) lo deja en una imagen para que lo mires en un minuto.
 
+![Reporte real: cuadros con algo en la orilla, zonas que tapa la app en rojo y la lista de avisos](ejemplo.jpg)
+
 ## Antes de usarla
 
 `pip install opencv-python numpy` y **ffmpeg** (con `ffprobe`) en el PATH.

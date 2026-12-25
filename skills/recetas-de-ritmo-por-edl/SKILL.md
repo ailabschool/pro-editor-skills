@@ -45,6 +45,8 @@ También se pueden llamar desde Python: `import ritmo; ritmo.rafaga(edl, 1, [...
 ## Formatos: 16:9 y 9:16
 `python3 build_edl.py --formato 16:9` o `--formato 9:16`. Las recetas no dependen del formato: transforman el EDL que les des. `formatos.jpg` muestra los dos.
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
 ## Ejemplo
 `scripts/examples/ritmo_recetas/`: `base.json` (6 planos largos, 366 cuadros) y `edl.json` (el mismo montaje con ráfaga,
 parpadeo, contraplano, eco y cierre: 28 planos, 477 cuadros). Renderiza los dos y compáralos.

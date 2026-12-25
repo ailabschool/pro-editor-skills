@@ -60,6 +60,8 @@ Efectos por plano (`"post"`): `tm_matriz` pasa cualquier plano por la matriz de 
 ## Formatos: 16:9 y 9:16
 `python3 build_edl.py --formato 16:9` o `--formato 9:16`. Los tamaños van en fracción del lado corto y el texto se reduce solo si no cabe en el área segura; en vertical el golpe va a una palabra por arco, la caja se sale por la derecha como en el original y el cohete despega a la izquierda. `formatos.jpg` muestra los dos.
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
 ## Cómo usarla con tu contenido
 1. Escribe 8–12 frases de 2–5 palabras (máximo ~26 letras por frase) y marca 3–4 palabras de golpe.
 2. Copia `build_edl.py`, cambia solo los textos y, si quieres, las capturas (`src/sitios/`: usa las tuyas, de tus propios sitios).

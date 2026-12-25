@@ -5,6 +5,8 @@ description: "Úsala antes de editar cualquier reel motivacional para escribir s
 
 # Guion de reels motivacionales (anexo común a todas las familias)
 
+![Cuatro momentos en orden de un reel montado con un guion de este método](ejemplo.jpg)
+
 ## Ejemplos visuales
 
 Esta skill no produce video: sus ejemplos son los guiones de `plantillas/ejemplos/`. Las demás skills del repo muestran esos guiones ya montados.

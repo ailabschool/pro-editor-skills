@@ -10,7 +10,15 @@ python3 scripts/kit/bloques.py --combina montaje-collage-papel                  
 python3 scripts/kit/bloques.py --combina montaje-collage-papel cinematographic-text                 # esa pareja y el porqué
 ```
 
-`matriz.jpg` tiene todas las parejas; `parejas.jpg`, nueve casos con cuadros reales. No hay que instalar nada: `bloques.py --combina` usa solo Python 3.9 o más nuevo.
+Nueve casos con cuadros reales:
+
+![Nueve parejas de estilos con su nota](parejas.jpg)
+
+Todas las parejas:
+
+![Tabla con la nota de cada pareja de estilos](matriz.jpg)
+
+No hay que instalar nada: `bloques.py --combina` usa solo Python 3.9 o más nuevo.
 
 ## Regla corta
 1. **Un estilo manda** (70 % del video) y máximo dos invitados.

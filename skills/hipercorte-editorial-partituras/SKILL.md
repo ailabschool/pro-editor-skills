@@ -11,6 +11,21 @@ Sirve para dos cosas distintas:
 - **Tocar una partitura**: quieres ese ritmo exacto con tu tema. Sigue «Tocar una partitura».
 - **Componer lo tuyo**: ya entiendes el estilo y quieres una pieza propia. Usa las escenas y las reglas de aquí, y la skill `historia-con-evidencia`.
 
+**Antes de elegir, míralas moverse:** [`docs/PARTITURAS.md`](https://github.com/ailabschool/pro-editor-skills/blob/main/docs/PARTITURAS.md) trae las 30 réplicas animadas, de principio a fin y en los dos formatos.
+
+## Primero, oye una completa
+
+En el repo viene todo lo necesario (182 clips y fotos de dominio público, voz de muestra y partitura). Un comando la rehace con sonido:
+
+```bash
+python3 kit/replica.py --lista                       # las 30
+python3 kit/replica.py 12                            # la 12, en su formato original
+python3 kit/replica.py 12 --formato 16:9 --p 1080    # la misma edición en el otro formato
+python3 kit/replica.py 12 --hoja                     # solo una hoja de cuadros, en segundos
+```
+
+Eso funciona con el repo clonado. El paquete `.skill` no trae la biblioteca ni ese comando por su peso; con él, usa tu material como se explica abajo.
+
 ## Antes de usarla
 
 1. `pip install opencv-python numpy pillow` y ffmpeg en el PATH. SciPy es opcional (sonido).
@@ -19,7 +34,7 @@ Sirve para dos cosas distintas:
    `[{"f":"manos_01.mp4","tags":["manos"],"foco":[0.5,0.4],"dur":5,"mate":"opcional_matte.mp4"}]`.
    `foco` es el centro del sujeto: de ahí se encuadra en vertical. `mate` es el recorte de la persona (skill `preparar-material-propio`). Con 80–150 clips variados no se repiten.
    Algunas partituras traen escrito el nombre del clip que usó la réplica (`p.clip`, `p.clips`). Si tu biblioteca no lo tiene, la escena toma otro con la misma etiqueta; para dirigirla tú, escribe ahí el nombre de tu archivo.
-   Para ver un ejemplo que ya funciona: `examples/hipercorte_editorial/` (`python3 build_edl.py`). El origen de los clips usados en las réplicas está en `references/hipercorte-editorial/material.json`.
+   Para ver un ejemplo que ya funciona: `examples/hipercorte_editorial/` (`python3 build_edl.py`). El origen y la licencia de cada clip de las réplicas están en `material/hipercorte/CREDITS.md`.
 4. `python3 kit/verificar.py examples/hipercorte_editorial` debe terminar en «Todo listo».
 
 ## Tocar una partitura
@@ -39,7 +54,7 @@ Para cambiar el contenido edita en la partitura:
 - `voz_guion`: `[{"s","e","txt"}]`. Si ya grabaste, agrega `"t"` con el segundo de cada palabra y el subtítulo cae exacto.
 - `escenas[].tin` / `tins`: una transición a mano (`{}` = corte seco). `reusa`: repite la misma toma más adelante.
 
-Los datos históricos de los guiones de muestra son ejemplos y **no están verificados**: comprueba cada fecha y cifra antes de publicar.
+**Qué es real en las muestras:** los hechos de los guiones se revisaron con fuentes (`references/hipercorte-editorial/DATOS.md`, con matices por tema). Los titulares, periódicos, informes y chats que se ven en pantalla son recreaciones, y la voz es sintética. Antes de publicar una de esas historias, cambia los titulares por documentos reales o quítalos, y graba tu voz.
 
 ## Reglas del estilo (medidas)
 

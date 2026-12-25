@@ -7,6 +7,8 @@ description: Úsala cuando un video editado por código con Pro Editor está mud
 
 Las skills de estilo de Pro Editor son solo visuales: entregan un MP4 mudo. Esta skill lee el mismo EDL que produjo la imagen, decide qué corte merece sonido y lo sintetiza. No usa bibliotecas de efectos ni música de terceros, así que no hay licencias que revisar, y con la misma semilla el mismo EDL suena igual en cualquier máquina.
 
+![Doce segundos de un montaje con los sonidos que puso la herramienta en cada corte](ejemplo.jpg)
+
 **Límite que debes decir al entregar**: quien hizo esta skill no puede oír. Los niveles se comprobaron con medidores (volumen integrado, picos, duración), no de oído. Escucha siempre el resultado completo antes de publicar y ajusta `--vol-fx`.
 
 ## Antes de usarla

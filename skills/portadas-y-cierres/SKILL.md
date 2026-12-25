@@ -82,6 +82,8 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 ## Formatos: 16:9 y 9:16
 `python3 build_edl.py --formato 16:9` o `--formato 9:16` (sin la opción, los dos). Los tamaños van en fracción del lado corto, el texto se queda en el área segura y las composiciones se reacomodan (lado a lado en horizontal, apiladas en vertical). `formatos.jpg` muestra los dos.
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
 ## Cómo usarla
 1. Arma tu EDL con la skill de estilo que toque (o empieza de `scripts/examples/portadas_cierres/build_edl.py`). **Para combinarla con otra skill del kit**, copia `scripts/kit/fx/pc_portadas_cierres.py` a la carpeta `scripts/kit/fx/` de esa skill, y a su `scripts/kit/fonts/` las fuentes que falten: el motor carga solo los plugins que encuentra ahí. En el repo completo ya están juntos.
 2. Copia del ejemplo solo la entrada que necesitas y cambia textos, clips y tiempos.

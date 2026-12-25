@@ -7,6 +7,8 @@ description: "Úsala al planear o revisar un video hecho con varias skills de Pr
 
 Un bloque embona cuando el que mira no nota la costura o cuando nota que fue a propósito. Lo demás se siente pegado. Esta skill da el criterio; `montaje-por-bloques` lo ejecuta.
 
+![Un montaje real y su curva de energía: abre en 4, respira en 2, explota en 5 y calla en 1](ejemplo.jpg)
+
 ## 1. Primero la curva, luego los bloques
 Escribe la energía de cada bloque del 1 (quieto) al 5 (ráfaga) y mírala como una línea:
 
@@ -14,6 +16,10 @@ Escribe la energía de cada bloque del 1 (quieto) al 5 (ráfaga) y mírala como 
 - **Sube de a poco, baja de golpe**: 2 → 3 → 4 → 5 → **1**. El silencio después de la ráfaga es donde pega la frase.
 - **El gancho no es el pico**: abre en 4, baja a 2, y guarda el 5 para el 70–80 % del video.
 - Termina en 1 o 2: el cierre se lee, no se persigue.
+
+La imagen de arriba es `examples/montaje_bloques/montaje_curva.json`; ábrelo con `python3 kit/bloques.py montaje_curva.json --formato 16:9 --render` y cambia los bloques por los tuyos.
+
+La imagen de arriba es `examples/montaje_bloques/montaje_curva.json`; ábrelo con `python3 kit/bloques.py examples/montaje_bloques/montaje_curva.json --formato 16:9 --render` y cambia los bloques por los tuyos.
 
 `python3 scripts/kit/bloques.py --pieles` muestra la energía de cada estilo. Las piezas de datos y voz valen 1–2; puente y capítulo, 2; tarjetas y comparación, 3.
 

@@ -78,6 +78,8 @@ El informe dice qué eligió y por qué. Si no te gusta, pon `"une"`.
 ## Formatos: 16:9 y 9:16
 `--formato 16:9`, `9:16`, `1:1` o `4:5`. El plan es el mismo; cada bloque se recoloca solo. `formatos.jpg` muestra el ejemplo en los dos.
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
 ## El ejemplo
 `scripts/examples/montaje_bloques/` une tres skills de papel (`animacion-papel-rojo-negro` a 30 cuadros por segundo, `montaje-collage-papel` y `cuaderno-mapa-mental-dibujado`) con lista, comparación, dos puentes y cierre. El plan está en `montaje_papel.json`: cámbialo y corre `python3 build_edl.py`.
 

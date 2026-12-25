@@ -52,6 +52,8 @@ material, y se usan igual en cualquier EDL: se agrega un `tin` al plano que lleg
 ## Formatos: 16:9 y 9:16
 `python3 build_edl.py --formato 16:9` o `--formato 9:16`. Las transiciones se calculan sobre el cuadro ya compuesto, así que no hay nada que ajustar por formato. `formatos.jpg` muestra los dos.
 
+![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
 ## Cómo usarla
 1. Arma tu EDL con la skill de estilo que toque. **Para combinarla con otra skill del kit**, copia `scripts/kit/fx/tg_transiciones.py` a la carpeta `scripts/kit/fx/` de esa skill: el motor carga solo los plugins que encuentra ahí. En el repo completo ya están juntos.
 2. Marca las 2–4 uniones que cambian de sección y agrega ahí el `tin` (el plano anterior necesita material para
