@@ -11,7 +11,7 @@ Referencia medida: reel de Instagram `Dgkd_jJS0pW` (46.5 s, 4:3, 30 fps). Solo l
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-**Muestra con música y efectos**: [ver el video](https://github.com/ailabschool/pro-editor-skills/blob/main/docs/videos/motion-tipografia-retro-editorial.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`, o con tu propia pista.
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/motion-tipografia-retro-editorial.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`, o con tu propia pista.
 
 ## Antes de usarla: para que te salga igual
 
