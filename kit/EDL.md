@@ -16,6 +16,20 @@ Un EDL es un JSON con esta forma. Los tiempos van en **cuadros** (24 por segundo
 - Se recomponen solos en vertical: `flip` (paneles apilados), `split` (filas en lugar de columnas; `"split_dir": "cols"|"rows"` lo fuerza), retículas `tiles` / `tiles_in` / `glitch` / `grid` (8×4 → 4×8; `"fijo": true` las deja), `window` (si no cabe a lo ancho queda al 94 % del ancho con su proporción; en 9:16 queda mejor `{"ar": 0.8, "h": 0.6}`), `wall` (tarjetas más anchas) y `counter` (la etiqueta baja si no cabe a la derecha).
 - Posiciones (`x`, `y`, `cards.x`, `bars.x0`…) siguen siendo fracción del cuadro: en vertical ponlas dentro del área segura de Reels/TikTok/Shorts (x 0.07–0.93, y 0.13–0.76). `cam.x` es fracción del ancho del cuadro: con material 16:9 en 9:16 multiplícala por 3.16 para conservar el encuadre.
 
+## Vista previa y velocidad
+
+| Quiero | Comando |
+|---|---|
+| Ver toda la pieza de un vistazo | `python3 kit/proedit.py edl.json --sheet hoja.jpg --every 12 --escala 0.4` |
+| Revisar el ritmo | `python3 kit/proedit.py edl.json previa.mp4 --escala 0.4` |
+| Ver uno o varios cuadros a tamaño real | `python3 kit/proedit.py edl.json --still 37 a.png --still 120 b.png` |
+| Un tramo | agrega `--range 120:200` |
+| El video final | `python3 kit/proedit.py edl.json salida.mp4` (una sola vez, al final) |
+
+`--escala 0.4` dibuja todo al 40 % del tamaño con el mismo encuadre: sirve para composición, texto y ritmo. El grano, el foco y las líneas finas se juzgan a tamaño real con `--still`. La primera vista guarda en la carpeta temporal del sistema (`proedit_previa`, 1.5 GB como máximo) los cuadros que leyó de cada clip; las siguientes ya no lo decodifican y tardan una fracción. Se reconoce el clip por su contenido, así que cambiarlo por otro con el mismo nombre no confunde a nadie, y el render final nunca usa esa copia. El video va más rápido si tu clip mide lo que se va a ver (1080p) y no 4K: cada cuadro se decodifica entero aunque salga chico.
+
+En un plugin, para no volver lento el render: mezcla con `PE.mezcla(a, b, mascara)` y promedia con `PE.promedio(imgs)` (enteros, 3 veces más rápido que en flotante), pega texto con `PE.blit`, lee video con `R.source(ruta).frame(segundo)` y guarda lo que no cambia de un cuadro a otro. Los desenfoques grandes, los fondos de color liso y los giros sin perspectiva ya van por el camino corto; `PROEDIT_EXACTO=1` en el entorno lo apaga si quieres comparar.
+
 ## Plano (`shots[]`)
 
 | Clave | Qué hace |
