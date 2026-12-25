@@ -97,6 +97,8 @@ Todo está en `scripts/kit/fx/tb_texto_detras.py`.
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/cinematic-text-behind-character.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 | Comando | Salida | Formato |
 |---|---|---|
 | `python3 build_edl.py` | `edl.json` | 16:9, 21.7 s |

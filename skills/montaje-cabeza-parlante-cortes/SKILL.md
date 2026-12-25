@@ -110,6 +110,8 @@ Todo plano lleva `"look":"none"` (si no, el motor aplica `teal`).
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/montaje-cabeza-parlante-cortes.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 Arriba, seis momentos del ejemplo en 16:9; abajo, los mismos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 - Cómo pedirlo: `python3 build_edl.py --formato 16:9` → `edl_169.json` (1920×1080); `--formato 9:16` → `edl_916.json` (1080×1920); sin argumento, el 4:3 medido (`edl.json`, 1440×1080). En un EDL propio: `"w"`/`"h"` o `"formato": "9:16"`, y **`"adapta": true` en cada gráfico `cc_*`**.
 - `"adapta": true` (lo pone `build_edl.py` en los dos formatos nuevos) hace que `cc_texto`, `cc_libros` y `cc_flecha` midan en vertical fracción de 1.15 × ancho (subtítulo 0.084 → 104 px) y que ningún texto pase de 0.94 del ancho ni se salga del cuadro (se reduce y se recorre solo; `"libre": true` en el elemento lo evita). Sin la clave los gráficos miden fracción del alto, como siempre: los EDL ya calibrados a mano no cambian.

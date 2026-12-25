@@ -118,6 +118,8 @@ Ejemplo de un plano con la pluma sobre la persona:
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/cinematic-journal-handwriting.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 Arriba, seis momentos en 16:9; abajo, los mismos en 9:16. El corte y los tiempos son iguales; el encuadre no.
 
 - **Vertical**: cara o mano llenan el cuadro; el reloj queda solo en lo negro con la letra encima; la lista ocupa el ancho.
