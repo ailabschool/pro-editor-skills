@@ -466,7 +466,7 @@
    "scene": "hf_plano",
    "dur": 21,
    "clean": true,
-   "src": "src/caballos.mp4",
+   "src": "src/m_caballos.mp4",
    "tono": "bn_suave",
    "ventana": {
     "w": 0.681,
@@ -477,7 +477,7 @@
     0.5,
     0.45
    ],
-   "in": 0.6
+   "in": 0.0
   },
   {
    "scene": "hf_plano",
@@ -509,64 +509,35 @@
   },
   {
    "scene": "hf_plano",
-   "dur": 8,
+   "dur": 17,
    "clean": true,
-   "src": "src/estatua_manto_a_met257640.jpg",
-   "tono": "calido",
-   "encaje": "alto",
-   "zoom": 1.45,
-   "foco": [
-    0.5,
-    0.48
-   ],
-   "temblor": 0.001
-  },
-  {
-   "scene": "hf_plano",
-   "dur": 8,
-   "clean": true,
-   "src": "src/estatua_manto_b_met257641.jpg",
-   "tono": "calido",
-   "encaje": "alto",
-   "zoom": 2.5,
-   "foco": [
-    0.5,
-    0.42
-   ],
-   "temblor": 0.003
-  },
-  {
-   "scene": "hf_plano",
-   "dur": 60,
-   "clean": true,
-   "src": "src/estatua_guerrero_met251929.jpg",
-   "tono": "calido",
-   "encaje": "alto",
+   "src": "src/m_caballo.mp4",
+   "tono": "museo",
    "zoom": [
-    2.7,
-    2.78
+    3.0,
+    3.12
    ],
    "foco": [
-    0.45,
-    0.2
+    0.7,
+    0.44
    ],
-   "temblor": 0.002,
-   "grabado_encima": {
-    "src": "src/busto_herakles_met252932.jpg",
-    "x": 0.5,
-    "y": 0.37,
-    "alto": 0.3,
-    "desde": 43,
-    "patron": [
-     1,
-     0,
-     1,
-     1,
-     0
-    ],
-    "dibujo": 9,
-    "lineas": 46
-   }
+   "speed": 1.0
+  },
+  {
+   "scene": "hf_plano",
+   "dur": 59,
+   "clean": true,
+   "src": "src/m_ninfa.mp4",
+   "tono": "museo",
+   "zoom": [
+    1.25,
+    1.36
+   ],
+   "foco": [
+    0.26,
+    0.52
+   ],
+   "speed": 1.0
   },
   {
    "scene": "hf_lamina",
@@ -1033,7 +1004,7 @@
    ],
    "sub": {
     "tam": 0.04,
-    "y": 0.947
+    "y": 0.905
    },
    "subs": [
     {

@@ -1,0 +1,26 @@
+{
+ "aviso": "Las dos esculturas y los caballos filmados son de Coverr: su licencia permite usarlos gratis dentro de un video, también comercial, pero no repartir el clip suelto; por eso no vienen en el repo y este comando los baja y los corta.",
+ "archivos": [
+  {
+   "a": "src/m_ninfa.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-sculpture-on-pont-alexandre-iii-bridge-8617/1080p.mp4",
+   "ini": 12.0,
+   "dur": 2.6,
+   "fps": 25
+  },
+  {
+   "a": "src/m_caballo.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-horse-sculpture-on-pont-alexandre-iii-bridge-4160/1080p.mp4",
+   "ini": 8.0,
+   "dur": 1.2,
+   "fps": 25
+  },
+  {
+   "a": "src/m_caballos.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-wild-horses-6062/1080p.mp4",
+   "ini": 5.5,
+   "dur": 1.4,
+   "fps": 25
+  }
+ ]
+}

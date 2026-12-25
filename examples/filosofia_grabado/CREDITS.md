@@ -1,6 +1,6 @@
 # Créditos del material — filosofia_grabado
 
-Todo el material es de dominio público. Logotipo, emblema, espiral, manchas, letras e inscripción se generan por código.
+Las fotos, grabados y pinturas son de dominio público; los tres clips filmados son de Coverr y se bajan con `python3 kit/material.py examples/filosofia_grabado`. Logotipo, emblema, espiral, manchas, letras e inscripción se generan por código.
 
 | Archivo | Título | Autor | Fecha | Licencia | URL |
 |---|---|---|---|---|---|
@@ -21,8 +21,10 @@ Todo el material es de dominio público. Logotipo, emblema, espiral, manchas, le
 | `src/grabado_foro_piranesi_met363420.jpg` | The Forum Romanum, or Campo Vaccino, from the Capitol, with the Arch of Septimius in the foreground left, Temple of Vespian right, and the Colosseum in the distance (Veduta di Campo Vaccino) | Giovanni Battista Piranesi | ca. 1775 | The Met Open Access, CC0 | https://www.metmuseum.org/art/collection/search/363420 |
 | `src/pintura_velazquez_met437875.jpg` | Portrait of a Man | Velázquez | ca. 1650 | The Met Open Access, CC0 | https://www.metmuseum.org/art/collection/search/437875 |
 | `src/pintura_carracci_met435852.jpg` | Two Children Teasing a Cat | Annibale Carracci |  | The Met Open Access, CC0 | https://www.metmuseum.org/art/collection/search/435852 |
-| `src/caballos.mp4` | [Reno Rodeo] (recorte de 2 s) | Universal-International Newsreel, Prelinger Archives | 1950 | Dominio público (etiqueta del archivo) | https://archive.org/details/RenoRode1950 |
-| `src/huracan_nasa.jpg` | Space Station Cameras Capture Stark View of Hurricane Florence (cuadro) | NASA Johnson Space Center | 2018 | Public Domain Mark 1.0 | https://archive.org/details/HurricaneFlorence180912 |
+| `src/huracan_nasa.jpg` | Earth Observations - Hurricane Igor (ISS024-E-014559), recorte | NASA | 2010 | Dominio público (NASA) | https://images.nasa.gov/details/iss024e014559 |
+| `src/m_ninfa.mp4` (no viene en el repo) | Sculpture on Pont Alexandre III Bridge, 12.0–14.6 s | Coverr | — | Coverr License: gratis, también comercial; no repartir el clip suelto | https://coverr.co/videos/sculpture-on-pont-alexandre-iii-bridge-heqyec8mjb |
+| `src/m_caballo.mp4` (no viene en el repo) | Horse sculpture on Pont Alexandre III Bridge, 8.0–9.2 s | Coverr | — | Coverr License | https://coverr.co/videos/horse-sculpture-on-pont-alexandre-iii-bridge-lkmljitgds |
+| `src/m_caballos.mp4` (no viene en el repo) | Wild horses, 5.5–6.9 s | Coverr | — | Coverr License | https://coverr.co/videos/wild-horses-8tayvsyk3e |
 | `src/tierra_nasa.jpg` | NASA Earth Observations (cuadro) | NASA JSC | — | Public Domain Mark 1.0 | https://archive.org/details/NASAEarthObservations |
 
 Tipografías (SIL OFL 1.1, en `kit/fonts/hf/`): Cinzel, Fira Sans Condensed, GFS Neohellenic. Montserrat e Inter ya venían en `kit/fonts/`.

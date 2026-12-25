@@ -28,6 +28,8 @@ BUSTO_B = "src/busto_caligula_met248851.jpg"
 EST_A = "src/estatua_manto_a_met257640.jpg"
 EST_B = "src/estatua_manto_b_met257641.jpg"
 GUERRERO = "src/estatua_guerrero_met251929.jpg"
+NINFA = "src/m_ninfa.mp4"            # filmada: bronce y corona dorada a contraluz (Coverr)
+CABALLO = "src/m_caballo.mp4"        # filmada: caballo dorado sobre su columna (Coverr)
 TORSO = "src/torso_joven_met250556.jpg"
 LAMINA = "src/lamina_durero_met336222.jpg"
 HERCULES = "src/grabado_hercules_met343586.jpg"
@@ -39,7 +41,7 @@ PAREJA = "src/pintura_pareja_met437869.jpg"
 FORO = "src/grabado_foro_piranesi_met363420.jpg"
 VELAZQUEZ = "src/pintura_velazquez_met437875.jpg"
 CARRACCI = "src/pintura_carracci_met435852.jpg"
-CABALLOS = "src/caballos.mp4"
+CABALLOS = "src/m_caballos.mp4"         # filmada: manada al galope (Coverr)
 HURACAN = "src/huracan_nasa.jpg"
 TIERRA = "src/tierra_nasa.jpg"
 
@@ -54,7 +56,7 @@ if AILAB:
 else:
     PAPEL, CREMA, TINTA, ACENTO = "#fcf9fd", "#fef7f2", "#0b0b0b", "#ffffff"
     TIT = dict(lineas=["EL ARTE DE", "APRENDER"], tam=[.036, .072] if VERT else [.027, .054], tracking=.02, tracking_chica=.07, wght=600)
-    SUB = dict(tam=.05 if VERT else .04, y=.72 if VERT else .947)
+    SUB = dict(tam=.05 if VERT else .04, y=.72 if VERT else .905)
     SUBS = ["La única ventaja real", "es saber qué preguntar"]
     LOGO_STOPS = ["#2c0a4a", "#8a3fc0", "#f0d2fb"]
     ETIQUETA = "Práctica"
@@ -124,14 +126,11 @@ S("hf_plano", 11, src=RIBERA, tono="bn_pintura", zoom=V([1.0, 1.05], 1.0), foco=
 
 # ================================================================ 81-193  ventana de película, bustos y esculturas
 VENT = dict(w=.681, h=.728) if not VERT else dict(w=.9, h=.3)
-S("hf_plano", 21, src=CABALLOS, tono="bn_suave", ventana=VENT, zoom=1.0, foco=[.5, .45], **{"in": 0.6})       # 81-101
+S("hf_plano", 21, src=CABALLOS, tono="bn_suave", ventana=VENT, zoom=1.0, foco=[.5, .45], **{"in": 0.0})       # 81-101
 S("hf_plano", 7, src=BUSTO_A, tono="calido", encaje="alto", zoom=V(1.75, 1.15), foco=[.5, .5], temblor=.0015)                        # 102-108
 S("hf_plano", 9, src=BUSTO_B, tono="calido", encaje="alto", zoom=V(2.1, 1.3), foco=[.5, .42], temblor=.004)                           # 109-117
-S("hf_plano", 8, src=EST_A, tono="calido", encaje="alto", zoom=V(1.45, 1.1), foco=[.5, .48], temblor=.001)                             # 118-125
-S("hf_plano", 8, src=EST_B, tono="calido", encaje="alto", zoom=V(2.5, 1.5), foco=[.5, .42], temblor=.003)                            # 126-133
-GX, GY = V((.50, .37), (.50, .37))
-S("hf_plano", 60, src=GUERRERO, tono="calido", encaje="alto", zoom=V([2.7, 2.78], 2.3), foco=[.45, .2], temblor=.002,
-  grabado_encima=dict(src=BUSTO, x=GX, y=GY, alto=V(.30, .26), desde=43, patron=[1, 0, 1, 1, 0], dibujo=9, lineas=46))  # 134-193
+S("hf_plano", 17, src=CABALLO, tono="museo", zoom=V([3.0, 3.12], [2.35, 2.45]), foco=V([.70, .44], [.71, .43]), speed=1.0)                              # 118-134 escultura FILMADA
+S("hf_plano", 59, src=NINFA, tono="museo", zoom=V([1.25, 1.36], [1.12, 1.2]), foco=V([.26, .52], [.13, .5]), speed=1.0)   # 135-193 escultura FILMADA, limpia: nada pegado encima
 
 # ================================================================ 194-209  ráfaga de la espiral áurea (16 cuadros)
 CAJA = [.06, .03, .96, .97] if not VERT else None
@@ -143,8 +142,8 @@ BR = dict(estilo="brillo", grosor=.004, color=ACENTO)
 S("hf_lamina", 2, src=ICARO, modo="tinta", papel="#aeb296", alto=V(1.25, 1.0), cy=.56, espiral=esp(pegada=False, grosor=.0022))        # 194-195 grabado sobre verde crema
 S("hf_plano", 1, fondo="#151e25", espiral=esp(cuadros=False, **BR))                                                           # 196 espiral luminosa sobre azul noche
 S("hf_plano", 2, fondo="#151e25", espiral=esp(cuadros=False, grosor=.0014, color="#c9ced4"))                                  # 197-198 línea fina
-S("hf_plano", 1, src=HURACAN, tono="nube", zoom=1.05, foco=[.5, .5], espiral=esp(grosor=.0024, color="#0c0c0c"))                                          # 199 huracán, línea negra
-S("hf_plano", 2, src=HURACAN, tono="nube", zoom=1.05, foco=[.5, .5], espiral=esp(**BR))                                                                   # 200-201 huracán, línea luminosa
+S("hf_plano", 1, src=HURACAN, tono="nube", zoom=V(1.05, 1.25), foco=V([.5, .5], [.667, .584]), espiral=esp(grosor=.0024, color="#0c0c0c"))                                          # 199 huracán, línea negra
+S("hf_plano", 2, src=HURACAN, tono="nube", zoom=V(1.05, 1.25), foco=V([.5, .5], [.667, .584]), espiral=esp(**BR))                                                                   # 200-201 huracán, línea luminosa
 S("hf_plano", 2, src=VELAZQUEZ, rot=90, zoom=1.25, foco=[.38, .5], espiral=esp(**BR))                                         # 202-203 pintura girada
 S("hf_lamina", 1, src=FAETON, modo="tinta", papel=CREMA, alto=V(.92, .62), cx=V(.42, .5), espiral=esp(pegada=False, grosor=.0022, flipx=True), marca=False)   # 204
 S("hf_plano", 1, src=TIERRA, tono="cosmos", zoom=1.2, espiral=esp(grosor=.003, color="#f2c230" if not AILAB else ACENTO))                    # 205 línea amarilla

@@ -1,0 +1,209 @@
+{
+ "aviso": "Tomas de Mixkit (Stock Video Free License) y Coverr (Coverr License): se pueden usar dentro de un video, también comercial, pero no redistribuir sueltas; por eso no vienen en el repo y este comando las baja y las corta igual. Detalle por clip en CREDITS.md.",
+ "archivos": [
+  {
+   "a": "src/cono.mp4",
+   "url": "https://assets.mixkit.co/videos/1027/1027-1080.mp4",
+   "ini": 0.0,
+   "dur": 3.7
+  },
+  {
+   "a": "src/perfil.mp4",
+   "url": "https://assets.mixkit.co/videos/43409/43409-1080.mp4",
+   "ini": 0.0,
+   "dur": 2.2
+  },
+  {
+   "a": "src/oro.mp4",
+   "url": "https://assets.mixkit.co/videos/4284/4284-1080.mp4",
+   "ini": 4.0,
+   "dur": 2.4
+  },
+  {
+   "a": "src/giro.mp4",
+   "url": "https://assets.mixkit.co/videos/1038/1038-1080.mp4",
+   "ini": 10.0,
+   "dur": 1.2
+  },
+  {
+   "a": "src/vuelo.mp4",
+   "url": "https://assets.mixkit.co/videos/1026/1026-1080.mp4",
+   "ini": 5.3,
+   "dur": 2.4
+  },
+  {
+   "a": "src/salto.mp4",
+   "url": "https://assets.mixkit.co/videos/1039/1039-1080.mp4",
+   "ini": 11.85,
+   "dur": 1.3
+  },
+  {
+   "a": "src/arco.mp4",
+   "url": "https://assets.mixkit.co/videos/1027/1027-1080.mp4",
+   "ini": 7.6,
+   "dur": 2.2
+  },
+  {
+   "a": "src/silueta.mp4",
+   "url": "https://assets.mixkit.co/videos/4747/4747-1080.mp4",
+   "ini": 1.2,
+   "dur": 3.4
+  },
+  {
+   "a": "src/haz.mp4",
+   "url": "https://assets.mixkit.co/videos/1039/1039-1080.mp4",
+   "ini": 0.6,
+   "dur": 8.6
+  },
+  {
+   "a": "src/ojo.mp4",
+   "url": "https://assets.mixkit.co/videos/4257/4257-1080.mp4",
+   "ini": 1.4,
+   "dur": 2.8
+  },
+  {
+   "a": "src/mirada.mp4",
+   "url": "https://assets.mixkit.co/videos/41180/41180-1080.mp4",
+   "ini": 3.3,
+   "dur": 2.2
+  },
+  {
+   "a": "src/pupila.mp4",
+   "url": "https://assets.mixkit.co/videos/41186/41186-1080.mp4",
+   "ini": 1.8,
+   "dur": 1.4
+  },
+  {
+   "a": "src/agua.mp4",
+   "url": "https://assets.mixkit.co/videos/40108/40108-1080.mp4",
+   "ini": 8.6,
+   "dur": 1.8
+  },
+  {
+   "a": "src/espejo.mp4",
+   "url": "https://assets.mixkit.co/videos/34538/34538-1080.mp4",
+   "ini": 11.4,
+   "dur": 1.8
+  },
+  {
+   "a": "src/cara.mp4",
+   "url": "https://assets.mixkit.co/videos/1030/1030-1080.mp4",
+   "ini": 13.9,
+   "dur": 3.1
+  },
+  {
+   "a": "src/susurro.mp4",
+   "url": "https://assets.mixkit.co/videos/43407/43407-1080.mp4",
+   "ini": 5.8,
+   "dur": 2.3
+  },
+  {
+   "a": "src/circulo.mp4",
+   "url": "https://assets.mixkit.co/videos/1025/1025-1080.mp4",
+   "ini": 20.7,
+   "dur": 2.6
+  },
+  {
+   "a": "src/nuca.mp4",
+   "url": "https://assets.mixkit.co/videos/1038/1038-1080.mp4",
+   "ini": 0.1,
+   "dur": 2.6
+  },
+  {
+   "a": "src/fija.mp4",
+   "url": "https://assets.mixkit.co/videos/43401/43401-1080.mp4",
+   "ini": 4.3,
+   "dur": 2.2
+  },
+  {
+   "a": "src/mascara.mp4",
+   "url": "https://assets.mixkit.co/videos/43411/43411-1080.mp4",
+   "ini": 4.9,
+   "dur": 2.6
+  },
+  {
+   "a": "src/camion.mp4",
+   "url": "https://assets.mixkit.co/videos/42574/42574-1080.mp4",
+   "ini": 2.1,
+   "dur": 2.0
+  },
+  {
+   "a": "src/butacas.mp4",
+   "url": "https://assets.mixkit.co/videos/43397/43397-1080.mp4",
+   "ini": 0.5,
+   "dur": 2.2
+  },
+  {
+   "a": "src/contraluz.mp4",
+   "url": "https://assets.mixkit.co/videos/402/402-1080.mp4",
+   "ini": 5.6,
+   "dur": 1.4
+  },
+  {
+   "a": "src/cristal.mp4",
+   "url": "https://assets.mixkit.co/videos/42037/42037-1080.mp4",
+   "ini": 4.2,
+   "dur": 1.2
+  },
+  {
+   "a": "src/luces.mp4",
+   "url": "https://assets.mixkit.co/videos/4330/4330-1080.mp4",
+   "ini": 14.6,
+   "dur": 1.2
+  },
+  {
+   "a": "src/anden.mp4",
+   "url": "https://assets.mixkit.co/videos/4449/4449-1080.mp4",
+   "ini": 1.6,
+   "dur": 1.2
+  },
+  {
+   "a": "src/elevador.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-mystery-in-the-shadows/1080p.mp4",
+   "ini": 10.7,
+   "dur": 2.4
+  },
+  {
+   "a": "src/tren.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-women-on-a-train-8841/1080p.mp4",
+   "ini": 7.0,
+   "dur": 2.0
+  },
+  {
+   "a": "src/asa.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-subway-handle-2187/1080p.mp4",
+   "ini": 2.5,
+   "dur": 2.0
+  },
+  {
+   "a": "src/niebla.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-man-wearing-halloween-makeup-6195/1080p.mp4",
+   "ini": 2.2,
+   "dur": 3.2
+  },
+  {
+   "a": "src/metro.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-moving-subway-3744/1080p.mp4",
+   "ini": 4.7,
+   "dur": 1.8
+  },
+  {
+   "a": "src/nieve.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-tv-flickering-4504/1080p.mp4",
+   "ini": 1.6,
+   "dur": 2.0
+  },
+  {
+   "a": "src/torres.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-gloomy-city-at-night-6099/1080p.mp4",
+   "ini": 6.0,
+   "dur": 1.2
+  },
+  {
+   "a": "src/corredor.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-scary-hallway-7141/1080p.mp4",
+   "ini": 2.8,
+   "dur": 1.2
+  }
+ ]
+}

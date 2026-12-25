@@ -1,0 +1,33 @@
+{
+ "idea": "Un taller con ritmo de lápiz, cinta y sierra. Se mide dos veces en silencio y la sierra corta una sola vez, cuando el lápiz ya tiene razón.",
+ "dur": 29.458,
+ "musica": {
+  "titulo": "The Long Road", "autor": "Ahjay Stelino", "url": "https://assets.mixkit.co/music/52/52.mp3",
+  "tramos": [
+   {"de": 0, "a": 15.75, "ini": 21.98, "vel": 1.0, "vol": -1, "sale": 0.05, "que": "hay un error"},
+   {"de": 15.75, "a": 18.333, "vol": -10, "agudos": 500, "que": "mide, marca, otra vez"},
+   {"de": 18.333, "a": 26.667, "vol": 0, "que": "el lápiz tiene razón"},
+   {"de": 26.667, "a": 29.458, "vol": -4, "sale": 1.6, "que": "¿qué cortaste sin medir?"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -6, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "hay un error"},
+  {"s": 5.23, "url": "https://assets.mixkit.co/active_storage/sfx/827/827.wav", "vol": -6, "pan": 0.2, "antes": 0.1, "cola": 0.5, "que": "corta"},
+  {"s": 6.02, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -11, "pan": -0.3, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "cambio"},
+  {"s": 7.98, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -11, "pan": 0.3, "vel": 0.96, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "cambio"},
+  {"s": 9.31, "url": "https://assets.mixkit.co/active_storage/sfx/810/810.wav", "vol": -6, "pan": -0.2, "antes": 0.1, "cola": 0.5, "que": "una vez para saber"},
+  {"s": 11.02, "url": "https://assets.mixkit.co/active_storage/sfx/810/810.wav", "vol": -6, "pan": 0.2, "vel": 1.05, "antes": 0.1, "cola": 0.5, "que": "otra para estar seguros"},
+  {"s": 12.19, "url": "https://assets.mixkit.co/active_storage/sfx/2367/2367.wav", "vol": -10, "pan": 0.1, "pico": 0.07, "antes": 0.04, "cola": 0.4, "que": "marca"},
+  {"s": 13.98, "url": "https://assets.mixkit.co/active_storage/sfx/830/830.wav", "vol": -8, "pan": -0.2, "antes": 0.05, "cola": 0.35, "que": "clava"},
+  {"s": 16.2, "url": "https://assets.mixkit.co/active_storage/sfx/810/810.wav", "vol": -4, "pan": -0.3, "antes": 0.1, "cola": 0.45, "que": "mide"},
+  {"s": 16.92, "url": "https://assets.mixkit.co/active_storage/sfx/2367/2367.wav", "vol": -4, "pico": 0.07, "antes": 0.04, "cola": 0.45, "que": "marca"},
+  {"s": 17.62, "url": "https://assets.mixkit.co/active_storage/sfx/810/810.wav", "vol": -3, "pan": 0.3, "vel": 1.05, "antes": 0.1, "cola": 0.45, "que": "otra vez"},
+  {"s": 18.35, "url": "https://assets.mixkit.co/active_storage/sfx/1489/1489.wav", "vol": -10, "pan": -0.3, "pico": 0.72, "antes": 0.3, "cola": 0.3, "que": "látigo"},
+  {"s": 21.35, "url": "https://assets.mixkit.co/active_storage/sfx/821/821.wav", "vol": -3, "pan": 0.1, "pico": 1.5, "antes": 0.15, "cola": 0.9, "sale": 0.25, "que": "corta"},
+  {"s": 23.23, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -5, "pico": 0.17, "antes": 0.08, "cola": 0.9, "que": "un refrán de taller"},
+  {"s": 25.8, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -9, "pan": -0.2, "pico": 0.61, "antes": 0.03, "cola": 0.12, "que": "gira"},
+  {"s": 26.22, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -9, "pan": 0.2, "vel": 1.04, "pico": 0.61, "antes": 0.03, "cola": 0.12, "que": "gira"},
+  {"s": 26.69, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -2, "vel": 0.94, "pico": 0.17, "antes": 0.08, "cola": 1.2, "que": "¿qué cortaste sin medir?"}
+ ],
+ "sale": 1.4
+}

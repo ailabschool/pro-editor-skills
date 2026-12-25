@@ -139,6 +139,144 @@
    "a": "src/despegue_cielo.jpg",
    "url": "https://images-assets.nasa.gov/image/NHQ202112250006/NHQ202112250006~orig.jpg",
    "ancho": 1481
+  },
+  {
+   "a": "src/grua_abierto.mp4",
+   "url": "https://images-assets.nasa.gov/video/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4~orig.mp4",
+   "ini": 24.8,
+   "dur": 2.33,
+   "tam": [
+    1920,
+    1080
+   ],
+   "vel": 0.8
+  },
+  {
+   "a": "src/grua_cerca.mp4",
+   "url": "https://images-assets.nasa.gov/video/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4~orig.mp4",
+   "ini": 35.27,
+   "dur": 1.67,
+   "tam": [
+    1920,
+    1080
+   ],
+   "vel": 0.8
+  },
+  {
+   "a": "src/grua_lado.mp4",
+   "url": "https://images-assets.nasa.gov/video/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4~orig.mp4",
+   "ini": 37.03,
+   "dur": 2.07,
+   "tam": [
+    1920,
+    1080
+   ],
+   "vel": 0.8
+  },
+  {
+   "a": "src/giran_oro.mp4",
+   "url": "https://images-assets.nasa.gov/video/OTE-Engineering-History/OTE-Engineering-History~orig.mp4",
+   "ini": 31.97,
+   "dur": 1.77,
+   "tam": [
+    1920,
+    1080
+   ],
+   "vel": 0.8
+  },
+  {
+   "a": "src/guantes.mp4",
+   "url": "https://images-assets.nasa.gov/video/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4~orig.mp4",
+   "ini": 168.1,
+   "dur": 1.17,
+   "tam": [
+    1920,
+    1080
+   ],
+   "vel": 0.8
+  },
+  {
+   "a": "src/arnes.mp4",
+   "url": "https://images-assets.nasa.gov/video/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4~orig.mp4",
+   "ini": 169.87,
+   "dur": 0.8,
+   "tam": [
+    1920,
+    1080
+   ],
+   "vel": 0.8
+  },
+  {
+   "a": "src/aplauso.mp4",
+   "url": "https://images-assets.nasa.gov/video/A%20Major%20Milestone%20for%20the%20James%20Webb%20Space%20Telescope%20on%20This%20Week%20@NASA%20%E2%80%93%20January%2014,%202022/A%20Major%20Milestone%20for%20the%20James%20Webb%20Space%20Telescope%20on%20This%20Week%20@NASA%20%E2%80%93%20January%2014,%202022~orig.mp4",
+   "ini": 19.1,
+   "dur": 1.17,
+   "tam": [
+    1920,
+    1080
+   ],
+   "vel": 0.8
+  },
+  {
+   "a": "src/aplauso_manos.mp4",
+   "url": "https://images-assets.nasa.gov/video/A%20Major%20Milestone%20for%20the%20James%20Webb%20Space%20Telescope%20on%20This%20Week%20@NASA%20%E2%80%93%20January%2014,%202022/A%20Major%20Milestone%20for%20the%20James%20Webb%20Space%20Telescope%20on%20This%20Week%20@NASA%20%E2%80%93%20January%2014,%202022~orig.mp4",
+   "ini": 30.73,
+   "dur": 0.93,
+   "tam": [
+    1920,
+    1080
+   ],
+   "vel": 0.8
+  },
+  {
+   "a": "src/sala_control.mp4",
+   "url": "https://images-assets.nasa.gov/video/29_DAYS_ON_THE_EDGE-VOTY_Entry-h264/29_DAYS_ON_THE_EDGE-VOTY_Entry-h264~orig.mp4",
+   "ini": 119.17,
+   "dur": 1.08,
+   "tam": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "a": "src/companeros.mp4",
+   "url": "https://images-assets.nasa.gov/video/29_DAYS_ON_THE_EDGE-VOTY_Entry-h264/29_DAYS_ON_THE_EDGE-VOTY_Entry-h264~orig.mp4",
+   "ini": 123.33,
+   "dur": 0.54,
+   "tam": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "a": "src/audifono.mp4",
+   "url": "https://images-assets.nasa.gov/video/29_DAYS_ON_THE_EDGE-VOTY_Entry-h264/29_DAYS_ON_THE_EDGE-VOTY_Entry-h264~orig.mp4",
+   "ini": 123.92,
+   "dur": 1.17,
+   "tam": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "a": "src/mirada.mp4",
+   "url": "https://images-assets.nasa.gov/video/29_DAYS_ON_THE_EDGE-VOTY_Entry-h264/29_DAYS_ON_THE_EDGE-VOTY_Entry-h264~orig.mp4",
+   "ini": 125.17,
+   "dur": 0.79,
+   "tam": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "a": "src/camara_redonda.mp4",
+   "url": "https://images-assets.nasa.gov/video/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4/NASAs_Most_Scientifically_Complex_Space_Observatory_Requires_Precision-MP4~orig.mp4",
+   "ini": 83.6,
+   "dur": 1.08,
+   "tam": [
+    1920,
+    1080
+   ]
   }
  ]
 }

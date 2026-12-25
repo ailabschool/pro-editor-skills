@@ -1,7 +1,8 @@
 # Créditos del material — ejemplo glitch_terminal
 
 Fotografías de Wikimedia Commons marcadas como dominio público (obras del gobierno federal de EE. UU.: National Archives,
-National Park Service, USGS). Se pasaron a gris, se recortó un 3 % del borde y se ajustaron a 1080×788. No aparecen personas.
+National Park Service, USGS). Se pasaron a gris, se recortó un 3 % del borde y se ajustaron a 1080×788 (las tres con vida, a 1440×1051). La única persona sale a contraluz y no se identifica.
+Todas pasaron por `preparar_foto.py` (negros hondos y un solo resplandor).
 
 | Archivo (src/) | Título en Commons | Autor | Licencia | URL |
 |---|---|---|---|---|
@@ -22,6 +23,9 @@ National Park Service, USGS). Se pasaron a gris, se recortó un 3 % del borde y 
 | roca_domo.jpg | Mesa Verde-Cliff Palace vertical of tower Aat05.jpg | Ansel Adams | Public domain | https://commons.wikimedia.org/wiki/File:Mesa_Verde-Cliff_Palace_vertical_of_tower_Aat05.jpg |
 | cactus.jpg | Ansel Adams - National Archives 79-AA-N06.jpg | Ansel Adams | Public domain | https://commons.wikimedia.org/wiki/File:Ansel_Adams_-_National_Archives_79-AA-N06.jpg |
 | volcan_pluma.jpg | MSH80 eruption mount st helens plume 05-18-80.jpg | Donald A. Swanson | Public domain | https://commons.wikimedia.org/wiki/File:MSH80_eruption_mount_st_helens_plume_05-18-80.jpg |
+| aves.jpg | KSC-99pc0106, parvada de patos en el refugio Merritt Island | NASA / Kennedy Space Center | Dominio público (NASA) | https://images.nasa.gov/details/KSC-99pc0106 |
+| venado.jpg | Wildlife Photography - Deer and Scrub Jay (KSC-20210615-PH-JBS01_0001) | NASA / Ben Smegelsky | Dominio público (NASA) | https://images.nasa.gov/details/KSC-20210615-PH-JBS01_0001 |
+| orilla.jpg | cuadro (10.2 s) de «Redwood Ranger Minute: Sand Dollars», con las sombras cerradas hasta silueta | National Park Service | Dominio público (PDM 1.0) | https://archive.org/details/nps-video-redw-redwood-ranger-minute-sand-dollars |
 
 Nota: `niebla_bosque.jpg` pide crédito al fotógrafo en su título (NPS / P. Zaidel, Olympic National Park).
 

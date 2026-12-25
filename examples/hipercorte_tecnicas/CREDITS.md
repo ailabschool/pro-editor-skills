@@ -28,7 +28,6 @@ NOAA no respalda este ejemplo.
 | `camina.mp4` | [camina al agua con la tabla](https://coverr.co/videos/surfer-walking-towards-the-ocean-waves-with-surfboard) | 5.6 s | 3.9 s |
 | `roca.mp4` | [silueta sobre la roca](https://coverr.co/videos/woman-films-surfer-in-ocean-from-rocky-shore-with-video-camera) | 0.4 s | 5.0 s |
 | `mira.mp4` | [hombre de gorra mira el mar](https://coverr.co/videos/man-in-baseball-hat-and-sunglasses-standing-by-the-sea-at-sunset) | 4.0 s | 4.4 s |
-| `espera.mp4` | [mujer mira el mar](https://coverr.co/videos/surfer-woman-sitting-on-fence-gazing-at-the-ocean) | 3.0 s | 4.4 s |
 | `contraluz.mp4` | [silueta con tabla al atardecer](https://coverr.co/videos/surfer-girls-silhouette-at-sunset-zebygkzgda) | 4.2 s | 6.6 s |
 | `cera_macro.mp4` | [mano sobre la tabla](https://coverr.co/videos/man-waxes-a-surfboard-r1souwhivc) | 2.0 s | 3.6 s |
 | `tubo.mp4` | [surfista en el tubo](https://coverr.co/videos/surfer-gets-a-barrel-in-indonesia-7lfiwecvvn) | 11.2 s | 6.4 s |

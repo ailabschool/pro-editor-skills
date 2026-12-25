@@ -218,12 +218,12 @@ def contador(vert):
     # tablero: la tarjeta avanza de tres en tres horas hasta completar 33
     a = shot(src="black", dur=26, accent=["invert"], lente=False,
              gfx=[{"type": "ht_tablero", "per": [1.5] * 10 + [2, 9], "valores": [["27", "18"], ["27", "21"], ["28", "00"], ["28", "03"], ["28", "06"], ["28", "09"], ["28", "12"], ["28", "15"], ["28", "18"], ["28", "21"], ["29", "00"], ["29", "03"]]},
-                  {"type": "ht_mono", "lineas": ["DICIEMBRE 2023"], "x": hv(.055, .07), "y": hv(.09, .135), "size": .019, "alfa": .5},
-                  {"type": "ht_mono", "lineas": ["HORA UTC"], "x": hv(.945, .93), "y": hv(.09, .135), "size": .019, "alfa": .5, "lado": "r"}])
+                  {"type": "ht_mono", "lineas": ["DICIEMBRE 2023"], "x": hv(.066, .10), "y": hv(.10, .43), "size": .019, "alfa": .5},
+                  {"type": "ht_mono", "lineas": ["HORA UTC"], "x": hv(.934, .90), "y": hv(.10, .43), "size": .019, "alfa": .5, "lado": "r"}])
     cap(a + 1, ["33 horas", "después"], [9])
     # rastreo de verdad: cada caja sigue a una persona
-    a = shot(scene="ht_rastreo", src=V("cenital"), dur=38, ini=2.6, look_toma=PETROLEO, cam=quieta(1.0, 1.03, hv(0, -.98)), fx={"gain": 1.5}, objetos=GENTE, une=hv(0, 1), color="#ff9a4d", relleno=.16, tin={"type": "tiles", "mode": "black", "frames": 5})
-    cap(a + 3, ["¿quién", "la vio", "venir?"], [8, 7])
+    a = shot(scene="ht_rastreo", src=V("cenital"), dur=38, ini=2.6, look_toma=PETROLEO, cam=quieta(1.0, 1.03, hv(0, -.98)), fx={"gain": 1.5}, objetos=GENTE, une=1, color="#ff9a4d", relleno=.16, tin={"type": "tiles", "mode": "black", "frames": 5})
+    cap(a + 3, ["¿quién", "la vio", "venir?"], [8, 7], y=hv(.80, .755))
     # la serie de la boya, parada en el horizonte
     a = shot(src=V("noche"), dur=38, ini=.3, look=TINTA, cam=horizonte(.37, 1.09, .47), fx={"gain": 1.35},
              gfx=[{"type": "ht_horizonte", "valores": FRONTERA, "y": .47, "alto": hv(.30, .17), "x0": hv(.12, .08), "x1": hv(.88, .92), "entra": 22, "marca": "4.5 m"},
@@ -280,13 +280,13 @@ def acumulativo(vert):
     P = Pieza(vert); hv, shot, cap = P.hv, P.shot, P.cap
     a = shot(src=V("negra"), dur=23, ini=.6, look=PETROLEO, cam=quieta(1.0, 1.03))
     cap(a + 1, ["Lo que", "viaja"], [7])
-    a = shot(src=V("ola_gris"), dur=20, ini=.8, look=PETROLEO, cam=quieta(1.35, 1.38, hv(-.17, -.17), hv(0, -.17)))
+    a = shot(src=V("ola_gris"), dur=20, ini=.8, look=PETROLEO, cam=quieta(hv(1.5, 1.35), hv(1.53, 1.38), hv(-.24, -.17), hv(0, -.17)))
     cap(a, ["hasta", "la playa"], [6])
     a = shot(src=V("gorro"), dur=30, ini=.6, look=PIEL, cam=quieta(hv(1.18, 1.12), hv(1.22, 1.16), hv(-.04, -.14), .05))
     cap(a + 3, ["no es", "el agua"], [8])
     a = shot(src=V("cenital"), dur=19, ini=.6, look=PETROLEO, fx={"gain": 1.6}, accent=["white", "invert"], cam=quieta(hv(1.0, 1.15), hv(1.03, 1.18), hv(0, .55), hv(0, -.07)))
     cap(a + 1, ["El agua", "se queda"], [8])
-    a = shot(src=V("espera"), dur=22, ini=.8, look=PIEL, cam=quieta(1.16, 1.2, hv(-.02, -.06), hv(.02, .02)))
+    a = shot(src=V("roca"), dur=22, ini=2.2, look=PIEL, cam=quieta(1.3, 1.33, hv(-.08, -.56), hv(-.05, -.05)))
     cap(a, ["donde", "está"], [6])
     a = shot(src=V("tormenta"), dur=22, ini=.6, look=FOSFORO, cam=quieta(1.04, 1.12), fx={"inv_head": 1})
     cap(a, ["Lo que", "llega"], [7])
@@ -298,7 +298,7 @@ def acumulativo(vert):
     P.calla(a + 27)
     a = shot(src=V("camina"), dur=26, ini=1.8, look=PIEL, accent=["white", "invert"], cam=quieta(1.0, 1.03, hv(0, -.33)))
     cap(a + 1, ["Y tú", "le dices"], [9])
-    a = shot(src=V("muralla"), dur=42, ini=4.3, look=PETROLEO, cam=quieta(1.03, 1.09, hv(-.01, -.55), .015), tout={"type": "fadeout", "frames": 10, "to": 1.0})
+    a = shot(src=V("muralla"), dur=42, ini=2.95, look=PETROLEO, cam=quieta(1.03, 1.09, hv(-.01, -.55), .015), tout={"type": "fadeout", "frames": 10, "to": 1.0})
     cap(a, ["ola"])
     P.calla(a + 32)
     return P.edl()
@@ -307,15 +307,15 @@ def acumulativo(vert):
 # ================================================================== 6. escenas del catálogo, con material propio
 def catalogo(vert):
     P = Pieza(vert); hv, shot, cap = P.hv, P.shot, P.cap
-    APER = dict(src=V("gorro"), foco=[.52, .42], zoom=1.35, dentro=PIEL, corre=hv(.10, 0), detras=J("carta_costa"), detras_luz=.26, campo_luz=.8,
+    APER = dict(src=V("gorro"), foco=[.52, .42], zoom=1.35, dentro=PIEL, corre=hv(.17, 0), detras=J("carta_costa"), detras_luz=.34, campo_luz=1.05,
                 campo=["12.34 m", "17.39 s", "242°", "46006", "40.76 N", "137.38 O", "990.6 hPa", "25.2 m/s", "27 12 2023", "18:40", "46232", "1 996 km", "4.54 m", "32.52 N"])
-    shot(scene="ap_tarjeta", dur=42, desde=13, titulo=["Las", "33 horas", "de una ola"], titulo_escala=hv(1.12, 1.05), ini=.3, **APER)
+    shot(scene="ap_tarjeta", dur=42, desde=13, titulo=["Las", "33 horas", "de una ola"], titulo_escala=hv(1.0, 1.05), ini=.3, **APER)
     a = shot(scene="ap_zambullida", dur=20, punto=[.60, .33], ini=.3 + 42 / 24, **APER)
     P.G.append({"type": "contador_relieve", "start": a + 8, "dur": 12 + 26, "de": 0, "a": 33, "cuadros": 26, "persp": 12, "sufijo": "horas", "sufijo_en": 27, "alto": hv(.28, .32), "x": hv(.46, .42)})
     shot(scene="panal", src=V("tormenta"), look_toma=PETROLEO, dur=26, luz=.85, reticula=.42, color="#9fc6c8", cam=quieta(1.08, 1.2))
-    a = shot(scene="muro_tarjetas", dur=26, seed=7, look="none", accent=["white", "invert"],
+    a = shot(scene="muro_tarjetas", dur=26, seed=7, look="none", fx={"gain": [1.0, .5]}, accent=["white", "invert"],
              srcs=[[V("rostro"), 1.0, PIEL], [V("ola_a"), 4.0, PETROLEO], [V("contraluz"), 3.0, COBRE], [V("negra"), 1.0, TINTA], [V("cierre"), 2.0, PIEL], [V("muralla"), 3.0, PETROLEO], [V("cera_macro"), 1.0, HUESO],
-                   [V("tormenta"), 1.0, FOSFORO], [V("roca"), 1.0, COBRE], [V("espera"), 1.0, PIEL], [V("cenital"), 3.0, PETROLEO], [V("sol"), 1.0, COBRE]])
+                   [V("tormenta"), 1.0, FOSFORO], [V("roca"), 1.0, COBRE], [V("mira"), 1.0, PIEL], [V("cenital"), 3.0, PETROLEO], [V("sol"), 1.0, COBRE]])
     cap(a + 1, ["de todas", "las olas"], [6])
     # siluetas de tres tintas
     a = shot(src=V("contraluz"), dur=17, ini=2.6, look=GRANATE, cam=quieta(1.04, 1.07))
@@ -324,14 +324,18 @@ def catalogo(vert):
     O = [("tormenta", .40, .52, .30, .8), ("sol", .62, .42, .30, 1.0), ("contraluz", .43, .22, .26, 4.0), ("negra", .5, .40, .36, 1.0), ("ola_c", .52, .36, .28, 2.0), ("rostro", .74, .30, .36, 1.0),
          ("tubo", .42, .56, .26, 2.0), ("cierre", .5, .62, .34, 1.0), ("roca", .64, .46, .26, 1.0), ("cera_macro", .5, .45, .40, 1.0), ("cenital", .3, .55, .28, 1.0), ("mira", .53, .26, .26, 1.0)]
     LK = [FOSFORO, COBRE, GRANATE, TINTA, PETROLEO, PIEL, PETROLEO, PIEL, COBRE, HUESO, PETROLEO, PIEL]
-    a = shot(scene="ocular_propio", dur=30, diam=[hv(1.6, 1.5), hv(.86, .90)], giro=8, discos=[{"src": V(n), "c": [x, y], "r": r, "in": t, "look": l} for (n, x, y, r, t), l in zip(O, LK)])
-    cap(a + 1, ["tenía", "a alguien"], [13], y=hv(.505, .5))
+    a = shot(scene="ocular_propio", dur=30, diam=[hv(1.6, 1.5), hv(.70, .80)], giro=8, discos=[{"src": V(n), "c": [x, y], "r": r, "in": t, "look": l} for (n, x, y, r, t), l in zip(O, LK)])
+    cap(a + 1, ["tenía", "a alguien"], [13], y=hv(.915, .755))
     a = shot(scene="ht_encoge", dur=26, ancho=hv(.5, .8), ar=hv(1.6, .95), desde=1, tomas=[{"src": V("traje"), "in": .4, "look": PIEL, "foco": [.45, .45]}, {"src": V("cera"), "in": .8, "look": PIEL, "f": 14}])
     cap(a, ["esperándola"])
     a = shot(src=V("camina"), dur=24, ini=1.8, look=PIEL, cam=quieta(1.0, 1.03, hv(0, -.33)), fx={"gain": [1.0, .55]})
     P.calla(a)
-    shot(src="black", dur=40, clean=True, tout={"type": "fadeout", "frames": 10, "to": 1.0},
-         gfx=[{"type": "wordbuild", "text": "33 horas", "size": hv(.26, .24), "weight": "Inter-SemiBold", "tracking": -.04, "pitch": .024, "color": "#c8641a", "fill": "#dcdad4", "outline": "#8b8d94", "dur": 60}])
+    # la marca se arma con puntos; el relleno los cubre y, ya limpia, se sostiene y funde
+    nombre = {"type": "title", "text": "33 horas", "size": hv(.26, .24 * 1080 / 1920), "weight": "Inter-SemiBold", "tracking": -.04, "color": "#dcdad4", "max_w": .88}
+    shot(src="black", dur=22, clean=True,
+         gfx=[{"type": "wordbuild", "text": "33 horas", "size": hv(.26, .24), "weight": "Inter-SemiBold", "tracking": -.04, "pitch": .024, "color": "#c8641a", "fill": "#dcdad4", "outline": "#8b8d94", "dur": 60},
+              {**nombre, "start": 14, "dur": 8, "fade_in": 8}])
+    shot(src="black", dur=18, clean=True, tout={"type": "fadeout", "frames": 8, "to": 1.0}, gfx=[{**nombre, "start": 0, "dur": 18}])
     return P.edl()
 
 

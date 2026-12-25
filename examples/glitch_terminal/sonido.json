@@ -1,0 +1,26 @@
+{
+ "idea": "Una transmisión que se pierde: un tono grave, estática que entra y sale y el lugar que se asoma por un segundo (aves, viento). El destello es constante, así que no lleva golpes.",
+ "dur": 15.167,
+ "musica": {
+  "titulo": "Selpan", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/612/612.mp3",
+  "tramos": [
+   {"de": 0, "a": 12.733, "ini": 25.34, "vel": 0.96, "vol": 0, "que": "la señal"},
+   {"de": 12.733, "a": 15.167, "vol": -4, "agudos": 600, "sale": 1.4, "que": "se pierde"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/2563/2563.wav", "vol": -13, "pan": 0.2, "pico": 1.0, "antes": 0.04, "cola": 4.4, "sale": 0.5, "que": "la señal"},
+  {"s": 0.6, "url": "https://assets.mixkit.co/active_storage/sfx/2434/2434.wav", "vol": -13, "pan": -0.4, "pico": 5.0, "antes": 0.2, "cola": 1.6, "sale": 0.8, "que": "aves"},
+  {"s": 4.4, "url": "https://assets.mixkit.co/active_storage/sfx/1172/1172.wav", "vol": -11, "pan": 0.3, "pico": 8.0, "antes": 0.4, "cola": 3.6, "sale": 1.0, "que": "viento"},
+  {"s": 6.8, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -13, "pan": 0.1, "pico": 0.115, "antes": 0.02, "cola": 0.08, "que": "se escribe solo"},
+  {"s": 7.07, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -13, "pan": 0.15, "vel": 1.05, "pico": 0.115, "antes": 0.02, "cola": 0.08, "que": "se escribe solo"},
+  {"s": 7.33, "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav", "vol": -13, "pan": 0.2, "vel": 0.96, "pico": 0.115, "antes": 0.02, "cola": 0.08, "que": "se escribe solo"},
+  {"s": 8.22, "url": "https://assets.mixkit.co/active_storage/sfx/2561/2561.wav", "vol": -5, "pico": 0.29, "antes": 0.03, "cola": 0.35, "sale": 0.02, "que": "falla"},
+  {"s": 8.24, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "vel": 0.92, "pico": 0.17, "antes": 0.06, "cola": 1.2, "que": "la plataforma"},
+  {"s": 10.35, "url": "https://assets.mixkit.co/active_storage/sfx/2563/2563.wav", "vol": -10, "pan": -0.2, "pico": 3.0, "antes": 0.05, "cola": 2.3, "sale": 0.3, "que": "vuelve la señal"},
+  {"s": 10.6, "url": "https://assets.mixkit.co/active_storage/sfx/2434/2434.wav", "vol": -11, "pan": 0.4, "pico": 12.0, "antes": 0.2, "cola": 1.8, "sale": 0.7, "que": "aves, más cerca"},
+  {"s": 12.75, "url": "https://assets.mixkit.co/active_storage/sfx/565/565.wav", "vol": -3, "pico": 0.07, "antes": 0.02, "cola": 1.0, "que": "el contorno"},
+  {"s": 14.75, "url": "https://assets.mixkit.co/active_storage/sfx/2597/2597.wav", "vol": -9, "pico": 0.1, "antes": 0.03, "cola": 0.15, "que": "se corta"}
+ ],
+ "sale": 0.25
+}

@@ -23,12 +23,13 @@ EVENTOS = [
 ]
 
 # Brillo medio de cada foto (para llevar cada destello al brillo medido)
-MEDIAS = {'cactus': 109, 'canon_abierto': 92, 'canon_risco': 103, 'cielo_tormenta': 131, 'cueva_domos': 95,
-          'cueva_estalagmitas': 86, 'montana_lago': 105, 'montana_rio': 75, 'niebla_bosque': 108, 'niebla_pinos': 164,
-          'niebla_valle': 144, 'nubes_cumbre': 124, 'nubes_ladera': 109, 'nubes_lago': 102, 'roca_domo': 142,
-          'ruinas_torre': 119, 'volcan_pluma': 140}
-ORDEN = ['ruinas_torre', 'volcan_pluma', 'niebla_bosque', 'cueva_domos', 'cueva_domos', 'montana_rio', 'nubes_cumbre',
-         'cielo_tormenta', 'niebla_valle', 'cactus', 'canon_risco', 'nubes_ladera', 'cueva_estalagmitas', 'niebla_pinos',
+MEDIAS = {'aves': 161, 'cactus': 68, 'canon_abierto': 63, 'canon_risco': 52, 'cielo_tormenta': 88, 'cueva_domos': 67,
+          'cueva_estalagmitas': 60, 'montana_lago': 61, 'montana_rio': 41, 'niebla_bosque': 61, 'niebla_pinos': 84, 'niebla_valle': 85,
+          'nubes_cumbre': 87, 'nubes_ladera': 80, 'nubes_lago': 61, 'orilla': 86, 'roca_domo': 76, 'ruinas_torre': 86,
+          'venado': 58, 'volcan_pluma': 72}
+# Tres planos con vida (aves, un venado, una persona a contraluz) repartidos entre los paisajes: uno cada 5 a 7 fotos.
+ORDEN = ['ruinas_torre', 'volcan_pluma', 'aves', 'niebla_bosque', 'cueva_domos', 'cueva_domos', 'venado', 'montana_rio', 'nubes_cumbre',
+         'cielo_tormenta', 'niebla_valle', 'orilla', 'cactus', 'canon_risco', 'nubes_ladera', 'cueva_estalagmitas', 'niebla_pinos',
          'montana_lago', 'roca_domo', 'nubes_lago', 'canon_abierto']
 
 # Texto propio: «registro» de una IA que aprende. Los renglones con * llevan el acento (solo en la versión AI Lab School).
@@ -99,8 +100,9 @@ def expo(src, brillo, neg=False):
     """Ganancia y piso para que la foto quede con el brillo medio medido en el original."""
     m = MEDIAS[src]
     m = 255 - m if neg else m
-    piso = 0.30 * brillo
-    return {"gan": round(max(0.12, (brillo * 1.02 - piso) / m), 2), "piso": int(piso), "gamma": 1.0}
+    piso = 0.10 * brillo                  # apenas: los negros del reel son hondos, la bruma la trae la foto
+    tope = 1.35 if brillo < 100 else 1.7 if brillo < 135 else 2.1 if brillo < 170 else 4.0   # solo los destellos quemados se queman
+    return {"gan": round(min(tope, max(0.12, (brillo * 1.02 - piso) / m)), 2), "piso": int(piso), "gamma": 1.0}
 
 def eventos(tramo, lista, ini, extra=None):
     """Traduce la lista medida a eventos de gt_escena. Regla del original: dentro de un destello de 8 cuadros
@@ -135,8 +137,10 @@ def eventos(tramo, lista, ini, extra=None):
                 e["tinte"] = 0.4
             elif sat >= 6:
                 e["tinte"] = 0.15
-            e["ab"] = r.choice([6, 8, 8, 10, 14])
-            if r.random() < 0.6:
+            elif r.random() < 0.5:
+                e["color"] = ["#93abd6", 0.12]            # la mitad de las fotos lleva un frío muy leve
+            e["ab"] = r.choice([2, 3, 3, 4, 8])
+            if r.random() < 0.28:
                 e["bloques"] = [r.randint(2, 9), r.choice([40, 90, 160])]
             e["halo"] = round(0.3 + lum / 300, 2)
             e["lineas"] = r.choice([0, 0, 2, 5])
@@ -156,25 +160,30 @@ EXTRA_B = {   # sostenido de 1.6 s sin negro: barrido vertical, negativo desenfo
     0: {"src": "src/niebla_bosque.jpg", "barrido": 0.7, "color": ["#2a1a5a", 0.25], "neg": None, "mosh": None},
     1: {"src": "src/nubes_cumbre.jpg", "barrido": 0.55, "neg": None, "mosh": None, "tinte": 0.15, "vineta": 0.25,
         "expo": {"gan": 1.5, "piso": 75, "gamma": 1.0}, "bloques": None},
-    3: {"src": "src/cueva_estalagmitas.jpg", "neg": None},
-    5: {"src": "src/cactus.jpg", "umbral": 150, "expo": {"gan": 1, "piso": 0, "gamma": 1}, "neg": None, "mosh": None,
+    3: {"src": "src/venado.jpg", "neg": None, "mosh": None},
+    5: {"src": "src/aves.jpg", "umbral": 150, "expo": {"gan": 1, "piso": 0, "gamma": 1}, "neg": None, "mosh": None,
         "barrido": None, "halo": 0, "ab": 0, "vineta": 0, "bloques": None},
-    6: {"src": "src/cactus.jpg", "neg": None, "mosh": None, "barrido": None},
+    6: {"src": "src/aves.jpg", "neg": None, "mosh": None, "barrido": None},
     9: {"tipo": "destello", "x": 0.5, "y": 0.44, "bruma": 38},
     10: {"tipo": "destello", "x": 0.5, "y": 0.44, "bruma": 45},
-    11: {"src": "src/cielo_tormenta.jpg", "neg": None, "halo": 0.9},
+    11: {"src": "src/orilla.jpg", "neg": None, "mosh": None, "barrido": None, "halo": 0.9},
 }
 EXTRA_C = {0: {"src": "src/nubes_lago.jpg"}, 3: {"src": "src/cueva_domos.jpg", "neg": None}}
-CONT = {"tipo": "contorno", "src": "src/niebla_valle.jpg", "neg": None, "halo": 0.2, "lleno": 0.3, "resplandor": 0.7,
+CONT = {"tipo": "contorno", "src": "src/niebla_valle.jpg", "neg": None, "halo": 0.2, "ab": 12, "lleno": 0.3, "resplandor": 0.7,
         "mosh": None, "barrido": None, "bloques": None, "tinte": None, "seed": 3}
 EXTRA_D = {   # contorno arcoíris: aparece, se derrite y termina en manchas de color sobre negro
     14: dict(CONT, derrite=[0, 0.05]), 15: dict(CONT, derrite=[0.05, 0.12]), 16: dict(CONT, derrite=[0.12, 0.3]),
     17: dict(CONT, derrite=[0.3, 0.55], barrido=0.5, sat=0.35),
     18: dict(CONT, derrite=[0.55, 0.6], sat=0.4), 19: dict(CONT, derrite=[0.6, 0.65], sat=0.4),
     20: dict(CONT, derrite=[0.65, 0.95], barrido=0.6, sat=0.5),
-    21: {"tipo": "contorno", "src": None, "derrite": [0.95, 1.0], "sat": 0.75, "lleno": 1.0, "resplandor": 0.15, "seed": 3, "rx": 0.11, "x": 0.5,
+    21: {"tipo": "contorno", "src": None, "derrite": [0.95, 1.0], "sat": 0.75, "lleno": 1.0, "ab": 12, "resplandor": 0.15, "seed": 3, "rx": 0.11, "x": 0.5,
          "expo": None, "neg": None, "mosh": None, "barrido": None},
 }
+
+# El texto y la plataforma cambian de lugar cada vez que la página se reinicia; la plataforma mide la mitad de alto que la del reel.
+def _losa(x0): return {"x0": x0, "x1": round(x0 + 0.406, 3), "y0": 0.846, "y1": 0.881}
+TXT_PAG = [{"x": 0.5204, "y": 0.1512}, {"x": 0.66, "y": 0.30}, {"x": 0.09, "y": 0.1512}, {"x": 0.5204, "y": 0.22}]
+PLA_PAG = [_losa(0.522), _losa(0.08), _losa(0.522), _losa(0.30)]
 
 def plano(tramo, ini, extra=None, **mas):
     a, b = TRAMOS_REF[tramo]
@@ -182,6 +191,7 @@ def plano(tramo, ini, extra=None, **mas):
          "semilla": 11 + tramo, "eventos": eventos(tramo, EVENTOS[tramo], ini, extra), "lineas": LINEAS,
          "texto": {"fuente": "sans"}, "etiquetas": {}, "plataforma": {}}
     s.update(mas)
+    s["texto"] = dict(s["texto"], paginas=TXT_PAG); s["plataforma"] = dict(s["plataforma"], paginas=PLA_PAG)
     return s
 
 def edl(shots):

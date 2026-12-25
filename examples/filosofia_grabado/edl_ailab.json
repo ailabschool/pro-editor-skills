@@ -473,7 +473,7 @@
    "scene": "hf_plano",
    "dur": 21,
    "clean": true,
-   "src": "src/caballos.mp4",
+   "src": "src/m_caballos.mp4",
    "tono": "bn_suave",
    "ventana": {
     "w": 0.9,
@@ -484,7 +484,7 @@
     0.5,
     0.45
    ],
-   "in": 0.6
+   "in": 0.0
   },
   {
    "scene": "hf_plano",
@@ -516,61 +516,35 @@
   },
   {
    "scene": "hf_plano",
-   "dur": 8,
+   "dur": 17,
    "clean": true,
-   "src": "src/estatua_manto_a_met257640.jpg",
-   "tono": "calido",
-   "encaje": "alto",
-   "zoom": 1.1,
-   "foco": [
-    0.5,
-    0.48
+   "src": "src/m_caballo.mp4",
+   "tono": "museo",
+   "zoom": [
+    2.35,
+    2.45
    ],
-   "temblor": 0.001
+   "foco": [
+    0.71,
+    0.43
+   ],
+   "speed": 1.0
   },
   {
    "scene": "hf_plano",
-   "dur": 8,
+   "dur": 59,
    "clean": true,
-   "src": "src/estatua_manto_b_met257641.jpg",
-   "tono": "calido",
-   "encaje": "alto",
-   "zoom": 1.5,
-   "foco": [
-    0.5,
-    0.42
+   "src": "src/m_ninfa.mp4",
+   "tono": "museo",
+   "zoom": [
+    1.12,
+    1.2
    ],
-   "temblor": 0.003
-  },
-  {
-   "scene": "hf_plano",
-   "dur": 60,
-   "clean": true,
-   "src": "src/estatua_guerrero_met251929.jpg",
-   "tono": "calido",
-   "encaje": "alto",
-   "zoom": 2.3,
    "foco": [
-    0.45,
-    0.2
+    0.13,
+    0.5
    ],
-   "temblor": 0.002,
-   "grabado_encima": {
-    "src": "src/busto_herakles_met252932.jpg",
-    "x": 0.5,
-    "y": 0.37,
-    "alto": 0.26,
-    "desde": 43,
-    "patron": [
-     1,
-     0,
-     1,
-     1,
-     0
-    ],
-    "dibujo": 9,
-    "lineas": 46
-   }
+   "speed": 1.0
   },
   {
    "scene": "hf_lamina",
@@ -624,10 +598,10 @@
    "clean": true,
    "src": "src/huracan_nasa.jpg",
    "tono": "nube",
-   "zoom": 1.05,
+   "zoom": 1.25,
    "foco": [
-    0.5,
-    0.5
+    0.667,
+    0.584
    ],
    "espiral": {
     "alto": 0.86,
@@ -643,10 +617,10 @@
    "clean": true,
    "src": "src/huracan_nasa.jpg",
    "tono": "nube",
-   "zoom": 1.05,
+   "zoom": 1.25,
    "foco": [
-    0.5,
-    0.5
+    0.667,
+    0.584
    ],
    "espiral": {
     "alto": 0.86,

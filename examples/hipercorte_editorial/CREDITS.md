@@ -1,5 +1,32 @@
 # Créditos del material
 
+## «Mide dos veces» (la pieza de muestra)
+
+No vienen en el repo: su licencia deja usarlos dentro de un video, no repartirlos sueltos. `python3 kit/material.py examples/hipercorte_editorial` los baja y corta igual.
+
+| Archivo | Clip | Autor / fuente | Licencia |
+|---|---|---|---|
+| `src/tm_busca.mp4` | [A carpenter cleaning his tools](https://mixkit.co/free-stock-video/a-carpenter-cleaning-his-tools-773/) (desde 0 s, 6 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_cuelga.mp4` | [A carpenter cleaning his tools](https://mixkit.co/free-stock-video/a-carpenter-cleaning-his-tools-773/) (desde 17.5 s, 5 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_marca.mp4` | [Carpenter marking a piece of wood](https://mixkit.co/free-stock-video/carpenter-marking-a-piece-of-wood-778/) (desde 2 s, 7 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_inclina.mp4` | [Carpenter marking a piece of wood](https://mixkit.co/free-stock-video/carpenter-marking-a-piece-of-wood-778/) (desde 8.5 s, 6 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_camina.mp4` | [Carpenter marking a piece of wood](https://mixkit.co/free-stock-video/carpenter-marking-a-piece-of-wood-778/) (desde 31 s, 8 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_torno.mp4` | [Wood lathe in action](https://mixkit.co/free-stock-video/wood-lathe-in-action-772/) (desde 1 s, 6 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_mangos.mp4` | [Carpenter tools](https://mixkit.co/free-stock-video/carpenter-tools-775/) (desde 3 s, 5 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_lija.mp4` | [Carpenter sanding a piece of lumber](https://mixkit.co/free-stock-video/carpenter-sanding-a-piece-of-lumber-776/) (desde 3 s, 6 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_broca.mp4` | [Drilling holes into wood](https://mixkit.co/free-stock-video/drilling-holes-into-wood-777/) (desde 8 s, 5 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_cinta.mp4` | [A person measures a block of wood for construction](https://mixkit.co/free-stock-video/a-person-measures-a-block-of-wood-for-construction-1445/) (desde 2.5 s, 5 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_lapiz.mp4` | [Block of wood being measured](https://mixkit.co/free-stock-video/block-of-wood-being-measured-1446/) (desde 8.5 s, 6 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_tornillo.mp4` | [Writing on a block of wood](https://mixkit.co/free-stock-video/writing-on-a-block-of-wood-1455/) (desde 0.5 s, 5 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_tupi.mp4` | [Carpenter sanding with a power tool](https://mixkit.co/free-stock-video/carpenter-sanding-with-a-power-tool-39683/) (desde 1 s, 6 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_cepillo.mp4` | [Hand of a carpenter leveling a wooden board](https://mixkit.co/free-stock-video/hand-of-a-carpenter-leveling-a-wooden-board-39684/) (desde 1 s, 6 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_tablas.mp4` | [Large wooden boards stacked in a carpentry](https://mixkit.co/free-stock-video/large-wooden-boards-stacked-in-a-carpentry-39696/) (desde 2 s, 5 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+| `src/tm_vacio.mp4` | [Carpenter marking a piece of wood](https://mixkit.co/free-stock-video/carpenter-marking-a-piece-of-wood-778/) (desde 22.5 s, 4 s) | Mixkit | Stock Video Free License, comprobada en su ficha el 25 dic 2026 |
+
+Texto propio. El refrán «mide dos veces, corta una» es popular. La persona filmada no dice nada de esto: la voz es de un narrador.
+
+## Biblioteca de archivo que sigue en `src/` (para tocar otra partitura con este ejemplo)
+
 | Archivo | Origen | Licencia declarada |
 |---|---|---|
 | laboratorio_02.mp4 | https://archive.org/details/American1956 | http://creativecommons.org/licenses/publicdomain/ |

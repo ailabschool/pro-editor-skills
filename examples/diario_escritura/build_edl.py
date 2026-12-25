@@ -65,7 +65,7 @@ def sobre(plano_, pts, q=.08, rel=REL):
     z = m(c["s"])
     return [[round(.5 + (a - .5) * rel[0] * z + m(c["x"]), 4), round(.5 + (b - .5) * rel[1] * z + m(c["y"]), 4)] for a, b in pts]
 
-roja = lambda *pal, **k: {"type": "jw_palabra", "color": ROJO, "palabras": [list(x) for x in pal], **k}
+roja = lambda *pal, **k: {"type": "jw_palabra", "color": ROJO, "peso": "SemiBold", "halo": .06, "palabras": [list(x) for x in pal], **k}
 def pluma(texto, x, y, alto, start=0, **k):
     """Letra de diario: letra por letra con variación, a dos cuadros por dibujo."""
     return {"type": "jw_manuscrita", "texto": texto, "fuente": "pluma", "suelto": 1, "color": BLANCO, "x": x, "y": y, "alto": alto,

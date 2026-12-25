@@ -1,0 +1,29 @@
+{
+ "idea": "Las láminas pasan como hojas de un libro que alguien hojea con prisa. En la espiral todo se detiene en seco, y el emblema se queda con la nota larga.",
+ "dur": 15.167,
+ "musica": {
+  "titulo": "Classical 4", "autor": "Jonny S.", "url": "https://assets.mixkit.co/music/711/711.mp3",
+  "tramos": [
+   {"de": 0, "a": 6.467, "ini": 94.6, "vel": 0.98, "vol": 0, "que": "el arte de aprender"},
+   {"de": 7.133, "a": 8.6, "vol": -3, "que": "la figura"},
+   {"de": 8.6, "a": 15.167, "vol": 0, "sale": 1.8, "que": "el emblema"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.14, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -8, "pan": -0.3, "vel": 1, "pico": 0.325, "antes": 0.05, "cola": 0.2, "que": "lámina"},
+  {"s": 0.51, "url": "https://assets.mixkit.co/active_storage/sfx/1104/1104.wav", "vol": -8, "pan": 0.3, "vel": 1.05, "pico": 0.14, "antes": 0.05, "cola": 0.2, "que": "lámina"},
+  {"s": 0.88, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -8, "pan": 0, "vel": 0.96, "pico": 0.325, "antes": 0.05, "cola": 0.2, "que": "lámina"},
+  {"s": 1.04, "url": "https://assets.mixkit.co/active_storage/sfx/1104/1104.wav", "vol": -8, "pan": -0.3, "vel": 1, "pico": 0.14, "antes": 0.05, "cola": 0.2, "que": "lámina"},
+  {"s": 1.24, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -8, "pan": 0.3, "vel": 1.05, "pico": 0.325, "antes": 0.05, "cola": 0.2, "que": "lámina"},
+  {"s": 1.58, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.05, "cola": 0.9, "que": "Tántalo"},
+  {"s": 2.35, "url": "https://assets.mixkit.co/active_storage/sfx/1461/1461.wav", "vol": -12, "pan": 0.2, "pico": 0.16, "antes": 0.1, "cola": 0.3, "que": "el retrato"},
+  {"s": 3.42, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pan": -0.2, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "busto"},
+  {"s": 4.52, "url": "https://assets.mixkit.co/active_storage/sfx/1208/1208.wav", "vol": -13, "pan": 0.1, "pico": 5.0, "antes": 0.1, "cola": 1.9, "sale": 0.3, "que": "el río"},
+  {"s": 6.49, "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059.wav", "vol": -6, "pico": 0.61, "antes": 0.03, "cola": 0.45, "sale": 0.05, "que": "la espiral"},
+  {"s": 7.15, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -2, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "la figura"},
+  {"s": 7.85, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pan": 0.2, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "letras griegas"},
+  {"s": 8.62, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -1, "vel": 0.94, "pico": 0.17, "antes": 0.08, "cola": 1.2, "baja": 2, "que": "el emblema"},
+  {"s": 13.32, "url": "https://assets.mixkit.co/active_storage/sfx/619/619.wav", "vol": -10, "vel": 1.0595, "pico": 0.19, "antes": 0.05, "cola": 1.7, "sale": 1.0, "que": "el sello"}
+ ],
+ "sale": 1.4
+}

@@ -1,226 +1,207 @@
-"""Ejemplo ensayo_gotico: reconstrucción de 24 s (721 cuadros a 30 fps) del reel DgXVKKvx6mW con material de dominio
-público y texto propio. Ocho tramos con los tiempos exactos del original (cuadros de la referencia):
-  A 0–135 · B 480–524 · C 524–768 · D 868–913 · E 1420–1432 · F 1818–1900 · G 2091–2134 · H 2134–2250
-Uso:  python3 build_edl.py            -> edl.json        (reconstrucción: crema + gótica roja, mono amarillo)
-      python3 build_edl.py --ailab    -> edl_ailab.json  (Versión AI Lab School: Montserrat, naranja, CTA)
-      python3 build_edl.py --formato 16:9           -> edl_169.json        (1920×1080; el plugin recompone solo)
-      python3 build_edl.py --ailab --formato 16:9   -> edl_ailab_169.json
-Render: python3 ../../kit/proedit.py edl.json salida.mp4      Still: ... edl.json --still 40 f.png
+"""Ejemplo ensayo_gotico: «Y que te vean». Ensayo de 25 s (750 cuadros a 30 fps) sobre el miedo a que te vean fallar, con la
+gramática medida en el reel DgXVKKvx6mW y tomas filmadas modernas (un bailarín solo bajo un reflector, un teatro vacío,
+máscaras, trenes de noche). Texto propio. Las tomas no vienen en el repo: python3 ../../kit/material.py .
+
+Uso:  python3 build_edl.py                          -> edl.json            9:16, el formato en que se midió el estilo
+      python3 build_edl.py --formato 16:9           -> edl_169.json        1920×1080, encuadre y bloques recompuestos
+      python3 build_edl.py --ailab [--formato 16:9] -> edl_ailab(_169).json  Montserrat, naranja y llamado final
+Render: python3 ../../kit/proedit.py edl.json salida.mp4      Un cuadro: ... edl.json --still 60 f.png
 """
 import json, sys
 
 AILAB = "--ailab" in sys.argv
-FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "9:16"      # nativo: 9:16
+FORMATO = sys.argv[sys.argv.index("--formato") + 1] if "--formato" in sys.argv else "9:16"
 assert FORMATO in ("9:16", "16:9"), "--formato 9:16 | 16:9"
 HORIZ = FORMATO == "16:9"
-CREMA = "#ffffff" if AILAB else "#c4bcb1"
-ROJO = "#ff7a1a" if AILAB else "#a30d08"
-SANS = "black" if AILAB else "sans"               # Montserrat Black | Bebas Neue
-SANS2 = "black" if AILAB else "anton"             # la pesada de los renglones 1 y 3 del gancho
-SUB = dict(font="semibold", color="#ffffff", size=.0245) if AILAB else dict(font="mono", color="#e6dba3", size=.0266)
-SELLO_COLOR = "#ff7a1a" if AILAB else "#f4f4f0"
+CREMA = "#ffffff" if AILAB else "#c6beb2"
+ROJO = "#ff7a1a" if AILAB else "#8f0f0a"
+PESADA, SANS, GOTICA = ("black", "black", "inglesa") if AILAB else ("anton", "sans", "inglesa")
+SUB = dict(font="semibold", color="#ffffff", size=.0235) if AILAB else dict(font="mono", color="#e6dba3", size=.0262)
+if HORIZ:
+    SUB["size"] *= .84                              # en horizontal la misma letra se ve más grande: baja a .035 del alto
+else:
+    SUB["y"] = .752                                 # en el reel va en .821; aquí sube para que no la tape la interfaz de Reels y TikTok
 
-# looks (paradas sobre la luminancia): sombras verde-azul frías, altas luces cálidas
-FRIO = {"stops": [[0, "#040706"], [.3, "#14261f"], [.62, "#4a6a5c"], [.86, "#c4b68a"], [1, "#f6e4b0"]], "mix": .8, "gamma": .9}
-NOCHE = {"stops": [[0, "#010405"], [.25, "#071a1f"], [.55, "#1d4a48"], [.8, "#c98f3a"], [1, "#ffe7a8"]], "mix": .8, "gamma": 1.25}
-VERDE = {"stops": [[0, "#020a03"], [.4, "#1c4a1c"], [.75, "#8fae3a"], [1, "#e8f0a0"]], "mix": .95, "gamma": 1.1}
-AZUL = {"stops": [[0, "#02070c"], [.4, "#0b3a50"], [.75, "#4fb0c8"], [1, "#f0f6ee"]], "mix": .95, "gamma": 1.0}
-MONO = {"stops": [[0, "#050505"], [.5, "#6e6e6e"], [1, "#eeeeee"]], "mix": 1, "gamma": 1.1}
-MONO_OSC = {"stops": [[0, "#000000"], [.6, "#3a3a3a"], [1, "#e8e8e8"]], "mix": 1, "gamma": 1.5}
-CALIDO = {"stops": [[0, "#0a0403"], [.45, "#6a3a1c"], [.8, "#d8a060"], [1, "#fff0d0"]], "mix": .9, "gamma": 1.0}
-OJO = [CALIDO, {"stops": [[0, "#0a0604"], [.5, "#8a6a20"], [1, "#f4e6c0"]], "mix": .9},
-       {"stops": [[0, "#04080c"], [.5, "#4a6a84"], [1, "#e6eef2"]], "mix": .9}, MONO,
-       {"stops": [[0, "#04080c"], [.5, "#2f6f7a"], [1, "#e0f0ee"]], "mix": .9},
-       {"stops": [[0, "#06060a"], [.5, "#6a7a8a"], [1, "#f2f2f2"]], "mix": .9}]
-CIELO = {"stops": [[0, "#080e0c"], [.3, "#274a48"], [.6, "#9aa890"], [.85, "#f4dca0"], [1, "#fff4d4"]], "mix": .9, "gamma": .8}
-TEAL1 = {"stops": [[0, "#021010"], [.35, "#0c3a38"], [.7, "#4f8a80"], [1, "#d8e6d0"]], "mix": 1, "gamma": 1.0}
-TEAL2 = {"stops": [[0, "#010a06"], [.4, "#0f3a24"], [.75, "#4a8a5a"], [1, "#cfe0b0"]], "mix": 1, "gamma": 1.1}
-TEAL3 = {"stops": [[0, "#020c10"], [.4, "#123c44"], [.7, "#6a9a94"], [1, "#e6e2c4"]], "mix": 1, "gamma": .9}
+# ───────────── etalonaje: una sola intención (sombra verde-azul, luz crema) con poca mezcla, para no matar el color filmado
+FRIA = {"stops": [[0, "#081a21"], [.2, "#143440"], [.5, "#477886"], [.78, "#b8cac3"], [1, "#fbf3dc"]], "mix": .68, "gamma": .88}
+NOCHE = {"stops": [[0, "#0a171c"], [.25, "#162b31"], [.55, "#54706c"], [.82, "#cfbf95"], [1, "#fff2cf"]], "mix": .45, "gamma": .95}
+VERDE = {"stops": [[0, "#030805"], [.3, "#18281a"], [.6, "#6d7a45"], [.85, "#d8cf95"], [1, "#f8f0c8"]], "mix": .62, "gamma": .95}
+ORO = {"stops": [[0, "#070302"], [.35, "#4a2409"], [.7, "#c98427"], [1, "#ffe6a8"]], "mix": .35, "gamma": 1.0}
+TEATRO = {"stops": [[0, "#101c1e"], [.3, "#183234"], [.65, "#7d9288"], [1, "#f6efd8"]], "mix": .30, "gamma": .85}
+BN = {"stops": [[0, "#040404"], [.28, "#1c1c1c"], [.55, "#8c8c8a"], [.8, "#dededa"], [1, "#f6f6f2"]], "mix": 1, "gamma": .9}
+CIUDAD = {"stops": [[0, "#020c0d"], [.3, "#0d3334"], [.62, "#4b8580"], [.88, "#cfd8b8"], [1, "#f6f0d2"]], "mix": .86, "gamma": .9}
+OJOS = [None, BN, {"stops": [[0, "#04080c"], [.5, "#3d6d80"], [1, "#eaf2f0"]], "mix": .75},
+        {"stops": [[0, "#0a0604"], [.5, "#7a5a20"], [1, "#f6e8c4"]], "mix": .6}]
 
-shots, gfx = [], []
-T = [0]
-SEG = []                                           # (inicio propio, inicio ref, fin ref) para pasar de cuadro ref a propio
-
-
-def tramo(a, b):
-    SEG.append((T[0], a, b))
-
-
-def m(ref):                                        # cuadro de la referencia -> cuadro de la reconstrucción
-    for t0, a, b in SEG:
-        if a <= ref <= b:
-            return t0 + ref - a
-    raise ValueError(ref)
+shots, gfx, T = [], [], [0]
 
 
 def add(dur, **s):
     s["dur"] = dur
     shots.append(s)
     T[0] += dur
-    return s
 
 
-def V(name, dur, look=FRIO, **k):
-    k.setdefault("cam", {"s": [1.0, 1.05]})
-    return add(dur, src="src/" + name, look=look, **k)
+def V(clip, dur, look=NOCHE, t=0.0, v=(.5, .5), h=(.5, .5), s=(1.0, 1.045), sh=None, alto=False, **k):
+    """Un plano. "v" y "h": punto de la toma (x, y en 0–1) que queda al centro en cada formato; "s" zoom de a → b
+    ("sh" si en horizontal va distinto); "t" segundo de entrada, o (vertical, horizontal) si cada formato usa otro
+    momento de la toma; "alto" si la toma ya viene en vertical."""
+    cx, cy = h if HORIZ else v
+    t = t[HORIZ] if isinstance(t, tuple) else t
+    z = (sh or s) if HORIZ else s
+    kx, ky = ((1, 3.1605) if alto else (1, 1)) if HORIZ else ((1, 1) if alto else (3.1605, 1))
+    cam = {"s": list(z), "x": [round((.5 - cx) * kx * q, 4) for q in z], "y": [round((.5 - cy) * ky * q, 4) for q in z]}
+    if len(set(z)) == 1:
+        cam = {"s": z[0], "x": cam["x"][0], "y": cam["y"][0]}
+    add(dur, src=f"src/{clip}.mp4", **{"in": t}, look=look or "none", cam=cam, **k)
 
 
-def sub(text, a, b):
-    """Frase del subtítulo entre los cuadros de referencia a y b (entra y sale por corte)."""
-    gfx.append(dict(type="eg_sub", text=text, start=m(a), dur=b - a, over_finish=True, **SUB))
+def fuga(*on, lado="der", tono="rojo", alcance=.55, fuerza=1.0, seed=1):
+    """Fuga de luz sobre el plano, a golpes: on = (a, b) en cuadros del plano."""
+    return [dict(type="eg_quemado", on=[list(q) for q in on], lado=lado, tono=tono, alcance=alcance, fuerza=fuerza, seed=seed, pre=True)]
 
 
-def S(t, f=None, **k):                             # segmento sans
-    d = dict(t=t, **k)
-    d.setdefault("font", SANS)
-    if f is not None:
-        d["f"] = f
-    return d
+def sub(texto, a, b):
+    gfx.append(dict(type="eg_sub", text=texto, start=a, dur=b - a, over_finish=True, **SUB))
 
 
-def G(t, f=None, **k):                             # segmento en gótica (rojo)
-    d = dict(t=t, font="got", **k)
-    if f is not None:
-        d["f"] = f
-    return d
+def S(t, f=None, **k):
+    d = dict(t=t, font=k.pop("font", SANS), **k)
+    return d if f is None else dict(d, f=f)
+
+
+def G(t, f=None, **k):
+    d = dict(t=t, font=GOTICA, **k)
+    return d if f is None else dict(d, f=f)
 
 
 def titular(a, b, rows, **k):
-    if AILAB:                                      # Montserrat no se estira: escala uniforme, y naranja/blanco puros
-        rows = [{kk: v for kk, v in r.items() if kk != "h"} for r in rows]
-        k["over_finish"] = True
-        k["rugoso"] = 0
-    gfx.append(dict(type="eg_titular", start=m(a), dur=b - a, rows=rows, color=CREMA, rojo=ROJO, **k))
+    if AILAB:                                       # Montserrat no se estira y va limpia: blanco y naranja puros
+        rows = [dict({q: w for q, w in r.items() if q != "h"}, segs=[dict(x, h=x["h"] * .62, cond=1.0) if x.get("h") else x for x in r["segs"]]) for r in rows]
+        k.update(over_finish=True, rugoso=0)
+    gfx.append(dict(type="eg_titular", start=a, dur=b - a, rows=rows, color=CREMA, rojo=ROJO, **k))
 
 
-# ───────────── Tramo A (ref 0–135): titular de apertura palabra por palabra + dos frases de subtítulo
-tramo(0, 135)
-V("nubes_atardecer.mp4", 62, FRIO, cam={"s": [1.25, 1.32], "rz": [90, 90]}, fx={"gain": 1.45})
-V("niebla_bosque.jpg", 43, FRIO, cam={"s": [1.0, 1.04]}, fx={"gain": 1.3})
-V("niebla_bosque.jpg", 8, VERDE, cam={"s": [1.04, 1.045]})                       # golpe verde-amarillo de 8 cuadros
-V("feria_fuentes.mp4", 22, AZUL, cam={"s": [1.1, 1.14]}, fx={"gain": 1.2})
-# renglones a x 0.139–0.862; los sans de alto fijo 0.092; entradas en los cuadros 0, 17, 23, 40 y 54 (medido)
-titular(0, 62, [
-    {"f": 0, "h": .092, "segs": [S("“NO LE TEMES AL", font=SANS2)]},
-    {"f": 17, "segs": [G("Cambio")]},
-    {"f": 23, "h": .092, "segs": [S("LE TEMES A", font=SANS2)]},
-    {"f": 40, "h": .092, "segs": [S("EMPEZAR DE")]},
-    {"f": 54, "segs": [G("cero", s=.78), S(".”", s=.30, va="base")], "sp": .03},
-], x0=.139, x1=.862, y=.13, gap=.0125)
+# ═════════════ A · 0–80  Gancho: un solo plano, cuatro renglones que llegan con la voz
+V("cono", 80, FRIA, .05, v=(.493, .5), h=(.30, .5), s=(1.0, 1.05), sh=(1.0, 1.05), fx={"gain": 1.12})
+titular(0, 80, [
+    {"f": 0, "h": .092, "segs": [S("“NO TE DA MIEDO", font=PESADA)], "gap": .016},
+    {"f": 21, "segs": [G("fallar"), S(".", h=.105, cond=.9)], "sp": .010, "gap": .013},
+    {"f": 42, "h": .092, "segs": [S("TE DA MIEDO QUE")], "gap": .014},
+    {"f": 60, "segs": [S("TE", h=.092, font=PESADA), G("vean", 63, color=ROJO if AILAB else "#b3180f"), S(".”", 63, h=.092, cond=.9)], "sp": .024},
+], x0=.139, x1=.862, y=.13, cx_h=.285, cy_h=.45, alto_h=.70)
+
+# ═════════════ B · 80–206  Solo no pasa nada… hasta que entra alguien
+V("perfil", 22, TEATRO, .15, v=(.70, .5), h=(.5, .5), s=(1.0, 1.02), fx={"gain": 1.45})
+V("oro", 27, ORO, .3, v=(.525, .5), s=(1.0, 1.03), post=fuga((22, 27), lado="der", tono="ambar", alcance=.62, seed=4))
+V("giro", 8, FRIA, .25, v=(.50, .5), s=(1.0, 1.02), fx={"gain": 1.05})
+V("vuelo", 7, NOCHE, (1.66, .32), v=(.545, .5), s=(1.0, 1.02), fx={"gain": 1.2})
+V("salto", 13, FRIA, .34, v=(.515, .5), h=(.5, .5), s=(1.0, 1.03), fx={"gain": 1.45})
+V("elevador", 20, NOCHE, 1.15, v=(.53, .5), h=(.5, .5), s=(1.0, 1.02), fx={"gain": 1.1})
+add(5, src="black")
+V("silueta", 24, FRIA, 3.0, v=(.5, .5), s=(1.02, 1.10), speed=-1.6, fx={"gain": 1.25})
+sub("Piénsalo.", 82, 102)
+sub("A solas cantas.", 102, 129)
+sub("A solas bailas.", 129, 157)
+sub("Hasta que", 158, 182)
+sub("entra alguien.", 182, 213)
+
+# ═════════════ C · 206–233  Se acaba el rollo y todos los ojos encima
+LIMPIO = {"vignette": .12, "grain": .05, "bloom": 0, "soft": .3, "ca": 0, "cap": 1.0, "saturation": .88}
+add(9, scene="eg_cola", finish=LIMPIO, cuadros=["noche", "noche", "brasa", "fuego", "ambar", "hielo", "hielo", "hielo", "rosa"])
+for j, (c, t, lk, z, vx, hx, fl) in enumerate([
+        ("ojo", .75, 3, 1.0, (.50, .50), (.5, .5), 0), ("pupila", .7, 2, 1.15, (.50, .47), (.5, .47), 0), ("ojo", 1.2, 1, 1.22, (.50, .47), (.5, .47), 1),
+        ("pupila", 1.1, 1, 1.5, (.50, .47), (.5, .47), 1), ("mirada", 1.4, 3, 1.35, (.485, .47), (.49, .47), 1), ("ojo", 1.6, 2, 1.45, (.50, .47), (.5, .47), 0)]):
+    V(c, 3, OJOS[lk], t, v=vx, h=hx, s=(z, z), alto=c == "pupila", flip=bool(fl), fx={"gain": .66}, finish={"vignette": .45, "grain": .06, "bloom": .1, "soft": .4, "ca": .001, "cap": .82, "contrast": 1.1, "saturation": .72})
+gfx.append(dict(type="eg_palabra", text="Te ven", font="inglesa", w=.64, x=.5, y=.80, rz=-6, arco=.10, rugoso=.18,
+                color="#ff7a1a" if AILAB else "#d9d4ca", start=215, dur=18))
+
+# ═════════════ D · 233–390  El razonamiento: tres bloques sobre un solo plano (el haz baja hasta encontrarlo)
+V("haz", 157, FRIA, .15, v=(.503, .5), h=(.60, .52), s=(1.0, 1.06), sh=(1.36, 1.42), speed=1.36, fx={"gain": [1.6, 1.35]})
 if not AILAB:
-    sub("Tranquilo.", 75, 92)
-    sub("Nadie empezó sabiendo.", 98, 135)
-else:
-    sub("Nadie empezó sabiendo.", 75, 135)
-
-# ───────────── Tramo B (ref 480–524): plano + fuga de 15 cuadros + ráfaga de ojos con palabra gótica blanca curva
-tramo(480, 524)
-V("feria_torre.mp4", 14, AZUL, fx={"gain": 2.2})
-add(15, scene="eg_fuga", clean=True, cuadros=["negro", "rojo", "naranja", "ambar", "negro", "negro", "hielo", "hielo",
-                                             "hielo", "hielo", "rosa", "rosa", "miel", "miel", "miel"])
-for j, d in enumerate([3, 2, 3, 2, 3, 2]):
-    V("ojo.jpg", d, OJO[j], cam={"s": [1.25 + .2 * (j % 3)] * 2, "x": [(-.03, .04, 0)[j % 3]] * 2}, flip=bool(j % 2))
-sub("Si da miedo, entonces", 480, 506)
-gfx.append(dict(type="eg_palabra", text="Mira", font="got", w=.56, x=.5, y=.80, rz=-9, arco=.10,
-                color="#ff7a1a" if AILAB else "#ecebe6", start=m(509), dur=15))
-
-# ───────────── Tramo C (ref 524–768): cuatro bloques de titular sobre un solo plano, ráfaga, rayas, VHS, estática
-tramo(524, 768)
-V("feria_globo.mp4", 215, NOCHE, cam={"s": [1.15, 1.3]}, fx={"gain": 1.5})
-if not AILAB:
-    titular(534, 608, [
-        {"f": 0, "segs": [S("“SI", s=.34, va="top"), G("Nadie")], "sp": .05},
-        {"f": 12, "segs": [S("NACE SABIENDO")]},
-        {"f": 38, "segs": [S("USAR", s=.42), G("esto", s=.95)], "sp": .06},
-        {"f": 54, "segs": [S("TAN BIEN,")]},
-    ], x0=.059, x1=.939, y=.125, gap=.012)
-    titular(608, 658, [
-        {"f": 0, "segs": [S("ENTONCES")]},
-        {"f": 8, "segs": [S("NO ES")], "h": .146},
-        {"f": 18, "segs": [G("talento"), S(".", s=.5)], "sp": .03},
-    ], x0=.059, x1=.939, y=.219, gap=.016)
-    titular(658, 696, [
-        {"f": 0, "segs": [S("Y SI NO ES")]},
-        {"f": 18, "segs": [S("TALENTO,")]},
-    ], x0=.059, x1=.939, y=.30, gap=.012)
-    titular(696, 739, [
-        {"f": 0, "segs": [S("ENTONCES")]},
-        {"f": 6, "segs": [S("SOLO SON")], "h": .146},
-        {"f": 18, "segs": [G("horas", s=1.0), S(".”", s=.36)], "sp": .03},
-    ], x0=.059, x1=.939, y=.219, gap=.016)
-else:   # AI Lab School: título solo en el gancho; aquí el mismo ritmo va en el subtítulo
-    for t, a, b in [("Si nadie nace sabiendo", 534, 572), ("usar esto tan bien,", 572, 608), ("entonces no es talento.", 608, 658),
-                    ("Y si no es talento,", 658, 696), ("entonces solo son horas.", 696, 739)]:
+    BL = dict(x0=.059, x1=.939, cx_h=.64, cy_h=.45, alto_h=.76)
+    titular(239, 313, [
+        {"f": 0, "segs": [S("“SI", h=.110, font=PESADA), G("nadie", 6)], "sp": .036, "gap": .016},
+        {"f": 14, "h": .113, "segs": [S("TE VE Y FALLAS,", font=PESADA)], "gap": .018},
+        {"f": 38, "h": .140, "segs": [S("NO PASA")], "gap": .024},
+        {"f": 50, "segs": [G("nada"), S(".", h=.113, cond=.9)], "sp": .012},
+    ], y=.125, **BL)
+    titular(313, 353, [
+        {"f": 0, "h": .113, "segs": [S("ENTONCES", font=PESADA)], "gap": .016},
+        {"f": 13, "h": .140, "segs": [S("NO ERA")], "gap": .022},
+        {"f": 23, "segs": [G("miedo"), S(".", h=.113, cond=.9)], "sp": .012},
+    ], y=.219, **BL)
+    titular(353, 390, [
+        {"f": 0, "h": .140, "segs": [S("ERA PURA")], "gap": .028},
+        {"f": 13, "segs": [G("vergüenza"), S(".”", h=.082, cond=.9)], "sp": .010},
+    ], y=.29, **BL)
+else:                                               # AI Lab School: título solo en el gancho; aquí el mismo ritmo va en el subtítulo
+    for t, a, b in [("Si nadie te ve y fallas,", 239, 277), ("no pasa nada.", 277, 313), ("Entonces no era miedo.", 313, 353), ("Era pura vergüenza.", 353, 390)]:
         sub(t, a, b)
-for n, lk in [("monje.jpg", MONO_OSC), ("abadia.jpg", CALIDO), ("ventana.jpg", MONO), ("cueva_domos.jpg", MONO_OSC),
-              ("cielo_tormenta.jpg", MONO)]:
-    V(n, 2, lk, cam={"s": [1.3, 1.3]})                                           # ráfaga: 5 planos de 2 cuadros
-add(7, scene="eg_fuga", clean=True, cuadros=["rayas", "rayas", "rayas", "ambar", "rayas", "rayas", "rayas"])
-add(9, scene="eg_vhs", clean=True, text="BUSCANDO SEÑAL")
-add(3, scene="eg_fuga", clean=True, cuadros=["negro"], post=[{"type": "eg_estatica", "mezcla": .8}])
 
-# ───────────── Tramo D (ref 868–913): cielo con derrame de píxeles que crece
-tramo(868, 913)
-V("canon_cielo_bruma.mp4", 45, CIELO, cam={"s": [1.05, 1.1]}, fx={"gain": 1.5},
-  post=[{"type": "eg_derrame", "start": 8, "crece": 34, "y0": .50, "pre": True}])
-sub("La herramienta no quita", 868, 895)
-sub("lo que ya sabes hacer.", 895, 913)
+# ═════════════ E · 390–415  Ráfaga de caras, se corta la cinta
+for c, t, lk, vx, z, g in [("elevador", 1.9, BN, (.64, .5), 1.1, .62), ("oro", 1.6, BN, (.53, .5), 1.0, 1.0), ("fija", .9, TEATRO, (.487, .46), 2.0, .85),
+                        ("cara", 2.6, BN, (.50, .5), 1.3, 1.0), ("susurro", .95, TEATRO, (.42, .45), 1.35, .95)]:
+    V(c, 2, lk, t, v=vx, h=(vx[0], .45), s=(z, z), fx={"gain": g})
+add(4, scene="eg_cola", finish=LIMPIO, cuadros=["azul", "oro", "cian", "aqua"])
+add(8, scene="eg_vhs", clean=True, text="SIN TESTIGOS", w=.88)
+V("nieve", 3, BN, .5, s=(1.0, 1.0), fx={"gain": .42}, finish={"vignette": .3, "grain": .05, "saturation": 0})
 
-# ───────────── Tramo E (ref 1420–1432): quemado de película y nota manuscrita de 3 cuadros
-tramo(1420, 1432)
-V("mar.jpg", 5, CALIDO, cam={"s": [1.2, 1.22]}, fx={"gain": 2.2})
-add(4, scene="eg_fuga", clean=True, cuadros=["rojo", "blanco", "ambar", "rojo"])
-add(3, scene="eg_nota")
-sub("solo cambia la forma.", 1420, 1429)
+# ═════════════ F · 415–616  Lo que dice la vergüenza contra lo que pasa
+V("susurro", 32, TEATRO, .35, v=(.535, .5), s=(1.0, 1.03), fx={"gain": 1.1})
+V("circulo", 26, FRIA, .5, v=(.53, .52), s=(1.0, 1.03), fx={"gain": 1.05})
+V("nuca", 32, FRIA, .3, v=(.485, .5), s=(1.0, 1.05), fx={"gain": 1.2}, post=fuga((10, 13), (26, 32), lado="arriba", tono="azul", alcance=.60, fuerza=.86, seed=2))
+V("fija", 17, TEATRO, .35, v=(.49, .47), h=(.49, .46), s=(1.18, 1.22), fx={"gain": 1.5})
+V("mascara", 17, TEATRO, .35, v=(.33, .5), h=(.42, .48), s=(1.0, 1.03), sh=(1.15, 1.18), fx={"gain": 1.35})
+V("cara", 24, NOCHE, .75, v=(.50, .5), s=(1.0, 1.02), fx={"gain": 1.05})
+V("camion", 14, NOCHE, .2, v=(.735, .5), h=(.56, .5), s=(1.0, 1.02), sh=(1.12, 1.14), fx={"gain": .82})
+V("tren", 14, VERDE, .3, v=(.70, .5), s=(1.0, 1.02), fx={"gain": .95}, post=fuga((0, 4), lado="izq", tono="rojo", alcance=.75, seed=6))
+V("asa", 13, VERDE, .4, v=(.50, .5), s=(1.0, 1.02), fx={"gain": .82})
+V("agua", 14, FRIA, .3, v=(.47, .5), h=(.5, .5), s=(1.0, 1.03), fx={"gain": 1.0})
+sub("La vergüenza te dice", 416, 448)
+sub("que traes encima", 448, 472)
+sub("un reflector.", 473, 503)
+sub("Que todos te miran.", 505, 537)
+sub("Pero voltea.", 540, 561)
+sub("Cada quien va cuidando", 562, 597)
+sub("el suyo.", 597, 617)
 
-# ───────────── Tramo F (ref 1818–1900): foto con esquinas redondeadas sobre negro
-tramo(1818, 1900)
-add(82, scene="eg_foto", caja=[.093, .283, .906, .705], img="src/oceano.mp4", look_img=TEAL1, cam_img={"s": [1.0, 1.06]}, finish={"vignette": 0, "grain": .02, "bloom": .1, "cap": 1})
-sub("vas a verlo distinto", 1818, 1846)
-sub("cuando lo intentes.", 1860, 1890)
+# ═════════════ G · 618–657  Foto redondeada sobre negro
+add(39, scene="eg_foto", caja=[.093, .283, .906, .705], radio=.055, img="src/niebla.mp4", **{"in": .2}, look_img=FRIA, cam_img={"s": [1.9, 2.05], "y": [.02, .02]}, alto_h=.62, cy_h=.42,
+    finish={"vignette": 0, "grain": .035, "bloom": .1, "cap": 1})
+sub("Nadie se va a acordar.", 620, 656)
 
-# ───────────── Tramo G (ref 2091–2134): blanco y negro + palabra serif sola
-tramo(2091, 2134)
-V("cielo_tormenta.jpg", 15, MONO_OSC, cam={"s": [1.3, 1.36]})
-V("roca_domo.jpg", 14, MONO_OSC, cam={"s": [1.05, 1.07]}, fx={"gain": .55})
-V("exterior_bosque.mp4", 14, MONO, cam={"s": [1.6, 1.7], "x": [-.05, .05]}, fx={"mblur": .03})
-gfx.append(dict(type="eg_palabra", text="MIEDO.", font="bold" if AILAB else "serif", w=.47, x=.5, y=.374,
-                color="#ffffff", start=m(2106), dur=14, over_finish=True))
+# ═════════════ H · 657–684  Blanco y negro: una palabra sola
+ALTO = {"vignette": .4, "grain": .085, "bloom": .2, "soft": .6, "ca": 0, "cap": 1.0, "contrast": 1.3, "pivot": 80, "saturation": 0}
+V("espejo", 8, BN, .2, v=(.5, .42), h=(.5, .40), s=(1.12, 1.15), alto=True, finish=ALTO)
+V("butacas", 13, BN, .3, v=(.20, .72), h=(.219, .785), s=(1.55, 1.58), sh=(2.30, 2.33), fx={"gain": 1.7}, finish=ALTO)
+V("metro", 6, BN, .4, v=(.45, .5), s=(1.0, 1.02), finish=ALTO)
+gfx.append(dict(type="eg_palabra", text="NADIE.", font="bold" if AILAB else "serif", w=.47, x=.5, y=.374, color="#ffffff", start=665, dur=13, over_finish=True))
 
-# ───────────── Tramo H (ref 2134–2250): sello fijo cuyo texto gira sobre 15 planos de 7–8 cuadros; barridos rojos
-tramo(2134, 2250)
-ROJOS = {2: dict(forma="franja", pos=[.5, .5], ancho=.07, umbral=0), 5: dict(forma="zigzag", pos=[.45, .55], ancho=.20),
-         8: dict(forma="disco", pos=[.5, .5], ancho=.26, cy=.10, umbral=0), 11: dict(forma="banda", pos=[.3, .7], ang=40, ancho=.34),
-         13: dict(forma="banda", pos=[.6, .4], ang=-40, ancho=.30)}
-SEL = [("ruinas_torre.jpg", TEAL1, 1.5), ("feria_ciudad.mp4", TEAL2, 1.2), ("canon_risco.jpg", TEAL3, 1.7),
-       ("feria_radial.mp4", TEAL2, 1.1), ("nubes_ladera.jpg", TEAL1, 1.4), ("rio_vuelo_canon.mp4", TEAL3, 1.1),
-       ("cueva_domos.jpg", TEAL2, 1.6), ("feria_rueda.mp4", TEAL1, 1.15), ("montana_rio.jpg", TEAL1, 1.5),
-       ("abadia.jpg", TEAL2, 1.3), ("nubes_lago.jpg", TEAL3, 1.6), ("roca_domo.jpg", TEAL1, 1.25),
-       ("feria_torre.mp4", TEAL2, 1.1), ("niebla_valle.jpg", TEAL1, 1.5), ("ruinas_torre.jpg", TEAL3, 2.2)]
-CORTES = [2134, 2139, 2147, 2154, 2162, 2169, 2176, 2184, 2191, 2199, 2206, 2213, 2221, 2228, 2236, 2243, 2250]
-for j in range(len(CORTES) - 1):
-    n, lk, sc = SEL[j % len(SEL)]
-    extra = {}
-    if j in ROJOS:
-        extra["post"] = [dict(type="eg_rojo", pre=True, color="#ff7a1a" if AILAB else "#f00800", **ROJOS[j])]
-    V(n, CORTES[j + 1] - CORTES[j], lk, cam={"s": [sc, sc * 1.015], "x": [(-.04, .03, 0)[j % 3]] * 2}, **extra)
-gfx.append(dict(type="eg_sello", start=m(2134), dur=116, x=.5, y=.4266, r=.355, vel=-.25,
-                text="AI LAB SCHOOL · APRENDE IA · " if AILAB else "HECHO A MANO · APRENDIDO CON IA · ",
-                centro="IA", marca="subrayado", color=SELLO_COLOR, over_finish=True))
-if not AILAB:
-    sub("El mundo ya cambió", 2151, 2169)
-    sub("muchas veces antes", 2169, 2198)
-    sub("y cada vez", 2198, 2233)
-    sub("alguien aprendió.", 2233, 2250)
-else:   # CTA: comentar y seguir
-    sub("El mundo ya cambió antes.", 2151, 2190)
-    gfx.append(dict(type="eg_sub", text="Comenta «IA» y síguenos", start=m(2190), dur=60, over_finish=True,
-                    font="bold", color="#ffffff", size=.030, y=.88 if HORIZ else .80))
+# ═════════════ I · 684–750  El sello: el ojo tachado se abre; al final, la silueta se enciende
+SANGRE = "#f07018" if AILAB else "#c4150e"
+for j, (c, t, d, vx, hx, z, rojo, alto) in enumerate([
+        ("luces", .3, 7, (.40, .5), (.385, .5), 1.35 if HORIZ else 1.0, 0, False), ("corredor", .3, 6, (.5, .5), (.5, .5), 1.05, 0, False), ("contraluz", .4, 6, (.52, .5), (.5, .5), 1.0, .36, False),
+        ("cristal", .2, 7, (.42, .5), (.45, .5), 1.0, 0, False), ("torres", .3, 6, (.70, .5), (.60, .5), 1.0, .22, False), ("anden", .3, 7, (.32, .5), (.42, .5), 1.05, 0, False)]):
+    x = {"post": [dict(type="eg_rojo", forma="cielo", umbral=rojo, suave=.10, color=SANGRE, pre=True)]} if rojo else {}
+    V(c, d, CIUDAD, t, v=vx, h=hx, s=(z, z * 1.01), alto=alto, fx={"gain": {"torres": 1.35, "luces": .55, "anden": .62}.get(c, 1.05)}, **x)
+gfx.append(dict(type="eg_sello", start=684, dur=39, x=.5, y=.4266, r=.355, vel=-.5, text="HAZLO MAL · HAZLO HOY · ", marca="ojo", abre=22,
+                color="#ff7a1a" if AILAB else "#f1efe8", over_finish=True))
+sub("Hazlo mal.", 686, 704)
+sub("Hazlo hoy.", 705, 723)
+V("arco", 27, FRIA, .35, v=(.509, .5), h=(.519, .465), s=(1.0, 1.03), sh=(1.08, 1.11), fx={"gain": 1.15},
+  post=[dict(type="eg_luz", desde=9, sube=3, semilla=[.5, .96], umbral=.075, pre=True)])
+if AILAB:
+    gfx.append(dict(type="eg_sub", text="Comenta «HOY» y síguenos", start=723, dur=27, over_finish=True, font="bold", color="#ffffff", size=.030, y=.88 if HORIZ else .80))
+else:
+    sub("Y que te vean.", 724, 733)
+    gfx.append(dict(type="eg_sub", text="Y que te vean.", start=733, dur=17, over_finish=True, **dict(SUB, color="#0d2a36", sombra=1.7, difumina=.42, sombra_color="#e4f3ff")))   # ya sobre la luz: tinta con halo claro
 
+assert T[0] == 750, T[0]
 edl = {"w": 1920 if HORIZ else 1080, "h": 1080 if HORIZ else 1920, "fps": 30,
-       "finish": {"vignette": .35, "grain": .06, "bloom": .25, "soft": .5, "ca": .0012, "cap": 1.0, "contrast": 1.22,
-                  "pivot": 70, "saturation": .85 if AILAB else .6},
+       "finish": {"vignette": .38, "grain": .055, "bloom": .28, "soft": .5, "ca": .0012, "cap": 1.0, "contrast": 1.10, "pivot": 40,
+                  "saturation": .92 if AILAB else .80},
        "shots": shots, "gfx": gfx}
 out = ("edl_ailab" if AILAB else "edl") + ("_169" if HORIZ else "") + ".json"
-json.dump(edl, open(out, "w"), ensure_ascii=False, indent=1)
+json.dump(edl, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(out, T[0], "cuadros", round(T[0] / 30, 2), "s")
