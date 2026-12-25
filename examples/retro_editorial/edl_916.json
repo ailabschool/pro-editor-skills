@@ -13,1261 +13,1384 @@
  "shots": [
   {
    "scene": "re_card",
-   "dur": 1,
-   "bg": "#e19839",
-   "tex": "paper",
-   "items": [
-    {
-     "type": "disc",
-     "at": 0,
-     "x": 0.5,
-     "y": 0.5,
-     "r": 0.39,
-     "color": "#0f37c2"
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "0-0",
-   "push": 0
-  },
-  {
-   "scene": "re_card",
-   "dur": 30,
-   "bg": "#0a2ab0",
+   "dur": 48,
+   "bg": "#0a35c4",
    "tex": "paint",
+   "ajusta": false,
    "items": [
     {
-     "type": "parens",
+     "type": "cutout",
      "at": 0,
-     "x0": 0.115,
-     "x1": 0.885,
-     "y": 0.41,
-     "h": 0.065
+     "src": "src/racimo.jpg",
+     "mate": "src/racimo_mate.png",
+     "x": 0.54,
+     "y": 0.65,
+     "size": 0.33,
+     "every": 5,
+     "wob": 5,
+     "crece": 0.05,
+     "star": {
+      "r": 0.27,
+      "color": "#f2cc52",
+      "gira": 0.05
+     }
     },
     {
      "type": "block",
-     "x": 0.5,
-     "y": 0.27,
-     "align": "c",
-     "size": 0.066,
-     "gap": 0.36,
+     "x": 0.09,
+     "y": 0.15,
+     "align": "l",
+     "size": 0.056,
+     "gap": 0.4,
      "color": "#ffffff",
      "lines": [
-      [
-       [
-        "NO",
-        0
+      {
+       "words": [
+        [
+         "TU",
+         0
+        ],
+        [
+         "CAFÉ",
+         0
+        ]
        ]
-      ],
-      [
-       [
-        "CREO",
-        4
+      },
+      {
+       "words": [
+        [
+         "FUE",
+         8
+        ],
+        [
+         "UNA",
+         12
+        ]
        ]
-      ],
-      [
-       [
-        "EN LA",
-        12
-       ],
-       [
-        "IDEA",
-        16
+      }
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.09,
+     "y": 0.325,
+     "align": "l",
+     "size": 0.11,
+     "gap": 0.3,
+     "color": "#f2cc52",
+     "lines": [
+      {
+       "words": [
+        [
+         "FRUTA",
+         18
+        ]
        ]
-      ],
-      [
-       [
-        "DE",
-        23
-       ]
-      ]
+      }
      ]
     },
     {
      "type": "sparkle",
-     "at": 7,
-     "x": 0.2,
-     "y": 0.39,
+     "at": 18,
+     "x": 0.9,
+     "y": 0.28,
      "size": 0.035,
-     "dur": 9
+     "dur": 10
+    },
+    {
+     "type": "sparkle",
+     "at": 26,
+     "x": 0.1,
+     "y": 0.42,
+     "size": 0.03,
+     "dur": 10
     }
    ],
    "clean": true,
    "look": "none",
-   "face": "Fredoka",
-   "_ref": "1-30",
-   "push": 0.03
+   "face": "Sora",
+   "push": 0.0438,
+   "guides": {
+    "h": [
+     0.272
+    ],
+    "v": []
+   },
+   "guide_color": "#8fa0ff"
   },
   {
    "scene": "re_card",
-   "dur": 64,
+   "dur": 42,
    "bg": "#000000",
    "tex": "vhs",
+   "ajusta": false,
    "items": [
     {
      "type": "block",
-     "x": 0.048,
-     "y": 0.151,
+     "x": 0.08,
+     "y": 0.17,
      "align": "l",
-     "size": 0.061,
-     "gap": 0.27,
+     "size": 0.078,
+     "gap": 0.3,
+     "color": "#ffffff",
      "lines": [
-      [
-       [
-        "APRENDER",
-        2
+      {
+       "words": [
+        [
+         "NO",
+         0
+        ],
+        [
+         "ES",
+         4
+        ]
        ]
-      ],
-      [
-       [
-        "IA",
-        11
+      },
+      {
+       "words": [
+        [
+         "UN",
+         9
+        ]
        ]
-      ]
+      }
      ]
     },
     {
      "type": "block",
-     "x": 0.917,
+     "x": 0.93,
      "y": 0.5,
      "align": "r",
+     "size": 0.118,
+     "gap": 0.3,
+     "color": "#f2cc52",
+     "lines": [
+      {
+       "words": [
+        [
+         "GRANO",
+         13
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "tacha",
+     "at": 23,
+     "dur": 5,
+     "x0": 0.08,
+     "y0": 0.575,
+     "x1": 0.95,
+     "y1": 0.545,
+     "w": 0.011,
+     "color": "#cf1f20"
+    },
+    {
+     "type": "sparkle",
+     "at": 13,
+     "x": 0.1,
+     "y": 0.47,
+     "size": 0.03,
+     "dur": 10
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Sora",
+   "push": 0.045,
+   "guides": {
+    "h": [
+     0.419,
+     0.835
+    ],
+    "v": [
+     0.004,
+     0.995
+    ]
+   }
+  },
+  {
+   "scene": "re_card",
+   "dur": 52,
+   "bg": "#ffffff",
+   "tex": "none",
+   "ajusta": false,
+   "items": [
+    {
+     "type": "block",
+     "x": 0.09,
+     "y": 0.27,
+     "align": "l",
+     "size": 0.05,
+     "gap": 0.3,
+     "color": "#111111",
+     "lines": [
+      {
+       "words": [
+        [
+         "POR",
+         0
+        ],
+        [
+         "FUERA",
+         3
+        ]
+       ]
+      }
+     ],
+     "grain": 0
+    },
+    {
+     "type": "link",
+     "at": 8,
+     "dur": 8,
+     "x0": 0.09,
+     "y0": 0.355,
+     "x1": 0.9,
+     "color": "#cf1f20",
+     "w": 0.003
+    },
+    {
+     "type": "block",
+     "x": 0.9,
+     "y": 0.385,
+     "align": "r",
+     "size": 0.05,
+     "gap": 0.3,
+     "color": "#cf1f20",
+     "lines": [
+      {
+       "words": [
+        [
+         "CEREZA",
+         14
+        ]
+       ]
+      }
+     ],
+     "italic": true,
+     "grain": 0
+    },
+    {
+     "type": "block",
+     "x": 0.09,
+     "y": 0.52,
+     "align": "l",
+     "size": 0.05,
+     "gap": 0.3,
+     "color": "#111111",
+     "lines": [
+      {
+       "words": [
+        [
+         "POR",
+         24
+        ],
+        [
+         "DENTRO",
+         27
+        ]
+       ]
+      }
+     ],
+     "grain": 0
+    },
+    {
+     "type": "link",
+     "at": 32,
+     "dur": 8,
+     "x0": 0.09,
+     "y0": 0.605,
+     "x1": 0.9,
+     "color": "#cf1f20",
+     "w": 0.003
+    },
+    {
+     "type": "block",
+     "x": 0.9,
+     "y": 0.635,
+     "align": "r",
+     "size": 0.05,
+     "gap": 0.3,
+     "color": "#cf1f20",
+     "lines": [
+      {
+       "words": [
+        [
+         "SEMILLA",
+         38
+        ]
+       ]
+      }
+     ],
+     "italic": true,
+     "grain": 0
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Sora",
+   "push": 0.0404,
+   "grain": false,
+   "tinta": 0.9
+  },
+  {
+   "scene": "re_card",
+   "dur": 50,
+   "bg": "#c9191a",
+   "tex": "paper",
+   "ajusta": false,
+   "items": [
+    {
+     "type": "pop_image",
+     "at": 1,
+     "srcs": [
+      "src/cereza.jpg",
+      "src/rama.jpg",
+      "src/cerezas_manta.jpg",
+      "src/cereza.jpg"
+     ],
+     "every": 9,
+     "swap_from": 11,
+     "x": 0.5,
+     "y": 0.548,
+     "w": 0.84,
+     "h": 0.285,
+     "rz": -4,
+     "rise": 9,
+     "rise_from": 0.6,
+     "impresa": 0.8,
+     "shadow": {
+      "color": "#f2cc52",
+      "dx": 0.016,
+      "dy": -0.012,
+      "rz": 4
+     }
+    },
+    {
+     "type": "block",
+     "x": 0.08,
+     "y": 0.15,
+     "align": "l",
+     "size": 0.066,
+     "gap": 0.32,
+     "color": "#fbf3e2",
+     "lines": [
+      {
+       "words": [
+        [
+         "SE",
+         0
+        ]
+       ]
+      },
+      {
+       "words": [
+        [
+         "CORTA",
+         3
+        ]
+       ]
+      },
+      {
+       "words": [
+        [
+         "CUANDO",
+         9
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.92,
+     "y": 0.712,
+     "align": "r",
+     "size": 0.088,
+     "gap": 0.3,
+     "color": "#f2cc52",
+     "lines": [
+      {
+       "words": [
+        [
+         "MADURA",
+         17
+        ]
+       ]
+      }
+     ],
+     "italic": true
+    },
+    {
+     "type": "sparkle",
+     "at": 17,
+     "x": 0.1,
+     "y": 0.68,
+     "size": 0.03,
+     "dur": 10
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Sora",
+   "push": 0.042,
+   "guides": {
+    "h": [
+     0.135,
+     0.8
+    ],
+    "v": []
+   },
+   "guide_color": "#f0a030"
+  },
+  {
+   "scene": "re_card",
+   "dur": 48,
+   "bg": "#000000",
+   "tex": "vhs",
+   "ajusta": false,
+   "items": [
+    {
+     "type": "panel",
+     "at": 2,
+     "x0": 0,
+     "x1": 1,
+     "y0": 0.42,
+     "y1": 1,
+     "color": "#d98a1e",
+     "modo": "rayos",
+     "cy": 0.64,
+     "cx": 0.5
+    },
+    {
+     "type": "toma",
+     "at": 0,
+     "src": "src/patio.jpg",
+     "x0": 0,
+     "x1": 1,
+     "y0": 0,
+     "y1": 0.47,
+     "diag": 0,
+     "diag_y": -0.03,
+     "lado": "a",
+     "zoom": [
+      1.0,
+      1.16
+     ],
+     "pan": [
+      0.25,
+      0.1
+     ],
+     "foco": [
+      0.3,
+      0.4
+     ],
+     "filo": "#f2cc52",
+     "impresa": 0.5
+    },
+    {
+     "type": "block",
+     "x": 0.5,
+     "y": 0.52,
+     "align": "c",
+     "size": 0.064,
+     "gap": 0.36,
+     "color": "#1b0f05",
+     "lines": [
+      {
+       "words": [
+        [
+         "SE",
+         4
+        ],
+        [
+         "SECA",
+         7
+        ]
+       ]
+      },
+      {
+       "words": [
+        [
+         "AL",
+         13
+        ]
+       ]
+      }
+     ],
+     "grain": 0.1
+    },
+    {
+     "type": "block",
+     "x": 0.5,
+     "y": 0.69,
+     "align": "c",
+     "size": 0.13,
+     "gap": 0.3,
+     "color": "#ffffff",
+     "lines": [
+      {
+       "words": [
+        [
+         "SOL",
+         17
+        ]
+       ]
+      }
+     ],
+     "grain": 0.15
+    },
+    {
+     "type": "sparkle",
+     "at": 17,
+     "x": 0.86,
+     "y": 0.67,
+     "size": 0.03,
+     "dur": 10
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Sora",
+   "push": 0.0438
+  },
+  {
+   "scene": "re_card",
+   "dur": 66,
+   "bg": "#000000",
+   "tex": "vhs",
+   "ajusta": false,
+   "items": [
+    {
+     "type": "circle",
+     "at": 0,
+     "x": 0.5,
+     "y": 0.47,
+     "r": 0.205,
+     "srcs": [
+      "src/grano_1.jpg",
+      "src/grano_2.jpg",
+      "src/grano_3.jpg",
+      "src/grano_4.jpg"
+     ],
+     "every": 14,
+     "swap_from": 10,
+     "spin": false,
+     "gira": 0.55,
+     "ring": "#f2cc52"
+    },
+    {
+     "type": "block",
+     "x": 0.08,
+     "y": 0.135,
+     "align": "l",
+     "size": 0.056,
+     "gap": 0.34,
+     "color": "#ffffff",
+     "lines": [
+      {
+       "words": [
+        [
+         "EL",
+         0
+        ],
+        [
+         "FUEGO",
+         3
+        ]
+       ]
+      },
+      {
+       "words": [
+        [
+         "LO",
+         8
+        ],
+        [
+         "CAMBIA",
+         11
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.92,
+     "y": 0.69,
+     "align": "r",
+     "size": 0.085,
+     "gap": 0.3,
+     "color": "#d9cf8a",
+     "lines": [
+      {
+       "words": [
+        [
+         "CRUDO",
+         14
+        ]
+       ]
+      }
+     ],
+     "italic": true,
+     "hasta": 24
+    },
+    {
+     "type": "block",
+     "x": 0.92,
+     "y": 0.69,
+     "align": "r",
+     "size": 0.085,
+     "gap": 0.3,
+     "color": "#d99a4e",
+     "lines": [
+      {
+       "words": [
+        [
+         "CLARO",
+         24
+        ]
+       ]
+      }
+     ],
+     "italic": true,
+     "hasta": 38
+    },
+    {
+     "type": "block",
+     "x": 0.92,
+     "y": 0.69,
+     "align": "r",
+     "size": 0.085,
+     "gap": 0.3,
+     "color": "#b8622a",
+     "lines": [
+      {
+       "words": [
+        [
+         "MEDIO",
+         38
+        ]
+       ]
+      }
+     ],
+     "italic": true,
+     "hasta": 52
+    },
+    {
+     "type": "block",
+     "x": 0.92,
+     "y": 0.69,
+     "align": "r",
+     "size": 0.085,
+     "gap": 0.3,
+     "color": "#cf1f20",
+     "lines": [
+      {
+       "words": [
+        [
+         "OSCURO",
+         52
+        ]
+       ]
+      }
+     ],
+     "italic": true,
+     "hasta": 99
+    },
+    {
+     "type": "sparkle",
+     "at": 24,
+     "x": 0.9,
+     "y": 0.64,
+     "size": 0.025,
+     "dur": 10
+    },
+    {
+     "type": "sparkle",
+     "at": 38,
+     "x": 0.1,
+     "y": 0.75,
+     "size": 0.025,
+     "dur": 10
+    },
+    {
+     "type": "sparkle",
+     "at": 52,
+     "x": 0.92,
+     "y": 0.64,
+     "size": 0.03,
+     "dur": 10
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Sora",
+   "push": 0.0318,
+   "guides": {
+    "h": [
+     0.419,
+     0.835
+    ],
+    "v": [
+     0.004,
+     0.995
+    ]
+   }
+  },
+  {
+   "scene": "re_card",
+   "dur": 46,
+   "bg": "#eadfb4",
+   "tex": "paper",
+   "ajusta": false,
+   "items": [
+    {
+     "type": "cutout",
+     "at": 0,
+     "src": "src/taza_arriba.jpg",
+     "mate": "src/taza_arriba_mate.png",
+     "x": 0.52,
+     "y": 0.515,
+     "size": 0.36,
+     "every": 4,
+     "wob": 14,
+     "edge": 0.0,
+     "sombra": 0.45,
+     "sube": 7,
+     "crece": 0.08
+    },
+    {
+     "type": "block",
+     "x": 0.08,
+     "y": 0.15,
+     "align": "l",
+     "size": 0.062,
+     "gap": 0.36,
+     "color": "#141414",
+     "lines": [
+      {
+       "words": [
+        [
+         "AGUA",
+         0
+        ]
+       ]
+      },
+      {
+       "words": [
+        [
+         "CALIENTE",
+         5
+        ]
+       ]
+      }
+     ],
+     "grain": 0
+    },
+    {
+     "type": "link",
+     "at": 11,
+     "dur": 5,
+     "x0": 0.08,
+     "y0": 0.315,
+     "x1": 0.92,
+     "color": "#cf1f20",
+     "w": 0.003
+    },
+    {
+     "type": "block",
+     "x": 0.5,
+     "y": 0.71,
+     "align": "c",
+     "size": 0.066,
+     "gap": 0.3,
+     "color": "#cf1f20",
+     "lines": [
+      {
+       "words": [
+        [
+         "Y",
+         15
+        ],
+        [
+         "LISTO",
+         19
+        ]
+       ],
+       "oval": {
+        "dur": 7,
+        "at": 21,
+        "w": 0.003
+       }
+      }
+     ],
+     "grain": 0.1
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Sora",
+   "push": 0.045,
+   "guides": {
+    "h": [
+     0.012,
+     0.988
+    ],
+    "v": [
+     0.008,
+     0.992
+    ]
+   },
+   "guide_color": "#cf1f20",
+   "tin": {
+    "type": "re_iris",
+    "frames": 6,
+    "color": "#c9191a",
+    "x": 0.52,
+    "y": 0.515,
+    "r": 0.26
+   }
+  },
+  {
+   "scene": "re_card",
+   "dur": 56,
+   "bg": "#000000",
+   "tex": "vhs",
+   "ajusta": false,
+   "items": [
+    {
+     "type": "panel",
+     "at": 0,
+     "x0": 0,
+     "x1": 1,
+     "y0": 0.39,
+     "y1": 1,
+     "diag": 0,
+     "diag_y": 0.06,
+     "lado": "r",
+     "color": "#12633f",
+     "modo": "liso",
+     "filo": "#f2cc52"
+    },
+    {
+     "type": "block",
+     "x": 0.5,
+     "y": 0.465,
+     "align": "c",
+     "size": 0.1,
+     "gap": 0.3,
+     "color": "#2aa06a",
+     "lines": [
+      {
+       "words": [
+        [
+         "BARRO",
+         0
+        ]
+       ]
+      }
+     ],
+     "grain": 0.1,
+     "hasta": 19
+    },
+    {
+     "type": "block",
+     "x": 0.5,
+     "y": 0.465,
+     "align": "c",
+     "size": 0.1,
+     "gap": 0.3,
+     "color": "#2aa06a",
+     "lines": [
+      {
+       "words": [
+        [
+         "AZUL",
+         19
+        ]
+       ]
+      }
+     ],
+     "grain": 0.1,
+     "hasta": 31
+    },
+    {
+     "type": "block",
+     "x": 0.5,
+     "y": 0.465,
+     "align": "c",
+     "size": 0.1,
+     "gap": 0.3,
+     "color": "#2aa06a",
+     "lines": [
+      {
+       "words": [
+        [
+         "VERDE",
+         31
+        ]
+       ]
+      }
+     ],
+     "grain": 0.1,
+     "hasta": 43
+    },
+    {
+     "type": "block",
+     "x": 0.5,
+     "y": 0.465,
+     "align": "c",
+     "size": 0.1,
+     "gap": 0.3,
+     "color": "#2aa06a",
+     "lines": [
+      {
+       "words": [
+        [
+         "BLANCA",
+         43
+        ]
+       ]
+      }
+     ],
+     "grain": 0.1,
+     "hasta": 99
+    },
+    {
+     "type": "cutout",
+     "at": 0,
+     "srcs": [
+      [
+       "src/jarro.jpg",
+       "src/jarro_mate.png"
+      ],
+      [
+       "src/taza_barro.jpg",
+       "src/taza_barro_mate.png"
+      ],
+      [
+       "src/taza_verde.jpg",
+       "src/taza_verde_mate.png"
+      ],
+      [
+       "src/taza_blanca.jpg",
+       "src/taza_blanca_mate.png"
+      ]
+     ],
+     "cambia": 12,
+     "cambia_desde": 7,
+     "ciclo": false,
+     "x": 0.5,
+     "y": 0.69,
+     "size": 0.33,
+     "every": 4,
+     "wob": 4,
+     "sube": 8,
+     "giro": -7,
+     "crece": 0.05
+    },
+    {
+     "type": "block",
+     "x": 0.08,
+     "y": 0.14,
+     "align": "l",
+     "size": 0.058,
+     "gap": 0.36,
+     "color": "#ffffff",
+     "lines": [
+      {
+       "words": [
+        [
+         "¿EN",
+         3
+        ],
+        [
+         "CUÁL",
+         7
+        ]
+       ]
+      },
+      {
+       "words": [
+        [
+         "SABE",
+         12
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.08,
+     "y": 0.298,
+     "align": "l",
+     "size": 0.076,
+     "gap": 0.3,
+     "color": "#f2cc52",
+     "lines": [
+      {
+       "words": [
+        [
+         "MEJOR?",
+         17
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Sora",
+   "push": 0.0375
+  },
+  {
+   "scene": "re_card",
+   "dur": 46,
+   "bg": "#000000",
+   "tex": "vhs",
+   "ajusta": false,
+   "items": [
+    {
+     "type": "dots_image",
+     "at": 0,
+     "x0": 0.07,
+     "x1": 0.93,
+     "y0": 0.14,
+     "y1": 0.47,
+     "every": 7,
+     "swap_from": 4,
+     "stop": true,
+     "color": "#1f3fd6",
+     "dot": "#9db2ff",
+     "b": 0.011,
+     "srcs": [
+      "src/seco.jpg",
+      "src/tostador.jpg",
+      "src/barista.jpg",
+      "src/espuma.jpg",
+      "src/taza_manos.jpg",
+      "src/manos.jpg"
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.08,
+     "y": 0.515,
+     "align": "l",
+     "size": 0.056,
+     "gap": 0.3,
+     "color": "#ffffff",
+     "lines": [
+      {
+       "words": [
+        [
+         "¿CUÁNTAS",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.08,
+     "y": 0.6,
+     "align": "l",
+     "size": 0.108,
+     "gap": 0.3,
+     "color": "#f2cc52",
+     "lines": [
+      {
+       "words": [
+        [
+         "MANOS",
+         6
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.08,
+     "y": 0.715,
+     "align": "l",
+     "size": 0.045,
+     "gap": 0.3,
+     "color": "#ffffff",
+     "lines": [
+      {
+       "words": [
+        [
+         "HUBO",
+         14
+        ],
+        [
+         "ANTES?",
+         18
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "sticker",
+     "at": 22,
+     "x": 0.9,
+     "y": 0.15,
+     "r": 0.045,
+     "color": "#d7261e"
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Sora",
+   "push": 0.045,
+   "guides": {
+    "h": [
+     0.578
+    ],
+    "v": []
+   }
+  },
+  {
+   "scene": "re_card",
+   "dur": 52,
+   "bg": "#000000",
+   "tex": "vhs",
+   "ajusta": false,
+   "items": [
+    {
+     "type": "block",
+     "x": 0.08,
+     "y": 0.17,
+     "align": "l",
+     "size": 0.056,
+     "gap": 0.36,
+     "color": "#ffffff",
+     "lines": [
+      {
+       "words": [
+        [
+         "LA",
+         0
+        ],
+        [
+         "PRÓXIMA",
+         3
+        ]
+       ]
+      },
+      {
+       "words": [
+        [
+         "TAZA",
+         9
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.92,
+     "y": 0.405,
+     "align": "r",
+     "size": 0.05,
+     "gap": 0.3,
+     "color": "#ffffff",
+     "lines": [
+      {
+       "words": [
+        [
+         "MÍRALA",
+         17
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "block",
+     "x": 0.5,
+     "y": 0.51,
+     "align": "c",
+     "size": 0.1,
+     "gap": 0.34,
+     "color": "#f2cc52",
+     "lines": [
+      {
+       "words": [
+        [
+         "DOS",
+         24
+        ]
+       ]
+      },
+      {
+       "words": [
+        [
+         "VECES",
+         29
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "brackets",
+     "at": 29,
+     "x0": 0.075,
+     "x1": 0.955,
+     "y0": 0.488,
+     "y1": 0.768,
+     "color": "#f2cc52",
+     "w": 0.01,
+     "arm": 0.022
+    },
+    {
+     "type": "sparkle",
+     "at": 24,
+     "x": 0.14,
+     "y": 0.47,
+     "size": 0.032,
+     "dur": 10
+    },
+    {
+     "type": "sparkle",
+     "at": 33,
+     "x": 0.93,
+     "y": 0.79,
+     "size": 0.028,
+     "dur": 10
+    }
+   ],
+   "clean": true,
+   "look": "none",
+   "face": "Sora",
+   "push": 0.0404,
+   "guides": {
+    "h": [
+     0.419,
+     0.835
+    ],
+    "v": [
+     0.004,
+     0.995
+    ]
+   }
+  },
+  {
+   "scene": "re_card",
+   "dur": 54,
+   "bg": "#0a35c4",
+   "tex": "paint",
+   "ajusta": false,
+   "items": [
+    {
+     "type": "block",
+     "x": 0.5,
+     "y": 0.25,
+     "align": "c",
+     "size": 0.155,
+     "gap": 0.3,
+     "color": "#f2cc52",
+     "lines": [
+      {
+       "words": [
+        [
+         "SALUD",
+         4
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cutout",
+     "at": 0,
+     "src": "src/jarro.jpg",
+     "mate": "src/jarro_mate.png",
+     "x": 0.5,
+     "y": 0.53,
+     "size": 0.33,
+     "every": 6,
+     "wob": 4,
+     "sube": 9,
+     "crece": 0.05
+    },
+    {
+     "type": "block",
+     "x": 0.5,
+     "y": 0.175,
+     "align": "c",
+     "size": 0.036,
+     "gap": 0.3,
+     "color": "#ffffff",
      "lines": [
       {
        "words": [
         [
          "CON",
-         23
+         12
         ],
         [
-         "SOLO",
-         32
+         "CAFÉ",
+         15
         ]
-       ],
-       "size": 0.045,
-       "gap": 0.42
-      },
-      {
-       "words": [
-        [
-         "UN",
-         43
-        ]
-       ],
-       "size": 0.113,
-       "gap": 0.16,
-       "color": "#f2cc52"
-      },
-      {
-       "words": [
-        [
-         "CURSO.",
-         48
-        ]
-       ],
-       "size": 0.113,
-       "color": "#f2cc52"
-      }
-     ]
-    },
-    {
-     "type": "sparkle",
-     "at": 43,
-     "x": 0.8,
-     "y": 0.6,
-     "size": 0.035
-    },
-    {
-     "type": "sparkle",
-     "at": 52,
-     "x": 0.935,
-     "y": 0.8,
-     "size": 0.028
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "31-94",
-   "guides": {
-    "h": [
-     0.419,
-     0.835
-    ],
-    "v": [
-     0.003,
-     0.993
-    ]
-   },
-   "push": 0.0258
-  },
-  {
-   "scene": "re_card",
-   "dur": 56,
-   "bg": "#ffffff",
-   "tex": "none",
-   "items": [
-    {
-     "type": "block",
-     "x": 0.15,
-     "y": 0.44,
-     "align": "l",
-     "size": 0.037,
-     "color": "#000000",
-     "grain": 0,
-     "lines": [
-      [
-       [
-        "TEORÍA",
-        3
-       ],
-       [
-        "PRÁCTICA",
-        18,
-        {
-         "color": "#d02022",
-         "italic": true
-        }
        ]
-      ]
-     ]
-    },
-    {
-     "type": "block",
-     "x": 0.15,
-     "y": 0.4895,
-     "align": "l",
-     "size": 0.037,
-     "color": "#000000",
-     "grain": 0,
-     "lines": [
-      [
-       [
-        "LENTO",
-        31
-       ]
-      ]
-     ]
-    },
-    {
-     "type": "link",
-     "at": 32,
-     "dur": 11,
-     "x0": 0.33,
-     "y0": 0.5035,
-     "x1": 0.47,
-     "color": "#d02022"
-    },
-    {
-     "type": "block",
-     "x": 0.485,
-     "y": 0.4895,
-     "align": "l",
-     "size": 0.037,
-     "color": "#d02022",
-     "italic": true,
-     "grain": 0,
-     "lines": [
-      [
-       [
-        "RÁPIDO",
-        43
-       ]
-      ]
-     ]
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "95-150",
-   "grain": false,
-   "push": 0.0295
-  },
-  {
-   "scene": "re_card",
-   "dur": 72,
-   "bg": "#000000",
-   "tex": "vhs",
-   "items": [
-    {
-     "type": "block",
-     "x": 0.05,
-     "y": 0.196,
-     "align": "l",
-     "size": 0.043,
-     "gap": 0.42,
-     "lines": [
-      [
-       [
-        "PORQUE",
-        2
-       ]
-      ],
-      [
-       [
-        "NADIE",
-        15
-       ],
-       [
-        "APRENDE",
-        23
-       ]
-      ],
-      [
-       [
-        "DE UNA",
-        35
-       ]
-      ]
-     ]
-    },
-    {
-     "type": "block",
-     "x": 0.925,
-     "y": 0.588,
-     "align": "r",
-     "size": 0.082,
-     "gap": 0.42,
-     "color": "#f2cc52",
-     "lines": [
-      {
-       "words": [
-        [
-         "SOLA",
-         38
-        ]
-       ],
-       "dx": -0.012,
-       "oval": {
-        "dur": 6
-       }
-      },
-      [
-       [
-        "MANERA",
-        46
-       ]
-      ]
-     ]
-    },
-    {
-     "type": "sparkle",
-     "at": 47,
-     "x": 0.555,
-     "y": 0.7,
-     "size": 0.03
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "151-222",
-   "guides": {
-    "h": [
-     0.419,
-     0.835
-    ],
-    "v": [
-     0.003,
-     0.993
-    ]
-   },
-   "push": 0.0229
-  },
-  {
-   "scene": "re_card",
-   "dur": 34,
-   "bg": "#000000",
-   "tex": "vhs",
-   "items": [
-    {
-     "type": "pop_image",
-     "at": 0,
-     "src": "src/retrato_bouts.jpg",
-     "x": 0.225,
-     "y": 0.53,
-     "w": 0.45,
-     "h": 0.98,
-     "rz": -1.5,
-     "rise": 7,
-     "rise_from": 0.9,
-     "shadow": {
-      "color": "#3d4ee6",
-      "dx": 0.035,
-      "dy": -0.03,
-      "rz": 5,
-      "sx": 1.04
-     }
-    },
-    {
-     "type": "block",
-     "x": 0.535,
-     "y": 0.445,
-     "align": "l",
-     "lines": [
-      {
-       "words": [
-        [
-         "PUEDES",
-         1
-        ],
-        [
-         "LEER",
-         5
-        ],
-        [
-         "UN",
-         10
-        ]
-       ],
-       "size": 0.027,
-       "gap": 0.55
-      },
-      {
-       "words": [
-        [
-         "CLÁSICO",
-         19
-        ]
-       ],
-       "size": 0.07,
-       "color": "#f2cc52"
-      }
-     ]
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "223-256",
-   "guides": {
-    "h": [
-     0.006
-    ],
-    "v": []
-   },
-   "push": 0.03
-  },
-  {
-   "scene": "re_card",
-   "dur": 49,
-   "bg": "#0938c8",
-   "tex": "vhs",
-   "items": [
-    {
-     "type": "pop_image",
-     "at": 1,
-     "srcs": [
-      "src/grabado_erasmo.jpg",
-      "src/retrato_tintoretto.jpg",
-      "src/grabado_pirckheimer.jpg",
-      "src/grabado_taller.jpg"
-     ],
-     "every": 5,
-     "swap_from": 9,
-     "x": 0.495,
-     "y": 0.585,
-     "w": 0.4,
-     "h": 0.57,
-     "rz": -4,
-     "rise": 9,
-     "rise_from": 0.48,
-     "look": null,
-     "shadow": {
-      "color": "#dda23c",
-      "dx": 0.022,
-      "dy": -0.012,
-      "rz": 3
-     }
-    },
-    {
-     "type": "block",
-     "x": 0.036,
-     "y": 0.188,
-     "align": "l",
-     "lines": [
-      {
-       "words": [
-        [
-         "SER",
-         0
-        ]
-       ],
-       "size": 0.02,
-       "gap": 0.5,
-       "color": "#f2cc52"
-      },
-      {
-       "words": [
-        [
-         "EXPERTO",
-         11
-        ]
-       ],
-       "size": 0.078,
-       "color": "#f2cc52"
       }
      ]
     },
     {
      "type": "block",
-     "x": 0.93,
-     "y": 0.445,
-     "align": "r",
-     "size": 0.047,
-     "gap": 0.3,
-     "color": "#f2cc52",
-     "lines": [
-      [
-       [
-        "Y",
-        25
-       ]
-      ],
-      [
-       [
-        "AÚN",
-        29
-       ]
-      ],
-      [
-       [
-        "ASÍ",
-        34
-       ]
-      ],
-      [
-       [
-        "SER",
-        39
-       ]
-      ]
-     ]
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "290-338",
-   "guides": {
-    "h": [
-     0.3,
-     0.91
-    ],
-    "v": []
-   },
-   "push": 0.03
-  },
-  {
-   "scene": "re_card",
-   "dur": 30,
-   "bg": "#000000",
-   "tex": "vhs",
-   "items": [
-    {
-     "type": "circle",
-     "at": 0,
-     "x": 0.3,
-     "y": 0.44,
-     "r": 0.385,
-     "every": 3,
-     "stop": false,
-     "srcs": [
-      "src/grabado_imprenta.jpg",
-      "src/mapa_monte.jpg",
-      "src/pintura_musicos.jpg",
-      "src/manuscrito_1.jpg",
-      "src/pintura_segadores.jpg",
-      "src/grabado_taller.jpg",
-      "src/retrato_tintoretto.jpg",
-      "src/pintura_cielo.jpg",
-      "src/grabado_erasmo.jpg",
-      "src/manuscrito_2.jpg"
-     ]
-    },
-    {
-     "type": "block",
-     "x": 0.955,
-     "y": 0.765,
-     "align": "r",
-     "size": 0.062,
-     "gap": 0.3,
-     "color": "#f2cc52",
-     "lines": [
-      {
-       "words": [
-        [
-         "ETERNO",
-         4
-        ]
-       ],
-       "dx": -0.07
-      },
-      [
-       [
-        "APRENDIZ",
-        8
-       ]
-      ]
-     ]
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "368-397",
-   "guides": {
-    "h": [],
-    "v": [
-     0.003,
-     0.73,
-     0.993
-    ]
-   },
-   "push": 0.03
-  },
-  {
-   "scene": "re_card",
-   "dur": 53,
-   "bg": "#d11d1a",
-   "tex": "paper",
-   "items": [
-    {
-     "type": "icons",
-     "at": 3,
      "x": 0.5,
-     "r": 0.047,
-     "pitch": 0.093
-    },
-    {
-     "type": "block",
-     "x": 0.04,
-     "y": 0.085,
-     "align": "l",
-     "size": 0.058,
-     "gap": 0.36,
-     "color": "#f4efe6",
-     "lines": [
-      [
-       [
-        "PUEDES",
-        1
-       ]
-      ],
-      [
-       [
-        "PROBAR",
-        5
-       ]
-      ],
-      [
-       [
-        "MÁS",
-        9
-       ],
-       [
-        "DE",
-        12
-       ]
-      ]
-     ]
-    },
-    {
-     "type": "block",
-     "x": 0.955,
-     "y": 0.64,
-     "align": "r",
-     "color": "#ffffff",
-     "lines": [
-      {
-       "words": [
-        [
-         "100",
-         18
-        ]
-       ],
-       "size": 0.115,
-       "gap": 0.2,
-       "italic": true
-      },
-      {
-       "words": [
-        [
-         "COSAS",
-         22
-        ]
-       ],
-       "size": 0.045,
-       "gap": 0.35
-      },
-      {
-       "words": [
-        [
-         "DISTINTAS",
-         28
-        ]
-       ],
-       "size": 0.045
-      }
-     ]
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "437-489",
-   "guides": {
-    "h": [
-     0.345,
-     0.8
-    ],
-    "v": []
-   },
-   "guide_color": "#f0a030",
-   "push": 0.03
-  },
-  {
-   "scene": "re_card",
-   "dur": 46,
-   "bg": "#e9e0b1",
-   "tex": "paper",
-   "items": [
-    {
-     "type": "block",
-     "x": 0.052,
-     "y": 0.3,
-     "align": "l",
-     "size": 0.036,
-     "gap": 0.42,
-     "color": "#d02022",
-     "grain": 0,
-     "lines": [
-      [
-       [
-        "ESA",
-        2
-       ],
-       [
-        "ES",
-        8
-       ]
-      ],
-      [
-       [
-        "LA",
-        12
-       ],
-       [
-        "GRACIA",
-        15
-       ]
-      ],
-      [
-       [
-        "DE",
-        18
-       ],
-       [
-        "SER",
-        21
-       ]
-      ]
-     ]
-    },
-    {
-     "type": "link",
-     "at": 25,
-     "dur": 2,
-     "x0": 0.36,
-     "y0": 0.345,
-     "x1": 0.94,
-     "color": "#d02022"
-    },
-    {
-     "type": "block",
-     "x": 0.94,
-     "y": 0.47,
-     "align": "r",
-     "size": 0.118,
-     "color": "#d02022",
-     "grain": 0.1,
-     "lines": [
-      {
-       "words": [
-        [
-         "CURIOSO",
-         26
-        ]
-       ],
-       "oval": {
-        "dur": 4
-       }
-      }
-     ]
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "544-589",
-   "guides": {
-    "h": [
-     0.003,
-     0.997
-    ],
-    "v": [
-     0.003,
-     0.997
-    ]
-   },
-   "guide_color": "#d02022",
-   "push": 0.03
-  },
-  {
-   "scene": "re_card",
-   "dur": 46,
-   "bg": "#000000",
-   "tex": "vhs",
-   "items": [
-    {
-     "type": "cutout",
-     "at": 0,
-     "art": "bulb",
-     "x": 0.76,
-     "y": 0.52,
-     "size": 0.74,
-     "every": 6,
-     "paper": {
-      "x0": 0.46,
-      "color": "#c98a2b"
-     },
-     "star": {
-      "r": 0.37,
-      "color": "#d7261e"
-     }
-    },
-    {
-     "type": "block",
-     "x": 0.07,
-     "y": 0.145,
-     "align": "l",
-     "size": 0.052,
-     "gap": 0.3,
-     "color": "#f2cc52",
-     "lines": [
-      [
-       [
-        "UNOS",
-        3
-       ]
-      ],
-      [
-       [
-        "DÍAS",
-        6
-       ]
-      ]
-     ]
-    },
-    {
-     "type": "block",
-     "x": 0.07,
-     "y": 0.445,
-     "align": "l",
-     "size": 0.044,
-     "gap": 0.3,
-     "color": "#ffffff",
-     "lines": [
-      [
-       [
-        "QUIERES",
-        12
-       ]
-      ],
-      [
-       [
-        "UNA",
-        18
-       ]
-      ]
-     ]
-    },
-    {
-     "type": "sparkle",
-     "at": 23,
-     "x": 0.045,
-     "y": 0.665,
-     "size": 0.085,
-     "dur": 60,
-     "color": "#d7261e"
-    },
-    {
-     "type": "block",
-     "x": 0.065,
-     "y": 0.63,
-     "align": "l",
-     "size": 0.082,
-     "color": "#f2cc52",
-     "lines": [
-      [
-       [
-        "¡IDEA!",
-        23
-       ]
-      ]
-     ]
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "718-763",
-   "push": 0.03
-  },
-  {
-   "scene": "re_card",
-   "dur": 36,
-   "bg": "#000000",
-   "tex": "vhs",
-   "items": [
-    {
-     "type": "dots_image",
-     "at": 0,
-     "swap_from": 1,
-     "x0": 0.47,
-     "y0": 0.02,
-     "x1": 0.975,
-     "y1": 0.975,
-     "every": 3,
-     "stop": false,
-     "color": "#1f3fd6",
-     "dot": "#7f9bff",
-     "srcs": [
-      "src/pintura_musicos.jpg",
-      "src/pintura_cielo.jpg",
-      "src/manuscrito_2.jpg",
-      "src/pintura_segadores.jpg",
-      "src/grabado_imprenta.jpg",
-      "src/mapa_monte.jpg"
-     ]
-    },
-    {
-     "type": "block",
-     "x": 0.05,
-     "y": 0.375,
-     "align": "l",
-     "size": 0.054,
-     "gap": 0.36,
-     "color": "#f2cc52",
-     "lines": [
-      [
-       [
-        "OTROS",
-        1
-       ]
-      ],
-      [
-       [
-        "DÍAS",
-        4
-       ]
-      ],
-      [
-       [
-        "CALMA",
-        10
-       ]
-      ]
-     ]
-    },
-    {
-     "type": "link",
-     "at": 5,
-     "dur": 18,
-     "x0": 0.33,
-     "y0": 0.47,
-     "x1": 0.7,
-     "y1": 0.52,
-     "color": "#d8d8d8"
-    },
-    {
-     "type": "sticker",
-     "at": 1,
-     "x": 0.725,
-     "y": 0.525,
-     "r": 0.085,
-     "color": "#f08a1c"
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "764-799",
-   "push": 0.03
-  },
-  {
-   "scene": "re_card",
-   "dur": 45,
-   "bg": "#1f29d6",
-   "tex": "vhs",
-   "items": [
-    {
-     "type": "block",
-     "x": 0.425,
-     "y": 0.45,
-     "align": "l",
-     "size": 0.03,
-     "gap": 0.36,
-     "color": "#ffffff",
-     "lines": [
-      [
-       [
-        "PORQUE",
-        4
-       ]
-      ],
-      [
-       [
-        "TÚ",
-        10
-       ]
-      ]
-     ]
-    },
-    {
-     "type": "circle",
-     "at": 19,
-     "x": 0.49,
-     "y": 0.49,
-     "r": 0.2,
-     "every": 3,
-     "stop": false,
-     "slide": 4,
-     "slide_dx": 0.12,
-     "ring": null,
-     "srcs": [
-      "src/mapa_monte.jpg",
-      "src/pintura_cielo.jpg",
-      "src/grabado_taller.jpg",
-      "src/pintura_musicos.jpg"
-     ]
-    },
-    {
-     "type": "pop_tile",
-     "at": 0,
-     "x": 0.29,
-     "y": 0.49,
-     "size": 0.4,
-     "every": 3
-    },
-    {
-     "type": "block",
-     "x": 0.215,
      "y": 0.745,
-     "align": "l",
-     "size": 0.058,
+     "align": "c",
+     "size": 0.021,
      "color": "#ffffff",
      "lines": [
       [
        [
-        "Y",
-        22
-       ],
-       [
-        "TU",
-        27
-       ],
-       [
-        "RITMO",
-        36
+        "TU MARCA AQUÍ",
+        24
        ]
       ]
      ]
+    },
+    {
+     "type": "sparkle",
+     "at": 4,
+     "x": 0.12,
+     "y": 0.29,
+     "size": 0.035,
+     "dur": 10
+    },
+    {
+     "type": "sparkle",
+     "at": 14,
+     "x": 0.88,
+     "y": 0.46,
+     "size": 0.03,
+     "dur": 10
     }
    ],
    "clean": true,
    "look": "none",
-   "face": "Fredoka",
-   "_ref": "1135-1179",
+   "face": "Sora",
+   "push": 0.0389,
    "guides": {
     "h": [
-     0.21,
-     0.865
+     0.73
     ],
     "v": []
    },
-   "guide_color": "#8fa0ff",
-   "line_color": "#1418a0",
-   "push": 0.03
-  },
-  {
-   "scene": "re_card",
-   "dur": 85,
-   "bg": "#000000",
-   "tex": "vhs",
-   "items": [
-    {
-     "type": "block",
-     "x": 0.047,
-     "y": 0.205,
-     "align": "l",
-     "size": 0.05,
-     "gap": 0.42,
-     "lines": [
-      [
-       [
-        "LOS DOS",
-        2
-       ]
-      ],
-      [
-       [
-        "NO ESTÁN",
-        19
-       ]
-      ],
-      [
-       [
-        "HECHOS",
-        31
-       ],
-       [
-        "PARA",
-        37
-       ]
-      ]
-     ]
-    },
-    {
-     "type": "block",
-     "x": 0.93,
-     "y": 0.505,
-     "align": "r",
-     "lines": [
-      {
-       "words": [
-        [
-         "CABER",
-         43
-        ]
-       ],
-       "size": 0.047,
-       "gap": 0.45,
-       "color": "#ffffff"
-      },
-      {
-       "words": [
-        [
-         "EN LA",
-         49
-        ]
-       ],
-       "size": 0.047,
-       "gap": 0.55,
-       "color": "#ffffff",
-       "dx": -0.02
-      },
-      {
-       "words": [
-        [
-         "CAJA",
-         54
-        ]
-       ],
-       "size": 0.105,
-       "color": "#f2cc52",
-       "dx": -0.035,
-       "brackets": {}
-      }
-     ]
-    },
-    {
-     "type": "block",
-     "x": 0.965,
-     "y": 0.6156,
-     "align": "r",
-     "size": 0.105,
-     "color": "#f2cc52",
-     "lines": [
-      [
-       [
-        ".",
-        54
-       ]
-      ]
-     ]
-    },
-    {
-     "type": "block",
-     "x": 0.36,
-     "y": 0.685,
-     "align": "r",
-     "size": 0.04,
-     "color": "#ffffff",
-     "lines": [
-      [
-       [
-        "¡EH!",
-        59
-       ]
-      ]
-     ]
-    },
-    {
-     "type": "sparkle",
-     "at": 43,
-     "x": 0.865,
-     "y": 0.5,
-     "size": 0.022
-    },
-    {
-     "type": "sparkle",
-     "at": 62,
-     "x": 0.965,
-     "y": 0.81,
-     "size": 0.03
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "1180-1264",
-   "guides": {
-    "h": [
-     0.419,
-     0.835
-    ],
-    "v": [
-     0.003,
-     0.993
-    ]
-   },
-   "push": 0.0194
-  },
-  {
-   "scene": "re_card",
-   "dur": 75,
-   "bg": "#000000",
-   "tex": "none",
-   "items": [
-    {
-     "type": "brand",
-     "at": 0,
-     "x": 0.5,
-     "y": 0.53,
-     "name": "TU MARCA",
-     "tag": "#APRENDE HACIENDO",
-     "fade": 10
-    }
-   ],
-   "clean": true,
-   "look": "none",
-   "face": "Fredoka",
-   "_ref": "1265-1339",
-   "push": 0,
-   "grain": false
+   "guide_color": "#8fa0ff"
   }
  ]
 }
