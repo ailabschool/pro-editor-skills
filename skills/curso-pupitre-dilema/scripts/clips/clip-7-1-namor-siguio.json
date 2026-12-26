@@ -1,0 +1,34 @@
+{
+ "textos": {
+  "sim": "INCURSIÓN",
+  "incursion": "DOS TIERRAS",
+  "tieA": "TU PLANETA",
+  "tieB": "EL OTRO",
+  "desde": "VISTA DESDE TU PLANETA",
+  "uniA": "TU UNIVERSO",
+  "uniB": "EL OTRO",
+  "cuenta": ""
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "pantalla",
+   "clase": "serie",
+   "toma": "plano",
+   "ritmo": 10,
+   "cab": [
+    "7.1",
+    "SIN AVISARLES"
+   ],
+   "datos": {
+    "n": 8,
+    "hasta": 8,
+    "casa": "NAMOR SIGUIÓ DESTRUYENDO PLANETAS"
+   },
+   "nota": "TAMBIÉN QUERÍAN VOLVER A CASA"
+  }
+ ]
+}

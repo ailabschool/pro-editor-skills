@@ -1,0 +1,64 @@
+{
+ "textos": {
+  "sim": "INCURSIÓN",
+  "incursion": "DOS TIERRAS",
+  "tieA": "TU PLANETA",
+  "tieB": "EL OTRO",
+  "desde": "VISTA DESDE TU PLANETA",
+  "uniA": "TU UNIVERSO",
+  "uniB": "EL OTRO",
+  "caso": "DILEMA 1.1",
+  "titulo": "INCURSIÓN",
+  "enunciado": [
+   "TIENES OCHO HORAS PARA EVITAR QUE DOS",
+   "PLANETAS TIERRA CHOQUEN. LA ÚNICA",
+   "SALIDA ES DESTRUIR UNO DE LOS DOS."
+  ],
+  "opA": "TU PLANETA",
+  "opB": "EL OTRO",
+  "afA": "TU TIERRA",
+  "afB": "LA OTRA TIERRA",
+  "cuenta": ""
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "pantalla",
+   "clase": "volado",
+   "toma": "plano",
+   "ritmo": 6,
+   "cab": [
+    "5.1",
+    "EL VOLADO"
+   ],
+   "datos": {
+    "sol": "UNA TIERRA",
+    "aguila": "LA OTRA",
+    "cae": "sol"
+   },
+   "nota": "MORIRÁN POR PERDER UN VOLADO"
+  },
+  {
+   "tipo": "pantalla",
+   "clase": "texto",
+   "toma": "t6",
+   "cab": [
+    "5.4",
+    "EL ACUERDO"
+   ],
+   "lineas": [
+    "LOS DOS PUEDEN CUMPLIR SU PALABRA,",
+    "QUEDARSE ESPERANDO",
+    "Y DESAPARECER JUNTOS."
+   ]
+  },
+  {
+   "tipo": "choque",
+   "fase": "x",
+   "toma": "plano"
+  }
+ ]
+}

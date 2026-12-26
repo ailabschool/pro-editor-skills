@@ -1,0 +1,56 @@
+{
+ "textos": {
+  "sim": "INCURSIÓN",
+  "incursion": "DOS TIERRAS",
+  "tieA": "TU PLANETA",
+  "tieB": "EL OTRO",
+  "desde": "VISTA DESDE TU PLANETA",
+  "uniA": "TU UNIVERSO",
+  "uniB": "EL OTRO",
+  "caso": "DILEMA 1.1",
+  "titulo": "INCURSIÓN",
+  "enunciado": [
+   "TIENES OCHO HORAS PARA EVITAR QUE DOS",
+   "PLANETAS TIERRA CHOQUEN. LA ÚNICA",
+   "SALIDA ES DESTRUIR UNO DE LOS DOS."
+  ],
+  "opA": "TU PLANETA",
+  "opB": "EL OTRO",
+  "afA": "TU TIERRA",
+  "afB": "LA OTRA TIERRA",
+  "cuenta": ""
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "pantalla",
+   "clase": "proporcion",
+   "toma": "plano",
+   "ritmo": 16,
+   "cab": [
+    "4.1",
+    "LAS CUENTAS DE TONY"
+   ],
+   "datos": {
+    "paneles": [
+     [
+      "NUESTRA TIERRA",
+      10,
+      1,
+      "HABITANTES"
+     ],
+     [
+      "LA OTRA TIERRA",
+      10,
+      10,
+      "DIEZ VECES MÁS"
+     ]
+    ]
+   },
+   "nota": "LAS CUENTAS DE TONY NO NOS FAVORECEN"
+  }
+ ]
+}

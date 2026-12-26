@@ -1,0 +1,87 @@
+{
+ "textos": {
+  "sim": "INCURSIÓN",
+  "incursion": "DOS TIERRAS",
+  "tieA": "TU PLANETA",
+  "tieB": "EL OTRO",
+  "desde": "VISTA DESDE TU PLANETA",
+  "uniA": "TU UNIVERSO",
+  "uniB": "EL OTRO",
+  "cuenta": "",
+  "caso": "DILEMA 1.1",
+  "titulo": "INCURSIÓN",
+  "enunciado": [
+   "TIENES OCHO HORAS PARA EVITAR QUE DOS",
+   "PLANETAS TIERRA CHOQUEN. LA ÚNICA",
+   "SALIDA ES DESTRUIR UNO DE LOS DOS."
+  ],
+  "opA": "TU PLANETA",
+  "opB": "EL OTRO",
+  "afA": "TU TIERRA",
+  "afB": "LA OTRA TIERRA"
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "aula",
+   "cuadros": 30,
+   "enciende": 10
+  },
+  {
+   "tipo": "pantalla",
+   "clase": "alerta",
+   "toma": "t7",
+   "cab": [
+    "AVISO",
+    "INCURSIÓN"
+   ],
+   "valor": "ALERTA",
+   "lineas": [
+    "OTRA INCURSIÓN",
+    "DOS TIERRAS VAN A CHOCAR",
+    "FALTAN 08:00:00"
+   ],
+   "segundos": 3
+  },
+  {
+   "tipo": "pantalla",
+   "clase": "alerta",
+   "toma": "t6",
+   "cab": [
+    "AVISO",
+    "INCURSIÓN"
+   ],
+   "valor": "ALERTA",
+   "lineas": [
+    "OTRA INCURSIÓN",
+    "DOS TIERRAS VAN A CHOCAR",
+    "FALTAN 08:00:00"
+   ],
+   "segundos": 3.5
+  },
+  {
+   "tipo": "pantalla",
+   "clase": "alerta",
+   "toma": "plano",
+   "cab": [
+    "AVISO",
+    "INCURSIÓN"
+   ],
+   "valor": "ALERTA",
+   "lineas": [
+    "OTRA INCURSIÓN",
+    "DOS TIERRAS VAN A CHOCAR",
+    "FALTAN 08:00:00"
+   ],
+   "segundos": 3
+  },
+  {
+   "tipo": "choque",
+   "fase": "c",
+   "toma": "plano"
+  }
+ ]
+}

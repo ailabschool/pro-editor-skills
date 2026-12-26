@@ -1,0 +1,74 @@
+{
+ "textos": {
+  "sim": "INCURSIÓN",
+  "incursion": "DOS TIERRAS",
+  "tieA": "TU PLANETA",
+  "tieB": "EL OTRO",
+  "desde": "VISTA DESDE TU PLANETA",
+  "uniA": "TU UNIVERSO",
+  "uniB": "EL OTRO",
+  "caso": "DILEMA 1.1",
+  "titulo": "INCURSIÓN",
+  "enunciado": [
+   "TIENES OCHO HORAS PARA EVITAR QUE DOS",
+   "PLANETAS TIERRA CHOQUEN. LA ÚNICA",
+   "SALIDA ES DESTRUIR UNO DE LOS DOS."
+  ],
+  "opA": "TU PLANETA",
+  "opB": "EL OTRO",
+  "afA": "TU TIERRA",
+  "afB": "LA OTRA TIERRA",
+  "cuenta": ""
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "pantalla",
+   "clase": "vias",
+   "toma": "t6",
+   "ritmo": 8,
+   "cab": [
+    "3.2",
+    "TIENES TRES SEGUNDOS"
+   ],
+   "datos": {
+    "arriba": "SPIDER-MAN",
+    "abajo": "LAS SERIES DE MARVEL QUE NADIE VIO"
+   }
+  },
+  {
+   "tipo": "pantalla",
+   "clase": "vias",
+   "toma": "plano",
+   "ritmo": 6,
+   "cab": [
+    "3.2",
+    "SI JALAS LA PALANCA"
+   ],
+   "datos": {
+    "arriba": "SPIDER-MAN",
+    "abajo": "LAS SERIES DE MARVEL QUE NADIE VIO",
+    "destino": "arriba"
+   },
+   "nota": "CAMBIA DE VÍA Y MUERE SPIDER-MAN"
+  },
+  {
+   "tipo": "pantalla",
+   "clase": "vias",
+   "toma": "plano",
+   "ritmo": 6,
+   "cab": [
+    "3.3",
+    "SI NO LA TOCAS"
+   ],
+   "datos": {
+    "fin": "LAS DOS TIERRAS",
+    "destino": "ambas"
+   },
+   "nota": "LA INDECISIÓN ES UNA DECISIÓN"
+  }
+ ]
+}

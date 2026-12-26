@@ -1,0 +1,39 @@
+{
+ "textos": {},
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "aula",
+   "cuadros": 36,
+   "enciende": 14
+  },
+  {
+   "tipo": "video",
+   "toma": "t6",
+   "archivo": "TU_CLIP.mp4",
+   "inicio": 11,
+   "segundos": 4
+  },
+  {
+   "tipo": "video",
+   "toma": "t9",
+   "archivo": "TU_CLIP.mp4",
+   "inicio": 17.2,
+   "segundos": 7,
+   "zoom": [
+    1,
+    1.03
+   ]
+  },
+  {
+   "tipo": "video",
+   "toma": "t8",
+   "archivo": "TU_CLIP.mp4",
+   "inicio": 26.5,
+   "segundos": 3
+  }
+ ]
+}

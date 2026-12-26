@@ -1,0 +1,54 @@
+{
+ "textos": {
+  "sim": "INCURSIÓN",
+  "incursion": "DOS TIERRAS",
+  "tieA": "TU PLANETA",
+  "tieB": "EL OTRO",
+  "desde": "VISTA DESDE TU PLANETA",
+  "uniA": "TU UNIVERSO",
+  "uniB": "EL OTRO",
+  "cuenta": "",
+  "caso": "DILEMA 4.2",
+  "titulo": "MISMA POBLACIÓN",
+  "enunciado": [
+   "¿Y SI LA POBLACIÓN FUERA LA MISMA?",
+   "SÓLO UNO VIVIRÁ.",
+   ""
+  ],
+  "opA": "EL DE ALLÁ",
+  "opB": "EL NUESTRO",
+  "afA": "PETER EN LA PREPA",
+  "afB": "PETER CON NIETOS"
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "examen",
+   "cuadros": 122
+  },
+  {
+   "tipo": "palanca",
+   "cuadros": 34,
+   "de": "centro",
+   "a": "A"
+  },
+  {
+   "tipo": "banco",
+   "cuadros": 60,
+   "lado": "A"
+  },
+  {
+   "tipo": "palanca",
+   "cuadros": 34,
+   "de": "A",
+   "a": "centro"
+  },
+  {
+   "tipo": "abierto",
+   "cuadros": 60
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "textos": {
+  "sim": "INCURSIÓN",
+  "incursion": "DOS TIERRAS",
+  "tieA": "TU PLANETA",
+  "tieB": "EL OTRO",
+  "desde": "VISTA DESDE TU PLANETA",
+  "uniA": "TU UNIVERSO",
+  "uniB": "EL OTRO",
+  "cuenta": ""
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "pantalla",
+   "clase": "rotulo",
+   "toma": "t6",
+   "valor": "2.1",
+   "lineas": [
+    "LA REGLA DICE QUE",
+    "UNA TIERRA TIENE QUE MORIR"
+   ]
+  },
+  {
+   "tipo": "choque",
+   "fase": "u",
+   "toma": "plano"
+  }
+ ]
+}

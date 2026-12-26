@@ -1,0 +1,76 @@
+{
+ "dilema": {
+  "pantallas": {
+   "('esquema', 'B')": "c29566e2ad9cc4aa",
+   "('esquema', None)": "32e303818b54b0b5",
+   "('examen', 0, None, None, False)": "656b0aa685977b7d",
+   "('examen', 0, None, None, True)": "656b0aa685977b7d",
+   "('examen', 1, None, None, True)": "be73bcdcb2dfbb87",
+   "('examen', 2, None, None, True)": "c52dc0b56a4c39c7",
+   "('examen', 3, None, None, True)": "86d23f77058fdb13",
+   "('examen', 4, None, None, True)": "f3138c56ac1a70d5",
+   "('examen', 5, None, None, True)": "522057623b7ce482",
+   "('examen', 6, None, None, True)": "af1613a6e5cca24b",
+   "('examen', 7, 1, None, True)": "9d406697ad800e79",
+   "('examen', 7, 2, None, True)": "b000bfb8a9606989",
+   "('examen', 7, 3, None, True)": "3953bfe2c2c6314a",
+   "('examen', 7, 4, None, True)": "bdf6024b0bf274ea",
+   "('examen', 7, 5, None, True)": "e5fc3ea4e40ca16c",
+   "('examen', 7, 6, None, True)": "d5c4e02ebee12bc2",
+   "('examen', 7, 7, None, True)": "c1958ffe6c2b7261",
+   "('examen', 7, 8, None, True)": "a865a9626d6b3e48",
+   "('examen', 7, 9, None, True)": "dc187b2c074c6c8f",
+   "('examen', 7, None, 'A', True)": "2156be8ea58b3ea0",
+   "('examen', 7, None, 'B', True)": "9c1c88061b1d12a8",
+   "('examen', 7, None, None, True)": "069211a42a476a3e",
+   "('ficha', 'A', 22, 0)": "0005d690800421a8",
+   "('ficha', 'A', 22, 1)": "a622cc4a7e8c749d",
+   "('ficha', 'A', 22, 2)": "f584ee50f016cae0",
+   "('ficha', 'A', 22, 3)": "7c699e3966190945"
+  },
+  "luz_media": [
+   0.11989,
+   0.05674,
+   0.01067
+  ],
+  "dur": 25.1667,
+  "eventos": "cc30dba4702606c2"
+ },
+ "dilema_prueba": {
+  "pantallas": {
+   "('esquema', 'B')": "766bf6f36dd2d232",
+   "('esquema', None)": "3c89324778864f49",
+   "('examen', 0, None, None, False)": "656b0aa685977b7d",
+   "('examen', 0, None, None, True)": "656b0aa685977b7d",
+   "('examen', 1, None, None, True)": "a0d4063662068fd0",
+   "('examen', 2, None, None, True)": "3fb91fccb923610e",
+   "('examen', 3, None, None, True)": "1a12a1aadf8a5347",
+   "('examen', 4, None, None, True)": "1a12a1aadf8a5347",
+   "('examen', 5, None, None, True)": "b259e75f778d508d",
+   "('examen', 6, None, None, True)": "8ad1d8604cb0658d",
+   "('examen', 7, 1, None, True)": "0982106cbeab59ac",
+   "('examen', 7, 2, None, True)": "6400febae7e770d3",
+   "('examen', 7, 3, None, True)": "f515b59a78b3aae2",
+   "('examen', 7, 4, None, True)": "598e926afcddf8da",
+   "('examen', 7, 5, None, True)": "a9bb578b3183a829",
+   "('examen', 7, 6, None, True)": "a4f5a26b7ff08595",
+   "('examen', 7, 7, None, True)": "d3668a17791436ec",
+   "('examen', 7, 8, None, True)": "5312c70969b1de7d",
+   "('examen', 7, 9, None, True)": "e3268910ef72dc35",
+   "('examen', 7, None, 'A', True)": "21d1c70e12b12976",
+   "('examen', 7, None, 'B', True)": "23bee7ec5ba911a3",
+   "('examen', 7, None, None, True)": "b5624715b717fcf6",
+   "('ficha', 'A', 6, 0)": "9c44fb10451a6f13",
+   "('ficha', 'A', 6, 1)": "f56548fa3093b6df",
+   "('ficha', 'A', 6, 2)": "0f00de9b8aa12e0a",
+   "('ficha', 'A', 6, 3)": "8c12e01ddde89ea8"
+  },
+  "luz_media": [
+   0.11024,
+   0.0518,
+   0.0098
+  ],
+  "dur": 21.4167,
+  "eventos": "ea9589e72fc2faf9"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "fps": 24,
+ "semilla": 3,
+ "textos": {
+  "caso": "CASO [N]",
+  "titulo": "[TÍTULO DEL CASO]",
+  "enunciado": [
+   "[ENUNCIADO DEL DILEMA, RENGLÓN UNO]",
+   "[RENGLÓN DOS]",
+   "[RENGLÓN TRES]"
+  ],
+  "opA": "[OPCIÓN A]",
+  "afA": "[A QUIÉN AFECTA]",
+  "opB": "[OPCIÓN B]",
+  "afB": "[A QUIÉN AFECTA]",
+  "nombre": "[NOMBRE]",
+  "quien": "[QUIÉN ES]",
+  "pierde": "[QUÉ PIERDE]",
+  "conserva": "[QUÉ CONSERVA]",
+  "estado": "[ESTADO]",
+  "quienes": [
+   "[QUIÉN]",
+   "[QUIÉN]",
+   "[QUIÉN]"
+  ],
+  "lugar": "[LUGAR, HORA]",
+  "nota": "[NOTA AL PIE DEL CASO]",
+    "cuenta": "[N] DE 42",
+    "foco": "FOCO [N] DE 42",
+    "tu": "[TÚ]"
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "ficha_numero": 23,
+ "media_luz": 0.42,
+ "bloques": [
+  {
+   "tipo": "aula",
+   "toma": "t7",
+   "cuadros": 72,
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "enciende": 40
+  },
+  {
+   "tipo": "examen",
+   "toma": "t2",
+   "cuadros": 122,
+   "zoom": [
+    1.0,
+    1.03
+   ]
+  },
+  {
+   "tipo": "palanca",
+   "toma": "t3",
+   "cuadros": 34,
+   "de": "centro",
+   "a": "A"
+  },
+  {
+   "tipo": "banco",
+   "toma": "t4",
+   "cuadros": 72,
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "lado": "A"
+  },
+  {
+   "tipo": "ficha",
+   "toma": "t5",
+   "cuadros": 72,
+   "zoom": [
+    1.0,
+    1.02
+   ],
+   "lado": "A"
+  },
+  {
+   "tipo": "palanca",
+   "toma": "t3",
+   "cuadros": 36,
+   "de": "A",
+   "a": "B"
+  },
+  {
+   "tipo": "esquema",
+   "toma": "t6",
+   "cuadros": 66,
+   "zoom": [
+    1.0,
+    1.02
+   ],
+   "lado": "B"
+  },
+  {
+   "tipo": "palanca",
+   "toma": "t3",
+   "cuadros": 34,
+   "de": "B",
+   "a": "centro"
+  },
+  {
+   "tipo": "abierto",
+   "toma": "t8",
+   "cuadros": 96,
+   "zoom": [
+    1.0,
+    1.03
+   ]
+  }
+ ]
+}

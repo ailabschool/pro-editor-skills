@@ -1,0 +1,38 @@
+{
+  "fps": 24,
+  "semilla": 11,
+  "textos": {
+    "caso": "CASO 00",
+    "titulo": "TÍTULO DE PRUEBA",
+    "enunciado": ["RENGLÓN DE PRUEBA NÚMERO UNO", "RENGLÓN DE PRUEBA NÚMERO DOS", ""],
+    "opA": "TEXTO CORTO",
+    "afA": "RELLENO DE DOS LÍNEAS",
+    "opB": "TEXTO CORTO 2",
+    "afB": "RELLENO BREVE",
+    "cuenta": "{n} DE 42",
+    "nombre": "NOMBRE DE PRUEBA",
+    "quien": "DATO UNO",
+    "pierde": "DATO DOS",
+    "conserva": "DATO TRES",
+    "estado": "SIN DATO",
+    "foco": "FOCO {n} DE 42",
+    "tu": "AQUÍ",
+    "quienes": ["GRUPO 1", "GRUPO 2", "GRUPO 3"],
+    "lugar": "LUGAR 00:00",
+    "nota": "NOTA DE PRUEBA, SIN CONTENIDO"
+  },
+  "afectados": {"A": 30, "B": 12},
+  "ficha_numero": 7,
+  "media_luz": 0.35,
+  "bloques": [
+    {"tipo": "aula", "toma": "t7", "cuadros": 60, "zoom": [1.0, 1.02], "enciende": 30},
+    {"tipo": "examen", "toma": "t2", "cuadros": 110, "zoom": [1.0, 1.03]},
+    {"tipo": "palanca", "toma": "t3", "cuadros": 34, "de": "centro", "a": "B"},
+    {"tipo": "esquema", "toma": "t6", "cuadros": 48, "zoom": [1.0, 1.02], "lado": "B"},
+    {"tipo": "palanca", "toma": "t3", "cuadros": 34, "de": "B", "a": "A"},
+    {"tipo": "banco", "toma": "t4", "cuadros": 64, "zoom": [1.0, 1.02], "lado": "A"},
+    {"tipo": "ficha", "toma": "t5", "cuadros": 44, "zoom": [1.0, 1.01], "lado": "A"},
+    {"tipo": "palanca", "toma": "t3", "cuadros": 30, "de": "A", "a": "centro"},
+    {"tipo": "abierto", "toma": "t8", "cuadros": 90, "zoom": [1.0, 1.02]}
+  ]
+}

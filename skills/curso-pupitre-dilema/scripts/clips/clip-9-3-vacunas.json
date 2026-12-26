@@ -1,0 +1,56 @@
+{
+ "textos": {
+  "sim": "INCURSIÓN",
+  "incursion": "DOS TIERRAS",
+  "tieA": "TU PLANETA",
+  "tieB": "EL OTRO",
+  "desde": "VISTA DESDE TU PLANETA",
+  "uniA": "TU UNIVERSO",
+  "uniB": "EL OTRO",
+  "caso": "DILEMA 1.1",
+  "titulo": "INCURSIÓN",
+  "enunciado": [
+   "TIENES OCHO HORAS PARA EVITAR QUE DOS",
+   "PLANETAS TIERRA CHOQUEN. LA ÚNICA",
+   "SALIDA ES DESTRUIR UNO DE LOS DOS."
+  ],
+  "opA": "TU PLANETA",
+  "opB": "EL OTRO",
+  "afA": "TU TIERRA",
+  "afB": "LA OTRA TIERRA",
+  "cuenta": ""
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "pantalla",
+   "clase": "proporcion",
+   "toma": "plano",
+   "ritmo": 16,
+   "cab": [
+    "9.3",
+    "EL MUNDO REAL"
+   ],
+   "datos": {
+    "paneles": [
+     [
+      "PAÍSES RICOS",
+      4,
+      1,
+      "MÁS DE 1 DE CADA 4"
+     ],
+     [
+      "PAÍSES POBRES",
+      500,
+      1,
+      "CASI 1 DE CADA 500"
+     ]
+    ]
+   },
+   "nota": "ABRIL DE 2021: VACUNA CONTRA EL COVID"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "textos": {
+  "sim": "INCURSIÓN",
+  "incursion": "DOS TIERRAS",
+  "tieA": "TU PLANETA",
+  "tieB": "EL OTRO",
+  "desde": "VISTA DESDE TU PLANETA",
+  "uniA": "TU UNIVERSO",
+  "uniB": "EL OTRO",
+  "cuenta": "",
+  "caso": "DILEMA 4.5",
+  "titulo": "¿QUIÉN EVALÚA?",
+  "enunciado": [
+   "¿QUÉ PLANETA MERECERÍA SEGUIR",
+   "EXISTIENDO? ¿QUIÉN EVALÚA LAS DOS",
+   "SOCIEDADES?"
+  ],
+  "opA": "LA OTRA",
+  "opB": "LA NUESTRA",
+  "afA": "VIVEN EN PAZ",
+  "afB": "CERCA DEL COLAPSO"
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "examen",
+   "cuadros": 132
+  },
+  {
+   "tipo": "palanca",
+   "cuadros": 34,
+   "de": "centro",
+   "a": "B"
+  },
+  {
+   "tipo": "palanca",
+   "cuadros": 36,
+   "de": "B",
+   "a": "A"
+  },
+  {
+   "tipo": "palanca",
+   "cuadros": 34,
+   "de": "A",
+   "a": "centro"
+  },
+  {
+   "tipo": "abierto",
+   "cuadros": 60
+  }
+ ]
+}

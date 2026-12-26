@@ -1,0 +1,33 @@
+{
+ "textos": {
+  "sim": "INCURSIÓN",
+  "incursion": "DOS TIERRAS",
+  "tieA": "TU PLANETA",
+  "tieB": "EL OTRO",
+  "desde": "VISTA DESDE TU PLANETA",
+  "uniA": "TU UNIVERSO",
+  "uniB": "EL OTRO",
+  "cuenta": ""
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "pantalla",
+   "clase": "lista",
+   "toma": "plano",
+   "ritmo": 16,
+   "cab": [
+    "1.9",
+    "LA MISMA DECISIÓN"
+   ],
+   "lineas": [
+    "UN UNIVERSO: UNA TRAGEDIA",
+    "EL OTRO: UN FINAL FELIZ",
+    "NINGUNO SABÍA QUE PODÍA OCURRIR"
+   ]
+  }
+ ]
+}

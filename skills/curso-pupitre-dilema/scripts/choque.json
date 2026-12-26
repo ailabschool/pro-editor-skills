@@ -1,0 +1,100 @@
+{
+ "fps": 24,
+ "semilla": 3,
+ "textos": {
+  "caso": "CASO [N]",
+  "titulo": "[TÍTULO DEL CASO]",
+  "enunciado": [
+   "[ENUNCIADO DEL DILEMA, RENGLÓN UNO]",
+   "[RENGLÓN DOS]",
+   "[RENGLÓN TRES]"
+  ],
+  "opA": "[OPCIÓN A]",
+  "afA": "[A QUIÉN AFECTA]",
+  "opB": "[OPCIÓN B]",
+  "afB": "[A QUIÉN AFECTA]",
+  "nombre": "[NOMBRE]",
+  "quien": "[QUIÉN ES]",
+  "pierde": "[QUÉ PIERDE]",
+  "conserva": "[QUÉ CONSERVA]",
+  "estado": "[ESTADO]",
+  "quienes": [
+   "[QUIÉN]",
+   "[QUIÉN]",
+   "[QUIÉN]"
+  ],
+  "lugar": "[LUGAR, HORA]",
+  "nota": "[NOTA AL PIE DEL CASO]",
+  "sim": "SIM. [N]",
+  "incursion": "[NOMBRE DE LA INCURSIÓN]",
+  "entra": "[LO QUE ENTRA]",
+  "estaba": "[LO QUE ESTABA]",
+  "uniA": "[UNIVERSO A]",
+  "uniB": "[UNIVERSO B]",
+  "tieA": "[TIERRA A]",
+  "tieB": "[TIERRA B]",
+  "desde": "VISTA DESDE [TIERRA A]"
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "ficha_numero": 23,
+ "media_luz": 0.42,
+ "bloques": [
+  {
+   "tipo": "aula",
+   "toma": "t7",
+   "cuadros": 40,
+   "zoom": [
+    1,
+    1.015
+   ],
+   "enciende": 18
+  },
+  {
+   "tipo": "choque",
+   "fase": "u",
+   "toma": "t2",
+   "cuadros": 82,
+   "ritmo": 10,
+   "zoom": [
+    1,
+    1.03
+   ]
+  },
+  {
+   "tipo": "choque",
+   "fase": "c",
+   "toma": "t6",
+   "cuadros": 72,
+   "ritmo": 12,
+   "zoom": [
+    1,
+    1.025
+   ]
+  },
+  {
+   "tipo": "choque",
+   "fase": "x",
+   "toma": "t8",
+   "cuadros": 96,
+   "ritmo": 8,
+   "zoom": [
+    1,
+    1.03
+   ]
+  },
+  {
+   "tipo": "choque",
+   "fase": "r",
+   "toma": "t6",
+   "cuadros": 90,
+   "pie": 24,
+   "zoom": [
+    1,
+    1.03
+   ]
+  }
+ ]
+}

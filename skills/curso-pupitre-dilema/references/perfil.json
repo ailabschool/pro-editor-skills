@@ -1,0 +1,836 @@
+[
+ {
+  "id": "R01",
+  "grupo": "paleta",
+  "nombre": "Paleta de pantallas",
+  "valor": [
+   "#18100b 38.4 %",
+   "#392015 23.4 %",
+   "#723314 9.9 %",
+   "#352535 7.3 %",
+   "#715744 6.7 %",
+   "#cd8a43 5.1 %",
+   "#fccf7c 4.9 %",
+   "#cd1c16 4.3 %"
+  ],
+  "unidad": "hex y % de área",
+  "fuente": "mano, monitor, plegable, examen, ui_login, ui_tabla, ui_grafica",
+  "metodo": "k-medias Lab k=8 dentro del marco, mismo peso por imagen; fuera esquema y ficha: son fotos de un televisor",
+  "estado": "verificado"
+ },
+ {
+  "id": "R02",
+  "grupo": "paleta",
+  "nombre": "Paleta de aparatos",
+  "valor": [
+   "#160c08 24.8 %",
+   "#64411e 20.6 %",
+   "#866a3f 12.6 %",
+   "#1a101d 12.5 %",
+   "#371d0c 12.2 %",
+   "#48442c 8.9 %",
+   "#ce372a 5.1 %",
+   "#651710 3.3 %"
+  ],
+  "unidad": "hex y % de área",
+  "fuente": "mano, monitor, plegable, consola, sala",
+  "metodo": "igual, polígono de la carcasa menos el vidrio",
+  "estado": "verificado"
+ },
+ {
+  "id": "R03",
+  "grupo": "paleta",
+  "nombre": "Paleta de cuartos",
+  "valor": [
+   "#271910 30.8 %",
+   "#4b4033 19.5 %",
+   "#75532e 11.8 %",
+   "#50230f 11.7 %",
+   "#8d7b65 10.8 %",
+   "#dacbba 7.1 %",
+   "#9b3810 4.3 %",
+   "#da9142 3.9 %"
+  ],
+  "unidad": "hex y % de área",
+  "fuente": "oficina, sala, 9 set_*",
+  "metodo": "igual, cuadro completo; en sala sin las terminales",
+  "estado": "verificado"
+ },
+ {
+  "id": "R04",
+  "grupo": "paleta",
+  "nombre": "Negro (<40/255) por tipo de cuadro",
+  "valor": {
+   "primer plano de pantalla (examen, mano, plegable, ui_login, ui_tabla)": [
+    55.9,
+    75.1,
+    69.6,
+    89.8,
+    76.2
+   ],
+   "consola": 83.2,
+   "cuarto filmado (oficina, sala, plano_teatro, plano_juez)": [
+    51.1,
+    40.9,
+    42.5,
+    68.5
+   ],
+   "cuarto en foto fija de producción (7)": "9.9 a 24.7",
+   "monitor sobre fondo naranja": 18.8
+  },
+  "unidad": "% del cuadro",
+  "fuente": "9 imágenes, ui_*, set_*",
+  "metodo": "medir.py negro_pct",
+  "estado": "verificado"
+ },
+ {
+  "id": "R05",
+  "grupo": "paleta",
+  "nombre": "Mediana de luma",
+  "valor": {
+   "primer plano de pantalla": [
+    33,
+    23,
+    15,
+    22,
+    23
+   ],
+   "consola": 12,
+   "cuarto filmado": [
+    39,
+    48,
+    42,
+    31
+   ],
+   "monitor naranja": 90
+  },
+  "unidad": "0-255",
+  "fuente": "mismas, en el mismo orden",
+  "metodo": "medir.py mediana",
+  "estado": "verificado"
+ },
+ {
+  "id": "R06",
+  "grupo": "paleta",
+  "nombre": "Techo de luces p99",
+  "valor": {
+   "examen": 217,
+   "ui_login": 185,
+   "ui_tabla": 178,
+   "mano": 136,
+   "plegable": 138,
+   "consola": 160,
+   "oficina": 151,
+   "sala": 146
+  },
+  "unidad": "0-255",
+  "fuente": "mismas",
+  "metodo": "medir.py p99",
+  "estado": "verificado"
+ },
+ {
+  "id": "R07",
+  "grupo": "paleta",
+  "nombre": "Altas luces (>200)",
+  "valor": {
+   "oscuras": "0 a 0.6",
+   "examen": 8.7
+  },
+  "unidad": "% del cuadro",
+  "fuente": "mismas; oscuras = mano, plegable, consola, oficina, sala, ui_login, ui_tabla",
+  "metodo": "medir.py",
+  "estado": "verificado"
+ },
+ {
+  "id": "R08",
+  "grupo": "tubo",
+  "nombre": "Trazo de letra",
+  "valor": {
+   "monitor y ui_tabla": [
+    0.83,
+    0.56
+   ],
+   "ui_login": 0.83,
+   "aparato de mano": 1.4,
+   "plegable": 1.1
+  },
+  "unidad": "% del alto del marco",
+  "fuente": "rectificadas a 720 px",
+  "metodo": "mediana de corridas horizontales a media altura; en monitor (257 px de alto) el dato es techo por desenfoque",
+  "estado": "verificado"
+ },
+ {
+  "id": "R09",
+  "grupo": "tubo",
+  "nombre": "Altura de mayúscula",
+  "valor": {
+   "monitor y ui_tabla": "2.5 a 2.8",
+   "ui_login": 3.75,
+   "aparatos de mano": "5.7 a 6.2"
+  },
+  "unidad": "% del alto del marco",
+  "fuente": "rectificadas",
+  "metodo": "extensión de tinta a media altura en renglones sueltos",
+  "estado": "verificado"
+ },
+ {
+  "id": "R10",
+  "grupo": "tubo",
+  "nombre": "Trazo sobre mayúscula",
+  "valor": {
+   "rango": "0.18 a 0.33",
+   "ui_tabla": 0.222
+  },
+  "unidad": "razón",
+  "fuente": "rectificadas",
+  "metodo": "cociente; 0.222 es 2 px en letra de 9",
+  "estado": "verificado"
+ },
+ {
+  "id": "R11",
+  "grupo": "tubo",
+  "nombre": "Columnas en el ancho",
+  "valor": {
+   "monitor y ui_tabla": "59 a 64",
+   "ui_login": "44 a 50",
+   "aparatos de mano": "33 a 40"
+  },
+  "unidad": "caracteres",
+  "fuente": "rectificadas",
+  "metodo": "ancho entre avance medido en renglón de N conocido",
+  "estado": "verificado"
+ },
+ {
+  "id": "R12",
+  "grupo": "tubo",
+  "nombre": "Renglones en el alto",
+  "valor": {
+   "monitor y ui_tabla": 23
+  },
+  "unidad": "renglones",
+  "fuente": "monitor, ui_tabla",
+  "metodo": "interlínea leída con regla: 31 de 720 px",
+  "estado": "estimado"
+ },
+ {
+  "id": "R13",
+  "grupo": "tubo",
+  "nombre": "Renglones y columnas del examen",
+  "valor": {
+   "renglones": "16 a 18",
+   "columnas": "unas 42"
+  },
+  "unidad": "caracteres",
+  "fuente": "examen",
+  "metodo": "conteo a ojo sobre pantalla muy curvada",
+  "estado": "estimado"
+ },
+ {
+  "id": "R14",
+  "grupo": "tubo",
+  "nombre": "Paso de rejilla",
+  "valor": {
+   "monitor": 4.2,
+   "ui_tabla": 4.3,
+   "mano": 6.0,
+   "ui_grafica (columnas)": 7.5
+  },
+  "unidad": "% del alto del marco",
+  "fuente": "cajas sin texto",
+  "metodo": "autocorrelación; picos múltiplos a 2x, 3x y 4x",
+  "estado": "verificado"
+ },
+ {
+  "id": "R15",
+  "grupo": "tubo",
+  "nombre": "Contraste de rejilla sobre el fondo",
+  "valor": {
+   "mano": 8,
+   "monitor": 17,
+   "ui_tabla": 47
+  },
+  "unidad": "niveles de luma",
+  "fuente": "cajas sin texto",
+  "metodo": "p95 menos mediana",
+  "estado": "verificado"
+ },
+ {
+  "id": "R16",
+  "grupo": "tubo",
+  "nombre": "Radio de esquina del marco",
+  "valor": {
+   "ui_login": "5.7 a 7.6",
+   "ui_tabla": 6.6,
+   "monitor": "8 a 10"
+  },
+  "unidad": "% del alto del marco",
+  "fuente": "rectificadas",
+  "metodo": "pico de luma en la diagonal, r = d·√2/(√2−1); fuera las esquinas con adorno",
+  "estado": "verificado"
+ },
+ {
+  "id": "R17",
+  "grupo": "tubo",
+  "nombre": "Margen vidrio a marco de línea",
+  "valor": {
+   "monitor": "4 a 5 abajo y arriba, 3 a los lados"
+  },
+  "unidad": "% del alto del vidrio",
+  "fuente": "monitor",
+  "metodo": "leído con regla",
+  "estado": "estimado"
+ },
+ {
+  "id": "R18",
+  "grupo": "tubo",
+  "nombre": "Área en vídeo inverso",
+  "valor": {
+   "ui_tabla": 0.5,
+   "mano": 1.7,
+   "ui_login": 4.6,
+   "plegable": 6.9,
+   "monitor": 9.7,
+   "examen": 15.3
+  },
+  "unidad": "% de la pantalla",
+  "fuente": "rectificadas; el examen en polígono",
+  "metodo": "apertura de 2.6 trazos y cierre; el monitor incluye sus bandas rojas",
+  "estado": "verificado"
+ },
+ {
+  "id": "R19",
+  "grupo": "tubo",
+  "nombre": "Halo: distancia a media intensidad",
+  "valor": {
+   "rango": "0.38 a 0.50",
+   "ui_grafica": 0.75
+  },
+  "unidad": "trazos",
+  "fuente": "mano, monitor, plegable, ui_login, ui_tabla",
+  "metodo": "luma mediana contra distancia al borde de la tinta, sobre el valle",
+  "estado": "verificado"
+ },
+ {
+  "id": "R20",
+  "grupo": "tubo",
+  "nombre": "Halo: distancia a la décima parte",
+  "valor": {
+   "rango": "1.0 a 3.0"
+  },
+  "unidad": "trazos",
+  "fuente": "mismas",
+  "metodo": "igual, umbral 0.1",
+  "estado": "verificado"
+ },
+ {
+  "id": "R21",
+  "grupo": "tubo",
+  "nombre": "Halo a un trazo de distancia",
+  "valor": {
+   "rango": "0.11 a 0.24",
+   "mediana": 0.2
+  },
+  "unidad": "fracción del pico",
+  "fuente": "mismas",
+  "metodo": "igual",
+  "estado": "verificado"
+ },
+ {
+  "id": "R22",
+  "grupo": "tubo",
+  "nombre": "Fondo sobre pico",
+  "valor": {
+   "rango": "0.08 a 0.16"
+  },
+  "unidad": "razón de luma",
+  "fuente": "mismas",
+  "metodo": "p20 entre p99; examen 0.15 (33/219)",
+  "estado": "verificado"
+ },
+ {
+  "id": "R23",
+  "grupo": "tubo",
+  "nombre": "Color del trazo",
+  "valor": {
+   "núcleo": [
+    "#f3bd55",
+    "#b37242",
+    "#fff5e0"
+   ],
+   "cuerpo": [
+    "#d59141",
+    "#854522",
+    "#f3a140"
+   ],
+   "halo": [
+    "#391814",
+    "#301301",
+    "#3b1e0b"
+   ],
+   "fondo": [
+    "#141114",
+    "#1a120a",
+    "#35150b"
+   ]
+  },
+  "unidad": "hex",
+  "fuente": "ui_login, mano; tercer valor: monitor (núcleo) y ui_tabla",
+  "metodo": "medianas por zona",
+  "estado": "verificado"
+ },
+ {
+  "id": "R24",
+  "grupo": "tubo",
+  "nombre": "Tono de las luces",
+  "valor": {
+   "ui_login": "a* 15.8",
+   "ui_tabla": "a* 18.9",
+   "mano": "a* 10.2",
+   "examen": "a* 3.9 (#fed57d)"
+  },
+  "unidad": "Lab",
+  "fuente": "cuadro completo, 5 % más claro",
+  "metodo": "medir.py luces",
+  "estado": "verificado"
+ },
+ {
+  "id": "R25",
+  "grupo": "tubo",
+  "nombre": "Desfase de color rojo-verde",
+  "valor": {
+   "ui_login": 0.12
+  },
+  "unidad": "% del alto del marco",
+  "fuente": "ui_login",
+  "metodo": "correlación de fase entre canales; borde verde a la izquierda y rojo a la derecha. En JPEG sale 0 y no concluye",
+  "estado": "verificado"
+ },
+ {
+  "id": "R26",
+  "grupo": "tubo",
+  "nombre": "Malla de fósforo",
+  "valor": {
+   "x": 1.16,
+   "y": 1.3,
+   "amplitud": "5 a 9 %"
+  },
+  "unidad": "% del alto del marco",
+  "fuente": "plegable, barra encendida",
+  "metodo": "FFT del recorte; solo se ve en los llenos",
+  "estado": "verificado"
+ },
+ {
+  "id": "R27",
+  "grupo": "tubo",
+  "nombre": "Líneas de barrido",
+  "valor": "sin periodo detectable",
+  "unidad": "",
+  "fuente": "ui_login (802 px de alto)",
+  "metodo": "autocorrelación de renglones; el fondo varía 2.6 niveles por renglón",
+  "estado": "verificado"
+ },
+ {
+  "id": "R28",
+  "grupo": "tubo",
+  "nombre": "Curvatura: flecha sobre cuerda",
+  "valor": {
+   "monitor": 0.84,
+   "ui_login": 0.76,
+   "esquema": 0.87,
+   "ficha": "0.5 a 0.6",
+   "examen (vidrio muy bombeado)": "3.1 a 3.9",
+   "ui_tabla (gráfico plano)": 0.0
+  },
+  "unidad": "%",
+  "fuente": "líneas del marco",
+  "metodo": "seguimiento subpíxel y ajuste polinómico",
+  "estado": "verificado"
+ },
+ {
+  "id": "R29",
+  "grupo": "aparato",
+  "nombre": "Vidrio sobre la cara",
+  "valor": {
+   "mano": 75,
+   "plegable": 81,
+   "monitor": 60,
+   "terminal crema": 50,
+   "consola": 9
+  },
+  "unidad": "% de área",
+  "fuente": "polígonos leídos con regla",
+  "metodo": "cociente de áreas; vértices a ojo",
+  "estado": "estimado"
+ },
+ {
+  "id": "R30",
+  "grupo": "aparato",
+  "nombre": "Bisel medio",
+  "valor": {
+   "mano": 6.7,
+   "plegable": 5.0,
+   "monitor": 11,
+   "terminal crema": 15
+  },
+  "unidad": "% del ancho de la cara",
+  "fuente": "los mismos polígonos",
+  "metodo": "(1−√razón)/2",
+  "estado": "estimado"
+ },
+ {
+  "id": "R31",
+  "grupo": "aparato",
+  "nombre": "Radio de la carcasa",
+  "valor": {
+   "monitor": 9
+  },
+  "unidad": "% del ancho de la cara",
+  "fuente": "monitor",
+  "metodo": "leído con regla",
+  "estado": "estimado"
+ },
+ {
+  "id": "R32",
+  "grupo": "aparato",
+  "nombre": "Colores de carcasa",
+  "valor": {
+   "laca roja en luz": "#6c180f",
+   "laca roja en sombra": "#1d0504",
+   "aro rojo del monitor": "#601718",
+   "crema": "#75532b",
+   "latón": [
+    "#724d15",
+    "#736035"
+   ],
+   "madera": "#806641",
+   "verde": [
+    "#344629",
+    "#26271a"
+   ],
+   "tablero negro": "#0b0b09"
+  },
+  "unidad": "hex",
+  "fuente": "consola, monitor, sala, plegable",
+  "metodo": "mediana por parche",
+  "estado": "verificado"
+ },
+ {
+  "id": "R33",
+  "grupo": "aparato",
+  "nombre": "Teclas",
+  "valor": {
+   "colores de tecla distintos en la consola": "5 más 2 botones",
+   "naranja": "#683d20",
+   "blanca": "#55564c",
+   "crema": "#54533f",
+   "encendida": "#dcbe82",
+   "azul": "#192225",
+   "botón rojo": "#5a1616",
+   "botón verde": "#345326"
+  },
+  "unidad": "hex",
+  "fuente": "consola",
+  "metodo": "parches; el conteo es a ojo",
+  "estado": "verificado (color), estimado (conteo)"
+ },
+ {
+  "id": "R34",
+  "grupo": "aparato",
+  "nombre": "Tecla encendida contra apagada",
+  "valor": 2.4,
+  "unidad": "razón de luma",
+  "fuente": "consola",
+  "metodo": "192 entre 80",
+  "estado": "verificado"
+ },
+ {
+  "id": "R35",
+  "grupo": "aparato",
+  "nombre": "Materiales y desgaste",
+  "valor": "laca roja, tablero negro mate, lámina gris, latón, madera de poro abierto, plástico crema; mugre y golpes en cantos, nunca nuevo",
+  "unidad": "",
+  "fuente": "consola, plegable, mano, sala",
+  "metodo": "a ojo",
+  "estado": "estimado"
+ },
+ {
+  "id": "R36",
+  "grupo": "luz",
+  "nombre": "Contraste del cuadro p95/p50",
+  "valor": {
+   "primer plano y consola": "4.6 a 6.9",
+   "cuarto filmado": "2.0 a 3.3"
+  },
+  "unidad": "razón",
+  "fuente": "9 imágenes, ui_login, ui_tabla",
+  "metodo": "medir.py",
+  "estado": "verificado"
+ },
+ {
+  "id": "R37",
+  "grupo": "luz",
+  "nombre": "Separación cálido-frío",
+  "valor": {
+   "b* de luces menos sombras": "16 a 53",
+   "sombras": [
+    "#050403",
+    "#060507",
+    "#120e10",
+    "#191009"
+   ],
+   "nota": "las sombras son casi neutras (b* de −0.7 a 5), no cafés"
+  },
+  "unidad": "Lab",
+  "fuente": "consola, plegable, ui_login, oficina",
+  "metodo": "cuartil oscuro contra 5 % claro",
+  "estado": "verificado"
+ },
+ {
+  "id": "R38",
+  "grupo": "luz",
+  "nombre": "Fondo frío detrás del aparato cálido",
+  "valor": {
+   "plegable": "#2a3d27",
+   "consola": "#303838",
+   "persiana de oficina": "#6a6232"
+  },
+  "unidad": "hex",
+  "fuente": "las citadas",
+  "metodo": "mediana por parche",
+  "estado": "verificado"
+ },
+ {
+  "id": "R39",
+  "grupo": "luz",
+  "nombre": "Lámparas prácticas",
+  "valor": {
+   "luma del foco": "235 a 252",
+   "colores": [
+    "#fefeef",
+    "#ffeeb9",
+    "#f1dc86"
+   ],
+   "área >200": "menos de 0.1 % del cuadro"
+  },
+  "unidad": "",
+  "fuente": "oficina, sala",
+  "metodo": "parches y medir.py",
+  "estado": "verificado"
+ },
+ {
+  "id": "R40",
+  "grupo": "luz",
+  "nombre": "Dirección",
+  "valor": "llave alta y lateral o cenital; relleno mínimo; el tubo ilumina manos y bisel",
+  "unidad": "",
+  "fuente": "consola, plegable, sala, oficina",
+  "metodo": "a ojo",
+  "estado": "estimado"
+ },
+ {
+  "id": "R41",
+  "grupo": "luz",
+  "nombre": "Desenfoque del fondo",
+  "valor": {
+   "mano": "0.24 → 0.63 (2.6x)",
+   "plegable": "0.17 → 0.46 a 0.87 (2.7 a 5x)",
+   "monitor": "0.28 → 1.46 (5x)",
+   "cuartos": "1.1 a 1.9x"
+  },
+  "unidad": "sigma, % del alto del cuadro",
+  "fuente": "zonas en foco y de fondo",
+  "metodo": "contraste entre gradiente p99.8",
+  "estado": "verificado"
+ },
+ {
+  "id": "R42",
+  "grupo": "camara",
+  "nombre": "Área del vidrio en el cuadro",
+  "valor": {
+   "primer plano": [
+    42,
+    52
+   ],
+   "monitor frontal": 28,
+   "plegable": 17,
+   "consola": 3.5,
+   "terminales de sala": "1.5 a 2.6"
+  },
+  "unidad": "% del cuadro",
+  "fuente": "mano, examen; las citadas",
+  "metodo": "área del polígono",
+  "estado": "verificado"
+ },
+ {
+  "id": "R43",
+  "grupo": "camara",
+  "nombre": "Ángulo",
+  "valor": {
+   "giro": {
+    "mano": -13.6,
+    "plegable": 4.7,
+    "monitor": 0
+   },
+   "tipos": "picado en tres cuartos para aparatos; frontal para monitor"
+  },
+  "unidad": "grados",
+  "fuente": "polígonos",
+  "metodo": "borde superior del vidrio; tipo a ojo",
+  "estado": "verificado (giro), estimado (tipo)"
+ },
+ {
+  "id": "R44",
+  "grupo": "camara",
+  "nombre": "Simetría izquierda-derecha",
+  "valor": {
+   "cuarto institucional": "0.90 a 0.97 en 6 de 9 sets",
+   "fila y juez": [
+    0.71,
+    0.63
+   ],
+   "aparatos": "0.08 a 0.49",
+   "oficina y sala": [
+    -0.28,
+    -0.18
+   ]
+  },
+  "unidad": "correlación",
+  "fuente": "set_* y 9 imágenes",
+  "metodo": "luma borrosa contra su espejo",
+  "estado": "verificado"
+ },
+ {
+  "id": "R45",
+  "grupo": "movimiento",
+  "nombre": "Tecleo",
+  "valor": {
+   "nombre": "9 caracteres/s, 1 a 4 cuadros por tecla (2.7 de media)",
+   "clave": "6.5 caracteres/s, 3 a 4 cuadros"
+  },
+  "unidad": "",
+  "fuente": "cantina.mp4 2.6 a 3.9 s",
+  "metodo": "cuadros estabilizados y diferencia por región; 7 y 4 caracteres",
+  "estado": "verificado"
+ },
+ {
+  "id": "R46",
+  "grupo": "movimiento",
+  "nombre": "Espera antes de teclear",
+  "valor": 6,
+  "unidad": "cuadros de 24",
+  "fuente": "cantina.mp4",
+  "metodo": "del corte a la primera letra",
+  "estado": "verificado"
+ },
+ {
+  "id": "R47",
+  "grupo": "movimiento",
+  "nombre": "Botón que confirma",
+  "valor": "2 cuadros encendido, 2 apagado, 2 a 3 veces; luego lleno fijo con más halo",
+  "unidad": "cuadros de 24",
+  "fuente": "cantina.mp4 4.1 a 4.6 s",
+  "metodo": "diferencia por región",
+  "estado": "verificado"
+ },
+ {
+  "id": "R48",
+  "grupo": "movimiento",
+  "nombre": "Cambio de pantalla",
+  "valor": "de golpe, en 1 cuadro; ningún fundido dentro del tubo",
+  "unidad": "",
+  "fuente": "cantina.mp4 0.3 a 4.7 s y 30.4 a 33.2 s",
+  "metodo": "diferencia cuadro a cuadro",
+  "estado": "verificado"
+ },
+ {
+  "id": "R49",
+  "grupo": "movimiento",
+  "nombre": "Cámara en pantalla",
+  "valor": "acercamiento continuo, +14.7 % en 4 s (3.6 %/s)",
+  "unidad": "",
+  "fuente": "cantina.mp4 0.5 a 4.5 s",
+  "metodo": "ancho del marco por cuadro",
+  "estado": "verificado"
+ },
+ {
+  "id": "R50",
+  "grupo": "movimiento",
+  "nombre": "Planos del reel",
+  "valor": {
+   "mediana": 1.21,
+   "p10 a p90": "0.71 a 2.94",
+   "n": 26
+  },
+  "unidad": "s",
+  "fuente": "cantina.mp4 0 a 44 s",
+  "metodo": "scdet más lectura de la hoja; es montaje promocional, no ritmo de episodio",
+  "estado": "verificado"
+ },
+ {
+  "id": "R51",
+  "grupo": "movimiento",
+  "nombre": "Parpadeo de cursor",
+  "valor": "no medible: el cursor no parpadea en los planos legibles",
+  "unidad": "",
+  "fuente": "cantina.mp4",
+  "metodo": "diferencia por región",
+  "estado": "verificado"
+ },
+ {
+  "id": "R52",
+  "grupo": "movimiento",
+  "nombre": "Ritmo, sonido y habla del manual",
+  "valor": "12 dibujos/s; corte seco, mediana 2.2 s; 85 % de energía bajo 1,200 Hz; 4.6 LU; ≈120 palabras/min",
+  "unidad": "",
+  "fuente": "manual.mp4",
+  "metodo": "citado de BRIEF-COMUN.md; no se volvió a medir",
+  "estado": "verificado"
+ },
+ {
+  "id": "R53",
+  "grupo": "tono",
+  "nombre": "Patrón del texto en pantalla",
+  "valor": [
+   "rótulos de una a tres palabras, en mayúsculas; el cuerpo largo sí usa minúsculas",
+   "todo caso lleva número, fecha o clave",
+   "opciones con número o letra; una sola en vídeo inverso",
+   "lo grave va en un campo de formulario: ESTADO, dos puntos, y el participio en inverso",
+   "aviso de bloqueo en ventana, dos renglones: qué pasó y la causa técnica",
+   "sin adjetivos, disculpa ni signo dramático en el cuerpo"
+  ],
+  "unidad": "",
+  "fuente": "examen, plegable, mano, esquema, ficha, ui_*",
+  "metodo": "lectura",
+  "estado": "estimado"
+ },
+ {
+  "id": "R54",
+  "grupo": "composicion",
+  "nombre": "Multitud en retícula (manual animado)",
+  "valor": "de 80 a 110 figuras idénticas de una sola tinta y una sola distinta; la figura sola mide 39 % del alto y baja a la mitad al abrirse el cuadro",
+  "unidad": "figuras; % del alto",
+  "fuente": "manual.mp4, segundos 2 a 8",
+  "metodo": "altura de la figura medida por color; el conteo de figuras es a ojo sobre un cuadro",
+  "estado": "verificado (altura), estimado (conteo)"
+ },
+ {
+  "id": "R55",
+  "grupo": "letra",
+  "nombre": "Familia de letra en pantalla",
+  "valor": "mapa de bits de ancho fijo, sin remates, en mayúsculas para rótulos; celda cercana a 8×16. Sustituta libre: Spleen 8x16 (BSD de 2 cláusulas)",
+  "unidad": "familia",
+  "fuente": "mano, plegable, ui_login, ui_tabla",
+  "metodo": "identificación a ojo; proporción de celda a partir de R09 a R11",
+  "estado": "estimado"
+ },
+ {
+  "id": "R56",
+  "grupo": "letra",
+  "nombre": "Familia de letra en muros y carteles",
+  "valor": "grotesca condensada seminegra en mayúsculas: el renglón mide 9.0 veces su altura de mayúscula en 16 a 18 letras; en muros, neogrotesca pesada muy apretada. Sustitutas libres: Oswald 600 al 95 % y Arimo 700",
+  "unidad": "ancho/alto",
+  "fuente": "dossier del diseñador, lámina de carteles",
+  "metodo": "caja del renglón entre altura de mayúscula, en dos carteles",
+  "estado": "verificado (proporción), estimado (familia)"
+ }
+]

@@ -1,0 +1,94 @@
+{
+ "textos": {
+  "caso": "CASO [N]",
+  "titulo": "[TÍTULO DEL CASO]",
+  "sim": "SIM. [N]",
+  "incursion": "[NOMBRE DE LA INCURSIÓN]",
+  "uniA": "[UNIVERSO A]",
+  "uniB": "[UNIVERSO B]",
+  "tieA": "[TIERRA A]",
+  "tieB": "[TIERRA B]",
+  "desde": "VISTA DESDE [TIERRA A]"
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "pantalla",
+   "clase": "rotulo",
+   "valor": "[N]",
+   "lineas": [
+    "[TÍTULO DEL CAPÍTULO]",
+    "[SUBTÍTULO]"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "clase": "texto",
+   "cab": [
+    "LECCIÓN [N]",
+    "[TEMA]"
+   ],
+   "lineas": [
+    "[RENGLÓN UNO DE LA EXPLICACIÓN]",
+    "[RENGLÓN DOS]",
+    "[RENGLÓN TRES]",
+    "[RENGLÓN CUATRO]"
+   ]
+  },
+  {
+   "tipo": "choque",
+   "fase": "u"
+  },
+  {
+   "tipo": "choque",
+   "fase": "c"
+  },
+  {
+   "tipo": "pantalla",
+   "clase": "dato",
+   "cab": [
+    "LECCIÓN [N]",
+    "[TEMA]"
+   ],
+   "lineas": [
+    "[QUÉ SE MIDE]"
+   ],
+   "valor": "08:00:00",
+   "nota": "[QUÉ SIGNIFICA]",
+   "focos": [
+    42,
+    42
+   ]
+  },
+  {
+   "tipo": "choque",
+   "fase": "x"
+  },
+  {
+   "tipo": "pantalla",
+   "clase": "lista",
+   "cab": [
+    "LECCIÓN [N]",
+    "OPCIONES"
+   ],
+   "lineas": [
+    "[OPCIÓN UNO]",
+    "[OPCIÓN DOS]",
+    "[OPCIÓN TRES]"
+   ],
+   "marca": 1,
+   "focos": [
+    42,
+    0
+   ]
+  },
+  {
+   "tipo": "choque",
+   "fase": "r"
+  }
+ ],
+ "pantalla_completa": true
+}

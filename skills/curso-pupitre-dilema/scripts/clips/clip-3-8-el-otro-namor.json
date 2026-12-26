@@ -1,0 +1,59 @@
+{
+ "textos": {
+  "sim": "INCURSIÓN",
+  "incursion": "DOS TIERRAS",
+  "tieA": "TU PLANETA",
+  "tieB": "EL OTRO",
+  "desde": "VISTA DESDE TU PLANETA",
+  "uniA": "TU UNIVERSO",
+  "uniB": "EL OTRO",
+  "caso": "DILEMA 1.1",
+  "titulo": "INCURSIÓN",
+  "enunciado": [
+   "TIENES OCHO HORAS PARA EVITAR QUE DOS",
+   "PLANETAS TIERRA CHOQUEN. LA ÚNICA",
+   "SALIDA ES DESTRUIR UNO DE LOS DOS."
+  ],
+  "opA": "TU PLANETA",
+  "opB": "EL OTRO",
+  "afA": "TU TIERRA",
+  "afB": "LA OTRA TIERRA",
+  "cuenta": ""
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "pantalla",
+   "clase": "espejo",
+   "toma": "plano",
+   "ritmo": 20,
+   "cab": [
+    "3.8",
+    "EL OTRO NAMOR"
+   ],
+   "datos": {
+    "a": "NUESTRO NAMOR",
+    "b": "EL OTRO NAMOR",
+    "frase": "DEBE DESAPARECER"
+   },
+   "nota": "TENDRÍA LAS MISMAS RAZONES"
+  },
+  {
+   "tipo": "pantalla",
+   "clase": "texto",
+   "toma": "t6",
+   "cab": [
+    "3.9",
+    "IMPERATIVO CATEGÓRICO"
+   ],
+   "lineas": [
+    "¿QUERRÍAMOS QUE LAS REGLAS CON LAS",
+    "QUE ACTUAMOS SE CONVIRTIERAN EN",
+    "REGLAS PARA TODOS?"
+   ]
+  }
+ ]
+}

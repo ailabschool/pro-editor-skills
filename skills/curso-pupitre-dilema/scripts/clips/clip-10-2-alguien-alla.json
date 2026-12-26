@@ -1,0 +1,49 @@
+{
+ "textos": {
+  "sim": "INCURSIÓN",
+  "incursion": "DOS TIERRAS",
+  "tieA": "TU PLANETA",
+  "tieB": "EL OTRO",
+  "desde": "VISTA DESDE TU PLANETA",
+  "uniA": "TU UNIVERSO",
+  "uniB": "EL OTRO",
+  "cuenta": "",
+  "caso": "DILEMA 1.1",
+  "titulo": "INCURSIÓN",
+  "enunciado": [
+   "TIENES OCHO HORAS PARA EVITAR QUE DOS",
+   "PLANETAS TIERRA CHOQUEN. LA ÚNICA",
+   "SALIDA ES DESTRUIR UNO DE LOS DOS."
+  ],
+  "opA": "TU PLANETA",
+  "opB": "EL OTRO",
+  "afA": "TU TIERRA",
+  "afB": "LA OTRA TIERRA"
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "escenas": [
+  {
+   "tipo": "pantalla",
+   "clase": "espejo",
+   "toma": "plano",
+   "ritmo": 20,
+   "cab": [
+    "10.2",
+    "TE QUEDAN SEGUNDOS"
+   ],
+   "datos": {
+    "a": "TÚ",
+    "b": "ALGUIEN ALLÁ",
+    "frase": "PUEDE DESTRUIRLO"
+   },
+   "nota": "ESA PERSONA PIENSA EN SU FAMILIA"
+  },
+  {
+   "tipo": "abierto",
+   "cuadros": 84
+  }
+ ]
+}

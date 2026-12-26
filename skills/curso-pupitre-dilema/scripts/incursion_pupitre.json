@@ -1,0 +1,112 @@
+{
+ "fps": 24,
+ "semilla": 3,
+ "textos": {
+  "caso": "CASO [N]",
+  "titulo": "[TÍTULO DEL CASO]",
+  "enunciado": [
+   "[ENUNCIADO DEL DILEMA, RENGLÓN UNO]",
+   "[RENGLÓN DOS]",
+   "[RENGLÓN TRES]"
+  ],
+  "opA": "[OPCIÓN A]",
+  "afA": "[A QUIÉN AFECTA]",
+  "opB": "[OPCIÓN B]",
+  "afB": "[A QUIÉN AFECTA]",
+  "nombre": "[NOMBRE]",
+  "quien": "[QUIÉN ES]",
+  "pierde": "[QUÉ PIERDE]",
+  "conserva": "[QUÉ CONSERVA]",
+  "estado": "[ESTADO]",
+  "quienes": [
+   "[QUIÉN]",
+   "[QUIÉN]",
+   "[QUIÉN]"
+  ],
+  "lugar": "[LUGAR, HORA]",
+  "nota": "[NOTA AL PIE DEL CASO]",
+  "sim": "SIM. [N]",
+  "incursion": "[NOMBRE DE LA INCURSIÓN]",
+  "entra": "[LO QUE ENTRA]",
+  "estaba": "[LO QUE ESTABA]"
+ },
+ "afectados": {
+  "A": 42,
+  "B": 42
+ },
+ "ficha_numero": 23,
+ "media_luz": 0.42,
+ "bloques": [
+  {
+   "tipo": "aula",
+   "toma": "t7",
+   "cuadros": 48,
+   "zoom": [
+    1,
+    1.02
+   ],
+   "enciende": 24
+  },
+  {
+   "tipo": "incursion",
+   "fase": "arma",
+   "toma": "t2",
+   "cuadros": 60,
+   "zoom": [
+    1,
+    1.02
+   ]
+  },
+  {
+   "tipo": "incursion",
+   "fase": "avanza",
+   "toma": "t8",
+   "cuadros": 40,
+   "zoom": [
+    1,
+    1.015
+   ],
+   "de": 0,
+   "a": 2,
+   "paso": 10
+  },
+  {
+   "tipo": "incursion",
+   "fase": "avanza",
+   "toma": "t6",
+   "cuadros": 44,
+   "zoom": [
+    1,
+    1.015
+   ],
+   "de": 2,
+   "a": 4,
+   "paso": 10
+  },
+  {
+   "tipo": "incursion",
+   "fase": "avanza",
+   "toma": "t2",
+   "cuadros": 30,
+   "zoom": [
+    1,
+    1.01
+   ],
+   "de": 4,
+   "a": 5,
+   "paso": 10
+  },
+  {
+   "tipo": "incursion",
+   "fase": "queda",
+   "toma": "t8",
+   "cuadros": 108,
+   "zoom": [
+    1,
+    1.03
+   ],
+   "a": 5,
+   "pie": 36
+  }
+ ]
+}
