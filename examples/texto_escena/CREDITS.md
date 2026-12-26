@@ -37,6 +37,6 @@ Licencia: **Mixkit Stock Video Free License**, comprobada en la ficha de cada id
 | Instrument Serif, Inter y las demás tipografías | `kit/fonts` | SIL OFL 1.1 / Apache 2.0 (el archivo de licencia va junto a cada fuente) |
 | Papel, letras de recorte, iconos y fichas | Dibujados por código en `kit/fx/te_texto_escena.py` | Del proyecto |
 
-## Clips que siguen en `src/` y ya no usa el ejemplo
+## Clips del muestrario (`edl_muestrario_169.json` y `_916.json`)
 
-`banquero.mp4`, `joven.mp4` y `mujer.mp4` (archive.org `Usingthe1947`, «Using the Bank», 1947, Encyclopaedia Britannica Films, Prelinger Archives) y los cinco paisajes (Servicio de Parques Nacionales de EE. UU.) son de dominio público. Eran del ejemplo anterior; se dejan por si alguien tiene un EDL que los nombre.
+`banquero.mp4`, `joven.mp4` y `mujer.mp4` (archive.org `Usingthe1947`, «Using the Bank», 1947, Encyclopaedia Britannica Films, Prelinger Archives) y los cinco paisajes (Servicio de Parques Nacionales de EE. UU.) son de dominio público. El muestrario enseña cada recurso por separado.

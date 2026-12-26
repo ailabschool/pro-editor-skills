@@ -1,0 +1,647 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "finish": {
+  "vignette": 0.12,
+  "grain": 0.03,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "src": "src/joven.mp4",
+   "dur": 54,
+   "in": 1.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_hueca",
+     "start": 0,
+     "dur": 54,
+     "texto": "AHORRA",
+     "mascara": "persona",
+     "y": 0.37,
+     "alto": 0.52
+    }
+   ]
+  },
+  {
+   "src": "src/banquero.mp4",
+   "dur": 54,
+   "in": 1.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_detras",
+     "start": 0,
+     "dur": 54,
+     "texto": "CONFÍA",
+     "mascara": "persona",
+     "y": 0.245,
+     "alto": 0.56,
+     "color": "#fff3d9"
+    }
+   ]
+  },
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "dur": 54,
+   "in": 0.3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.12,
+     1.16
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     -0.055,
+     -0.055
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_detras",
+     "start": 0,
+     "dur": 54,
+     "texto": "LEJOS",
+     "mascara": "oscuro",
+     "y": 0.72,
+     "alto": 0.6,
+     "color": "#fff3d9",
+     "velo": 0.1,
+     "piso": true,
+     "umbral": 0.16,
+     "suave": 0.03
+    }
+   ]
+  },
+  {
+   "src": "src/mujer.mp4",
+   "dur": 54,
+   "in": 0.2,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.165,
+     0.165
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_orbita",
+     "start": 0,
+     "dur": 54,
+     "texto": "todo lo que hoy te rodea alguien lo decidió antes",
+     "cada": 4,
+     "inicio": 3,
+     "claves": [
+      "decidió"
+     ],
+     "acento": "#ffc83d",
+     "x": 0.5,
+     "y": 0.335,
+     "radio": 0.4
+    }
+   ]
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 54,
+   "in": 0.3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_rellena",
+     "start": 0,
+     "dur": 54,
+     "texto": "CAÑÓN",
+     "relleno": [
+      "#ff4631",
+      "#ffc83d",
+      "#fff1c2"
+     ],
+     "alto": 0.62
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "color": "#efe7d8",
+   "dur": 54,
+   "gfx": [
+    {
+     "type": "te_rellena",
+     "start": 0,
+     "dur": 54,
+     "texto": "RÍO",
+     "relleno": "src/rio_rapido_pinos.mp4",
+     "alto": 0.86,
+     "oscurece": 0,
+     "sombra": 0.22,
+     "foco_y": 0.62
+    }
+   ]
+  },
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 54,
+   "in": 0.3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_cruza",
+     "start": 0,
+     "dur": 54,
+     "texto": "el paisaje no cambia, cambia quien lo mira",
+     "cada": 5,
+     "inicio": 3,
+     "claves": [
+      "quien"
+     ],
+     "acento": "#ffc83d"
+    }
+   ]
+  },
+  {
+   "src": "src/risco_redwall_cielo.mp4",
+   "dur": 54,
+   "in": 0.3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_escalera",
+     "start": 0,
+     "dur": 54,
+     "niveles": [
+      "esto no es",
+      "un",
+      "MURO"
+     ],
+     "cada": 6,
+     "inicio": 3,
+     "y": 0.2,
+     "acento": "#ff4631"
+    }
+   ]
+  },
+  {
+   "src": "src/joven.mp4",
+   "dur": 54,
+   "in": 4.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_lista",
+     "start": 0,
+     "dur": 54,
+     "lineas": [
+      "abrir la cuenta",
+      "guardar cada semana",
+      "no tocarla",
+      "esperar"
+     ],
+     "cada": 11,
+     "inicio": 3,
+     "y": 0.53,
+     "alto": 0.082,
+     "acento": "#ffc83d"
+    }
+   ]
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 14,
+   "in": 2.6,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/risco_redwall_cielo.mp4",
+   "dur": 14,
+   "in": 2.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.2,
+     1.24
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 13,
+   "in": 1.6,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.3,
+     1.34
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 13,
+   "in": 1.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "src": "src/banquero.mp4",
+   "dur": 54,
+   "in": 4.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_tachado",
+     "start": 0,
+     "dur": 54,
+     "texto": "nadie te lo va a explicar",
+     "cada": 5,
+     "inicio": 2,
+     "sale": 16,
+     "acento": "#ff4631"
+    }
+   ]
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 54,
+   "in": 1.4,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.3,
+     1.36
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_descifra",
+     "start": 0,
+     "dur": 54,
+     "texto": "PACIENCIA",
+     "resuelve": 20,
+     "inicio": 2,
+     "cambia": 4,
+     "acento": "#ffc83d"
+    }
+   ]
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 54,
+   "in": 2.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_recortes",
+     "start": 0,
+     "dur": 54,
+     "texto": "SIN PRISA",
+     "cada": 3,
+     "inicio": 2,
+     "semilla": 4
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "color": "#0b0b0f",
+   "dur": 54,
+   "gfx": [
+    {
+     "type": "te_fichas",
+     "start": 0,
+     "dur": 54,
+     "cada": 17,
+     "inicio": 1,
+     "acento": "#ff4631",
+     "pasos": [
+      {
+       "palabra": "IDEA",
+       "iconos": [
+        "foco",
+        "rayo"
+       ],
+       "sub": "primero se te ocurre"
+      },
+      {
+       "palabra": "PRUEBA",
+       "iconos": [
+        "engrane",
+        "ojo",
+        "flecha"
+       ],
+       "sub": "luego la pones a trabajar"
+      },
+      {
+       "palabra": "HÁBITO",
+       "iconos": [
+        "corazon",
+        "reloj"
+       ],
+       "sub": "y al final ya es tuya"
+      }
+     ],
+     "fuente": "sans"
+    }
+   ]
+  },
+  {
+   "src": "src/nubes_atardecer.mp4",
+   "dur": 54,
+   "in": 3.6,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.03
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_cielo",
+     "start": 0,
+     "dur": 54,
+     "texto": "MIRA ARRIBA",
+     "color": "#efe6d2",
+     "cada": 6,
+     "inicio": 6,
+     "mascara": "oscuro",
+     "piso": true,
+     "umbral": 0.24,
+     "suave": 0.03,
+     "fuente": "sans",
+     "alto": 0.26
+    }
+   ]
+  },
+  {
+   "scene": "te_barrido",
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 54,
+   "texto": "todo|camino|empieza|quieto",
+   "barre": 26,
+   "inicio": 2,
+   "fondo": "#f4f1ea",
+   "fuente": "sans"
+  },
+  {
+   "src": "src/joven.mp4",
+   "dur": 54,
+   "in": 7.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.0
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "te_remate",
+     "start": 0,
+     "dur": 54,
+     "antes": "no era suerte,",
+     "texto": "era constancia",
+     "coletilla": "CADA SEMANA",
+     "inicio": 10,
+     "crece": 10,
+     "acento": "#fff3d9"
+    }
+   ]
+  }
+ ],
+ "captions": [],
+ "gfx": [
+  {
+   "type": "te_enumera",
+   "start": 486,
+   "dur": 54,
+   "nombres": [
+    "Arizona",
+    "Utah",
+    "Nevada",
+    "Colorado"
+   ],
+   "tiempos": [
+    0,
+    14,
+    28,
+    41
+   ],
+   "acento": "#ffc83d"
+  }
+ ]
+}

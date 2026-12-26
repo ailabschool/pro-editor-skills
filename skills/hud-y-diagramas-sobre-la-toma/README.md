@@ -14,6 +14,19 @@ El mismo ejemplo en horizontal (16:9) y en vertical (9:16): «El portero hizo bi
 
 ![Los mismos momentos en 16:9 y 9:16](formatos.jpg)
 
+<!-- piezas -->
+## Sus 11 piezas, una por una
+
+<table>
+<tr><td align="left" valign="top"><img src="../../docs/galeria/piezas/hud-y-diagramas-sobre-la-toma/caja.webp" width="290" alt="Caja que sigue: marca el balón y lo acompaña"><br><b>Caja que sigue</b><br><sub>Marca el balón y lo acompaña.</sub></td><td align="left" valign="top"><img src="../../docs/galeria/piezas/hud-y-diagramas-sobre-la-toma/puntos.webp" width="290" alt="Puntos rastreados: líneas entre partes del cuerpo"><br><b>Puntos rastreados</b><br><sub>Líneas entre partes del cuerpo.</sub></td><td align="left" valign="top"><img src="../../docs/galeria/piezas/hud-y-diagramas-sobre-la-toma/estela.webp" width="290" alt="Estela: el camino que dejó el balón"><br><b>Estela</b><br><sub>El camino que dejó el balón.</sub></td></tr>
+<tr><td align="left" valign="top"><img src="../../docs/galeria/piezas/hud-y-diagramas-sobre-la-toma/neon.webp" width="290" alt="Círculo a mano: trazo de luz sobre alto contraste"><br><b>Círculo a mano</b><br><sub>Trazo de luz sobre alto contraste.</sub></td><td align="left" valign="top"><img src="../../docs/galeria/piezas/hud-y-diagramas-sobre-la-toma/titulares.webp" width="290" alt="Titulares: una nota cada tres cuadros"><br><b>Titulares</b><br><sub>Una nota cada tres cuadros.</sub></td><td align="left" valign="top"><img src="../../docs/galeria/piezas/hud-y-diagramas-sobre-la-toma/cifra.webp" width="290" alt="Cifra con fuente: cuenta hasta el dato y dice de dónde sale"><br><b>Cifra con fuente</b><br><sub>Cuenta hasta el dato y dice de dónde sale.</sub></td></tr>
+<tr><td align="left" valign="top"><img src="../../docs/galeria/piezas/hud-y-diagramas-sobre-la-toma/angulo.webp" width="290" alt="Ángulo a escala: el dibujo nace del balón"><br><b>Ángulo a escala</b><br><sub>El dibujo nace del balón.</sub></td><td align="left" valign="top"><img src="../../docs/galeria/piezas/hud-y-diagramas-sobre-la-toma/zonas.webp" width="290" alt="Zonas: divide la portería y compara"><br><b>Zonas</b><br><sub>Divide la portería y compara.</sub></td><td align="left" valign="top"><img src="../../docs/galeria/piezas/hud-y-diagramas-sobre-la-toma/testigo.webp" width="290" alt="Recuadro: el mismo momento desde otro ángulo"><br><b>Recuadro</b><br><sub>El mismo momento desde otro ángulo.</sub></td></tr>
+<tr><td align="left" valign="top"><img src="../../docs/galeria/piezas/hud-y-diagramas-sobre-la-toma/cotas.webp" width="290" alt="Medidas: líneas y números sobre la imagen"><br><b>Medidas</b><br><sub>Líneas y números sobre la imagen.</sub></td><td align="left" valign="top"><img src="../../docs/galeria/piezas/hud-y-diagramas-sobre-la-toma/formas.webp" width="290" alt="Formas de luz: flechas, coronas y tachones a mano"><br><b>Formas de luz</b><br><sub>Flechas, coronas y tachones a mano.</sub></td><td></td></tr>
+</table>
+
+[▶ Las 11 en un solo video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/piezas-hud-y-diagramas-sobre-la-toma.mp4)
+<!-- /piezas -->
+
 ## Úsala
 
 - **Instalarla en Claude:** descarga las partes ([1](../../dist/hud-y-diagramas-sobre-la-toma.skill.part00) · [2](../../dist/hud-y-diagramas-sobre-la-toma.skill.part01) · [3](../../dist/hud-y-diagramas-sobre-la-toma.skill.part02)) y júntalas: `cat hud-y-diagramas-sobre-la-toma.skill.part* > hud-y-diagramas-sobre-la-toma.skill`.
