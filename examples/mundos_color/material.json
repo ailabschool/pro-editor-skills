@@ -1,0 +1,133 @@
+{
+ "aviso": "Clips de Mixkit (Mixkit Stock Video Free License): se pueden usar dentro de un video, pero no redistribuir sueltos; por eso no vienen en el repo y este comando los baja y corta.",
+ "archivos": [
+  {
+   "a": "src/d_nuca.mp4",
+   "url": "https://assets.mixkit.co/videos/40033/40033-1080.mp4",
+   "ini": 0.2,
+   "dur": 10.0,
+   "fps": 24,
+   "que": "desierto: quien maneja, de espaldas, sombrero y sol; al final gira a perfil"
+  },
+  {
+   "a": "src/d_volante.mp4",
+   "url": "https://assets.mixkit.co/videos/40032/40032-1080.mp4",
+   "ini": 12.6,
+   "dur": 5.6,
+   "fps": 24,
+   "que": "desierto: manos en el volante"
+  },
+  {
+   "a": "src/d_jeep.mp4",
+   "url": "https://assets.mixkit.co/videos/40043/40043-1080.mp4",
+   "ini": 0.2,
+   "dur": 4.6,
+   "fps": 24,
+   "que": "desierto: el coche cruza de izquierda a derecha con alguien de pie"
+  },
+  {
+   "a": "src/d_lejos.mp4",
+   "url": "https://assets.mixkit.co/videos/40042/40042-1080.mp4",
+   "ini": 0.4,
+   "dur": 16.0,
+   "fps": 24,
+   "que": "desierto: el coche levanta polvo y se aleja"
+  },
+  {
+   "a": "src/c_guantes.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/99875/1717184365/99875-video-1080.mp4",
+   "ini": 0.2,
+   "dur": 5.4,
+   "fps": 24,
+   "que": "ciudad: guantes en el manubrio"
+  },
+  {
+   "a": "src/c_casco.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/99872/1717184136/99872-video-1080.mp4",
+   "ini": 0.4,
+   "dur": 3.4,
+   "fps": 24,
+   "que": "ciudad: casco de perfil"
+  },
+  {
+   "a": "src/c_lado.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/99865/1717182587/99865-video-1080.mp4",
+   "ini": 4.0,
+   "dur": 3.0,
+   "fps": 24,
+   "que": "ciudad: quien conduce, de lado"
+  },
+  {
+   "a": "src/c_puno.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/99868/1717182750/99868-video-1080.mp4",
+   "ini": 0.2,
+   "dur": 3.0,
+   "fps": 24,
+   "que": "ciudad: el puño en el acelerador"
+  },
+  {
+   "a": "src/c_nuca.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100235/1722465546/100235-video-1080.mp4",
+   "ini": 0.6,
+   "dur": 5.0,
+   "fps": 24,
+   "que": "ciudad: de espaldas, centrado"
+  },
+  {
+   "a": "src/c_nuca2.mp4",
+   "url": "https://assets.mixkit.co/active_storage/video_items/100236/1722465707/100236-video-1080.mp4",
+   "ini": 7.4,
+   "dur": 3.0,
+   "fps": 24,
+   "que": "ciudad: de espaldas, más cerca"
+  },
+  {
+   "a": "src/m_mano.mp4",
+   "url": "https://assets.mixkit.co/videos/41054/41054-1080.mp4",
+   "ini": 3.0,
+   "dur": 10.6,
+   "fps": 24,
+   "que": "montaña: la mano se agarra de la roca, rostro"
+  },
+  {
+   "a": "src/m_perfil.mp4",
+   "url": "https://assets.mixkit.co/videos/41044/41044-1080.mp4",
+   "ini": 0.2,
+   "dur": 5.0,
+   "fps": 24,
+   "que": "montaña: brazo y perfil contra la pared"
+  },
+  {
+   "a": "src/m_nuca.mp4",
+   "url": "https://assets.mixkit.co/videos/41046/41046-1080.mp4",
+   "ini": 4.6,
+   "dur": 3.6,
+   "fps": 24,
+   "que": "montaña: de espaldas, trepando"
+  },
+  {
+   "a": "src/m_cielo.mp4",
+   "url": "https://assets.mixkit.co/videos/41047/41047-1080.mp4",
+   "ini": 4.6,
+   "dur": 3.6,
+   "fps": 24,
+   "que": "montaña: cuerpo entero contra el cielo"
+  },
+  {
+   "a": "src/m_cuerda.mp4",
+   "url": "https://assets.mixkit.co/videos/41048/41048-1080.mp4",
+   "ini": 4.0,
+   "dur": 3.2,
+   "fps": 24,
+   "que": "montaña: cuelga de la cuerda"
+  },
+  {
+   "a": "src/m_lejos.mp4",
+   "url": "https://assets.mixkit.co/videos/41069/41069-1080.mp4",
+   "ini": 0.3,
+   "dur": 6.0,
+   "fps": 24,
+   "que": "montaña: una mota blanca en la pared"
+  }
+ ]
+}

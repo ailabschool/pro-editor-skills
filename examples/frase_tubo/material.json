@@ -1,0 +1,12 @@
+{
+ "aviso": "Clip de Mixkit (Mixkit Stock Video Free License): se puede usar dentro de un video, pero no redistribuir suelto; por eso no viene en el repo y este comando lo baja y corta.",
+ "archivos": [
+  {
+   "a": "src/cama.mp4",
+   "url": "https://assets.mixkit.co/videos/31413/31413-1080.mp4",
+   "ini": 0,
+   "dur": 5,
+   "fps": "30000/1001"
+  }
+ ]
+}

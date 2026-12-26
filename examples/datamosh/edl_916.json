@@ -1,0 +1,918 @@
+{
+ "formato": "9:16",
+ "fps": 30,
+ "finish": {
+  "vignette": 0.12,
+  "grain": 0.03,
+  "bloom": 0.1,
+  "soft": 0,
+  "ca": 0.001,
+  "cap": 0.95,
+  "scanlines": 0
+ },
+ "shots": [
+  {
+   "scene": "dm_ruptura",
+   "dur": 403,
+   "look": "none",
+   "tomas": {
+    "ojo": {
+     "src": "src/ojo.mp4",
+     "zoom": 1.25,
+     "zoom_v": 0.7,
+     "c": [
+      0.5,
+      0.47
+     ],
+     "dur": 1.9,
+     "in": 2.0
+    },
+    "girasol": {
+     "src": "src/girasol.mp4",
+     "zoom": 1.15,
+     "zoom_v": 0.52,
+     "c": [
+      0.6,
+      0.5
+     ],
+     "dur": 3.6,
+     "in": 0
+    },
+    "hongo": {
+     "src": "src/hongo.mp4",
+     "zoom": 1.05,
+     "zoom_v": 0.6,
+     "c": [
+      0.5,
+      0.56
+     ],
+     "dur": 1.6,
+     "in": 0
+    },
+    "reloj": {
+     "src": "src/reloj.mp4",
+     "zoom": 1.5,
+     "zoom_v": 1.2,
+     "c": [
+      0.34,
+      0.33
+     ],
+     "dur": 3.6,
+     "in": 0
+    },
+    "luna": {
+     "src": "src/luna.mp4",
+     "zoom": 2.3,
+     "zoom_v": 1.35,
+     "c": [
+      0.385,
+      0.69
+     ],
+     "c_fin": [
+      0.6,
+      0.42
+     ],
+     "dur": 1.2,
+     "in": 0
+    },
+    "tunel": {
+     "src": "src/tunel.mp4",
+     "zoom": 1.35,
+     "zoom_v": 0.72,
+     "c": [
+      0.42,
+      0.6
+     ],
+     "dur": 3.4,
+     "in": 0
+    },
+    "onda": {
+     "src": "src/onda.mp4",
+     "zoom": 1.3,
+     "zoom_v": 1.04,
+     "c": [
+      0.5,
+      0.55
+     ],
+     "dur": 3.6,
+     "in": 0
+    },
+    "bosque": {
+     "src": "src/bosque.mp4",
+     "zoom": 1.1,
+     "zoom_v": 1,
+     "c": [
+      0.55,
+      0.45
+     ],
+     "dur": 3.6,
+     "in": 0
+    },
+    "fibra": {
+     "src": "src/fibra.mp4",
+     "zoom": 1.15,
+     "zoom_v": 0.75,
+     "c": [
+      0.68,
+      0.45
+     ],
+     "dur": 3.6,
+     "in": 0
+    },
+    "cara": {
+     "src": "src/cara.mp4",
+     "zoom": 1.1,
+     "zoom_v": 0.85,
+     "c": [
+      0.52,
+      0.52
+     ],
+     "dur": 3.6,
+     "in": 0
+    },
+    "mirada": {
+     "src": "src/mirada.mp4",
+     "zoom": 1.1,
+     "zoom_v": 1,
+     "c": [
+      0.55,
+      0.5
+     ],
+     "dur": 3.0,
+     "in": 0
+    },
+    "corteza": {
+     "src": "src/corteza.mp4",
+     "zoom": 1.0,
+     "zoom_v": 1,
+     "c": [
+      0.5,
+      0.5
+     ],
+     "dur": 2.6,
+     "in": 0
+    },
+    "tinta": {
+     "src": "src/tinta.mp4",
+     "zoom": 1.0,
+     "zoom_v": 1,
+     "c": [
+      0.5,
+      0.4
+     ],
+     "dur": 3.6,
+     "in": 0
+    },
+    "fuego": {
+     "src": "src/fuego.mp4",
+     "zoom": 1.0,
+     "zoom_v": 1,
+     "c": [
+      0.5,
+      0.5
+     ],
+     "dur": 2.6,
+     "in": 0
+    },
+    "tarantula": {
+     "src": "src/tarantula.mp4",
+     "zoom": 1.3,
+     "zoom_v": 1.04,
+     "c": [
+      0.5,
+      0.5
+     ],
+     "dur": 3.6,
+     "in": 0
+    }
+   },
+   "golpes": [
+    [
+     0,
+     "ojo",
+     "resta",
+     "corteza",
+     0.5
+    ],
+    [
+     4,
+     "ojo",
+     "claro",
+     "corteza",
+     0.16
+    ],
+    [
+     16,
+     "ojo",
+     "canal",
+     "girasol",
+     0.3
+    ],
+    [
+     19,
+     "ojo",
+     "resta",
+     "fibra",
+     0.3
+    ],
+    [
+     23,
+     "ojo",
+     "claro",
+     "onda",
+     0.2
+    ],
+    [
+     39,
+     "girasol",
+     "canal",
+     "ojo",
+     0.4
+    ],
+    [
+     42,
+     "girasol",
+     "canal",
+     "bosque",
+     0.35
+    ],
+    [
+     50,
+     "girasol",
+     "toma",
+     "tinta",
+     0.14
+    ],
+    [
+     74,
+     "girasol",
+     "pliega",
+     "ojo",
+     0.3
+    ],
+    [
+     77,
+     "corteza",
+     "canal",
+     "onda",
+     0.5
+    ],
+    [
+     81,
+     "corteza",
+     "resta",
+     "tarantula",
+     0.5
+    ],
+    [
+     84,
+     "bosque",
+     "canal",
+     "corteza",
+     0.5
+    ],
+    [
+     87,
+     "hongo",
+     "resta",
+     "tinta",
+     0.4
+    ],
+    [
+     90,
+     "hongo",
+     "canal",
+     "corteza",
+     0.4
+    ],
+    [
+     93,
+     "hongo",
+     "ocre",
+     "corteza",
+     0.22
+    ],
+    [
+     108,
+     "bosque",
+     "canal",
+     "tinta",
+     0.4
+    ],
+    [
+     109,
+     "fuego",
+     "resta",
+     "corteza",
+     0.4
+    ],
+    [
+     111,
+     "bosque",
+     "pliega",
+     "fibra",
+     0.4
+    ],
+    [
+     112,
+     "hongo",
+     "canal",
+     "luna",
+     0.4
+    ],
+    [
+     113,
+     "bosque",
+     "canal",
+     "tinta",
+     0.4
+    ],
+    [
+     115,
+     "fuego",
+     "resta",
+     "corteza",
+     0.4
+    ],
+    [
+     116,
+     "bosque",
+     "pliega",
+     "fibra",
+     0.4
+    ],
+    [
+     118,
+     "hongo",
+     "canal",
+     "luna",
+     0.4
+    ],
+    [
+     119,
+     "bosque",
+     "canal",
+     "tinta",
+     0.4
+    ],
+    [
+     120,
+     "fuego",
+     "resta",
+     "corteza",
+     0.4
+    ],
+    [
+     122,
+     "bosque",
+     "pliega",
+     "fibra",
+     0.4
+    ],
+    [
+     123,
+     "hongo",
+     "canal",
+     "luna",
+     0.4
+    ],
+    [
+     125,
+     "cara",
+     "canal",
+     "tinta",
+     0.3
+    ],
+    [
+     128,
+     "cara",
+     "toma",
+     "tinta",
+     0.24
+    ],
+    [
+     141,
+     "cara",
+     "canal",
+     "corteza",
+     0.4
+    ],
+    [
+     142,
+     "tinta",
+     "resta",
+     "ojo",
+     0.4
+    ],
+    [
+     144,
+     "reloj",
+     "canal",
+     "bosque",
+     0.4
+    ],
+    [
+     145,
+     "cara",
+     "canal",
+     "corteza",
+     0.4
+    ],
+    [
+     146,
+     "tinta",
+     "resta",
+     "ojo",
+     0.4
+    ],
+    [
+     148,
+     "reloj",
+     "canal",
+     "bosque",
+     0.4
+    ],
+    [
+     149,
+     "cara",
+     "canal",
+     "corteza",
+     0.4
+    ],
+    [
+     151,
+     "tinta",
+     "resta",
+     "ojo",
+     0.4
+    ],
+    [
+     152,
+     "reloj",
+     "resta",
+     "corteza",
+     0.34
+    ],
+    [
+     161,
+     "reloj",
+     "canal",
+     "luna",
+     0.3
+    ],
+    [
+     164,
+     "reloj",
+     "toma",
+     "corteza",
+     0.3
+    ],
+    [
+     176,
+     "reloj",
+     "resta",
+     "fibra",
+     0.4
+    ],
+    [
+     177,
+     "tarantula",
+     "canal",
+     "luna",
+     0.4
+    ],
+    [
+     179,
+     "corteza",
+     "resta",
+     "ojo",
+     0.4
+    ],
+    [
+     180,
+     "reloj",
+     "canal",
+     "fibra",
+     0.4
+    ],
+    [
+     181,
+     "tarantula",
+     "resta",
+     "luna",
+     0.4
+    ],
+    [
+     183,
+     "corteza",
+     "canal",
+     "ojo",
+     0.4
+    ],
+    [
+     184,
+     "tarantula",
+     "toma",
+     "onda",
+     0.3
+    ],
+    [
+     192,
+     "tarantula",
+     "canal",
+     "corteza",
+     0.4
+    ],
+    [
+     194,
+     "tarantula",
+     "resta",
+     "ojo",
+     0.4
+    ],
+    [
+     197,
+     "tarantula",
+     "negativo",
+     "bosque",
+     0.34
+    ],
+    [
+     207,
+     "corteza",
+     "canal",
+     "tarantula",
+     0.4
+    ],
+    [
+     208,
+     "fibra",
+     "resta",
+     "tinta",
+     0.4
+    ],
+    [
+     210,
+     "bosque",
+     "canal",
+     "luna",
+     0.4
+    ],
+    [
+     211,
+     "corteza",
+     "canal",
+     "tarantula",
+     0.4
+    ],
+    [
+     212,
+     "fibra",
+     "resta",
+     "tinta",
+     0.4
+    ],
+    [
+     214,
+     "bosque",
+     "canal",
+     "luna",
+     0.4
+    ],
+    [
+     215,
+     "corteza",
+     "canal",
+     "tarantula",
+     0.4
+    ],
+    [
+     217,
+     "luna",
+     "toma",
+     "corteza",
+     0.4
+    ],
+    [
+     228,
+     "luna",
+     "canal",
+     "bosque",
+     0.4
+    ],
+    [
+     231,
+     "fibra",
+     "canal",
+     "luna",
+     0.35
+    ],
+    [
+     243,
+     "mirada",
+     "canal",
+     "tinta",
+     0.4
+    ],
+    [
+     245,
+     "tinta",
+     "canal",
+     "corteza",
+     0.4
+    ],
+    [
+     246,
+     "mirada",
+     "resta",
+     "fuego",
+     0.4
+    ],
+    [
+     248,
+     "bosque",
+     "canal",
+     "tinta",
+     0.4
+    ],
+    [
+     249,
+     "mirada",
+     "canal",
+     "corteza",
+     0.4
+    ],
+    [
+     251,
+     "tinta",
+     "resta",
+     "fuego",
+     0.4
+    ],
+    [
+     252,
+     "mirada",
+     "canal",
+     "tinta",
+     0.4
+    ],
+    [
+     254,
+     "bosque",
+     "canal",
+     "corteza",
+     0.4
+    ],
+    [
+     255,
+     "mirada",
+     "resta",
+     "fuego",
+     0.4
+    ],
+    [
+     257,
+     "mirada",
+     "toma",
+     "tinta",
+     0.3
+    ],
+    [
+     269,
+     "mirada",
+     "canal",
+     "fuego",
+     0.4
+    ],
+    [
+     272,
+     "mirada",
+     "resta",
+     "corteza",
+     0.4
+    ],
+    [
+     281,
+     "ojo",
+     "resta",
+     "fuego",
+     0.4
+    ],
+    [
+     282,
+     "onda",
+     "canal",
+     "tinta",
+     0.4
+    ],
+    [
+     284,
+     "ojo",
+     "canal",
+     "corteza",
+     0.4
+    ],
+    [
+     285,
+     "girasol",
+     "resta",
+     "fuego",
+     0.4
+    ],
+    [
+     286,
+     "ojo",
+     "canal",
+     "tinta",
+     0.4
+    ],
+    [
+     288,
+     "onda",
+     "canal",
+     "corteza",
+     0.4
+    ],
+    [
+     289,
+     "ojo",
+     "claro",
+     "fuego",
+     0.24
+    ],
+    [
+     303,
+     "onda",
+     "canal",
+     "ojo",
+     0.4
+    ],
+    [
+     305,
+     "hongo",
+     "resta",
+     "tinta",
+     0.4
+    ],
+    [
+     308,
+     "ojo",
+     "canal",
+     "hongo",
+     0.4
+    ],
+    [
+     311,
+     "hongo",
+     "claro",
+     "ojo",
+     0.3
+    ],
+    [
+     320,
+     "cara",
+     "canal",
+     "bosque",
+     0.4
+    ],
+    [
+     321,
+     "corteza",
+     "resta",
+     "onda",
+     0.4
+    ],
+    [
+     323,
+     "tinta",
+     "canal",
+     "reloj",
+     0.4
+    ],
+    [
+     324,
+     "cara",
+     "resta",
+     "bosque",
+     0.4
+    ],
+    [
+     325,
+     "corteza",
+     "canal",
+     "onda",
+     0.4
+    ],
+    [
+     327,
+     "tinta",
+     "resta",
+     "reloj",
+     0.4
+    ],
+    [
+     328,
+     "cara",
+     "canal",
+     "bosque",
+     0.4
+    ],
+    [
+     330,
+     "tunel",
+     "canal",
+     "tinta",
+     0.3
+    ],
+    [
+     335,
+     "luna",
+     "resta",
+     "tunel",
+     0.4
+    ],
+    [
+     337,
+     "tunel",
+     "toma",
+     "fibra",
+     0.16
+    ],
+    [
+     367,
+     "fuego",
+     "canal",
+     "bosque",
+     0.4
+    ],
+    [
+     369,
+     "tunel",
+     "resta",
+     "ojo",
+     0.4
+    ],
+    [
+     371,
+     "fibra",
+     "canal",
+     "corteza",
+     0.4
+    ],
+    [
+     372,
+     "fuego",
+     "canal",
+     "bosque",
+     0.4
+    ],
+    [
+     374,
+     "tunel",
+     "resta",
+     "ojo",
+     0.4
+    ],
+    [
+     376,
+     "fibra",
+     "canal",
+     "corteza",
+     0.4
+    ],
+    [
+     377,
+     "girasol",
+     "resta",
+     "fuego",
+     0.4
+    ],
+    [
+     380,
+     "ojo",
+     "canal",
+     "fuego",
+     0.3
+    ],
+    [
+     383,
+     "ojo",
+     "resta",
+     "luna",
+     0.16
+    ]
+   ],
+   "luz": [
+    4,
+    23,
+    50,
+    128,
+    164,
+    289,
+    311,
+    337
+   ]
+  }
+ ],
+ "gfx": []
+}

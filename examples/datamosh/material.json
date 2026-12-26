@@ -1,0 +1,20 @@
+{
+ "aviso": "Clips de Mixkit (Mixkit Stock Video Free License): se pueden usar dentro de un video, pero no redistribuir sueltos; por eso no vienen en el repo y este comando los baja y corta.",
+ "archivos": [
+  {"a": "src/ojo.mp4", "url": "https://assets.mixkit.co/videos/4257/4257-1080.mp4", "ini": 1.9, "dur": 4.2, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/girasol.mp4", "url": "https://assets.mixkit.co/videos/111/111-1080.mp4", "ini": 13, "dur": 4, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/hongo.mp4", "url": "https://assets.mixkit.co/videos/78/78-1080.mp4", "ini": 6.6, "dur": 3, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/reloj.mp4", "url": "https://assets.mixkit.co/videos/3651/3651-1080.mp4", "ini": 2, "dur": 4, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/luna.mp4", "url": "https://assets.mixkit.co/videos/4080/4080-1080.mp4", "ini": 0.6, "dur": 2.6, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/tunel.mp4", "url": "https://assets.mixkit.co/videos/2026/2026-1080.mp4", "ini": 8.8, "dur": 4, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/onda.mp4", "url": "https://assets.mixkit.co/videos/110/110-1080.mp4", "ini": 1.5, "dur": 4, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/bosque.mp4", "url": "https://assets.mixkit.co/videos/3008/3008-1080.mp4", "ini": 6, "dur": 4, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/fibra.mp4", "url": "https://assets.mixkit.co/videos/3909/3909-1080.mp4", "ini": 5.6, "dur": 4, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/cara.mp4", "url": "https://assets.mixkit.co/videos/41180/41180-1080.mp4", "ini": 0.8, "dur": 4, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/mirada.mp4", "url": "https://assets.mixkit.co/videos/387/387-1080.mp4", "ini": 7.5, "dur": 3.4, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/corteza.mp4", "url": "https://assets.mixkit.co/videos/3807/3807-1080.mp4", "ini": 4, "dur": 3, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/tinta.mp4", "url": "https://assets.mixkit.co/videos/41999/41999-1080.mp4", "ini": 0.4, "dur": 4, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/fuego.mp4", "url": "https://assets.mixkit.co/videos/684/684-1080.mp4", "ini": 5, "dur": 3, "fps": "30", "tam": [1280, 720]},
+  {"a": "src/tarantula.mp4", "url": "https://assets.mixkit.co/videos/1488/1488-1080.mp4", "ini": 2, "dur": 4, "fps": "30", "tam": [1280, 720]}
+ ]
+}

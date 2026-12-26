@@ -1,0 +1,8 @@
+{
+ "aviso": "Clips de Mixkit (Mixkit Stock Video Free License): se pueden usar dentro de un video, pero no redistribuir sueltos; por eso no vienen en el repo y este comando los baja y corta.",
+ "archivos": [
+  {"a": "src/lejos.mp4", "url": "https://assets.mixkit.co/videos/39927/39927-1080.mp4", "ini": 2.2, "dur": 6.2, "fps": "24000/1001"},
+  {"a": "src/lateral.mp4", "url": "https://assets.mixkit.co/videos/43091/43091-1080.mp4", "ini": 1.5, "dur": 7.5, "fps": "24000/1001"},
+  {"a": "src/rueda.mp4", "url": "https://assets.mixkit.co/videos/43090/43090-1080.mp4", "ini": 0, "dur": 4.4, "fps": "24000/1001"}
+ ]
+}

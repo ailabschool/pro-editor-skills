@@ -489,3 +489,14 @@ _cache_*/
 /examples/zoom_infinito/src/cima.mp4
 /examples/zoom_infinito/src/cascada.mp4
 /examples/zoom_infinito/src/poza.mp4
+/examples/nube_puntos/src/*.mp4
+/examples/datamosh/src/*.mp4
+/examples/monocromo_acento/src/*.mp4
+/examples/mundos_color/src/*.mp4
+# clips de Mixkit de visor_camara y franjas: los trae kit/material.py
+/examples/visor_camara/src/vc_*.mp4
+/examples/franjas/src/fr_*.mp4
+/examples/frase_tubo/src/*.mp4
+/examples/rotoscopia_garabato/src/*.mp4
+/examples/osciloscopio/src/*.mp4
+/examples/pila_fotos/src/*.mp4

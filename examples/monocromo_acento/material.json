@@ -1,0 +1,19 @@
+{
+ "aviso": "Clips de Mixkit (Mixkit Stock Video Free License): se pueden usar dentro de un video, pero no redistribuir sueltos; por eso no vienen en el repo y este comando los baja y corta. Los *_mate.mp4 (persona arriba, balón abajo) se calculan aquí con hacer_matte.py: pip install onnxruntime; tarda unos minutos.",
+ "archivos": [
+  {"a": "src/dribla.mp4", "url": "https://assets.mixkit.co/videos/2272/2272-1080.mp4", "ini": 13.5, "dur": 6.9, "fps": 24, "que": "jugador camina de perfil botando, cuerpo entero"},
+  {"a": "src/salto.mp4", "url": "https://assets.mixkit.co/videos/2288/2288-1080.mp4", "ini": 7.0, "dur": 4.6, "fps": 24, "que": "salto a canasta, cuerpo entero, cámara fija"},
+  {"a": "src/alza.mp4", "url": "https://assets.mixkit.co/videos/2283/2283-1080.mp4", "ini": 0.1, "dur": 1.1, "fps": 24, "que": "levanta el balón con las dos manos"},
+  {"a": "src/aro.mp4", "url": "https://assets.mixkit.co/videos/2275/2275-1080.mp4", "ini": 0.8, "dur": 3.4, "fps": 24, "que": "la mano lleva el balón al aro"},
+  {"a": "src/cruza.mp4", "url": "https://assets.mixkit.co/videos/2273/2273-1080.mp4", "ini": 8.3, "dur": 2.5, "fps": 24, "que": "de espaldas, compás abierto, cruza el balón"},
+  {"a": "src/aerea.mp4", "url": "https://assets.mixkit.co/videos/749/749-1080.mp4", "ini": 7.4, "dur": 3.0, "fps": 24, "que": "cenital: dos jugadores y sus sombras"},
+  {"a": "src/aerea_vacia.mp4", "url": "https://assets.mixkit.co/videos/749/749-1080.mp4", "ini": 12.9, "dur": 0.4, "fps": 24, "que": "el mismo piso ya sin jugadores"},
+  {"a": "src/retrato.mp4", "url": "https://assets.mixkit.co/videos/28305/28305-1080.mp4", "ini": 8.2, "dur": 3.4, "fps": 24, "que": "hombre con balón sobre croma verde"},
+  {"a": "src/dribla_mate.mp4", "mate_de": "src/dribla.mp4"},
+  {"a": "src/salto_mate.mp4", "mate_de": "src/salto.mp4"},
+  {"a": "src/alza_mate.mp4", "mate_de": "src/alza.mp4"},
+  {"a": "src/aro_mate.mp4", "mate_de": "src/aro.mp4"},
+  {"a": "src/cruza_mate.mp4", "mate_de": "src/cruza.mp4"},
+  {"a": "src/retrato_mate.mp4", "mate_de": "src/retrato.mp4"}
+ ]
+}

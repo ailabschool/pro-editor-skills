@@ -1,0 +1,7 @@
+{
+ "aviso": "aparato.mp4 es CC BY 3.0 (phlogister, archive.org): da crédito al publicar. librero.mp4 es de Mixkit (Mixkit Stock Video Free License): se usa dentro de un video, no se redistribuye suelto. Por eso no vienen en el repo.",
+ "archivos": [
+  {"a": "src/aparato.mp4", "item": "probes_201503", "fuente": "probes.mp4", "ini": 719, "dur": 24, "fps": 30},
+  {"a": "src/librero.mp4", "url": "https://assets.mixkit.co/videos/50729/50729-1080.mp4", "ini": 0, "dur": 7.2, "fps": 30}
+ ]
+}

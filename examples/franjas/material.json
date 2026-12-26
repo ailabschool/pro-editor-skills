@@ -1,0 +1,119 @@
+{
+ "aviso": "Clips de Coverr (licencia de Coverr) y Mixkit (Mixkit Stock Video Free License): se pueden usar dentro de un video, pero no redistribuir sueltos; por eso no vienen en el repo y este comando los baja, corta y les saca la silueta.",
+ "archivos": [
+  {
+   "a": "src/fr_sale.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-walking-through-orange-grass-8472/1080p.mp4",
+   "ini": 0.2,
+   "dur": 3,
+   "fps": 30
+  },
+  {
+   "a": "src/fr_cara.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-walking-in-a-colorful-field-6261/1080p.mp4",
+   "ini": 9.9,
+   "dur": 2.4,
+   "fps": 30
+  },
+  {
+   "a": "src/fr_sierra.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-mountains-in-senja-9544/1080p.mp4",
+   "ini": 0.3,
+   "dur": 2.6,
+   "fps": 30
+  },
+  {
+   "a": "src/fr_yegua.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-white-horse-3376/1080p.mp4",
+   "ini": 5.6,
+   "dur": 3,
+   "fps": 30
+  },
+  {
+   "a": "src/fr_vaquero.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-cowboy-riding-a-horse-5157/1080p.mp4",
+   "ini": 15.6,
+   "dur": 2.6,
+   "fps": 30
+  },
+  {
+   "a": "src/fr_cuesta.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-two-men-hiking-7785/1080p.mp4",
+   "ini": 0.6,
+   "dur": 3,
+   "fps": 30
+  },
+  {
+   "a": "src/fr_manada.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-dogs-horses-and-a-cowboy-4337/1080p.mp4",
+   "ini": 13.0,
+   "dur": 2.4,
+   "fps": 30
+  },
+  {
+   "a": "src/fr_mano.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-woman-running-her-hands-along-the-grass-2366/1080p.mp4",
+   "ini": 4.15,
+   "dur": 1.6,
+   "fps": 30
+  },
+  {
+   "a": "src/fr_pico.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-mountain-valley-landscape-9973/1080p.mp4",
+   "ini": 3,
+   "dur": 3,
+   "fps": 30
+  },
+  {
+   "a": "src/fr_bota.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-stepping-on-the-grass-2594/1080p.mp4",
+   "ini": 3.4,
+   "dur": 2.4,
+   "fps": 30
+  },
+  {
+   "a": "src/fr_potro.mp4",
+   "url": "https://cdn.coverr.co/videos/coverr-horse-in-the-ranch-2709/1080p.mp4",
+   "ini": 6.4,
+   "dur": 3,
+   "fps": 30
+  },
+  {
+   "a": "src/fr_sol.mp4",
+   "url": "https://assets.mixkit.co/videos/42373/42373-1080.mp4",
+   "ini": 5.95,
+   "dur": 1.7,
+   "fps": 30
+  },
+  {
+   "a": "src/fr_sale_mate.mp4",
+   "mate_de": "src/fr_sale.mp4",
+   "con": "hacer_matte.py",
+   "args": false
+  },
+  {
+   "a": "src/fr_cara_mate.mp4",
+   "mate_de": "src/fr_cara.mp4",
+   "con": "hacer_matte.py",
+   "args": false
+  },
+  {
+   "a": "src/fr_yegua_mate.mp4",
+   "mate_de": "src/fr_yegua.mp4",
+   "con": "hacer_matte.py",
+   "args": false
+  },
+  {
+   "a": "src/fr_vaquero_mate.mp4",
+   "mate_de": "src/fr_vaquero.mp4",
+   "con": "hacer_matte.py",
+   "args": false
+  },
+  {
+   "a": "src/fr_cuesta_mate.mp4",
+   "mate_de": "src/fr_cuesta.mp4",
+   "con": "hacer_matte.py",
+   "args": false
+  }
+ ]
+}

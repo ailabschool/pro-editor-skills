@@ -1,0 +1,32 @@
+{
+ "idea": "El motor cuenta la distancia: viene de lejos y crece, pasa parejo de lado, acelera cuando levanta la rueda y se apaga. Un golpe grave en cada uno de los dos cortes, viento y un colchón espacial.",
+ "dur": 12.583,
+ "musica": {
+  "titulo": "Vastness", "autor": "Andrew Ev", "url": "https://assets.mixkit.co/music/184/184.mp3",
+  "tramos": [
+   {"de": 0, "a": 4.25, "ini": 172.35, "vel": 0.972, "vol": -11, "entra": 0.5, "sale": 0.02, "que": "el desierto"},
+   {"de": 4.25, "a": 10.5, "vol": -8},
+   {"de": 10.5, "a": 12.583, "vol": -10, "sale": 1.6, "que": "se va"}
+  ]
+ },
+ "efectos": [
+  {"s": 0, "url": "https://assets.mixkit.co/active_storage/sfx/2658/2658.wav", "vol": -9, "pico": 8.2, "antes": 0.0, "cola": 4.25, "sale": 0.02, "que": "viento del desierto"},
+  {"s": 0, "url": "https://assets.mixkit.co/active_storage/sfx/1553/1553.wav", "vol": -15, "pico": 9.9, "antes": 0.0, "cola": 4.23, "sale": 0.02, "agudos": 900, "que": "el motor, lejos"},
+  {"s": 0.45, "url": "https://assets.mixkit.co/active_storage/sfx/172/172.wav", "vol": -15, "pico": 0.54, "antes": 0.3, "cola": 0.9, "pan": -0.3, "que": "la toma se vuelve ladrillos"},
+  {"s": 4.2, "url": "https://assets.mixkit.co/active_storage/sfx/2732/2732.wav", "vol": -1, "pico": 2.14, "antes": 3.5, "cola": 0.045, "sale": 0.01, "vel": 0.6, "que": "la moto se acerca y crece"},
+  {"s": 4.25, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 1, "antes": 0.04, "cola": 0.9, "pico": 0.17, "que": "corte: golpe grave"},
+  {"s": 4.25, "url": "https://assets.mixkit.co/active_storage/sfx/2182/2182.wav", "vol": -4, "antes": 0.03, "cola": 0.3, "pico": 0.06, "vel": 0.75, "que": "corte, ataque"},
+  {"s": 4.25, "url": "https://assets.mixkit.co/active_storage/sfx/2722/2722.wav", "vol": -5, "pico": 1.5, "antes": 0.0, "cola": 2.1, "sale": 0.03, "pan": 0.15, "que": "motor parejo"},
+  {"s": 4.25, "url": "https://assets.mixkit.co/active_storage/sfx/2658/2658.wav", "vol": -13, "pico": 20, "antes": 0.0, "cola": 4.167, "sale": 0.02, "que": "viento"},
+  {"s": 6.32, "url": "https://assets.mixkit.co/active_storage/sfx/2722/2722.wav", "vol": -7, "pico": 3.57, "antes": 0.0, "cola": 2.097, "sale": 0.02, "pan": -0.25, "agudos": 5000, "que": "motor parejo, a la izquierda"},
+  {"s": 8.417, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": 1, "antes": 0.04, "cola": 0.9, "pico": 0.17, "vel": 0.95, "que": "corte: golpe grave"},
+  {"s": 8.417, "url": "https://assets.mixkit.co/active_storage/sfx/2182/2182.wav", "vol": -4, "antes": 0.03, "cola": 0.3, "pico": 0.06, "vel": 0.7, "que": "corte, ataque"},
+  {"s": 8.417, "url": "https://assets.mixkit.co/active_storage/sfx/2721/2721.wav", "vol": -6, "pico": 0.8, "antes": 0.0, "cola": 1.003, "sale": 0.03, "que": "motor cerca"},
+  {"s": 8.417, "url": "https://assets.mixkit.co/active_storage/sfx/2658/2658.wav", "vol": -12, "pico": 30, "antes": 0.0, "cola": 4.167, "sale": 1.0, "que": "viento"},
+  {"s": 9.4, "url": "https://assets.mixkit.co/active_storage/sfx/2724/2724.wav", "vol": -2, "pico": 2.0, "antes": 0.0, "cola": 0.75, "sale": 0.1, "vel": 1.12, "que": "levanta la rueda: acelerón"},
+  {"s": 10.1, "url": "https://assets.mixkit.co/active_storage/sfx/2723/2723.wav", "vol": -5, "pico": 7.6, "antes": 0.0, "cola": 0.5, "sale": 0.12, "que": "sostiene la rueda"},
+  {"s": 10.5, "url": "https://assets.mixkit.co/active_storage/sfx/2726/2726.wav", "vol": -6, "pico": 1.0, "antes": 0.0, "cola": 2.033, "sale": 1.6, "pan": -0.2, "agudos": 2600, "que": "se aleja y se apaga"}
+ ],
+ "calla": [[4.246, 4.249]],
+ "sale": 0.5
+}

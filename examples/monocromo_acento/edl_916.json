@@ -1,0 +1,1145 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0,
+  "grain": 0.035,
+  "bloom": 0.05,
+  "soft": 0.1,
+  "ca": 0.0006,
+  "cap": 1.0,
+  "scanlines": 0
+ },
+ "shots": [
+  {
+   "scene": "mo_cuero",
+   "dur": 11,
+   "look": "none",
+   "luz": 200,
+   "giro": 60,
+   "empuje": 0.1,
+   "accent": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "invert",
+    "invert"
+   ]
+  },
+  {
+   "scene": "mo_cancha",
+   "dur": 3,
+   "look": "none",
+   "cancha": {
+    "de": [
+     1.1,
+     0.55,
+     -3.4
+    ],
+    "mira": [
+     -0.5,
+     0,
+     0
+    ],
+    "fov": 56,
+    "gira": -6
+   },
+   "empuje": 0.46,
+   "borroso": 0.15
+  },
+  {
+   "scene": "mo_cancha",
+   "dur": 3,
+   "look": "none",
+   "cancha": {
+    "de": [
+     0.1,
+     0.2,
+     -2.35
+    ],
+    "mira": [
+     0.3,
+     0,
+     -1.3
+    ],
+    "fov": 52,
+    "gira": 12
+   },
+   "empuje": 0.46,
+   "borroso": 0.15,
+   "raya": 0.86
+  },
+  {
+   "scene": "mo_cancha",
+   "dur": 3,
+   "look": "none",
+   "cancha": {
+    "de": [
+     0,
+     8.2,
+     -0.2
+    ],
+    "mira": [
+     0,
+     0,
+     0
+    ],
+    "fov": 68,
+    "forma": "disco",
+    "radio": 5.2
+   },
+   "empuje": 0.46,
+   "borroso": 0.15
+  },
+  {
+   "scene": "mo_cancha",
+   "dur": 3,
+   "look": "none",
+   "cancha": {
+    "de": [
+     3.2,
+     1.1,
+     -5.5
+    ],
+    "mira": [
+     0,
+     2.2,
+     10
+    ],
+    "fov": 70,
+    "forma": "rampa",
+    "sube_en": 1.5,
+    "curva": 6.5
+   },
+   "empuje": 0.46,
+   "borroso": 0.15,
+   "raya": 0.12
+  },
+  {
+   "scene": "mo_cancha",
+   "dur": 3,
+   "look": "none",
+   "cancha": {
+    "de": [
+     2.9,
+     0.34,
+     6.6
+    ],
+    "mira": [
+     2.2,
+     0,
+     8.6
+    ],
+    "fov": 62,
+    "gira": 9
+   },
+   "empuje": 0.46,
+   "borroso": 0.15
+  },
+  {
+   "scene": "mo_cancha",
+   "dur": 3,
+   "look": "none",
+   "cancha": {
+    "de": [
+     7.9,
+     0.3,
+     -3.6
+    ],
+    "mira": [
+     6.9,
+     0,
+     0
+    ],
+    "fov": 60,
+    "gira": -7
+   },
+   "empuje": 0.46,
+   "borroso": 0.15,
+   "raya": 0.93
+  },
+  {
+   "scene": "mo_cancha",
+   "dur": 3,
+   "look": "none",
+   "cancha": {
+    "de": [
+     -5,
+     1.6,
+     -7
+    ],
+    "mira": [
+     1,
+     2.4,
+     9
+    ],
+    "fov": 74,
+    "forma": "rampa",
+    "sube_en": -1,
+    "curva": 8,
+    "gira": -12
+   },
+   "empuje": 0.46,
+   "borroso": 0.15
+  },
+  {
+   "scene": "mo_cancha",
+   "dur": 3,
+   "look": "none",
+   "cancha": {
+    "de": [
+     -1.6,
+     1.3,
+     5.2
+    ],
+    "mira": [
+     0.3,
+     0,
+     10.2
+    ],
+    "fov": 60,
+    "gira": -5
+   },
+   "empuje": 0.46,
+   "borroso": 0.15,
+   "raya": 0.07
+  },
+  {
+   "scene": "mo_cancha",
+   "dur": 3,
+   "look": "none",
+   "cancha": {
+    "de": [
+     0,
+     2.0,
+     1.0
+    ],
+    "mira": [
+     0,
+     7.4,
+     13
+    ],
+    "fov": 64,
+    "forma": "rampa",
+    "sube_en": 3.0,
+    "curva": 6.0,
+    "gira": 10
+   },
+   "empuje": 0.46,
+   "borroso": 0.15
+  },
+  {
+   "scene": "mo_puntos",
+   "dur": 14,
+   "look": "none",
+   "src": "src/dribla.mp4",
+   "mate": "src/dribla_mate.mp4",
+   "in": 0.45,
+   "rojo": 1.0,
+   "alto": [
+    0.66,
+    0.69
+   ],
+   "foco": [
+    0.545,
+    0.5
+   ],
+   "en": [
+    0.52,
+    0.48
+   ]
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 48,
+   "look": "none",
+   "src": "src/dribla.mp4",
+   "mate": "src/dribla_mate.mp4",
+   "in": 0.45,
+   "speed": 1.0,
+   "fondo": "blanco",
+   "alto": [
+    0.66,
+    0.69
+   ],
+   "foco": [
+    0.545,
+    0.5
+   ],
+   "en": [
+    0.52,
+    0.48
+   ],
+   "tinta": [
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     0.9
+    ],
+    [
+     11,
+     0
+    ]
+   ],
+   "rojo": [
+    [
+     32,
+     0
+    ],
+    [
+     35,
+     1
+    ]
+   ],
+   "recuadro": [
+    8,
+    42
+   ],
+   "recuadro_inv": [
+    27,
+    31
+   ],
+   "apaga": [
+    [
+     0.79,
+     0.885,
+     46
+    ]
+   ],
+   "liso": 0.1,
+   "letras": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "rueda": 5
+  },
+  {
+   "scene": "mo_puntos",
+   "dur": 6,
+   "look": "none",
+   "src": "src/dribla.mp4",
+   "mate": "src/dribla_mate.mp4",
+   "in": 2.5,
+   "fondo": "negro",
+   "sale": true,
+   "rojo": 1.0,
+   "alto": [
+    0.66,
+    0.69
+   ],
+   "foco": [
+    0.545,
+    0.5
+   ],
+   "en": [
+    0.52,
+    0.48
+   ]
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 21,
+   "look": "none",
+   "src": "src/dribla.mp4",
+   "mate": "src/dribla_mate.mp4",
+   "in": 4.35,
+   "fondo": "negro",
+   "persona": 0,
+   "rojo": 1,
+   "alto": [
+    0.86,
+    0.9
+   ],
+   "foco": [
+    0.53,
+    0.66
+   ],
+   "en": [
+    0.5,
+    0.47
+   ],
+   "recuadro": [
+    5,
+    17
+   ],
+   "apaga": [
+    [
+     0.79,
+     0.885,
+     46
+    ]
+   ],
+   "liso": 0.1,
+   "letras": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "rueda": 5
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 33,
+   "look": "none",
+   "src": "src/dribla.mp4",
+   "mate": "src/dribla_mate.mp4",
+   "trozos": [
+    [
+     5.23,
+     7
+    ],
+    [
+     1.0,
+     5
+    ],
+    [
+     4.6,
+     5
+    ],
+    [
+     0.62,
+     5
+    ],
+    [
+     2.1,
+     6
+    ],
+    [
+     4.35,
+     5
+    ]
+   ],
+   "fondo": "blanco",
+   "rojo": 1,
+   "alto": [
+    0.86,
+    0.9
+   ],
+   "foco": [
+    0.53,
+    0.66
+   ],
+   "en": [
+    0.5,
+    0.47
+   ],
+   "apaga": [
+    [
+     0.79,
+     0.885,
+     46
+    ]
+   ],
+   "liso": 0.1,
+   "letras": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "rueda": 5
+  },
+  {
+   "scene": "mo_cuero",
+   "dur": 3,
+   "look": "none",
+   "rojo": 1.0,
+   "luz": 150,
+   "costura": [
+    0.4,
+    -22
+   ],
+   "semilla": 1
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 3,
+   "look": "none",
+   "src": "src/cruza.mp4",
+   "mate": "src/cruza_mate.mp4",
+   "in": 0.05,
+   "fondo": "negro",
+   "tinta": 1,
+   "alto": [
+    1.0,
+    1.04
+   ],
+   "foco": [
+    0.62,
+    0.62
+   ],
+   "en": [
+    0.5,
+    0.52
+   ]
+  },
+  {
+   "scene": "mo_cuero",
+   "dur": 2,
+   "look": "none",
+   "luz": 120,
+   "costura": [
+    0.52,
+    40
+   ],
+   "semilla": 2,
+   "poro": 70,
+   "accent": [
+    "invert",
+    "invert"
+   ]
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 24,
+   "look": "none",
+   "src": "src/aro.mp4",
+   "mate": "src/aro_mate.mp4",
+   "trozos": [
+    [
+     1.28,
+     24,
+     1.15
+    ]
+   ],
+   "fondo": "toma",
+   "lugar": 0.9,
+   "barrido": 0.2,
+   "rojo": 1,
+   "halo": 0.85,
+   "liso": 0.055,
+   "letras": [
+    0.36,
+    0,
+    1,
+    0.36
+   ],
+   "niveles": [
+    0.08,
+    0.72,
+    1.1,
+    0.5
+   ],
+   "alto": [
+    1.3,
+    1.46
+   ],
+   "foco": [
+    0.4,
+    0.42
+   ],
+   "en": [
+    0.5,
+    0.47
+   ],
+   "tiembla": 5,
+   "mueve_x": [
+    [
+     0,
+     0.42
+    ],
+    [
+     15,
+     -0.1
+    ],
+    [
+     23,
+     -0.68
+    ]
+   ]
+  },
+  {
+   "scene": "mo_cuero",
+   "dur": 3,
+   "look": "none",
+   "rojo": 1.0,
+   "luz": 210,
+   "costura": [
+    0.58,
+    62
+   ],
+   "semilla": 3,
+   "poro": 80
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 4,
+   "look": "none",
+   "src": "src/alza.mp4",
+   "mate": "src/alza_mate.mp4",
+   "in": 0.35,
+   "fondo": "blanco",
+   "rojo": 0,
+   "alto": [
+    1.0,
+    1.03
+   ],
+   "foco": [
+    0.5,
+    0.6
+   ],
+   "en": [
+    0.5,
+    0.63
+   ],
+   "accent": [
+    "invert",
+    "invert",
+    "invert",
+    "invert"
+   ]
+  },
+  {
+   "scene": "mo_puntos",
+   "dur": 7,
+   "look": "none",
+   "src": "src/salto.mp4",
+   "mate": "src/salto_mate.mp4",
+   "in": 1.25,
+   "niveles": [
+    0.1,
+    0.95,
+    1.35,
+    0.6
+   ],
+   "alto": [
+    0.8,
+    0.83
+   ],
+   "foco": [
+    0.375,
+    0.6
+   ],
+   "en": [
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 17,
+   "look": "none",
+   "src": "src/salto.mp4",
+   "mate": "src/salto_mate.mp4",
+   "in": 1.25,
+   "fondo": {
+    "cancha": {
+     "piso": 1.0,
+     "de": [
+      0,
+      1.5,
+      -9.0
+     ],
+     "mira": [
+      -0.4,
+      2.6,
+      4
+     ],
+     "fov": 50,
+     "forma": "rampa",
+     "sube_en": 0,
+     "curva": 6.4,
+     "gira": 5
+    }
+   },
+   "rojo": 1,
+   "niveles": [
+    0.1,
+    0.95,
+    1.35,
+    0.6
+   ],
+   "alto": [
+    0.8,
+    0.83
+   ],
+   "foco": [
+    0.375,
+    0.6
+   ],
+   "en": [
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 8,
+   "look": "none",
+   "src": "src/salto.mp4",
+   "mate": "src/salto_mate.mp4",
+   "in": 1.95,
+   "fondo": "blanco",
+   "rojo": 1,
+   "niveles": [
+    0.08,
+    1.15,
+    1.35,
+    0.5
+   ],
+   "alto": [
+    1.9,
+    1.95
+   ],
+   "foco": [
+    0.375,
+    0.44
+   ],
+   "en": [
+    0.5,
+    0.47
+   ]
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 17,
+   "look": "none",
+   "src": "src/salto.mp4",
+   "mate": "src/salto_mate.mp4",
+   "in": 2.25,
+   "fondo": {
+    "cancha": {
+     "piso": 1.0,
+     "de": [
+      0,
+      1.5,
+      -9.0
+     ],
+     "mira": [
+      -0.4,
+      2.6,
+      4
+     ],
+     "fov": 50,
+     "forma": "rampa",
+     "sube_en": 0,
+     "curva": 6.4,
+     "gira": 5
+    }
+   },
+   "rojo": 1,
+   "niveles": [
+    0.1,
+    0.95,
+    1.35,
+    0.6
+   ],
+   "alto": [
+    0.8,
+    0.83
+   ],
+   "foco": [
+    0.375,
+    0.6
+   ],
+   "en": [
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 9,
+   "look": "none",
+   "src": "src/salto.mp4",
+   "mate": "src/salto_mate.mp4",
+   "in": 2.95,
+   "fondo": {
+    "cancha": {
+     "piso": 1.0,
+     "de": [
+      0,
+      1.5,
+      -9.0
+     ],
+     "mira": [
+      -0.4,
+      2.6,
+      4
+     ],
+     "fov": 50,
+     "forma": "rampa",
+     "sube_en": 0,
+     "curva": 6.4,
+     "gira": 5
+    },
+    "vacio": "negro"
+   },
+   "rojo": 1,
+   "halo": 0.5,
+   "tin": {
+    "type": "mo_latigo",
+    "frames": 3
+   },
+   "niveles": [
+    0.1,
+    0.95,
+    1.35,
+    0.6
+   ],
+   "alto": [
+    0.8,
+    0.83
+   ],
+   "foco": [
+    0.375,
+    0.6
+   ],
+   "en": [
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 4,
+   "look": "none",
+   "src": "src/salto.mp4",
+   "mate": "src/salto_mate.mp4",
+   "in": 3.35,
+   "fondo": {
+    "cancha": {
+     "piso": 1.0,
+     "de": [
+      0,
+      1.5,
+      -9.0
+     ],
+     "mira": [
+      -0.4,
+      2.6,
+      4
+     ],
+     "fov": 50,
+     "forma": "rampa",
+     "sube_en": 0,
+     "curva": 6.4,
+     "gira": 5
+    }
+   },
+   "rojo": 0,
+   "niveles": [
+    0.1,
+    0.95,
+    1.35,
+    0.6
+   ],
+   "alto": [
+    0.8,
+    0.83
+   ],
+   "foco": [
+    0.375,
+    0.6
+   ],
+   "en": [
+    0.45,
+    0.5
+   ],
+   "accent": [
+    "invert",
+    "invert",
+    "invert",
+    "invert"
+   ]
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 34,
+   "look": "none",
+   "src": "src/cruza.mp4",
+   "mate": "src/cruza_mate.mp4",
+   "trozos": [
+    [
+     0.0,
+     15,
+     0.5
+    ],
+    [
+     0.95,
+     19,
+     0.45
+    ]
+   ],
+   "fondo": {
+    "cancha": {
+     "piso": 0.9,
+     "de": [
+      0,
+      2.6,
+      -8.6
+     ],
+     "mira": [
+      0,
+      1.5,
+      0
+     ],
+     "fov": 58,
+     "forma": "disco",
+     "radio": 6.2,
+     "centro": [
+      0,
+      0
+     ],
+     "gira": 4
+    }
+   },
+   "rojo": 1,
+   "alto": [
+    0.8,
+    0.84
+   ],
+   "foco": [
+    0.62,
+    0.62
+   ],
+   "en": [
+    0.5,
+    0.5
+   ],
+   "tin": {
+    "type": "mo_latigo",
+    "frames": 3,
+    "dir": -1
+   }
+  },
+  {
+   "scene": "mo_cenital",
+   "dur": 40,
+   "look": "none",
+   "src": "src/aerea.mp4",
+   "placa": "src/aerea_vacia.mp4",
+   "trozos": [
+    [
+     0.55,
+     17,
+     1.0
+    ],
+    [
+     1.62,
+     23,
+     0.8
+    ]
+   ],
+   "fondo": {
+    "cancha": {
+     "de": [
+      0.2,
+      15.5,
+      -0.2
+     ],
+     "mira": [
+      0.2,
+      0,
+      0
+     ],
+     "fov": 40,
+     "forma": "disco",
+     "radio": 9,
+     "gira": 70,
+     "piso": 1.7
+    }
+   },
+   "balon": [
+    [
+     0.1,
+     0.4891,
+     0.6417,
+     0.0145
+    ],
+    [
+     0.35,
+     0.4922,
+     0.6528,
+     0.0145
+    ],
+    [
+     0.6,
+     0.4984,
+     0.6361,
+     0.0145
+    ],
+    [
+     0.85,
+     0.5,
+     0.5972,
+     0.0145
+    ],
+    [
+     1.1,
+     0.5234,
+     0.5639,
+     0.0145
+    ],
+    [
+     1.35,
+     0.5656,
+     0.4917,
+     0.0145
+    ],
+    [
+     1.6,
+     0.6344,
+     0.3917,
+     0.0145
+    ],
+    [
+     1.85,
+     0.6797,
+     0.3167,
+     0.0145
+    ],
+    [
+     2.1,
+     0.7234,
+     0.2278,
+     0.0145
+    ],
+    [
+     2.35,
+     0.7594,
+     0.1333,
+     0.0145
+    ],
+    [
+     2.6,
+     0.775,
+     0.0694,
+     0.0145
+    ]
+   ],
+   "recuadro": [
+    8,
+    40
+   ],
+   "alto": [
+    0.72,
+    0.77
+   ],
+   "foco": [
+    0.6,
+    0.4
+   ],
+   "en": [
+    0.5,
+    0.48
+   ],
+   "gira": 62,
+   "gira_mas": 5,
+   "tin": {
+    "type": "mo_latigo",
+    "frames": 3,
+    "eje": "y"
+   }
+  },
+  {
+   "scene": "mo_figura",
+   "dur": 56,
+   "look": "none",
+   "src": "src/retrato.mp4",
+   "mate": "src/retrato_mate.mp4",
+   "pesos": [
+    0.55,
+    0.25,
+    0.2
+   ],
+   "in": 0.5,
+   "speed": 0.8,
+   "fondo": "estudio",
+   "rojo": 1,
+   "niveles": [
+    0.04,
+    0.37,
+    0.95,
+    0.8
+   ],
+   "luz": [
+    0.42,
+    0.44,
+    1.4
+   ],
+   "halo": 0.25,
+   "liso": 0.03,
+   "funde": [
+    [
+     0.565,
+     0.668,
+     0.045,
+     0.055
+    ]
+   ],
+   "alto": [
+    0.94,
+    1.0
+   ],
+   "foco": [
+    0.45,
+    0.52
+   ],
+   "en": [
+    0.55,
+    0.565
+   ],
+   "estira": 10,
+   "estira_hasta": 0.44,
+   "tin": {
+    "type": "mo_latigo",
+    "frames": 3
+   },
+   "accent": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "invert",
+    "invert",
+    "invert"
+   ],
+   "gfx": [
+    {
+     "type": "mo_frase",
+     "t": "OTRA\nVEZ",
+     "start": 20,
+     "dur": 26,
+     "x": 0.5,
+     "y": 0.645,
+     "size": 0.32,
+     "tinta": "#e2231a",
+     "fuente": "LibreCaslonText-var",
+     "entra": 1,
+     "sombra": 0,
+     "tracking": -0.02
+    }
+   ]
+  }
+ ]
+}

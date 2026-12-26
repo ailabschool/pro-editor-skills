@@ -1,0 +1,917 @@
+{
+ "formato": "9:16",
+ "fps": 30,
+ "finish": {
+  "vignette": 0,
+  "grain": 0.016,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "pf_pila",
+   "dur": 378,
+   "items": [
+    {
+     "ar": 0.95,
+     "src": "src/cabeza_velo.jpg",
+     "cx": 0.5,
+     "cy": 0.42,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.45
+     },
+     "zoom": 1.35,
+     "x": 0.3237,
+     "y": 0.1655,
+     "w": 0.24
+    },
+    {
+     "ar": 1.05,
+     "src": "src/ojos_hollar.jpg",
+     "cx": 0.28,
+     "cy": 0.5,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.55
+     },
+     "zoom": 1.05,
+     "formas": [
+      {
+       "tipo": "rayo",
+       "x": 0.3,
+       "y": 0.5,
+       "r": 0.34,
+       "color": "#e3120f"
+      }
+     ],
+     "x": 0.6306,
+     "y": 0.1577,
+     "w": 0.2436
+    },
+    {
+     "ar": 1.0,
+     "src": "src/comete.jpg",
+     "cx": 0.5,
+     "cy": 0.5,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.42
+     },
+     "zoom": 1.2,
+     "x": 0.5395,
+     "y": 0.2166,
+     "w": 0.2725
+    },
+    {
+     "ar": 0.85,
+     "src": "src/mano_a.jpg",
+     "cx": 0.5,
+     "cy": 0.46,
+     "trata": {
+      "tipo": "tinta",
+      "tinta": "#03262b",
+      "papel": "#b8fff4",
+      "medio": "#1fa79c",
+      "corte": 0.45
+     },
+     "zoom": 1.45,
+     "formas": [
+      {
+       "tipo": "barra",
+       "x": 0.5,
+       "y": 0.92,
+       "r": 0,
+       "color": "#08080a",
+       "w": 1.0,
+       "h": 0.1
+      }
+     ],
+     "x": 0.2857,
+     "y": 0.2146,
+     "w": 0.2203
+    },
+    {
+     "ar": 0.75,
+     "src": "src/perfil_mira.jpg",
+     "cx": 0.5,
+     "cy": 0.34,
+     "trata": {
+      "tipo": "umbral",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.5
+     },
+     "zoom": 1.15,
+     "x": 0.7555,
+     "y": 0.2283,
+     "w": 0.2626
+    },
+    {
+     "ar": 0.72,
+     "src": "src/luna_negra.jpg",
+     "cx": 0.42,
+     "cy": 0.5,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#06201f",
+      "papel": "#d8fff8",
+      "corte": 0.55
+     },
+     "zoom": 1.5,
+     "letras": [
+      {
+       "t": "SOL",
+       "x": 0.22,
+       "y": 0.5,
+       "size": 0.52,
+       "font": "eg/BebasNeue-Regular.ttf",
+       "color": "#f3f3f0",
+       "giro": 90
+      }
+     ],
+     "x": 0.1937,
+     "y": 0.2821,
+     "w": 0.2556
+    },
+    {
+     "ar": 0.92,
+     "papel": "#c9c9d2",
+     "letras": [
+      {
+       "t": "mira",
+       "x": 0.52,
+       "y": 0.27,
+       "size": 0.56,
+       "font": "ct/BarlowSemiCondensed-ExtraBold.ttf",
+       "color": "#f3f3f0"
+      },
+      {
+       "t": "mira",
+       "x": 0.5,
+       "y": 0.24,
+       "size": 0.56,
+       "font": "ct/BarlowSemiCondensed-ExtraBold.ttf",
+       "color": "#1b1b22"
+      }
+     ],
+     "formas": [
+      {
+       "tipo": "mancha",
+       "x": 0.62,
+       "y": 0.92,
+       "r": 0.4,
+       "color": "#08080a"
+      }
+     ],
+     "x": 0.7746,
+     "y": 0.2895,
+     "w": 0.2147
+    },
+    {
+     "ar": 0.8,
+     "src": "src/ciervo.jpg",
+     "cx": 0.45,
+     "cy": 0.35,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.5,
+      "negativo": true
+     },
+     "zoom": 1.3,
+     "x": 0.4639,
+     "y": 0.2925,
+     "w": 0.2482
+    },
+    {
+     "ar": 1.0,
+     "src": "src/polilla_c.jpg",
+     "cx": 0.5,
+     "cy": 0.3,
+     "trata": {
+      "tipo": "umbral",
+      "tinta": "#08080a",
+      "papel": "#ffe60a",
+      "corte": 0.45
+     },
+     "zoom": 1.75,
+     "x": 0.8257,
+     "y": 0.3316,
+     "w": 0.2452
+    },
+    {
+     "ar": 0.74,
+     "src": "src/pinos.jpg",
+     "cx": 0.5,
+     "cy": 0.5,
+     "trata": {
+      "tipo": "tinta",
+      "tinta": "#03130a",
+      "papel": "#b9ff8e",
+      "medio": "#1f7a35"
+     },
+     "zoom": 1.25,
+     "x": 0.1915,
+     "y": 0.3457,
+     "w": 0.2228
+    },
+    {
+     "ar": 1.0,
+     "src": "src/craneo.jpg",
+     "cx": 0.52,
+     "cy": 0.45,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#5c0710",
+      "papel": "#e3120f",
+      "corte": 0.5
+     },
+     "zoom": 1.15,
+     "x": 0.415,
+     "y": 0.3287,
+     "w": 0.2866
+    },
+    {
+     "ar": 0.85,
+     "src": "src/alga_a.jpg",
+     "cx": 0.46,
+     "cy": 0.45,
+     "trata": {
+      "tipo": "umbral",
+      "tinta": "#0a0506",
+      "papel": "#f3f3f0",
+      "corte": 0.44
+     },
+     "zoom": 1.5,
+     "formas": [
+      {
+       "tipo": "mancha",
+       "x": 0.5,
+       "y": 0.8,
+       "r": 0.3,
+       "color": "#e3120f"
+      }
+     ],
+     "x": 0.6449,
+     "y": 0.3271,
+     "w": 0.242
+    },
+    {
+     "ar": 0.78,
+     "src": "src/calavera_copa.jpg",
+     "cx": 0.48,
+     "cy": 0.45,
+     "trata": {
+      "tipo": "umbral",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.5
+     },
+     "zoom": 1.05,
+     "x": 0.1341,
+     "y": 0.3832,
+     "w": 0.2459
+    },
+    {
+     "ar": 1.25,
+     "src": "src/ojo_negro.jpg",
+     "cx": 0.5,
+     "cy": 0.5,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.5
+     },
+     "zoom": 1.35,
+     "x": 0.3699,
+     "y": 0.3873,
+     "w": 0.2333
+    },
+    {
+     "ar": 0.78,
+     "src": "src/silueta.jpg",
+     "cx": 0.5,
+     "cy": 0.5,
+     "trata": {
+      "tipo": "umbral",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.42
+     },
+     "zoom": 1.12,
+     "x": 0.5734,
+     "y": 0.381,
+     "w": 0.2556
+    },
+    {
+     "ar": 0.72,
+     "src": "src/autorretrato.jpg",
+     "cx": 0.5,
+     "cy": 0.36,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.45,
+      "toner": 0.8
+     },
+     "zoom": 1.15,
+     "formas": [
+      {
+       "tipo": "barra",
+       "x": 0.5,
+       "y": 0.27,
+       "r": 0,
+       "color": "#e3120f",
+       "w": 0.95,
+       "h": 0.13,
+       "giro": -4
+      }
+     ],
+     "x": 0.8325,
+     "y": 0.3817,
+     "w": 0.2252
+    },
+    {
+     "ar": 0.78,
+     "papel": "#f3f3f0",
+     "letras": [
+      {
+       "t": "NO",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.92,
+       "font": "rd/Anton-Regular.ttf",
+       "color": "#0a9a22",
+       "estira": 1.5
+      }
+     ],
+     "x": 0.6302,
+     "y": 0.4584,
+     "w": 0.2443
+    },
+    {
+     "ar": 0.95,
+     "src": "src/azul_a.jpg",
+     "cx": 0.44,
+     "cy": 0.45,
+     "trata": {
+      "tipo": "tinta",
+      "tinta": "#0a2f63",
+      "papel": "#dff1ff",
+      "medio": "#2a72b5"
+     },
+     "zoom": 1.45,
+     "x": 0.3976,
+     "y": 0.4396,
+     "w": 0.2542
+    },
+    {
+     "ar": 0.84,
+     "src": "src/ecorche.jpg",
+     "cx": 0.5,
+     "cy": 0.45,
+     "trata": {
+      "tipo": "trama",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.5,
+      "trama": 0.022
+     },
+     "zoom": 1.15,
+     "x": 0.8706,
+     "y": 0.448,
+     "w": 0.2274
+    },
+    {
+     "ar": 1.0,
+     "src": "src/ojo_medallon.jpg",
+     "cx": 0.5,
+     "cy": 0.555,
+     "trata": {
+      "tipo": "color",
+      "contraste": 1.5,
+      "sat": 1.0
+     },
+     "zoom": 3.1,
+     "letras": [
+      {
+       "t": "?",
+       "x": 0.42,
+       "y": 0.2,
+       "size": 0.8,
+       "font": "sx/AlfaSlabOne-Regular.ttf",
+       "color": "#08080a"
+      }
+     ],
+     "x": 0.1714,
+     "y": 0.4461,
+     "w": 0.2666
+    },
+    {
+     "ar": 0.82,
+     "src": "src/calavera_pollo.jpg",
+     "cx": 0.5,
+     "cy": 0.42,
+     "trata": {
+      "tipo": "umbral",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.5,
+      "negativo": true
+     },
+     "zoom": 1.2,
+     "x": 0.8134,
+     "y": 0.513,
+     "w": 0.2616
+    },
+    {
+     "ar": 1.05,
+     "src": "src/cisne.jpg",
+     "cx": 0.38,
+     "cy": 0.45,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#111",
+      "papel": "#5cb4f5",
+      "corte": 0.5
+     },
+     "zoom": 1.35,
+     "x": 0.1558,
+     "y": 0.5027,
+     "w": 0.2505
+    },
+    {
+     "ar": 0.8,
+     "src": "src/luna.jpg",
+     "cx": 0.5,
+     "cy": 0.47,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.5
+     },
+     "zoom": 1.12,
+     "formas": [
+      {
+       "tipo": "aro",
+       "x": 0.5,
+       "y": 0.47,
+       "r": 0.47,
+       "color": "#e3120f",
+       "grosor": 0.03
+      }
+     ],
+     "x": 0.3626,
+     "y": 0.4965,
+     "w": 0.2416
+    },
+    {
+     "ar": 1.0,
+     "src": "src/ojo_anillo.jpg",
+     "cx": 0.49,
+     "cy": 0.45,
+     "trata": {
+      "tipo": "color",
+      "contraste": 1.35,
+      "sat": 1.15,
+      "luz": -6
+     },
+     "zoom": 3.0,
+     "x": 0.5921,
+     "y": 0.4995,
+     "w": 0.2641
+    },
+    {
+     "ar": 0.74,
+     "src": "src/durero.jpg",
+     "cx": 0.5,
+     "cy": 0.28,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.5
+     },
+     "zoom": 1.45,
+     "formas": [
+      {
+       "tipo": "mancha",
+       "x": 0.5,
+       "y": 0.14,
+       "r": 0.26,
+       "color": "#e3120f",
+       "multiplica": true
+      }
+     ],
+     "x": 0.6346,
+     "y": 0.5598,
+     "w": 0.2581
+    },
+    {
+     "ar": 0.74,
+     "papel": "#0b0607",
+     "letras": [
+      {
+       "t": "no mires",
+       "x": 0.28,
+       "y": 0.5,
+       "size": 0.34,
+       "font": "ct/BarlowSemiCondensed-ExtraBold.ttf",
+       "color": "#ff2a1e",
+       "giro": 90,
+       "resplandor": 0.035
+      },
+      {
+       "t": "arriba",
+       "x": 0.68,
+       "y": 0.52,
+       "size": 0.34,
+       "font": "ct/BarlowSemiCondensed-ExtraBold.ttf",
+       "color": "#ff2a1e",
+       "giro": 90,
+       "resplandor": 0.035
+      }
+     ],
+     "x": 0.8356,
+     "y": 0.5518,
+     "w": 0.2156
+    },
+    {
+     "ar": 0.78,
+     "src": "src/mano_b.jpg",
+     "cx": 0.5,
+     "cy": 0.5,
+     "trata": {
+      "tipo": "umbral",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.55
+     },
+     "zoom": 1.1,
+     "x": 0.4242,
+     "y": 0.5626,
+     "w": 0.2357
+    },
+    {
+     "ar": 1.0,
+     "src": "src/ojo_anillo.jpg",
+     "cx": 0.49,
+     "cy": 0.45,
+     "trata": {
+      "tipo": "tinta",
+      "tinta": "#22030c",
+      "papel": "#ff9fb0",
+      "medio": "#a51237",
+      "corte": 0.45
+     },
+     "zoom": 3.3,
+     "espejo": true,
+     "x": 0.1763,
+     "y": 0.5679,
+     "w": 0.2465
+    },
+    {
+     "ar": 0.82,
+     "src": "src/alga_b.jpg",
+     "cx": 0.45,
+     "cy": 0.45,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.42
+     },
+     "zoom": 1.4,
+     "x": 0.4828,
+     "y": 0.6253,
+     "w": 0.2267
+    },
+    {
+     "ar": 0.9,
+     "src": "src/mascara.jpg",
+     "cx": 0.5,
+     "cy": 0.42,
+     "trata": {
+      "tipo": "umbral",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.42
+     },
+     "zoom": 1.3,
+     "x": 0.2038,
+     "y": 0.6147,
+     "w": 0.2312
+    },
+    {
+     "ar": 1.1,
+     "src": "src/polilla_b.jpg",
+     "cx": 0.5,
+     "cy": 0.3,
+     "trata": {
+      "tipo": "fotocopia",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.5
+     },
+     "zoom": 1.6,
+     "formas": [
+      {
+       "tipo": "barra",
+       "x": 0.5,
+       "y": 0.06,
+       "r": 0,
+       "color": "#e3120f",
+       "w": 1.0,
+       "h": 0.12
+      }
+     ],
+     "x": 0.7692,
+     "y": 0.6155,
+     "w": 0.2738
+    },
+    {
+     "ar": 1.15,
+     "src": "src/ojo_broche.jpg",
+     "cx": 0.49,
+     "cy": 0.487,
+     "trata": {
+      "tipo": "color",
+      "contraste": 1.6,
+      "sat": 1.1,
+      "luz": 4
+     },
+     "zoom": 4.3,
+     "x": 0.5451,
+     "y": 0.6768,
+     "w": 0.2881
+    },
+    {
+     "ar": 0.95,
+     "src": "src/telescopio.jpg",
+     "cx": 0.74,
+     "cy": 0.5,
+     "trata": {
+      "tipo": "umbral",
+      "tinta": "#1420c4",
+      "papel": "#f3f3f0",
+      "corte": 0.55
+     },
+     "zoom": 1.5,
+     "x": 0.774,
+     "y": 0.6803,
+     "w": 0.2203
+    },
+    {
+     "ar": 0.8,
+     "src": "src/calavera_sombrero.jpg",
+     "cx": 0.5,
+     "cy": 0.4,
+     "trata": {
+      "tipo": "umbral",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.55
+     },
+     "zoom": 1.05,
+     "x": 0.2849,
+     "y": 0.6654,
+     "w": 0.2213
+    },
+    {
+     "ar": 0.8,
+     "papel": "#c40d0d",
+     "letras": [
+      {
+       "t": "1883",
+       "x": 0.3,
+       "y": 0.5,
+       "size": 0.5,
+       "font": "rd/Anton-Regular.ttf",
+       "color": "#08080a",
+       "giro": 90
+      },
+      {
+       "t": "1883",
+       "x": 0.74,
+       "y": 0.5,
+       "size": 0.5,
+       "font": "rd/Anton-Regular.ttf",
+       "color": "#ff5a48",
+       "giro": 90
+      }
+     ],
+     "x": 0.3108,
+     "y": 0.7407,
+     "w": 0.2542
+    },
+    {
+     "ar": 0.88,
+     "src": "src/fayum.jpg",
+     "cx": 0.5,
+     "cy": 0.34,
+     "trata": {
+      "tipo": "trama",
+      "tinta": "#08080a",
+      "papel": "#f3f3f0",
+      "corte": 0.45,
+      "trama": 0.024
+     },
+     "zoom": 1.7,
+     "formas": [
+      {
+       "tipo": "disco",
+       "x": 0.35,
+       "y": 0.4,
+       "r": 0.13,
+       "color": "#08080a"
+      }
+     ],
+     "x": 0.632,
+     "y": 0.7223,
+     "w": 0.2572
+    },
+    {
+     "ar": 0.95,
+     "src": "src/mano_a.jpg",
+     "cx": 0.5,
+     "cy": 0.4,
+     "trata": {
+      "tipo": "tinta",
+      "tinta": "#04253d",
+      "papel": "#c8fbff",
+      "medio": "#0fb4dc",
+      "corrida": 0.18,
+      "corte": 0.42
+     },
+     "zoom": 1.75,
+     "x": 0.2549,
+     "y": 0.4196,
+     "w": 0.258
+    },
+    {
+     "ar": 0.98,
+     "papel": "#e9e9ec",
+     "letras": [
+      {
+       "t": "MIRA",
+       "x": 0.4,
+       "y": 0.2,
+       "size": 0.4,
+       "font": "ct/BarlowSemiCondensed-ExtraBold.ttf",
+       "color": "#1420c4"
+      },
+      {
+       "t": "AL SOL",
+       "x": 0.5,
+       "y": 0.76,
+       "size": 0.335,
+       "font": "ct/BarlowSemiCondensed-ExtraBold.ttf",
+       "color": "#f3f3f0"
+      },
+      {
+       "t": "6 V 1883",
+       "x": 0.27,
+       "y": 0.92,
+       "size": 0.085,
+       "font": "kt/IBMPlexMono-Medium.ttf",
+       "color": "#f3f3f0",
+       "tracking": 0
+      }
+     ],
+     "formas": [
+      {
+       "tipo": "barra",
+       "x": 0.5,
+       "y": 0.75,
+       "r": 0,
+       "color": "#1420c4",
+       "w": 1.0,
+       "h": 0.5
+      },
+      {
+       "tipo": "aro",
+       "x": 0.82,
+       "y": 0.2,
+       "r": 0.11,
+       "color": "#1420c4",
+       "grosor": 0.035
+      },
+      {
+       "tipo": "rayo",
+       "x": 0.82,
+       "y": 0.2,
+       "r": 0.07,
+       "color": "#1420c4"
+      }
+     ],
+     "x": 0.7451,
+     "y": 0.4703,
+     "w": 0.294
+    },
+    {
+     "ar": 1.02,
+     "src": "src/luna_negra.jpg",
+     "cx": 0.5,
+     "cy": 0.5,
+     "trata": {
+      "tipo": "tinta",
+      "tinta": "#02040c",
+      "papel": "#7fd6ff",
+      "medio": "#0a4fb8",
+      "corte": 0.58
+     },
+     "zoom": 1.25,
+     "x": 0.4886,
+     "y": 0.3386,
+     "w": 0.3
+    },
+    {
+     "ar": 0.88,
+     "src": "src/calavera_dama.jpg",
+     "cx": 0.5,
+     "cy": 0.4,
+     "trata": {
+      "tipo": "umbral",
+      "tinta": "#062c33",
+      "papel": "#eafcff",
+      "corte": 0.5,
+      "corrida": 0.14
+     },
+     "zoom": 1.1,
+     "x": 0.3119,
+     "y": 0.5057,
+     "w": 0.264
+    },
+    {
+     "ar": 0.98,
+     "src": "src/ojo_negro.jpg",
+     "cx": 0.5,
+     "cy": 0.3,
+     "trata": {
+      "tipo": "tinta",
+      "tinta": "#050507",
+      "papel": "#d9dfe6",
+      "corte": 0.42
+     },
+     "zoom": 1.75,
+     "formas": [
+      {
+       "tipo": "rayo",
+       "x": 0.47,
+       "y": 0.8,
+       "r": 0.2,
+       "color": "#e3120f"
+      }
+     ],
+     "x": 0.5342,
+     "y": 0.5766,
+     "w": 0.288
+    },
+    {
+     "ar": 1.0,
+     "src": "src/eclipse.jpg",
+     "cx": 0.486,
+     "cy": 0.505,
+     "trata": {
+      "tipo": "tinta",
+      "tinta": "#040405",
+      "papel": "#ffffff",
+      "corte": 0.4,
+      "toner": 0.25
+     },
+     "zoom": 1.55,
+     "x": 0.5,
+     "y": 0.4545,
+     "w": 0.348
+    }
+   ],
+   "queda": -1,
+   "centro": 5,
+   "empieza": 2,
+   "cada": 2.45,
+   "quieto": 14,
+   "retiro": "cerco",
+   "gira": -1.6,
+   "acerca": 1.95,
+   "acerca_dur": 42,
+   "fundido": 14,
+   "sombra": {
+    "alfa": 0.28
+   },
+   "look": "none"
+  }
+ ]
+}

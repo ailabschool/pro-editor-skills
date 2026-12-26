@@ -1,0 +1,688 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 30,
+ "finish": {
+  "vignette": 0.1,
+  "grain": 0.03,
+  "bloom": 0.1,
+  "soft": 0.12,
+  "ca": 0.0008,
+  "cap": 0.98
+ },
+ "shots": [
+  {
+   "scene": "fr_corte",
+   "dur": 52,
+   "look": "none",
+   "a": {
+    "src": "src/fr_sale.mp4",
+    "mate": "src/fr_sale_mate.mp4",
+    "expo": 1.4,
+    "cont": 0.25,
+    "calor": 0.25,
+    "sat": 1.0,
+    "dorar": 1.0,
+    "c": [
+     0.5,
+     0.55
+    ],
+    "c_v": [
+     0.52,
+     0.5
+    ],
+    "zoom": 1.04,
+    "cielo": {
+     "src": "src/fr_pico.mp4",
+     "expo": 1.75,
+     "cont": 0.2,
+     "calor": 0.22,
+     "sat": 0.5,
+     "c": [
+      0.5,
+      0.66
+     ],
+     "c_v": [
+      0.42,
+      0.6
+     ],
+     "zoom": 1.75,
+     "zoom_v": 1.3,
+     "hasta": 0.46
+    }
+   },
+   "sujeto": 0,
+   "marco": [
+    0.07,
+    0.07,
+    0.92,
+    0.93
+   ],
+   "marco_v": [
+    0.07,
+    0.13,
+    0.93,
+    0.82
+   ],
+   "todo": 38,
+   "piezas": [
+    {
+     "en": 4,
+     "cada": 6,
+     "n": 4,
+     "n_v": 3,
+     "eje": "v",
+     "caja": [
+      0.07,
+      0.07,
+      0.92,
+      0.93
+     ],
+     "caja_v": [
+      0.07,
+      0.13,
+      0.93,
+      0.82
+     ],
+     "escala": true,
+     "cierra": 32
+    }
+   ]
+  },
+  {
+   "scene": "fr_corte",
+   "dur": 29,
+   "look": "none",
+   "a": {
+    "src": "src/fr_cara.mp4",
+    "mate": "src/fr_cara_mate.mp4",
+    "expo": 1.25,
+    "cont": 0.2,
+    "calor": 0.1,
+    "sat": 0.8,
+    "c": [
+     0.5,
+     0.5
+    ],
+    "c_v": [
+     0.7,
+     0.5
+    ],
+    "zoom": 1.02,
+    "fondo": {
+     "src": "src/fr_sierra.mp4",
+     "expo": 1.25,
+     "calor": -0.25,
+     "sat": 0.85,
+     "dorar": 0.3,
+     "c": [
+      0.45,
+      0.3
+     ],
+     "c_v": [
+      0.4,
+      0.3
+     ],
+     "zoom": 1.5,
+     "desenfoque": 0.006
+    }
+   },
+   "de": {
+    "src": "src/fr_sale.mp4",
+    "mate": "src/fr_sale_mate.mp4",
+    "expo": 1.4,
+    "cont": 0.25,
+    "calor": 0.25,
+    "sat": 1.0,
+    "dorar": 1.0,
+    "c": [
+     0.5,
+     0.55
+    ],
+    "c_v": [
+     0.52,
+     0.5
+    ],
+    "zoom": 1.04,
+    "cielo": {
+     "src": "src/fr_pico.mp4",
+     "expo": 1.75,
+     "cont": 0.2,
+     "calor": 0.22,
+     "sat": 0.5,
+     "c": [
+      0.5,
+      0.66
+     ],
+     "c_v": [
+      0.42,
+      0.6
+     ],
+     "zoom": 1.75,
+     "zoom_v": 1.3,
+     "hasta": 0.46
+    },
+    "dur": 52
+   },
+   "sujeto": 0,
+   "todo": 7
+  },
+  {
+   "scene": "fr_corte",
+   "dur": 33,
+   "look": "none",
+   "a": {
+    "src": "src/fr_yegua.mp4",
+    "mate": "src/fr_yegua_mate.mp4",
+    "expo": 1.15,
+    "cont": 0.1,
+    "calor": 0.05,
+    "sat": 0.85,
+    "c": [
+     0.5,
+     0.5
+    ],
+    "c_v": [
+     0.53,
+     0.5
+    ],
+    "zoom": 1.03
+   },
+   "de": {
+    "src": "src/fr_cara.mp4",
+    "mate": "src/fr_cara_mate.mp4",
+    "expo": 1.25,
+    "cont": 0.2,
+    "calor": 0.1,
+    "sat": 0.8,
+    "c": [
+     0.5,
+     0.5
+    ],
+    "c_v": [
+     0.7,
+     0.5
+    ],
+    "zoom": 1.02,
+    "fondo": {
+     "src": "src/fr_sierra.mp4",
+     "expo": 1.25,
+     "calor": -0.25,
+     "sat": 0.85,
+     "dorar": 0.3,
+     "c": [
+      0.45,
+      0.3
+     ],
+     "c_v": [
+      0.4,
+      0.3
+     ],
+     "zoom": 1.5,
+     "desenfoque": 0.006
+    },
+    "dur": 29
+   },
+   "sujeto": 0,
+   "todo": 13,
+   "piezas": [
+    {
+     "en": 7,
+     "caja": [
+      0.18,
+      0.16,
+      0.8,
+      0.66
+     ],
+     "caja_v": [
+      0.06,
+      0.22,
+      0.94,
+      0.62
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "fr_corte",
+   "dur": 33,
+   "look": "none",
+   "a": {
+    "src": "src/fr_vaquero.mp4",
+    "mate": "src/fr_vaquero_mate.mp4",
+    "expo": 1.2,
+    "cont": 0.4,
+    "calor": 0.35,
+    "sat": 1.05,
+    "dorar": 0.3,
+    "c": [
+     0.48,
+     0.46
+    ],
+    "c_v": [
+     0.42,
+     0.5
+    ],
+    "zoom": 1.1
+   },
+   "de": {
+    "src": "src/fr_yegua.mp4",
+    "mate": "src/fr_yegua_mate.mp4",
+    "expo": 1.15,
+    "cont": 0.1,
+    "calor": 0.05,
+    "sat": 0.85,
+    "c": [
+     0.5,
+     0.5
+    ],
+    "c_v": [
+     0.53,
+     0.5
+    ],
+    "zoom": 1.03,
+    "dur": 33
+   },
+   "sujeto": 0,
+   "todo": 13,
+   "piezas": [
+    {
+     "en": 7,
+     "caja": [
+      0,
+      0.2,
+      1,
+      0.74
+     ],
+     "caja_v": [
+      0,
+      0.24,
+      1,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "fr_corte",
+   "dur": 46,
+   "look": "none",
+   "a": {
+    "src": "src/fr_cuesta.mp4",
+    "mate": "src/fr_cuesta_mate.mp4",
+    "expo": 1.2,
+    "cont": 0.3,
+    "calor": 0,
+    "sat": 1.05,
+    "dorar": 0.5,
+    "c": [
+     0.5,
+     0.52
+    ],
+    "c_v": [
+     0.49,
+     0.5
+    ],
+    "zoom": 1.12
+   },
+   "de": {
+    "src": "src/fr_vaquero.mp4",
+    "mate": "src/fr_vaquero_mate.mp4",
+    "expo": 1.2,
+    "cont": 0.4,
+    "calor": 0.35,
+    "sat": 1.05,
+    "dorar": 0.3,
+    "c": [
+     0.48,
+     0.46
+    ],
+    "c_v": [
+     0.42,
+     0.5
+    ],
+    "zoom": 1.1,
+    "dur": 33
+   },
+   "sujeto": 0,
+   "todo": 33,
+   "piezas": [
+    {
+     "en": 2,
+     "cada": 5,
+     "n": 4,
+     "eje": "h",
+     "orden": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "caja": [
+      0.08,
+      0.04,
+      0.91,
+      0.9
+     ],
+     "caja_v": [
+      0.06,
+      0.1,
+      0.94,
+      0.84
+     ],
+     "cierra": 27
+    }
+   ]
+  },
+  {
+   "scene": "fr_corte",
+   "dur": 20,
+   "look": "none",
+   "a": {
+    "src": "src/fr_manada.mp4",
+    "expo": 1.0,
+    "cont": 0.35,
+    "calor": 0.38,
+    "sat": 1.0,
+    "c": [
+     0.42,
+     0.5
+    ],
+    "c_v": [
+     0.36,
+     0.5
+    ],
+    "zoom": 1.25
+   },
+   "de": {
+    "src": "src/fr_cuesta.mp4",
+    "mate": "src/fr_cuesta_mate.mp4",
+    "expo": 1.2,
+    "cont": 0.3,
+    "calor": 0,
+    "sat": 1.05,
+    "dorar": 0.5,
+    "c": [
+     0.5,
+     0.52
+    ],
+    "c_v": [
+     0.49,
+     0.5
+    ],
+    "zoom": 1.12,
+    "dur": 46
+   },
+   "todo": 5,
+   "piezas": [
+    {
+     "en": 0,
+     "caja": [
+      0,
+      0.3,
+      1,
+      0.82
+     ],
+     "caja_v": [
+      0,
+      0.3,
+      1,
+      0.74
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "fr_corte",
+   "dur": 23,
+   "look": "none",
+   "a": {
+    "src": "src/fr_mano.mp4",
+    "expo": 1.65,
+    "cont": 0.25,
+    "calor": 0.38,
+    "sat": 1.15,
+    "dorar": 0.6,
+    "c": [
+     0.25,
+     0.6
+    ],
+    "c_v": [
+     0.25,
+     0.62
+    ],
+    "zoom": 1.95,
+    "zoom_v": 1.4
+   }
+  },
+  {
+   "scene": "fr_corte",
+   "dur": 35,
+   "look": "none",
+   "a": {
+    "src": "src/fr_pico.mp4",
+    "expo": 1.15,
+    "cont": 0.25,
+    "calor": -0.1,
+    "sat": 0.9,
+    "c": [
+     0.5,
+     0.42
+    ],
+    "c_v": [
+     0.42,
+     0.45
+    ],
+    "zoom": 1.25,
+    "zoom_v": 1.15
+   },
+   "de": {
+    "src": "src/fr_mano.mp4",
+    "expo": 1.65,
+    "cont": 0.25,
+    "calor": 0.38,
+    "sat": 1.15,
+    "dorar": 0.6,
+    "c": [
+     0.25,
+     0.6
+    ],
+    "c_v": [
+     0.25,
+     0.62
+    ],
+    "zoom": 1.95,
+    "zoom_v": 1.4,
+    "dur": 23
+   },
+   "todo": 15,
+   "piezas": [
+    {
+     "en": 0,
+     "fin": 5,
+     "escala": true,
+     "caja": [
+      0.24,
+      0.26,
+      0.7,
+      0.72
+     ],
+     "caja_v": [
+      0.18,
+      0.3,
+      0.82,
+      0.6
+     ]
+    },
+    {
+     "en": 5,
+     "escala": true,
+     "caja": [
+      0.15,
+      0.14,
+      0.84,
+      0.83
+     ],
+     "caja_v": [
+      0.08,
+      0.18,
+      0.92,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "fr_corte",
+   "dur": 21,
+   "look": "none",
+   "a": {
+    "src": "src/fr_bota.mp4",
+    "expo": 1.1,
+    "cont": 0.1,
+    "calor": 0.2,
+    "sat": 0.95,
+    "dorar": 0.8,
+    "c": [
+     0.5,
+     0.5
+    ],
+    "c_v": [
+     0.55,
+     0.5
+    ],
+    "zoom": 1.03
+   }
+  },
+  {
+   "scene": "fr_corte",
+   "dur": 46,
+   "look": "none",
+   "a": {
+    "src": "src/fr_potro.mp4",
+    "expo": 1.0,
+    "cont": 0.2,
+    "calor": 0.08,
+    "sat": 1.0,
+    "dorar": 0.9,
+    "c": [
+     0.62,
+     0.58
+    ],
+    "c_v": [
+     0.36,
+     0.58
+    ],
+    "zoom": 1.28,
+    "zoom_v": 1.1
+   },
+   "de": {
+    "src": "src/fr_bota.mp4",
+    "expo": 1.1,
+    "cont": 0.1,
+    "calor": 0.2,
+    "sat": 0.95,
+    "dorar": 0.8,
+    "c": [
+     0.5,
+     0.5
+    ],
+    "c_v": [
+     0.55,
+     0.5
+    ],
+    "zoom": 1.03,
+    "dur": 21
+   },
+   "todo": 33,
+   "piezas": [
+    {
+     "en": 0,
+     "cada": 6,
+     "n": 4,
+     "n_v": 3,
+     "eje": "v",
+     "escala": true,
+     "caja": [
+      0.08,
+      0.05,
+      0.92,
+      0.89
+     ],
+     "caja_v": [
+      0.07,
+      0.12,
+      0.93,
+      0.82
+     ],
+     "cierra": 27
+    }
+   ]
+  },
+  {
+   "scene": "fr_corte",
+   "dur": 42,
+   "look": "none",
+   "a": {
+    "src": "src/fr_sol.mp4",
+    "vel": 0.8,
+    "expo": 1.1,
+    "cont": 0.45,
+    "calor": 0.1,
+    "sat": 1.0,
+    "dorar": 0.5,
+    "c": [
+     0.46,
+     0.55
+    ],
+    "c_v": [
+     0.5,
+     0.5
+    ],
+    "sigue_v": [
+     0.46,
+     0.31
+    ],
+    "zoom": 1.08
+   },
+   "de": {
+    "src": "src/fr_potro.mp4",
+    "expo": 1.0,
+    "cont": 0.2,
+    "calor": 0.08,
+    "sat": 1.0,
+    "dorar": 0.9,
+    "c": [
+     0.62,
+     0.58
+    ],
+    "c_v": [
+     0.36,
+     0.58
+    ],
+    "zoom": 1.28,
+    "zoom_v": 1.1,
+    "dur": 46
+   },
+   "todo": 7,
+   "piezas": [
+    {
+     "en": 0,
+     "escala": true,
+     "caja": [
+      0.07,
+      0.13,
+      0.79,
+      0.85
+     ],
+     "caja_v": [
+      0.1,
+      0.16,
+      0.9,
+      0.78
+     ]
+    }
+   ]
+  }
+ ]
+}
