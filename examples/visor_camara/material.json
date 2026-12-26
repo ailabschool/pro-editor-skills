@@ -1,0 +1,18 @@
+{
+ "aviso": "Clips de Mixkit (Mixkit Stock Video Free License): se pueden usar dentro de un video, pero no redistribuir sueltos; por eso no vienen en el repo y este comando los baja y corta.",
+ "archivos": [
+  {"a": "src/vc_tianguis.mp4", "url": "https://assets.mixkit.co/videos/4147/4147-1080.mp4", "ini": 0, "dur": 4, "fps": 25},
+  {"a": "src/vc_basura.mp4", "url": "https://assets.mixkit.co/videos/25555/25555-1080.mp4", "ini": 0, "dur": 4, "fps": 25},
+  {"a": "src/vc_camion.mp4", "url": "https://assets.mixkit.co/videos/42570/42570-1080.mp4", "ini": 1, "dur": 4, "fps": 25},
+  {"a": "src/vc_hotel.mp4", "url": "https://assets.mixkit.co/videos/41154/41154-1080.mp4", "ini": 3, "dur": 4, "fps": 25},
+  {"a": "src/vc_blanco.mp4", "url": "https://assets.mixkit.co/videos/5154/5154-1080.mp4", "ini": 1, "dur": 4, "fps": 25},
+  {"a": "src/vc_bola.mp4", "url": "https://assets.mixkit.co/videos/1356/1356-1080.mp4", "ini": 0, "dur": 3, "fps": 25},
+  {"a": "src/vc_sombrero.mp4", "url": "https://assets.mixkit.co/videos/4103/4103-1080.mp4", "ini": 0, "dur": 4, "fps": 25},
+  {"a": "src/vc_gato_cama.mp4", "url": "https://assets.mixkit.co/videos/1537/1537-1080.mp4", "ini": 0, "dur": 4, "fps": 25},
+  {"a": "src/vc_ojo.mp4", "url": "https://assets.mixkit.co/videos/1539/1539-1080.mp4", "ini": 0, "dur": 4, "fps": 25},
+  {"a": "src/vc_caricia.mp4", "url": "https://assets.mixkit.co/videos/1778/1778-1080.mp4", "ini": 0, "dur": 4, "fps": 25},
+  {"a": "src/vc_pez.mp4", "url": "https://assets.mixkit.co/videos/4021/4021-1080.mp4", "ini": 0, "dur": 4, "fps": 25},
+  {"a": "src/vc_estante.mp4", "url": "https://assets.mixkit.co/videos/29995/29995-1080.mp4", "ini": 0, "dur": 4, "fps": 25},
+  {"a": "src/vc_letrero.mp4", "url": "https://assets.mixkit.co/videos/4447/4447-1080.mp4", "ini": 0, "dur": 3, "fps": 25}
+ ]
+}

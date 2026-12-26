@@ -1,0 +1,30 @@
+{
+ "idea": "La línea suena a pluma hasta que el dibujo se pinta y entra la noche. Los pasos marcan el camino.",
+ "dur": 17.5,
+ "musica": {
+  "titulo": "Classical vibes 4", "autor": "Grigoriy Nuzhny", "url": "https://assets.mixkit.co/music/684/684.mp3",
+  "tramos": [
+   {"de": 0, "a": 2.3, "ini": 6.62, "vel": 0.98, "vol": -8, "agudos": 700, "entra": 0.5, "que": "solo la línea"},
+   {"de": 2.3, "a": 17.5, "vol": 0, "entra": 0.02, "sale": 2.2, "que": "la noche se pinta"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/2370/2370.wav", "vol": -4, "pan": 0.2, "pico": 0.03, "antes": 0.02, "cola": 1.9, "agudos": 6000, "que": "la línea"},
+  {"s": 2.32, "url": "https://assets.mixkit.co/active_storage/sfx/1474/1474.wav", "vol": -9, "pico": 1.065, "antes": 0.4, "cola": 0.7, "que": "se pinta la noche"},
+  {"s": 2.6, "url": "https://assets.mixkit.co/active_storage/sfx/1789/1789.wav", "vol": -13, "pico": 5.0, "antes": 0.2, "cola": 14.5, "sale": 2.0, "que": "grillos"},
+  {"s": 5.3, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": -0.6, "vel": 1, "pico": 1.11, "antes": 0.08, "cola": 0.3, "que": "paso"},
+  {"s": 5.92, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": -0.53, "vel": 0.96, "pico": 1.56, "antes": 0.08, "cola": 0.3, "que": "paso"},
+  {"s": 6.54, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": -0.46, "vel": 1.03, "pico": 2.03, "antes": 0.08, "cola": 0.3, "que": "paso"},
+  {"s": 7.16, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": -0.39, "vel": 1, "pico": 2.49, "antes": 0.08, "cola": 0.3, "que": "paso"},
+  {"s": 7.78, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": -0.32, "vel": 0.96, "pico": 1.11, "antes": 0.08, "cola": 0.3, "que": "paso"},
+  {"s": 8.4, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": -0.25, "vel": 1.03, "pico": 1.56, "antes": 0.08, "cola": 0.3, "que": "paso"},
+  {"s": 9.02, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": -0.18, "vel": 1, "pico": 2.03, "antes": 0.08, "cola": 0.3, "que": "paso"},
+  {"s": 9.64, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": -0.11, "vel": 0.96, "pico": 2.49, "antes": 0.08, "cola": 0.3, "que": "paso"},
+  {"s": 10.26, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": -0.04, "vel": 1.03, "pico": 1.11, "antes": 0.08, "cola": 0.3, "que": "paso"},
+  {"s": 10.88, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": 0.03, "vel": 1, "pico": 1.56, "antes": 0.08, "cola": 0.3, "que": "paso"},
+  {"s": 11.5, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": 0.1, "vel": 0.96, "pico": 2.03, "antes": 0.08, "cola": 0.3, "que": "paso"},
+  {"s": 12.12, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": 0.17, "vel": 1.03, "pico": 2.49, "antes": 0.08, "cola": 0.3, "que": "paso"},
+  {"s": 12.74, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -13, "pan": 0.24, "vel": 1, "pico": 1.11, "antes": 0.08, "cola": 0.3, "que": "paso"}
+ ],
+ "sale": 1.8
+}

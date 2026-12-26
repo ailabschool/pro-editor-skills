@@ -1,0 +1,2458 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 25,
+ "finish": {
+  "vignette": 0.22,
+  "grain": 0.05,
+  "bloom": 0.1,
+  "soft": 0.25,
+  "ca": 0.0012,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "vc_cinta",
+   "dur": 7,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_basura.mp4",
+    "c": [
+     0.35,
+     0.5
+    ],
+    "zoom": 1.35,
+    "luz": 0.5,
+    "latigo": [
+     0.5,
+     -0.2
+    ]
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 2.0,
+    "empuja": 0,
+    "src": "src/vc_basura.mp4",
+    "c": [
+     0.35,
+     0.5
+    ],
+    "tinte": "fria"
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.545,
+    "y": 0.6,
+    "alto": 0.3,
+    "giro": 0.0
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 3,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_tianguis.mp4",
+    "c": [
+     0.42,
+     0.72
+    ],
+    "zoom": 1.7,
+    "luz": 0.55
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.7,
+    "empuja": 0,
+    "src": "src/vc_sombrero.mp4",
+    "c": [
+     0.5,
+     0.45
+    ],
+    "tinte": "calida"
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.6,
+    "y": 0.57,
+    "alto": 0.3,
+    "giro": 0.0
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 6,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_basura.mp4",
+    "c": [
+     0.35,
+     0.5
+    ],
+    "zoom": 1.35,
+    "luz": 0.5,
+    "latigo": [
+     0.6,
+     -0.1
+    ],
+    "in": 0.6
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 2.2,
+    "empuja": 0,
+    "src": "src/vc_basura.mp4",
+    "c": [
+     0.5,
+     0.5
+    ],
+    "tinte": "fria"
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.545,
+    "y": 0.6,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "golpes": [
+    [
+     0,
+     3,
+     3.4
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 5,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_camion.mp4",
+    "c": [
+     0.45,
+     0.5
+    ],
+    "zoom": 1.25,
+    "luz": 0.55
+   },
+   "pantalla": {
+    "osd": "REC",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.9,
+    "empuja": 0,
+    "src": "src/vc_camion.mp4",
+    "c": [
+     0.5,
+     0.5
+    ]
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.55,
+    "y": 0.62,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "golpes": [
+    [
+     0,
+     2,
+     2.6
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 4,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_basura.mp4",
+    "c": [
+     0.7,
+     0.5
+    ],
+    "zoom": 1.35,
+    "luz": 0.5,
+    "latigo": [
+     -0.5,
+     0.2
+    ]
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.5,
+    "empuja": 0,
+    "src": "src/vc_gato_cama.mp4",
+    "c": [
+     0.55,
+     0.45
+    ],
+    "c_v": [
+     0.55,
+     0.45
+    ],
+    "tinte": "fria",
+    "ganancia": 1.0
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.54,
+    "y": 0.6,
+    "alto": 0.3,
+    "giro": 0.0
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 4,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_precios.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.4,
+     0.45
+    ],
+    "zoom_v": 1.05,
+    "c": [
+     0.38,
+     0.45
+    ],
+    "luz": 0.756
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.3,
+    "empuja": 0,
+    "modo": "azul",
+    "sin_datos": true
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.6,
+    "y": 0.6,
+    "alto": 0.32,
+    "giro": 0.0
+   },
+   "golpes": [
+    [
+     0,
+     3,
+     2.7
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 6,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_hotel.mp4",
+    "c": [
+     0.45,
+     0.5
+    ],
+    "c_v": [
+     0.27,
+     0.5
+    ],
+    "zoom": 1.15,
+    "luz": 0.85
+   },
+   "pantalla": {
+    "osd": "REC",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.5,
+    "empuja": 0,
+    "src": "src/vc_hotel.mp4",
+    "c": [
+     0.55,
+     0.4
+    ],
+    "tinte": "natural",
+    "ganancia": 1.4
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.6,
+    "y": 0.6,
+    "alto": 0.3,
+    "giro": 0.0
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 5,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_volante.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.31,
+     0.72
+    ],
+    "zoom_v": 1.6,
+    "c": [
+     0.36,
+     0.52
+    ],
+    "luz": 0.39
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.5,
+    "empuja": 0,
+    "src": "src/vc_gato_cama.mp4",
+    "c": [
+     0.55,
+     0.45
+    ],
+    "c_v": [
+     0.55,
+     0.45
+    ],
+    "tinte": "fria",
+    "ganancia": 1.0
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.52,
+    "y": 0.62,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "golpes": [
+    [
+     0,
+     2,
+     4.2
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 6,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_volante.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.31,
+     0.72
+    ],
+    "zoom_v": 1.6,
+    "c": [
+     0.34,
+     0.48
+    ],
+    "luz": 0.317
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.3,
+    "empuja": 0,
+    "modo": "negro",
+    "menu": {
+     "titulo": "¿BORRAR CINTA?",
+     "opciones": [
+      "SÍ",
+      "NO"
+     ]
+    }
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.545,
+    "y": 0.58,
+    "alto": 0.3,
+    "giro": 0.0
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 6,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_bola.mp4",
+    "c": [
+     0.55,
+     0.5
+    ],
+    "zoom": 1.1,
+    "luz": 0.6
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.6,
+    "empuja": 0,
+    "src": "src/vc_bola.mp4",
+    "c": [
+     0.6,
+     0.5
+    ]
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.555,
+    "y": 0.55,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "golpes": [
+    [
+     2,
+     4,
+     3.2
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 7,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_cinta.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.315,
+     0.5
+    ],
+    "zoom_v": 1.02,
+    "c": [
+     0.4,
+     0.5
+    ],
+    "luz": 0.366
+   },
+   "pantalla": {
+    "osd": "REC",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.3,
+    "empuja": 0,
+    "modo": "negro"
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.6,
+    "y": 0.62,
+    "alto": 0.3,
+    "giro": 0.0,
+    "y_v": 0.7
+   },
+   "golpes": [
+    [
+     4,
+     7,
+     3.0
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 5,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_sombrero.mp4",
+    "c": [
+     0.4,
+     0.5
+    ],
+    "zoom": 1.2,
+    "luz": 0.26,
+    "tono": [
+     0.95,
+     1,
+     1.05
+    ]
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.7,
+    "empuja": 0,
+    "src": "src/vc_sombrero.mp4",
+    "c": [
+     0.5,
+     0.45
+    ],
+    "tinte": "calida"
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.55,
+    "y": 0.6,
+    "alto": 0.3,
+    "giro": 0.0
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 4,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_precios.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.4,
+     0.45
+    ],
+    "zoom_v": 1.05,
+    "c": [
+     0.55,
+     0.55
+    ],
+    "luz": 0.732,
+    "giro": -20
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.3,
+    "empuja": 0,
+    "modo": "azul",
+    "sin_datos": true
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.62,
+    "y": 0.62,
+    "alto": 0.28,
+    "giro": 0.0
+   },
+   "golpes": [
+    [
+     0,
+     4,
+     2.2
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 5,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_letrero.mp4",
+    "c": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.1,
+    "luz": 0.5
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 2.0,
+    "empuja": 0,
+    "src": "src/vc_camion.mp4",
+    "c": [
+     0.6,
+     0.5
+    ]
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.6,
+    "y": 0.58,
+    "alto": 0.3,
+    "giro": 0.0
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 10,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_basura.mp4",
+    "c": [
+     0.35,
+     0.5
+    ],
+    "zoom": 1.35,
+    "luz": 0.5,
+    "latigo": [
+     0.45,
+     -0.12
+    ],
+    "in": 1.2
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 2.0,
+    "empuja": 0,
+    "src": "src/vc_basura.mp4",
+    "c": [
+     0.4,
+     0.5
+    ],
+    "tinte": "fria"
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.545,
+    "y": 0.6,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "negativo": true,
+   "bloques": 5
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 13,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_pez.mp4",
+    "c": [
+     0.6,
+     0.5
+    ],
+    "zoom": 1.2,
+    "luz": 0.4,
+    "tono": [
+     1.25,
+     0.95,
+     0.7
+    ]
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.5,
+    "empuja": 0,
+    "src": "src/vc_pez.mp4",
+    "c": [
+     0.72,
+     0.5
+    ],
+    "tinte": "fria"
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.545,
+    "y": 0.58,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "bloques": 11
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 28,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_caricia.mp4",
+    "c": [
+     0.35,
+     0.5
+    ],
+    "zoom": 1.1,
+    "luz": 0.2
+   },
+   "pantalla": {
+    "osd": "REC",
+    "reloj": 451,
+    "resta": "38min",
+    "zoom": 1.2,
+    "empuja": 0,
+    "src": "src/vc_caricia.mp4",
+    "c": [
+     0.45,
+     0.45
+    ],
+    "tinte": "fria"
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.6,
+    "y": 0.42,
+    "alto": 0.34,
+    "giro": 0.0
+   },
+   "quema": {
+    "de": 0,
+    "a": 6,
+    "tope": 1.0,
+    "baja": 3
+   },
+   "titulo": {
+    "t": "NO BORRAR",
+    "de": 7,
+    "a": 25
+   },
+   "golpes": [
+    [
+     16,
+     18,
+     4.5
+    ],
+    [
+     20,
+     22,
+     4.5
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 3,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_caricia.mp4",
+    "c": [
+     0.4,
+     0.5
+    ],
+    "zoom": 1.15,
+    "luz": 0.2,
+    "in": 1.5
+   },
+   "pantalla": {
+    "osd": "REC",
+    "reloj": 451,
+    "resta": "38min",
+    "zoom": 1.2,
+    "empuja": 0,
+    "src": "src/vc_caricia.mp4",
+    "c": [
+     0.45,
+     0.45
+    ],
+    "tinte": "fria",
+    "in": 1.5
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.605,
+    "y": 0.44,
+    "alto": 0.34,
+    "giro": 0.0
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 5,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_volante.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.31,
+     0.72
+    ],
+    "zoom_v": 1.6,
+    "c": [
+     0.45,
+     0.6
+    ],
+    "luz": 0.366,
+    "giro": 12
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.5,
+    "empuja": 0,
+    "src": "src/vc_gato_cama.mp4",
+    "c": [
+     0.55,
+     0.45
+    ],
+    "c_v": [
+     0.55,
+     0.45
+    ],
+    "tinte": "fria",
+    "ganancia": 1.0
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.545,
+    "y": 0.55,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "bateria": {
+    "de": 2,
+    "u": 0.0115,
+    "barras": 4
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 5,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_precios.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.4,
+     0.45
+    ],
+    "zoom_v": 1.05,
+    "c": [
+     0.3,
+     0.3
+    ],
+    "luz": 0.342,
+    "giro": 30
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.3,
+    "empuja": 0,
+    "modo": "azul",
+    "sin_datos": true
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.6,
+    "y": 0.5,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "bateria": {
+    "barras": 3
+   },
+   "ventanas": {
+    "por_cuadro": 2,
+    "aviso": {
+     "titulo": "AVISO",
+     "lineas": [
+      "Esta cinta ya fue grabada encima.",
+      "Lo que falta no se puede recuperar.",
+      "",
+      "Si el que sale es suyo,",
+      "venga por él."
+     ],
+     "lineas_v": [
+      "Esta cinta ya fue",
+      "grabada encima.",
+      "Lo que falta no se",
+      "puede recuperar.",
+      "",
+      "Si el que sale es suyo,",
+      "venga por él."
+     ]
+    }
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 12,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_cinta.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.315,
+     0.5
+    ],
+    "zoom_v": 1.02,
+    "luz": 0.415
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.3,
+    "empuja": 0,
+    "modo": "azul",
+    "sin_datos": true
+   },
+   "look": "none",
+   "aviso": {
+    "titulo": "AVISO",
+    "lineas": [
+     "Esta cinta ya fue grabada encima.",
+     "Lo que falta no se puede recuperar.",
+     "",
+     "Si el que sale es suyo,",
+     "venga por él."
+    ],
+    "lineas_v": [
+     "Esta cinta ya fue",
+     "grabada encima.",
+     "Lo que falta no se",
+     "puede recuperar.",
+     "",
+     "Si el que sale es suyo,",
+     "venga por él."
+    ],
+    "de": 0
+   },
+   "bateria": {
+    "de": 5,
+    "barras": 2,
+    "cada": 5,
+    "y": 0.86,
+    "y_v": 0.79
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 6,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_cinta.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.315,
+     0.5
+    ],
+    "zoom_v": 1.02,
+    "c": [
+     0.36,
+     0.45
+    ],
+    "luz": 0.293
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.3,
+    "empuja": 0,
+    "modo": "negro"
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.545,
+    "y": 0.6,
+    "alto": 0.3,
+    "giro": 0.0,
+    "y_v": 0.7
+   },
+   "bateria": {
+    "barras": 1,
+    "cada": 9,
+    "aplasta": [
+     0.55,
+     0.55,
+     0.4,
+     0.4,
+     0.3,
+     0.2
+    ],
+    "y": 0.5,
+    "y_v": 0.64
+   },
+   "golpes": [
+    [
+     0,
+     2,
+     2.4
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 11,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_camion.mp4",
+    "c": [
+     0.4,
+     0.5
+    ],
+    "zoom": 1.3,
+    "luz": 0.62,
+    "in": 1
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.8,
+    "empuja": 0,
+    "src": "src/vc_camion.mp4",
+    "c": [
+     0.5,
+     0.55
+    ],
+    "in": 1
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.55,
+    "y": 0.6,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "golpes": [
+    [
+     6,
+     8,
+     2.6
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 9,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_volante.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.31,
+     0.72
+    ],
+    "zoom_v": 1.6,
+    "c": [
+     0.4,
+     0.5
+    ],
+    "luz": 0.634,
+    "giro": -14,
+    "latigo": [
+     -0.35,
+     0.1
+    ]
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.5,
+    "empuja": 0,
+    "src": "src/vc_gato_cama.mp4",
+    "c": [
+     0.55,
+     0.45
+    ],
+    "c_v": [
+     0.55,
+     0.45
+    ],
+    "tinte": "fria",
+    "ganancia": 1.0
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.66,
+    "y": 0.5,
+    "alto": 0.46,
+    "giro": 9
+   },
+   "parte": {
+    "x": 0.42,
+    "corre": -0.006,
+    "y": 0.36,
+    "corre_v": 0
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 6,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_basura.mp4",
+    "c": [
+     0.35,
+     0.5
+    ],
+    "zoom": 1.35,
+    "luz": 0.5,
+    "latigo": [
+     0.6,
+     -0.2
+    ],
+    "in": 1.8
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 2.0,
+    "empuja": 0,
+    "src": "src/vc_basura.mp4",
+    "c": [
+     0.35,
+     0.5
+    ],
+    "tinte": "fria"
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.545,
+    "y": 0.6,
+    "alto": 0.3,
+    "giro": 0.0
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 10,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_sombrero.mp4",
+    "c": [
+     0.4,
+     0.5
+    ],
+    "zoom": 1.25,
+    "luz": 0.2,
+    "tono": [
+     0.95,
+     1,
+     1.05
+    ],
+    "in": 1
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.7,
+    "empuja": 0,
+    "src": "src/vc_sombrero.mp4",
+    "c": [
+     0.5,
+     0.45
+    ],
+    "tinte": "calida",
+    "in": 1
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.55,
+    "y": 0.6,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "golpes": [
+    [
+     0,
+     2,
+     3.4
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 12,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_hotel.mp4",
+    "c": [
+     0.42,
+     0.5
+    ],
+    "c_v": [
+     0.27,
+     0.5
+    ],
+    "zoom": 1.05,
+    "luz": 0.9,
+    "in": 1
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.3,
+    "empuja": 0,
+    "modo": "negro",
+    "cambios": [
+     {
+      "src": "src/vc_hotel.mp4",
+      "c": [
+       0.55,
+       0.4
+      ],
+      "zoom": 1.5,
+      "tinte": "natural",
+      "ganancia": 1.4,
+      "en": 3,
+      "modo": "video"
+     }
+    ]
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.57,
+    "y": 0.56,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "golpes": [
+    [
+     3,
+     5,
+     3.4
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 6,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_estante.mp4",
+    "c": [
+     0.4,
+     0.5
+    ],
+    "zoom": 1.3,
+    "luz": 0.2
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.3,
+    "empuja": 0,
+    "modo": "negro"
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.55,
+    "y": 0.6,
+    "alto": 0.3,
+    "giro": 0.0
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 8,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_blanco.mp4",
+    "c": [
+     0.45,
+     0.5
+    ],
+    "zoom": 1.6,
+    "luz": 0.3
+   },
+   "pantalla": {
+    "osd": "REC",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.9,
+    "empuja": 0,
+    "src": "src/vc_blanco.mp4",
+    "c": [
+     0.66,
+     0.4
+    ],
+    "tinte": "fria"
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.56,
+    "y": 0.56,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "golpes": [
+    [
+     0,
+     2,
+     2.8
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 20,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_precios.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     0.95,
+     0.97,
+     1.08
+    ],
+    "c_v": [
+     0.4,
+     0.45
+    ],
+    "zoom_v": 1.05,
+    "c": [
+     0.45,
+     0.5
+    ],
+    "luz": 0.317
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.3,
+    "empuja": 0,
+    "modo": "negro",
+    "cambios": [
+     {
+      "src": "src/vc_gato_cama.mp4",
+      "c": [
+       0.55,
+       0.45
+      ],
+      "c_v": [
+       0.55,
+       0.45
+      ],
+      "zoom": 1.5,
+      "tinte": "fria",
+      "ganancia": 1.0,
+      "en": 2,
+      "modo": "video"
+     }
+    ]
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.55,
+    "y": 0.56,
+    "alto": 0.3,
+    "giro": 0.0
+   },
+   "aplasta": {
+    "de": 9
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 15,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_gato_cama.mp4",
+    "c": [
+     0.4,
+     0.5
+    ],
+    "zoom": 1.2,
+    "luz": 0.15
+   },
+   "pantalla": {
+    "osd": "REC",
+    "reloj": 1181,
+    "resta": "38min",
+    "zoom": 1.0,
+    "empuja": 0,
+    "src": "src/vc_ojo.mp4",
+    "c": [
+     0.62,
+     0.42
+    ],
+    "modo": "noche",
+    "ganancia": 1.7,
+    "levanta": 34
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.565,
+    "y": 0.47,
+    "alto": 0.35,
+    "giro": 0.0
+   },
+   "golpes": [
+    [
+     0,
+     2,
+     3.0
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 4,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_volante.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.31,
+     0.72
+    ],
+    "zoom_v": 1.6,
+    "c": [
+     0.32,
+     0.45
+    ],
+    "luz": 0.293,
+    "giro": 8
+   },
+   "pantalla": {
+    "osd": "REC",
+    "reloj": 1190,
+    "resta": "38min",
+    "zoom": 1.2,
+    "empuja": 0,
+    "src": "src/vc_caricia.mp4",
+    "c": [
+     0.45,
+     0.45
+    ],
+    "tinte": "fria",
+    "modo": "noche",
+    "ganancia": 1.2
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.6,
+    "y": 0.48,
+    "alto": 0.36,
+    "giro": 2
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 18,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/vc_gato_cama.mp4",
+    "c": [
+     0.45,
+     0.5
+    ],
+    "zoom": 1.35,
+    "luz": 0.13,
+    "in": 1
+   },
+   "pantalla": {
+    "osd": "REC",
+    "reloj": 1186,
+    "resta": "38min",
+    "zoom": 1.45,
+    "empuja": 0,
+    "src": "src/vc_gato_cama.mp4",
+    "c": [
+     0.55,
+     0.45
+    ],
+    "c_v": [
+     0.55,
+     0.45
+    ],
+    "tinte": "fria",
+    "ganancia": 1.25,
+    "modo": "noche",
+    "levanta": 60,
+    "in": 1
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.565,
+    "y": 0.48,
+    "alto": 0.36,
+    "giro": 0.0
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 24,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_cinta.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.315,
+     0.5
+    ],
+    "zoom_v": 1.02,
+    "c": [
+     0.36,
+     0.47
+    ],
+    "luz": 0.366
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.5,
+    "empuja": 0,
+    "src": "src/vc_gato_cama.mp4",
+    "c": [
+     0.55,
+     0.45
+    ],
+    "c_v": [
+     0.55,
+     0.45
+    ],
+    "tinte": "vieja",
+    "ganancia": 1.0,
+    "sin_datos": true,
+    "menu": {
+     "titulo": "¿BORRAR CINTA?",
+     "opciones": [
+      "SÍ",
+      "NO"
+     ],
+     "elige": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       15,
+       0
+      ],
+      [
+       19,
+       1
+      ]
+     ]
+    }
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.6,
+    "y": 0.54,
+    "alto": 0.44,
+    "giro": 0.0,
+    "y_v": 0.69
+   },
+   "golpes": [
+    [
+     0,
+     2,
+     2.4
+    ]
+   ]
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 5,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_cinta.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.315,
+     0.5
+    ],
+    "zoom_v": 1.02,
+    "c": [
+     0.36,
+     0.47
+    ],
+    "luz": 0.366
+   },
+   "pantalla": {
+    "osd": "STBY",
+    "reloj": 444,
+    "resta": "38min",
+    "zoom": 1.3,
+    "empuja": 0,
+    "modo": "azul",
+    "sin_datos": true
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.6,
+    "y": 0.54,
+    "alto": 0.44,
+    "giro": 0.0,
+    "y_v": 0.69
+   }
+  },
+  {
+   "scene": "vc_cinta",
+   "dur": 26,
+   "placa": {
+    "src": "src/vc_plata.png",
+    "vidrio": [
+     [
+      212,
+      430
+     ],
+     [
+      736,
+      430
+     ],
+     [
+      736,
+      824
+     ],
+     [
+      212,
+      824
+     ]
+    ]
+   },
+   "fondo": {
+    "src": "src/papel_volante.jpg",
+    "zoom": 1.2,
+    "sat": 1.0,
+    "desenfoque": 0.0007,
+    "tono": [
+     1.06,
+     1.0,
+     0.97
+    ],
+    "c_v": [
+     0.31,
+     0.72
+    ],
+    "zoom_v": 1.6,
+    "c": [
+     0.35,
+     0.5
+    ],
+    "luz": 0.329
+   },
+   "pantalla": {
+    "osd": "REC",
+    "reloj": 1201,
+    "resta": "38min",
+    "zoom": 1.0,
+    "empuja": 0.1,
+    "src": "src/vc_ojo.mp4",
+    "c": [
+     0.62,
+     0.42
+    ],
+    "tinte": "natural",
+    "ganancia": 1.25,
+    "in": 0.1
+   },
+   "look": "none",
+   "camara": {
+    "x": 0.6,
+    "y": 0.54,
+    "alto": 0.4,
+    "giro": 0.0
+   },
+   "golpes": [
+    [
+     0,
+     2,
+     2.6
+    ]
+   ]
+  }
+ ]
+}

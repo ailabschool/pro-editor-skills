@@ -117,6 +117,34 @@ Catálogo de escenas existentes: `skills/escenas-hipercorte-catalogo`.
 | gfx `contador_relieve` | `de`, `a`, `cuadros`, `persp`, `sufijo`, `sufijo_en`, `alto`, `x`, `y`, `formato` |
 | post `termico` | `sube`, `base`, `mezcla` |
 
+## Monocromo con un solo color (`mo_monocromo`)
+Para tomas que se quedan en su lugar real. Si quieres recortar a la persona y dibujar el fondo, usa `mo_grafico` (abajo).
+
+| Pieza | Claves |
+|---|---|
+| escena `mo_toma` | `src`, `in`, `speed` o `vel` [[cuadro, x]…], `foco`, `foco_claves`, `zoom`, `tono` (`sepia`, `bn`, `crema`), `niveles` [negro, blanco, gamma, curva], `pesos` [B,G,R], `mate` + `fondo` (`blanco`, `negro`), `color` {`h`, `ancho`, `suave`, `sat`, `val`, `viva`, `zonas` [[x,y,r]], `sigue`, `sin`, `min_area`, `de`, `hasta`, o `roto` [[s, polígono…]] + `tinta`, `sat_min`}, `sacude`, `estela` {`n`, `paso`, `alfa`}, `estira` |
+| tin `mo_latigo` | `frames`, `dir` (1, −1), `eje` (`x`, `y`) |
+| gfx `mo_frase` | `t` (`\n` parte renglones), `x`, `y`, `size` (lado corto), `tinta`, `sombra`, `fuente`, `entra` |
+
+## Deporte como gráfico (`mo_grafico`)
+Armada en `examples/monocromo_acento/build_edl.py`. El mate (persona arriba, objeto abajo) sale de `hacer_matte.py`.
+
+| Pieza | Claves |
+|---|---|
+| escena `mo_figura` | `src`, `mate`, `fondo` (`blanco`, `negro`, `estudio`, `toma`, {`cancha`, `vacio`}), `alto` [de, a] (alto de la toma en cuadros), `foco` (punto de la toma) + `en` (dónde cae), `in`+`speed`, `vel` o `trozos` [[s, cuadros, velocidad]], `niveles` [negro, blanco, gamma, relieve], `rojo` [[cuadro, 0..1]], `persona` (0 = solo el objeto), `tinta` (cuerpo en rojo), `recuadro` [de, hasta], `recuadro_inv`, `halo`, `luz` [x, y, radio], `liso` + `letras` + `rueda` (borra letreros del balón y le dibuja costuras), `funde`, `apaga` [[y0, y1, tope, x0, x1]], `tiembla`, `estira` + `estira_hasta` |
+| escena `mo_cancha` | `cancha` {`de`, `mira`, `fov`, `gira`, `forma` (`plano`, `disco`, `rampa`), `radio`, `sube_en`, `curva`, `piso`}, `vacio`, `empuje`, `borroso`, `raya` (0..1), `raya_en` |
+| escena `mo_puntos` | lo de `mo_figura` para el lugar, `sale`, `rojo` 0..1, `fondo` (`blanco`, `negro`), `paso` |
+| escena `mo_cuero` | `rojo`, `luz` (grados), `giro`, `costura` [x, ángulo], `poro`, `semilla`, `empuje` |
+| escena `mo_cenital` | `src`, `placa` (la misma toma vacía), `fondo` {`cancha`}, `balon` [[s, x, y, r]], `recuadro`, `gira`, `gira_mas`, `alto`, `foco`, `en`, `trozos` |
+
+## Mundos de color (`mu_mundos`)
+Armada en `examples/mundos_color/build_edl.py`. Para igualar y medir: `python3 kit/igualar_color.py`.
+
+| Pieza | Claves |
+|---|---|
+| escena `mu_toma` | `src`, `in`, `speed`, `foco`, `foco_fin`, `zoom`, `espejo`, `mundo` (`desierto`, `ciudad`, `montana`, `camino`), `grado` {`luz`, `tono`, `croma`, `halo`}, `fuerza`, `piel`, `halo`, `borra` [[s, x, y, medio ancho, medio alto]] (funde un letrero), `alisa` 3–6 (quita cuadritos de compresión antes de abrir la luz) |
+| tin `mu_empate` | `frames`, `a` [x, y] de la forma que sale, `b` de la que entra, `z` cuánto se entra |
+
 ## Cámara, datos y óptica del documental (`ht_hipercorte_tecnicas`)
 Armadas en `examples/hipercorte_tecnicas/build_edl.py`.
 
@@ -173,3 +201,48 @@ Todas piden `"piel"` (nombre en `kit/pieles.json`, o `{"como": "...", "acento": 
 | `espera` | Cuadros de toma limpia antes del texto (5; en un gancho, 0) |
 
 En los textos, `*palabra*` es énfasis y `|` salto de renglón.
+
+## Relieve de puntos (`np_nube_puntos`)
+
+| Pieza | Claves |
+|---|---|
+| escena `np_relieve` | `src`, `in`, `horizonte`, `piso`, `columnas`, `umbral_col`, `mate` (`persona`), `cajas`, `prof`, `yaw`, `pitch`, `acerca`, `ancho`, `cy`, `foco`, `aspecto` (`_v` para 9:16), `arma`, `deshace` [ini, fin], `celda`, `sombra`, `luz`, `luz_suj`, `sigue` [[s, x0, y0, x1, y1]], `nitido`, `relleno` (`renglon`), `despega`, `desnivel`, `rollo`, `ondas`, `curva`, `ladrillo`, `junta`, `foco_fin`, `rodea` [[cuadro, yaw, pitch, acerca, cx, cy, ladeo]] |
+
+## Datamosh (`dm_datamosh`)
+
+| Pieza | Claves |
+|---|---|
+| escena `dm_ruptura` | `tomas` {nombre: {`src`, `in`, `dur`, `c`, `c_fin`, `zoom`, `c_v`, `zoom_v`, `vel`}}, `golpes` [[cuadro, toma, modo, toma equivocada, picadura]] (`resta`, `canal`, `pliega`, `negativo`, `claro`, `ocre`, `toma`), `luz` [cuadros], `arrastre`, `parches`, `nucleo`, `raspa`, `macro`, `semilla` |
+| escena `dm_toma` | `src`, `in`, `de` {`src`, `t`, `foco`}, `funde`, `animo` [[ini, fin, fuerza]], `arrastre`, `deriva` [dx, dy], `residuo`, `bloque`, `bandas`, `foco`, `foco_v`, `zoom`, `semilla` |
+## Visor de videocámara y franjas de una misma toma
+Armadas en `examples/visor_camara` y `examples/franjas`.
+
+| Pieza | Claves |
+|---|---|
+| escena `vc_visor` | `placa` {`src`, `pantalla` (4 esquinas), `silueta` (polígonos), `encuadre`}, `pantalla` {`src`, `in`, `c`, `c_v`, `zoom`, `tinte`, `osd`, `reloj`, `modo`, `cambios`}, `fondo` {`src`, `c`, `zoom`, `luz`, `tinte`, `desenfoque`}, `sale` {`en`, `dur`, `vuelve`}, `falla`, `g0` |
+| escena `fr_corte` | `a` y `de` (tomas: `src`, `in`, `vel`, `mate`, `c`, `c_v`, `zoom`, `zoom_v`, `sigue_v`, `expo`, `cont`, `calor`, `sat`, `dorar`, `fondo`, `cielo`), `sujeto` (cuadro en que entra la figura), `todo` (cuadro a pantalla completa), `marco` / `marco_v`, `piezas` [{`en`, `fin`, `caja`, `caja_v`, `n`, `n_v`, `eje`, `cada`, `orden`, `hueco`, `cierra`, `escala`}] |
+| escena `vc_cinta` | `placa` {`src` PNG con transparencia, `vidrio`}, `camara` {`x`, `y`, `alto`, `giro`}, `fondo` {`src`, `c`, `c_v`, `zoom`, `zoom_v`, `luz`, `sat`, `tono`, `giro`, `latigo`}, `pantalla` {…, `modo` `video`·`azul`·`negro`·`noche`, `menu`, `resta`, `sin_datos`}, `golpes` [[de, a, fuerza]], `negativo`, `bloques`, `parte`, `aplasta`, `quema`, `titulo`, `bateria`, `ventanas`, `aviso` |
+| escena `fr_franjas` | `modo` (`abre`, `tiras`, `sujeto`, `ventana`, `suelta`), `a` y `de` (tomas: `src`, `in`, `mate`, `expo`, `c`, `c_v`, `zoom`, `zoom_v`), `eje`, `n`, `cada`, `cierra`, `marcos` [{`en`, `fin`, `caja`, `zoom`, `foco`}], `apaga` {`en`, `queda`, `sube_v`} |
+## Osciloscopio con mensaje (`os_osciloscopio`)
+Armado en `examples/osciloscopio/build_edl.py`.
+
+| Pieza | Claves |
+|---|---|
+| escena `os_escena` | `foto`, `pantallas` [{`x`, `y`, `w`, `h` en pixeles de la foto, `forma` rect·redonda, `figuras`?}], `mira`, `encuadre` / `encuadre_v` {`de` [x, y, alto de pantalla], `a`}, `figuras` [{`f` (cuadro del video), `tipo` punto·onda·lissajous·texto·trazo, `cambio`, `dibuja`, `t`, `trazos`}], `desde`, `focos`, `revelado`, `persistencia`, `color_haz` |
+| escena `os_rack` | `src` (toma con cámara fija), `panel` y `vidrio` (4 esquinas ↖ ↗ ↘ ↙ en pixeles de la toma), `aparatos` [{`in`, `x`, `y`, `esc`, `cola`, `memoria`, `luz`, `techo`, `mesa`}], `figuras` [{`f`, `tipo` punto·trazo·texto·xy, `vel` (vueltas/s), `luz`, `deforma`, `mosaico`, `baila`, `cambio`}], `cuarto`, `encuadre` / `encuadre_v`, `deriva`, `mano`, `desenfoques`, `leds`, `cables`, `letrero`, `res` |
+
+## Frase en tubo CRT (`tc_frase_tubo`)
+Armado en `examples/frase_tubo/build_edl.py`.
+
+| Pieza | Claves |
+|---|---|
+| escena `tc_tubo` | `frases` [{`f`, `fin`, `t` (renglones de [palabra, cuadro]; «+» pega a la anterior), `ancho` / `ancho_v` / `ancho_h` (del bloque, fracción del cuadro), `alto_h`, `tam` (reparto por renglón o `ajusta`), `pesos` (`n` negra, `f` fina), `brinco` [[escala, dx, dy, fina, tracking]], `y`, `golpes`, `rebanadas`, `ensancha`, `fino`}], `gags` [{`tipo` anzuelo·sol, `f`, `n`, `palabra`, `src`, `espera`}], `fondos` [{`f`, `n`, `src`, `in`, `luz`, `gamma`, `zoom`, `foco`, `foco_v`, `entra`}], `estatica` [[cuadro, duración]], `parpadeos`, `apaga`, `tubo_h` / `tubo_v`, `separacion`, `desde` |
+## Rotoscopia con garabato (`gb_garabato`) y pila de fotos (`pf_pila`)
+Armadas en `examples/rotoscopia_garabato/build_edl.py` y `examples/pila_fotos/build_edl.py`.
+
+| Pieza | Claves |
+|---|---|
+| escena `gb_toma` | `src`, `in`, `cada` (cuadros por dibujo), `copia` (`cian` · `magenta` · `noche` · `quemada`), `cx`, `cx_v`, `cy`, `zoom`, `papel`, `trazos` [{`t`: `contorno` · `zigzag` · `eco` · `velocidad` · `ojos` · `rayos` · `puntos` · `alas` · `nudo` · `marco` · `palabra`, `desde`, `hasta`, `color`, `grosor`, `alfa`, `punta`, `atras`}], `recuadros`, `recuadros_v` |
+| escena `gb_mundos` | `mundos` {nombre: {`src`, `in`, `vel`, `foco`, `zoom`, `tinta`, `niveles`, `barrido`, `fondo` (`papel` · `rayos` · toma), `disco`, `figuras`, `fotos`, `placa`, `dibujos` [{`t`: `rayones` · `rafagas` · `boca` · `manos` · `halo` · `ondas` · `corona` · `llamas` · `confeti` · `estallido` · `cable` · `cerco` · `aro` · `marco_mano` · `tacha`, `solo`, `de`}]}}, `orden` (nombres separados por espacio, uno por dibujo), `cada`; `_v` para la versión vertical |
+| escena `pf_pila` | `items` [{`src`, `in`, `x`, `y`, `w`, `ar`, `cx`, `cy`, `zoom`, `giro`, `revela`, `piso`}] (el primero es el que se queda), `empieza`, `cada`, `quieto`, `retiro` (`inverso` · `como_llegaron`), `salida`, `caida`, `sombra` {`alfa`, `dy`, `suave`}, `acerca`, `acerca_dur`, `fundido` |
+| escena `pf_pila` | `items` [{`src` o `papel`, `in`, `x`, `y`, `w`, `ar`, `cx`, `cy`, `zoom`, `giro`, `trata` {`tipo` `fotocopia`·`umbral`·`trama`·`tinta`·`color`, `tinta`, `medio`, `papel`, `corte`, `negativo`, `corrida`}, `formas`, `letras`}], `queda` (−1 = la última), `centro`, `empieza`, `cada`, `quieto`, `retiro` (`cerco` · `inverso` · `como_llegaron` · lista), `salida`, `caida`, `sombra`, `acerca`, `gira`, `fundido` |

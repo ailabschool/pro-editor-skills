@@ -170,13 +170,19 @@ def cortes(E):
         t += s["dur"]
     return o, t / fps
 
+def lee_edl(p):
+    """EDL con su tamaño, aunque solo diga "formato": "16:9"."""
+    E = json.load(open(p, encoding="utf-8")); F = {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080), "4:5": (1080, 1350), "4:3": (1440, 1080)}
+    if not ("w" in E and "h" in E): E["w"], E["h"] = F[E.get("formato", "16:9")]
+    return E
+
 def edl_de(base, formato):
     """El EDL del formato pedido, por su tamaño y no por su nombre."""
     q = {"16:9": 16 / 9, "9:16": 9 / 16}[formato]; c = []
     for n in ("edl.json", "edl_169.json", "edl_916.json"):
         p = os.path.join(base, n)
         if os.path.exists(p):
-            E = json.load(open(p, encoding="utf-8"))
+            E = lee_edl(p)
             if abs(E["w"] / E["h"] - q) < .02: c.append((n == "edl.json", p, E))
     if not c:
         fin(f"{base} no tiene un EDL de {formato}. Córrelo con build_edl.py --formato {formato} o pasa --edl.")
@@ -386,13 +392,13 @@ def main():
         fin("Falta ffmpeg en el PATH (https://ffmpeg.org/download.html): lee la música y une el audio al video.")
     if a.casa:
         if not a.edl: fin("Dime contra qué cortes: --casa musica.mp3 --edl edl.json")
-        C, dur = cortes(json.load(open(a.edl, encoding="utf-8"))); print(f"{len(C)} cortes en {dur:.2f} s")
+        C, dur = cortes(lee_edl(a.edl)); print(f"{len(C)} cortes en {dur:.2f} s")
         for p, i, v, k in casa(a.casa if not a.casa.startswith("http") else baja(a.casa, "."), C, dur): print(f'  {{"de": 0, "ini": {i:.2f}, "vel": {v}}}   {k:.0%} de los cortes caen en un golpe')
         return
     if not a.ejemplo:
         ap.print_help(); return
     base = os.path.abspath(a.ejemplo); base = os.path.dirname(base) if base.endswith(".json") else base
-    pe, E = (a.edl, json.load(open(a.edl, encoding="utf-8"))) if a.edl else edl_de(base, a.formato); vertical = E["h"] > E["w"]
+    pe, E = (a.edl, lee_edl(a.edl)) if a.edl else edl_de(base, a.formato); vertical = E["h"] > E["w"]
     n = os.path.splitext(os.path.basename(pe))[0]; raiz = re.sub(r"_?(169|916)$", "", n[3:].replace("_ailab", "")) if n.startswith("edl") else ""   # edl_camara_169.json → sonido_camara.json
     ps = a.sonido or next((p for p in [os.path.join(base, f"sonido{r}{v}.json") for r in ([raiz] if raiz else [""]) for v in (["_916", ""] if vertical else [""])] if os.path.exists(p)), None)
     if not ps: fin(f"{a.ejemplo} no tiene sonido{raiz}.json. Copia el de otro ejemplo y cambia los segundos; los cortes te los da --lista.")

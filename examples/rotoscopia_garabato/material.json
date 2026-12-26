@@ -1,0 +1,17 @@
+{
+ "aviso": "Clips de Mixkit (Mixkit Stock Video Free License): se pueden usar dentro de un video, pero no redistribuir sueltos; por eso no vienen en el repo y este comando los baja y corta.",
+ "archivos": [
+  {"a": "src/canta.mp4", "url": "https://assets.mixkit.co/videos/3286/3286-1080.mp4", "ini": 4.6, "dur": 5.8, "fps": 24},
+  {"a": "src/voz.mp4", "url": "https://assets.mixkit.co/videos/478/478-1080.mp4", "ini": 4.6, "dur": 3.4, "fps": 24},
+  {"a": "src/escena.mp4", "url": "https://assets.mixkit.co/videos/490/490-1080.mp4", "ini": 10, "dur": 7, "fps": 24},
+  {"a": "src/melena.mp4", "url": "https://assets.mixkit.co/videos/51840/51840-1080.mp4", "ini": 0, "dur": 4, "fps": 24},
+  {"a": "src/salto.mp4", "url": "https://assets.mixkit.co/videos/452/452-1080.mp4", "ini": 9.5, "dur": 9.5, "fps": 24},
+  {"a": "src/banda.mp4", "url": "https://assets.mixkit.co/videos/3291/3291-1080.mp4", "ini": 0, "dur": 6, "fps": 24},
+  {"a": "src/guitarra.mp4", "url": "https://assets.mixkit.co/videos/3584/3584-1080.mp4", "ini": 6, "dur": 4, "fps": 24},
+  {"a": "src/sombra.mp4", "url": "https://assets.mixkit.co/videos/44154/44154-1080.mp4", "ini": 0, "dur": 4, "fps": 24},
+  {"a": "src/foco.mp4", "url": "https://assets.mixkit.co/videos/1033/1033-1080.mp4", "ini": 8, "dur": 5, "fps": 24},
+  {"a": "src/baquetas.mp4", "url": "https://assets.mixkit.co/videos/3280/3280-1080.mp4", "ini": 0, "dur": 3, "fps": 24},
+  {"a": "src/platillo.mp4", "url": "https://assets.mixkit.co/videos/427/427-1080.mp4", "ini": 0, "dur": 4, "fps": 24},
+  {"a": "src/cuerdas.mp4", "url": "https://assets.mixkit.co/videos/475/475-1080.mp4", "ini": 6, "dur": 4, "fps": 24}
+ ]
+}

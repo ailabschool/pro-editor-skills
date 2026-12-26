@@ -53,6 +53,16 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | poner efectos de sonido en los cortes, mezclar voz y música, dejar el volumen para redes | `diseno-sonoro-por-cortes` |
 | revisar el MP4 final (negro, congelado, texto cortado, zonas de la app, volumen) y exportarlo | `revision-y-exportacion-final` |
 | darle a un video ya montado look de tele de tubo, VHS, monitor ámbar, glitch en los cortes, grano o fugas de luz (looks `als-…` de Ai Lab School; filtros de VHS Productions, MIT) | `vhs-filtros-analogicos` |
+| osciloscopio filmado en un cuarto oscuro donde un haz cian dibuja figuras y un mensaje | `osciloscopio-mensaje` |
+| frases que hablan al espectador en letra blanca sobre un tubo de tele, con estática | `frase-en-tubo-crt` |
+| datamosh abstracto: un motivo central que se transforma sin cuadro clave, con color y textura rotos | `datamosh-macrobloques` |
+| una toma filmada vuelta nube de puntos 3D que la cámara rodea; memoria, recuerdo, escaneo | `toma-en-nube-de-puntos` |
+| concierto o baile redibujado a mano, con un mundo de crayón distinto cada pocos cuadros | `rotoscopia-garabato` |
+| decenas de piezas gráficas (grabados, fotocopias, letras) que se apilan al centro y se van hasta dejar una | `pila-de-fotos-que-crece` |
+| videocámara de cinta con la pantallita abierta: menús, batería, fallas en bloques y contenido dentro de la pantalla | `visor-de-videocamara` |
+| paisaje luminoso que se arma a corte seco con figura recortada, franjas y ventanas | `franjas-que-arman-la-toma` |
+| comercial deportivo gráfico en blanco y negro puros, con un solo objeto rojo que se enciende | `deporte-monocromo-un-acento` |
+| varias personas en mundos de un solo color, cruzadas por gesto y dirección, sin texto | `mundos-de-color` |
 | editar un video completo con este montaje (todo en uno, instalable) | `montaje-documental-hipercorte` |
 | un ensayo documental de hipercorte **completo**, con la edición medida de un video entero (30 partituras: cortes, transiciones, color, sonido), con otro tema y en 16:9 o 9:16 | `hipercorte-editorial-partituras` |
 | una historia real de ciencia, tecnología o IA contada con documentos y archivo, estilo propio | `historia-con-evidencia` |

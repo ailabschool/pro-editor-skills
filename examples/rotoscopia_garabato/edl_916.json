@@ -1,0 +1,758 @@
+{
+ "formato": "9:16",
+ "fps": 24,
+ "finish": {
+  "vignette": 0,
+  "grain": 0.0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "scene": "gb_mundos",
+   "dur": 288,
+   "cada": 2,
+   "look": "none",
+   "clean": true,
+   "mundos": {
+    "luna": {
+     "src": "src/voz.mp4",
+     "in": 0.2,
+     "vel": 1.6,
+     "tinta": "cian",
+     "niveles": [
+      8,
+      125
+     ],
+     "foco": [
+      0.6,
+      0.55
+     ],
+     "zoom": 1.0,
+     "foco_v": [
+      0.63,
+      0.5
+     ],
+     "zoom_v": 1.0,
+     "disco": {
+      "c": [
+       0.56,
+       0.53
+      ],
+      "r": 0.55,
+      "c_v": [
+       0.5,
+       0.45
+      ],
+      "r_v": 0.6,
+      "fuera": {
+       "src": "src/escena.mp4",
+       "tinta": "azul",
+       "niveles": [
+        20,
+        200
+       ]
+      }
+     },
+     "dibujos": [
+      {
+       "t": "aro",
+       "c": [
+        0.56,
+        0.53
+       ],
+       "r": 0.555,
+       "c_v": [
+        0.5,
+        0.45
+       ],
+       "r_v": 0.61,
+       "vueltas": 3
+      },
+      {
+       "t": "ondas",
+       "o": [
+        0.44,
+        0.47
+       ],
+       "o_v": [
+        0.36,
+        0.42
+       ],
+       "ang": 185,
+       "abre": 34,
+       "n": 4,
+       "solo": [
+        1
+       ],
+       "de": 2
+      }
+     ]
+    },
+    "melena": {
+     "src": "src/melena.mp4",
+     "vel": 1.5,
+     "tinta": "hueso",
+     "niveles": [
+      12,
+      120
+     ],
+     "foco": [
+      0.1,
+      0.5
+     ],
+     "zoom": 1.15,
+     "foco_v": [
+      0.31,
+      0.5
+     ],
+     "disco": {
+      "c": [
+       0.42,
+       0.5
+      ],
+      "r": 0.53,
+      "c_v": [
+       0.5,
+       0.47
+      ],
+      "r_v": 0.56,
+      "fuera": "#1a1910"
+     },
+     "dibujos": [
+      {
+       "t": "aro",
+       "c": [
+        0.42,
+        0.5
+       ],
+       "r": 0.53,
+       "c_v": [
+        0.5,
+        0.47
+       ],
+       "r_v": 0.56,
+       "vueltas": 2
+      },
+      {
+       "t": "rayones",
+       "n": 6,
+       "solo": [
+        0,
+        2
+       ],
+       "de": 3
+      },
+      {
+       "t": "estallido",
+       "o": [
+        0.76,
+        0.42
+       ],
+       "o_v": [
+        0.8,
+        0.72
+       ],
+       "r": 0.05,
+       "largo": 0.34,
+       "solo": [
+        1
+       ],
+       "de": 3
+      }
+     ]
+    },
+    "banda": {
+     "src": "src/banda.mp4",
+     "vel": 1.5,
+     "tinta": "azul",
+     "niveles": [
+      20,
+      165
+     ],
+     "zoom": 1.05,
+     "foco_v": [
+      0.52,
+      0.5
+     ],
+     "dibujos": [
+      {
+       "t": "rayones",
+       "n": 10
+      }
+     ]
+    },
+    "ensayo": {
+     "src": "src/banda.mp4",
+     "in": 3.0,
+     "vel": 1.5,
+     "tinta": "noche",
+     "niveles": [
+      36,
+      190
+     ],
+     "zoom": 1.35,
+     "foco": [
+      0.6,
+      0.45
+     ],
+     "foco_v": [
+      0.64,
+      0.45
+     ],
+     "zoom_v": 1.1,
+     "dibujos": [
+      {
+       "t": "rayones",
+       "n": 6,
+       "grosor": 0.013
+      },
+      {
+       "t": "cable",
+       "y": 0.78,
+       "solo": [
+        1
+       ],
+       "de": 2
+      }
+     ]
+    },
+    "salto": {
+     "src": "src/salto.mp4",
+     "placa": [
+      0,
+      9
+     ],
+     "umbral": 36,
+     "in": 1.0,
+     "vel": 1.7,
+     "tinta": "calle",
+     "niveles": [
+      16,
+      165
+     ],
+     "zoom": 1.12,
+     "foco": [
+      0.52,
+      0.5
+     ],
+     "foco_v": [
+      0.52,
+      0.5
+     ],
+     "zoom_v": 1.0,
+     "fondo": {
+      "src": "src/platillo.mp4",
+      "tinta": "rojo",
+      "niveles": [
+       60,
+       175
+      ],
+      "borroso": 0.02
+     },
+     "dibujos": [
+      {
+       "t": "rafagas",
+       "n": 18,
+       "ang": -34,
+       "ang_v": -62
+      }
+     ]
+    },
+    "foco": {
+     "src": "src/foco.mp4",
+     "vel": 2.0,
+     "tinta": "noche",
+     "niveles": [
+      14,
+      95
+     ],
+     "zoom": 1.35,
+     "foco": [
+      0.4,
+      0.6
+     ],
+     "foco_v": [
+      0.27,
+      0.55
+     ],
+     "zoom_v": 1.15,
+     "dibujos": [
+      {
+       "t": "rafagas",
+       "n": 10,
+       "ang": 12,
+       "ang_v": 60
+      },
+      {
+       "t": "rayones",
+       "n": 3
+      }
+     ]
+    },
+    "catrina": {
+     "src": "src/escena.mp4",
+     "in": 0.2,
+     "vel": 1.6,
+     "tinta": "magenta",
+     "niveles": [
+      10,
+      125
+     ],
+     "zoom": 1.32,
+     "foco": [
+      0.6,
+      0.3
+     ],
+     "foco_v": [
+      0.6,
+      0.45
+     ],
+     "zoom_v": 1.2,
+     "figuras": [
+      {
+       "src": "src/calavera_sombrero.png",
+       "x": 0.2,
+       "y": 0.56,
+       "h": 1.02,
+       "espejo": true,
+       "x_v": 0.27,
+       "y_v": 0.7,
+       "h_v": 0.5
+      }
+     ],
+     "fotos": [
+      {
+       "src": "src/baquetas.mp4",
+       "x": 0.89,
+       "y": 0.2,
+       "w": 0.15,
+       "h": 0.27,
+       "tinta": "cian",
+       "giro": 4
+      }
+     ],
+     "fotos_v": [
+      {
+       "src": "src/baquetas.mp4",
+       "x": 0.2,
+       "y": 0.2,
+       "w": 0.26,
+       "h": 0.15,
+       "tinta": "cian",
+       "giro": -4
+      }
+     ],
+     "dibujos": [
+      {
+       "t": "confeti",
+       "n": 170
+      },
+      {
+       "t": "corona",
+       "solo": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    "chistera": {
+     "src": "src/guitarra.mp4",
+     "vel": 1.6,
+     "tinta": "morada",
+     "niveles": [
+      30,
+      180
+     ],
+     "zoom": 1.9,
+     "foco": [
+      0.46,
+      0.62
+     ],
+     "foco_v": [
+      0.42,
+      0.6
+     ],
+     "zoom_v": 1.35,
+     "figuras": [
+      {
+       "src": "src/calavera_chistera.png",
+       "x": 0.83,
+       "y": 0.55,
+       "h": 0.95,
+       "espejo": true,
+       "x_v": 0.74,
+       "y_v": 0.3,
+       "h_v": 0.42,
+       "mapa": [
+        [
+         0,
+         "#1b0f2e"
+        ],
+        [
+         0.45,
+         "#c2246e"
+        ],
+        [
+         1,
+         "#ff9cc4"
+        ]
+       ]
+      }
+     ],
+     "dibujos": [
+      {
+       "t": "marco_mano",
+       "pasadas": 2
+      },
+      {
+       "t": "cable",
+       "y": 0.86,
+       "y_v": 0.8
+      }
+     ]
+    },
+    "rayos": {
+     "src": "src/sombra.mp4",
+     "vel": 1.6,
+     "tinta": "rosa",
+     "niveles": [
+      2,
+      70
+     ],
+     "zoom": 1.0,
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "foco_v": [
+      0.52,
+      0.5
+     ],
+     "fondo": "rayos",
+     "dibujos": [
+      {
+       "t": "cerco",
+       "d": 0.012,
+       "grosor": 0.012
+      },
+      {
+       "t": "estallido",
+       "o": [
+        0.8,
+        0.3
+       ],
+       "o_v": [
+        0.8,
+        0.4
+       ],
+       "r": 0.05,
+       "largo": 0.16
+      }
+     ]
+    },
+    "lumbre": {
+     "src": "src/cuerdas.mp4",
+     "vel": 1.5,
+     "tinta": "rojo",
+     "niveles": [
+      24,
+      135
+     ],
+     "zoom": 1.0,
+     "foco": [
+      0.4,
+      0.5
+     ],
+     "foco_v": [
+      0.42,
+      0.5
+     ],
+     "dibujos": [
+      {
+       "t": "rayones",
+       "n": 5,
+       "color": "#dfe3dd"
+      },
+      {
+       "t": "estallido",
+       "o": [
+        0.4,
+        0.46
+       ],
+       "o_v": [
+        0.45,
+        0.48
+       ],
+       "r": 0.15,
+       "largo": 0.34
+      }
+     ]
+    },
+    "quemada": {
+     "src": "src/canta.mp4",
+     "in": 1.2,
+     "vel": 1.4,
+     "tinta": "quemada",
+     "niveles": [
+      10,
+      128
+     ],
+     "zoom": 1.1,
+     "foco": [
+      0.4,
+      0.5
+     ],
+     "foco_v": [
+      0.38,
+      0.5
+     ],
+     "zoom_v": 1.0,
+     "fotos": [
+      {
+       "src": "src/melena.mp4",
+       "x": 0.82,
+       "y": 0.27,
+       "w": 0.25,
+       "h": 0.42,
+       "tinta": "rojo",
+       "giro": 3,
+       "foco": [
+        0.4,
+        0.5
+       ]
+      },
+      {
+       "src": "src/platillo.mp4",
+       "x": 0.83,
+       "y": 0.78,
+       "w": 0.24,
+       "h": 0.3,
+       "tinta": "magenta",
+       "giro": -3
+      },
+      {
+       "src": "src/voz.mp4",
+       "x": 0.1,
+       "y": 0.22,
+       "w": 0.15,
+       "h": 0.3,
+       "tinta": "rosa",
+       "giro": -5,
+       "foco": [
+        0.7,
+        0.5
+       ],
+       "desde": 2
+      }
+     ],
+     "fotos_v": [
+      {
+       "src": "src/melena.mp4",
+       "x": 0.73,
+       "y": 0.5,
+       "w": 0.44,
+       "h": 0.19,
+       "tinta": "rojo",
+       "giro": 3,
+       "foco": [
+        0.4,
+        0.5
+       ]
+      },
+      {
+       "src": "src/platillo.mp4",
+       "x": 0.28,
+       "y": 0.78,
+       "w": 0.46,
+       "h": 0.16,
+       "tinta": "magenta",
+       "giro": -3
+      },
+      {
+       "src": "src/voz.mp4",
+       "x": 0.82,
+       "y": 0.72,
+       "w": 0.27,
+       "h": 0.15,
+       "tinta": "rosa",
+       "giro": 5,
+       "foco": [
+        0.7,
+        0.5
+       ],
+       "desde": 2
+      }
+     ],
+     "dibujos": [
+      {
+       "t": "rayones",
+       "n": 5,
+       "alfa": 0.75
+      }
+     ]
+    },
+    "boca": {
+     "src": "src/salto.mp4",
+     "placa": [
+      0,
+      9
+     ],
+     "umbral": 30,
+     "in": 4.0,
+     "vel": 1.7,
+     "tinta": "cruda",
+     "niveles": [
+      20,
+      200
+     ],
+     "zoom": 1.0,
+     "foco": [
+      0.55,
+      0.5
+     ],
+     "foco_v": [
+      0.52,
+      0.5
+     ],
+     "fondo": "papel",
+     "dibujos": [
+      {
+       "t": "boca",
+       "color": "#d3122e",
+       "grosor": 0.0095
+      },
+      {
+       "t": "cerco",
+       "color": "#1a1a1a",
+       "d": 0.02,
+       "grosor": 0.009,
+       "solo": [
+        1
+       ],
+       "de": 2
+      }
+     ]
+    },
+    "manos": {
+     "src": "src/escena.mp4",
+     "in": 3.4,
+     "vel": 1.6,
+     "tinta": "cruda",
+     "niveles": [
+      14,
+      150
+     ],
+     "zoom": 1.45,
+     "foco": [
+      0.68,
+      0.42
+     ],
+     "foco_v": [
+      0.64,
+      0.45
+     ],
+     "zoom_v": 1.1,
+     "fondo": "papel",
+     "dibujos": [
+      {
+       "t": "manos",
+       "color": "#d3122e",
+       "n": 17,
+       "grosor": 0.0095
+      },
+      {
+       "t": "halo",
+       "color": "#1d1f8e",
+       "d": [
+        0.035,
+        0.085
+       ],
+       "grosor": 0.008
+      }
+     ]
+    },
+    "grito": {
+     "src": "src/voz.mp4",
+     "in": 0.8,
+     "vel": 1.6,
+     "tinta": "cruda",
+     "niveles": [
+      10,
+      150
+     ],
+     "foco": [
+      0.7,
+      0.5
+     ],
+     "foco_v": [
+      0.66,
+      0.5
+     ],
+     "zoom": 1.0,
+     "fondo": "papel",
+     "dibujos": [
+      {
+       "t": "ondas",
+       "color": "#d3122e",
+       "o": [
+        0.55,
+        0.45
+       ],
+       "o_v": [
+        0.4,
+        0.45
+       ],
+       "ang": 190,
+       "abre": 58,
+       "n": 8,
+       "grosor": 0.011
+      },
+      {
+       "t": "llamas",
+       "color": "#1d1f8e",
+       "alto": 0.16,
+       "grosor": 0.009
+      }
+     ]
+    },
+    "borron": {
+     "src": "src/escena.mp4",
+     "in": 5.4,
+     "vel": 1.6,
+     "tinta": "quemada",
+     "niveles": [
+      6,
+      95
+     ],
+     "zoom": 1.7,
+     "foco": [
+      0.48,
+      0.4
+     ],
+     "foco_v": [
+      0.54,
+      0.45
+     ],
+     "zoom_v": 1.2,
+     "barrido": 0.06,
+     "barrido_ang": 14,
+     "dibujos": [
+      {
+       "t": "rayones",
+       "n": 4
+      },
+      {
+       "t": "marco_mano",
+       "margen": 0.09
+      }
+     ]
+    }
+   },
+   "orden": "luna luna chistera foco borron quemada quemada grito grito luna catrina catrina lumbre boca chistera chistera rayos grito melena melena salto salto salto catrina boca boca quemada manos manos ensayo foco lumbre banda banda quemada quemada borron salto salto manos manos catrina catrina lumbre chistera quemada quemada boca banda salto salto salto melena catrina catrina rayos banda manos manos boca boca borron catrina lumbre rayos rayos boca banda banda salto salto ensayo ensayo grito foco foco melena luna chistera chistera quemada manos rayos borron borron luna ensayo ensayo quemada quemada banda melena melena lumbre lumbre catrina luna quemada quemada grito grito ensayo melena chistera quemada borron rayos rayos banda grito catrina melena foco foco manos ensayo luna luna salto salto chistera borron boca boca boca manos manos banda banda salto salto melena luna luna catrina lumbre rayos rayos chistera borron lumbre catrina foco luna"
+  }
+ ]
+}

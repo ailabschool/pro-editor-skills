@@ -1,0 +1,13 @@
+# Créditos del sonido
+
+Música y efectos reales de [Mixkit](https://mixkit.co). **No vienen en el repo**: `python3 kit/sonoriza.py examples/rotoscopia_garabato` los baja a una carpeta que git ignora. Licencia comprobada por id el 25 de diciembre de 2026.
+
+| Pista | Autor | Licencia (como la declara su ficha) | Dónde está |
+|---|---|---|---|
+| 677 · Epical Drums 02 | Grigoriy Nuzhny | [Mixkit Stock Music Free License](https://mixkit.co/license/#musicFree) | [lista](https://mixkit.co/free-stock-music/mood/dramatic/) |
+
+Efectos, todos con [Mixkit Sound Effects Free License](https://mixkit.co/license/#sfxFree) (la página de cada lista dice que todos sus efectos van con esa licencia):
+
+[134](https://mixkit.co/free-sound-effects/kitchen/) Chopping food on the table · [485](https://mixkit.co/free-sound-effects/crowd/) Medium size crowd applause · [531](https://mixkit.co/free-sound-effects/crowd/) Birthday crowd party cheer · [563](https://mixkit.co/free-sound-effects/cinematic/) Drum deep impact · [964](https://mixkit.co/free-sound-effects/human/) Female astonished gasp · [1092](https://mixkit.co/free-sound-effects/rewind/) Fast tape rewind cinematic transition · [1455](https://mixkit.co/free-sound-effects/electricity/) Static electric crackles · [1461](https://mixkit.co/free-sound-effects/swoosh/) Short wind swoosh · [1464](https://mixkit.co/free-sound-effects/swoosh/) Quick swoosh accent · [1491](https://mixkit.co/free-sound-effects/whoosh/) Arrow whoosh · [2057](https://mixkit.co/free-sound-effects/boxing/) Blow breaking the air · [2110](https://mixkit.co/free-sound-effects/crowd/) Crowd yelling at stadium · [2182](https://mixkit.co/free-sound-effects/hit/) Wood hard hit · [2303](https://mixkit.co/free-sound-effects/bass/) Futuristic bass hit · [2324](https://mixkit.co/free-sound-effects/guitar/) Negative guitar tone · [2340](https://mixkit.co/free-sound-effects/guitar/) Electric guitar distorted slide · [2369](https://mixkit.co/free-sound-effects/paper/) Writing scribble on paper · [2372](https://mixkit.co/free-sound-effects/office/) Chalk line sound · [2382](https://mixkit.co/free-sound-effects/office/) Paper crumble · [2563](https://mixkit.co/free-sound-effects/glitch/) Broken radio frequency signal · [2593](https://mixkit.co/free-sound-effects/electricity/) Electricity buzz · [2597](https://mixkit.co/free-sound-effects/electricity/) Static electric glitch · [2817](https://mixkit.co/free-sound-effects/spin/) Winding up toy.
+
+Qué permiten: usar la música y los efectos dentro de un video, también comercial, en web y redes. Qué no: repartir el archivo suelto o dentro de una plantilla, remezclar la pista o publicarla como música, registrarla a tu nombre; y la música, además, no vale para TV, radio, CD, DVD ni videojuegos.
