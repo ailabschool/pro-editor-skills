@@ -2,13 +2,13 @@
     python3 kit/catalogo.py            # reescribe la sección <!-- catalogo --> del README
     python3 kit/catalogo.py --revisa   # falla si falta una skill, su imagen o su explicación
 Skill nueva: agrega su renglón en docs/catalogo.json (qué hace, para qué sirve) y corre el comando. La imagen se busca en este orden:
-docs/galeria/tarjetas/<skill>.jpg, docs/galeria/ligera/<skill>-formatos.webp, ligera/<skill>.webp, nuevas/<skill>.webp, skills/<skill>/ejemplo.jpg."""
+docs/galeria/ligera/<skill>-formatos.webp, docs/galeria/tarjetas/<skill>.jpg, ligera/<skill>.webp, nuevas/<skill>.webp, skills/<skill>/ejemplo.jpg."""
 import json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
 RAW = "https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/"; CDN = "https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/"
 
 def imagen(n):
-    return next((p for p in (f"docs/galeria/tarjetas/{n}.jpg", f"docs/galeria/ligera/{n}-formatos.webp", f"docs/galeria/ligera/{n}.webp", f"docs/galeria/nuevas/{n}.webp", f"skills/{n}/ejemplo.jpg") if os.path.exists(p)), None)
+    return next((p for p in (f"docs/galeria/ligera/{n}-formatos.webp", f"docs/galeria/tarjetas/{n}.jpg", f"docs/galeria/ligera/{n}.webp", f"docs/galeria/nuevas/{n}.webp", f"skills/{n}/ejemplo.jpg") if os.path.exists(p)), None)
 
 def ancla(t): return re.sub(r"[^\w\- ]", "", t.lower()).replace(" ", "-")
 

@@ -237,6 +237,27 @@ Armado en `examples/frase_tubo/build_edl.py`.
 | Pieza | Claves |
 |---|---|
 | escena `tc_tubo` | `frases` [{`f`, `fin`, `t` (renglones de [palabra, cuadro]; «+» pega a la anterior), `ancho` / `ancho_v` / `ancho_h` (del bloque, fracción del cuadro), `alto_h`, `tam` (reparto por renglón o `ajusta`), `pesos` (`n` negra, `f` fina), `brinco` [[escala, dx, dy, fina, tracking]], `y`, `golpes`, `rebanadas`, `ensancha`, `fino`}], `gags` [{`tipo` anzuelo·sol, `f`, `n`, `palabra`, `src`, `espera`}], `fondos` [{`f`, `n`, `src`, `in`, `luz`, `gamma`, `zoom`, `foco`, `foco_v`, `entra`}], `estatica` [[cuadro, duración]], `parpadeos`, `apaga`, `tubo_h` / `tubo_v`, `separacion`, `desde` |
+## Texto hecho de código (`co_texto_codigo`)
+Armado en `examples/texto_codigo/build_edl.py`; la tabla completa está en `skills/texto-hecho-de-codigo/SKILL.md`. Usa el atlas y la lluvia de `ea_analogico`.
+
+| Pieza | Claves |
+|---|---|
+| gfx `co_lluvia` · `co_viva` | `texto`, `color`, `solido`, `modo`; `cuaja`, `dur_cuaja`, `sale` · `entra`, `dur_entra` |
+| gfx `co_descifra` | `texto` + `tiempos` o `voz` {`archivo`, `de`, `a`}, `clave`, `cuerpo`, `alinea` |
+| gfx `co_vuelve` | `pasos` [{`texto`, `en`, …}], `dur_cambio`, `signos`, `caos` |
+| gfx `co_consola` | `lineas` [[`$`·`>`·`!`, texto, cuadro]], `remate` {`texto`, `en`, `dur`} |
+| post `co_persona` | `modo` dentro·delante·detras, `mate`, `resuelve`, `texto`, `en`, `funde` |
+| tin `co_cortina` | `forma` lluvia·centro·ruido·palabra, `color` (o `toma`) |
+
+`"capas": true` en `tin`: una transición de plugin recibe los dos planos ya con sus gráficos y efectos (en `co_cortina` viene puesto).
+## Palabra que cicla tipografías (`ci_ciclo_neon`)
+Armado en `examples/ciclo_neon/build_edl.py`; la tabla completa está en `skills/palabra-ciclo-tipografias-neon/SKILL.md`. Usa el resplandor de `co_texto_codigo`.
+
+| Pieza | Claves |
+|---|---|
+| gfx `ci_ciclo` | `palabras` [[palabra, cuadro]] (o `texto` + `tiempos`, o `voz`), `fuentes`, `cada`, `dura`, `queda`, `pixela`, `guiones`, `negativo`, `remate`, `acumula`, `rueda`, `por_letra`, `rotulo`, `velo`, `reticula` |
+| post `ci_negativo` | `en` [cuadros], `dur` |
+| raíz del EDL `negativos` | 0 a 3: cuántos negativos por segundo se permiten en todo el video (3 si no se pone) |
 ## Rotoscopia con garabato (`gb_garabato`) y pila de fotos (`pf_pila`)
 Armadas en `examples/rotoscopia_garabato/build_edl.py` y `examples/pila_fotos/build_edl.py`.
 

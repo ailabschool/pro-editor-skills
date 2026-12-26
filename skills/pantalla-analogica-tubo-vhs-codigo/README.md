@@ -4,6 +4,14 @@
 
 ## Así se ve
 
+La cinta se gasta cada vez que se rebobina, hasta que alguien la vuelve a contar. En horizontal (16:9) y en vertical (9:16).
+
+<img src="../../docs/galeria/ligera/pantalla-analogica-tubo-vhs-codigo-formatos.webp" width="760" alt="pantalla-analogica-tubo-vhs-codigo en movimiento, 16:9 y 9:16">
+
+▶ [Verlo con sonido](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/pantalla-analogica-tubo-vhs-codigo.mp4)
+
+## Cuadro por cuadro
+
 ![Ejemplo de pantalla-analogica-tubo-vhs-codigo](formatos.jpg)
 
 <!-- piezas -->
@@ -22,6 +30,6 @@
 
 - **Instalarla en Claude:** descarga [`pantalla-analogica-tubo-vhs-codigo.skill`](../../dist/pantalla-analogica-tubo-vhs-codigo.skill).
 - **Guía completa:** [`SKILL.md`](SKILL.md).
-- **Ejemplo editable:** [`examples/pantalla_analogica`](../../examples/pantalla_analogica).
+- **Ejemplo editable:** [`examples/pantalla_analogica`](../../examples/pantalla_analogica) · la muestra: [`muestra.py`](../../examples/pantalla_analogica/muestra.py).
 
 [← Todas las skills](../../README.md)

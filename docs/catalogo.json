@@ -51,6 +51,47 @@
   ]
  },
  {
+  "grupo": "Código, neón y terminal",
+  "para_que": "Texto hecho de código, letra neón, consolas, monitores y cinta: el estilo Matrix para cortos de tecnología e IA.",
+  "skills": [
+   {
+    "skill": "corto-neon-terminal",
+    "hace": "De una voz a un corto terminado: letra neón, persona recortada, cifras, monitores, cierre y sonido",
+    "sirve": "publicar un corto completo con un solo guion de escenas"
+   },
+   {
+    "skill": "texto-hecho-de-codigo",
+    "hace": "La palabra se forma con símbolos de código: lluvia que se congela, consola, frase que se descifra con la voz",
+    "sirve": "ganchos y remates de tecnología, IA o misterio"
+   },
+   {
+    "skill": "palabra-ciclo-tipografias-neon",
+    "hace": "Una palabra encendida se prueba tipografías, late en negativo y remata en gigante, con candado de destellos",
+    "sirve": "presentar un nombre, una cifra o la palabra clave"
+   },
+   {
+    "skill": "escenas-neon-de-datos",
+    "hace": "24 escenas dibujadas en neón (cifra que rueda, embudo, reparto, línea que se cae, puerta, ventanas en error…) con su frase y su sonido",
+    "sirve": "explicar una relación o un dato que no se puede filmar"
+   },
+   {
+    "skill": "modo-terminal-y-monitores",
+    "hace": "Consola, chat con un agente, muro de monitores y datos que se borran, cada uno con su sonido",
+    "sirve": "contar lo que pasa adentro de una computadora"
+   },
+   {
+    "skill": "pantalla-analogica-tubo-vhs-codigo",
+    "hace": "Pone un plano en un monitor de tubo, en cinta VHS o hecho de código, y suma 4 transiciones",
+    "sirve": "dar un golpe analógico en medio de un video"
+   },
+   {
+    "skill": "laminas-tecnicas-y-planos-propios",
+    "hace": "Dibujos técnicos que se trazan solos y 42 tomas hechas con código, con un agujero negro calculado",
+    "sirve": "explicar una idea o ilustrar sin banco de video"
+   }
+  ]
+ },
+ {
   "grupo": "Documental, historia y ensayo",
   "para_que": "Contar algo real con ritmo y prueba en pantalla.",
   "skills": [
@@ -433,11 +474,6 @@
     "skill": "insertos-generados",
     "hace": "Crea por código lo que no se puede filmar: un olor, un recuerdo, los nervios",
     "sirve": "ilustrar lo que dice la voz"
-   },
-   {
-    "skill": "pantalla-analogica-tubo-vhs-codigo",
-    "hace": "Pone un plano en un monitor de tubo, en cinta VHS o hecho de código, y suma 4 transiciones",
-    "sirve": "dar un golpe analógico en medio de un video"
    }
   ]
  },
@@ -469,16 +505,6 @@
     "skill": "camara-virtual-y-tarjetas",
     "hace": "Da movimiento y profundidad a fotos, documentos y capturas",
     "sirve": "animar imágenes fijas"
-   },
-   {
-    "skill": "modo-terminal-y-monitores",
-    "hace": "Consola, chat con un agente, muro de monitores y datos que se borran, cada uno con su sonido",
-    "sirve": "contar lo que pasa adentro de una computadora"
-   },
-   {
-    "skill": "laminas-tecnicas-y-planos-propios",
-    "hace": "Dibujos técnicos que se trazan solos y 42 tomas hechas con código, con un agujero negro calculado",
-    "sirve": "explicar una idea o ilustrar sin banco de video"
    }
   ]
  },

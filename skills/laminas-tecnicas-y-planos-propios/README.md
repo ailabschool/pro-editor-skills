@@ -4,7 +4,15 @@
 
 ## Así se ve
 
-![Ejemplo de laminas-tecnicas-y-planos-propios](formatos.jpg)
+«Las llaves», hecho solo con esta skill, en 9:16.
+
+<img src="../../docs/galeria/ligera/laminas-tecnicas-y-planos-propios-formatos.webp" width="760" alt="laminas-tecnicas-y-planos-propios en movimiento">
+
+▶ [Verlo con sonido](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/laminas-tecnicas-y-planos-propios.mp4)
+
+## Escena por escena
+
+![Nueve láminas y doce planos propios, con su nombre o su número](formatos.jpg)
 
 <!-- piezas -->
 ## Sus 20 piezas, una por una

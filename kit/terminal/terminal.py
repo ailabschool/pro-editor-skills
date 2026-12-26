@@ -76,6 +76,16 @@ class Term(Pieza):
         if nota: s.suena(("tic", a_ + nota[1]), ("trazo", a_ + nota[1], 1))
         s._esc(t, fin, monitor.hoyo_, list(filas), tin=tin, accent=accent, sel=sel, nota=nota, **k)
     # clips con piel analógica
+    def toma(s, t, fin, clip, filas=(), titulo="", tin=None, accent=None, **k):
+        """toma o plano propio a cuadro completo con la frase encima; titulo = qué se ve, para que suene a eso"""
+        import escena
+        t = s.T(t) if isinstance(t, str) else t; src = s.u(clip)
+        if s.faltan and not os.path.exists(src): import propios; [propios.haz(i, propios.L[i][2]) for i in s.faltan if s.nombre and (print("calculando el plano propio", i, flush=True) or True)]; s.faltan.clear()
+        [s.ev(a, s.snap(t) + r, g, dur=1.6) for a, r, g in foley.para(titulo)]; s.tipo(t, fin, escena.toma, src, list(filas), tin=tin, accent=accent, **k)
+    def dato(s, t, fin, f, *a, tin=None, accent=None, **k):
+        """escena de datos.py con su sonido: v.dato(0, 2.4, datos.embudo, "entran *setenta*", "salen siete"). Va en 9:16 o en 16:9 (FORMATO=16:9)"""
+        import datos
+        t = s.T(t) if isinstance(t, str) else t; datos.SON.clear(); s.tipo(t, fin, f, *a, tin=tin, accent=accent, **k); [s.ev(n, s.snap(t) + r, g, dur=d) for n, r, g, d in datos.SON]
     def vhs(s, t, i, modo="PLAY", fecha="01 ENE 2027", reloj=0, look="none", fuerza=.9, **k): t = s.T(t) if isinstance(t, str) else t; s.gx(t, i, [dict(type="ea_osd", modo=modo, fecha=fecha, reloj=reloj)], look=look, post=[dict(type="ea_vhs", fuerza=fuerza)], **k); s.suena(("vhs", s.snap(t), 0, {"dur": 1.2}), ("casete", s.snap(t), -1))
     def tubo(s, t, i, look=TEAL, **k): t = s.T(t) if isinstance(t, str) else t; s.clip(t, i, k.pop("inn", 1.), look, post=[dict(type="ea_tubo", fuerza=1., curva=.045)], **k); s.suena(("crt_on", s.snap(t), -2), ("crt_zumba", s.snap(t), 1, {"dur": 1.4}))
     def cifra_clip(s, t, i, resuelve=None, color="#40ff8c", **k):

@@ -458,17 +458,33 @@ No tienen un «look» propio: preparan, ordenan, dan sonido o revisan. Esto es l
 
 ![vhs-filtros-analogicos: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/vhs-filtros-analogicos/looks.jpg)
 
+### [`corto-neon-terminal`](../skills/corto-neon-terminal)
+
+![corto-neon-terminal: ejemplo animado](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/corto-neon-terminal-formatos.webp)
+
+### [`texto-hecho-de-codigo`](../skills/texto-hecho-de-codigo)
+
+![texto-hecho-de-codigo: ejemplo animado](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/texto-hecho-de-codigo-formatos.webp)
+
+### [`palabra-ciclo-tipografias-neon`](../skills/palabra-ciclo-tipografias-neon)
+
+![palabra-ciclo-tipografias-neon: ejemplo animado](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/palabra-ciclo-tipografias-neon-formatos.webp)
+
+### [`escenas-neon-de-datos`](../skills/escenas-neon-de-datos)
+
+![escenas-neon-de-datos: ejemplo animado](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/escenas-neon-de-datos-formatos.webp)
+
 ### [`pantalla-analogica-tubo-vhs-codigo`](../skills/pantalla-analogica-tubo-vhs-codigo)
 
-![pantalla-analogica-tubo-vhs-codigo: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/pantalla-analogica-tubo-vhs-codigo/formatos.jpg)
+![pantalla-analogica-tubo-vhs-codigo: ejemplo animado](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/pantalla-analogica-tubo-vhs-codigo-formatos.webp)
 
 ### [`modo-terminal-y-monitores`](../skills/modo-terminal-y-monitores)
 
-![modo-terminal-y-monitores: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/modo-terminal-y-monitores/formatos.jpg)
+![modo-terminal-y-monitores: ejemplo animado](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/modo-terminal-y-monitores-formatos.webp)
 
 ### [`laminas-tecnicas-y-planos-propios`](../skills/laminas-tecnicas-y-planos-propios)
 
-![laminas-tecnicas-y-planos-propios: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/laminas-tecnicas-y-planos-propios/formatos.jpg)
+![laminas-tecnicas-y-planos-propios: ejemplo animado](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/laminas-tecnicas-y-planos-propios-formatos.webp)
 
 ### [`licencias-de-clips`](../skills/licencias-de-clips)
 

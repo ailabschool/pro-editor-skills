@@ -76,7 +76,7 @@ class Pieza:
             d = int(round((b - t) * FPS))
             if d < 2: raise SystemExit(f"[{s.nombre}] hay una escena de {d} cuadros en {t:.2f} s")
             sh.append(dict(k, dur=d))
-        return {"w": 1080, "h": 1920, "fps": FPS, "finish": {"vignette": .35, "grain": .02, "bloom": .15, "soft": .2, "ca": .001, "cap": .95}, "shots": sh, "captions": [], "gfx": []}
+        return {"w": cine.W, "h": cine.H, "fps": FPS, "finish": {"vignette": .35, "grain": .02, "bloom": .15, "soft": .2, "ca": .001, "cap": .95}, "shots": sh, "captions": [], "gfx": []}
     def main(s):
         a = sys.argv[1:]; os.makedirs(s.nombre, exist_ok=True); E = s.edl(); f = f"{s.nombre}/edl.json"; json.dump(E, open(f, "w"), ensure_ascii=False, indent=1); dur = sum(x["dur"] for x in E["shots"]) / FPS; print(f"{s.nombre}: {len(E['shots'])} planos · {dur:.2f} s · {len(s.E)} sonidos")
         if a[:1] == ["edl"]: return

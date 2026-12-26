@@ -7,12 +7,14 @@ description: "Úsala cuando un video vertical necesita explicar una idea con un 
 
 Dos cosas que se hacen con código y no dependen de la licencia de nadie: **láminas** que se dibujan con línea fina sobre negro, y **tomas de fondo** calculadas.
 
-![Planos propios y láminas](formatos.jpg)
+![Nueve láminas y doce planos propios, con su nombre o su número](formatos.jpg)
+
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/laminas-tecnicas-y-planos-propios.mp4), «Las llaves»: una idea completa hecha solo con esta skill (`scripts/examples/laminas_y_planos/muestra.py`).
 
 ## Antes de usarla: para que te salga igual
 
 1. `pip install opencv-python numpy pillow cairocffi`, **ffmpeg** y **gcc**. Las dos piezas en C (`c/hoyo.c`, `c/clips.c`) se compilan solas la primera vez, para tu procesador.
-2. `python3 scripts/examples/laminas_y_planos/demo.py hoja hoja.jpg` y compárala con `formatos.jpg`.
+2. `python3 scripts/examples/laminas_y_planos/demo.py hoja hoja.jpg` y compáralo con la muestra. `catalogo.py`, en la misma carpeta, vuelve a sacar `formatos.jpg`.
 3. **Solo 9:16** (1080×1920, 24 fps). `MARCA="tu marca"` cambia el rótulo de las láminas.
 
 ## Láminas
@@ -39,7 +41,7 @@ v.fin(2.4); v.main()
 **Una lámina nueva son diez líneas**: `balanza()` en el ejemplo. Se dibuja en función de `t` con `z.l` (línea), `z.arc`, `z.pt`, `z.rr` (rectángulo redondo), `z.et` (etiqueta), `z.cota` y `z.llama` (llamada con punto y codo); `P(t, inicio, duración)` va de 0 a 1.
 
 ## Planos propios
-Se piden por número, como un clip más: `v.clip(0, 900001, 0.5, "none")`. Cada uno se calcula una sola vez (unos 2 minutos con 2 núcleos) y queda guardado en `$PROPIOS/mk/`.
+Se piden por número, como un clip más: `v.clip(0, 900001, 0.5, "none")`, o con la frase encima: `v.toma(0, 1.2, 900001, filas)`. Cada uno se calcula una sola vez (unos 2 minutos con 2 núcleos) y queda guardado en `$PROPIOS/mk/`.
 
 | Ids | Qué son |
 |---|---|

@@ -64,6 +64,10 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | paisaje luminoso que se arma a corte seco con figura recortada, franjas y ventanas | `franjas-que-arman-la-toma` |
 | comercial deportivo gráfico en blanco y negro puros, con un solo objeto rojo que se enciende | `deporte-monocromo-un-acento` |
 | varias personas en mundos de un solo color, cruzadas por gesto y dirección, sin texto | `mundos-de-color` |
+| un corto o reel completo desde una voz, estilo Matrix/neón: letra que se escribe, persona recortada, cifras, monitores y cierre con llamado | `corto-neon-terminal` |
+| texto como código: lluvia de símbolos que forma una palabra, frase que se descifra, persona hecha de código, transición por código | `texto-hecho-de-codigo` |
+| una palabra que cambia de tipografía en cada golpe sobre negro, con pixel, guiones, destello en negativo y remate gigante | `palabra-ciclo-tipografias-neon` |
+| una idea que no se puede filmar (crece, se atora, se reparte, se desvía) dibujada en neón: 24 escenas | `escenas-neon-de-datos` |
 | un plano (no el video entero) en monitor de tubo, cinta VHS con contador o hecho de código; transición de cambio de canal, tubo que se apaga, cinta que se desgarra | `pantalla-analogica-tubo-vhs-codigo` |
 | lo que pasa adentro de una computadora: consola, chat con un agente, muro de monitores, alertas, datos que se borran; o sonido real por escena (9:16) | `modo-terminal-y-monitores` |
 | explicar una idea con un dibujo técnico que se traza, o una toma de servidores, código, planetas o agujero negro sin depender de un banco (9:16) | `laminas-tecnicas-y-planos-propios` |

@@ -4,7 +4,7 @@ escenas en paralelo y con caché (solo se redibuja lo que cambió). Cada escena 
 import cv2, numpy as np, subprocess, os, hashlib, json, math
 import sys as _y, os as _o; _y.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); from rutas import ROOT, KIT, fuente
 from PIL import Image, ImageDraw, ImageFont
-W, H, FPS = 1080, 1920, 24
+W, H, FPS = (1920, 1080, 24) if os.environ.get("FORMATO", "").replace(":", "") == "169" else (1080, 1920, 24)      # FORMATO=16:9 solo lo componen las escenas de datos.py
 OUT = f"{ROOT}/cine"; VERS = 8
 ESTILO = {"tinte": (7, 9, 13), "punto": (10, 10, 12), "trama": "tech", "empuje": .03}      # fondo de cada video (ver estilo())
 DIFERIR = False; COLA = []; MUESTRA = None; IMS = []
@@ -166,7 +166,7 @@ def _falla(im, i, f=.6):
     for _ in range(int(14 * f)): x, y = r.integers(0, W - 80), r.integers(0, H - 14); im[y:y + 10, x:x + r.integers(16, 80)] = HU
     return im
 def render(nombre, dur, draw, par, fps_n=None):
-    os.makedirs(OUT, exist_ok=True); h = hashlib.md5(json.dumps([nombre, round(dur, 3), par, VERS, ESTILO], sort_keys=True, default=str).encode()).hexdigest()[:10]; out = f"{OUT}/{nombre}_{h}.mp4"
+    os.makedirs(OUT, exist_ok=True); h = hashlib.md5(json.dumps([nombre, round(dur, 3), par, VERS if H > W else f"{VERS}h", ESTILO], sort_keys=True, default=str).encode()).hexdigest()[:10]; out = f"{OUT}/{nombre}_{h}.mp4"
     if os.path.exists(out): return out
     if MUESTRA is not None:
         n = max(2, int(round(dur * FPS))); IMS.extend((nombre, _emp(draw(int(k * (n - 1)), int(k * (n - 1)) / FPS), int(k * (n - 1)), n, draw)) for k in MUESTRA); return out

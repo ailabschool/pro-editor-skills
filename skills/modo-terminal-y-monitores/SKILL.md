@@ -7,7 +7,9 @@ description: "Úsala para contar por código algo que pasa adentro de una comput
 
 La máquina habla en verde, la voz en blanco y lo importante en naranja. Sirve para seguridad, agentes, código, datos que se pierden y grabaciones. Todo se dibuja con código: no lleva clips de nadie.
 
-![Las escenas del ejemplo](formatos.jpg)
+![Diez escenas, cada una con su nombre](formatos.jpg)
+
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/modo-terminal-y-monitores.mp4), «El respaldo que nadie probó»: una idea completa hecha solo con esta skill (`scripts/examples/modo_terminal/muestra.py`).
 
 ```python
 import sys; sys.path.insert(0, "scripts/kit/terminal")
@@ -20,7 +22,7 @@ v.fin(2.6); v.main()                                             # edl | hoja ar
 ## Antes de usarla: para que te salga igual
 
 1. `pip install opencv-python numpy pillow cairocffi`, **ffmpeg** y **gcc** (el agujero negro y los planos propios se compilan solos la primera vez).
-2. Corre el ejemplo: `python3 scripts/examples/modo_terminal/demo.py hoja hoja.jpg` y compáralo con `formatos.jpg`. Luego sin `hoja`, y óyelo.
+2. Corre el ejemplo: `python3 scripts/examples/modo_terminal/demo.py hoja hoja.jpg` y compáralo con la muestra. `catalogo.py`, en la misma carpeta, vuelve a sacar `formatos.jpg`. Luego sin `hoja`, y óyelo.
 3. `MARCA="tu marca"` en el entorno cambia el nombre que sale en el mueble del monitor. `PROPIOS=carpeta` cambia dónde se guarda la caché.
 
 **Solo 9:16** (1080×1920, 24 fps). Para 16:9 usa `pantalla-analogica-tubo-vhs-codigo`, que sí compone en los dos.
@@ -41,6 +43,8 @@ v.fin(2.6); v.main()                                             # edl | hoja ar
 | `v.expediente(t, fin, [renglones], t_tapa, filas)` | Lo que se oculta | `d=1.` · `sello=("BORRADO", t)` |
 | `v.casete(t, fin, "etiqueta", "renglón", t_entra, filas)` | «Esto pasó en…» | etiqueta de 14 letras máximo |
 | `v.hoyo(t, fin, filas)` | Agujero negro calculado | ver `laminas-tecnicas-y-planos-propios` |
+| `v.toma(t, fin, clip, filas)` | Una toma o un plano propio con la frase encima | `inn` · `zoom=(1.02, 1.16)` · `gan=.7` baja la luz para que se lea · `titulo` = a qué suena |
+| `v.dato(t, fin, datos.embudo, …)` | Una escena de datos | ver `escenas-neon-de-datos` |
 | `v.vhs`, `v.tubo`, `v.cifra_clip(t, ruta, …)` | Un clip tuyo con piel analógica | usan el plugin `ea_analogico` |
 
 - **Renglones de consola** `(tipo, texto, t)`: `"$"` se teclea · `">"` salida · `"#"` gris · `"!"` alerta · `"="` barra, con `(segundos, tope %)` · `"B"` palabra gigante, con `(color, "anton", .12)`.
@@ -66,6 +70,7 @@ Las escenas ya traen su sonido. Para lo demás:
 
 ## Qué hay en la skill
 - `scripts/kit/terminal/`: `cine.py` (lienzo), `monitor.py` (escenas), `pieza.py` (tiempos, montaje, mezcla), `terminal.py` (cada escena con su sonido), `foley.py` y `sonidos/`.
-- `scripts/examples/modo_terminal/demo.py`: 12 s con cinco escenas.
+- `pulso.py`: cama musical sintetizada, `Term("mi_video", musica=pulso.haz("cama.wav", 17, caidas=[4.5]))`.
+- `scripts/examples/modo_terminal/`: `demo.py` (12 s, lo mínimo), `muestra.py` (17 s, la pieza terminada) y `catalogo.py`.
 
 **Nivel de paridad**: estilo propio; no reproduce un reel medido.

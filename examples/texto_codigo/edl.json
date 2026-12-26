@@ -1,0 +1,414 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.22,
+  "grain": 0.018,
+  "bloom": 0.12,
+  "soft": 0.15,
+  "ca": 0.0008,
+  "cap": 0.97
+ },
+ "shots": [
+  {
+   "src": "black",
+   "dur": 62,
+   "in": 0.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.04,
+     1.12
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "co_consola",
+     "acerca": [
+      1,
+      1.04
+     ],
+     "titulo": "mensaje nuevo",
+     "cuerpo": 0.085,
+     "cuerpo_v": 0.105,
+     "margen": 0.17,
+     "margen_v": 0.085,
+     "y": 0.46,
+     "y_v": 0.42,
+     "cps": 22,
+     "lineas": [
+      [
+       "$",
+       "enviar \"te quiero\"",
+       -4
+      ],
+      [
+       ">",
+       "enviado.",
+       22
+      ]
+     ],
+     "remate": {
+      "texto": "TE QUIERO",
+      "texto_v": [
+       "TE",
+       "QUIERO"
+      ],
+      "ancho": 0.78,
+      "en": 32,
+      "dur": 15,
+      "color": "blanco"
+     }
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "dur": 82,
+   "in": 0.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.04,
+     1.12
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "co_vuelve",
+     "acerca": [
+      1.04,
+      1.1
+     ],
+     "signos": "01",
+     "dur_cambio": 17,
+     "pasos": [
+      {
+       "texto": "TE QUIERO",
+       "texto_v": [
+        "TE",
+        "QUIERO"
+       ],
+       "ancho": 0.78,
+       "color": "blanco"
+      },
+      {
+       "texto": [
+        "01010100  01000101  00100000",
+        "01010001  01010101  01001001",
+        "01000101  01010010  01001111"
+       ],
+       "texto_v": [
+        "01010100",
+        "01000101",
+        "00100000",
+        "01010001",
+        "01010101",
+        "01001001",
+        "01000101",
+        "01010010",
+        "01001111"
+       ],
+       "fuente": "mono",
+       "color": "verde",
+       "ancho": 0.8,
+       "ancho_v": 0.62,
+       "alto": 0.5,
+       "alto_v": 0.64,
+       "sep": 0.07,
+       "sep_v": 0.036,
+       "en": 5
+      },
+      {
+       "texto": "72 BITS",
+       "texto_v": [
+        "72",
+        "BITS"
+       ],
+       "color": "naranja",
+       "ancho": 0.7,
+       "ancho_v": 0.8,
+       "en": 46
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "src": "src/pasillo_codigo.mp4",
+   "dur": 40,
+   "in": 0.3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.04,
+     1.12
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "co_cortina",
+    "frames": 12,
+    "forma": "centro",
+    "color": "verde"
+   },
+   "gfx": [
+    {
+     "type": "co_viva",
+     "start": 5,
+     "acerca": [
+      1,
+      1.07
+     ],
+     "texto": [
+      "SIN",
+      "VOZ"
+     ],
+     "ancho": 0.46,
+     "ancho_v": 0.78,
+     "alto": 0.78,
+     "color": "blanco",
+     "entra": "onda",
+     "dur_entra": 9,
+     "solido": 19,
+     "modo": "centro",
+     "velo": 0.62
+    }
+   ]
+  },
+  {
+   "src": "src/telefono_08.mp4",
+   "dur": 48,
+   "in": 1.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.05,
+     1.2
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "co_cortina",
+    "frames": 12,
+    "forma": "lluvia"
+   },
+   "post": [
+    {
+     "type": "co_persona",
+     "color": "toma",
+     "celda": 9,
+     "texto": [
+      "CEROS",
+      "Y UNOS"
+     ],
+     "texto_v": [
+      "CEROS",
+      "Y",
+      "UNOS"
+     ],
+     "modo": "dentro",
+     "color_texto": "naranja",
+     "ancho": 0.66,
+     "ancho_v": 0.88,
+     "alto": 0.82,
+     "alto_v": 0.72,
+     "sep": 0.05,
+     "fondo": 0.16,
+     "en": 8
+    }
+   ]
+  },
+  {
+   "src": "src/retrato_09.mp4",
+   "dur": 62,
+   "in": 0.4,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.1
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "co_cortina",
+    "frames": 12,
+    "forma": "ruido",
+    "color": "verde"
+   },
+   "post": [
+    {
+     "type": "co_persona",
+     "color": "verde",
+     "celda": 9,
+     "llueve": 0.5,
+     "pre": true
+    }
+   ],
+   "gfx": [
+    {
+     "type": "co_descifra",
+     "voz": {
+      "archivo": "palabras.json",
+      "de": 0,
+      "a": 2.2
+     },
+     "clave": "ninguno",
+     "cuerpo": 0.115,
+     "cuerpo_v": 0.135,
+     "ancho": 0.5,
+     "ancho_v": 0.8,
+     "x": 0.29,
+     "x_v": 0.5,
+     "y": 0.5,
+     "y_v": 0.745,
+     "alinea": "izq",
+     "alinea_v": "centro",
+     "velo": 0.18
+    }
+   ]
+  },
+  {
+   "src": "src/retrato_05.mp4",
+   "dur": 54,
+   "in": 0.8,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.08
+    ],
+    "x": [
+     0.04,
+     0.04
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "co_cortina",
+    "frames": 12,
+    "forma": "lluvia",
+    "color": "verde"
+   },
+   "post": [
+    {
+     "type": "co_persona",
+     "color": "verde",
+     "celda": 9,
+     "resuelve": 16,
+     "dur_res": 14,
+     "texto": "TÚ       SÍ",
+     "texto_v": "TÚ SÍ",
+     "modo": "detras",
+     "mate": "src/retrato_05_matte.mp4",
+     "color_texto": "blanco",
+     "ancho": 0.92,
+     "ancho_v": 0.9,
+     "alto": 0.8,
+     "y": 0.5,
+     "y_v": 0.26,
+     "alto_v": 0.4,
+     "en": 12,
+     "fondo": 0.5
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "dur": 72,
+   "in": 0.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.04,
+     1.12
+    ],
+    "x": [
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "co_cortina",
+    "frames": 12,
+    "forma": "ruido",
+    "color": "verde"
+   },
+   "gfx": [
+    {
+     "type": "co_lluvia",
+     "texto": "TE QUIERO",
+     "texto_v": [
+      "TE",
+      "QUIERO"
+     ],
+     "ancho": 0.78,
+     "color": "naranja",
+     "cuaja": 10,
+     "dur_cuaja": 22,
+     "solido": 36,
+     "dur_solido": 7,
+     "acerca": [
+      1,
+      1.07
+     ]
+    }
+   ]
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}

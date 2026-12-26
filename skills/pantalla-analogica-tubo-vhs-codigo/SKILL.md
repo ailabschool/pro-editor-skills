@@ -15,6 +15,8 @@ Skill general: un plugin del motor (`ea_analogico`) que se pone plano por plano 
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con sonido**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/pantalla-analogica-tubo-vhs-codigo.mp4) (15 s, «la memoria es una cinta»). Es `scripts/examples/pantalla_analogica/muestra_169.json`, armado por `muestra.py`; su sonido usa `kit/terminal` del repo completo.
+
 ## Antes de usarla: para que te salga igual
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH. Las fuentes vienen en `scripts/kit/fonts`.

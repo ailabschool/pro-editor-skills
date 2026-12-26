@@ -1615,6 +1615,22 @@ class Render:
             y = cy + (n - (len(lines) - 1) / 2.0) * lh
             blit(f, tx(" ".join(shown), px), cx - full.shape[1] * sc / 2, y, a_, sc, anchor="l")
 
+    def _capas(self, k, i, f):
+        """El plano con sus gráficos y efectos puestos, para transiciones con "capas". Pasado su final, sigue lo que estaba en pantalla."""
+        s = self.shots[k]
+        f = np.ascontiguousarray(f).copy()
+        dentro = lambda d: d.get("start", 0) <= i < d.get("start", 0) + d.get("dur", 10 ** 6) or i >= s["dur"] <= d.get("start", 0) + d.get("dur", 10 ** 6)
+        for antes in (True, False):
+            for pp in s.get("post", []):
+                if bool(pp.get("pre")) == antes and dentro(pp):
+                    f = PLUGIN_POST[pp["type"]](f, pp, i, s, self)
+            for gx in s.get("gfx", []) if antes else []:
+                gx.setdefault("dur", s["dur"] - gx.get("start", 0))
+                if dentro(gx) and not gx.get("over_finish"):
+                    f = np.ascontiguousarray(f)
+                    gfx_draw(f, gx, i - gx.get("start", 0), self.W, self.H, k, self)
+        return f
+
     def frame(self, g):
         k = 0
         for j, s in enumerate(self.shots):
@@ -1627,8 +1643,12 @@ class Render:
         n = tin.get("frames", 0)
         ty = tin.get("type")
         needA = ("glitch", "dip", "fade", "blurfade", "streak")
+        capas = False
         if k > 0 and i < n and ty in PLUGIN_TRANS:
             A = self.shot(k - 1, self.shots[k - 1]["dur"] + i)
+            capas = tin.get("capas", ty.startswith("co_"))   # la transición actúa sobre los dos planos ya con su letra y sus efectos
+            if capas:
+                A, f = self._capas(k - 1, self.shots[k - 1]["dur"] + i, A), self._capas(k, i, f)
             f = PLUGIN_TRANS[ty](A, f, i, n, tin, k)
             ty = "_done"
         if k > 0 and i < n and ty in ("tiles", "glitch", "flash", "dip", "fade", "blurfade", "streak"):
@@ -1710,7 +1730,7 @@ class Render:
         if ty == "slide" and i < n:      # entrada deslizada con ease-out (~170 px en 8 cuadros)
             off = int(tin.get("px", 170) * (1 - EASE["out"]((i + 1) / n)))
             f = np.roll(f, off, 1); f[:, :off] = 0
-        for pp in s.get("post", []):            # POST con "pre": true corre antes de los gráficos (no atenúa logos)
+        for pp in [] if capas else s.get("post", []):            # POST con "pre": true corre antes de los gráficos (no atenúa logos)
             if pp.get("pre") and pp.get("start", 0) <= i < pp.get("start", 0) + pp.get("dur", 10 ** 6):
                 f = PLUGIN_POST[pp["type"]](f, pp, i, s, self)
         over = []                               # gráficos con "over_finish": se dibujan después del acabado (blanco puro)
@@ -1720,7 +1740,7 @@ class Render:
             if st <= i < st + gx["dur"]:
                 if gx.get("over_finish"):
                     over.append((gx, i - st, k))
-                else:
+                elif not capas:
                     gfx_draw(f, gx, i - st, self.W, self.H, k, self)
         for gx in self.e.get("gfx", []):
             if gx["start"] <= g < gx["start"] + gx.get("dur", 24):
@@ -1728,7 +1748,7 @@ class Render:
                     over.append((gx, g - gx["start"], 99))
                 else:
                     gfx_draw(f, gx, g - gx["start"], self.W, self.H, 99, self)
-        for pp in s.get("post", []):
+        for pp in [] if capas else s.get("post", []):
             if not pp.get("pre") and pp.get("start", 0) <= i < pp.get("start", 0) + pp.get("dur", 10 ** 6):
                 f = PLUGIN_POST[pp["type"]](f, pp, i, s, self)
         if not s.get("clean"):

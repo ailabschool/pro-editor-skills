@@ -12,14 +12,14 @@ def _spl(K, n=40):
         a, b, c, d = K[i - 1], K[i], K[(i + 1) % m], K[(i + 2) % m]
         for u in np.linspace(0, 1, n, endpoint=False): out.append(.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3))
     return np.array(out)
-def rayos(dur, filas=(), t0=.1, d=1.5, tit="rayos de luz · trayectoria calculada"):
+def rayos(dur, filas=(), t0=.1, d=1.5, tit="rayos de luz · trayectoria calculada", alto=560):
     """rayos paralelos que pasan junto al agujero: unos se doblan, otros caen (naranja). Son geodésicas reales, no curvas dibujadas"""
     import hoyo; bs = [b * s for b in np.linspace(.5, 7.6, 14) for s in (-1, 1)]; R = hoyo.rayos(bs, x0=9.); esc = 64; cx, cy = W / 2 + 20, 900; cae = [np.hypot(*r[-1]) < 1.3 for r in R]
     def dib(z, t):
         z.pt(cx, cy, esc * 1.0, (0, 0, 0)); [z.l([(cx - 456, cy + k * esc * 1.6), (cx + 440, cy + k * esc * 1.6)], P(t, 0, .4), G2, 1.2, .6, cab=False) for k in range(-4, 5)]
-        for r, c, b in zip(R, cae, bs): z.l([(cx + x * esc, cy - y * esc) for x, y in r if abs(x * esc) < 480 and abs(y * esc) < 560], P(t, t0 + .03 * abs(b), d), NA if c else HU, 3.2 if c else 2.2, .95 if c else .72)
+        for r, c, b in zip(R, cae, bs): z.l([(cx + x * esc, cy - y * esc) for x, y in r if abs(x * esc) < 480 and abs(y * esc) < alto], P(t, t0 + .03 * abs(b), d), NA if c else HU, 3.2 if c else 2.2, .95 if c else .72)
         z.pt(cx, cy, esc * 1.0, (0, 0, 0)); z.arc(cx, cy, esc, p=P(t, 0, .5), col=NA, th=5); z.arc(cx, cy, esc * 1.5, p=1, col=NA, th=1.5, a=.6 * P(t, .5, .4), cab=False); z.llama(cx - 30, cy + esc * 1.0, cx - 190, cy + 372, "horizonte", t0 + d * .7, HU, 38)
-    return lamina("rayos", dur, tit, dib, [t0, d, V3], filas)
+    return lamina("rayos", dur, tit, dib, [t0, d, V3] + ([alto] if alto != 560 else []), filas)
 def elo(dur, filas=(), t_base=.2, t_f=1., t_d=2.2, tit="sistema elo · k = 32"):
     """dos partidas: ganarle al fuerte da +29, ganarle al débil da +3 (cuentas exactas de la fórmula con 400 puntos de diferencia)"""
     def dib(z, t):

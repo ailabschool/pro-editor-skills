@@ -1,0 +1,583 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.2,
+  "grain": 0.02,
+  "bloom": 0.12,
+  "soft": 0.1,
+  "ca": 0.0008,
+  "cap": 0.97
+ },
+ "shots": [
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 44,
+   "in": 0.2,
+   "speed": 1,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "ea_vhs",
+     "fuerza": 0.55
+    },
+    {
+     "type": "ea_tubo",
+     "fuerza": 0.9,
+     "curva": 0.05
+    }
+   ],
+   "fx": {
+    "gain": [
+     0.86,
+     0.86
+    ]
+   },
+   "gfx": [
+    {
+     "type": "ea_osd",
+     "start": 0,
+     "dur": 44,
+     "modo": "PLAY",
+     "fecha": "CINTA 03",
+     "reloj": 417
+    }
+   ]
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 42,
+   "in": 0.8,
+   "speed": 1,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "ea_vhs",
+     "fuerza": 0.75
+    },
+    {
+     "type": "ea_tubo",
+     "fuerza": 0.9,
+     "curva": 0.05
+    }
+   ],
+   "fx": {
+    "gain": [
+     0.6,
+     0.6
+    ]
+   },
+   "tin": {
+    "type": "ea_cinta",
+    "frames": 7
+   },
+   "gfx": [
+    {
+     "type": "ea_osd",
+     "start": 0,
+     "dur": 42,
+     "modo": "PLAY",
+     "fecha": "CINTA 03",
+     "reloj": 419
+    }
+   ]
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 36,
+   "in": 3.1,
+   "speed": -1.9,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "ea_vhs",
+     "fuerza": 1.35
+    },
+    {
+     "type": "ea_tubo",
+     "fuerza": 1.0,
+     "curva": 0.05
+    }
+   ],
+   "fx": {
+    "gain": [
+     0.86,
+     0.86
+    ]
+   },
+   "tin": {
+    "type": "ea_canal",
+    "frames": 7
+   },
+   "gfx": [
+    {
+     "type": "ea_osd",
+     "start": 0,
+     "dur": 36,
+     "modo": "REW",
+     "fecha": "CINTA 03",
+     "reloj": 402
+    }
+   ]
+  },
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 44,
+   "in": 0.4,
+   "speed": 1,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "ea_vhs",
+     "fuerza": 1.5
+    },
+    {
+     "type": "ea_tubo",
+     "fuerza": 1.0,
+     "curva": 0.05
+    }
+   ],
+   "fx": {
+    "gain": [
+     0.86,
+     0.86
+    ]
+   },
+   "tin": {
+    "type": "ea_cinta",
+    "frames": 7
+   },
+   "gfx": [
+    {
+     "type": "ea_osd",
+     "start": 0,
+     "dur": 44,
+     "modo": "PLAY",
+     "fecha": "CINTA 03",
+     "reloj": 402
+    }
+   ]
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 40,
+   "in": 2.6,
+   "speed": 0.5,
+   "look": "bw",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "ea_vhs",
+     "fuerza": 2.3
+    },
+    {
+     "type": "ea_tubo",
+     "fuerza": 1.1,
+     "curva": 0.05
+    }
+   ],
+   "fx": {
+    "gain": [
+     0.55,
+     0.55
+    ]
+   },
+   "tin": {
+    "type": "ea_canal",
+    "frames": 7
+   },
+   "gfx": [
+    {
+     "type": "ea_osd",
+     "start": 0,
+     "dur": 40,
+     "modo": "PAUSA",
+     "fecha": "CINTA 03",
+     "reloj": 402
+    }
+   ]
+  },
+  {
+   "src": "black",
+   "dur": 22,
+   "in": 0,
+   "speed": 1,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [],
+   "fx": {
+    "gain": [
+     0.86,
+     0.86
+    ]
+   },
+   "tin": {
+    "type": "ea_apaga",
+    "frames": 9
+   },
+   "accent": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "black",
+    "black",
+    "black"
+   ]
+  },
+  {
+   "src": "src/joven.mp4",
+   "dur": 72,
+   "in": 1.0,
+   "speed": 1,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [
+    {
+     "type": "ea_codigo",
+     "color": "#40ff8c",
+     "celda": 11,
+     "resuelve": 30,
+     "dur_res": 12
+    }
+   ],
+   "fx": {
+    "gain": [
+     0.86,
+     0.86
+    ]
+   },
+   "tin": {
+    "type": "ea_matriz",
+    "frames": 12
+   }
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 58,
+   "in": 0.6,
+   "speed": 1.3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.1,
+     1.02
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "post": [],
+   "fx": {
+    "gain": [
+     1.12,
+     1.12
+    ]
+   },
+   "tin": {
+    "type": "ea_matriz",
+    "frames": 14,
+    "color": "#ff7a1a"
+   }
+  }
+ ],
+ "captions": [
+  {
+   "f": 6,
+   "w": "la",
+   "new": true
+  },
+  {
+   "f": 10,
+   "w": "memoria"
+  },
+  {
+   "f": 44,
+   "w": "",
+   "new": true
+  },
+  {
+   "f": 52,
+   "w": "es",
+   "new": true
+  },
+  {
+   "f": 56,
+   "w": "una"
+  },
+  {
+   "f": 60,
+   "w": "cinta"
+  },
+  {
+   "f": 86,
+   "w": "",
+   "new": true
+  },
+  {
+   "f": 94,
+   "w": "cada",
+   "new": true
+  },
+  {
+   "f": 98,
+   "w": "vez"
+  },
+  {
+   "f": 101,
+   "w": "que"
+  },
+  {
+   "f": 104,
+   "w": "la"
+  },
+  {
+   "f": 107,
+   "w": "ves"
+  },
+  {
+   "f": 122,
+   "w": "",
+   "new": true
+  },
+  {
+   "f": 131,
+   "w": "se",
+   "new": true
+  },
+  {
+   "f": 135,
+   "w": "borra"
+  },
+  {
+   "f": 141,
+   "w": "un"
+  },
+  {
+   "f": 144,
+   "w": "poco"
+  },
+  {
+   "f": 166,
+   "w": "",
+   "new": true
+  },
+  {
+   "f": 174,
+   "w": "hasta",
+   "new": true
+  },
+  {
+   "f": 179,
+   "w": "que"
+  },
+  {
+   "f": 183,
+   "w": "no"
+  },
+  {
+   "f": 187,
+   "w": "queda"
+  },
+  {
+   "f": 193,
+   "w": "nada"
+  },
+  {
+   "f": 206,
+   "w": "",
+   "new": true
+  },
+  {
+   "f": 242,
+   "w": "o",
+   "new": true,
+   "y": 0.82
+  },
+  {
+   "f": 246,
+   "w": "hasta",
+   "y": 0.82
+  },
+  {
+   "f": 251,
+   "w": "que",
+   "y": 0.82
+  },
+  {
+   "f": 256,
+   "w": "alguien",
+   "y": 0.82
+  },
+  {
+   "f": 272,
+   "w": "la",
+   "new": true,
+   "y": 0.82
+  },
+  {
+   "f": 276,
+   "w": "vuelve",
+   "y": 0.82
+  },
+  {
+   "f": 281,
+   "w": "a",
+   "y": 0.82
+  },
+  {
+   "f": 284,
+   "w": "contar",
+   "y": 0.82
+  },
+  {
+   "f": 300,
+   "w": "",
+   "new": true
+  },
+  {
+   "f": 316,
+   "w": "como",
+   "new": true
+  },
+  {
+   "f": 320,
+   "w": "si"
+  },
+  {
+   "f": 323,
+   "w": "fuera"
+  },
+  {
+   "f": 328,
+   "w": "ayer"
+  },
+  {
+   "f": 358,
+   "w": "",
+   "new": true
+  }
+ ],
+ "caption_style": {
+  "size": 0.112,
+  "weight": "SemiBold",
+  "color": "#ffffff",
+  "tracking": -0.045,
+  "x": 0.5,
+  "y": 0.5,
+  "shadow": 0.5,
+  "max_w": 0.88
+ },
+ "gfx": []
+}

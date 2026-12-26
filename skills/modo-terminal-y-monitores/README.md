@@ -4,7 +4,15 @@
 
 ## Así se ve
 
-![Ejemplo de modo-terminal-y-monitores](formatos.jpg)
+«El respaldo que nadie probó», hecho solo con esta skill, en 9:16.
+
+<img src="../../docs/galeria/ligera/modo-terminal-y-monitores-formatos.webp" width="760" alt="modo-terminal-y-monitores en movimiento">
+
+▶ [Verlo con sonido](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/modo-terminal-y-monitores.mp4)
+
+## Escena por escena
+
+![Diez escenas, cada una con su nombre](formatos.jpg)
 
 <!-- piezas -->
 ## Sus 10 piezas, una por una
