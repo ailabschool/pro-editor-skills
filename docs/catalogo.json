@@ -1,0 +1,557 @@
+[
+ {
+  "grupo": "Antes de editar: elige, planea y prepara",
+  "para_que": "Por dónde empezar, qué estilo usar y cómo dejar listo tu material.",
+  "skills": [
+   {
+    "skill": "pro-editor-router",
+    "hace": "Lee lo que pides y te dice qué skill usar",
+    "sirve": "empezar cualquier video cuando no sabes cuál cargar"
+   },
+   {
+    "skill": "estructuras-por-tipo-de-video",
+    "hace": "Diez esqueletos listos, con el orden y la duración de cada parte",
+    "sirve": "tutorial, biografía, noticia, venta, lista o documental"
+   },
+   {
+    "skill": "que-estilos-combinan",
+    "hace": "Califica de 0 a 100 qué estilos se ven bien juntos y explica por qué",
+    "sirve": "mezclar dos o más estilos sin que choquen"
+   },
+   {
+    "skill": "como-encajar-bloques",
+    "hace": "Dice qué va antes y después de cada parte, cuánto dura y cómo se une",
+    "sirve": "que un video armado por partes no se sienta pegado"
+   },
+   {
+    "skill": "ingenieria-inversa-video-a-skill",
+    "hace": "Mide un video cuadro por cuadro y lo convierte en una skill nueva",
+    "sirve": "«quiero editar exactamente así»"
+   },
+   {
+    "skill": "preparar-material-propio",
+    "hace": "Encuadra a la persona y deja tus clips en 16:9, 9:16, 1:1 o 4:5",
+    "sirve": "usar videos de tu celular o cámara"
+   },
+   {
+    "skill": "voz-a-palabras-json",
+    "hace": "Marca en qué segundo se dice cada palabra de tu voz",
+    "sirve": "cualquier subtítulo que siga la voz"
+   },
+   {
+    "skill": "guion-reels-motivacionales",
+    "hace": "Escribe el guion: gancho, reenganche y cierre que se comparte",
+    "sirve": "tener el texto antes de editar un reel"
+   },
+   {
+    "skill": "reels-motivacionales",
+    "hace": "Compara los formatos de reel motivacional y te lleva al correcto",
+    "sirve": "elegir entre frase, comercial, recap o ensayo"
+   }
+  ]
+ },
+ {
+  "grupo": "Documental, historia y ensayo",
+  "para_que": "Contar algo real con ritmo y prueba en pantalla.",
+  "skills": [
+   {
+    "skill": "montaje-documental-hipercorte",
+    "hace": "Cortes de medio segundo con archivo, retículas y subtítulo mínimo al centro",
+    "sirve": "documentales cortos y explicativos rápidos"
+   },
+   {
+    "skill": "edit-documental-hipercorte",
+    "hace": "El mismo estilo llevado de la mano, del guion al MP4",
+    "sirve": "producir un hipercorte completo paso por paso"
+   },
+   {
+    "skill": "hipercorte-editorial-partituras",
+    "hace": "Toma la edición completa de uno de 30 videos medidos y le pone tu tema",
+    "sirve": "tener un ensayo entero sin decidir cada corte"
+   },
+   {
+    "skill": "escenas-hipercorte-catalogo",
+    "hace": "Catálogo de escenas sueltas: fórmulas 3D, tele, túnel, tablero, cierre",
+    "sirve": "agregar una escena concreta a tu video"
+   },
+   {
+    "skill": "historia-con-evidencia",
+    "hace": "Cuenta un hecho real enseñando grabados, documentos y archivo",
+    "sirve": "ciencia, tecnología e historia"
+   },
+   {
+    "skill": "historia-de-fundador-a-la-voz",
+    "hace": "Mini documental de 45 a 90 segundos, cortado a la palabra del narrador",
+    "sirve": "contar cómo nació una empresa"
+   },
+   {
+    "skill": "video-ensayo-perfil-biografico",
+    "hace": "Cortes rápidos y una a tres palabras con halo sobre cada plano",
+    "sirve": "presentar a una persona, un oficio o una idea"
+   },
+   {
+    "skill": "montaje-biografia-texto-grande",
+    "hace": "Palabras gigantes, recortes de la persona y fotos en marco",
+    "sirve": "mini biografías"
+   },
+   {
+    "skill": "montaje-documental-archivo-tipografico",
+    "hace": "Película antigua virada a un color, con una palabra por golpe de voz",
+    "sirve": "historias con material de archivo"
+   },
+   {
+    "skill": "documental-filosofia-grabado",
+    "hace": "Convierte fotos en grabado y suma esculturas, tinta y letras doradas",
+    "sirve": "filosofía e historia"
+   },
+   {
+    "skill": "montaje-cabeza-parlante-cortes",
+    "hace": "Persona a cámara con cortes que ilustran cada idea",
+    "sirve": "video-ensayos hablados"
+   },
+   {
+    "skill": "cabeza-parlante-texto-lateral-tv",
+    "hace": "Persona en estudio oscuro, palabras grandes a su lado y una tele que cambia de canal",
+    "sirve": "opinión y ensayo a cámara"
+   },
+   {
+    "skill": "reel-ensayo-mixed-media",
+    "hace": "Voz, texto que cambia de lugar en cada frase e insertos con textura VHS",
+    "sirve": "ensayos cortos con voz en off"
+   },
+   {
+    "skill": "kinetic-typography-video-ensayo",
+    "hace": "Tipografía que llena la pantalla con cada golpe de la narración",
+    "sirve": "noticias y análisis"
+   },
+   {
+    "skill": "montaje-racimo-palabra-exacta",
+    "hace": "Cada palabra aparece justo cuando se dice, con un dibujo por frase",
+    "sirve": "explicativos y noticias con voz"
+   }
+  ]
+ },
+ {
+  "grupo": "Texto y subtítulos",
+  "para_que": "Cuando las palabras son parte de la imagen.",
+  "skills": [
+   {
+    "skill": "subtitulo-acumulativo-centrado",
+    "hace": "Una línea chica al centro que se arma palabra por palabra",
+    "sirve": "documentales y explicativos"
+   },
+   {
+    "skill": "subtitulo-repartido-en-pantalla",
+    "hace": "Reparte cada frase en distintas partes del cuadro, sin tapar la cara",
+    "sirve": "reels hablados con más vida"
+   },
+   {
+    "skill": "subtitulo-palabra-cambia-tipografia",
+    "hace": "La palabra clave cambia de letra muchas veces por segundo",
+    "sirve": "resaltar la idea principal"
+   },
+   {
+    "skill": "subtitulo-palabra-detras",
+    "hace": "Una palabra a la vez, colocada detrás de la persona",
+    "sirve": "ganchos y videos a cámara"
+   },
+   {
+    "skill": "subtitulado-luminoso",
+    "hace": "Palabras con halo de luz que siguen la voz",
+    "sirve": "clips de podcast y entrevista"
+   },
+   {
+    "skill": "cinematographic-text",
+    "hace": "Texto con resplandor de neón, de una palabra grande a una frase",
+    "sirve": "dar tono de cine a una toma"
+   },
+   {
+    "skill": "cinematic-text-behind-character",
+    "hace": "Frase enorme pegada a la pared, detrás de la persona",
+    "sirve": "edits de personaje"
+   },
+   {
+    "skill": "texto-y-escena",
+    "hace": "El texto entra en la imagen: detrás, en la pared o con video adentro",
+    "sirve": "que las letras no floten encima"
+   },
+   {
+    "skill": "frase-apilada-tipografias",
+    "hace": "Una frase que se arma en un bloque chico y termina cambiando de letra",
+    "sirve": "frases cortas sobre fondo liso"
+   },
+   {
+    "skill": "reel-texto-es-la-imagen",
+    "hace": "Solo letra y color: la frase es todo el diseño",
+    "sirve": "citas y mensajes"
+   },
+   {
+    "skill": "tecleo-matriz-de-puntos",
+    "hace": "Frases que se teclean y letras hechas de puntos",
+    "sirve": "anuncios y piezas sin video"
+   },
+   {
+    "skill": "motion-tipografia-retro-editorial",
+    "hace": "Tarjetas negras, letra con tinta irregular y objetos recortados",
+    "sirve": "piezas con aire de revista antigua"
+   },
+   {
+    "skill": "montaje-tipografia-gigante",
+    "hace": "Palabras rojas que llenan la pantalla, una por golpe",
+    "sirve": "aperturas y promos intensas"
+   },
+   {
+    "skill": "montaje-palabra-centrada-viaje",
+    "hace": "Una sola palabra al centro sobre paisajes, al ritmo de la voz",
+    "sirve": "reels de viaje"
+   },
+   {
+    "skill": "ojo-pez-texto-curvo",
+    "hace": "La imagen se abomba en círculo y el texto rodea la orilla",
+    "sirve": "ganchos y listas numeradas"
+   },
+   {
+    "skill": "frase-en-tubo-crt",
+    "hace": "Frases que te hablan desde una tele vieja, con estática",
+    "sirve": "avisos, ganchos y cierres"
+   },
+   {
+    "skill": "osciloscopio-mensaje",
+    "hace": "Un punto de luz dibuja figuras y palabras en un aparato antiguo",
+    "sirve": "mensajes, felicitaciones y cierres"
+   }
+  ]
+ },
+ {
+  "grupo": "Motivacional y reels de frase",
+  "para_que": "Formatos cortos para emocionar y compartir.",
+  "skills": [
+   {
+    "skill": "edit-motivacional-hud-palabras",
+    "hace": "Marco de cámara y palabras rojas que vuelan a su lugar",
+    "sirve": "motivacional con ritmo de cine"
+   },
+   {
+    "skill": "edit-motivacional-palabra-gotica",
+    "hace": "Tomas oscuras y una palabra gótica que se repite como estribillo",
+    "sirve": "motivacional serio"
+   },
+   {
+    "skill": "ensayo-cinematico-titular-gotico",
+    "hace": "Titulares apilados, letra gótica roja y colas de película",
+    "sirve": "ensayos oscuros con carácter"
+   },
+   {
+    "skill": "cinematic-journal-handwriting",
+    "hace": "Diario filmado: letra a mano que se escribe y una palabra roja por idea",
+    "sirve": "reflexiones personales"
+   },
+   {
+    "skill": "montaje-tarjetas-apiladas",
+    "hace": "Persona que cuenta algo mientras las tomas se apilan sobre ella",
+    "sirve": "historias personales"
+   },
+   {
+    "skill": "reel-imagen-quieta-frase",
+    "hace": "Una imagen casi quieta con una frase breve",
+    "sirve": "mensajes con calma"
+   },
+   {
+    "skill": "reel-vida-vivida-montaje",
+    "hace": "Fotos y clips del día a día montados como recuerdo",
+    "sirve": "recaps, vlogs y resúmenes del año"
+   },
+   {
+    "skill": "reel-ritual-comunidad",
+    "hace": "Una pieza con el mismo formato para cada semana",
+    "sirve": "crear costumbre en tu comunidad"
+   },
+   {
+    "skill": "reel-simbolo-match-cut",
+    "hace": "Un símbolo queda fijo al centro mientras todo cambia detrás",
+    "sirve": "unir ideas distintas"
+   },
+   {
+    "skill": "efecto-just-start",
+    "hace": "Toma fija con una palabra que cambia a cada pulso: «empieza ___»",
+    "sirve": "llamados a la acción"
+   },
+   {
+    "skill": "recomendacion-dia-n-cartel",
+    "hace": "Título en ráfaga, tarjeta de «Día N» y cartel",
+    "sirve": "recomendar películas, libros o herramientas"
+   }
+  ]
+ },
+ {
+  "grupo": "Cine, deporte y videoclip",
+  "para_que": "Tomas filmadas con un estilo visual fuerte.",
+  "skills": [
+   {
+    "skill": "comercial-deportivo-ritmo",
+    "hace": "Corta a los golpes de la música, con destellos y cierre de marca",
+    "sirve": "comerciales de gym y deporte"
+   },
+   {
+    "skill": "deporte-monocromo-un-acento",
+    "hace": "Todo en blanco y negro, menos un objeto que se enciende en rojo",
+    "sirve": "lanzamientos deportivos"
+   },
+   {
+    "skill": "mundos-de-color",
+    "hace": "Cada lugar vive en un solo color y se cruza por un gesto igual",
+    "sirve": "viajes, marcas y cortos"
+   },
+   {
+    "skill": "franjas-que-arman-la-toma",
+    "hace": "La imagen se arma por partes: figura, franjas y ventanas",
+    "sirve": "cortos de paisaje sin palabras"
+   },
+   {
+    "skill": "siluetas-alto-contraste",
+    "hace": "Personas en silueta con blanco y negro puros y trama",
+    "sirve": "edits de moda, baile y música"
+   },
+   {
+    "skill": "siluetas-tipografia-experimental",
+    "hace": "Gente a contraluz y una palabra gigante por golpe",
+    "sirve": "videos musicales"
+   },
+   {
+    "skill": "rotoscopia-garabato",
+    "hace": "Dibuja con crayón encima del video, con un estilo distinto cada instante",
+    "sirve": "videoclips, bandas y baile"
+   },
+   {
+    "skill": "glitch-onirico-terminal",
+    "hace": "Paisajes con fallas digitales y texto que se escribe solo",
+    "sirve": "piezas experimentales"
+   },
+   {
+    "skill": "datamosh-macrobloques",
+    "hace": "Una imagen se derrite dentro de otra sin parar",
+    "sirve": "visuales de música y sueños"
+   },
+   {
+    "skill": "visor-de-videocamara",
+    "hace": "Tu video se ve en la pantallita de una cámara de los 2000",
+    "sirve": "lanzamientos y detrás de cámaras"
+   },
+   {
+    "skill": "vhs-filtros-analogicos",
+    "hace": "Da aspecto de tele de tubo, cinta VHS o monitor antiguo",
+    "sirve": "envejecer un video ya montado"
+   }
+  ]
+ },
+ {
+  "grupo": "Collage, dibujo y animación",
+  "para_que": "Papel, lápiz, tinta e ilustración.",
+  "skills": [
+   {
+    "skill": "montaje-collage-papel",
+    "hace": "Fotos y video en recortes sobre papel, con garabatos",
+    "sirve": "explicar con calidez"
+   },
+   {
+    "skill": "animacion-papel-rojo-negro",
+    "hace": "Dibujos en rojo y negro que se trazan solos sobre papel arrugado",
+    "sirve": "explicativos ilustrados"
+   },
+   {
+    "skill": "cuaderno-mapa-mental-dibujado",
+    "hace": "Un mapa mental que crece a mano en un cuaderno",
+    "sirve": "aprender, planear y pensar"
+   },
+   {
+    "skill": "comic-edit",
+    "hace": "Viñetas, trama de puntos y cajas de texto como en una historieta",
+    "sirve": "historias con acción y humor"
+   },
+   {
+    "skill": "reel-animacion-ilustrada",
+    "hace": "Personajes y trazos dibujados en 2D, sin filmar nada",
+    "sirve": "historias sin cámara"
+   },
+   {
+    "skill": "ensayo-visual-objetos-tipografia",
+    "hace": "Objetos dibujados con letras enormes sobre gris y negro",
+    "sirve": "ideas abstractas"
+   },
+   {
+    "skill": "comparativa-boceto-final",
+    "hace": "El boceto a lápiz junto al video terminado",
+    "sirve": "mostrar tu proceso"
+   },
+   {
+    "skill": "pila-de-fotos-que-crece",
+    "hace": "Fotos y carteles que se apilan hasta dejar solo uno",
+    "sirve": "portafolios y resúmenes del año"
+   },
+   {
+    "skill": "reel-flat-lay-producto",
+    "hace": "Objetos vistos desde arriba que entran uno por uno",
+    "sirve": "presentar un producto"
+   },
+   {
+    "skill": "curso-pupitre-dilema",
+    "hace": "Plantea un dilema en una pantalla ámbar con palanca A o B. Solo en 16:9",
+    "sirve": "debates, escenarios y datos"
+   }
+  ]
+ },
+ {
+  "grupo": "Efectos que sorprenden",
+  "para_que": "Un truco visual que sostiene el video.",
+  "skills": [
+   {
+    "skill": "portal-iris-zoom",
+    "hace": "La cámara entra por la pupila y sale en otro mundo",
+    "sirve": "ganchos, recuerdos y sueños"
+   },
+   {
+    "skill": "zoom-infinito-mosaico",
+    "hace": "Cada plano se encoge dentro del siguiente, sin cortes",
+    "sirve": "recorridos que no terminan"
+   },
+   {
+    "skill": "montaje-relleno-fractal",
+    "hace": "Llena una silueta o un ojo con texturas que cambian sin parar",
+    "sirve": "música y visuales psicodélicos"
+   },
+   {
+    "skill": "tinta-particulas-tipografia",
+    "hace": "Una persona se deshace en polvo y brochazos de tinta",
+    "sirve": "aperturas y piezas de arte"
+   },
+   {
+    "skill": "toma-en-nube-de-puntos",
+    "hace": "Convierte la toma en un relieve 3D que la cámara rodea",
+    "sirve": "vehículos, deporte y reconstrucciones"
+   },
+   {
+    "skill": "insertos-generados",
+    "hace": "Crea por código lo que no se puede filmar: un olor, un recuerdo, los nervios",
+    "sirve": "ilustrar lo que dice la voz"
+   }
+  ]
+ },
+ {
+  "grupo": "Datos, gráficos y pantallas",
+  "para_que": "Cifras, diagramas e interfaces que se entienden.",
+  "skills": [
+   {
+    "skill": "piezas-de-datos",
+    "hace": "Cifra, comparación, barras o línea de tiempo sobre la toma",
+    "sirve": "meter un dato sin parar el video"
+   },
+   {
+    "skill": "graficos-contador-marca-datos",
+    "hace": "Contadores gigantes, tableros y cierres de marca",
+    "sirve": "números y logotipos en videos rápidos"
+   },
+   {
+    "skill": "hud-y-diagramas-sobre-la-toma",
+    "hace": "Cajas, medidas y trazos que siguen lo que se mueve",
+    "sirve": "analizar deporte, ciencia o procesos"
+   },
+   {
+    "skill": "interfaz-simulada-recorrido",
+    "hace": "Dibuja una app o página y la recorre con la cámara",
+    "sirve": "mostrar un producto sin grabar pantalla"
+   },
+   {
+    "skill": "camara-virtual-y-tarjetas",
+    "hace": "Da movimiento y profundidad a fotos, documentos y capturas",
+    "sirve": "animar imágenes fijas"
+   }
+  ]
+ },
+ {
+  "grupo": "Unir, abrir y cerrar",
+  "para_que": "Transiciones, ritmo y armado del video completo.",
+  "skills": [
+   {
+    "skill": "montaje-por-bloques",
+    "hace": "Une partes de varios estilos y avisa si algo no cuadra",
+    "sirve": "armar un video completo"
+   },
+   {
+    "skill": "piezas-de-union",
+    "hace": "Rótulos, puentes, tarjetas y cierres",
+    "sirve": "pasar de una parte a otra"
+   },
+   {
+    "skill": "piezas-de-voz",
+    "hace": "Cita, pregunta, lista, definición o capítulo, con aire",
+    "sirve": "cuando la frase pesa más que la imagen"
+   },
+   {
+    "skill": "portadas-y-cierres",
+    "hace": "Catorce escenas para abrir, presentar o cerrar",
+    "sirve": "la primera y la última impresión"
+   },
+   {
+    "skill": "transiciones-generales-por-codigo",
+    "hace": "Iris, fuga de luz, papel rasgado, tinta, persiana y otras, para cualquier video",
+    "sirve": "cambiar de plano sin corte seco"
+   },
+   {
+    "skill": "transiciones-de-impacto",
+    "hace": "Destello, negativo, retícula y giros de pocos cuadros",
+    "sirve": "dar fuerza a un corte"
+   },
+   {
+    "skill": "transicion-rectangulos-revelado",
+    "hace": "La toma siguiente se asoma por ventanas",
+    "sirve": "edits rápidos"
+   },
+   {
+    "skill": "recetas-de-ritmo-por-edl",
+    "hace": "Cambia el ritmo de un montaje ya hecho: ráfagas, ecos y pausas",
+    "sirve": "un video que se siente plano"
+   }
+  ]
+ },
+ {
+  "grupo": "Color, sonido y entrega",
+  "para_que": "El acabado: que se vea, se oiga y se publique bien.",
+  "skills": [
+   {
+    "skill": "look-duotono-por-plano",
+    "hace": "Da a cada plano su color y hace que todos peguen",
+    "sirve": "tomas de distinto origen"
+   },
+   {
+    "skill": "diseno-sonoro-por-cortes",
+    "hace": "Pone música y efectos que caen justo en los cortes",
+    "sirve": "un video mudo o solo con voz"
+   },
+   {
+    "skill": "diseno-sonoro-partitura",
+    "hace": "Decide qué suena, cuándo y dónde callar",
+    "sirve": "un diseño sonoro con intención"
+   },
+   {
+    "skill": "musica-original-ace-step",
+    "hace": "Crea música propia en tu computadora, con la caída en la palabra clave",
+    "sirve": "no depender de pistas ajenas"
+   },
+   {
+    "skill": "revision-pronunciacion-voz",
+    "hace": "Encuentra la sílaba que la voz de IA repite y la quita",
+    "sirve": "siglas y marcas mal dichas"
+   },
+   {
+    "skill": "granja-render-por-tramos",
+    "hace": "Divide el render, lo retoma si se corta y rehace solo unos segundos",
+    "sirve": "videos largos o computadoras lentas"
+   },
+   {
+    "skill": "revision-y-exportacion-final",
+    "hace": "Revisa orillas, letra, sonido y zonas que tapa la app",
+    "sirve": "antes de publicar"
+   }
+  ]
+ }
+]

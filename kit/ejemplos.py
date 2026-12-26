@@ -6,7 +6,7 @@ En README.md y docs/ las imágenes van con la dirección RAW de abajo y no con r
 que cargan muchas.
 
   python3 kit/ejemplos.py        # termina en «Todas muestran su ejemplo» o lista lo que falta (sale con error)"""
-import os, re, sys
+import json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); lee = lambda p: open(os.path.join(R, p), encoding="utf-8").read()
 RAW = "https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/"
 IMG = re.compile(r'!\[[^\]]*\]\(([^)\s]+)\)|<img[^>]*?src="([^"]+)"'); ENL = re.compile(r'(?<!!)\[[^\]]*\]\(([^)\s]+)\)|href="([^"]+)"')
@@ -28,6 +28,7 @@ def main():
                 if not os.path.exists(os.path.join(R, u[len(RAW):])): falta.append(f"{p}: no existe {u[len(RAW):]}")
                 continue
             if u and not re.match(r"[a-z]+:|/", u) and not os.path.exists(os.path.normpath(os.path.join(R, os.path.dirname(p), u))): falta.append(f"{p}: no existe {u}")
+    sys.path.insert(0, os.path.join(R, "kit")); import catalogo; falta += ["catálogo: " + m for m in catalogo.revisa(json.loads(lee("docs/catalogo.json")))]
     print("\n".join(sorted(set(falta))) or f"Todas muestran su ejemplo: {len(S)} skills, {len(D)} documentos sin enlaces rotos."); sys.exit(bool(falta))
 
 
