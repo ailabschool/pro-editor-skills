@@ -1,0 +1,1635 @@
+[
+ {
+  "skill": "transiciones-generales-por-codigo",
+  "titulo": "Transiciones para cualquier video",
+  "piezas": [
+   {
+    "id": "iris",
+    "nombre": "Iris",
+    "hace": "Un círculo se abre y trae la otra toma",
+    "edl": "examples/transiciones_generales/edl_catalogo",
+    "plano": 1,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   },
+   {
+    "id": "fuga",
+    "nombre": "Fuga de luz",
+    "hace": "La toma se baña de luz cálida",
+    "edl": "examples/transiciones_generales/edl_catalogo",
+    "plano": 2,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   },
+   {
+    "id": "quemado",
+    "nombre": "Quemado",
+    "hace": "Se vela a blanco y vuelve",
+    "edl": "examples/transiciones_generales/edl_catalogo",
+    "plano": 3,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   },
+   {
+    "id": "mancha",
+    "nombre": "Mancha",
+    "hace": "Una mancha crece y deja ver la otra toma",
+    "edl": "examples/transiciones_generales/edl_catalogo",
+    "plano": 4,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   },
+   {
+    "id": "rasgado",
+    "nombre": "Papel rasgado",
+    "hace": "La imagen se rompe en tiras",
+    "edl": "examples/transiciones_generales/edl_catalogo",
+    "plano": 5,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   },
+   {
+    "id": "garabatos",
+    "nombre": "Garabatos",
+    "hace": "Se llena de escritura a mano",
+    "edl": "examples/transiciones_generales/edl_catalogo",
+    "plano": 6,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   },
+   {
+    "id": "persiana",
+    "nombre": "Persiana de líneas",
+    "hace": "Líneas verticales cambian la toma",
+    "edl": "examples/transiciones_generales/edl_catalogo",
+    "plano": 7,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   },
+   {
+    "id": "radial",
+    "nombre": "Explosión radial",
+    "hace": "Un estallido de luz desde el centro",
+    "edl": "examples/transiciones_generales/edl_catalogo",
+    "plano": 8,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   },
+   {
+    "id": "temblor",
+    "nombre": "Temblor",
+    "hace": "La pantalla se sacude en el corte",
+    "edl": "examples/transiciones_generales/edl_catalogo",
+    "plano": 9,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   },
+   {
+    "id": "tapa",
+    "nombre": "Tapa de lente",
+    "hace": "Una tapa pasa frente a la cámara",
+    "edl": "examples/transiciones_generales/edl_catalogo",
+    "plano": 10,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   }
+  ]
+ },
+ {
+  "skill": "transiciones-de-impacto",
+  "titulo": "Golpes de corte",
+  "piezas": [
+   {
+    "id": "negativo",
+    "nombre": "Negativo",
+    "hace": "Un cuadro invertido a cada lado del corte",
+    "edl": "examples/hipercorte_tecnicas/edl_transiciones",
+    "plano": 1,
+    "corte": true,
+    "antes": 10,
+    "cuadros": 20
+   },
+   {
+    "id": "losetas",
+    "nombre": "Losetas",
+    "hace": "Cuadros que entran y salen sobre el corte",
+    "edl": "examples/hipercorte_tecnicas/edl_transiciones",
+    "plano": 2,
+    "corte": true,
+    "antes": 8,
+    "cuadros": 22
+   },
+   {
+    "id": "destello",
+    "nombre": "Blanco y negativo",
+    "hace": "Dos cuadros que pegan fuerte",
+    "edl": "examples/hipercorte_tecnicas/edl_transiciones",
+    "plano": 3,
+    "corte": true,
+    "antes": 10,
+    "cuadros": 22
+   },
+   {
+    "id": "zambullida",
+    "nombre": "Zambullida",
+    "hace": "La cámara entra de golpe en la toma",
+    "edl": "examples/hipercorte_tecnicas/edl_transiciones",
+    "plano": 4,
+    "corte": true,
+    "antes": 16,
+    "cuadros": 34
+   },
+   {
+    "id": "rafaga",
+    "nombre": "Ráfaga",
+    "hace": "Una toma por cuadro",
+    "edl": "examples/hipercorte_tecnicas/edl_transiciones",
+    "plano": 6,
+    "corte": true,
+    "antes": 8,
+    "cuadros": 28
+   },
+   {
+    "id": "tinta",
+    "nombre": "Tinta a negro",
+    "hace": "La toma se hunde en negro y regresa",
+    "edl": "examples/hipercorte_tecnicas/edl_transiciones",
+    "plano": 9,
+    "corte": true,
+    "antes": 18,
+    "cuadros": 34
+   },
+   {
+    "id": "pixel",
+    "nombre": "Pixelado y barrido",
+    "hace": "Se rompe en cuadros grandes",
+    "edl": "examples/hipercorte_tecnicas/edl_transiciones",
+    "plano": 11,
+    "corte": true,
+    "antes": 16,
+    "cuadros": 34
+   }
+  ]
+ },
+ {
+  "skill": "recetas-de-ritmo-por-edl",
+  "titulo": "Recetas que cambian el ritmo",
+  "piezas": [
+   {
+    "id": "rafaga",
+    "nombre": "Ráfaga",
+    "hace": "Seis detalles cortos y luego quietud",
+    "edl": "examples/ritmo_recetas/edl",
+    "plano": [
+     7,
+     13
+    ]
+   },
+   {
+    "id": "contraplano",
+    "nombre": "Contraplano relámpago",
+    "hace": "Tres cuadros de otra cosa en medio",
+    "edl": "examples/ritmo_recetas/edl",
+    "plano": [
+     14,
+     16
+    ]
+   },
+   {
+    "id": "parpadeo",
+    "nombre": "Parpadeo",
+    "hace": "Dos planos que se pelean hasta que uno gana",
+    "edl": "examples/ritmo_recetas/edl",
+    "plano": [
+     18,
+     27
+    ]
+   },
+   {
+    "id": "eco",
+    "nombre": "Eco",
+    "hace": "El momento vuelve ladeado y en negativo",
+    "edl": "examples/ritmo_recetas/edl",
+    "plano": [
+     29,
+     31
+    ]
+   },
+   {
+    "id": "cierre",
+    "nombre": "Cierre en eco",
+    "hace": "Regresan los golpes del inicio",
+    "edl": "examples/ritmo_recetas/edl",
+    "plano": [
+     32,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "skill": "texto-y-escena",
+  "titulo": "Texto metido en la toma",
+  "piezas": [
+   {
+    "id": "hueca",
+    "nombre": "Hueca y llena",
+    "hace": "Llena en el fondo, contorno sobre la persona",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 0
+   },
+   {
+    "id": "detras",
+    "nombre": "Detrás de la persona",
+    "hace": "La figura tapa parte de la palabra",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 1
+   },
+   {
+    "id": "horizonte",
+    "nombre": "Detrás del horizonte",
+    "hace": "La palabra se asoma en el cielo",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 2
+   },
+   {
+    "id": "orbita",
+    "nombre": "En órbita",
+    "hace": "La frase gira alrededor de alguien",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 3
+   },
+   {
+    "id": "lava",
+    "nombre": "Color en las letras",
+    "hace": "Un degradado vivo dentro de la palabra",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 4
+   },
+   {
+    "id": "video",
+    "nombre": "Video en las letras",
+    "hace": "La toma corre dentro de la palabra",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 5
+   },
+   {
+    "id": "cruza",
+    "nombre": "Cruza la pantalla",
+    "hace": "Una frase que avanza palabra por palabra",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 6
+   },
+   {
+    "id": "escalera",
+    "nombre": "Escalera",
+    "hace": "Tres tamaños que suben a la palabra clave",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 7
+   },
+   {
+    "id": "lista",
+    "nombre": "Lista",
+    "hace": "Renglones que llegan uno por uno",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 8
+   },
+   {
+    "id": "enumera",
+    "nombre": "Un nombre por corte",
+    "hace": "Cada lugar cambia con su toma",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": "tachado",
+    "nombre": "Tachado",
+    "hace": "La frase se propone y se tacha",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 13
+   },
+   {
+    "id": "descifra",
+    "nombre": "Se descifra",
+    "hace": "Las letras giran hasta resolverse",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 14
+   },
+   {
+    "id": "recortes",
+    "nombre": "Letras recortadas",
+    "hace": "Como nota hecha con revistas",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 15
+   },
+   {
+    "id": "fichas",
+    "nombre": "Fichas con íconos",
+    "hace": "Palabra, íconos y una línea de apoyo",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 16
+   },
+   {
+    "id": "cielo",
+    "nombre": "Escrito en el cielo",
+    "hace": "El fondo se vuelve lienzo claro",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 17
+   },
+   {
+    "id": "barrido",
+    "nombre": "Texto y toma",
+    "hace": "La toma se encoge y deja lugar a la frase",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 18
+   },
+   {
+    "id": "remate",
+    "nombre": "Remate en cursiva",
+    "hace": "La última frase cambia de letra",
+    "edl": "examples/texto_escena/edl_muestrario",
+    "plano": 19
+   }
+  ]
+ },
+ {
+  "skill": "portadas-y-cierres",
+  "titulo": "Abrir, presentar y cerrar",
+  "piezas": [
+   {
+    "id": "trama",
+    "nombre": "Trama de imprenta",
+    "hace": "La toma nace de puntos",
+    "edl": "examples/portadas_cierres/edl",
+    "plano": 0
+   },
+   {
+    "id": "titulo",
+    "nombre": "Título que se corta",
+    "hace": "Un filo parte el nombre",
+    "edl": "examples/portadas_cierres/edl",
+    "plano": 7
+   },
+   {
+    "id": "muro",
+    "nombre": "Muro de pantallas",
+    "hace": "Sesenta tomas y una frase",
+    "edl": "examples/portadas_cierres/edl",
+    "plano": 8
+   },
+   {
+    "id": "triptico",
+    "nombre": "Tríptico",
+    "hace": "La toma era una de tres",
+    "edl": "examples/portadas_cierres/edl",
+    "plano": 9
+   },
+   {
+    "id": "matchcut",
+    "nombre": "Mismo lugar, otra persona",
+    "hace": "El cambio cae en el mismo sitio",
+    "edl": "examples/portadas_cierres/edl",
+    "plano": 10
+   },
+   {
+    "id": "diario",
+    "nombre": "Página de periódico",
+    "hace": "La foto está viva",
+    "edl": "examples/portadas_cierres/edl",
+    "plano": 11
+   },
+   {
+    "id": "cartel",
+    "nombre": "Cartel en tiras",
+    "hace": "Seis tiras caen y lo arman",
+    "edl": "examples/portadas_cierres/edl",
+    "plano": 12
+   },
+   {
+    "id": "cierre",
+    "nombre": "Cierre con marca",
+    "hace": "Una línea, la marca y silencio",
+    "edl": "examples/portadas_cierres/edl",
+    "plano": 13
+   },
+   {
+    "id": "objeto",
+    "nombre": "Objeto en 3D",
+    "hace": "Gira junto al título",
+    "edl": "examples/portadas_cierres/edl_catalogo",
+    "plano": 1
+   },
+   {
+    "id": "revelado",
+    "nombre": "Producto revelado",
+    "hace": "Sale de lo negro con luz",
+    "edl": "examples/portadas_cierres/edl_catalogo",
+    "plano": 2
+   },
+   {
+    "id": "diagonal",
+    "nombre": "Diagonal",
+    "hace": "Un panel inclinado con variantes",
+    "edl": "examples/portadas_cierres/edl_catalogo",
+    "plano": 4
+   },
+   {
+    "id": "tarjeta",
+    "nombre": "Tarjeta",
+    "hace": "Presentación limpia de una toma",
+    "edl": "examples/portadas_cierres/edl_catalogo",
+    "plano": 5
+   },
+   {
+    "id": "zigzag",
+    "nombre": "Zigzag",
+    "hace": "La lámina se dobla y cambia",
+    "edl": "examples/portadas_cierres/edl_catalogo",
+    "plano": 6
+   },
+   {
+    "id": "partida",
+    "nombre": "Pantalla partida",
+    "hace": "Dos mitades que se comparan",
+    "edl": "examples/portadas_cierres/edl_catalogo",
+    "plano": 7
+   },
+   {
+    "id": "emblemas",
+    "nombre": "Emblemas de luz",
+    "hace": "Dibujos que se encienden",
+    "edl": "examples/portadas_cierres/edl_catalogo",
+    "plano": 8
+   }
+  ]
+ },
+ {
+  "skill": "insertos-generados",
+  "titulo": "Lo que no se puede filmar",
+  "piezas": [
+   {
+    "id": "humo",
+    "nombre": "Humo",
+    "hace": "Sube de la mecha que se apagó",
+    "edl": "examples/insertos_generados/edl",
+    "plano": 1
+   },
+   {
+    "id": "dibujo",
+    "nombre": "Dibujo de crayón",
+    "hace": "Primero la línea y luego el color",
+    "edl": "examples/insertos_generados/edl",
+    "plano": 3
+   },
+   {
+    "id": "pelicula",
+    "nombre": "Película de casa",
+    "hace": "Rayas, empalmes y luz de proyector",
+    "edl": "examples/insertos_generados/edl",
+    "plano": 4
+   },
+   {
+    "id": "red",
+    "nombre": "Red de nervios",
+    "hace": "Una señal enciende todo",
+    "edl": "examples/insertos_generados/edl",
+    "plano": 5
+   },
+   {
+    "id": "aro",
+    "nombre": "Aro de luz",
+    "hace": "El aro queda fijo y cambian las tomas",
+    "edl": "examples/insertos_generados/edl",
+    "plano": 6
+   },
+   {
+    "id": "doble",
+    "nombre": "Doble exposición",
+    "hace": "Un recuerdo aparece dentro de alguien",
+    "edl": "examples/insertos_generados/edl",
+    "plano": 7
+   },
+   {
+    "id": "lapiz",
+    "nombre": "Lápiz que subraya",
+    "hace": "Marca una palabra en la página",
+    "edl": "examples/insertos_generados/edl",
+    "plano": 8
+   },
+   {
+    "id": "quema",
+    "nombre": "Papel que se quema",
+    "hace": "Pasa a la toma siguiente",
+    "edl": "examples/insertos_generados/edl",
+    "plano": 9,
+    "corte": true,
+    "antes": 10,
+    "cuadros": 42
+   },
+   {
+    "id": "rostro",
+    "nombre": "Miradas",
+    "hace": "Franjas de ojos que se abren en lo negro",
+    "edl": "examples/insertos_generados/edl_catalogo",
+    "plano": 1
+   },
+   {
+    "id": "materia",
+    "nombre": "Tinta",
+    "hace": "Gotas y escurridos sobre papel",
+    "edl": "examples/insertos_generados/edl_catalogo",
+    "plano": 4
+   },
+   {
+    "id": "miradas",
+    "nombre": "Idea",
+    "hace": "Un foco dibujado que se enciende",
+    "edl": "examples/insertos_generados/edl_catalogo",
+    "plano": 6
+   },
+   {
+    "id": "grano",
+    "nombre": "Campo de trazos",
+    "hace": "Rayitas que se mueven alrededor de la frase",
+    "edl": "examples/insertos_generados/edl_catalogo",
+    "plano": 7
+   },
+   {
+    "id": "metamorfosis",
+    "nombre": "Llama viva",
+    "hace": "Un contorno de luz que cambia de forma",
+    "edl": "examples/insertos_generados/edl_catalogo",
+    "plano": 9
+   },
+   {
+    "id": "pintura",
+    "nombre": "Fuego abstracto",
+    "hace": "Color líquido que llena el cuadro",
+    "edl": "examples/insertos_generados/edl_catalogo",
+    "plano": 10
+   },
+   {
+    "id": "fichas",
+    "nombre": "Un dibujo por palabra",
+    "hace": "Íconos a mano que acompañan la frase",
+    "edl": "examples/insertos_generados/edl_catalogo",
+    "plano": 11
+   },
+   {
+    "id": "motas",
+    "nombre": "Transición de motas",
+    "hace": "Puntos que cambian la toma",
+    "edl": "examples/insertos_generados/edl_catalogo",
+    "plano": 3,
+    "corte": true,
+    "antes": 8,
+    "cuadros": 30
+   },
+   {
+    "id": "astillas",
+    "nombre": "Transición en tiras",
+    "hace": "El cuadro se rompe en franjas",
+    "edl": "examples/insertos_generados/edl_catalogo",
+    "plano": 5,
+    "corte": true,
+    "antes": 8,
+    "cuadros": 30
+   },
+   {
+    "id": "remolino",
+    "nombre": "Transición de remolino",
+    "hace": "La imagen gira hacia la otra",
+    "edl": "examples/insertos_generados/edl_catalogo",
+    "plano": 8,
+    "corte": true,
+    "antes": 8,
+    "cuadros": 30
+   },
+   {
+    "id": "adelantado",
+    "nombre": "Transición con recorte",
+    "hace": "El sujeto llega antes que su toma",
+    "edl": "examples/insertos_generados/edl_catalogo",
+    "plano": 12,
+    "corte": true,
+    "antes": 8,
+    "cuadros": 32
+   }
+  ]
+ },
+ {
+  "skill": "hud-y-diagramas-sobre-la-toma",
+  "titulo": "Datos pegados a lo que se mueve",
+  "piezas": [
+   {
+    "id": "caja",
+    "nombre": "Caja que sigue",
+    "hace": "Marca el balón y lo acompaña",
+    "edl": "examples/hud_diagramas/edl",
+    "plano": 0,
+    "plano_v": 0
+   },
+   {
+    "id": "puntos",
+    "nombre": "Puntos rastreados",
+    "hace": "Líneas entre partes del cuerpo",
+    "edl": "examples/hud_diagramas/edl",
+    "plano": 1,
+    "plano_v": 1
+   },
+   {
+    "id": "estela",
+    "nombre": "Estela",
+    "hace": "El camino que dejó el balón",
+    "edl": "examples/hud_diagramas/edl",
+    "plano": 2,
+    "plano_v": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "neon",
+    "nombre": "Círculo a mano",
+    "hace": "Trazo de luz sobre alto contraste",
+    "edl": "examples/hud_diagramas/edl",
+    "plano": 3,
+    "plano_v": 4
+   },
+   {
+    "id": "titulares",
+    "nombre": "Titulares",
+    "hace": "Una nota cada tres cuadros",
+    "edl": "examples/hud_diagramas/edl",
+    "plano": 4,
+    "plano_v": 5
+   },
+   {
+    "id": "cifra",
+    "nombre": "Cifra con fuente",
+    "hace": "Cuenta hasta el dato y dice de dónde sale",
+    "edl": "examples/hud_diagramas/edl",
+    "plano": 5,
+    "plano_v": 6
+   },
+   {
+    "id": "angulo",
+    "nombre": "Ángulo a escala",
+    "hace": "El dibujo nace del balón",
+    "edl": "examples/hud_diagramas/edl",
+    "plano": 6,
+    "plano_v": 7
+   },
+   {
+    "id": "zonas",
+    "nombre": "Zonas",
+    "hace": "Divide la portería y compara",
+    "edl": "examples/hud_diagramas/edl",
+    "plano": 7,
+    "plano_v": 8
+   },
+   {
+    "id": "testigo",
+    "nombre": "Recuadro",
+    "hace": "El mismo momento desde otro ángulo",
+    "edl": "examples/hud_diagramas/edl",
+    "plano": 8,
+    "plano_v": 9
+   },
+   {
+    "id": "cotas",
+    "nombre": "Medidas",
+    "hace": "Líneas y números sobre la imagen",
+    "edl": "examples/hud_diagramas/edl_catalogo",
+    "plano": 0
+   },
+   {
+    "id": "formas",
+    "nombre": "Formas de luz",
+    "hace": "Flechas, coronas y tachones a mano",
+    "edl": "examples/hud_diagramas/edl_catalogo",
+    "plano": 2
+   }
+  ]
+ },
+ {
+  "skill": "interfaz-simulada-recorrido",
+  "titulo": "Pantallas dibujadas por código",
+  "piezas": [
+   {
+    "id": "recorrido",
+    "nombre": "Recorrido",
+    "hace": "La cámara sigue lo que se escribe",
+    "edl": "examples/interfaz_simulada/edl_catalogo",
+    "plano": 0
+   },
+   {
+    "id": "control",
+    "nombre": "Deslizadores",
+    "hace": "Mueves un control y cambia la foto",
+    "edl": "examples/interfaz_simulada/edl_catalogo",
+    "plano": 1
+   },
+   {
+    "id": "editor",
+    "nombre": "Editor de video",
+    "hace": "Pistas, cortes y reproducción",
+    "edl": "examples/interfaz_simulada/edl_catalogo",
+    "plano": 2
+   },
+   {
+    "id": "curva",
+    "nombre": "Curva de ajuste",
+    "hace": "Mueves un punto y cambia el tono",
+    "edl": "examples/interfaz_simulada/edl_catalogo",
+    "plano": 3
+   },
+   {
+    "id": "mascara",
+    "nombre": "Ventana con tiradores",
+    "hace": "Recorta y ajusta la imagen",
+    "edl": "examples/interfaz_simulada/edl_catalogo",
+    "plano": 4
+   },
+   {
+    "id": "ventanas",
+    "nombre": "Enjambre de ventanas",
+    "hace": "Se abren hasta llenar la pantalla",
+    "edl": "examples/interfaz_simulada/edl_catalogo",
+    "plano": 5
+   },
+   {
+    "id": "diagrama",
+    "nombre": "Diagrama",
+    "hace": "Cajas y flechas que se conectan",
+    "edl": "examples/interfaz_simulada/edl_catalogo",
+    "plano": 6
+   },
+   {
+    "id": "trama",
+    "nombre": "Captura con trama",
+    "hace": "La pantalla hecha de puntos",
+    "edl": "examples/interfaz_simulada/edl_catalogo",
+    "plano": 7
+   },
+   {
+    "id": "entrar",
+    "nombre": "Entrar en la pantalla",
+    "hace": "La cámara cruza el monitor",
+    "edl": "examples/interfaz_simulada/edl_catalogo",
+    "plano": 8
+   },
+   {
+    "id": "tutorial",
+    "nombre": "Tutorial a dos paneles",
+    "hace": "El paso y su resultado",
+    "edl": "examples/interfaz_simulada/edl_catalogo",
+    "plano": 9
+   },
+   {
+    "id": "led",
+    "nombre": "Pantalla LED",
+    "hace": "Texto hecho de focos",
+    "edl": "examples/interfaz_simulada/edl_catalogo",
+    "plano": 10
+   }
+  ]
+ },
+ {
+  "skill": "graficos-contador-marca-datos",
+  "titulo": "Números y marcas",
+  "piezas": [
+   {
+    "id": "contador",
+    "nombre": "Contador",
+    "hace": "Corre sobre el corte y frena en seco",
+    "edl": "examples/hipercorte_tecnicas/edl_contador",
+    "plano": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "tablero",
+    "nombre": "Tablero de fechas",
+    "hace": "Las hojas giran hasta la fecha",
+    "edl": "examples/hipercorte_tecnicas/edl_contador",
+    "plano": 2
+   },
+   {
+    "id": "rastreo",
+    "nombre": "Marcado",
+    "hace": "Cajas que señalan a cada persona",
+    "edl": "examples/hipercorte_tecnicas/edl_contador",
+    "plano": 3
+   },
+   {
+    "id": "horizonte",
+    "nombre": "Gráfica sobre el agua",
+    "hace": "Las barras se reflejan en la toma",
+    "edl": "examples/hipercorte_tecnicas/edl_contador",
+    "plano": 4
+   },
+   {
+    "id": "palabra",
+    "nombre": "Palabra con banda",
+    "hace": "Un título que cruza el corte",
+    "edl": "examples/hipercorte_tecnicas/edl_contador",
+    "plano": [
+     5,
+     6
+    ]
+   },
+   {
+    "id": "marca",
+    "nombre": "Marca con puntos",
+    "hace": "El nombre se arma punto por punto",
+    "edl": "examples/hipercorte_tecnicas/edl_contador",
+    "plano": 7
+   }
+  ]
+ },
+ {
+  "skill": "escenas-hipercorte-catalogo",
+  "titulo": "Escenas de documental rápido",
+  "piezas": [
+   {
+    "id": "tarjeta",
+    "nombre": "Tarjeta entre fórmulas",
+    "hace": "Números en 3D alrededor de la toma",
+    "edl": "examples/hipercorte_tecnicas/edl_catalogo",
+    "plano": 0
+   },
+   {
+    "id": "zambullida",
+    "nombre": "Zambullida",
+    "hace": "La cámara cae al detalle con un contador",
+    "edl": "examples/hipercorte_tecnicas/edl_catalogo",
+    "plano": 1
+   },
+   {
+    "id": "panal",
+    "nombre": "Panal",
+    "hace": "Una imagen por celda",
+    "edl": "examples/hipercorte_tecnicas/edl_catalogo",
+    "plano": 2
+   },
+   {
+    "id": "muro",
+    "nombre": "Muro de tarjetas",
+    "hace": "Se aleja y aparecen muchas",
+    "edl": "examples/hipercorte_tecnicas/edl_catalogo",
+    "plano": 3
+   },
+   {
+    "id": "ocular",
+    "nombre": "Círculos que empatan",
+    "hace": "Lo redondo une dos tomas",
+    "edl": "examples/hipercorte_tecnicas/edl_catalogo",
+    "plano": 5
+   },
+   {
+    "id": "encoge",
+    "nombre": "Tarjeta que se encoge",
+    "hace": "Cambia de toma por dentro",
+    "edl": "examples/hipercorte_tecnicas/edl_catalogo",
+    "plano": 6
+   },
+   {
+    "id": "marca",
+    "nombre": "Marca",
+    "hace": "El nombre se construye al final",
+    "edl": "examples/hipercorte_tecnicas/edl_catalogo",
+    "plano": 8
+   }
+  ]
+ },
+ {
+  "skill": "look-duotono-por-plano",
+  "titulo": "Un color por plano",
+  "piezas": [
+   {
+    "id": "franjas",
+    "nombre": "Cinco tintas",
+    "hace": "La misma ola en cinco colores",
+    "edl": "examples/hipercorte_tecnicas/edl_duotono",
+    "plano": 0
+   },
+   {
+    "id": "tinta",
+    "nombre": "Tinta",
+    "hace": "Azul casi negro",
+    "edl": "examples/hipercorte_tecnicas/edl_duotono",
+    "plano": 1
+   },
+   {
+    "id": "cobre",
+    "nombre": "Cobre",
+    "hace": "Naranja quemado",
+    "edl": "examples/hipercorte_tecnicas/edl_duotono",
+    "plano": 3
+   },
+   {
+    "id": "petroleo",
+    "nombre": "Petróleo",
+    "hace": "Verde azulado frío",
+    "edl": "examples/hipercorte_tecnicas/edl_duotono",
+    "plano": 5
+   },
+   {
+    "id": "hueso",
+    "nombre": "Hueso",
+    "hace": "Claro, casi papel",
+    "edl": "examples/hipercorte_tecnicas/edl_duotono",
+    "plano": 7
+   },
+   {
+    "id": "fosforo",
+    "nombre": "Fósforo",
+    "hace": "Verde de pantalla",
+    "edl": "examples/hipercorte_tecnicas/edl_duotono",
+    "plano": 9
+   },
+   {
+    "id": "piel",
+    "nombre": "Piel",
+    "hace": "El color se guarda para la cara",
+    "edl": "examples/hipercorte_tecnicas/edl_duotono",
+    "plano": 12
+   },
+   {
+    "id": "granate",
+    "nombre": "Granate",
+    "hace": "Silueta en rojo oscuro",
+    "edl": "examples/hipercorte_tecnicas/edl_duotono",
+    "plano": 13
+   }
+  ]
+ },
+ {
+  "skill": "camara-virtual-y-tarjetas",
+  "titulo": "Movimiento para imágenes fijas",
+  "piezas": [
+   {
+    "id": "documento",
+    "nombre": "Documento",
+    "hace": "La cámara vuela a ras del papel",
+    "edl": "examples/hipercorte_tecnicas/edl_camara",
+    "plano": 0
+   },
+   {
+    "id": "resalta",
+    "nombre": "Renglón iluminado",
+    "hace": "Salta a la línea que importa",
+    "edl": "examples/hipercorte_tecnicas/edl_camara",
+    "plano": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "tarjetas",
+    "nombre": "Tarjetas a distinta distancia",
+    "hace": "El foco pasa de una a otra",
+    "edl": "examples/hipercorte_tecnicas/edl_camara",
+    "plano": 4
+   },
+   {
+    "id": "ruta",
+    "nombre": "Ruta",
+    "hace": "Sigue una luz por el mapa",
+    "edl": "examples/hipercorte_tecnicas/edl_camara",
+    "plano": 6
+   },
+   {
+    "id": "losetas",
+    "nombre": "Ventana por losetas",
+    "hace": "La toma aparece por cuadros",
+    "edl": "examples/hipercorte_tecnicas/edl_camara",
+    "plano": 8
+   },
+   {
+    "id": "partida",
+    "nombre": "Pantalla partida",
+    "hace": "Dos tomas a la vez",
+    "edl": "examples/hipercorte_tecnicas/edl_camara",
+    "plano": 9
+   },
+   {
+    "id": "esquinas",
+    "nombre": "Tarjeta con esquinas",
+    "hace": "La toma se vuelve objeto",
+    "edl": "examples/hipercorte_tecnicas/edl_camara",
+    "plano": 10
+   }
+  ]
+ },
+ {
+  "skill": "piezas-de-datos",
+  "titulo": "Meter un dato",
+  "piezas": [
+   {
+    "id": "cifra",
+    "nombre": "Cifra",
+    "hace": "Cuenta hasta su valor sobre la toma",
+    "edl": "examples/piezas_datos/edl",
+    "plano": 4
+   },
+   {
+    "id": "comparacion",
+    "nombre": "Comparación",
+    "hace": "Dos tomas, cada una con su número",
+    "edl": "examples/piezas_datos/edl",
+    "plano": 8
+   },
+   {
+    "id": "barras",
+    "nombre": "Barras",
+    "hace": "Un renglón por ingrediente",
+    "edl": "examples/piezas_datos/edl",
+    "plano": 9
+   },
+   {
+    "id": "linea",
+    "nombre": "Línea de tiempo",
+    "hace": "La cámara va de fecha en fecha",
+    "edl": "examples/piezas_datos/edl",
+    "plano": 10
+   }
+  ]
+ },
+ {
+  "skill": "piezas-de-voz",
+  "titulo": "Cuando manda la frase",
+  "piezas": [
+   {
+    "id": "pregunta",
+    "nombre": "Pregunta",
+    "hace": "Queda abierta sobre la toma",
+    "edl": "examples/piezas_voz/edl",
+    "plano": 3
+   },
+   {
+    "id": "capitulo",
+    "nombre": "Capítulo",
+    "hace": "Separa las partes del video",
+    "edl": "examples/piezas_voz/edl",
+    "plano": 4
+   },
+   {
+    "id": "definicion",
+    "nombre": "Definición",
+    "hace": "Como página de diccionario",
+    "edl": "examples/piezas_voz/edl",
+    "plano": 5
+   },
+   {
+    "id": "cita",
+    "nombre": "Cita",
+    "hace": "La frase y quién la dijo",
+    "edl": "examples/piezas_voz/edl",
+    "plano": 9
+   },
+   {
+    "id": "lista",
+    "nombre": "Lista",
+    "hace": "Un corte por cada punto",
+    "edl": "examples/piezas_voz/edl",
+    "plano": 10
+   },
+   {
+    "id": "respuesta",
+    "nombre": "Respuesta",
+    "hace": "Contesta la pregunta del inicio",
+    "edl": "examples/piezas_voz/edl",
+    "plano": 11
+   }
+  ]
+ },
+ {
+  "skill": "piezas-de-union",
+  "titulo": "Unir y cerrar",
+  "piezas": [
+   {
+    "id": "rotulo",
+    "nombre": "Rótulo",
+    "hace": "Lugar o nombre, sin caja",
+    "edl": "examples/piezas_union/edl",
+    "plano": 3
+   },
+   {
+    "id": "puente",
+    "nombre": "Puente",
+    "hace": "Una palabra lleva de un plano a otro",
+    "edl": "examples/piezas_union/edl",
+    "plano": 4,
+    "corte": true,
+    "antes": 14,
+    "cuadros": 48
+   },
+   {
+    "id": "ficha",
+    "nombre": "Dato en la esquina",
+    "hace": "La toma sigue corriendo",
+    "edl": "examples/piezas_union/edl",
+    "plano": 5
+   },
+   {
+    "id": "tarjeta",
+    "nombre": "Tarjeta con foto",
+    "hace": "Tu imagen como objeto",
+    "edl": "examples/piezas_union/edl",
+    "plano": 9
+   },
+   {
+    "id": "luz",
+    "nombre": "Puente de luz",
+    "hace": "Cambia la toma con un resplandor",
+    "edl": "examples/piezas_union/edl",
+    "plano": 10,
+    "corte": true,
+    "antes": 14,
+    "cuadros": 48
+   },
+   {
+    "id": "cierre",
+    "nombre": "Cierre",
+    "hace": "La última frase sobre la última toma",
+    "edl": "examples/piezas_union/edl",
+    "plano": 14
+   }
+  ]
+ },
+ {
+  "skill": "pantalla-analogica-tubo-vhs-codigo",
+  "titulo": "Pantalla de tubo, cinta VHS y código",
+  "piezas": [
+   {
+    "id": "vhs",
+    "nombre": "Cinta VHS",
+    "hace": "Color corrido, renglones que tiemblan y contador",
+    "edl": "examples/pantalla_analogica/edl",
+    "plano": 0
+   },
+   {
+    "id": "tubo",
+    "nombre": "Monitor de tubo",
+    "hace": "Vidrio curvo y líneas de barrido",
+    "edl": "examples/pantalla_analogica/edl",
+    "plano": 1
+   },
+   {
+    "id": "codigo",
+    "nombre": "Hecho de código",
+    "hace": "Los símbolos llueven y se vuelven la toma",
+    "edl": "examples/pantalla_analogica/edl",
+    "plano": 2
+   },
+   {
+    "id": "juntas",
+    "nombre": "Cinta dentro del tubo",
+    "hace": "Las dos capas juntas, con REC y fecha",
+    "edl": "examples/pantalla_analogica/edl",
+    "plano": 4
+   },
+   {
+    "id": "cinta",
+    "nombre": "Transición: cinta rota",
+    "hace": "La cinta se desgarra por renglones",
+    "edl": "examples/pantalla_analogica/edl",
+    "plano": 1,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   },
+   {
+    "id": "canal",
+    "nombre": "Transición: cambio de canal",
+    "hace": "Estática y salto vertical",
+    "edl": "examples/pantalla_analogica/edl",
+    "plano": 2,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   },
+   {
+    "id": "matriz",
+    "nombre": "Transición: matriz",
+    "hace": "El plano se vuelve código y luego otro plano",
+    "edl": "examples/pantalla_analogica/edl",
+    "plano": 3,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   },
+   {
+    "id": "apaga",
+    "nombre": "Transición: tubo que se apaga",
+    "hace": "Se aplasta a una línea y enciende el siguiente",
+    "edl": "examples/pantalla_analogica/edl",
+    "plano": 4,
+    "corte": true,
+    "antes": 12,
+    "cuadros": 36
+   }
+  ]
+ },
+ {
+  "skill": "modo-terminal-y-monitores",
+  "titulo": "Modo terminal y monitores",
+  "hoja": "examples/modo_terminal/muestrario.py",
+  "video": "muestrario_terminal/muestrario_terminal.mp4",
+  "piezas": [
+   {
+    "id": "consola",
+    "nombre": "Consola",
+    "hace": "Se teclea una orden y responde",
+    "seg": [
+     0.0,
+     2.6
+    ]
+   },
+   {
+    "id": "dialogo",
+    "nombre": "Diálogo",
+    "hace": "Chat entre una persona y un agente",
+    "seg": [
+     2.6,
+     5.2
+    ]
+   },
+   {
+    "id": "codigo",
+    "nombre": "Código que forma una palabra",
+    "hace": "La lluvia llena la palabra del video",
+    "seg": [
+     5.2,
+     7.8
+    ]
+   },
+   {
+    "id": "tele",
+    "nombre": "Tele con videocasetera",
+    "hace": "Se prende, muestra algo y se apaga",
+    "seg": [
+     7.8,
+     10.4
+    ]
+   },
+   {
+    "id": "muro",
+    "nombre": "Muro de monitores",
+    "hace": "La cámara se aleja y salen doce",
+    "seg": [
+     10.4,
+     13.0
+    ]
+   },
+   {
+    "id": "alertas",
+    "nombre": "Alertas",
+    "hace": "Ventanas de permiso que se apilan",
+    "seg": [
+     13.0,
+     15.6
+    ]
+   },
+   {
+    "id": "podio",
+    "nombre": "Tabla de posiciones",
+    "hace": "Las cifras suben con su barra",
+    "seg": [
+     15.6,
+     18.2
+    ]
+   },
+   {
+    "id": "borrado",
+    "nombre": "Base que se borra",
+    "hace": "Los renglones caen contra reloj",
+    "seg": [
+     18.2,
+     20.8
+    ]
+   },
+   {
+    "id": "expediente",
+    "nombre": "Expediente tachado",
+    "hace": "El texto se tapa renglón por renglón",
+    "seg": [
+     20.8,
+     23.4
+    ]
+   },
+   {
+    "id": "casete",
+    "nombre": "Casete",
+    "hace": "Entra a la videocasetera con su etiqueta",
+    "seg": [
+     23.4,
+     26.0
+    ]
+   }
+  ]
+ },
+ {
+  "skill": "laminas-tecnicas-y-planos-propios",
+  "titulo": "Láminas técnicas y planos propios",
+  "hoja": "examples/laminas_y_planos/muestrario.py",
+  "video": "muestrario_laminas/muestrario_laminas.mp4",
+  "piezas": [
+   {
+    "id": "rayos",
+    "nombre": "Lámina: luz que se dobla",
+    "hace": "Trayectorias junto a un agujero negro",
+    "seg": [
+     0.0,
+     2.6
+    ]
+   },
+   {
+    "id": "elo",
+    "nombre": "Lámina: sistema Elo",
+    "hace": "Por qué ganarle al fuerte vale más",
+    "seg": [
+     2.6,
+     5.2
+    ]
+   },
+   {
+    "id": "pista",
+    "nombre": "Lámina: misma pista",
+    "hace": "Comparar en igualdad de condiciones",
+    "seg": [
+     5.2,
+     7.8
+    ]
+   },
+   {
+    "id": "margen",
+    "nombre": "Lámina: margen",
+    "hace": "Al precio se le caen rebanadas",
+    "seg": [
+     7.8,
+     10.4
+    ]
+   },
+   {
+    "id": "candados",
+    "nombre": "Lámina: tres candados",
+    "hace": "Reglas que se cierran una por una",
+    "seg": [
+     10.4,
+     13.0
+    ]
+   },
+   {
+    "id": "medida",
+    "nombre": "Lámina: ley de Goodhart",
+    "hace": "La medida sube y lo que querías cae",
+    "seg": [
+     13.0,
+     15.6
+    ]
+   },
+   {
+    "id": "llavero",
+    "nombre": "Lámina: mínimo privilegio",
+    "hace": "Se caen todas las llaves menos una",
+    "seg": [
+     15.6,
+     18.2
+    ]
+   },
+   {
+    "id": "caminos",
+    "nombre": "Lámina: dos caminos",
+    "hace": "Dos rutas a la misma meta",
+    "seg": [
+     18.2,
+     20.8
+    ]
+   },
+   {
+    "id": "expendedora",
+    "nombre": "Lámina: expendedora",
+    "hace": "Suelta productos y cuenta",
+    "seg": [
+     20.8,
+     23.4
+    ]
+   },
+   {
+    "id": "hoyo",
+    "nombre": "Toma: agujero negro",
+    "hace": "Calculado rayo por rayo",
+    "seg": [
+     23.4,
+     26.0
+    ]
+   },
+   {
+    "id": "servidores",
+    "nombre": "Toma: pasillo de servidores",
+    "hace": "Avanza entre racks encendidos",
+    "seg": [
+     26.0,
+     28.6
+    ]
+   },
+   {
+    "id": "tunel",
+    "nombre": "Toma: túnel de código",
+    "hace": "La cámara vuela entre símbolos",
+    "seg": [
+     28.6,
+     31.2
+    ]
+   },
+   {
+    "id": "corre",
+    "nombre": "Toma: código que corre",
+    "hace": "Renglones que suben por la pantalla",
+    "seg": [
+     31.2,
+     33.8
+    ]
+   },
+   {
+    "id": "tableros",
+    "nombre": "Toma: tableros de datos",
+    "hace": "Gráficas inventadas que se mueven",
+    "seg": [
+     33.8,
+     36.4
+    ]
+   },
+   {
+    "id": "circuitos",
+    "nombre": "Toma: placa de circuito",
+    "hace": "Pistas con pulsos de luz",
+    "seg": [
+     36.4,
+     39.0
+    ]
+   },
+   {
+    "id": "red",
+    "nombre": "Toma: red de nodos",
+    "hace": "Puntos unidos por líneas",
+    "seg": [
+     39.0,
+     41.6
+    ]
+   },
+   {
+    "id": "neon",
+    "nombre": "Toma: túnel de neón",
+    "hace": "Marcos de luz que pasan",
+    "seg": [
+     41.6,
+     44.2
+    ]
+   },
+   {
+    "id": "planeta",
+    "nombre": "Toma: vuelo sobre un planeta",
+    "hace": "Relieve rojo visto desde arriba",
+    "seg": [
+     44.2,
+     46.8
+    ]
+   },
+   {
+    "id": "nebulosa",
+    "nombre": "Toma: nebulosa",
+    "hace": "Nubes de color entre estrellas",
+    "seg": [
+     46.8,
+     49.4
+    ]
+   },
+   {
+    "id": "oceanos",
+    "nombre": "Toma: planeta que gira",
+    "hace": "Océanos y nubes sobre negro",
+    "seg": [
+     49.4,
+     52.0
+    ]
+   }
+  ]
+ },
+ {
+  "skill": "vhs-filtros-analogicos",
+  "titulo": "Diez looks analógicos sobre la misma toma",
+  "hoja": "skills/vhs-filtros-analogicos/scripts/looks.json",
+  "video": "vhs/169.mp4",
+  "video_v": "vhs/916.mp4",
+  "piezas": [
+   {
+    "id": "als-gancho",
+    "nombre": "Gancho",
+    "hace": "Tele a color fina, cinta ligera y fuga naranja",
+    "seg": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "als-cuerpo",
+    "nombre": "Cuerpo",
+    "hace": "Franjas finas y grano bajo, para subtítulos",
+    "seg": [
+     2,
+     4
+    ]
+   },
+   {
+    "id": "als-cine",
+    "nombre": "Cine",
+    "hace": "Solo grano, viñeta y luz: sin tele",
+    "seg": [
+     4,
+     6
+    ]
+   },
+   {
+    "id": "als-terminal",
+    "nombre": "Terminal",
+    "hace": "Monitor ámbar de computadora vieja",
+    "seg": [
+     6,
+     8
+    ]
+   },
+   {
+    "id": "als-trama",
+    "nombre": "Trama",
+    "hace": "Puntos naranja, para la cifra dura",
+    "seg": [
+     8,
+     10
+    ]
+   },
+   {
+    "id": "als-error",
+    "nombre": "Error",
+    "hace": "La señal se rompe en bloques",
+    "seg": [
+     10,
+     12
+    ]
+   },
+   {
+    "id": "als-pixel",
+    "nombre": "Píxel",
+    "hace": "Acercamiento a los puntos de la pantalla",
+    "seg": [
+     12,
+     14
+    ]
+   },
+   {
+    "id": "als-archivo",
+    "nombre": "Archivo",
+    "hace": "Sin color, con polvo y grano",
+    "seg": [
+     14,
+     16
+    ]
+   },
+   {
+    "id": "als-capitulo",
+    "nombre": "Capítulo",
+    "hace": "La pantalla se apaga y vuelve a encender",
+    "seg": [
+     16,
+     18
+    ]
+   },
+   {
+    "id": "als-movimiento",
+    "nombre": "Movimiento",
+    "hace": "Lo que se mueve sale naranja y azul",
+    "seg": [
+     18,
+     20
+    ]
+   }
+  ]
+ }
+]
