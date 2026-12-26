@@ -458,6 +458,22 @@ No tienen un «look» propio: preparan, ordenan, dan sonido o revisan. Esto es l
 
 ![vhs-filtros-analogicos: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/vhs-filtros-analogicos/looks.jpg)
 
+### [`pantalla-analogica-tubo-vhs-codigo`](../skills/pantalla-analogica-tubo-vhs-codigo)
+
+![pantalla-analogica-tubo-vhs-codigo: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/pantalla-analogica-tubo-vhs-codigo/formatos.jpg)
+
+### [`modo-terminal-y-monitores`](../skills/modo-terminal-y-monitores)
+
+![modo-terminal-y-monitores: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/modo-terminal-y-monitores/formatos.jpg)
+
+### [`laminas-tecnicas-y-planos-propios`](../skills/laminas-tecnicas-y-planos-propios)
+
+![laminas-tecnicas-y-planos-propios: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/laminas-tecnicas-y-planos-propios/formatos.jpg)
+
+### [`licencias-de-clips`](../skills/licencias-de-clips)
+
+![licencias-de-clips: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/licencias-de-clips/muestra.jpg)
+
 ### [`revision-y-exportacion-final`](../skills/revision-y-exportacion-final)
 
 ![revision-y-exportacion-final: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/revision-y-exportacion-final/ejemplo.jpg)

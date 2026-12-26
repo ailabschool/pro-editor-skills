@@ -64,6 +64,10 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | paisaje luminoso que se arma a corte seco con figura recortada, franjas y ventanas | `franjas-que-arman-la-toma` |
 | comercial deportivo gráfico en blanco y negro puros, con un solo objeto rojo que se enciende | `deporte-monocromo-un-acento` |
 | varias personas en mundos de un solo color, cruzadas por gesto y dirección, sin texto | `mundos-de-color` |
+| un plano (no el video entero) en monitor de tubo, cinta VHS con contador o hecho de código; transición de cambio de canal, tubo que se apaga, cinta que se desgarra | `pantalla-analogica-tubo-vhs-codigo` |
+| lo que pasa adentro de una computadora: consola, chat con un agente, muro de monitores, alertas, datos que se borran; o sonido real por escena (9:16) | `modo-terminal-y-monitores` |
+| explicar una idea con un dibujo técnico que se traza, o una toma de servidores, código, planetas o agujero negro sin depender de un banco (9:16) | `laminas-tecnicas-y-planos-propios` |
+| saber si los clips de Mixkit de un video permiten uso comercial, si se repiten o si hay uno que no conviene | `licencias-de-clips` |
 | editar un video completo con este montaje (todo en uno, instalable) | `montaje-documental-hipercorte` |
 | un ensayo documental de hipercorte **completo**, con la edición medida de un video entero (30 partituras: cortes, transiciones, color, sonido), con otro tema y en 16:9 o 9:16 | `hipercorte-editorial-partituras` |
 | una historia real de ciencia, tecnología o IA contada con documentos y archivo, estilo propio | `historia-con-evidencia` |

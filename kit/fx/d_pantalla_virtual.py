@@ -527,6 +527,7 @@ def shot_ventana_losetas(R, s, i, k):
         fr = fr[:, (fr.shape[1] - cw_) // 2:(fr.shape[1] - cw_) // 2 + cw_]
     fr = cv2.resize(fr, (ww, hh))
     fr = P.grade(fr, s.get("inner_look", "amber"))
+    if s.get("inner_gain", 1) != 1: fr = cv2.convertScaleAbs(fr, alpha=float(s["inner_gain"]))      # clip oscuro: súbele la luz
     cnt = TILES_AT[min(i, 10)]
     m = np.zeros((hh, ww), np.uint8)
     for t in range(cnt):

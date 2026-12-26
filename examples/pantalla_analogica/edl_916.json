@@ -1,0 +1,191 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "finish": {
+  "vignette": 0.15,
+  "grain": 0,
+  "bloom": 0,
+  "soft": 0,
+  "ca": 0,
+  "cap": 1.0
+ },
+ "shots": [
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 36,
+   "in": 0.3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "gfx": [
+    {
+     "type": "ea_osd",
+     "start": 0,
+     "dur": 36,
+     "modo": "PLAY",
+     "fecha": "01 ENE 2027",
+     "reloj": 417
+    }
+   ],
+   "post": [
+    {
+     "type": "ea_vhs",
+     "fuerza": 0.9
+    }
+   ]
+  },
+  {
+   "src": "src/rio_rapido_pinos.mp4",
+   "dur": 36,
+   "in": 1.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "ea_cinta",
+    "frames": 7
+   },
+   "post": [
+    {
+     "type": "ea_tubo",
+     "fuerza": 1.0,
+     "curva": 0.05
+    }
+   ]
+  },
+  {
+   "src": "src/joven.mp4",
+   "dur": 36,
+   "in": 1.0,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "ea_canal",
+    "frames": 7
+   },
+   "post": [
+    {
+     "type": "ea_codigo",
+     "color": "#40ff8c",
+     "celda": 16,
+     "resuelve": 20
+    }
+   ]
+  },
+  {
+   "src": "src/acantilado_excursionistas.mp4",
+   "dur": 36,
+   "in": 0.3,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "ea_matriz",
+    "frames": 11,
+    "color": "#ff7a1a"
+   }
+  },
+  {
+   "src": "src/canon_aereo_desert_view.mp4",
+   "dur": 36,
+   "in": 2.5,
+   "look": "none",
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "ease": "linear"
+   },
+   "tin": {
+    "type": "ea_apaga",
+    "frames": 9
+   },
+   "gfx": [
+    {
+     "type": "ea_osd",
+     "start": 0,
+     "dur": 36,
+     "modo": "REC",
+     "fecha": "01 ENE 2027",
+     "reloj": 0
+    }
+   ],
+   "post": [
+    {
+     "type": "ea_vhs",
+     "fuerza": 0.7
+    },
+    {
+     "type": "ea_tubo",
+     "fuerza": 0.8,
+     "curva": 0.04
+    }
+   ]
+  }
+ ],
+ "captions": [],
+ "gfx": []
+}

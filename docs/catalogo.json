@@ -433,6 +433,11 @@
     "skill": "insertos-generados",
     "hace": "Crea por código lo que no se puede filmar: un olor, un recuerdo, los nervios",
     "sirve": "ilustrar lo que dice la voz"
+   },
+   {
+    "skill": "pantalla-analogica-tubo-vhs-codigo",
+    "hace": "Pone un plano en un monitor de tubo, en cinta VHS o hecho de código, y suma 4 transiciones",
+    "sirve": "dar un golpe analógico en medio de un video"
    }
   ]
  },
@@ -464,6 +469,16 @@
     "skill": "camara-virtual-y-tarjetas",
     "hace": "Da movimiento y profundidad a fotos, documentos y capturas",
     "sirve": "animar imágenes fijas"
+   },
+   {
+    "skill": "modo-terminal-y-monitores",
+    "hace": "Consola, chat con un agente, muro de monitores y datos que se borran, cada uno con su sonido",
+    "sirve": "contar lo que pasa adentro de una computadora"
+   },
+   {
+    "skill": "laminas-tecnicas-y-planos-propios",
+    "hace": "Dibujos técnicos que se trazan solos y 42 tomas hechas con código, con un agujero negro calculado",
+    "sirve": "explicar una idea o ilustrar sin banco de video"
    }
   ]
  },
@@ -551,6 +566,11 @@
     "skill": "revision-y-exportacion-final",
     "hace": "Revisa orillas, letra, sonido y zonas que tapa la app",
     "sirve": "antes de publicar"
+   },
+   {
+    "skill": "licencias-de-clips",
+    "hace": "Revisa qué clips de Mixkit permiten uso comercial, cuáles se repiten y cuáles no convienen",
+    "sirve": "no publicar un video con un clip que no puedes usar"
    }
   ]
  }

@@ -398,7 +398,7 @@ def pb_mosaico(R, s, i, k):
     Lo no destapado queda en blanco; separación blanca de 0.003 del ancho."""
     W, H = R.W, R.H
     cols, rows = s.get("cols", _fv(W, H, 3, 2)), s.get("rows", _fv(W, H, 2, 3))
-    f = np.full((H, W, 3), 255, np.uint8)
+    f = np.full((H, W, 3), s.get("vacio", 255), np.uint8)   # vacio: gris de lo no destapado (255 = referencia, 10 = versión oscura)
     srcs = s.get("srcs", [])
     orden = s.get("orden", list(range(cols * rows)))
     paso = s.get("paso", 2)
