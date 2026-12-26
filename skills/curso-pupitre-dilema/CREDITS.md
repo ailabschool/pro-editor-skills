@@ -10,6 +10,8 @@
 Blender como módulo (`bpy`, GPL), OpenCV, NumPy, Pillow, OpenEXR y ffmpeg, cada uno con su licencia.
 
 ## Referencia
+Método de extracción: `extract-taste`, de ibelick/skills (MIT), https://github.com/ibelick/skills. No se copia aquí.
+
 `references/perfil.*` contiene medidas y valores de color tomados de material de referencia. El paquete no incluye imágenes, audio, textos ni recortes de ese material.
 
 ## Licencia de Spleen

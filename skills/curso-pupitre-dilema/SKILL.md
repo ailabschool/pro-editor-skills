@@ -5,7 +5,7 @@ description: "Úsala para hacer por código clips o videos largos en un registro
 
 # Curso del pupitre: animar un dilema
 
-Una máquina de examen plantea un caso, enseña a quién le cuesta cada opción, mueve la palanca hacia las dos y la regresa al centro. **El curso plantea; no resuelve.** Todo lo que se ve cita un rasgo medido (`references/perfil.md`, claves R01 a R53) y el aparato es diseño propio.
+Una máquina de examen plantea un caso, enseña a quién le cuesta cada opción, mueve la palanca hacia las dos y la regresa al centro. **El curso plantea; no resuelve.** Todo lo que se ve cita un rasgo medido (`references/perfil.md`, claves R01 a R56) y el aparato es diseño propio.
 
 Qué significa cada parte y los cuatro pasos del dilema: lee `references/sistema.md` antes de escribir tu `dilema.json`.
 
@@ -146,7 +146,7 @@ En Pro Editor: `voz-a-palabras-json` para sacar los tiempos de una voz, `diseno-
 ## Qué hay en la skill
 - `scripts/`: `tubo.py` (pantallas), `escena.py` (mueble y cuarto), `tomas.py` (cámaras), `placas.py`, `pelicula.py` (compositor), `acabado.py` (grano, halo, hombro), `sonido.py`, `verificar.py`, letras y licencias.
 - `scripts/ejemplo/`: `dilema.json` (corchetes), `dilema_prueba.json` (relleno neutro, 30 y 12 afectados), `esperado.json`.
-- `references/`: `sistema.md`, `perfil.md`, `perfil.json`, `medir.py`. Créditos y licencias en `CREDITS.md`.
+- `references/`: `extraccion-de-gusto.md` (cómo se midió la referencia con el método de extract-taste y qué decisión salió de cada rasgo), `sistema.md`, `perfil.md`, `perfil.json`, `paleta_*.png`, `medir.py`. Créditos y licencias en `CREDITS.md`.
 
 ## Verificado
 Corrido el 25-dic-2026 con Python 3.13, bpy 5.3.1, OpenCV 5.0, NumPy 2.5 y OpenEXR 3.5:

@@ -1,7 +1,7 @@
 <!-- portada -->
 # PRO EDITOR SKILLS
 
-**94 skills para que un agente edite video por código**, en horizontal y en vertical. Cada estilo sale de medir un video real cuadro por cuadro; cada skill trae su ejemplo para que te salga igual.
+**95 skills para que un agente edite video por código**, en horizontal y en vertical. Cada estilo sale de medir un video real cuadro por cuadro; cada skill trae su ejemplo para que te salga igual.
 
 [Mira lo que sale](#mira-lo-que-sale) · [Empieza aquí](#empieza-aquí) · [Galería de estilos](#galería-de-estilos) · [Encuentra tu skill](#encuentra-tu-skill) · [Arma un video con bloques](#bloques-arma-un-video-con-varias-skills) · [Uso rápido](#uso-rápido)
 
@@ -230,6 +230,7 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 | Pura tipografía tecleada, matriz de puntos, capturas de sitios | [`tecleo-matriz-de-puntos`](skills/tecleo-matriz-de-puntos) |
 | Look analógico sobre un video ya montado (tele de tubo, VHS, monitor ámbar, glitch en los cortes, grano, fugas de luz) | [`vhs-filtros-analogicos`](skills/vhs-filtros-analogicos) |
 | Osciloscopio filmado en un cuarto oscuro donde un haz cian dibuja figuras y un mensaje | [`osciloscopio-mensaje`](skills/osciloscopio-mensaje) |
+| Dilemas, escenarios hipotéticos, datos y alertas en una pantalla de tubo ámbar, sola o dentro de un pupitre retrofuturista; también presenta o proyecta un video tuyo | [`curso-pupitre-dilema`](skills/curso-pupitre-dilema) |
 | Frases que hablan al espectador en letra blanca sobre un tubo de tele, con estática | [`frase-en-tubo-crt`](skills/frase-en-tubo-crt) |
 | Datamosh abstracto: un motivo central que se transforma sin cuadro clave, con color y textura rotos | [`datamosh-macrobloques`](skills/datamosh-macrobloques) |
 | Una toma filmada vuelta nube de puntos 3D que la cámara rodea; memoria, recuerdo, escaneo | [`toma-en-nube-de-puntos`](skills/toma-en-nube-de-puntos) |
@@ -269,6 +270,7 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 | `skills/montaje-collage-papel` | Estilo «collage sobre papel» (referencia DfsWa0dpXb5): papel crema con motas, fotos y video en marcos que cambian por corte y escalan, subtítulo palabra por palabra, letra a mano y garabatos a 12 fps, recortes rasgados, personajes de papel, frases apiladas. Plugin `kit/fx/cp_collage_papel.py`; ejemplo `examples/collage_papel/`; análisis `references/DfsWa0dpXb5/`; instalable `dist/montaje-collage-papel.skill`. |
 | `skills/subtitulo-repartido-en-pantalla` · `skills/subtitulo-palabra-cambia-tipografia` | Subtítulo con el texto repartido en distintas partes de la pantalla y su variante con una palabra que cambia de tipografía (referencias DdNV-5dRAqI y Df_HqhsOl46). Plugin `kit/fx/sr_subtitulo_repartido.py`; ejemplo `examples/subtitulo_repartido/` en 16:9, 9:16 y 1:1; instalables en `dist/`. |
 | `skills/vhs-filtros-analogicos` | Looks analógicos sobre el video ya montado con los 69 filtros de VHS Productions (Dmitry Kurash, MIT): 10 looks de Ai Lab School, catálogo en español y script que corre el motor sin ventana (Node 22 + Chrome). |
+| `skills/curso-pupitre-dilema` · `examples/curso_pupitre` | Dilemas, escenarios hipotéticos, datos y alertas en una pantalla de tubo ámbar, sola o dentro de un pupitre retrofuturista; también presenta o proyecta un video tuyo. De un `guion.json` a un MP4 con sonido; motor propio, no usa `kit/proedit.py`. Solo 16:9. [20 ejemplos](examples/curso_pupitre). |
 | `skills/pro-editor-router` | Empieza aquí: qué skill cargar según lo que se pida. |
 | `skills/ingenieria-inversa-video-a-skill` | El método para convertir un video de referencia en skills nuevas. |
 | `skills/edit-documental-hipercorte` | Estilo completo «documental de hipercorte» (referencia `DgseSddIpQy`). |
@@ -359,6 +361,12 @@ Lo que entrega cada una, con salidas reales:
 </table>
 
 El orden completo de los nueve pasos está en [`pro-editor-router`](skills/pro-editor-router/SKILL.md).
+
+## Curso del pupitre: dilemas en una pantalla de tubo
+
+<a href="skills/curso-pupitre-dilema"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/curso-pupitre-dilema.webp" width="480" alt="curso-pupitre-dilema"></a>
+
+[`curso-pupitre-dilema`](skills/curso-pupitre-dilema/SKILL.md) plantea un dilema y no lo resuelve: palanca A o B, vías del tren, volado, dos mundos que chocan, cifras y alertas en rojo. Se ve a pantalla completa (sin Blender), dentro de un pupitre de examen en 3D o proyectado en una sala, y arma videos largos desde un `guion.json`. Tiene motor y sonido propios y sale solo en 16:9. [▶ Los 20 ejemplos con su guion](examples/curso_pupitre).
 
 ## Para que te salga igual que la referencia
 
