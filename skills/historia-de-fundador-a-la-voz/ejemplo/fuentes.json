@@ -1,0 +1,32 @@
+{
+ "oficina": {
+  "fuente": "https://images.nasa.gov/details/GRC-1957-C-43712",
+  "licencia": "dominio público (NASA/NACA)",
+  "comercial": true
+ },
+ "regla": {
+  "fuente": "https://images.nasa.gov/details/GRC-1951-C-27174",
+  "licencia": "dominio público (NASA/NACA)",
+  "comercial": true
+ },
+ "microscopio": {
+  "fuente": "https://images.nasa.gov/details/LRC-1952-B701_P-74769",
+  "licencia": "dominio público (NASA/NACA)",
+  "comercial": true
+ },
+ "telelector": {
+  "fuente": "https://images.nasa.gov/details/GRC-1952-C-29212",
+  "licencia": "dominio público (NASA/NACA)",
+  "comercial": true
+ },
+ "gabinetes": {
+  "fuente": "https://images.nasa.gov/details/LRC-1947-B701_P-51532",
+  "licencia": "dominio público (NASA/NACA)",
+  "comercial": true
+ },
+ "chip": {
+  "fuente": "https://images.nasa.gov/details/GRC-2015-C-00595",
+  "licencia": "dominio público (NASA/NACA)",
+  "comercial": true
+ }
+}
