@@ -1,0 +1,30 @@
+{
+ "idea": "Cada objeto se apoya con su propio material: plata, cuerda de reloj, filo, vidrio, metal fino. La música solo los junta; al final todos ya están en la mesa y no suena nada más.",
+ "dur": 18.917,
+ "musica": {
+  "titulo": "Piano Reflections", "autor": "Ahjay Stelino", "url": "https://assets.mixkit.co/music/22/22.mp3",
+  "tramos": [
+   {"de": 0, "a": 12.625, "ini": 131.37, "vel": 1.02, "vol": -2, "que": "uno por uno"},
+   {"de": 12.625, "a": 18.917, "vol": 1, "sale": 1.8, "que": "todos juntos"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.06, "url": "https://assets.mixkit.co/active_storage/sfx/2935/2935.wav", "vol": -6, "pan": -0.2, "antes": 0.04, "cola": 0.8, "que": "el plato"},
+  {"s": 3.05, "url": "https://assets.mixkit.co/active_storage/sfx/2817/2817.wav", "vol": -9, "pan": -0.2, "antes": 0.08, "cola": 1.2, "sale": 0.4, "que": "la cuerda del reloj"},
+  {"s": 4.87, "url": "https://assets.mixkit.co/active_storage/sfx/2378/2378.wav", "vol": -7, "pan": -0.1, "pico": 2.095, "antes": 0.04, "cola": 0.35, "que": "las tijeras"},
+  {"s": 6.66, "url": "https://assets.mixkit.co/active_storage/sfx/2936/2936.wav", "vol": -8, "pan": -0.2, "antes": 0.03, "cola": 0.9, "que": "la brújula"},
+  {"s": 8.45, "url": "https://assets.mixkit.co/active_storage/sfx/3158/3158.wav", "vol": -10, "pan": -0.2, "antes": 0.04, "cola": 0.7, "que": "el broche"},
+  {"s": 10.24, "url": "https://assets.mixkit.co/active_storage/sfx/132/132.wav", "vol": -8, "antes": 0.04, "cola": 0.4, "que": "la cuchara"},
+  {"s": 10.87, "url": "https://assets.mixkit.co/active_storage/sfx/2839/2839.wav", "vol": -12, "antes": 0.04, "cola": 0.35, "que": "el brazalete"},
+  {"s": 11.45, "url": "https://assets.mixkit.co/active_storage/sfx/132/132.wav", "vol": -9, "vel": 1.06, "antes": 0.04, "cola": 0.4, "que": "el tenedor"},
+  {"s": 12.03, "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav", "vol": -10, "pico": 0.105, "antes": 0.03, "cola": 0.2, "que": "el reloj"},
+  {"s": 12.7, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -13.0, "pan": -0.5, "vel": 1.1, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "se acomoda"},
+  {"s": 13.0, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -12.5, "pan": 0.5, "vel": 1.07, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "se acomoda"},
+  {"s": 13.3, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -12.0, "pan": -0.1, "vel": 1.04, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "se acomoda"},
+  {"s": 13.6, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -11.5, "pan": 0.4, "vel": 1.01, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "se acomoda"},
+  {"s": 13.9, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -11.0, "pan": -0.4, "vel": 0.98, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "se acomoda"},
+  {"s": 14.2, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -10.5, "pan": 0.5, "vel": 0.95, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "se acomoda"},
+  {"s": 14.5, "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav", "vol": -10.0, "pan": 0.1, "vel": 0.92, "pico": 0.2, "antes": 0.03, "cola": 0.12, "que": "se acomoda"}
+ ],
+ "sale": 1.6
+}

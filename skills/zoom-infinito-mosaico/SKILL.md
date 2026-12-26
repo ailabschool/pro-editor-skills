@@ -5,8 +5,8 @@ description: Úsala para editar por código un reel de «zoom infinito» (cada p
 
 # Zoom infinito + mosaico (persona a cámara, texto grande y demo en pantalla)
 
-Formato medido cuadro por cuadro en un reel 4:3 de 23 s (1440×1080, 29.97 fps) y rehecho completo con material de
-dominio público y una interfaz dibujada por código. La reconstrucción da en HyperFrames **energy r = 0.927 con lag 0**
+Formato medido cuadro por cuadro en un reel 4:3 de 23 s (1440×1080, 29.97 fps) y rehecho completo con un solo
+rodaje (un fotógrafo en la selva) y una interfaz dibujada por código. La reconstrucción da en HyperFrames **energy r = 0.927 con lag 0**
 y el mismo look global (`same_look: true`). Solo visual (sin voz ni audio).
 
 La idea: una persona habla a cámara; su plano **se encoge hasta ser una foto chica dentro de un paisaje**, ese paisaje se
@@ -18,7 +18,7 @@ clips, una demo en pantalla y un CTA con una palabra gigante entre comillas.
 Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Material del ejemplo**: viene completo en `src/` dentro del paquete; no hay nada que bajar.
+2. **Material del ejemplo**: son clips de Mixkit que no se pueden redistribuir; bájalos con `python3 scripts/kit/material.py scripts/examples/zoom_infinito` (necesita internet y ffmpeg).
 3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/zoom_infinito`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
 4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
 5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
@@ -67,6 +67,15 @@ python3 build_edl.py --ailab && python3 ../../kit/proedit.py edl_ailab.json aila
   ~22 cuadros, → 0.22 en 14 cuadros (5×5), deriva lenta a 0.20, y **regresa a 1.0 en 14 cuadros**.
 - Gira despacio hasta −2.1° y vuelve a 0° antes de regresar. Va a 15 fps. Todas las celdas siguen corriendo.
 - 8–13 clips distintos bastan; se repiten en diagonal.
+
+**Material**
+- Una sola persona y un solo lugar en todas las celdas: así el mosaico parece un día de trabajo y no un catálogo. La cara se ve en el
+  primer cuadro y en el cierre; en medio puede estar trabajando.
+- El plano principal cambia de toma en cada sección (`TOMAS` en `build_edl.py`), nunca a la mitad de una.
+- Si unas tomas traen el cielo más azul o más luz que las demás, iguálalas con `"tono": [saturación, ganancia]` en el nivel o la celda
+  (en el ejemplo, `[0.55, 0.84]` para las del mirador).
+- Verde de la palabra gigante: en el reel mide (49, 170, 50) y pasa por ocre (231, 191, 24). Como el acabado sube saturación, se pide
+  más apagado (`VERDE`: `#4b9440` → `#cf9d35` → `#4a9244`). Un verde puro se ve fosforescente.
 
 **Texto**
 - Grotesca Medium–SemiBold, blanco puro, tracking −0.055 em, sombra suave. Interlínea 0.80 en las pilas.
@@ -124,6 +133,8 @@ python3 build_edl.py --ailab && python3 ../../kit/proedit.py edl_ailab.json aila
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/zoom-infinito-mosaico.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
 Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 

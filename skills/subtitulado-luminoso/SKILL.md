@@ -6,7 +6,7 @@ description: "Úsala para poner por código la capa luminosa de un clip de podca
 # Subtitulado luminoso (capa gráfica de podcast)
 
 Estilo medido cuadro por cuadro en un reel de referencia (clip de podcast, 41.7 s, 1080×1920, 30 fps) y reconstruido
-con sus tiempos en un ejemplo propio de 18 s («Taller abierto»). El estudio del ejemplo se arma por capas con fotos nítidas de licencia libre.
+con sus tiempos en un ejemplo propio de 18 s («Taller abierto»). La conductora está filmada (un tercio de la pieza, como en el reel) y la mesa general se arma por capas.
 La idea: el fondo es gris oscuro y desaturado con viñeta fuerte, y **todo lo que importa brilla** encima: el
 subtítulo blanco con halo, una palabra roja neón enorme cuando se dice la idea clave y gráficos blancos/rojos que
 flotan en el tercio superior vacío del plano general.
@@ -60,7 +60,7 @@ y mete un tinte verde de +3 en los grises, lo que en este estilo casi gris dobla
 - Frases de 1 a 6 palabras (media 3), maquetadas completas y centradas desde la primera palabra. Cada palabra aparece
   EN SU LUGAR al decirse: fundido de **5 cuadros** con desenfoque de 0.0045 H a 0, sin escala. La frase se corta en
   seco cuando empieza la siguiente.
-- Inter 600 a **0.0285 H** (55 px), blanco #f6f6f6, línea en **y 0.654** (plano general) o **0.663** (plano medio).
+- Inter 600 a **0.0285 H** (55 px), blanco #f6f6f6, línea en **y 0.654** (plano general) o **0.71** (plano de la persona, debajo de la boca y del rótulo).
 - Halo: `[[0.5, 0.004], [2.5, 0.022]]` (alfa 0.33 a 2 px, 0.19 a 10 px, 0.05 a 45 px).
 - Acentos en serif cursiva negrita (Fraunces Italic 72/800) ×1.06. Palabra roja dentro del subtítulo: #ff2a2a con halo rojo.
 - En el plano general sin gráfico la frase sube a **y 0.39–0.44** y va con el "mundo"; modos `repartida` (palabras en
@@ -99,8 +99,8 @@ y mete un tinte verde de +3 en los grises, lo que en este estilo casi gris dobla
 
 La mitad de este estilo es una toma nítida de estudio. Tres caminos, del mejor al más rápido:
 
-1. **Tu grabación**: fondo gris liso a 2–3 m, una luz grande de lado, la persona con ropa oscura. Va directo como plano (`src`) con `sl_etalon`.
-2. **Fotos por capas** (`sl_estudio`, el camino del ejemplo): recortes con transparencia que la escena ilumina, mueve por capas y apoya en su piso. Funciona con fotos de stock y no pide cámara.
+1. **Tu grabación** (el camino del ejemplo, función `persona` de `estudio.py`): fondo gris liso a 2–3 m, una luz grande de lado, la persona con ropa oscura. Va directo como plano (`src`) con `sl_etalon`.
+2. **Fotos por capas** (`sl_estudio`, solo para la mesa general): recortes con transparencia que la escena ilumina, mueve por capas y apoya en su piso. Funciona con fotos de stock y no pide cámara.
 3. **Un video cualquiera, chico** (`sl_plato`): sirve de apoyo; si el video es viejo o borroso, se nota.
 
 ```json
@@ -112,7 +112,7 @@ La mitad de este estilo es una toma nítida de estudio. Tres caminos, del mejor 
 
 - `x`, `y`: dónde se apoya la base de la capa; `alto`: fracción del cuadro; `z` 0–1: cuánto se mueve con la cámara; `vaiven` grados y `respira` fracción: vida mínima (0.5° y 0.002; más se ve de títere); `luz`: ganancia de la capa; `refleja` 0–1: sombra en el piso.
 - `zoom` va en la escena, no en `cam`: así cada capa se dibuja nítida a su tamaño. `plano: "medio"` cambia el fondo a gris liso; `lado` mueve la luz.
-- `estudio.py` ya trae los dos encuadres (`general`, `medio` y `medio(cerca=True)`) para 9:16 y 16:9.
+- `estudio.py` ya trae los encuadres `general` y `persona` (filmada), y `medio` con foto por si no tienes clip, para 9:16 y 16:9.
 - **Con tus fotos**: pon `mesa.jpg` (dos personas sentadas de perfil) y `persona.jpg` (medio cuerpo) en una carpeta y corre `python3 hacer_estudio.py carpeta` (pide mediapipe). El contorno del micrófono y las patas de las sillas están trazados sobre las fotos del ejemplo: con otras hay que ajustarlos o dejar `micro.webp` como viene.
 - **No pongas palabras en boca de nadie**: con fotos de stock la voz es fuera de cuadro y el rótulo nombra al programa, no a la persona.
 
@@ -193,6 +193,7 @@ Preset `"preset": "ailab"` en la capa (ejemplo: `build_edl_ailab.py`, 7 s vertic
 
 ## Limitaciones conocidas
 - La serif cursiva libre (Fraunces) es ~10 % más ancha que la del original a igual alto.
+- **Alterna**: gráfico 1–3 s, persona 0.7–1.6 s. Que entre antes del segundo 3 y que cierre ella. Con luz `sl_etalon` (saturación .62, ganancia 1.0–1.2: que la cara se vea en celular; tercio de abajo en negro).
 - Con fotos la persona respira y el micrófono se mueve por capas, pero **no habla ni gesticula**: el plano medio aguanta 1.5–2 s. Para planos más largos graba video.
 - El recorte del pelo es bueno sobre gris oscuro; sobre un fondo claro se notaría la orilla.
 
@@ -210,7 +211,9 @@ Preset `"preset": "ailab"` en la capa (ejemplo: `build_edl_ailab.py`, 7 s vertic
 - Ejemplo nuevo: estudio nítido por capas en lugar de un inserto chico de archivo de los 50; guion nuevo con cierre.
 - Nuevos: escena `sl_estudio`, `fichas` de iconos, frase que `crece`, cierre con quemado; destello con manchas naranjas y rojas; letra cursiva más legible.
 - Medido contra el reel: luz media 43 (reel 44), movimiento por cuadro en la mediana 0.53 (0.53), cortes y destellos 20 en 18 s (15 en 20 s).
-- **Lo que sigue por debajo del reel**: allá la persona habla y mueve las manos; aquí es una foto con vida mínima.
+- El 80/20 se dice como consejo («Por cada hora de leer, practica cuatro.»), no como dato; el destello es rojo (`"tono": "rojo"` en `sl_destello`), sin amarillo.
+- La conductora es una persona filmada en cuatro planos (entra al segundo 3, no al 4.6) y la tarjeta trae una toma, no una foto. Los clips se bajan con `material.py`.
+- **Lo que sigue por debajo del reel**: allá la persona dice el texto y los labios coinciden; aquí escucha y la voz va fuera de cuadro.
 
 ## Piezas que embonan
 

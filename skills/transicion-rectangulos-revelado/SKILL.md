@@ -14,6 +14,8 @@ está puesta sobre **tomas filmadas**, que es como la vas a usar.
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/transicion-rectangulos-revelado.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 ## Lo que hace que se vea de editor profesional
 
 1. **Las dos tomas comparten encuadre.** Cara sobre casco, espalda sobre espalda, manos sobre manos, brazos abiertos sobre

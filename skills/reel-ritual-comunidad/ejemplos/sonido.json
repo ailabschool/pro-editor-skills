@@ -1,0 +1,18 @@
+{
+ "idea": "Un cuarto, una ventana y alguien que respira. La música sube tan despacio que solo se nota cuando la figura se llena de palabras.",
+ "dur": 13.0,
+ "musica": {
+  "titulo": "River Flow", "autor": "Eugenio Mininni", "url": "https://assets.mixkit.co/music/594/594.mp3",
+  "tramos": [
+   {"de": 0, "a": 8.0, "ini": 111.55, "vol": -7, "agudos": 900, "entra": 1.5, "que": "allá afuera"},
+   {"de": 8.0, "a": 13.0, "vol": 0, "sale": 2.0, "que": "adentro"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/1172/1172.wav", "vol": -12, "pan": 0.3, "pico": 8.0, "antes": 0.04, "cola": 7.9, "sale": 2.0, "que": "el aire en la cortina"},
+  {"s": 1.2, "url": "https://assets.mixkit.co/active_storage/sfx/1909/1909.wav", "vol": -10, "pan": -0.1, "pico": 0.405, "antes": 0.3, "cola": 1.4, "sale": 0.4, "que": "respira"},
+  {"s": 4.6, "url": "https://assets.mixkit.co/active_storage/sfx/1909/1909.wav", "vol": -10, "pan": -0.1, "pico": 2.27, "antes": 0.3, "cola": 1.4, "sale": 0.4, "que": "respira"},
+  {"s": 8.05, "url": "https://assets.mixkit.co/active_storage/sfx/3109/3109.wav", "vol": -12, "pico": 0.07, "antes": 0.04, "cola": 1.4, "que": "adentro"}
+ ],
+ "sale": 1.8
+}

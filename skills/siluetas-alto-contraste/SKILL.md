@@ -1,76 +1,54 @@
 ---
 name: siluetas-alto-contraste
-description: "Úsala para editar por código un «edit» de siluetas en alto contraste: blanco y negro 1‑bit con punteado y resplandor, cortes de 6–16 cuadros, sacudidas y contador; o la silueta negra sobre rojo que alterna con el plano a color, con ventanas rectangulares que cambian por corte; en 9:16 o 16:9. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala para editar por código un «edit» de siluetas en alto contraste con personas filmadas: blanco y negro de 1 bit con trama y resplandor, cortes de 7–18 cuadros, letreros que se suman y tablero con reloj; y silueta negra sobre cielo rojo con sol detrás, que alterna con el plano natural por ventanas rectangulares de 5 cuadros; en 9:16 o 16:9. Recorta sola a quien esté filmado sobre negro. Necesita Python (OpenCV, Pillow, NumPy; MediaPipe para otros fondos) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Siluetas de alto contraste
 
-Dos técnicas del mismo tipo de «edit» estilizado, medidas en tres referencias y reconstruidas con el motor `proedit`. Solo visual.
+Dos familias medidas en reels de referencia y unidas en una pieza propia de 18 s, «Medio segundo»: cuánto dura una patada y todo lo que pasa antes.
 
-- **A · Edit 1‑bit** (reel de 8.9 s medido cuadro a cuadro): todo es blanco puro o negro puro; los grises se vuelven punteado; los
-  blancos brillan; los cortes van al ritmo; la imagen vive en una franja horizontal dentro del cuadro vertical (en 16:9 llena el cuadro).
-- **B · Silueta roja** (tutorial de CapCut): un sólido rojo multiplicado sobre el plano, la persona recortada y llevada a negro con la
-  curva, y el corte alterna rápido entre el plano a color y la silueta; a veces una máscara revela la silueta por partes; un sol detrás.
+- **A · 1 bit** (De7QfA0T7fO, 8.9 s a 25 cuadros): blanco puro o negro puro; los grises se vuelven trama; lo blanco brilla; en vertical la imagen vive en una franja.
+- **B · Silueta roja** (DdpGgJpO6Gs y DdmKrMEN_b-): persona negra contra un cielo rojo, sol detrás, y tres ventanas quietas que enseñan otro revelado del mismo plano.
 
-- **C · Reel de la silueta roja con ventanas** (reel de 8.8 s, 263 cuadros a 29.97 fps, medido cuadro a cuadro): es B terminada. El rojo
-  es un solo canal con curva, el plano natural es un cielo azul con la persona casi negra, y entre los dos estados pasan tres
-  ventanas rectangulares quietas de 5–7 cuadros cada una. Es el perfil `"perfil": "reel"` (escena `sa_silueta_reel`).
-
-La reconstrucción de A mide en HyperFrames **r = 0.946 con desfase 0**, luma 0.98 y contraste 1.00 contra el original.
-La de C mide **r = 0.994 con desfase 0**; luma 0.94–0.99, contraste 0.94–1.00 y `same_look` en los cuatro tramos; los 9 cortes caen en el mismo cuadro.
+Solo visual: no trae voz ni audio.
 
 ## Antes de usarla: para que te salga igual
 
-Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de las imágenes (y no «algo parecido»), haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
+Haz esto **antes** de editar. Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
-1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). MediaPipe recorta a la persona; la primera vez baja su modelo (unos MB, necesita internet). Las fuentes vienen en `scripts/kit/fonts`: no las cambies ni instales otras; si falta una, el motor se detiene y te lo dice (nunca la sustituye).
-2. **Trae el material del ejemplo**: el paquete no incluye todos sus clips (la ficha de origen no trae una marca explícita de dominio público, así que no se redistribuyen). Corre `python3 scripts/kit/material.py scripts/examples/siluetas_contraste`: los baja de archive.org y los corta igual que el original. Sirven para probar; para publicar usa tu propio material (ver `CREDITS.md`).
-3. **Comprueba que tu máquina reproduce la referencia**: `python3 scripts/kit/verificar.py scripts/examples/siluetas_contraste`. Revisa librerías, ffmpeg, fuentes y material, renderiza unos cuadros de cada formato y los compara con la huella guardada (`esperado.json`). Debe terminar en «Todo listo». Si marca FALLA, el mismo mensaje dice cómo corregirlo; no sigas hasta que pase.
-4. **Con tu propio contenido**: copia `build_edl.py` y cambia solo el contenido (textos, clips, tiempos, palabras). No cambies tamaños, posiciones, fuentes, colores ni duraciones de las reglas: son las medidas del video de referencia, y moverlas es la causa más común de que «no se parezca».
-5. **Mira antes de renderizar todo**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12` saca una hoja de cuadros en segundos. Compárala con `formatos.jpg`; el MP4 completo va al final.
+1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH (Python 3.9 o más nuevo). El ejemplo principal no usa MediaPipe; hace falta si tu persona no está filmada sobre negro.
+2. **Trae el material del ejemplo**: `python3 scripts/kit/material.py scripts/examples/siluetas_contraste`. Son 13 cortes de Mixkit: se usan dentro de un video, pero no se redistribuyen sueltos; por eso no vienen en el paquete.
+3. **Comprueba tu máquina**: `python3 scripts/kit/verificar.py scripts/examples/siluetas_contraste` debe terminar en «Todo listo».
+4. **Con tu propio contenido**: copia `build_edl.py` y cambia textos, tomas y poses. Deja duraciones, franja, colores y ventanas: son las medidas del estilo.
+5. **Mira antes de renderizar**: `python3 scripts/kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12`.
 
 | Si pasa esto | Es por esto | Haz esto |
 |---|---|---|
-| «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo, o pon tu clip con ese nombre |
-| «falta la fuente…» | Copiaste el kit sin `fonts/` o sin `fonts/sis/` | Vuelve a copiar la carpeta `scripts/kit` completa |
-| `verificar.py` dice «sale distinto» | Cambiaste material, fuentes o medidas; o un modelo no bajó | Lee los mensajes de arriba; compara la imagen `verificar_*.png` con `formatos.jpg` |
-| El texto se corta o queda chico en vertical | Cambiaste `w`/`h` a mano en un EDL hecho para otro formato | Genera el EDL con `build_edl.py --formato 9:16` (o `16:9`) |
-| La persona no se recorta, o el texto no pasa por detrás | No está MediaPipe o no pudo bajar su modelo | `pip install mediapipe` y corre una vez con internet |
-| Las líneas de QA con `npx hyperframes` no corren | Es una herramienta aparte (Node) para medir contra el video original | Son opcionales: la comprobación que cuenta es `verificar.py` y la hoja de cuadros |
+| «Falta el archivo de material…» | El EDL nombra un clip que no está | `material.py` sobre la carpeta del ejemplo |
+| Hoyos blancos en el pelo o el cinturón | Lo negro de la persona se confunde con el fondo | `"mate": {"cierra": .07, "tapa": 1}` en acercamientos (.026 de cuerpo entero) |
+| Se llena el aire entre brazo y cuerpo | `cierra` muy alto | Bájalo a .015 |
+| Sale el piso en el recorte | La toma tiene luz abajo | Sube `lim` (9 → 16) |
+| Cara gris y sucia en 1 bit | `tono` muy abierto | `[10, 95, .8]`: la piel se va a blanco y quedan ojos, cejas y pelo |
+| La persona desaparece en la tarjeta blanca | Traje claro y figura muy chica | `"silueta": true` |
+| El texto se pierde al cambiar el fondo | La misma frase cae sobre blanco, negro y trama | En vertical, bajo la franja; en 16:9, `"caja": "#000000"` |
 
-## Qué hay en la skill
-- `scripts/kit/proedit.py` — motor (EDL JSON → MP4). Referencia: `references/EDL.md`.
-- `scripts/kit/fx/sa_siluetas_contraste.py` — plugin con todas las escenas `sa_*`.
-- `scripts/examples/siluetas_contraste/` — `build_edl.py` (edit 1‑bit completo, 223 cuadros a 25 fps), `build_edl_roja.py`
-  (demo de silueta roja de 6 s; con `ailab` sale la versión de marca), `hacer_matte.py`, `src/` (archivo de dominio público, 1.8 MB), `CREDITS.md`.
-- `scripts/examples/siluetas_contraste/build_edl_reel.py` — el reel C completo (263 cuadros, 1920×1080); con `ailab` y/o `vertical` salen las variantes.
-  Usa `src/cielo_liso.jpg` y `src/cielo_nubes.jpg` (fotos de dominio público) y una persona dibujada por código.
-- `scripts/models/selfie_segmenter.tflite` — recorte de persona (MediaPipe).
-- `references/analisis.md` y `escenas.md` (mediciones y ficha por técnica de A), `notas_tutorial.md` (pasos y valores de B),
-  `analisis_reel_roja.md` y `escenas_reel_roja.md` (mediciones, tabla de paridad y fichas de C).
+## Reglas medidas — A · 1 bit
 
-## Reglas medidas — A · Edit 1‑bit
-1. **Franja**: la imagen ocupa y = 31.7 %–68.3 % del alto (1080×704 en 1080×1920, ≈ 3:2). Arriba y abajo, negro puro. Sin texto.
-2. **Umbral**: 38 % de negro puro y 31 % de blanco puro en promedio; el resto es punteado de ~1 px, no gris liso. El punteado es
-   fijo (no hierve). Nunca dejes un plano en gris medio: cada plano se decide «casi negro» o «casi blanco».
-3. **Contraste entre planos**: alterna planos oscuros (60–77 % negro) con planos claros (45–96 % blanco). El golpe del corte viene de ahí.
-4. **Resplandor**: halo de 2.8 % del ancho solo alrededor de lo blanco; el halo también se puntea.
-5. **Ritmo**: cortes secos. Arranque con planos de 12–17 cuadros (0.5–0.7 s a 25 fps); después ráfaga de 6–8 cuadros (0.24–0.32 s)
-   con uno o dos respiros de 9–14. Media: 9.3 cuadros. Nada de disolvencias.
-6. **Un cuadro = una imagen** en los momentos de alarma: letreros que se multiplican (7 cuadros, 7 acomodos), dígitos del contador
-   que cambian cada cuadro, estrobo cuadro sí / cuadro no.
-7. **Sacudida**: los planos quietos están quietos (0 px). El movimiento es a pasos: 1.5–2 px cada 2–3 cuadros, ±1–3 px por cuadro en
-   el contador, y un golpe de 52 px vertical + 41 px horizontal que regresa en 2 pasos. No uses sacudida continua en todo.
-8. **Bucle**: el último cuadro repite el primero (tarjeta blanca).
+1. **Franja**: en vertical, y 31.7 %–68.3 %; arriba y abajo, negro puro, y ahí va el texto. En 16:9 llena el cuadro. Sobre fondo negro la franja no se nota: aprovéchalo para una figura de cuerpo entero a todo lo alto (`"banda": [0, 1]`), como el saludo y la patada.
+2. **Decide cada plano**: casi negro o casi blanco, y altérnalos. En el reel, 38 % de negro puro y 31 % de blanco puro en promedio.
+3. **Trama por difusión de error** (`"trama": "difusion"`): rayita diagonal, fija entre cuadros, con punto de 1/960 del ancho en 16:9.
+4. **Resplandor**: 2.8 % del ancho, solo alrededor de lo blanco.
+5. **Cortes secos**: 14–18 cuadros mientras se explica, 7–10 cuando aprieta.
+6. **Iconos, no paisajes**: una cara, agua, un letrero, un reloj; centrados o contra un lado, con mucho vacío.
 
 ## Reglas medidas — B · Silueta roja
-1. Capas, de abajo hacia arriba: plano a color → sólido rojo (#e60000, opacidad 100, mezcla que multiplica) → la misma toma con el
-   fondo quitado y la curva bajada a (255, 0): persona negra pura.
-2. **Alternancia**: piezas de ~0.17 s (4 cuadros a 24 fps) en ráfagas de 3–5 cambios; entre ráfagas, tramos de 1–3.5 s en un solo estado.
-3. **Máscara**: franja vertical del 15–20 % del ancho, rectángulo de ~60 % × 20 % que crece, o borde lineal que barre; la silueta
-   solo aparece dentro de la máscara y el resto sigue a color.
-4. **Sol**: círculo de ~15 % del ancho detrás de la persona (nunca encima), arriba a un lado.
-5. El sujeto necesita un contorno legible (perfil, brazos abiertos, sombrero, capa): si la silueta no se entiende en negro, cambia de toma.
+
+1. **Rojo con nubes, no plasta**: R = exp(a + k·luz) sobre la luminancia de un cielo filmado. El ejemplo baja el rojo puro del reel a `"rojo": "#cf121a"`, `"tope": "#e2261f"`, `"curva": [2.45, 0.0135]` para que se lean las nubes.
+2. **Persona en negro puro con contorno legible**: perfil, pierna o brazos separados del cuerpo. Si en negro no se entiende la pose, cambia de cuadro.
+3. **Sol detrás**, radio .13–.25 del lado corto. Aquí es una luna filmada: trae textura y halo. La acción apunta hacia él.
+4. **Tres ventanas de 5 cuadros y corte**: quietas, de borde duro, cada una en otro sitio y con otro acabado (`claro`, `negativo`, `color`). Antes, 43–49 cuadros de calma.
+5. **Suelo**: una loma negra (`suelo`) para que pisen y para llevar el texto.
+6. **Un plano lejano** después del cerrado: figuras de .16–.28 del alto y cielo enorme.
 
 ## Reglas medidas — C · Reel de la silueta roja con ventanas
 1. **Rojo de un solo canal**: tono 0°, saturación 100 %, verde y azul en 0. No es un sólido multiplicado: es la luminancia del plano
@@ -94,87 +72,86 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
    `88 · 7 · 5 · 5 · 36` (natural, tres ventanas rojas, rojo). El movimiento lo pone la persona (cabeza que sube 17.8 % del alto
    frenando; brazos de 52° a 0°), no la cámara.
 
-## Técnicas → escena y claves
-| Técnica | Escena / clave | Ejemplo mínimo |
-|---|---|---|
-| Material real a 1 bit | `sa_plano` | `{"scene":"sa_plano","dur":14,"src":"src/tierra.mp4","in":0.2,"niveles":[0.43,0.24],"clean":true,"look":"none"}` |
-| Niveles automáticos (% de negro y de blanco) | `niveles: [negro, blanco]` | `[0.6, 0.1]` plano oscuro · `[0.15, 0.5]` plano claro |
-| Umbral manual, punteado y resplandor | `umbral` | `{"contraste":1.9,"pivote":118,"bloom":0.55,"radio":0.028,"grano":1,"suave":0.55}` |
-| Sacudida a pasos / deriva / golpe | `sacudida` | `{"px":2,"cada":3}` · `{"deriva":[0,0.6],"cada":3}` · `{"golpes":[[7,0,52,2],[9,41,48,2]]}` |
-| Estrobo | `estrobo` | `{"cada":1,"gain":0.35}` |
-| Franja (letterbox vertical) | `banda` | `[0.3167,0.6833]` (por defecto) |
-| Tarjeta blanca de arranque/bucle | `sa_blanco` | `{"scene":"sa_blanco","dur":7}` |
-| Figura de brazos abiertos | `sa_figura` | `modo`: `cruz` · `busto` · `lejos` |
-| Contador digital | `sa_contador` | `{"base":"0:15","base2":"0:14","baja":13,"rz":17,"escala":0.82}` |
-| Letreros que se multiplican | `sa_letreros` | `{"palabra":"ALERTA","cuenta":[2,2,2,4,5,5,8],"rz":-68}` |
-| Remolino / rayos | `sa_espiral` | `{"brazos":5}` · `{"modo":"rayos"}` |
-| Ojo | `sa_ojo` | |
-| Esfera de retícula | `sa_esfera` | |
-| Silueta negra sobre color | `sa_silueta_roja` | `{"src":…,"matte":…,"rojo":"#e60000","sol":{"x":0.7,"y":0.24,"r":0.15},"patron":[…]}` |
-| Alternancia color / silueta | `patron` | `[[30,"color"],[4,"silueta"],[4,"color"],[4,"silueta"]]` |
-| Máscara que barre | 3.er elemento de la pieza | `{"tipo":"lineal","de":0,"a":1}` · `{"tipo":"franja","de":0.5,"a":0.5,"ancho":0.2}` · `{"tipo":"rect","x":0.5,"y":0.56,"w":0.6,"h":0.2}` |
-| Reel medido (rojo de un canal, natural, ventanas) | `sa_silueta_reel` (o `"perfil": "reel"`) | `{"scene":"sa_silueta_reel","src":"src/cielo_nubes.jpg","figura":{"modo":"abierto"},"patron":[…]}` |
-| Curva y viñeta del rojo | `curva`, `vineta`, `rojo`, `tope` | `[2.663, 0.0139]` · `0.124` · `"#ff0000"` · `"#fe0025"` |
-| Plano natural por mapa de degradado | `natural`, `suave`, `recorte`, `flip_v` | `{"mapa":"cielo_gris"}` · `{"mapa":"cielo_azul"}` · `false` (deja el material) |
-| Ventana fija por esquinas | 3.er elemento de la pieza | `{"tipo":"rect","x0":.3245,"y0":.4139,"x1":.7083,"y1":.6056}` |
-| Otro acabado dentro de la ventana | `dentro`, `gain`, `filo` | `{"tipo":"rect",…,"dentro":"claro"}` · `"negativo"` · `"color"` · `"silueta"` |
-| Persona dibujada por código | `figura` | `{"modo":"busto","sube":[[0,.178],[57,0]]}` · `{"modo":"abierto","brazos":[[0,52],[140,0]]}` |
-| Palabra del gancho / CTA | gfx `sa_texto` | `{"type":"sa_texto","text":"APRENDE","size":0.075,"weight":"Black","y":0.2,"start":0,"dur":30,"pop":5}` |
+## Destellos
 
-En todas las escenas `sa_*`: `"clean": true` y `"look": "none"` (el acabado del motor mancharía el blanco y el negro puros). No uses las
-claves `hold` ni `step` en estos planos; la cámara de una fuente va en `camara` (no en `cam`).
+Alternar blanco y negro prende y apaga el cuadro. El ejemplo se midió: **2.0 destellos en su peor segundo en 16:9 y 1.0 en 9:16**; las pautas de accesibilidad (WCAG 2.3.1) ponen el tope en **tres destellos por segundo**. Para no pasarlo: ningún plano a cuadro completo de menos de 7 cuadros junto a otro del tono contrario, letreros que se acumulan (`acumula`) en vez de reacomodarse cada cuadro, y nada de `estrobo` a cuadro completo: el reel original sí lo usa y aquí se quitó a propósito.
+
+## Las escenas, clave por clave
+
+Todo está en `scripts/kit/fx/sa_siluetas_contraste.py`. Siempre con `"clean": true` y `"look": "none"`.
+
+```json
+{"scene": "sa_figuras", "dur": 18, "clean": true, "look": "none", "fondo": 0, "banda": [0, 1], "tono": [8, 135, 0.85],
+ "figuras": [{"src": "src/el_saluda.mp4", "in": 0.45, "alto": 0.7, "ancla": [0.485, 0.995], "x": 0.5, "y": 0.70}]}
+```
+
+```json
+{"scene": "sa_silueta_reel", "dur": 60, "clean": true, "look": "none", "src": "src/cielo.mp4", "in": 1.0, "natural": {"mapa": "cielo_gris"},
+ "curva": [2.45, 0.0135], "rojo": "#cf121a", "tope": "#e2261f", "suelo": {"y": 0.835, "curva": 0.03},
+ "sol": {"src": "src/luna.mp4", "disco": [0.4766, 0.4102, 0.1954], "x": 0.5, "y": 0.3, "r": 0.22},
+ "figuras": [{"src": "src/ella_patada.mp4", "tiempo": [[0, 1.74], [59, 1.90]], "alto": 1.06, "ancla": [0.712, 0.934], "x": 0.275, "y": 0.85}],
+ "patron": [[45, "silueta"], [5, "silueta", {"tipo": "rect", "x0": 0.4, "y0": 0, "x1": 0.6, "y1": 0.82, "dentro": "claro"}], [10, "color"]]}
+```
+
+| Clave de `figuras` | Qué hace |
+|---|---|
+| `src`, `in`, `speed` | Toma filmada sobre negro, segundo y velocidad |
+| `tiempo` [[cuadro, segundo], …] | Frena y suelta la acción; entre dos cuadros interpola con flujo óptico |
+| `alto`, `ancla`, `x`, `y` | Tamaño de la toma (veces el alto del lienzo) y dónde cae su punto `ancla`: pon los pies |
+| `flip`, `rz` | Espejo y giro |
+| `mate` | `lim`, `pelo`, `cierra`, `limpia`, `tapa` |
+
+| Escena o gráfico | Claves |
+|---|---|
+| `sa_figuras` | `fondo` (gris, [arriba, abajo] o toma con `niveles` [negro, blanco]), `tono` [negro, blanco, gamma], `silueta`, `invertir`, `raya`, `sacudida`, `umbral` |
+| `sa_silueta_reel` | `figuras`, `sol`, `suelo`, `patron`, `curva`, `rojo`, `tope`, `persona` {gain, tinte, mezcla}; ventanas con `dentro` |
+| `sa_contador` | `cuenta` [de, a] en centésimas, `rotulo`, `placa`, `placa2`, `botones`, `activo`, `rz`, `escala` |
+| `sa_letreros` | `palabra`, `acumula`, `cada`, `de`, `max`, `sitios`; sin `acumula` se reacomodan cada cuadro, como en el reel, y destellan |
+| `sa_plano` | Cualquier toma a 1 bit: `niveles`, `umbral`, `camara` |
+| `sa_silueta_roja` | Con `matte` o MediaPipe, para personas que no están sobre negro; `hacer_matte.py` hornea la máscara |
+| `sa_reloj` (gráfico) | Reloj en el lugar del subtítulo: `cuenta`, `corre` |
+| `sa_texto` (gráfico) | `text`, `size` (.0285 en vertical, .050 en 16:9), `x`, `y`, `weight`, `caja` |
+| `sa_blanco`, `sa_figura`, `sa_espiral`, `sa_ojo`, `sa_esfera` | Iconos dibujados por código; no salen en este ejemplo |
 
 ## Receta
-1. **Lista de planos** con su duración en cuadros (copia el patrón de `build_edl.py` o usa 12–16 al inicio y 6–8 después). Decide para
-   cada uno si es oscuro o claro y altérnalos.
-2. **Material**: archivo de dominio público con formas grandes y fondo limpio (cielos, máquinas, multitudes, personas a contraluz).
-   Para lo que no exista en archivo (contador, letreros, figura, ojo, espiral) usa las escenas por código con **tu propio texto**.
-3. `cd scripts/examples/siluetas_contraste && python3 build_edl.py` → `edl.json`.
-4. **Stills primero**: `python3 ../../kit/proedit.py edl.json --still 40 /tmp/s.png` y hoja: `--sheet /tmp/h.jpg --every 5`.
-   Ajusta `niveles` hasta que cada plano tenga la proporción de negro/blanco que quieres.
-5. Render: `python3 ../../kit/proedit.py edl.json salida.mp4 --crf 14` (el punteado pide CRF bajo; con CRF alto se empasta).
-6. **Silueta roja**: hornea la máscara una vez (`SA_MODELOS=../../models python3 hacer_matte.py src/clip.mp4 src/clip_matte.mp4`,
-   necesita `mediapipe`), escribe el `patron` y renderiza `edl_roja.json`. Sin `matte`, la escena calcula la máscara en vivo.
 
-7. **Reel C**: `python3 build_edl_reel.py && python3 ../../kit/proedit.py edl_reel.json salida.mp4 --crf 15`. Para tu propia toma:
-   quita `figura`, pon tu clip en `src`, su máscara en `matte` y `"natural": false` si ya viene con el color que quieres (o deja el
-   mapa para llevarlo a la paleta medida). Cambia el orden y la posición de las ventanas, pero conserva la regla: tres ventanas
-   quietas de 5 cuadros, cada una más grande, y después el cuadro completo.
+1. **Una pregunta que el video conteste con imagen.** Aquí, «¿Cuánto dura una patada?». El golpe se guarda y se suelta a velocidad real, con reloj.
+2. **Orden**: gancho en rojo sin terminar la acción → tarjeta blanca con dos figuras diminutas → lo de antes en 1 bit (tres nombres, tres imágenes) → aprieta → tablero en ceros → acción real (13 cuadros) → el mismo instante detenido en rojo → plano lejano natural → rojo.
+3. **Material**: personas filmadas sobre negro, un cielo con nubes, un disco. Pose clara y traje liso.
+4. **Hoja en los dos formatos** y luego `python3 ../../kit/proedit.py edl.json salida.mp4 --crf 17` (con CRF más alto la trama se empasta).
 
-## QA
-- Histograma dentro de la franja: negro puro 35–45 %, blanco puro 28–42 %. Si los medios pasan de 35 %, el plano se ve gris: sube el contraste o usa `niveles`.
-- Ningún plano de material real dura más de 17 cuadros en A; los cortes caen en el cuadro exacto de la lista.
-- Barras negras en 0 (sin grano ni viñeta): revisa que el plano tenga `clean`.
-- El punteado no debe hervir en planos quietos (compara dos cuadros seguidos).
-- En B: la persona es negro puro (0) y el sol queda detrás de ella; revisa un cuadro de cada tipo de máscara; el borde del recorte no debe parpadear.
-- En C: canal verde en 0 en el rojo; mediana del rojo entre #8b0000 y #a30000; ninguna ventana se mueve dentro de sus 5 cuadros;
-  los cortes caen en 58·63·68·73·122·210·217·222·227 si rehaces el reel; el cielo natural queda en #96a9d7 o #9ea8bb (±6 por canal).
-- HyperFrames: `npx hyperframes measure energy REF.mp4 TUYO.mp4` (r ≥ 0.9, lag 0) y `measure look REF.mp4 --compare TUYO.mp4` (luma y contraste 0.9–1.1).
-- Nada con derechos: ni fotogramas de los reels de referencia ni personajes de animación. Todo el material en `CREDITS.md`.
+## Errores que la echan a perder
+
+- Siluetas de frente, con los brazos pegados: son un bulto.
+- Rojo liso sin nubes, sol de compás o recorte con filo negro: parece calcomanía.
+- Ventanas que se mueven o duran más de 7 cuadros.
+- Planos en gris medio dentro de A, o un objeto que en 1 bit no se reconoce.
 
 ## Formatos: 16:9 y 9:16
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/siluetas-alto-contraste.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
-A y B se midieron en vertical (1080×1920) y C en horizontal (1920×1080); las tres familias salen en los dos formatos.
+```bash
+python3 build_edl.py [--ailab] [--formato 16:9]   # edl.json · edl_169.json · edl_ailab.json · edl_ailab_169.json
+python3 build_edl_roja.py [--formato 16:9]        # receta B suelta: un solo plano de 6 s
+python3 build_edl_reel.py [ailab] [vertical]      # receta C, con persona dibujada por código
+```
 
-- **A · Edit 1‑bit**: `python3 build_edl.py --formato 16:9` escribe `edl_169.json` (sin argumento, el `edl.json` vertical de siempre). En vertical la imagen vive en la franja y 31.7 %–68.3 %; en 16:9 **llena el cuadro** (el plugin elige la franja si el plano no trae `"banda"`; en 1:1 deja una franja 1.534:1 centrada). El tablero del contador conserva su proporción medida y queda centrado. Mismos cortes, sacudidas y umbrales.
-- **B · Silueta roja**: `python3 build_edl_roja.py [ailab] --formato 16:9` escribe `edl_roja_169.json` / `edl_ailab_169.json`: `"banda": [0, 1]` (plano a cuadro completo), sol con `r` 0.11 (0.15 en vertical) y las mismas máscaras en fracción del cuadro.
-- **C · Reel con ventanas**: `python3 build_edl_reel.py --formato 9:16` equivale a `vertical` (`edl_reel_vertical.json`, `edl_reel_ailab_vertical.json`); `--formato 16:9` o nada, el horizontal. En vertical la figura se recorta de la fuente (`recorte`) y las ventanas se recalculan.
-- **Texto (`sa_texto`)**: `size` es fracción del alto. En 16:9 usa 0.12 para la palabra del gancho (y 0.12) y 0.05 para el cierre (y 0.88); en vertical 0.075 (y 0.20) y 0.03. Ningún texto pasa del 90 % del ancho. En vertical deja el cierre arriba de y 0.76 si lo vas a publicar en Reels/TikTok/Shorts.
-- En un EDL propio basta `"w"`/`"h"` (o `"formato": "9:16"`); quita `"banda"` de los planos A para que el plugin la elija.
+En **16:9** la persona va a un lado y la frase al otro; sobre fondos mezclados la frase lleva franja negra. En **9:16** el rojo llena el cuadro, los acercamientos viven en la franja y las figuras de pie la rompen; todo el texto cae en y .738, dentro del área segura.
 
 ## Versión AI Lab School
-- **Color**: rojo → **naranja #ff7a1a** (`"rojo": "#ff7a1a"`), sol en naranja claro `#ffb37a`; el resto negro y blanco. En A se queda en blanco y negro puro.
-- **Tipografía**: Montserrat Black. **Una sola palabra** en el gancho (primeros 30 cuadros, `sa_texto` con `pop` de 5 cuadros); después, sin título en pantalla.
-- **Sin zooms repetidos**: la cámara casi no se mueve (1.0→1.05 en todo el plano); el ritmo lo dan la alternancia y los cortes.
-- **Cierre**: placa naranja con texto negro, «Comenta IA y síguenos» (comentar y seguir), últimos 36 cuadros.
-- Textos de ejemplo sobre IA y aprendizaje: contador «TIEMPO RESTANTE», letreros «ALERTA», gancho «APRENDE».
-- Listo para usar: `python3 build_edl_roja.py ailab && python3 ../../kit/proedit.py edl_ailab.json salida.mp4`.
-- Reel C de marca: `python3 build_edl_reel.py ailab vertical && python3 ../../kit/proedit.py edl_reel_ailab_vertical.json salida.mp4`
-  (naranja #ff7a1a con tope #ffd9a8, «APRENDE» solo en los primeros 58 cuadros, CTA en los últimos 36, cámara fija).
+
+`--ailab`: el rojo pasa a naranja #ff7a1a, letra Montserrat Bold y cierre «Comenta «YA» y síguenos».
+
+## Qué cambió en esta versión
+
+- Ejemplo nuevo con dos taekwondistas filmados (antes, película de archivo y figuras dibujadas).
+- Recorte propio para tomas sobre negro, cámara lenta por flujo óptico, varias personas en un cielo, sol filmado y suelo.
+- Trama por difusión de error, tablero rediseñado, letreros que se acumulan y reloj.
+
+**Por debajo del reel**: en A el original salta entre más mundos (24 planos en 9 s) y su dibujo da líneas más limpias que la piel filmada; en B la persona del reel está de verdad a contraluz y aquí va compuesta sobre el cielo.
 
 ## Piezas que embonan
 

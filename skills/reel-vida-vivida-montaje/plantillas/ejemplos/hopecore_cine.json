@@ -1,28 +1,40 @@
 {
  "preset": "hopecore_cine",
  "orden": "lista",
- "musica": "pista_emotiva.mp3",
+ "musica": "material/musica_prueba.wav",
+ "musica_prueba": [
+  "--bpm",
+  120,
+  "--dur",
+  40,
+  "--intro-compases",
+  1
+ ],
  "salida": "hope.mp4",
- "voz": {
-  "ruta": "voz.wav",
-  "estilo": "normal",
-  "inicio": 0.3
- },
+ "_nota": "Con voz: agrega \"voz\": {\"ruta\": \"voz.wav\", \"estilo\": \"normal\", \"inicio\": 0.3}",
  "medios": [
   {
-   "ruta": "clips/a.mp4",
-   "texto": "un día|vas a comer"
+   "ruta": "material/ventana.mp4",
+   "texto": "un día cualquiera"
   },
   {
-   "ruta": "clips/b.mp4",
-   "texto": "tu última comida"
+   "ruta": "material/mano.mp4",
+   "texto": "alguien va a decir"
+  },
+  {
+   "ruta": "material/grupo.mp4",
+   "texto": "¿y si nos quedamos|otro rato?"
+  },
+  {
+   "ruta": "material/chispa.mp4",
+   "texto": "di que sí."
   }
  ],
  "cierre": {
   "tipo": "foto_grupal",
-  "medio": "clips/final.jpg",
+  "medio": "material/fuego.mp4",
   "pulsos": 6,
-  "texto": "filma tu vida",
+  "texto": "quédate otro rato",
   "y": 0.28
  }
 }

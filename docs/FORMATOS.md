@@ -455,3 +455,63 @@ No tienen un «look» propio: preparan, ordenan, dan sonido o revisan. Esto es l
 ### [`guion-reels-motivacionales`](../skills/guion-reels-motivacionales)
 
 ![guion-reels-motivacionales: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/guion-reels-motivacionales/ejemplo.jpg)
+
+## [`osciloscopio-mensaje`](../skills/osciloscopio-mensaje)
+
+![osciloscopio-mensaje en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/osciloscopio-mensaje-formatos.webp)
+
+[Cuadros fijos](../skills/osciloscopio-mensaje/formatos.jpg) · Ejemplo: [`examples/osciloscopio/edl.json`](../examples/osciloscopio/edl.json) (16:9) · [`examples/osciloscopio/edl_916.json`](../examples/osciloscopio/edl_916.json) (9:16)
+
+## [`franjas-que-arman-la-toma`](../skills/franjas-que-arman-la-toma)
+
+![franjas-que-arman-la-toma en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/franjas-que-arman-la-toma-formatos.webp)
+
+[Cuadros fijos](../skills/franjas-que-arman-la-toma/formatos.jpg) · Ejemplo: [`examples/franjas/edl.json`](../examples/franjas/edl.json) (16:9) · [`examples/franjas/edl_916.json`](../examples/franjas/edl_916.json) (9:16)
+
+## [`mundos-de-color`](../skills/mundos-de-color)
+
+![mundos-de-color en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/mundos-de-color-formatos.webp)
+
+[Cuadros fijos](../skills/mundos-de-color/formatos.jpg) · Ejemplo: [`examples/mundos_color/edl.json`](../examples/mundos_color/edl.json) (16:9) · [`examples/mundos_color/edl_916.json`](../examples/mundos_color/edl_916.json) (9:16)
+
+## [`pila-de-fotos-que-crece`](../skills/pila-de-fotos-que-crece)
+
+![pila-de-fotos-que-crece en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/pila-de-fotos-que-crece-formatos.webp)
+
+[Cuadros fijos](../skills/pila-de-fotos-que-crece/formatos.jpg) · Ejemplo: [`examples/pila_fotos/edl.json`](../examples/pila_fotos/edl.json) (16:9) · [`examples/pila_fotos/edl_916.json`](../examples/pila_fotos/edl_916.json) (9:16)
+
+## [`rotoscopia-garabato`](../skills/rotoscopia-garabato)
+
+![rotoscopia-garabato en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/rotoscopia-garabato-formatos.webp)
+
+[Cuadros fijos](../skills/rotoscopia-garabato/formatos.jpg) · Ejemplo: [`examples/rotoscopia_garabato/edl.json`](../examples/rotoscopia_garabato/edl.json) (16:9) · [`examples/rotoscopia_garabato/edl_916.json`](../examples/rotoscopia_garabato/edl_916.json) (9:16)
+
+## [`deporte-monocromo-un-acento`](../skills/deporte-monocromo-un-acento)
+
+![deporte-monocromo-un-acento en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/deporte-monocromo-un-acento-formatos.webp)
+
+[Cuadros fijos](../skills/deporte-monocromo-un-acento/formatos.jpg) · Ejemplo: [`examples/monocromo_acento/edl.json`](../examples/monocromo_acento/edl.json) (16:9) · [`examples/monocromo_acento/edl_916.json`](../examples/monocromo_acento/edl_916.json) (9:16)
+
+## [`toma-en-nube-de-puntos`](../skills/toma-en-nube-de-puntos)
+
+![toma-en-nube-de-puntos en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/toma-en-nube-de-puntos-formatos.webp)
+
+[Cuadros fijos](../skills/toma-en-nube-de-puntos/formatos.jpg) · Ejemplo: [`examples/nube_puntos/edl.json`](../examples/nube_puntos/edl.json) (16:9) · [`examples/nube_puntos/edl_916.json`](../examples/nube_puntos/edl_916.json) (9:16)
+
+## [`visor-de-videocamara`](../skills/visor-de-videocamara)
+
+![visor-de-videocamara en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/visor-de-videocamara-formatos.webp)
+
+[Cuadros fijos](../skills/visor-de-videocamara/formatos.jpg) · Ejemplo: [`examples/visor_camara/edl.json`](../examples/visor_camara/edl.json) (16:9) · [`examples/visor_camara/edl_916.json`](../examples/visor_camara/edl_916.json) (9:16)
+
+## [`frase-en-tubo-crt`](../skills/frase-en-tubo-crt)
+
+![frase-en-tubo-crt en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/frase-en-tubo-crt-formatos.webp)
+
+[Cuadros fijos](../skills/frase-en-tubo-crt/formatos.jpg) · Ejemplo: [`examples/frase_tubo/edl.json`](../examples/frase_tubo/edl.json) (16:9) · [`examples/frase_tubo/edl_916.json`](../examples/frase_tubo/edl_916.json) (9:16)
+
+## [`datamosh-macrobloques`](../skills/datamosh-macrobloques)
+
+![datamosh-macrobloques en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/datamosh-macrobloques-formatos.webp)
+
+[Cuadros fijos](../skills/datamosh-macrobloques/formatos.jpg) · Ejemplo: [`examples/datamosh/edl.json`](../examples/datamosh/edl.json) (16:9) · [`examples/datamosh/edl_916.json`](../examples/datamosh/edl_916.json) (9:16)

@@ -124,6 +124,8 @@ Escena completa: `{"scene": "te_barrido", "src": "…", "texto": "empieza|tú", 
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/texto-y-escena.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 ## Cómo usarla
 1. Escribe primero la frase y marca qué palabra importa. La técnica sale de lo que dice la frase, no al revés.
 2. Arma tu EDL con la skill de estilo que toque o parte de `scripts/examples/texto_escena/build_edl.py`. **Para combinarla con otra skill del kit**, copia `scripts/kit/fx/te_texto_escena.py` a la carpeta `scripts/kit/fx/` de esa skill y las fuentes que falten a su `scripts/kit/fonts/`. En el repo completo ya están juntos.

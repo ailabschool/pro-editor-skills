@@ -55,12 +55,17 @@ Efectos por plano (`"post"`): `tm_matriz` pasa cualquier plano por la matriz de 
 - **Papel**: gris claro al centro, más oscuro hacia las esquinas, con vetas horizontales finas; franja de color azul hacia afuera y roja hacia adentro.
 - **Texto**: sans de peso normal, tinta casi negra, alto de mayúscula ≈ 9 % del lado corto; blanco en negrita sobre negro.
 - **Matriz**: tres dibujos de celda medidos (cuadros, trama y barras); la celda se achica sola si la palabra es larga. El brillo decide el dibujo de la celda, no su color.
+- **Color de las capturas**: son fondo, no protagonistas. Todas pasan por la misma tinta (papel gris, hueso y noche) y el único acento
+  es la brasa de la llama; `_etalona()` de `build_edl.py` les deja 16 a 62 % de su saturación y sin blancos ni negros puros. Con
+  capturas a todo color (amarillo, magenta, azul de botón) la pila parece un muestrario: pásalas por la misma función.
 - **Una idea por plano** y nunca dos golpes del mismo tipo seguidos.
 
 ## Formatos: 16:9 y 9:16
 `python3 build_edl.py --formato 16:9` o `--formato 9:16`. Los tamaños van en fracción del lado corto y el texto se reduce solo si no cabe en el área segura; en vertical el golpe va a una palabra por arco, la caja se sale por la derecha como en el original y el cohete despega a la izquierda. `formatos.jpg` muestra los dos.
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/tecleo-matriz-de-puntos.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
 
 ## Cómo usarla con tu contenido
 1. Escribe 8–12 frases de 2–5 palabras (máximo ~26 letras por frase) y marca 3–4 palabras de golpe.

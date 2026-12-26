@@ -1,0 +1,26 @@
+{
+ "idea": "Un día entero en veintiocho segundos: cada hora trae lo que sonaba ahí y la música solo la acompaña. A las 11:47 baja y queda el fuego, porque nadie se quería ir.",
+ "dur": 28.0,
+ "musica": {
+  "titulo": "Just Keep Walking", "autor": "Michael Ramir C.", "url": "https://assets.mixkit.co/music/963/963.mp3",
+  "tramos": [
+   {"de": 0, "a": 3.0, "ini": 21.33, "vol": -6, "agudos": 1500, "entra": 0.3, "que": "el mejor día"},
+   {"de": 3.0, "a": 23.5, "vol": 0, "que": "de 8:12 a 11:47"},
+   {"de": 23.5, "a": 28.0, "vol": -8, "agudos": 1200, "sale": 3.0, "que": "todos se acuerdan"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/17/17.wav", "vol": -9, "pan": 0.3, "pico": 0.14, "antes": 0.04, "cola": 4.6, "sale": 1.2, "que": "pájaros"},
+  {"s": 3.02, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -10, "pan": -0.2, "pico": 0.35, "antes": 0.2, "cola": 0.35, "que": "la cortina"},
+  {"s": 5.6, "url": "https://assets.mixkit.co/active_storage/sfx/1921/1921.wav", "vol": -10, "pan": -0.2, "pico": 1.11, "antes": 0.1, "cola": 1.0, "sale": 0.3, "que": "el pasto"},
+  {"s": 6.55, "url": "https://assets.mixkit.co/active_storage/sfx/57/57.wav", "vol": -13, "pan": 0.2, "antes": 0.05, "cola": 1.2, "sale": 0.3, "que": "ganó el perro"},
+  {"s": 8.52, "url": "https://assets.mixkit.co/active_storage/sfx/2108/2108.wav", "vol": -6, "pan": -0.1, "pico": 0.155, "antes": 0.03, "cola": 0.45, "que": "un balón"},
+  {"s": 9.6, "url": "https://assets.mixkit.co/active_storage/sfx/2108/2108.wav", "vol": -9, "pan": 0.4, "vel": 1.06, "pico": 0.155, "antes": 0.03, "cola": 0.4, "agudos": 2500, "que": "el balón, lejos"},
+  {"s": 11.05, "url": "https://assets.mixkit.co/active_storage/sfx/154/154.wav", "vol": -6, "antes": 0.05, "cola": 1.0, "que": "brindamos por nada"},
+  {"s": 14.1, "url": "https://assets.mixkit.co/active_storage/sfx/1172/1172.wav", "vol": -12, "pan": 0.3, "pico": 8.0, "antes": 0.1, "cola": 2.4, "sale": 0.6, "que": "una vuelta sin rumbo"},
+  {"s": 16.55, "url": "https://assets.mixkit.co/active_storage/sfx/2116/2116.wav", "vol": -14, "pan": -0.2, "vel": 0.9, "pico": 1.11, "antes": 0.04, "cola": 0.4, "agudos": 1500, "que": "el leño"},
+  {"s": 17.3, "url": "https://assets.mixkit.co/active_storage/sfx/1330/1330.wav", "vol": -8, "pan": 0.1, "pico": 4.0, "antes": 0.5, "cola": 10.2, "sale": 2.5, "que": "el fuego"},
+  {"s": 19.6, "url": "https://assets.mixkit.co/active_storage/sfx/2835/2835.wav", "vol": -12, "pan": 0.2, "antes": 0.05, "cola": 0.9, "sale": 0.3, "que": "la taza"}
+ ],
+ "sale": 2.0
+}

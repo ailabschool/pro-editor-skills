@@ -6,8 +6,34 @@
 
 Fuentes del sistema que usa `montaje.py` si están instaladas (no se incluyen): Inter (OFL 1.1), Crimson Text (OFL 1.1), Anonymous Pro (OFL 1.1), DejaVu (libre) como respaldo.
 
-La skill no trae música ni imágenes: usa el material del usuario. Para pruebas, `scripts/musica_prueba.py` genera música por código (sin derechos).
+La skill no trae música ni clips. Para pruebas, `scripts/musica_prueba.py` genera música por código (sin derechos).
 
-Material de la prueba en `skills/reel-vida-vivida-montaje/ejemplos/` (no se empaqueta con la skill):
-- Clark Family Home Movies, «Xmas 1950 Kids Play in the Yard» (castaoca_000151) y «R.B. and girls Croquet Seaplane; Catalina» (castaoca_000145), archive.org, Public Domain Mark 1.0.
-- Colaci Home Movies: Family 1952-1956 (Part I) (colachi_home_movies_1), archive.org, dominio público (creativecommons.org/licenses/publicdomain).
+## Tomas del ejemplo «El mejor día del año»
+
+Licencia gratuita de video de Mixkit: uso personal y comercial dentro de un video, sin redistribuir el clip suelto. Todas existen en 1080, que es como Mixkit publica las que permiten uso comercial. Las baja `scripts/material.py`; no se incluyen.
+
+| Archivo | Página |
+|---|---|
+| `material/grupo.mp4` | https://mixkit.co/free-stock-video/42730/ |
+| `material/terraza.mp4` | https://mixkit.co/free-stock-video/42716/ |
+| `material/ventana.mp4` | https://mixkit.co/free-stock-video/42717/ |
+| `material/espejo.mp4` | https://mixkit.co/free-stock-video/42723/ |
+| `material/pasos.mp4` | https://mixkit.co/free-stock-video/42745/ |
+| `material/perro.mp4` | https://mixkit.co/free-stock-video/42747/ |
+| `material/miran.mp4` | https://mixkit.co/free-stock-video/42746/ |
+| `material/balon.mp4` | https://mixkit.co/free-stock-video/42742/ |
+| `material/mano.mp4` | https://mixkit.co/free-stock-video/42724/ |
+| `material/brindis.mp4` | https://mixkit.co/free-stock-video/42718/ |
+| `material/copa.mp4` | https://mixkit.co/free-stock-video/42732/ |
+| `material/platica.mp4` | https://mixkit.co/free-stock-video/42721/ |
+| `material/reflejo.mp4` | https://mixkit.co/free-stock-video/42728/ |
+| `material/sol.mp4` | https://mixkit.co/free-stock-video/42729/ |
+| `material/lena.mp4` | https://mixkit.co/free-stock-video/42766/ |
+| `material/manos.mp4` | https://mixkit.co/free-stock-video/42763/ |
+| `material/chispa.mp4` | https://mixkit.co/free-stock-video/42762/ |
+| `material/taza.mp4` | https://mixkit.co/free-stock-video/42764/ |
+| `material/bombon.mp4` | https://mixkit.co/free-stock-video/42760/ |
+| `material/humo.mp4` | https://mixkit.co/free-stock-video/42759/ |
+| `material/fuego.mp4` | https://mixkit.co/free-stock-video/42757/ |
+
+Las personas que salen no se identifican ni recomiendan nada. La música del ejemplo la genera `scripts/musica_prueba.py`.

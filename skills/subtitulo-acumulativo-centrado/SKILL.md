@@ -12,18 +12,37 @@ Medido en `DgseSddIpQy` (los cinco analistas coincidieron salvo en un punto, res
 Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se usa desde el repo o desde el paquete de `montaje-documental-hipercorte`. Si eres un agente, no te saltes estos pasos.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH. Las fuentes vienen en `kit/fonts`; si falta una, el motor se detiene y lo dice.
-2. **Comprueba tu máquina**: `python3 kit/verificar.py examples/demo-hipercorte` debe terminar en «Todo listo» (su material viene en el repo).
-3. **Con tu contenido** cambia textos, clips y tiempos; no cambies tamaños, curvas ni colores de las reglas: son las medidas del video de referencia.
-4. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
+2. **Trae el material del ejemplo**: `python3 kit/material.py examples/hipercorte_tecnicas`. La carta, la tabla y el satélite ya vienen; los clips de Coverr se bajan porque su licencia no permite repartirlos sueltos.
+3. **Comprueba tu máquina**: `python3 kit/verificar.py examples/hipercorte_tecnicas` debe terminar en «Todo listo».
+4. **Parte del ejemplo de esta skill**: `examples/hipercorte_tecnicas/edl_acumulativo_169.json` y `edl_acumulativo_916.json`; los escribe `build_edl.py --cual acumulativo`. Cambia material, textos y tiempos; deja tamaños y curvas.
+5. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12 --escala 0.4`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
+
+## El ejemplo, frase por frase (10.7 s)
+
+Una sola idea, contada solo con este subtítulo:
+
+> Lo que viaja / hasta la playa / no es el agua. / El agua se queda / donde está. / Lo que llega / es el viento / **de hace dos días.** / Y tú le dices / ola.
+
+| Decisión | Cómo está hecha |
+|---|---|
+| Cada frase es un plano | La frase nueva cae en el corte o 1 cuadro después |
+| Una palabra cada 6–8 cuadros | Alcanza a leerse sin voz |
+| Una sola línea crece | «de hace dos días», sobre negro, a los 7 s |
+| Silencio antes del remate | «ola» va sola, 32 cuadros, sobre la ola |
+| Sujeto fuera del centro | El surfista va a la izquierda o arriba; el hombre, a la derecha |
+
+```json
+"caption_style": {"size": 0.0625, "weight": "Inter-Medium", "color": "#ffffff", "tracking": -0.035, "shadow": 0, "x": 0.5, "y": 0.505, "max_w": 0.9}
+```
 
 ## Especificación
 
 | Cosa | Valor |
 |---|---|
-| Fuente | Sans geométrica peso Medium. Salida propia: Montserrat SemiBold (iguala el grosor de la referencia). |
-| Tamaño | Altura de mayúscula 4.5–4.7 % del alto (≈68 px de fuente en 1080). En el EDL: `size` 0.064 en 16:9, 0.036 en 9:16. |
-| Color | Blanco frío `#ecf5fa`. Sin borde, sin caja, sin sombra visible. |
-| Tracking | −2 a −3 %. Minúsculas salvo inicial y nombres propios. |
+| Fuente | `Inter-Medium`, la más cercana a la del reel. |
+| Tamaño | Altura de mayúscula 4.5–4.7 % del alto (≈68 px de fuente en 1080). En el EDL: `size` 0.0625 en 16:9, 0.0355 en 9:16. |
+| Color | Blanco `#ffffff`. Sin borde, sin caja, `shadow` 0. |
+| Tracking | −3.5 %. Minúsculas salvo inicial y nombres propios. |
 | Posición | Una línea, centro del cuadro (línea base al 52.6 % del alto). |
 | Maquetación | **La frase completa se maqueta centrada y cada palabra aparece en su posición final.** La primera palabra queda a la izquierda del centro; nada se mueve al llegar las demás. |
 | Animación por palabra | Ninguna. Aparece de golpe en 1 cuadro. |
@@ -67,14 +86,16 @@ Con voz: saca los tiempos por palabra de la transcripción alineada y conviérte
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/subtitulo-acumulativo-centrado.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
+Arriba, seis momentos de `edl_acumulativo_169.json`; abajo, los mismos en `edl_acumulativo_916.json`. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 El subtítulo es el mismo en los dos formatos: mide lo mismo sobre el lado corto y va al centro.
 
 | | 16:9 (1920×1080) | 9:16 (1080×1920) |
 |---|---|---|
-| `caption_style.size` (fracción del alto) | 0.064 (≈69 px) | 0.036 (≈69 px; es el valor por defecto si no pones `size`) |
-| `caption_style.max_w` | 0.9 | 0.86 (área segura) |
+| `caption_style.size` (fracción del alto) | 0.0625 (≈68 px) | 0.0355 (≈68 px) |
+| `caption_style.max_w` | 0.9 | 0.84 (área segura) |
 | Posición | `y` 0.505 | `y` 0.505; entre 0.13 y 0.76 si lo mueves |
 | Frase | ≤ 4 palabras en un renglón | 2–3 palabras por renglón; si no cabe se parte sola en renglones centrados |
 
@@ -88,3 +109,8 @@ El subtítulo es el mismo en los dos formatos: mide lo mismo sobre el lado corto
 - Recentrar la línea cada vez que entra una palabra: se ve temblorosa. Posiciones finales siempre.
 - Fundidos o escalas por palabra: rompen el estilo.
 - Sombra o caja para «legibilidad»: no; se acepta bajo contraste 2–3 cuadros.
+- La palabra clave encima de una cara o una mano: mueve al sujeto con `cam`, no el texto.
+
+## Qué cambió en esta versión
+- Ejemplo propio con clips modernos; antes mostraba cuadros de la demo en blanco y negro.
+- `Inter-Medium` sin sombra en lugar de Montserrat SemiBold: mismo grosor y ancho que en el reel.

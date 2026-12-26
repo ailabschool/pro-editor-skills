@@ -7,66 +7,100 @@
   "dur": "auto"
  },
  "words": "words_vertical.json",
+ "look_video": "eq=contrast=1.25:saturation=0.55:gamma=1.25,colorbalance=rs=-0.04:bs=0.07",
  "vhs": {
   "scanlines": 0,
-  "grano": 0.05,
+  "grano": 0.02,
   "jitter": 0.0
  },
  "escenas": [
   {
+   "borrar": {
+    "tele_amenaza": [
+     904,
+     950,
+     130,
+     40
+    ]
+   },
    "layout": "voz_vertical",
    "fondo": {
     "tipo": "imagen",
-    "src": "material/noche_*.jpg",
-    "intervalo": 1.0,
-    "filtro": {
-     "duotono": [
-      "#05070F",
-      "#9DB4D8"
-     ]
-    }
+    "src": [
+     "material/tele_amenaza.mp4",
+     "material/patio.mp4"
+    ],
+    "intervalo": 1.1
    },
-   "texto": "¿a qué le tienes miedo? |"
+   "foco_de": {
+    "tele_amenaza": [
+     0.47,
+     0.5
+    ],
+    "patio": [
+     0.9,
+     0.5
+    ]
+   },
+   "texto": "¿cuándo fue la última vez |"
   },
   {
    "layout": "voz_vertical",
    "entrada": "destello",
    "fondo": {
     "tipo": "imagen",
-    "src": "material/mar_*.jpg",
-    "intervalo": 1.0,
-    "filtro": {
-     "duotono": [
-      "#05070F",
-      "#D8B48A"
-     ]
-    }
+    "src": [
+     "material/mesa.mp4",
+     "material/costura.mp4"
+    ],
+    "intervalo": 1.0
    },
-   "texto": "al qué dirán, a empezar tarde | *miedo*",
+   "foco_de": {
+    "mesa": [
+     0.3,
+     0.6
+    ],
+    "costura": [
+     0.3,
+     0.5
+    ]
+   },
+   "texto": "que compusiste algo | *tuyo?*",
    "clave": {
-    "color": "#C0262D"
+    "color": "#C0362D",
+    "tam": 0.26
    }
   },
   {
    "layout": "voz_vertical",
    "fondo": {
     "tipo": "imagen",
-    "src": "material/calle_*.jpg",
-    "intervalo": 1.0,
-    "filtro": {
-     "bn": true
-    }
+    "src": [
+     "material/radio.mp4",
+     "material/baila.mp4"
+    ],
+    "intervalo": 1.1
    },
-   "texto": "y aun así | *levántate*",
+   "foco_de": {
+    "radio": [
+     0.75,
+     0.5
+    ],
+    "baila": [
+     0.45,
+     0.5
+    ]
+   },
+   "texto": "empieza por lo más chico | *hoy.*",
    "chispa": false
   },
   {
    "layout": "final",
    "sin_voz": true,
-   "dur": 2.5,
+   "dur": 2.0,
    "entrada": "fundido",
-   "logo": "TU MARCA",
-   "eslogan": "#TUESLOGAN"
+   "logo": "LA COMPOSTURA",
+   "eslogan": "TALLER DE REPARACIÓN"
   }
  ]
 }

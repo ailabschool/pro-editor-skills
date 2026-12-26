@@ -91,6 +91,8 @@ Tipografías con nombre: `sans`, `sans_xb`, `sans_bk`, `fina` (Elsie Swash Caps)
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/subtitulo-palabra-cambia-tipografia.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 `python3 build_edl.py --formato 16:9` o `9:16`. El ciclo no depende del formato: todo va en fracción del lado corto. Lo que cambia es el encuadre y el acomodo.
 
 | | 16:9 | 9:16 |

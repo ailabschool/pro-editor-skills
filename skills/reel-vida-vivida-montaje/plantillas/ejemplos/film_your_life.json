@@ -1,9 +1,77 @@
 {
  "preset": "film_your_life",
- "medios": "mi_carpeta/",
- "orden": "fecha",
- "musica": "cancion.mp3",
- "musica_inicio": 32.0,
+ "medios": [
+  {
+   "ruta": "material/grupo.mp4"
+  },
+  {
+   "ruta": "material/ventana.mp4"
+  },
+  {
+   "ruta": "material/perro.mp4"
+  },
+  {
+   "ruta": "material/brindis.mp4"
+  },
+  {
+   "ruta": "material/mano.mp4"
+  },
+  {
+   "ruta": "material/copa.mp4"
+  },
+  {
+   "ruta": "material/miran.mp4"
+  },
+  {
+   "ruta": "material/sol.mp4"
+  },
+  {
+   "ruta": "material/balon.mp4"
+  },
+  {
+   "ruta": "material/taza.mp4"
+  },
+  {
+   "ruta": "material/chispa.mp4"
+  },
+  {
+   "ruta": "material/espejo.mp4"
+  },
+  {
+   "ruta": "material/bombon.mp4"
+  },
+  {
+   "ruta": "material/pasos.mp4"
+  },
+  {
+   "ruta": "material/reflejo.mp4"
+  },
+  {
+   "ruta": "material/humo.mp4"
+  },
+  {
+   "ruta": "material/lena.mp4"
+  },
+  {
+   "ruta": "material/platica.mp4"
+  },
+  {
+   "ruta": "material/terraza.mp4"
+  },
+  {
+   "ruta": "material/manos.mp4"
+  }
+ ],
+ "orden": "lista",
+ "musica": "material/musica_prueba.wav",
+ "musica_prueba": [
+  "--bpm",
+  120,
+  "--dur",
+  40,
+  "--intro-compases",
+  1
+ ],
  "duracion": 18,
  "salida": "film.mp4",
  "textos": [
@@ -23,9 +91,9 @@
  ],
  "cierre": {
   "tipo": "foto_grupal",
-  "medio": "mi_carpeta/foto_grupal.jpg",
+  "medio": "material/fuego.mp4",
   "pulsos": 6,
-  "pregunta": "¿Qué momento volverías a vivir?",
+  "pregunta": "¿Qué día volverías a vivir?",
   "pregunta_y": 0.8
  }
 }

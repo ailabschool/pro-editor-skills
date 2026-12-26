@@ -8,36 +8,126 @@
  },
  "words": "words_ejemplo.json",
  "adelanto": 0.0,
- "barras": {
-  "arriba": "parte 1/3",
-  "color_texto": "#8A8A8A"
+ "paleta": {
+  "verde": "#20463F",
+  "ladrillo": "#B0301D",
+  "mostaza": "#CF9420",
+  "crema": "#E8DDB0",
+  "amarillo": "#F2CC52",
+  "rojo": "#B0301D",
+  "rojo_claro": "#E4543A"
  },
+ "look_video": "eq=contrast=1.1:saturation=0.86:gamma=0.97,colorbalance=rs=0.03:bs=-0.05:rh=0.03:bh=-0.05",
+ "fuente_clave": "base",
+ "tinta": 1.0,
+ "escala_texto": {
+  "h": 1.17,
+  "v": 1.05
+ },
+ "empuje": 0.022,
  "vhs": {
-  "scanlines": 0.16,
-  "grano": 0.02,
-  "jitter": 0.04
+  "scanlines": 0.12,
+  "grano": 0.018,
+  "jitter": 0.03
  },
  "escenas": [
   {
-   "layout": "centrado",
+   "borrar": {
+    "tele_amenaza": [
+     904,
+     950,
+     130,
+     40
+    ]
+   },
+   "look": "eq=contrast=1.22:saturation=1.12:gamma=1.5,colorbalance=rs=0.02:bs=-0.03:rh=0.05:bh=-0.05",
+   "layout": "diagonal",
    "entrada": "iris",
-   "parentesis": true,
-   "tam_texto": 0.11,
+   "reglas": false,
    "fondo": {
     "tipo": "imagen",
-    "src": "material/mapa_celeste2.jpg",
-    "filtro": {
-     "duotono": [
-      "#06123A",
-      "#3A6BFF"
+    "src": "material/tele_amenaza.mp4",
+    "oscurecer": 0.5
+   },
+   "texto": "LA TELE | YA NO / *PRENDE.*",
+   "acercar": 1.12,
+   "v": {
+    "acercar": 1.0,
+    "foco_de": {
+     "tele_amenaza": [
+      0.47,
+      0.5
      ]
     }
-   },
-   "texto": "ME CANSA / QUE NOS / PIDAN"
+   }
   },
   {
+   "borrar": {
+    "tele_golpe": [
+     900,
+     888,
+     90,
+     32
+    ],
+    "tele_patada": [
+     990,
+     772,
+     150,
+     95
+    ]
+   },
+   "look": "eq=contrast=1.22:saturation=1.12:gamma=1.5,colorbalance=rs=0.02:bs=-0.03:rh=0.05:bh=-0.05",
    "layout": "diagonal",
-   "texto": "ELEGIR / UNA SOLA | COSA / *PARA SIEMPRE.*"
+   "reglas": false,
+   "fondo": {
+    "tipo": "imagen",
+    "src": [
+     "material/tele_golpe.mp4",
+     "material/tele_patada.mp4"
+    ],
+    "oscurecer": 0.5,
+    "intervalo": 0.62
+   },
+   "texto": "OPCIÓN UNO: | *A GOLPES.*",
+   "acercar": 1.25,
+   "foco_de": {
+    "tele_golpe": [
+     0.3,
+     0.7
+    ],
+    "tele_patada": [
+     0.55,
+     0.5
+    ]
+   },
+   "desde": {
+    "tele_golpe": 0,
+    "tele_patada": 0.6
+   },
+   "v": {
+    "foco_de": {
+     "tele_golpe": [
+      0.33,
+      0.6
+     ],
+     "tele_patada": [
+      0.6,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "layout": "media",
+   "entrada": "barrido",
+   "color_barrido": "ladrillo",
+   "panel": "ladrillo",
+   "imagenes": "material/patio.mp4",
+   "foco": [
+    0.95,
+    0.5
+   ],
+   "texto": "OPCIÓN DOS: | *COMPRAR / OTRA.*"
   },
   {
    "layout": "papel",
@@ -45,160 +135,266 @@
     "tipo": "papel",
     "color": "papel"
    },
-   "texto": "MAÑANERO _NOCTURNO_ / SERIO | *CURIOSO*"
+   "texto": "HAY UNA | *TERCERA.*"
   },
   {
-   "layout": "escalonado",
-   "texto": "{g}como si / FUERAS / {g}un solo | *CAJÓN.*",
+   "layout": "diagonal",
+   "reglas": false,
+   "ovalo": true,
+   "fondo": {
+    "tipo": "imagen",
+    "src": "material/mesa.mp4",
+    "oscurecer": 0.5,
+    "foco": [
+     0.3,
+     0.6
+    ]
+   },
+   "texto": "ANTES DE / TIRARLA, | *ÁBRELA.*"
+  },
+  {
+   "layout": "circulo",
+   "lado": "izq",
+   "reglas": true,
+   "imagenes": [
+    "../../assets/laminas/television.jpg",
+    "../../assets/laminas/camara.jpg",
+    "../../assets/laminas/fonografo.jpg",
+    "../../assets/laminas/foco.jpg",
+    "../../assets/laminas/costura.jpg"
+   ],
+   "filtro": {
+    "duotono": [
+     "#1B1712",
+     "#EADFB4"
+    ]
+   },
+   "acercar": 1.15,
+   "intervalo": 0.17,
+   "texto": "CASI NUNCA / HAY UN / *MISTERIO.*",
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "layout": "tarjeta",
+   "fondo": {
+    "tipo": "papel",
+    "color": "verde",
+    "fuerza": 12
+   },
+   "respaldo": "amarillo",
+   "imagenes": [
+    "../../assets/laminas/television.jpg",
+    "../../assets/laminas/radio.jpg"
+   ],
+   "filtro": {
+    "duotono": [
+     "#1B1712",
+     "#EADFB4"
+    ]
+   },
+   "foco": [
+    0.45,
+    0.4
+   ],
+   "acercar": 1.7,
+   "intervalo": 0.4,
+   "giro": -5,
+   "texto": "HAY UN / *CABLE* | SUELTO,"
+  },
+  {
+   "look": "eq=contrast=1.12:saturation=0.92:gamma=1.6,colorbalance=rs=0.02:bs=-0.04:rh=0.03:bh=-0.05",
+   "layout": "estampilla",
+   "lado": "der",
+   "color_borde": "ladrillo",
+   "imagenes": "material/mecanico.mp4",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "desde": 1.2,
+   "intervalo": 9,
+   "circulo_conector": "../../assets/laminas/camara.jpg",
+   "texto": "UN TORNILLO / *FLOJO*"
+  },
+  {
+   "layout": "estampilla",
+   "lado": "izq",
+   "color_borde": "mostaza",
+   "imagenes": "material/plumero.mp4",
+   "foco": [
+    0.62,
+    0.5
+   ],
+   "intervalo": 9,
+   "circulo_conector": "../../assets/laminas/foco.jpg",
+   "texto": "Y MUCHO / *POLVO.*"
+  },
+  {
+   "layout": "diagonal",
+   "reglas": false,
+   "fondo": {
+    "tipo": "imagen",
+    "src": "material/costura.mp4",
+    "oscurecer": 0.35,
+    "foco": [
+     0.12,
+     0.6
+    ]
+   },
+   "texto": "LO ROTO | SE *COSE.*",
    "clave": {
-    "ciclo": {
-     "variantes": [
-      "clave",
-      "serif_it",
-      "impacto",
-      "gotica",
-      "clave"
-     ],
-     "paso": 0.2,
-     "vueltas": 1
+    "color": "blanco"
+   },
+   "acercar": 1.16,
+   "v": {
+    "foco_de": {
+     "costura": [
+      0.35,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "look": "eq=contrast=1.12:saturation=0.92:gamma=1.85,colorbalance=rs=0.02:bs=-0.04:rh=0.03:bh=-0.05",
+   "layout": "diagonal",
+   "reglas": false,
+   "fondo": {
+    "tipo": "imagen",
+    "src": "material/tuerca.mp4",
+    "oscurecer": 0.5
+   },
+   "texto": "LO FLOJO | SE *APRIETA.*",
+   "v": {
+    "foco_de": {
+     "tuerca": [
+      0.75,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "look": "eq=contrast=1.12:saturation=0.92:gamma=1.8,colorbalance=rs=0.02:bs=-0.04:rh=0.03:bh=-0.05",
+   "layout": "diagonal",
+   "reglas": false,
+   "fondo": {
+    "tipo": "imagen",
+    "src": "material/aceite.mp4",
+    "oscurecer": 0.5
+   },
+   "texto": "LO SECO | SE *ENGRASA.*",
+   "v": {
+    "foco_de": {
+     "aceite": [
+      0.5,
+      0.5
+     ]
     }
    }
   },
   {
    "layout": "media",
    "entrada": "barrido",
-   "color_barrido": "azul",
-   "panel": "azul",
-   "imagenes": "material/retrato_serio.jpg",
-   "filtro": {
-    "bn": true,
-    "contraste": 1.2
-   },
-   "texto": "PUEDES SER | *EL SERIO*"
-  },
-  {
-   "layout": "media",
-   "entrada": "barrido",
-   "color_barrido": "rojo_papel",
-   "panel": "rojo_papel",
-   "imagenes": "material/cartel_payaso.jpg",
+   "color_barrido": "mostaza",
+   "panel": "mostaza",
+   "ancho_imagen": 0.5,
+   "imagenes": "material/radio.mp4",
    "foco": [
-    0.5,
-    0.35
+    0.75,
+    0.5
    ],
-   "texto": "Y TAMBIÉN | *EL PAYASO*"
+   "texto": "Y CUANDO / VUELVE | A *SONAR,*"
   },
   {
-   "layout": "tarjeta",
+   "layout": "papel",
    "fondo": {
     "tipo": "papel",
-    "color": "azul",
-    "fuerza": 14
+    "color": "crema",
+    "fuerza": 11
    },
-   "respaldo": "amarillo",
-   "imagenes": [
-    "material/mapa_celeste1.jpg",
-    "material/grabado_taller.jpg"
-   ],
-   "intervalo": 0.5,
-   "texto": "ESTUDIAR / *NÚMEROS* | Y ESCRIBIR / POEMAS"
-  },
-  {
-   "layout": "circulo",
-   "lado": "izq",
-   "imagenes": "material/grabado_*.jpg",
-   "intervalo": 0.15,
-   "reglas": true,
-   "texto": "Y DE NOCHE / *MIRAR / ESTRE- / LLAS*"
-  },
-  {
-   "layout": "columna",
-   "fondo": {
-    "tipo": "papel",
-    "color": "rojo_papel",
-    "fuerza": 12
+   "color_texto": "ladrillo",
+   "clave": {
+    "color": "ladrillo"
    },
-   "imagenes": "material/pimentero*.jpg",
-   "texto": "PUEDES / SER | *100* / COSAS"
-  },
-  {
-   "layout": "diagonal",
    "ovalo": true,
-   "texto": "Y SEGUIR | *SIENDO TÚ.*"
+   "texto": "YA NO ES / UNA COSA: | *ES TUYA.*"
   },
   {
-   "layout": "centrado",
-   "tam_texto": 0.1,
-   "texto": "PIENSA EN / LA COCINA"
-  },
-  {
-   "layout": "sticker",
-   "imagenes": "material/chiles_renoir.jpg",
-   "foco": [
-    0.3,
-    0.6
-   ],
-   "giro": 3,
-   "texto": "HAY DÍAS | QUE QUIERES / *PICANTE!*"
-  },
-  {
-   "layout": "estampilla",
-   "lado": "der",
-   "color_borde": "azul",
-   "imagenes": "material/comida[1-4].jpg",
-   "intervalo": 0.14,
-   "circulo_conector": "material/comida3.jpg",
-   "texto": "OTROS / *ÁCIDO*"
-  },
-  {
-   "layout": "estampilla",
-   "lado": "izq",
-   "color_borde": "rojo",
-   "imagenes": "material/comida[5-7].jpg",
-   "intervalo": 0.14,
-   "circulo_conector": "material/comida6.jpg",
-   "texto": "Y OTROS / *AHUMADO*"
+   "layout": "pleno",
+   "fondo": {
+    "tipo": "imagen",
+    "src": "material/baila.mp4",
+    "oscurecer": 0
+   },
+   "sin_voz": true,
+   "dur": 1.5,
+   "texto": "",
+   "cola": 0.55
   },
   {
    "layout": "revelacion",
-   "contener": true,
-   "color_imagen": "crema",
+   "tam_texto": 0.066,
    "color_bloque": "mostaza",
-   "imagenes": "material/producto_frasco.png",
-   "texto": "ESA ES / LA IDEA / DE CASA / ÓRBITA"
-  },
-  {
-   "layout": "media",
-   "contener": true,
-   "color_bloque": "verde",
-   "panel": "mostaza",
-   "imagenes": "material/producto_botella.png",
-   "texto": "SEIS MEZCLAS | *RARAS* / PARA PROBAR"
+   "imagenes": "material/cajones.mp4",
+   "acercar": 1.3,
+   "foco": [
+    0.6,
+    0.1
+   ],
+   "texto": "ESO / ENSEÑAMOS / EN LA / COMPOSTURA."
   },
   {
    "layout": "vhs_pop",
    "fondo": {
     "tipo": "color",
-    "color": "azul_vhs"
+    "color": "verde"
    },
-   "imagen_pop": "material/grabado_perfil.jpg",
-   "imagenes": "material/comida*.jpg",
-   "intervalo": 0.15,
+   "imagen_pop": "material/vecina.mp4",
+   "imagenes": [
+    "../../assets/laminas/camara.jpg",
+    "../../assets/laminas/radio.jpg",
+    "../../assets/laminas/fonografo.jpg",
+    "../../assets/laminas/costura.jpg"
+   ],
+   "intervalo": 0.17,
+   "intervalo_pop": 0.17,
    "chispa": false,
-   "texto": "PORQUE TÚ | Y TU *GUSTO*"
+   "texto": "PUEDES / PERDER | EL *RECIBO.*"
+  },
+  {
+   "layout": "centrado",
+   "tam_texto": 0.1,
+   "texto": "HASTA / _UN TORNILLO._"
   },
   {
    "layout": "diagonal",
    "corchetes": true,
-   "texto": "NO CABEN / EN UN | *CAJÓN.*"
+   "clave": {
+    "tam": 0.135
+   },
+   "v": {
+    "clave": {
+     "tam": 0.108
+    }
+   },
+   "texto": "PERO NO / PIERDAS | LA / *COMPOSTURA.*"
   },
   {
    "layout": "final",
    "sin_voz": true,
-   "dur": 3.2,
+   "dur": 2.4,
    "entrada": "fundido",
-   "logo": "material/logo.png",
-   "eslogan": "#ESPECIASPARAGENTERARA"
+   "logo": "LA COMPOSTURA",
+   "eslogan": "TALLER DE REPARACIÓN",
+   "cola": 0.8
   }
- ]
+ ],
+ "barras": {
+  "arriba": "",
+  "color_texto": "#8A8A8A"
+ }
 }

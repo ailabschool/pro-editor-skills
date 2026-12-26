@@ -1,29 +1,312 @@
 {
+ "_nota": "«El mejor día del año»: 21 tomas del mismo grupo y la misma casa (Mixkit). Trae el material con: python3 ../scripts/material.py ejemplos",
  "preset": "dia_timestamps",
  "orden": "lista",
- "musica": "cancion.mp3",
+ "musica": "material/musica_prueba.wav",
+ "musica_prueba": [
+  "--bpm",
+  120,
+  "--dur",
+  40,
+  "--intro-compases",
+  1
+ ],
  "salida": "dia.mp4",
  "medios": [
   {
-   "ruta": "clips/01.mp4",
-   "texto": "Un solo outfit para 10 cosas distintas…"
+   "ruta": "material/grupo.mp4",
+   "pulsos": 3,
+   "texto": "el mejor día del año",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.8,
+     0.5
+    ],
+    "alto_pct": 4.1
+   },
+   "alto_pct": 3.4
   },
   {
-   "ruta": "clips/02.mp4",
-   "texto": "7:00 am – llevar a los niños"
+   "ruta": "material/terraza.mp4",
+   "pulsos": 3,
+   "texto": "no lo publicó nadie.",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.5,
+     0.5
+    ],
+    "alto_pct": 4.1
+   },
+   "alto_pct": 3.4
   },
   {
-   "ruta": "clips/03.mp4",
-   "texto": "7:00 am – llevar a los niños"
+   "ruta": "material/ventana.mp4",
+   "pulsos": 3,
+   "texto": "8:12 · nadie puso alarma",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.66,
+     0.5
+    ]
+   }
   },
   {
-   "ruta": "clips/04.mp4",
-   "texto": "9:30 am – pilates",
-   "inicio": 2.0
+   "ruta": "material/espejo.mp4",
+   "pulsos": 2,
+   "texto": "8:12 · nadie puso alarma",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.8,
+     0.5
+    ]
+   }
   },
   {
-   "ruta": "clips/05.mp4",
-   "texto": "8:00 pm – por fin, tiempo para mí"
+   "ruta": "material/pasos.mp4",
+   "pulsos": 2,
+   "texto": "10:05 · ganó el perro",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.7,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/perro.mp4",
+   "pulsos": 2,
+   "texto": "10:05 · ganó el perro",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.66,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/miran.mp4",
+   "pulsos": 2,
+   "texto": "10:05 · ganó el perro",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.93,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/balon.mp4",
+   "pulsos": 3,
+   "texto": "12:40 · un balón, cero reglas",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.55,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/mano.mp4",
+   "pulsos": 2,
+   "texto": "12:40 · un balón, cero reglas",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.48,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/brindis.mp4",
+   "pulsos": 2,
+   "texto": "2:30 · brindamos por nada",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.4,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/copa.mp4",
+   "pulsos": 2,
+   "texto": "2:30 · brindamos por nada",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.42,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/platica.mp4",
+   "pulsos": 2,
+   "texto": "2:30 · brindamos por nada",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.7,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/sol.mp4",
+   "pulsos": 2,
+   "texto": "5:50 · una vuelta sin rumbo",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.75,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/reflejo.mp4",
+   "pulsos": 3,
+   "texto": "5:50 · una vuelta sin rumbo",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.3,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/lena.mp4",
+   "pulsos": 2,
+   "texto": "8:20 · alguien prendió el fuego",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.55,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/manos.mp4",
+   "pulsos": 2,
+   "texto": "8:20 · alguien prendió el fuego",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.75,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/chispa.mp4",
+   "pulsos": 2,
+   "texto": "8:20 · alguien prendió el fuego",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/taza.mp4",
+   "pulsos": 2,
+   "texto": "11:47 · nadie se quería ir",
+   "inicio": 0.9,
+   "v": {
+    "foco": [
+     0.68,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/bombon.mp4",
+   "pulsos": 2,
+   "texto": "11:47 · nadie se quería ir",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.6,
+     0.5
+    ]
+   }
+  },
+  {
+   "ruta": "material/humo.mp4",
+   "pulsos": 3,
+   "texto": "11:47 · nadie se quería ir",
+   "inicio": 0,
+   "v": {
+    "foco": [
+     0.85,
+     0.5
+    ]
+   }
   }
- ]
+ ],
+ "movimiento": {
+  "zoom": [
+   1.0,
+   1.03
+  ],
+  "paneo": 0.0
+ },
+ "texto_por_medio": {
+  "estilo": "hora",
+  "x_h": 0.055,
+  "y_h": 0.885,
+  "x_v": 0.08,
+  "y_v": 0.72,
+  "alto_pct": 2.6,
+  "alto_pct_v": 3.3,
+  "sombra": 0.35,
+  "sombra_suave": 0.55,
+  "sombra_suave_v": 0.72
+ },
+ "look": {
+  "grano": 0.035,
+  "vineta": 0.22,
+  "calidez": 0.035,
+  "contraste": 1.12,
+  "saturacion": 0.92,
+  "negros": 5,
+  "halo": 0.16
+ },
+ "cierre": {
+  "tipo": "foto_grupal",
+  "medio": "material/fuego.mp4",
+  "inicio": 0,
+  "foco": [
+   0.62,
+   0.5
+  ],
+  "pulsos": 8,
+  "texto": "todos se acuerdan.",
+  "fuente": "sans",
+  "alto_pct": 3.4,
+  "alto_pct_v": 4.1,
+  "x": {
+   "h": 0.055,
+   "v": 0.08
+  },
+  "y": {
+   "h": 0.885,
+   "v": 0.72
+  },
+  "fundido_negro_s": 0.5
+ }
 }

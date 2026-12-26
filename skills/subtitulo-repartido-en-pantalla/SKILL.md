@@ -131,6 +131,8 @@ Es la mitad del estilo: sombras verde-cian, medios dorados, altas crema que no l
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/subtitulo-repartido-en-pantalla.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
 `python3 build_edl.py` genera los tres; `--formato 16:9`, `9:16` o `1:1`, uno solo. Las medidas van en fracción del **lado corto**: el texto mide lo mismo en px en cualquier formato.
 
 | | 16:9 | 9:16 | 1:1 |

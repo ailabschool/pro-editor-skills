@@ -1,0 +1,18 @@
+{
+ "idea": "La imagen no se mueve: lo que se mueve es el aire. Cada lugar trae su sonido real, bajo, y la música es apenas una nota que los une; calla un instante antes de «ahora manejo yo».",
+ "dur": 22.75,
+ "musica": {
+  "titulo": "Forest Mist Whispers", "autor": "Alejandro Magaña (A. M.)", "url": "https://assets.mixkit.co/music/148/148.mp3",
+  "tramos": [
+   {"de": 0, "a": 18.95, "ini": 102.53, "vel": 1.01, "vol": -4, "entra": 0.6, "sale": 0.25, "que": "una nota que une"},
+   {"de": 19.25, "a": 22.75, "vol": -2, "entra": 0.05, "sale": 2.2, "que": "ahora manejo yo"}
+  ]
+ },
+ "efectos": [
+  {"s": 0.3, "url": "https://assets.mixkit.co/active_storage/sfx/17/17.wav", "vol": -9, "pan": 0.4, "pico": 0.14, "antes": 0.05, "cola": 4.3, "sale": 1.2, "que": "la casa callada, con hojas afuera"},
+  {"s": 5.0, "url": "https://assets.mixkit.co/active_storage/sfx/1253/1253.wav", "vol": -6, "pan": -0.1, "pico": 4.0, "antes": 0.3, "cola": 4.4, "sale": 0.7, "que": "llueve en el vidrio"},
+  {"s": 9.8, "url": "https://assets.mixkit.co/active_storage/sfx/2454/2454.wav", "vol": -9, "pan": 0.2, "pico": 8.0, "antes": 0.4, "cola": 4.9, "sale": 0.8, "que": "agua mansa"},
+  {"s": 15.0, "url": "https://assets.mixkit.co/active_storage/sfx/1553/1553.wav", "vol": -8, "pan": -0.1, "agudos": 700, "pico": 5.0, "antes": 0.4, "cola": 7.6, "sale": 2.0, "que": "el coche de noche"}
+ ],
+ "sale": 2.0
+}

@@ -5,7 +5,18 @@ description: Úsala para poner por código looks analógicos (tele de tubo, cint
 
 # Filtros analógicos sobre el máster
 
-![Los 10 looks de Ai Lab School en vertical y cuatro de ellos en horizontal](looks.jpg)
+![El ejemplo «El vecino del 4» en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
+
+**El ejemplo**: «El vecino del 4» (17 s, `scripts/examples/vhs_vecino`). La cámara del pasillo lo ve salir todas las noches, el noticiero sospecha, él lo ve y apaga la tele; una cinta casera cuenta la verdad: iba a clase de dibujo. **Cada look es un punto de vista**, y por eso se puede cambiar cuatro veces en 17 segundos sin que parezca un muestrario:
+
+| Quién mira | Look | Segundos |
+|---|---|---|
+| Cámara de seguridad: casi sin color, líneas hondas, 8 imágenes por segundo | `#B11+A08+E04+D09+C03` | 0 a 4.3 |
+| Noticiero: tele a color con cinta ligera | `#A13+E01+D09+C08` | 4.3 a 8.3 |
+| Lo que de verdad pasa: solo grano, sin tubo | `#C08` | 8.3 a 10.6 y 14.7 al final |
+| Cinta casera: cinta gastada, tibia, con fuga de luz | `#A13+E02+D10+C08+C10` | 10.6 a 14.7 |
+
+![Los 10 looks de Ai Lab School sobre la misma cara](looks.jpg)
 
 Motor: [VHS Productions](https://github.com/dmitrykurash/vhs-productions), de Dmitry Kurash, licencia MIT; es el mismo de https://www.vhs.productions. Créditos y aviso de licencia en `CREDITS.md`. Esta skill lo corre en un Chrome sin ventana, sin abrir el editor, y agrega lo que al editor le falta para un video ya montado:
 
@@ -43,7 +54,7 @@ node scripts/vhs_filtros.mjs v.mp4 final.mp4 --look "#A13+C08?A13.track=0.2"    
 node scripts/vhs_filtros.mjs ref.mp4 --sitio "#A08+...?footage=m-eye" --cuadros 90      # réplica de un enlace con su muestra
 ```
 
-Opciones: `--cortes 1.8,3.2 | auto | auto:0.4 | no` · `--fugas 3.2,8.7 | no | segundo` (sin la opción, una por segundo, como el sitio) · `--luz 1.25` · `--mira x,y` (0 a 1, a dónde apunta la cámara al acercarse) · `--desde`, `--hasta` · `--ancho` · `--crf` · `--hilos` · `--margen 1` (el recorte del sitio).
+Opciones: `--cortes 1.8,3.2 | auto | auto:0.4 | no` · `--fugas 3.2,8.7 | no | segundo` (sin la opción, una por segundo, como el sitio) · `--luz 1.25` · `--mira x,y` (0 a 1, a dónde apunta la cámara al acercarse; solo con un look que se acerca, como `als-pixel`: en los demás corre la imagen y deja una banda negra) · `--desde`, `--hasta` · `--ancho` · `--crf` · `--hilos` · `--margen 1` (el recorte del sitio).
 
 `plan.json` (lo que ningún tramo cubre queda limpio; hay uno completo en `scripts/plan-ejemplo.json`):
 
@@ -76,6 +87,17 @@ Hechos para video de tecnología e IA con títulos en Montserrat: textura baja, 
 
 Para crear un look propio: arma la dirección en el editor (`npm start` en la carpeta del motor), cópiala de la barra y agrégala a `scripts/looks.json` con su `uso` y su `luz`.
 
+## Repetir el ejemplo
+
+```bash
+python3 scripts/kit/material.py scripts/examples/vhs_vecino                        # baja los clips (Coverr y Mixkit, uso comercial)
+cd scripts/examples/vhs_vecino && python3 build_edl.py                              # edl_169/916.json y plan_169/916.json
+python3 ../../kit/proedit.py edl_169.json limpio.mp4                                # el máster, todavía limpio
+node ../../vhs_filtros.mjs limpio.mp4 vecino.mp4 --plan plan_169.json               # los looks, con las transiciones en los cortes
+```
+
+En el repo, `scripts/kit` es `kit/`, `scripts/examples` es `examples/` y el script está en `skills/vhs-filtros-analogicos/scripts/vhs_filtros.mjs`. Python necesita OpenCV, NumPy y Pillow. La letra de cámara y de videograbadora, la conductora sobre croma y el cintillo van en el máster (`kit/fx/vh_pantallas.py`: `vh_toma`, `vh_noticia`, `vh_par`, `vh_osd`, `vh_cintillo`), así la cinta los ensucia igual que a la imagen.
+
 ## Los 69 filtros
 
 `scripts/catalogo.json` trae los 69 con 114 versiones: nombre en español, qué hace, dirección, luz y punto de mira. Léelo antes de proponer looks y ofrece opciones de todos los grupos, no solo VHS. Para verlos sobre un video:
@@ -104,10 +126,12 @@ Por qué se siente real: las fallas pasan **antes** del tubo (los puntos brillan
 
 ## Reglas
 
+0. Antes de elegir un look decide **quién está grabando**. Si no hay respuesta, ese tramo va limpio. Los tramos con efecto necesitan un tramo limpio al lado para que se noten.
+
 1. El filtro va sobre el máster, después del montaje. Los títulos grandes pueden ir ya quemados: reciben el brillo del tubo. Los subtítulos chicos van **después** del filtro (con `subtitulo-repartido-en-pantalla`, `subtitulo-palabra-detras` u otra skill de subtítulo), o el tramo usa `als-cuerpo` o `als-cine`, que no los rompen.
 2. No pongas el mismo look de principio a fin. Fuerte en gancho y giros, `als-cuerpo` o `als-cine` en lo demás.
 3. No todos los cortes llevan glitch: con cortes cada segundo, deja 1 de cada 3 o 4 en la lista `cortes`.
-4. El look oscurece. Los looks traen su `luz`; si el metraje ya es oscuro, súbela de 0.2 en 0.2.
+4. El look oscurece, pero el tubo quema los blancos: para una toma clara (papel, pared, cielo) baja el máster a 85 % antes del filtro. Los looks traen su `luz`; si el metraje ya es oscuro, súbela de 0.2 en 0.2.
 5. Nunca una fuga encima de la palabra clave: entra en el corte y se va en 6 cuadros.
 6. Hoja a 720 de ancho para juzgar: a 360 los puntos del tubo se ven distintos que en el final.
 7. Esta skill no toca el audio. Cada glitch o fuga pide su sonido: `diseno-sonoro-por-cortes`.

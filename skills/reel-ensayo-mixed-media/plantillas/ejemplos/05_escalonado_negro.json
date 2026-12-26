@@ -9,13 +9,13 @@
  "words": "words_escalonado.json",
  "vhs": {
   "scanlines": 0,
-  "grano": 0.0,
+  "grano": 0.012,
   "jitter": 0
  },
  "escenas": [
   {
    "layout": "escalonado",
-   "texto": "{g}recuerda / SIEMPRE / {g}que no / ERES | *UNA*",
+   "texto": "{g}antes / DE TIRARLO / {g}dale otra | *VUELTA*",
    "tam_texto": 0.09,
    "clave": {
     "tam": 0.16,
@@ -35,10 +35,10 @@
   {
    "layout": "escalonado",
    "entrada": "corte",
-   "texto": "{g}eres / VARIAS / {g}a la vez | *TODAS.*",
+   "texto": "{g}quizá / SOLO LE FALTA / {g}un poco | *DE TIEMPO.*",
    "tam_texto": 0.09,
    "clave": {
-    "tam": 0.16,
+    "tam": 0.15,
     "ciclo": {
      "variantes": [
       "clave",

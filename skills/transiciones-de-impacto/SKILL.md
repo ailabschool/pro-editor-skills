@@ -12,9 +12,27 @@ Regla base: **todo es corte seco**. Lo que sigue son recursos que marcan un camb
 Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se usa desde el repo o desde el paquete de `montaje-documental-hipercorte`. Si eres un agente, no te saltes estos pasos.
 
 1. **Instala lo que usa**: `pip install opencv-python numpy pillow mediapipe` y **ffmpeg** en el PATH. Las fuentes vienen en `kit/fonts`; si falta una, el motor se detiene y lo dice.
-2. **Comprueba tu máquina**: `python3 kit/verificar.py examples/demo-hipercorte` debe terminar en «Todo listo» (su material viene en el repo).
-3. **Con tu contenido** cambia textos, clips y tiempos; no cambies tamaños, curvas ni colores de las reglas: son las medidas del video de referencia.
-4. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
+2. **Trae el material del ejemplo**: `python3 kit/material.py examples/hipercorte_tecnicas`. La carta, la tabla y el satélite ya vienen; los clips de Coverr se bajan porque su licencia no permite repartirlos sueltos.
+3. **Comprueba tu máquina**: `python3 kit/verificar.py examples/hipercorte_tecnicas` debe terminar en «Todo listo».
+4. **Parte del ejemplo de esta skill**: `examples/hipercorte_tecnicas/edl_transiciones_169.json` y `edl_transiciones_916.json`; los escribe `build_edl.py --cual transiciones`. Cambia material, textos y tiempos; deja tamaños y curvas.
+5. **Mira una hoja de cuadros** (`python3 kit/proedit.py tu_edl.json --sheet hoja.jpg --every 12 --escala 0.4`) antes del render completo, y al terminar pasa el MP4 por `revision-y-exportacion-final`.
+
+## El ejemplo, corte por corte (8.6 s)
+
+«Rema, rema, ya viene, no lo pienses… ahora, y otra vez». Cada corte pega distinto y aprieta hasta la ola.
+
+| Segundo | De → a | Recurso |
+|---|---|---|
+| 0.7 | Rema → rema desde arriba | Negativo a caballo del corte: `inv_tail` + `inv_head` |
+| 1.0–1.4 | Mar oscuro → ola | Losetas que entran (`tiles_in`) y salen (`tiles` `cream`) |
+| 2.1 | Ola → rostro | Blanco + negativo, un cuadro cada uno |
+| 2.7–3.5 | Ola → espuma | Zambullida `in_expo` y aterrizaje `out_expo` |
+| 4.0 | Espuma → 12 tomas | Tinta y ráfaga de un cuadro por toma, todas en la misma tinta |
+| 4.5 | Ráfaga → el tubo | Blanco; la palabra «ahora» cae aquí |
+| 5.7 | Tubo → salto | Tinta a negro, 2 cuadros de negro y `blurfade` |
+| 6.6–7.3 | Salto → silueta → playa | Corte seco, `pixel` y barrido `streak` de 1 cuadro |
+
+El orden importa: primero golpes cortos, luego el empuje largo, luego la ráfaga y al final un plano que respira.
 
 ## Tabla de decisión
 
@@ -41,7 +59,7 @@ Esta skill es una técnica del motor de hipercorte: no tiene paquete propio, se 
 
 ## Retícula de losetas (la firma del estilo)
 
-Siempre **8 columnas × 4 filas**, losetas de 239.5 × 269.5 px en 1916×1078, costuras oscuras de 1–2 px, color plano `#b7b6af`–`#bbb9b3`. La viñeta general va **encima** de las losetas.
+Siempre **8 columnas × 4 filas**, losetas de 239.5 × 269.5 px en 1916×1078, costuras oscuras de 1–2 px, color plano `#b7b6af`–`#bbb9b3` ya en pantalla; en el EDL pide `#8f8d86`, porque el acabado lo aclara. La viñeta general va **encima** de las losetas.
 
 | Modo | Qué hace | Cuadros | EDL |
 |---|---|---|---|
@@ -72,7 +90,9 @@ Un aro fijo (ocular) y dentro una imagen circular distinta por cuadro (12), con 
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
 
-Arriba, tres momentos del ejemplo en 16:9; abajo, los mismos momentos en 9:16. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
+**Muestra con música y efectos**: [ver el video](https://cdn.jsdelivr.net/gh/ailabschool/pro-editor-skills@main/docs/videos/transiciones-de-impacto.mp4) (720p). El motor entrega el video sin audio; el sonido se pone después con `diseno-sonoro-partitura` o `diseno-sonoro-por-cortes`.
+
+Arriba, seis momentos de `edl_transiciones_169.json`; abajo, los mismos en `edl_transiciones_916.json`. Si tu material es otro, revisa el encuadre de cada plano igual: una hoja de cuadros por formato antes de renderizar.
 
 Las transiciones se piden igual en los dos formatos (`"w"`/`"h"` o `"formato"` en el EDL; `build_edl.py --formato 9:16` en los ejemplos). Lo que cambia en vertical:
 
@@ -89,3 +109,8 @@ Las transiciones se piden igual en los dos formatos (`"w"`/`"h"` o `"formato"` e
 - Invertir el subtítulo en el negativo «solo material»: debe quedarse blanco.
 - Losetas que tapan el 100 %: deja 4–6 huecos.
 - Repetir el mismo recurso dos veces seguidas.
+- Usar todos los recursos en cada video: el ejemplo los junta para enseñarlos. En uno real, uno cada 1.5–3 s.
+
+## Qué cambió en esta versión
+- Ejemplo propio con clips modernos de mar; antes mostraba cuadros de la demo en blanco y negro.
+- Las losetas pasan de crema amarillento a gris, como en el reel.
