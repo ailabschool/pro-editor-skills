@@ -88,6 +88,16 @@
     "skill": "laminas-tecnicas-y-planos-propios",
     "hace": "Dibujos técnicos que se trazan solos y 42 tomas hechas con código, con un agujero negro calculado",
     "sirve": "explicar una idea o ilustrar sin banco de video"
+   },
+   {
+    "skill": "monitor-fosforo-ambar",
+    "hace": "Figuras dibujadas por código hechas de barras encendidas y texto de matriz que se teclea, en un monitor de tubo ámbar que se apaga en estrella",
+    "sirve": "créditos, cortinillas y explicativos animados a puro código, sin video"
+   },
+   {
+    "skill": "video-en-barras-de-fosforo",
+    "hace": "Video convertido en barras de luz en un monitor ámbar a cuadro completo, con palabra grande, rótulo tecleado y cámara con foco selectivo sobre el vidrio",
+    "sirve": "aperturas, créditos y cortinillas con metraje y look de cine"
    }
   ]
  },
