@@ -56,6 +56,8 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | osciloscopio filmado en un cuarto oscuro donde un haz cian dibuja figuras y un mensaje | `osciloscopio-mensaje` |
 | dilemas, escenarios hipotéticos, datos y alertas en una pantalla de tubo ámbar, sola o dentro de un pupitre retrofuturista; también presenta o proyecta un video tuyo (solo 16:9) | `curso-pupitre-dilema` |
 | frases que hablan al espectador en letra blanca sobre un tubo de tele, con estática | `frase-en-tubo-crt` |
+| créditos, cortinillas o explicativos animados a puro código en un monitor ámbar: figuras dibujadas de barras encendidas y texto de matriz tecleado, sin video | `monitor-fosforo-ambar` |
+| aperturas, créditos o cortinillas con metraje como pantalla de monitor ámbar a cuadro completo: video hecho de barras de luz, palabra grande y rótulo tecleado | `video-en-barras-de-fosforo` |
 | datamosh abstracto: un motivo central que se transforma sin cuadro clave, con color y textura rotos | `datamosh-macrobloques` |
 | una toma filmada vuelta nube de puntos 3D que la cámara rodea; memoria, recuerdo, escaneo | `toma-en-nube-de-puntos` |
 | concierto o baile redibujado a mano, con un mundo de crayón distinto cada pocos cuadros | `rotoscopia-garabato` |
