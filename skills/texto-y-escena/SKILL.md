@@ -5,6 +5,8 @@ description: "Úsala cuando el texto de un video editado por código con Pro Edi
 
 # Texto que convive con la escena
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (`te_tachado` apaga la frase). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Skill general (no es un estilo): técnicas de texto que se meten **en** la toma. Casi todas son gráficos (`gfx`) que van sobre cualquier plano de cualquier skill del kit.
 
 El ejemplo es una pieza completa, «La palabra más difícil tiene seis letras» (20 s): una palabra que no se deja leer, las que ponemos en su lugar y el momento en que por fin se dice. **Cada técnica entra porque una frase la pide**; esa es la parte que hay que copiar.
