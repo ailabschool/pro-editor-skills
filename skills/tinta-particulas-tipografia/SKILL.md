@@ -49,7 +49,7 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 | `tp_tinta` | El plano anterior hecho polvo, brochazos y cara en grabado | `arena{hacia,boca}`, `trazos[{pts,w,start,frames}]`, `rostro{src,in,enc,ovalo,sigue,mate}`, `textos` |
 | `tp_disolucion` | Silueta que se arma desde manchas; la cara se borra adentro | `figura`, `fondo`, `cara{espera,dur}`, `hueco`, `textos` |
 | `tp_collage` | Bloque de palabras con tomas chicas vivas | `items[{t: txt, toma o linea}]`, `bloque`, `tinta_out`, `fondo` |
-| `tp_papel` | Hojas arrugadas con retratos y rejilla de palabra | `hojas[{src,x,y,w,rot,modo,tacha}]`, `rejilla`, `fondo` |
+| `tp_papel` | Hojas arrugadas con retratos y rejilla de palabra | `hojas[{src,x,y,w,rot,modo}]`, `rejilla`, `fondo` |
 | `tp_tiza` | Contorno real de la persona dibujado con tiza | `trazo{mate,in,enc,color,grosor,frames}`, `toma` |
 | `tp_recorte` | Forma de color que tiembla detrás de la persona; con `rejas`, luz de ventana | `toma`, `mate`, `forma{pts,color,cada,rejas}`, `textos` |
 | `tp_texto_curvo` | Frase con miniaturas que se dobla, gira y se hace polvo | `text`, `minis`, `cps`, `dobla`, `gira_desde`, `onda_desde`, `fin`, `radio` |
