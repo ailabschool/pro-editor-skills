@@ -277,6 +277,15 @@
    "marca": [
     5
    ],
+   "vivo": true,
+   "tiempos": [
+    0,
+    32,
+    42,
+    54,
+    84,
+    105
+   ],
    "tin": {
     "type": "tg_rasgado",
     "frames": 14
