@@ -58,7 +58,7 @@ def edl(formato="16:9"):
            toma("red", 31, .60, x=cen(.72), speed=.40, gfx=[G("hd_vigilancia", pistas=[dict(PARADO, entra=0)]), frase("El portero no se lanza.", y=.80, cada=3)])]),
         # 4. gol: umbral y lápiz de luz
         toma("red", 16, 1.02, (1.06, 1.12), x=e(-.10, cen(.735)), y=e(.02, 0), speed=.35, post=[{"type": "hd_umbral", "pre": True, "umbral": .26, "luz": .92}],
-             gfx=[G("hd_neon", forma="circulo", x=e(.655, .5), y=e(.50, .45), ancho=e(.25, .72), alto=e(.80, 1.06), color="#ffb27a", traza=6), G("hd_neon", forma="texto", texto="gol", start=2, x=e(.24, .5), y=e(.46, .79), ancho=e(.22, .5), alto=e(.22, .24), color="#ffb27a", traza=5)]),
+             gfx=[G("hd_neon", forma="texto", texto="gol", start=2, x=e(.24, .5), y=e(.46, .79), ancho=e(.22, .5), alto=e(.22, .24), color="#ffb27a", traza=5)]),
         # 5. todos preguntan lo mismo
         {"scene": "hd_titulares", "dur": 33, "cada": 3, "sub": "¿Por qué no se *lanzó?*", "look": "none", "fotos": [C("red"), C("carrera")], "medios": ["El Balón", "Tiempo Extra", "La Cancha", "Tercer Tiempo"], "fecha": "EDICIÓN DEL LUNES",
          "titulares": ["El portero que miró pasar el balón", "Quieto en el peor momento", "La afición pide explicaciones", "Un penal, cero reacción", "Se quedó parado", "Nadie entiende al guardameta", "El gol que pudo evitar", "¿En qué estaba pensando?", "Ni un paso", "Once metros y una estatua", "La noche del portero inmóvil"]},
@@ -97,7 +97,7 @@ def np_(z):
     return [sum(p[0] for p in z) / 4, sum(p[1] for p in z) / 4]
 
 def catalogo(formato="16:9"):
-    """Lo que no cabe en la historia: figuras de siempre, puntos seguidos solos, otras tramas y las demás formas a mano."""
+    """Lo que no cabe en la historia: figuras de siempre, puntos seguidos solos, otras tramas y otras tramas con palabra de luz."""
     v = formato != "16:9"
     W, H = (1080, 1920) if v else (1920, 1080)
     e = lambda h, ver: ver if v else h
@@ -108,9 +108,9 @@ def catalogo(formato="16:9"):
     shots = [
         base("balon", 60, .4, e(0, cen(.475)), [dict(TONO, luz=.50)], [G("hd_diagrama", x=e(.48, .5), y=.59, radio=e(.30, .41), figuras=["circulo", "ejes", "triangulo", "angulo", "espiral", "formula"], formulas=["Ø = 22 cm", "p = 0.8 bar", "m = 430 g"], cada=5)]),
         base("carrera", 40, 1.0, e(0, cen(.48)), [TONO], [G("hd_vigilancia", auto=5, separa=.2, sigue=True, caja=.085)], speed=.45),
-        base("red", 48, .9, e(0, cen(.735)), um("lineas"), [G("hd_neon", forma="marco", x=e(.735, .5), y=e(.51, .50), ancho=e(.21, .66), alto=e(.76, 1.30)), G("hd_neon", forma="flecha", x=e(.50, .30), y=e(.40, .20), ancho=e(.18, .40), alto=.22, start=14)], speed=.3),
-        base("cara", 48, .1, 0, um("puntos"), [G("hd_neon", forma="flecha", x=e(.66, .5), y=e(.36, .80), ancho=e(.20, .5), alto=.22, espejo=True)], speed=.3, cam={"s": [1.90, 1.95], "x": [e(-.20, cen(.475, 1.90)), e(-.20, cen(.475, 1.95))], "y": [.45, .45], "ease": "linear"}),
-        base("balon", 48, 1.0, e(0, cen(.475)), um("grano"), [G("hd_neon", forma="corona", x=e(.475, .5), y=e(.235, .235), ancho=e(.14, .40), alto=e(.16, .20)), G("hd_neon", forma="subrayado", x=e(.475, .5), y=e(.90, .80), ancho=e(.34, .8), start=14)]),
+        base("red", 48, .9, e(0, cen(.735)), um("lineas"), [G("hd_neon", forma="texto", texto="quieto", x=e(.30, .5), y=e(.46, .80), ancho=e(.34, .7), alto=.22, traza=7, start=6)], speed=.3),
+        base("cara", 48, .1, 0, um("puntos"), [G("hd_neon", forma="texto", texto="duda", x=e(.76, .5), y=e(.40, .82), ancho=e(.26, .6), alto=.22, traza=7, start=6)], speed=.3, cam={"s": [1.90, 1.95], "x": [e(-.20, cen(.475, 1.90)), e(-.20, cen(.475, 1.95))], "y": [.45, .45], "ease": "linear"}),
+        base("balon", 48, 1.0, e(0, cen(.475)), um("grano"), [G("hd_neon", forma="texto", texto="centro", x=e(.475, .5), y=e(.86, .80), ancho=e(.30, .7), alto=.2, traza=7, start=6)]),
         base("camina", 54, .1, e(0, cen(.80)), [TONO], [G("hd_cintillo", texto="«Me quedé porque creí que iba al centro».", seccion="Lo que no dijo nadie", y=e(.74, .64))], speed=.8),
     ]
     return {"w": W, "h": H, "fps": 24, "finish": {"vignette": .20, "grain": .040, "bloom": .14, "soft": .18, "ca": .0008, "cap": .985, "contrast": 1.18, "pivot": 18}, "shots": shots, "captions": [], "gfx": []}

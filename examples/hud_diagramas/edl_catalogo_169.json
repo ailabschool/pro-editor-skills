@@ -201,21 +201,14 @@
    "gfx": [
     {
      "type": "hd_neon",
-     "start": 0,
-     "forma": "marco",
-     "x": 0.735,
-     "y": 0.51,
-     "ancho": 0.21,
-     "alto": 0.76
-    },
-    {
-     "type": "hd_neon",
-     "start": 14,
-     "forma": "flecha",
-     "x": 0.5,
-     "y": 0.4,
-     "ancho": 0.18,
-     "alto": 0.22
+     "start": 6,
+     "forma": "texto",
+     "texto": "quieto",
+     "x": 0.3,
+     "y": 0.46,
+     "ancho": 0.34,
+     "alto": 0.22,
+     "traza": 7
     }
    ],
    "speed": 0.3
@@ -271,13 +264,14 @@
    "gfx": [
     {
      "type": "hd_neon",
-     "start": 0,
-     "forma": "flecha",
-     "x": 0.66,
-     "y": 0.36,
-     "ancho": 0.2,
+     "start": 6,
+     "forma": "texto",
+     "texto": "duda",
+     "x": 0.76,
+     "y": 0.4,
+     "ancho": 0.26,
      "alto": 0.22,
-     "espejo": true
+     "traza": 7
     }
    ],
    "speed": 0.3
@@ -333,20 +327,14 @@
    "gfx": [
     {
      "type": "hd_neon",
-     "start": 0,
-     "forma": "corona",
+     "start": 6,
+     "forma": "texto",
+     "texto": "centro",
      "x": 0.475,
-     "y": 0.235,
-     "ancho": 0.14,
-     "alto": 0.16
-    },
-    {
-     "type": "hd_neon",
-     "start": 14,
-     "forma": "subrayado",
-     "x": 0.475,
-     "y": 0.9,
-     "ancho": 0.34
+     "y": 0.86,
+     "ancho": 0.3,
+     "alto": 0.2,
+     "traza": 7
     }
    ]
   },
