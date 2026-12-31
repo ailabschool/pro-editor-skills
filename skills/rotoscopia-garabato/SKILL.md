@@ -5,6 +5,8 @@ description: "Úsala para editar por código un videoclip dibujado encima, caót
 
 # Rotoscopia con garabato
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (el dibujo `tacha` no hace nada). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Una noche contada por quince mundos de dibujo que se pelean el cuadro: la cantante en un disco azul, el bailarín dentro de una boca de plumón, la banda rayada, una calavera azul del tamaño de la guitarrista. Sirve para música, baile, deporte, patineta y cualquier cosa con energía. No sirve para explicar nada: se siente, no se lee.
 
 Referencia medida: reel `DWzXqqbDmkm` (11 dibujos por segundo, 9.3 cambios de cuadro por segundo). La cuenta completa está en [PARTITURA.md](PARTITURA.md). Solo lo visual.
