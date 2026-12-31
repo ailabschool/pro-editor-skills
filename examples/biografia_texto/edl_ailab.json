@@ -221,7 +221,7 @@
    },
    "gfx": [
     {
-     "type": "bt_flecha",
+     "type": "bt_etiqueta",
      "start": 0,
      "dur": 30,
      "de": [
@@ -615,7 +615,7 @@
    },
    "gfx": [
     {
-     "type": "bt_flecha",
+     "type": "bt_etiqueta",
      "start": 13,
      "dur": 17,
      "de": [
