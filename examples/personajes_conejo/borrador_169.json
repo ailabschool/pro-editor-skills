@@ -1,0 +1,597 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "shots": [
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "fondo": "#f3ecdc",
+   "tinta": "#17130f",
+   "scene": "pj_titular",
+   "dur": 92,
+   "planos": [
+    {
+     "src": "src/sonrisa.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/feliz.mp4",
+     "in": 0,
+     "foco": [
+      0.62,
+      0.35
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/pintura.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.35
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "arriba",
+   "texto": "El más / #tierno# / del bosque es el que / mejor / _#planea#_",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37,
+    43,
+    48
+   ],
+   "obra": "BIG BUCK BUNNY (2008)",
+   "degrade": "todo",
+   "vela": 0.95,
+   "sombra": 0.8,
+   "caja": {
+    "v": [
+     0.07,
+     0.085,
+     0.86,
+     0.46
+    ],
+    "h": [
+     0.055,
+     0.09,
+     0.62,
+     0.74
+    ]
+   }
+  },
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "fondo": "#f3ecdc",
+   "tinta": "#17130f",
+   "scene": "pj_escalera",
+   "dur": 70,
+   "clean": true,
+   "llena": true,
+   "items": [
+    {
+     "src": {
+      "src": "src/huele.mp4",
+      "in": 0,
+      "foco": [
+       0.62,
+       0.4
+      ],
+      "zoom": 1.0
+     },
+     "t": "Huele flores",
+     "en": 0,
+     "t_en": 0,
+     "lado": "izq"
+    },
+    {
+     "src": {
+      "src": "src/manzana.mp4",
+      "in": 0,
+      "foco": [
+       0.4,
+       0.5
+      ],
+      "zoom": 1.3
+     },
+     "t": "Junta|manzanas",
+     "en": 7,
+     "t_en": 11,
+     "lado": "der"
+    },
+    {
+     "src": {
+      "src": "src/mariposa.mp4",
+      "in": 0,
+      "foco": [
+       0.6,
+       0.45
+      ],
+      "zoom": 1.0
+     },
+     "t": "Saluda|mariposas",
+     "en": 23,
+     "t_en": 27,
+     "lado": "izq",
+     "voz": "acento"
+    }
+   ]
+  },
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "fondo": "#f3ecdc",
+   "tinta": "#17130f",
+   "scene": "pj_titular",
+   "dur": 54,
+   "planos": [
+    {
+     "src": "src/trio.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1.0,
+     "mascara": "src/trio_m.mp4"
+    },
+    {
+     "src": "src/rien.mp4",
+     "in": 0,
+     "foco": [
+      0.38,
+      0.45
+     ],
+     "zoom": 1.2
+    }
+   ],
+   "plantilla": "detras",
+   "brillo": 0.6,
+   "texto": "Hasta que llegan / ^*estos tres*^",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21
+   ]
+  },
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_cargos",
+   "dur": 125,
+   "clean": true,
+   "srcs": [
+    {
+     "src": "src/mirazorro.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.4
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/rien.mp4",
+     "in": 0,
+     "foco": [
+      0.38,
+      0.45
+     ],
+     "zoom": 1.2
+    },
+    {
+     "src": "src/aplasta.mp4",
+     "in": 0,
+     "foco": [
+      0.45,
+      0.4
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/ardilla.mp4",
+     "in": 0,
+     "foco": [
+      0.35,
+      0.45
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/mariposa2.mp4",
+     "in": 0,
+     "foco": [
+      0.4,
+      0.45
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "rotulo": "los tres",
+   "lista": [
+    "Le avientan nueces",
+    "Se ríen",
+    "Aplastan una mariposa",
+    "Luego la otra",
+    "Se ponen las alas",
+    "Muy simpáticos,|eso sí"
+   ],
+   "marca": [
+    5
+   ]
+  },
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "fondo": "#f3ecdc",
+   "tinta": "#17130f",
+   "scene": "pj_titular",
+   "dur": 48,
+   "planos": [
+    {
+     "src": "src/horror.mp4",
+     "in": 0,
+     "foco": [
+      0.55,
+      0.4
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "abajo",
+   "texto": "Y él / *no grita*",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16
+   ],
+   "vira": "duo"
+  },
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "fondo": "#f3ecdc",
+   "tinta": "#17130f",
+   "scene": "pj_titular",
+   "dur": 33,
+   "planos": [
+    {
+     "src": "src/cambia.mp4",
+     "in": 0,
+     "foco": [
+      0.45,
+      0.4
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "ventanabaja",
+   "clean": true,
+   "texto": "_{Piensa}_",
+   "tiempos": [
+    0
+   ]
+  },
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_titular",
+   "dur": 77,
+   "planos": [
+    {
+     "src": "src/rama.mp4",
+     "in": 0,
+     "foco": [
+      0.4,
+      0.5
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/lanza.mp4",
+     "in": 0,
+     "foco": [
+      0.52,
+      0.4
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "ventana",
+   "giro": -3,
+   "borde_color": "#ffffff",
+   "clean": true,
+   "texto": "Corta, afila, tensa y / _*se pinta la*_ / _*cara*_",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37
+   ]
+  },
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "fondo": "#f3ecdc",
+   "tinta": "#17130f",
+   "scene": "pj_muro",
+   "dur": 58,
+   "clean": true,
+   "palabra": "VENGANZA",
+   "ventanas": [
+    {
+     "src": {
+      "src": "src/hoja.mp4",
+      "in": 0,
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "zoom": 1.0
+     },
+     "en": 8,
+     "x": 0.24,
+     "y": 0.32
+    },
+    {
+     "src": {
+      "src": "src/estacas.mp4",
+      "in": 0,
+      "foco": [
+       0.5,
+       0.5
+      ],
+      "zoom": 1.0
+     },
+     "en": 17,
+     "x": 0.49,
+     "y": 0.5
+    },
+    {
+     "src": {
+      "src": "src/arco2.mp4",
+      "in": 0,
+      "foco": [
+       0.4,
+       0.4
+      ],
+      "zoom": 1.0
+     },
+     "en": 27,
+     "x": 0.74,
+     "y": 0.38
+    }
+   ],
+   "alterna": 0.45
+  },
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "fondo": "#f3ecdc",
+   "tinta": "#17130f",
+   "scene": "pj_titular",
+   "dur": 58,
+   "planos": [
+    {
+     "src": "src/vuela.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1.15
+    }
+   ],
+   "plantilla": "abajo"
+  },
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_titular",
+   "dur": 55,
+   "planos": [
+    {
+     "src": "src/atrapa.mp4",
+     "in": 0,
+     "foco": [
+      0.4,
+      0.45
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "ventana",
+   "clean": true,
+   "texto": "Podía / =*acabarlo.*= / Lo hizo / _=*cometa*=_",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21
+   ]
+  },
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "fondo": "#f3ecdc",
+   "tinta": "#17130f",
+   "scene": "pj_casillas",
+   "dur": 62,
+   "clean": true,
+   "titulo": "PACIENCIA",
+   "items": [
+    {
+     "src": {
+      "src": "src/hoja.mp4",
+      "in": 0,
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "zoom": 1.0
+     }
+    },
+    {
+     "src": {
+      "src": "src/arco.mp4",
+      "in": 0,
+      "foco": [
+       0.45,
+       0.4
+      ],
+      "zoom": 1.0
+     },
+     "t": "enojo",
+     "antes": "es",
+     "en": 11,
+     "acento": false
+    },
+    {
+     "src": {
+      "src": "src/lanza.mp4",
+      "in": 0,
+      "foco": [
+       0.52,
+       0.4
+      ],
+      "zoom": 1.0
+     },
+     "t": "puntería",
+     "antes": "con buena",
+     "en": 27,
+     "acento": true
+    },
+    {
+     "src": {
+      "src": "src/final.mp4",
+      "in": 0,
+      "foco": [
+       0.36,
+       0.45
+      ],
+      "zoom": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "fondo": "#f3ecdc",
+   "tinta": "#17130f",
+   "scene": "pj_titular",
+   "dur": 70,
+   "planos": [
+    {
+     "src": "src/final.mp4",
+     "in": 0,
+     "foco": [
+      0.36,
+      0.45
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/sonrisa.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "banda",
+   "clean": true,
+   "texto": "El más callado ya tiene / _*un plan*_",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32
+   ]
+  },
+  {
+   "piel": "papel",
+   "acento": "#d81e78",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "fondo": "#f3ecdc",
+   "tinta": "#17130f",
+   "scene": "pj_firma",
+   "dur": 81,
+   "clean": true,
+   "src": {
+    "src": "src/final.mp4",
+    "in": 0,
+    "foco": [
+     0.36,
+     0.45
+    ],
+    "zoom": 1.0
+   },
+   "silencio": 24,
+   "frase": [
+    "yo",
+    "soy",
+    "ese."
+   ],
+   "tiempos": [
+    24,
+    30,
+    36
+   ],
+   "y": 0.3,
+   "linea": false
+  }
+ ],
+ "gfx": []
+}

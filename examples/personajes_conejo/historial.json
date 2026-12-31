@@ -1,0 +1,287 @@
+{
+ "_nota": "Orden visual de cada episodio, con los nombres de pieza de kit/director.json. Los ocho primeros salen de REFERENCIAS.md: son aproximados, solo llevan los recursos anotados que el director puede proponer. `director.py cierra` agrega los siguientes.",
+ "episodios": [
+  {
+   "episodio": "Thorfinn",
+   "ruta": "antes_despues",
+   "ritmo": "pelea",
+   "orden": [
+    "apilado",
+    "manuscrito",
+    "marco",
+    "gigante",
+    "escalera",
+    "tubo",
+    "siluetas",
+    "evidencia",
+    "orbita",
+    "neon",
+    "rectangulos",
+    "firma"
+   ]
+  },
+  {
+   "episodio": "Askeladd",
+   "ruta": "contradiccion",
+   "ritmo": "medio",
+   "orden": [
+    "apilado",
+    "limpia",
+    "detras",
+    "marco",
+    "tarjetas",
+    "orbita",
+    "escalera",
+    "escena",
+    "rellena",
+    "firma"
+   ]
+  },
+  {
+   "episodio": "Thor",
+   "ruta": "contradiccion",
+   "ritmo": "pelea",
+   "orden": [
+    "gigante",
+    "escena",
+    "franjas",
+    "tarjetas",
+    "franjas",
+    "compara",
+    "limpia",
+    "firma",
+    "posdata"
+   ]
+  },
+  {
+   "episodio": "Peter B. Parker",
+   "ruta": "antes_despues",
+   "ritmo": "medio",
+   "orden": [
+    "detras",
+    "corrido",
+    "escena",
+    "evidencia",
+    "franjas",
+    "escalera",
+    "gigante",
+    "casillas",
+    "marco",
+    "muro",
+    "marco",
+    "firma",
+    "posdata"
+   ]
+  },
+  {
+   "episodio": "Miles Morales",
+   "ruta": "contradiccion",
+   "ritmo": "medio",
+   "orden": [
+    "biografia",
+    "escalera",
+    "repartido",
+    "marco",
+    "tarjetas",
+    "limpia",
+    "firma",
+    "posdata"
+   ]
+  },
+  {
+   "episodio": "Mob",
+   "ruta": "juicio",
+   "ritmo": "medio",
+   "orden": [
+    "rellena",
+    "compara",
+    "cargos",
+    "rellena",
+    "muro",
+    "evidencia",
+    "marco",
+    "muro",
+    "escena",
+    "firma",
+    "posdata"
+   ]
+  },
+  {
+   "episodio": "Pingu",
+   "ruta": "pistas",
+   "ritmo": "calma",
+   "orden": [
+    "biografia",
+    "apilado",
+    "escalera",
+    "camara",
+    "limpia",
+    "escalera",
+    "escalera"
+   ]
+  },
+  {
+   "episodio": "Snoopy",
+   "ruta": "antes_despues",
+   "ritmo": "calma",
+   "orden": [
+    "detras",
+    "evidencia",
+    "limpia",
+    "cuaderno",
+    "cuaderno",
+    "firma"
+   ]
+  },
+  {
+   "episodio": "Sintel",
+   "ruta": "contradiccion",
+   "ritmo": "pelea",
+   "identidad": {
+    "ritmo": "pelea",
+    "piel": "noche",
+    "fondo": "#07090b",
+    "tinta": "#f7f3ea",
+    "acento": "#ff3a24",
+    "fuerte": "negrita",
+    "suave": "media"
+   },
+   "orden": [
+    "apilado",
+    "repartido",
+    "tarjetas",
+    "tubo",
+    "franjas",
+    "duotono",
+    "escena",
+    "gigante",
+    "senala",
+    "tachado",
+    "manuscrito",
+    "neon",
+    "firma"
+   ],
+   "variantes": [
+    [
+     "apilado",
+     "abajo, llena el ancho"
+    ],
+    [
+     "repartido",
+     "texto arriba y banda"
+    ],
+    [
+     "tarjetas",
+     "mosaico de caras"
+    ],
+    [
+     "tubo",
+     "frase en tubo"
+    ],
+    [
+     "franjas",
+     "casi a sangre"
+    ],
+    [
+     "duotono",
+     "un color, arriba"
+    ],
+    [
+     "escena",
+     "en banda"
+    ],
+    [
+     "gigante",
+     "estirada a cuadro"
+    ],
+    [
+     "senala",
+     "detalle con tiza"
+    ],
+    [
+     "tachado",
+     "abajo"
+    ],
+    [
+     "manuscrito",
+     "tiza abajo"
+    ],
+    [
+     "neon",
+     "bloque con resplandor"
+    ],
+    [
+     "firma",
+     "con línea, abajo"
+    ]
+   ],
+   "tramos": [
+    [
+     0.0,
+     4.13,
+     "apilado"
+    ],
+    [
+     4.13,
+     2.6,
+     "repartido"
+    ],
+    [
+     6.73,
+     3.21,
+     "tarjetas"
+    ],
+    [
+     9.94,
+     2.29,
+     "tubo"
+    ],
+    [
+     12.23,
+     4.44,
+     "franjas"
+    ],
+    [
+     16.67,
+     3.21,
+     "duotono"
+    ],
+    [
+     19.88,
+     2.6,
+     "escena"
+    ],
+    [
+     22.48,
+     1.67,
+     "gigante"
+    ],
+    [
+     24.16,
+     1.98,
+     "senala"
+    ],
+    [
+     26.14,
+     2.6,
+     "tachado"
+    ],
+    [
+     28.73,
+     1.98,
+     "manuscrito"
+    ],
+    [
+     30.72,
+     4.13,
+     "neon"
+    ],
+    [
+     34.85,
+     3.6,
+     "firma"
+    ]
+   ]
+  }
+ ]
+}
