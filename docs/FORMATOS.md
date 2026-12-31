@@ -62,6 +62,12 @@ Cada vista muestra el ejemplo de la skill en movimiento: horizontal (1920×1080)
 
 [Cuadros fijos](../skills/cuaderno-mapa-mental-dibujado/formatos.jpg) · Ejemplo: [`examples/cuaderno_mapa/edl.json`](../examples/cuaderno_mapa/edl.json) (16:9) · [`examples/cuaderno_mapa/edl_916.json`](../examples/cuaderno_mapa/edl_916.json) (9:16)
 
+## [`director-de-personajes`](../skills/director-de-personajes)
+
+![director-de-personajes en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/director-de-personajes-formatos.webp)
+
+[Cuadros fijos](../skills/director-de-personajes/formatos.jpg) · Ejemplo: [`examples/personajes_sintel/borrador_169.json`](../examples/personajes_sintel/borrador_169.json) (16:9) · [`examples/personajes_sintel/borrador_916.json`](../examples/personajes_sintel/borrador_916.json) (9:16)
+
 ## [`documental-filosofia-grabado`](../skills/documental-filosofia-grabado)
 
 ![documental-filosofia-grabado en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/documental-filosofia-grabado-formatos.webp)
@@ -168,17 +174,17 @@ Cada vista muestra el ejemplo de la skill en movimiento: horizontal (1920×1080)
 
 [Cuadros fijos](../skills/interfaz-simulada-recorrido/formatos.jpg) · Ejemplo: [`examples/interfaz_simulada/edl_169.json`](../examples/interfaz_simulada/edl_169.json) (16:9) · [`examples/interfaz_simulada/edl_916.json`](../examples/interfaz_simulada/edl_916.json) (9:16)
 
-## [`interrupcion-aviso-y-cargos`](../skills/interrupcion-aviso-y-cargos)
-
-![interrupcion-aviso-y-cargos en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/interrupcion-aviso-y-cargos-formatos.webp)
-
-[Cuadros fijos](../skills/interrupcion-aviso-y-cargos/formatos.jpg) · Ejemplo: [`examples/personajes_retrato/edl_169.json`](../examples/personajes_retrato/edl_169.json) (16:9) · [`examples/personajes_retrato/edl_916.json`](../examples/personajes_retrato/edl_916.json) (9:16)
-
 ## [`kinetic-typography-video-ensayo`](../skills/kinetic-typography-video-ensayo)
 
 ![kinetic-typography-video-ensayo en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/kinetic-typography-video-ensayo-formatos.webp)
 
 [Cuadros fijos](../skills/kinetic-typography-video-ensayo/formatos.jpg) · Ejemplo: [`examples/tipografia_cinetica/edl.json`](../examples/tipografia_cinetica/edl.json) (16:9) · [`examples/tipografia_cinetica/edl_916.json`](../examples/tipografia_cinetica/edl_916.json) (9:16)
+
+## [`lista-de-cargos-que-rueda`](../skills/lista-de-cargos-que-rueda)
+
+![lista-de-cargos-que-rueda en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/lista-de-cargos-que-rueda-formatos.webp)
+
+[Cuadros fijos](../skills/lista-de-cargos-que-rueda/formatos.jpg) · Ejemplo: [`examples/personajes_retrato/edl_169.json`](../examples/personajes_retrato/edl_169.json) (16:9) · [`examples/personajes_retrato/edl_916.json`](../examples/personajes_retrato/edl_916.json) (9:16)
 
 ## [`lista-visual-que-crece`](../skills/lista-visual-que-crece)
 
