@@ -5,6 +5,8 @@ description: "Úsala para editar por código un video de motion typography retro
 
 # Motion tipografía retro editorial
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (`tacha` no hace nada). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Una revista de los setenta que se mueve: una idea por tarjeta, letra contenida que entra en seco y medio cuadro vacío para que respire. Sirve para explicar un proceso, contar un producto o desmentir una creencia.
 
 Referencia medida: reel de Instagram `Dgkd_jJS0pW` (46.5 s, 4:3, 30 fps). Solo lo visual. Mediciones en `references/analisis.md`, una ficha por técnica en `references/escenas.md`, motor en `references/EDL.md`.
