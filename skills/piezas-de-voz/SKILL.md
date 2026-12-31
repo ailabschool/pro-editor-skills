@@ -5,6 +5,8 @@ description: "Úsala cuando en un video editado por código con Pro Editor la fr
 
 # Piezas de voz
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (el énfasis `subrayado`, `circulo` y `tachado` no traza nada). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Para cuando la frase importa más que la imagen. No son láminas: la frase entra **encima de la toma**, chica, donde hay aire. La imagen se ve nítida unos cuadros, sale de foco y le cede el cuadro.
 
 ```json
