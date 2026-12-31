@@ -5,6 +5,8 @@ description: "Úsala para convertir una voz y su palabras.json en un corto termi
 
 # Corto neón con terminal, de la voz al MP4
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (`rompe` congela la palabra sin tacharla). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Negro con retícula casi invisible, letra que emite luz y algo nuevo cada segundo. Tú das la voz, sus palabras con tiempos y un guion de escenas de unas 40 líneas; el motor pone cortes, subtítulo, efectos, música, mezcla y cierre.
 
 ![Salida de esta skill en 16:9 (arriba) y 9:16 (abajo)](formatos.jpg)
