@@ -5,6 +5,8 @@ description: "Úsala para unir partes distintas de un video editado por código 
 
 # Piezas de unión
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (el énfasis `subrayado`, `circulo` y `tachado` no traza nada). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Lo que hace que dos partes de estilos distintos se sientan el mismo video. No cuentan nada por su cuenta: dicen dónde estamos, dan un dato sin tapar la toma, pasan de una idea a otra y cierran.
 
 ```json
