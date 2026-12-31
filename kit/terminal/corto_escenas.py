@@ -179,7 +179,7 @@ def ciclo(dur, ws, palabra, t0, t_rompe=None, col=None, cada=3, y=.5):
             ro = t_rompe is not None and t >= t_rompe; q = (fr(t_rompe, t0) if ro else n) // cada; f = fs[q % len(fs)]; r = np.random.default_rng(q); tx = palabra if f == "anton" or r.random() > .4 else palabra.lower(); s = min(cabe(tx, f, aw), H * (.26 if V else .46)); a, b, bl = caja_letra(tx, f, s); by = H * y + (bl - (a + b) / 2) + H * .03; ang = 0 if ro else float(r.uniform(-5, 5)); m = n % cada
             for d, c in ((-14, (255, 40, 60)), (14, (0, 200, 255))): z.txt(tx, W / 2 + d * (1.6 if ro else .8), by, f, s, c, .55, "m", .3)
             z.txt(tx, W / 2, by, f, s, RO if ro else col, 1, "m", .55, pix=22 if m == 0 and n < 2 else 0)
-            if ro: k = fr(t, t_rompe); p = expo((k + 1) / 5); L = min(aw, ancho(tx, f, s)) + 60; z.linea([(W / 2 - L / 2, H * y + H * .045), (W / 2 - L / 2 + L * p, H * y + H * .015)], HU, 16, .9)
+            if ro and False: k = fr(t, t_rompe); p = expo((k + 1) / 5); L = min(aw, ancho(tx, f, s)) + 60; z.linea([(W / 2 - L / 2, H * y + H * .045), (W / 2 - L / 2 + L * p, H * y + H * .015)], HU, 16, .9)
         im = z.sale(1.15); return _falla(im, i, .5) if n >= 0 and (n % cada == 0 or (t_rompe is not None and 0 <= fr(t, t_rompe) < 3)) else im
     return _r("ciclo", dur, draw, [ws, palabra, t0, t_rompe, col, cada, y])
 
