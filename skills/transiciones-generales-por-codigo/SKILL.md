@@ -1,6 +1,6 @@
 ---
 name: transiciones-generales-por-codigo
-description: "Úsala cuando un video editado por código con Pro Editor necesita una transición entre dos planos que no sea el corte seco: iris de diafragma, fuga de luz, quemado con negativo, papel rasgado, mancha orgánica, garabatos de lápiz graso, persiana de líneas, explosión radial, tapa de lente o temblor de pantalla; sirve con cualquier skill del kit, en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala cuando un video editado por código con Pro Editor necesita una transición entre dos planos que no sea el corte seco: iris de diafragma, fuga de luz, quemado con negativo, papel rasgado, mancha orgánica, persiana de líneas, explosión radial, tapa de lente o temblor de pantalla; sirve con cualquier skill del kit, en 16:9 o 9:16. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Transiciones generales por código
@@ -22,7 +22,7 @@ El ejemplo es una pieza completa, «Un rollo trae doce fotos» (20 s). Cada tran
 | 8.8 | La tercera se quemó | `tg_quemado` 8 c, 2 de negativo | A contraluz: revienta la ventana, que ya era lo más claro |
 | 10.5 | Se me olvidó quitarle la tapa | `tg_tapa` 16 c hacia un plano negro | La foto que sigue es la tapa: 20 cuadros en negro con la frase |
 | 13.3 | Ésta la rompió él | `tg_rasgado` 20 c | Se rompe la foto anterior y aparece la siguiente |
-| 14.5 | Otras seis, y nada | `tg_garabatos` 8 c, dos veces, y luego corte seco | Tachadas con lápiz graso, cada vez más rápido |
+| 14.5 | Otras seis, y nada | `tg_quemado` y `tg_persiana` de 8 c, y luego corte seco | Veladas, cada vez más rápido |
 | 16.6 | Me quedé con una | `tg_iris` 9 c, negro, `abre` .10 | El diafragma abre sobre la única que sirvió |
 
 Las diez, una tras otra y con el mismo rodaje, están en `edl_catalogo_169.json` y `edl_catalogo_916.json`.
@@ -52,14 +52,13 @@ Los cuadros están medidos en las referencias a 30 fps; a 24 fps usa el número 
 | `tg_fuga` | Luz que cruza y quema; el corte va en el pico | 10–12 | `color` naranja quemado con `color2` crema; que entre por el lado de la ventana | Rosa o morado sobre piel; ponerla en cada unión |
 | `tg_quemado` | Revientan las luces de A, B baja desde crema y remata en negativo | 6–9 | A con una zona clara grande (ventana, cielo); `negativo` 2 | A oscuro y parejo: no hay qué quemar |
 | `tg_rasgado` | A es una hoja que se rasga en tiras | 14–24 | A con una cara o un objeto que valga romper; `semilla` elegida mirando dónde pasa la grieta | Dos planos parecidos: no se entiende qué se rompió |
-| `tg_garabatos` | Rayones a mano que se llevan el corte | 8–10 | Dos o tres seguidas sobre planos cortos, para tachar | Una sola, suelta y sin motivo |
 | `tg_tapa` | Una tapa de lente vuela a cámara y cubre | 14–18 | Hacia un plano negro donde siga la frase | Volver enseguida a una imagen clara |
 | `tg_temblor` | Reencuadre, giro y exposición cada 2 cuadros hasta quedarse quieto | 16–24 | Sobre algo que ya se mueve; `escala` .30, `espejo` 0 | `espejo` alto con personas: la cara se duplica |
 | `tg_mancha` | Espuma, o líquido con `"espuma": false` | 16–30 | Mar o río con espuma; revelador con `"espuma": false` | Espuma sobre un interior |
 | `tg_persiana` | Umbral, trama de líneas y barrido cada 2 cuadros | 8–12 | Planos con siluetas claras | Retratos con poca luz |
 | `tg_radial` | Estallido de hebras con el centro quemado | 7–10 | Un golpe (flash, impacto), `centro` en el punto del golpe | Usarla para «dar energía» |
 
-Más claves: `tg_fuga` `fuerza`, `polvo` · `tg_rasgado` `abre`, `papel`, `grietas` (1 o 2), `paso` · `tg_mancha` `desde`, `color` · `tg_garabatos` `trazos`, `color` · `tg_persiana` `paso`, `umbral`, `linea` · `tg_radial` `trazos`, `color`, `doble`, `mancha` · `tg_tapa` `centro`, `color`, `cubre`, `forma` (`"tapa"` o `"liso"`) · `tg_temblor` `paso`, `giro`, `sobre` (`"A"`: tiembla el que sale) · `tg_iris` `tapa` (fracción de cuadros en color liso).
+Más claves: `tg_fuga` `fuerza`, `polvo` · `tg_rasgado` `abre`, `papel`, `grietas` (1 o 2), `paso` · `tg_mancha` `desde`, `color` · `tg_persiana` `paso`, `umbral`, `linea` · `tg_radial` `trazos`, `color`, `doble`, `mancha` · `tg_tapa` `centro`, `color`, `cubre`, `forma` (`"tapa"` o `"liso"`) · `tg_temblor` `paso`, `giro`, `sobre` (`"A"`: tiembla el que sale) · `tg_iris` `tapa` (fracción de cuadros en color liso).
 
 ## Tres maneras de ponerla
 1. **Entre dos planos** (lo normal): `tin` en el que llega.
@@ -91,7 +90,7 @@ Origen de cada transición y lo que todavía no está hecho: `references/mina-re
 ## Con qué embona
 | Si los estilos son de… | Usa |
 |---|---|
-| Papel, collage, cuaderno | `tg_rasgado`, `tg_garabatos` |
+| Papel, collage, cuaderno | `tg_rasgado`, `tg_mancha` |
 | Película, archivo, viaje | `tg_fuga`, `tg_quemado`, `tg_tapa`, `tg_iris` |
 | Agua, tinta, laboratorio | `tg_mancha` |
 | Alto contraste, falla | `tg_persiana`, `tg_temblor`, `tg_radial` |
