@@ -269,3 +269,21 @@ Armadas en `examples/rotoscopia_garabato/build_edl.py` y `examples/pila_fotos/bu
 | escena `gb_mundos` | `mundos` {nombre: {`src`, `in`, `vel`, `foco`, `zoom`, `tinta`, `niveles`, `barrido`, `fondo` (`papel` · `rayos` · toma), `disco`, `figuras`, `fotos`, `placa`, `dibujos` [{`t`: `rayones` · `rafagas` · `boca` · `manos` · `halo` · `ondas` · `corona` · `llamas` · `confeti` · `estallido` · `cable` · `cerco` · `aro` · `marco_mano` · `tacha`, `solo`, `de`}]}}, `orden` (nombres separados por espacio, uno por dibujo), `cada`; `_v` para la versión vertical |
 | escena `pf_pila` | `items` [{`src`, `in`, `x`, `y`, `w`, `ar`, `cx`, `cy`, `zoom`, `giro`, `revela`, `piso`}] (el primero es el que se queda), `empieza`, `cada`, `quieto`, `retiro` (`inverso` · `como_llegaron`), `salida`, `caida`, `sombra` {`alfa`, `dy`, `suave`}, `acerca`, `acerca_dur`, `fundido` |
 | escena `pf_pila` | `items` [{`src` o `papel`, `in`, `x`, `y`, `w`, `ar`, `cx`, `cy`, `zoom`, `giro`, `trata` {`tipo` `fotocopia`·`umbral`·`trama`·`tinta`·`color`, `tinta`, `medio`, `papel`, `corte`, `negativo`, `corrida`}, `formas`, `letras`}], `queda` (−1 = la última), `centro`, `empieza`, `cada`, `quieto`, `retiro` (`cerco` · `inverso` · `como_llegaron` · lista), `salida`, `caida`, `sombra`, `acerca`, `gira`, `fundido` |
+
+
+## Retratos de personaje (`pj_personajes`)
+
+Diez escenas para retratos narrados. Todas piden `"clean": true` para que papel y negro salgan planos, y aceptan `piel` (`noche`, `papel`, `hielo`, `sol`) o `fondo`, `tinta` y `acento`. Guía: skill `retrato-de-personaje`; revisión de lectura: `python3 kit/retrato.py edl.json`.
+
+| Dónde | Claves |
+|---|---|
+| escena `pj_marco` | `src` o `srcs` + `cambia`, `lados` [{`lado`, `t`, `en`, `acento`, `barre`}], `remate` {`t`, `en`}, `proporcion`, `lado`, `x`, `y` |
+| escena `pj_escalera` | `items` [{`src`, `t`, `en`, `t_en`, `voz` (`fuerte` · `suave` · `acento`), `lado`, `escala`}], `borde` |
+| escena `pj_franjas` | `items` [{`src`, `t`, `en`, `cada`, `acento`}], `ocupa`, `alto`, `apaga` |
+| escena `pj_casillas` | `titulo`, `items` ×4 [{`src`, `antes`, `t`, `en`, `acento`}], `barre` |
+| escena `pj_muro` | `palabra`, `ventanas` [{`src`, `en`, `x`, `y`, `w`}], `alterna`, `pie` |
+| escena `pj_corrido` | `filas` [{`t`, `en`, `acento`, `src`, `x`, `v_en`}], `vel` |
+| escena `pj_cargos` | `src`, `rotulo`, `lista`, `marca`, `alto`, `reposo` |
+| escena `pj_aviso` | `caida`, `barras`, `letrero`, `tarjetas` [{`lineas`, `en`, `rotulo`, `sello`, `sello_en`}] |
+| escena `pj_firma` | `src`, `silencio`, `frase`, `tiempos`, `apilada`, `linea`, `y` |
+| escena `pj_posdata` | `ah`, `teclea`, `cambio`, `red`, `cuenta`, `enlace`, `promesa`, `miniaturas` |
