@@ -29,6 +29,11 @@ def llano(t):
     return re.findall(r"[a-z0-9ñ]+", "".join(c for c in t if unicodedata.category(c) != "Mn"))
 
 
+def limpio(t):
+    """La frase como se dice, sin las marcas de énfasis."""
+    return re.sub(r"\s+", " ", re.sub(r"[*_/]", " ", t)).replace(" .", ".").replace(" ,", ",").strip()
+
+
 def lee(p):
     return json.load(open(p, encoding="utf-8"))
 
@@ -69,7 +74,7 @@ def tiempos(f, base):
         W = [(q, w["s"], w["e"]) for w in lee(os.path.join(base, f["palabras"])) for q in (llano(w["w"]) or [""])[:1]]
     t, k, malas = 0.0, 0, []
     for n, x in enumerate(T):
-        ws = llano(x.get("frase", ""))
+        ws = llano(limpio(x.get("frase", "")))
         x["_anclas"] = []
         if W and ws:
             m = difflib.SequenceMatcher(None, [w[0] for w in W[k:k + len(ws) * 2 + 12]], ws, autojunk=False)
@@ -83,12 +88,12 @@ def tiempos(f, base):
                 x["_t"] = t
         else:
             x["_t"] = t
-            t += x.get("segundos") or max(1.0, len(ws) / PPS + .35)
+            t += x.get("segundos") or max(1.4, len(ws) * .8 / PPS + .75)
             if ws:
-                x["_anclas"] = [(w, x["_t"] + q / PPS) for q, w in enumerate(ws)]
+                x["_anclas"] = [(w, x["_t"] + q * .58 / PPS) for q, w in enumerate(ws)]    # sin voz el texto termina antes: la última palabra se tiene que quedar
     if W:                                            # los tramos sin voz ocupan el hueco que dejan los vecinos
         for n, x in enumerate(T):
-            if not llano(x.get("frase", "")):
+            if not llano(limpio(x.get("frase", ""))):
                 x["_t"] = max((w[2] for w in W if n + 1 < len(T) and w[2] <= T[n + 1]["_t"]), default=0) if n + 1 < len(T) else W[-1][2]
         T[0]["_t"] = 0.0
     fin = f.get("dura") or (max(W[-1][2] + .8, T[-1]["_t"] + T[-1].get("segundos", 0)) if W else t)
@@ -144,7 +149,7 @@ def elige(f, eps):
         if not ok:
             ok = [(6, "gigante" if n == 0 else "linea")]
         elif n and x["intencion"] != "golpe" and not x.get("fija") and "linea" not in C and x["intencion"] not in ("firma", "llamado", "respira", "escena"):
-            ok.append((10, "linea"))                  # salida de emergencia: la toma con texto chico
+            ok.append((16 if len(x.get("partes", [])) > 2 else 10, "linea"))                  # salida de emergencia: la toma con texto chico
         N = []
         for L, V, c0, ult in H:
             for r, p in ok:
@@ -311,9 +316,49 @@ def _parte(t, n):
     return [" ".join(w[a:b]) for a, b in zip(c, c[1:]) if b > a]
 
 
+PLANOS = ("banda", "bandabaja", "ventana", "ventanabaja", "lomo")
+
+
+def _letrero(x, q, v):
+    """Texto con marcas y tiempos: en la ficha `*` es lo que importa y `_` lo que además lleva acento; la letra la pone la pieza."""
+    le, te = q.get("letra") or "*", [_cuadro(x, a[1]) for a in x["_anclas"]]
+    if x.get("titular"):                              # escrito a mano, con todas las marcas de pj_titular
+        return x["titular"], te
+    fr = x.get("frase", "")
+    if le == "+":
+        o, w = [""], limpio(fr).split()
+        for z in w:
+            if len(o[-1]) + len(z) > 24:
+                o.append("")
+            o[-1] = (o[-1] + " " + z).strip()
+        return " / ".join(f"+{z}+" for z in o), te
+    if not re.search(r"[*_]", fr):                    # sin marcas: pesa la palabra clave o la más larga
+        w = x.get("palabra") or max(re.findall(r"[^\W\d_]+", fr) or [""], key=len)
+        fr = re.sub(rf"(?i)\b({re.escape(w)})\b", r"*\1*", fr, count=1) if w else fr
+    ce = "".join({"[": "]", "{": "}"}.get(c, c) for c in reversed(le))
+    if all(c in "^-=" for c in le):
+        le, ce = le + "*", "*" + ce
+    P = [[t, g] for t, g in ((m.group(0), m.group(0)[0] if m.group(0)[0] in "*_" else "") for m in re.finditer(r"\*[^*]+\*|_[^_]+_|[^*_]+", fr)) if t.strip(" *_")]
+    F = []
+    for q_, (t, g) in enumerate(P):
+        t = t.strip("*_ ") if g else t.strip()
+        if not g and F and re.match(r"^[.,;:!?…]", t):  # la puntuación se queda con la palabra que cierra
+            m = re.match(r"^[.,;:!?…]+", t).group(0)
+            F[-1][0] += m if m not in (",",) else ""
+            t = t[len(m):].strip()
+        tope, ren = (11 if g else 24), [""]
+        for w in t.split():
+            if ren[-1] and len(ren[-1]) + len(w) + 1 > tope:
+                ren.append("")
+            ren[-1] = (ren[-1] + " " + w).strip()
+        F += [[r, g] for r in ren if r]
+    la, ca = ("*", "*") if "-" in le else (le, ce)      # lo que se tacha es lo importante; el acento es la corrección
+    return " / ".join(r if not g else (f"_{la}{r}{ca}_" if g == "_" else f"{le}{r}{ce}") for r, g in F), te
+
+
 def borrador(f, L, V, base, w, h):
     idn, M, vert = f["identidad"], f.get("material", {}), h > w
-    piel = {k: idn[k] for k in ("piel", "acento", "fuerte", "suave", "fondo", "tinta") if idn.get(k)}
+    piel = {k: idn[k] for k in ("piel", "acento", "fuerte", "suave", "fondo", "tinta", "mayus", "sombra", "textura") if idn.get(k) is not None}
     ac = idn.get("acento") or "#d9152c"
     ri = RI[idn.get("ritmo", "medio")]
     S, G, t0, uso = [], [], 0, {}
@@ -336,7 +381,7 @@ def borrador(f, L, V, base, w, h):
         pa = [y if isinstance(y, dict) else {"t": y} for y in x.get("partes", [])]
         en = _entradas(x, [y.get("dice", y["t"]) for y in pa])
         pon, q = dict(v["pon"]), PT[p]
-        b, fr = q["borrador"], x.get("texto") or x.get("frase", "")
+        b, fr = q["borrador"], x.get("texto") or limpio(x.get("frase", ""))
         ciclo = lambda k: dict(TO[k % len(TO)])
         s = None
         if b.startswith("pj_"):
@@ -349,8 +394,12 @@ def borrador(f, L, V, base, w, h):
                     s["remate"] = {"t": r["t"], "en": en[pa.index(r)]}
             elif p == "escalera":
                 pr = pon.pop("primero")
+                s["llena"] = True
                 s["items"] = [dict({"src": ciclo(k), "t": y["t"], "en": max(0, en[k] - 4), "t_en": en[k], "lado": pr if k % 2 == 0 else {"izq": "der", "der": "izq"}[pr]}, **({"voz": "acento"} if y.get("acento") else {})) for k, y in enumerate(pa[:4])]
-            elif p == "franjas":
+            elif p in ("franjas", "compara"):
+                if len(pa) < 2:
+                    pa = [{"t": z} for z in _parte(fr, 2)]
+                    en = _entradas(x, [y["t"] for y in pa])
                 s["items"] = [dict(src=ciclo(k), t=y["t"], en=en[k], cada=4, acento=bool(y.get("acento"))) for k, y in enumerate(pa[:4])]
             elif p == "casillas":
                 s["titulo"] = (x.get("palabra") or pa[0]["t"]).upper()
@@ -366,7 +415,7 @@ def borrador(f, L, V, base, w, h):
             elif p == "corrido":
                 s["filas"] = [dict({"t": y["t"].upper(), "en": en[k]}, **dict({"src": ciclo(k // 2), "x": (.74, .24, .68)[(k // 2) % 3]} if k % 2 == 0 and k // 2 < len(TO) else {}, **({"acento": True} if k == len(pa) - 1 else {}))) for k, y in enumerate(pa[:6])]
             elif p == "cargos":
-                s.update(src=TO[0], rotulo=x.get("rotulo", f["personaje"]), lista=[y["t"] for y in pa], marca=[len(pa) - 1])
+                s.update({"srcs": TO} if len(TO) > 1 else {"src": TO[0]}, rotulo=x.get("rotulo", f["personaje"]), lista=[y["t"] for y in pa], marca=[len(pa) - 1])
             elif p == "firma":
                 fr_ = fr.split() or ["yo", "soy", "ese."]
                 sil = _entradas(x, fr_)[0] if x["_anclas"] and _cuadro(x, x["_anclas"][0][1]) > 12 else min(24, d // 3)
@@ -376,50 +425,64 @@ def borrador(f, L, V, base, w, h):
                     s.pop(k, None)
                 s.update(piel="papel", ah="Ah,", teclea=x.get("teclea", "antes de que|se me olvide…"), cambio=min(46, d // 3), red=x.get("red", "Tu canal"), cuenta=x.get("cuenta", ["NOMBRE DE", "LA SERIE"]), promesa=x.get("promesa", "MÁS|PERSONAJES"), miniaturas=TO[:3])
             s.update(pon)
+            if pon.get("piel"):                       # la composición pide otro fondo: se olvidan los colores propios
+                for k_ in ("fondo", "tinta"):
+                    s.pop(k_, None)
             S.append(s)
-        else:                                         # las demás skills: su lugar, su tiempo y su texto con letra provisional
-            cad = max(10, int(ri["toma"] * FPS * (1.6 if q["energia"] < 2 else 1)))
-            k = 1 if b == "toma" and p != "pantalla" else max(1, min(len(TO) if len(TO) > 1 else 1, d // cad)) if b != "rafaga" else max(2, min(d // 8, max(len(TO), 3)))
-            c = [round(d * z / k) for z in range(k + 1)]
+        elif b in ("mosaico", "pila"):
+            tx, te = _letrero(x, q, v)
+            s = dict(piel, **{"scene": "pj_" + b, "dur": d, "clean": True, "texto": tx, "tiempos": te, **pon})
+            if pon.get("piel"):
+                s.pop("fondo", None), s.pop("tinta", None)
+            if b == "pila":
+                m = max(5, min(7, d // 7))
+                s["fotos"] = [dict(ciclo(z), en=int(d * .62 * z / m), **({"zoom": ciclo(z).get("zoom", 1) * 1.3} if z >= len(TO) else {})) for z in range(m)]
+            else:
+                s["planos"] = TO
+            S.append(s)
+        else:                                         # tomas que cambian solas y un titular en la plantilla de la variante
+            cad = pon.pop("rafaga", None) or max(9, int(ri["toma"] * FPS * (1.0 if q["energia"] > 1 else 1.35)))
+            k = max(1, min(round(d / cad), max(len(TO), 2 if len(TO) == 1 and d > cad * 1.6 else 1)))
+            ac_ = pon.pop("acerca", 1.0)
+            pl = []
             for z in range(k):
                 m = ciclo(z)
-                S.append({"src": m["src"], "in": m.get("in", 0) + .35 * (z // len(TO)), "speed": m.get("speed", 1), "dur": c[z + 1] - c[z], "cam": {"s": [1.0, 1.05]}, "look": "none", "fx": {"gain": .5 if q["fondo"] == "plano" else .8}})
-            y, g = pon.get("y", .5), None
-            T_ = [e_[0] for e_ in [(max(0, _cuadro(x, a[1])),) for a in x["_anclas"]]]
-            if b == "apilado":
-                g = {"type": "te_escalera", "niveles": _parte(fr, 3), "fuentes": ["media", "cursiva", "condensada"], "tamanos": [.062, .11, .24], "acento": ac, "y": y}
-            elif b == "titular":
-                g = {"type": "te_escalera", "niveles": _parte(fr, 3), "fuentes": ["condensada", "condensada", "slab"], "tamanos": [.15, .15, .15], "acento": ac, "y": y}
-            elif b in ("detras", "gigante"):
-                g = {"type": "title", "text": (x.get("palabra") or max(fr.split(), key=len)).upper().strip(".,;:«»¿?"), "x": .5, "y": y if b == "detras" else .5, "size": .42 if not vert else .3, "color": "#ffffff" if b == "detras" else ac, "scale": [1.0, 1.04]}
-            elif b == "rellena":
-                g = {"type": "te_rellena", "texto": (x.get("palabra") or max(fr.split(), key=len)).upper().strip(".,;:«»¿?"), "y": y}
-            elif b == "orbita":
-                g = {"type": "te_orbita", "texto": fr, "acento": ac, "radio": pon.get("radio", .3)}
-            elif b == "tachado":
-                g = {"type": "te_tachado", "texto": fr, "y": y, "acento": ac}
-            elif b == "remate":
-                z = _parte(fr, 2)
-                g = {"type": "te_remate", "antes": z[0] if len(z) > 1 else "", "texto": z[-1], "y": y, "acento": ac}
-                if len(z) == 1:
-                    g.pop("antes")
-            elif b == "mano":
-                g = {"type": "te_lista", "lineas": _parte(fr, max(1, min(3, len(fr) // 18 + 1))), "fuente": "cursiva", "y": y, "alto": .075}
-            elif b in ("lista", "cita", "repartido"):
-                li = [z["t"].replace("|", " ") for z in pa] or _parte(fr, max(2, min(4, len(fr) // 20 + 1)))
-                g = {"type": "te_lista", "lineas": ([x["autor"]] if b == "cita" and x.get("autor") else []) + li, "y": y if b == "repartido" else .34, "alto": .06}
-            elif b == "dos":
-                g = {"type": "te_lista", "lineas": [z["t"].replace("|", " ") for z in pa] or _parte(fr, 2), "y": .4, "alto": .07}
-            elif b == "linea" and fr:
-                g = {"type": "te_lista", "lineas": _parte(fr, max(1, min(3, len(fr) // 26 + 1))), "y": .70 if vert else .74, "alto": .042, "centro": .5}
-            if g:
-                pal = sum(len(z.split()) for z in g.get("niveles", [])) or len(g.get("lineas", []))
-                if g["type"] == "te_escalera" and len(T_) == pal:
-                    g["tiempos"] = [min(z, d - 10) for z in T_]
-                elif g["type"] == "te_lista":
-                    g["tiempos"] = _entradas(x, g["lineas"])
-                    g["tiempos"][0] = min(g["tiempos"][0], 6)
-                G.append(dict(g, start=t0, dur=d, over_finish=True))
+                m["zoom"] = m.get("zoom", 1.0) * ac_ * (1.0 if z < len(TO) else 1.35)
+                m["in"] = m["in"] + (.5 if z >= len(TO) else 0)
+                pl.append(m)
+            mudo, solo, todo, lomo = pon.pop("mudo", False), pon.pop("solo", None), pon.pop("todo", None), pon.pop("lomo", None)
+            le = pon.pop("letra", q.get("letra"))
+            tx, te = _letrero(x, dict(q, letra=le), v)
+            if solo:
+                w_ = (x.get("palabra") or max(llano(limpio(fr)), key=len)).upper()
+                an = next((_cuadro(x, a_[1]) for a_ in x["_anclas"] if llano(w_) and a_[0] == llano(w_)[0]), 0)
+                tx, te = f"{todo}{w_}{todo[::-1]}", [min(an, d // 3)]
+            if b == "orbita":
+                mudo = True
+                G.append({"type": "te_orbita", "texto": fr, "acento": ac, "radio": pon.pop("radio", .3), "start": t0, "dur": d, "over_finish": True})
+            s = dict({k_: v_ for k_, v_ in piel.items() if not (pon.get("piel") and k_ in ("fondo", "tinta"))}, **{"scene": "pj_titular", "dur": d, "planos": pl, **pon})
+            if s.get("plantilla") in PLANOS:
+                s["clean"] = True
+            if lomo:
+                t_ = x.get("autor") if lomo == "autor" else x.get("palabra")
+                if t_:
+                    s["lomo"] = {"t": t_, "en": 4}
+                elif s["plantilla"] == "lomo":
+                    s["plantilla"] = "ventana"
+            if not mudo and fr:
+                s.update(texto=tx, tiempos=te)
+            if n == 0 and f.get("obra"):
+                s["obra"] = f["obra"].upper()
+            S.append(s)
+        S[-1].update(S[-1].pop("9:16" if vert else "16:9", {}))   # lo que la variante pide sólo en un formato
+        S[-1].pop("16:9" if vert else "9:16", None)
+        if x.get("ajusta"):                           # retoque a mano, por formato si hace falta
+            aj = dict(x["ajusta"])
+            S[-1].update(aj.pop("9:16" if vert else "16:9", {}))
+            aj.pop("16:9" if vert else "9:16", None)
+            S[-1].update(aj)
+        if S[-1]["scene"] in ("pj_titular", "pj_mosaico", "pj_pila") and "look" in S[-1]:
+            S[-1]["vira"] = S[-1].pop("look")         # el look tiñe la toma, no el letrero
         if f.get("etiquetas", True):
             G.append({"type": "title", "text": f"{n + 1} · {q['skill'] or 'sin skill'} · {v['n']}", "size": .012 if vert else .021, "weight": "SemiBold", "tracking": 0, "x": .5, "y": .965 if vert else .955, "color": "#8c8c8c", "start": t0, "dur": d, "over_finish": True})
         t0 += d
@@ -436,7 +499,7 @@ def plan(a):
             raise SystemExit(f"tramo {n + 1}: intención «{x.get('intencion')}» desconocida. Las que hay: " + ", ".join(IT))
         if x.get("fija") and x["fija"] not in PT:
             raise SystemExit(f"tramo {n + 1}: pieza «{x['fija']}» desconocida. Las que hay: " + ", ".join(PT))
-    va = [n + 1 for n, x in enumerate(f["tramos"]) if not llano(x.get("frase", "")) and not x.get("segundos") and x["intencion"] not in ("escena", "respira")]
+    va = [n + 1 for n, x in enumerate(f["tramos"]) if not llano(limpio(x.get("frase", ""))) and not x.get("segundos") and x["intencion"] not in ("escena", "respira")]
     if va:
         raise SystemExit(f"faltan frases en los tramos {va}: escribe lo que dice la voz, o `segundos` si no se habla")
     fin, voz, malas = tiempos(f, base)
@@ -463,7 +526,7 @@ def _opcion(a, f, base, eps, fin, voz, malas, suf):
     o += [f"**{fin:.0f} s** · {len(L)} tramos · ruta «{f.get('ruta', 'libre')}» · ritmo {i.get('ritmo', 'medio')}: cambia de toma cada {ri['toma']:g} s más o menos · tiempos {'de la voz' if voz else 'ESTIMADOS'}", "",
           "| # | Seg. | Dura | La voz | Qué hace | Se muestra con | Composición | Skill |", "|---|---|---|---|---|---|---|---|"]
     for n, (x, p, v) in enumerate(zip(f["tramos"], L, V)):
-        fr = x.get("frase", "") or "(sin voz)"
+        fr = limpio(x.get("frase", "")) or "(sin voz)"
         o.append(f"| {n + 1} | {x['_t']:.1f} | {x['_dur']:.1f} | {fr[:70] + ('…' if len(fr) > 70 else '')} | {x['intencion']}{' ★' if x.get('gesto') else ''}{' ↻' if IT[x['intencion']]['renueva'] else ''} | {PT[p]['pieza']}: {PT[p]['que']} | {v['n']} | {'`' + PT[p]['skill'] + '`' if PT[p]['skill'] else '—'} |")
     o += ["", "↻ renueva la atención · ★ gesto propio del episodio", "", "## Por qué esta y no otra", ""]
     for n, (x, p) in enumerate(zip(f["tramos"], L)):

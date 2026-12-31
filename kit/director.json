@@ -712,22 +712,33 @@
    "min": 1.5,
    "max": 5,
    "necesita": {},
-   "borrador": "apilado",
+   "borrador": "titular",
    "que": "la frase se arma en tres tamaños",
    "variantes": [
     {
-     "n": "chica arriba, grande abajo",
+     "n": "abajo, llena el ancho",
      "pon": {
-      "y": 0.52
+      "plantilla": "abajo",
+      "brillo": 0.5
      }
     },
     {
-     "n": "arriba",
+     "n": "arriba, con aire",
      "pon": {
-      "y": 0.14
+      "plantilla": "arriba",
+      "brillo": 0.5
+     }
+    },
+    {
+     "n": "escalonado al centro",
+     "pon": {
+      "plantilla": "centro",
+      "escalon": true,
+      "alinea": "l"
      }
     }
-   ]
+   ],
+   "letra": null
   },
   "detras": {
    "skill": "cinematic-text-behind-character",
@@ -741,22 +752,24 @@
     "tomas": 1,
     "figura": 1
    },
-   "borrador": "detras",
+   "borrador": "titular",
    "que": "palabra enorme tapada por el personaje",
    "variantes": [
     {
-     "n": "a la altura de la cabeza",
+     "n": "detrás de la cabeza",
      "pon": {
-      "y": 0.3
+      "plantilla": "detras"
      }
     },
     {
-     "n": "al pecho",
+     "n": "detrás, con brillo",
      "pon": {
-      "y": 0.48
+      "plantilla": "detras",
+      "brillo": 0.6
      }
     }
-   ]
+   ],
+   "letra": "^"
   },
   "biografia": {
    "skill": "montaje-biografia-texto-grande",
@@ -769,18 +782,30 @@
    "necesita": {
     "tomas": 1
    },
-   "borrador": "lista",
+   "borrador": "titular",
    "que": "texto enorme con recortes que entran por palabra",
    "variantes": [
     {
-     "n": "recortes por palabra",
-     "pon": {}
+     "n": "ventana y texto enorme",
+     "pon": {
+      "plantilla": "ventana"
+     }
     },
     {
-     "n": "nombre con flecha",
-     "pon": {}
+     "n": "texto enorme y ventana",
+     "pon": {
+      "plantilla": "ventanabaja"
+     }
+    },
+    {
+     "n": "nombre en vertical",
+     "pon": {
+      "plantilla": "lomo",
+      "lomo": true
+     }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "titular": {
    "skill": "ensayo-cinematico-titular-gotico",
@@ -795,12 +820,26 @@
    "que": "sans gastada y una palabra gótica roja",
    "variantes": [
     {
-     "n": "renglón por renglón",
+     "n": "arriba, con gótica",
      "pon": {
-      "y": 0.36
+      "plantilla": "arriba"
+     }
+    },
+    {
+     "n": "abajo, con gótica",
+     "pon": {
+      "plantilla": "abajo",
+      "brillo": 0.4
+     }
+    },
+    {
+     "n": "en banda, con gótica",
+     "pon": {
+      "plantilla": "banda"
      }
     }
-   ]
+   ],
+   "letra": "#"
   },
   "gigante": {
    "skill": "montaje-tipografia-gigante",
@@ -811,18 +850,30 @@
    "min": 0.6,
    "max": 2.5,
    "necesita": {},
-   "borrador": "gigante",
+   "borrador": "titular",
    "que": "una palabra roja llena el cuadro",
    "variantes": [
     {
-     "n": "sobre la toma",
-     "pon": {}
+     "n": "estirada a cuadro",
+     "pon": {
+      "plantilla": "estirado",
+      "solo": "palabra",
+      "todo": "_*",
+      "luz": 0.45
+     }
     },
     {
-     "n": "con negativo de un cuadro",
-     "pon": {}
+     "n": "en vertical sobre la toma",
+     "pon": {
+      "plantilla": "estirado",
+      "solo": "palabra",
+      "todo": "_*",
+      "luz": 0.6,
+      "degrade": null
+     }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "orbita": {
    "skill": "texto-y-escena",
@@ -863,22 +914,31 @@
    "necesita": {
     "tomas": 1
    },
-   "borrador": "rellena",
+   "borrador": "titular",
    "que": "video dentro de las letras",
    "variantes": [
     {
-     "n": "al centro",
+     "n": "video adentro, al centro",
      "pon": {
-      "y": 0.5
+      "plantilla": "centro",
+      "luz": 0.35
      }
     },
     {
-     "n": "abajo",
+     "n": "video adentro, sobre plano",
      "pon": {
-      "y": 0.66
+      "plantilla": "ventanabaja"
+     }
+    },
+    {
+     "n": "video adentro, arriba",
+     "pon": {
+      "plantilla": "arriba",
+      "luz": 0.4
      }
     }
-   ]
+   ],
+   "letra": "{"
   },
   "tachado": {
    "skill": "texto-y-escena",
@@ -889,22 +949,24 @@
    "min": 1.8,
    "max": 4,
    "necesita": {},
-   "borrador": "tachado",
+   "borrador": "titular",
    "que": "la frase se tacha a pluma",
    "variantes": [
     {
      "n": "abajo",
      "pon": {
-      "y": 0.62
+      "plantilla": "abajo"
      }
     },
     {
-     "n": "arriba",
+     "n": "papel",
      "pon": {
-      "y": 0.24
+      "plantilla": "ventana",
+      "piel": "papel"
      }
     }
-   ]
+   ],
+   "letra": "-*"
   },
   "remate": {
    "skill": "texto-y-escena",
@@ -915,66 +977,85 @@
    "min": 1.5,
    "max": 4,
    "necesita": {},
-   "borrador": "remate",
+   "borrador": "titular",
    "que": "la última frase al doble en cursiva",
    "variantes": [
     {
-     "n": "centro",
+     "n": "centro, cursiva con luz",
      "pon": {
-      "y": 0.5
+      "plantilla": "centro",
+      "fuerte": "cursiva",
+      "mayus": false,
+      "brillo": 0.8,
+      "luz": 0.55
      }
     },
     {
-     "n": "tercio bajo",
+     "n": "en banda, cursiva",
      "pon": {
-      "y": 0.66
+      "plantilla": "banda",
+      "fuerte": "cursiva",
+      "mayus": false
      }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "tarjetas": {
    "skill": "montaje-tarjetas-apiladas",
-   "pieza": "pila de tarjetas",
+   "pieza": "pj_mosaico",
    "energia": 3,
    "fondo": "plano",
-   "lugar": "ninguno",
-   "min": 1.5,
+   "lugar": "retícula",
+   "min": 1.8,
    "max": 5,
    "necesita": {
-    "tomas": 5
+    "tomas": 4
    },
-   "borrador": "rafaga",
+   "borrador": "mosaico",
    "que": "tomas que se apilan con la cara alineada",
    "variantes": [
     {
-     "n": "pila",
+     "n": "mosaico de caras",
      "pon": {}
     },
     {
-     "n": "mosaico de caras",
-     "pon": {}
+     "n": "mosaico en un color",
+     "pon": {
+      "look": "duo"
+     }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "pila": {
    "skill": "pila-de-fotos-que-crece",
-   "pieza": "pila de recortes",
+   "pieza": "pj_pila",
    "energia": 3,
    "fondo": "plano",
-   "lugar": "ninguno",
+   "lugar": "lado",
    "min": 2,
    "max": 6,
    "necesita": {
-    "tomas": 6
+    "tomas": 4
    },
-   "borrador": "rafaga",
+   "borrador": "pila",
    "que": "recortes que caen hasta dejar uno",
    "variantes": [
     {
-     "n": "crece y se limpia",
-     "pon": {}
+     "n": "fotos sobre el color",
+     "pon": {
+      "tinte": true
+     }
+    },
+    {
+     "n": "fotos sobre papel",
+     "pon": {
+      "piel": "papel"
+     }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "neon": {
    "skill": "cinematographic-text",
@@ -985,22 +1066,26 @@
    "min": 1.5,
    "max": 5,
    "necesita": {},
-   "borrador": "remate",
+   "borrador": "titular",
    "que": "serif cursiva chica y palabra grande que brilla",
    "variantes": [
     {
-     "n": "bloque compuesto",
+     "n": "bloque con resplandor",
      "pon": {
-      "y": 0.5
+      "plantilla": "centro",
+      "brillo": 1.0,
+      "luz": 0.5
      }
     },
     {
-     "n": "golpe de una palabra",
+     "n": "resplandor abajo",
      "pon": {
-      "y": 0.6
+      "plantilla": "abajo",
+      "brillo": 1.0
      }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "manuscrito": {
    "skill": "cinematic-journal-handwriting",
@@ -1011,22 +1096,29 @@
    "min": 1.5,
    "max": 5,
    "necesita": {},
-   "borrador": "mano",
+   "borrador": "titular",
    "que": "la frase se escribe a mano sobre la toma",
    "variantes": [
     {
-     "n": "se escribe",
+     "n": "tiza abajo",
      "pon": {
-      "y": 0.62
+      "plantilla": "abajo"
      }
     },
     {
-     "n": "pluma que encierra",
+     "n": "tiza arriba",
      "pon": {
-      "y": 0.3
+      "plantilla": "arriba"
+     }
+    },
+    {
+     "n": "tiza en banda",
+     "pon": {
+      "plantilla": "banda"
      }
     }
-   ]
+   ],
+   "letra": "~"
   },
   "cuaderno": {
    "skill": "cuaderno-mapa-mental-dibujado",
@@ -1037,16 +1129,25 @@
    "min": 2,
    "max": 7,
    "necesita": {},
-   "borrador": "mano",
+   "borrador": "titular",
    "que": "subraya, tacha y reordena una frase",
    "variantes": [
     {
-     "n": "subraya",
+     "n": "papel, subrayado",
      "pon": {
-      "y": 0.5
+      "plantilla": "ventana",
+      "piel": "papel"
+     }
+    },
+    {
+     "n": "papel, texto arriba",
+     "pon": {
+      "plantilla": "ventanabaja",
+      "piel": "papel"
      }
     }
-   ]
+   ],
+   "letra": "=*"
   },
   "evidencia": {
    "skill": "historia-con-evidencia",
@@ -1059,18 +1160,26 @@
    "necesita": {
     "autor": 1
    },
-   "borrador": "cita",
+   "borrador": "titular",
    "que": "retrato, nombre, obra y cita",
    "variantes": [
     {
-     "n": "foto y cita",
-     "pon": {}
+     "n": "papel y nombre en vertical",
+     "pon": {
+      "plantilla": "lomo",
+      "piel": "papel",
+      "lomo": "autor"
+     }
     },
     {
-     "n": "documento subrayado",
-     "pon": {}
+     "n": "noche y foto",
+     "pon": {
+      "plantilla": "ventana",
+      "lomo": null
+     }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "archivo": {
    "skill": "montaje-documental-archivo-tipografico",
@@ -1083,18 +1192,25 @@
    "necesita": {
     "autor": 1
    },
-   "borrador": "cita",
+   "borrador": "titular",
    "que": "foto de archivo separada en capas",
    "variantes": [
     {
-     "n": "oro",
-     "pon": {}
+     "n": "virado en banda",
+     "pon": {
+      "plantilla": "banda",
+      "look": "duo"
+     }
     },
     {
-     "n": "menta",
-     "pon": {}
+     "n": "virado a sangre",
+     "pon": {
+      "plantilla": "abajo",
+      "look": "duo"
+     }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "grabado": {
    "skill": "documental-filosofia-grabado",
@@ -1107,14 +1223,19 @@
    "necesita": {
     "autor": 1
    },
-   "borrador": "cita",
+   "borrador": "titular",
    "que": "el autor convertido en grabado",
    "variantes": [
     {
-     "n": "sepia",
-     "pon": {}
+     "n": "umbral sobre papel",
+     "pon": {
+      "plantilla": "ventana",
+      "piel": "papel",
+      "look": "umbral"
+     }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "tubo": {
    "skill": "frase-en-tubo-crt",
@@ -1125,16 +1246,29 @@
    "min": 1.2,
    "max": 4,
    "necesita": {},
-   "borrador": "remate",
+   "borrador": "titular",
    "que": "la frase vive en una tele vieja",
    "variantes": [
     {
-     "n": "una frase",
+     "n": "frase en tubo",
      "pon": {
-      "y": 0.5
+      "plantilla": "centro",
+      "look": "tubo",
+      "fuerte": "media",
+      "mayus": false,
+      "luz": 0.55,
+      "brillo": 0.5
+     }
+    },
+    {
+     "n": "tubo con titular",
+     "pon": {
+      "plantilla": "abajo",
+      "look": "tubo"
      }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "pantalla": {
    "skill": "pantalla-analogica-tubo-vhs-codigo",
@@ -1147,18 +1281,25 @@
    "necesita": {
     "tomas": 1
    },
-   "borrador": "toma",
+   "borrador": "titular",
    "que": "la toma se ve en tubo o en VHS",
    "variantes": [
     {
-     "n": "cinta con fecha",
-     "pon": {}
+     "n": "todo en tubo",
+     "pon": {
+      "plantilla": "abajo",
+      "look": "tubo"
+     }
     },
     {
-     "n": "monitor",
-     "pon": {}
+     "n": "tubo, texto arriba",
+     "pon": {
+      "plantilla": "arriba",
+      "look": "tubo"
+     }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "duotono": {
    "skill": "look-duotono-por-plano",
@@ -1171,18 +1312,25 @@
    "necesita": {
     "tomas": 1
    },
-   "borrador": "linea",
+   "borrador": "titular",
    "que": "toda la secuencia en un solo color",
    "variantes": [
     {
-     "n": "rojo",
-     "pon": {}
+     "n": "un color, abajo",
+     "pon": {
+      "plantilla": "abajo",
+      "look": "duo"
+     }
     },
     {
-     "n": "azul petróleo",
-     "pon": {}
+     "n": "un color, arriba",
+     "pon": {
+      "plantilla": "arriba",
+      "look": "duo"
+     }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "siluetas": {
    "skill": "siluetas-alto-contraste",
@@ -1195,18 +1343,35 @@
    "necesita": {
     "tomas": 2
    },
-   "borrador": "linea",
+   "borrador": "titular",
    "que": "blanco y negro de un bit",
    "variantes": [
     {
-     "n": "trama",
-     "pon": {}
+     "n": "blanco y negro, en banda",
+     "pon": {
+      "plantilla": "banda",
+      "look": "umbral",
+      "letra": "*"
+     }
     },
     {
-     "n": "sol detrás",
-     "pon": {}
+     "n": "negro y acento, a sangre",
+     "pon": {
+      "plantilla": "abajo",
+      "look": "umbralrojo",
+      "vela": 0.35
+     }
+    },
+    {
+     "n": "blanco y negro, letra invertida",
+     "pon": {
+      "plantilla": "centro",
+      "look": "umbral",
+      "degrade": null
+     }
     }
-   ]
+   ],
+   "letra": "%"
   },
   "collage": {
    "skill": "montaje-collage-papel",
@@ -1219,18 +1384,29 @@
    "necesita": {
     "tomas": 2
    },
-   "borrador": "lista",
+   "borrador": "titular",
    "que": "marcos y recortes sobre papel",
    "variantes": [
     {
-     "n": "marcos que cambian",
-     "pon": {}
+     "n": "foto girada sobre papel",
+     "pon": {
+      "plantilla": "ventana",
+      "piel": "papel",
+      "giro": -3,
+      "borde_color": "#ffffff"
+     }
     },
     {
-     "n": "recorte rasgado",
-     "pon": {}
+     "n": "foto girada, texto arriba",
+     "pon": {
+      "plantilla": "ventanabaja",
+      "piel": "papel",
+      "giro": 3,
+      "borde_color": "#ffffff"
+     }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "insertos": {
    "skill": "insertos-generados",
@@ -1241,22 +1417,18 @@
    "min": 1,
    "max": 3,
    "necesita": {},
-   "borrador": "linea",
+   "borrador": "titular",
    "que": "un plano dibujado para lo que no se puede filmar",
    "variantes": [
     {
-     "n": "humo",
-     "pon": {}
-    },
-    {
-     "n": "crayón",
-     "pon": {}
-    },
-    {
-     "n": "doble exposición",
-     "pon": {}
+     "n": "detalle y línea",
+     "pon": {
+      "plantilla": "abajo",
+      "acerca": 1.6
+     }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "camara": {
    "skill": "camara-virtual-y-tarjetas",
@@ -1269,18 +1441,27 @@
    "necesita": {
     "tomas": 1
    },
-   "borrador": "linea",
+   "borrador": "titular",
    "que": "la cámara va al detalle y se queda",
    "variantes": [
     {
-     "n": "empuje",
-     "pon": {}
+     "n": "empuje al detalle",
+     "pon": {
+      "plantilla": "abajo",
+      "acerca": 1.45,
+      "empuje": 0.16
+     }
     },
     {
-     "n": "paneo",
-     "pon": {}
+     "n": "detalle, texto arriba",
+     "pon": {
+      "plantilla": "arriba",
+      "acerca": 1.45,
+      "empuje": 0.16
+     }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "senala": {
    "skill": "hud-y-diagramas-sobre-la-toma",
@@ -1293,22 +1474,27 @@
    "necesita": {
     "tomas": 1
    },
-   "borrador": "mano",
+   "borrador": "titular",
    "que": "un círculo a lápiz de luz señala el detalle",
    "variantes": [
     {
-     "n": "círculo",
+     "n": "detalle con tiza",
      "pon": {
-      "y": 0.3
+      "plantilla": "arriba",
+      "acerca": 1.35,
+      "empuje": 0.12
      }
     },
     {
-     "n": "flecha y palabra",
+     "n": "detalle con tiza, abajo",
      "pon": {
-      "y": 0.6
+      "plantilla": "abajo",
+      "acerca": 1.35,
+      "empuje": 0.12
      }
     }
-   ]
+   ],
+   "letra": "~"
   },
   "compara": {
    "skill": "piezas-de-datos",
@@ -1321,16 +1507,15 @@
    "necesita": {
     "tomas": 2
    },
-   "borrador": "dos",
+   "borrador": "pj_franjas",
    "que": "dos tomas enfrentadas con su rótulo",
    "variantes": [
     {
-     "n": "arriba y abajo",
-     "pon": {}
-    },
-    {
-     "n": "lado a lado",
-     "pon": {}
+     "n": "dos tomas",
+     "pon": {
+      "ocupa": 0.86,
+      "alto": 0.05
+     }
     }
    ]
   },
@@ -1345,14 +1530,20 @@
    "necesita": {
     "tomas": 2
    },
-   "borrador": "rafaga",
+   "borrador": "titular",
    "que": "la pupila se abre a otra escena",
    "variantes": [
     {
      "n": "entra",
-     "pon": {}
+     "pon": {
+      "plantilla": "abajo",
+      "mudo": true,
+      "rafaga": 8,
+      "acerca": 1.5
+     }
     }
-   ]
+   ],
+   "letra": null
   },
   "rectangulos": {
    "skill": "transicion-rectangulos-revelado",
@@ -1365,14 +1556,19 @@
    "necesita": {
     "tomas": 2
    },
-   "borrador": "rafaga",
+   "borrador": "titular",
    "que": "ventanas que revelan el plano siguiente",
    "variantes": [
     {
-     "n": "revelado",
-     "pon": {}
+     "n": "ráfaga",
+     "pon": {
+      "plantilla": "abajo",
+      "mudo": true,
+      "rafaga": 6
+     }
     }
-   ]
+   ],
+   "letra": null
   },
   "repartido": {
    "skill": "subtitulo-repartido-en-pantalla",
@@ -1383,22 +1579,23 @@
    "min": 1.5,
    "max": 7,
    "necesita": {},
-   "borrador": "repartido",
+   "borrador": "titular",
    "que": "la frase cae en el hueco que deja la toma",
    "variantes": [
     {
-     "n": "hueco alto",
+     "n": "banda y texto abajo",
      "pon": {
-      "y": 0.16
+      "plantilla": "banda"
      }
     },
     {
-     "n": "hueco bajo",
+     "n": "texto arriba y banda",
      "pon": {
-      "y": 0.6
+      "plantilla": "bandabaja"
      }
     }
-   ]
+   ],
+   "letra": "*"
   },
   "linea": {
    "skill": "subtitulo-acumulativo-centrado",
@@ -1409,14 +1606,28 @@
    "min": 0.8,
    "max": 9,
    "necesita": {},
-   "borrador": "linea",
+   "borrador": "titular",
    "que": "una línea chica y la toma manda",
    "variantes": [
     {
-     "n": "línea",
-     "pon": {}
+     "n": "línea abajo",
+     "pon": {
+      "plantilla": "abajo",
+      "chico": 0.05,
+      "sombra": 0.7
+     }
+    },
+    {
+     "n": "línea al centro",
+     "pon": {
+      "plantilla": "centro",
+      "luz": 0.85,
+      "chico": 0.05,
+      "sombra": 0.7
+     }
     }
-   ]
+   ],
+   "letra": "+"
   },
   "limpia": {
    "skill": "",
@@ -1429,14 +1640,18 @@
    "necesita": {
     "tomas": 1
    },
-   "borrador": "toma",
+   "borrador": "titular",
    "que": "sin letras",
    "variantes": [
     {
      "n": "sola",
-     "pon": {}
+     "pon": {
+      "plantilla": "abajo",
+      "mudo": true
+     }
     }
-   ]
+   ],
+   "letra": null
   },
   "escena": {
    "skill": "",
@@ -1449,18 +1664,41 @@
    "necesita": {
     "tomas": 1
    },
-   "borrador": "toma",
+   "borrador": "titular",
    "que": "se calla la voz y habla la escena",
    "variantes": [
     {
      "n": "a cuadro",
-     "pon": {}
+     "pon": {
+      "plantilla": "abajo",
+      "mudo": true
+     }
     },
     {
      "n": "en banda",
-     "pon": {}
+     "pon": {
+      "plantilla": "banda",
+      "mudo": true,
+      "9:16": {
+       "caja_toma": [
+        0,
+        0.2,
+        1,
+        0.52
+       ]
+      },
+      "16:9": {
+       "caja_toma": [
+        0,
+        0.11,
+        1,
+        0.78
+       ]
+      }
+     }
     }
-   ]
+   ],
+   "letra": null
   }
  }
 }
