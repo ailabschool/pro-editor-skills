@@ -5,6 +5,8 @@ description: "Úsala para cerrar por código los episodios de una serie: imagen 
 
 # Firma y posdata de una serie
 
+> **Sin rayas.** La firma ya no lleva línea debajo, aunque dos episodios medidos la tenían: en este repo está prohibido marcar con rayas. Antes de la frase va un segundo de imagen sola. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Dos piezas que van juntas y en este orden. `pj_firma` termina la historia. `pj_posdata` pide algo, ya fuera de ella: el cambio de negro a papel y el «Ah,» avisan que lo emotivo acabó, así el llamado no lo ensucia.
 
 ```json
@@ -41,7 +43,7 @@ Junto a la firma casi todas meten el llamado a comentar. Esa parte la cubre [`re
 ## Parámetros
 | Pieza | Claves |
 |---|---|
-| `pj_firma` | `src` (sin ella, fondo liso), `silencio`, `frase`, `tiempos`, `apilada`, `linea`, `y`, `alto`, `oscurece` |
+| `pj_firma` | `src` (sin ella, fondo liso), `silencio`, `frase`, `tiempos`, `apilada`, `y`, `alto`, `oscurece` |
 | `pj_posdata` | `ah`, `teclea`, `teclea_en`, `cambio`, `red`, `cuenta`, `enlace`, `promesa`, `miniaturas` (hasta 3), `paso` |
 
 **Formatos.** En 16:9 las miniaturas se apilan a la derecha en vez de ir en fila abajo.
