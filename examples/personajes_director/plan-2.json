@@ -1,0 +1,178 @@
+{
+ "episodio": "Johnnie Gray",
+ "ruta": "contradiccion",
+ "ritmo": "medio",
+ "identidad": {
+  "ritmo": "medio",
+  "piel": "noche",
+  "acento": "#d9152c",
+  "fuerte": "condensada",
+  "suave": "cursiva"
+ },
+ "orden": [
+  "titular",
+  "camara",
+  "corrido",
+  "repartido",
+  "cargos",
+  "linea",
+  "compara",
+  "tubo",
+  "tarjetas",
+  "escena",
+  "franjas",
+  "cuaderno",
+  "rellena",
+  "linea",
+  "firma",
+  "posdata"
+ ],
+ "variantes": [
+  [
+   "titular",
+   "en banda, con gótica"
+  ],
+  [
+   "camara",
+   "empuje al detalle"
+  ],
+  [
+   "corrido",
+   "noche"
+  ],
+  [
+   "repartido",
+   "banda y texto abajo"
+  ],
+  [
+   "cargos",
+   "papel"
+  ],
+  [
+   "linea",
+   "línea abajo"
+  ],
+  [
+   "compara",
+   "dos tomas"
+  ],
+  [
+   "tubo",
+   "tubo con titular"
+  ],
+  [
+   "tarjetas",
+   "mosaico en un color"
+  ],
+  [
+   "escena",
+   "a cuadro"
+  ],
+  [
+   "franjas",
+   "con aire"
+  ],
+  [
+   "cuaderno",
+   "papel, texto arriba"
+  ],
+  [
+   "rellena",
+   "video adentro, sobre plano"
+  ],
+  [
+   "linea",
+   "línea al centro"
+  ],
+  [
+   "firma",
+   "con línea, abajo"
+  ],
+  [
+   "posdata",
+   "«Ah,»"
+  ]
+ ],
+ "tramos": [
+  [
+   0.0,
+   4.75,
+   "titular"
+  ],
+  [
+   4.75,
+   2.9,
+   "camara"
+  ],
+  [
+   7.65,
+   4.75,
+   "corrido"
+  ],
+  [
+   12.4,
+   2.6,
+   "repartido"
+  ],
+  [
+   15.0,
+   6.6,
+   "cargos"
+  ],
+  [
+   21.6,
+   1.98,
+   "linea"
+  ],
+  [
+   23.58,
+   3.83,
+   "compara"
+  ],
+  [
+   27.4,
+   1.98,
+   "tubo"
+  ],
+  [
+   29.38,
+   3.52,
+   "tarjetas"
+  ],
+  [
+   32.9,
+   4.0,
+   "escena"
+  ],
+  [
+   36.9,
+   5.67,
+   "franjas"
+  ],
+  [
+   42.58,
+   4.75,
+   "cuaderno"
+  ],
+  [
+   47.33,
+   4.13,
+   "rellena"
+  ],
+  [
+   51.46,
+   3.52,
+   "linea"
+  ],
+  [
+   54.98,
+   4.0,
+   "firma"
+  ],
+  [
+   58.98,
+   5.0,
+   "posdata"
+  ]
+ ]
+}

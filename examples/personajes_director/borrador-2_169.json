@@ -1,0 +1,899 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "shots": [
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_titular",
+   "dur": 114,
+   "planos": [
+    {
+     "src": "../personajes_retrato/src/rechazado.mp4",
+     "in": 0,
+     "foco": [
+      0.78,
+      0.45
+     ],
+     "zoom": 1.5
+    },
+    {
+     "src": "../personajes_retrato/src/ejercito.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.42
+     ],
+     "zoom": 1.0,
+     "speed": 0.6
+    },
+    {
+     "src": "../personajes_retrato/src/corre.mp4",
+     "in": 0,
+     "foco": [
+      0.45,
+      0.5
+     ],
+     "zoom": 1.15
+    }
+   ],
+   "plantilla": "banda",
+   "clean": true,
+   "texto": "Todos creen que es un / #cobarde# / y él solo persigue a un / ejército",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37,
+    43,
+    48,
+    54,
+    59,
+    64
+   ],
+   "obra": "THE GENERAL (1926)"
+  },
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_titular",
+   "dur": 70,
+   "planos": [
+    {
+     "src": "../personajes_retrato/src/retrato.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.6
+     ],
+     "zoom": 2.175
+    },
+    {
+     "src": "../personajes_retrato/src/cabina.mp4",
+     "in": 0.2,
+     "foco": [
+      0.5,
+      0.42
+     ],
+     "zoom": 1.45
+    }
+   ],
+   "plantilla": "abajo",
+   "empuje": 0.16,
+   "texto": "Se llama / *Johnnie* / y maneja una locomotora",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_corrido",
+   "dur": 114,
+   "clean": true,
+   "filas": [
+    {
+     "t": "SE FORMA",
+     "en": 0,
+     "src": {
+      "src": "../personajes_retrato/src/fila.mp4",
+      "in": 0,
+      "foco": [
+       0.5,
+       0.42
+      ],
+      "zoom": 1.0,
+      "speed": 0.38
+     },
+     "x": 0.74
+    },
+    {
+     "t": "DA SU NOMBRE",
+     "en": 27
+    },
+    {
+     "t": "DICE SU OFICIO",
+     "en": 43,
+     "src": {
+      "src": "../personajes_retrato/src/empleado.mp4",
+      "in": 0,
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "zoom": 1.1,
+      "speed": 0.75
+     },
+     "x": 0.24
+    },
+    {
+     "t": "LO RECHAZAN",
+     "en": 59,
+     "acento": true
+    }
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_titular",
+   "dur": 62,
+   "planos": [
+    {
+     "src": "../personajes_retrato/src/rechazado.mp4",
+     "in": 0,
+     "foco": [
+      0.78,
+      0.45
+     ],
+     "zoom": 1.5
+    }
+   ],
+   "plantilla": "banda",
+   "clean": true,
+   "texto": "y / *nadie* / le dice por qué",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27
+   ]
+  },
+  {
+   "piel": "papel",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_cargos",
+   "dur": 158,
+   "clean": true,
+   "src": {
+    "src": "../personajes_retrato/src/retrato.mp4",
+    "in": 0,
+    "foco": [
+     0.5,
+     0.6
+    ],
+    "zoom": 1.5
+   },
+   "rotulo": "acusado",
+   "lista": [
+    "Cobarde",
+    "No se formó",
+    "Ni lo intentó",
+    "Le mintió a la novia",
+    "Avergüenza a la familia",
+    "Buen maquinista,|eso sí"
+   ],
+   "marca": [
+    5
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_titular",
+   "dur": 48,
+   "planos": [
+    {
+     "src": "../personajes_retrato/src/biela2.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.42
+     ],
+     "zoom": 1.0,
+     "speed": 0.75
+    }
+   ],
+   "plantilla": "abajo",
+   "chico": 0.05,
+   "sombra": 0.7,
+   "texto": "+No discute. Se sienta.+",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_franjas",
+   "dur": 92,
+   "clean": true,
+   "items": [
+    {
+     "src": {
+      "src": "../personajes_retrato/src/ojo.mp4",
+      "in": 0,
+      "foco": [
+       0.33,
+       0.5
+      ],
+      "zoom": 1.6
+     },
+     "t": "Fíjate en lo que hace",
+     "en": 0,
+     "cada": 4,
+     "acento": false
+    },
+    {
+     "src": {
+      "src": "../personajes_retrato/src/mesa.mp4",
+      "in": 0,
+      "foco": [
+       0.42,
+       0.4
+      ],
+      "zoom": 1.3
+     },
+     "t": "después: no convence a nadie",
+     "en": 27,
+     "cada": 4,
+     "acento": false
+    }
+   ],
+   "ocupa": 0.86,
+   "alto": 0.05
+  },
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_titular",
+   "dur": 47,
+   "planos": [
+    {
+     "src": "../personajes_retrato/src/tren.mp4",
+     "in": 0,
+     "foco": [
+      0.52,
+      0.4
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "abajo",
+   "texto": "Le roban el / *tren*",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16
+   ],
+   "vira": "tubo"
+  },
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_mosaico",
+   "dur": 85,
+   "clean": true,
+   "texto": "Corre, en lo que / *encuentre* / y roba otro tren",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37,
+    43
+   ],
+   "planos": [
+    {
+     "src": "../personajes_retrato/src/corre.mp4",
+     "in": 0,
+     "foco": [
+      0.45,
+      0.5
+     ],
+     "zoom": 1.15
+    },
+    {
+     "src": "../personajes_retrato/src/armon.mp4",
+     "in": 0.4,
+     "foco": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1.3
+    },
+    {
+     "src": "../personajes_retrato/src/canon.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.42
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "vira": "duo"
+  },
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_titular",
+   "dur": 96,
+   "planos": [
+    {
+     "src": "../personajes_retrato/src/canon2.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.42
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "../personajes_retrato/src/canon2.mp4",
+     "in": 0.5,
+     "foco": [
+      0.5,
+      0.42
+     ],
+     "zoom": 1.35
+    }
+   ],
+   "plantilla": "abajo"
+  },
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_franjas",
+   "dur": 136,
+   "clean": true,
+   "items": [
+    {
+     "src": {
+      "src": "../personajes_retrato/src/durmiente.mp4",
+      "in": 0.5,
+      "foco": [
+       0.5,
+       0.55
+      ],
+      "zoom": 1.2
+     },
+     "t": "Quita los troncos,",
+     "en": 0,
+     "cada": 4,
+     "acento": false
+    },
+    {
+     "src": {
+      "src": "../personajes_retrato/src/cabina.mp4",
+      "in": 0.2,
+      "foco": [
+       0.5,
+       0.42
+      ],
+      "zoom": 1.0
+     },
+     "t": "acomoda la leña,",
+     "en": 16,
+     "cada": 4,
+     "acento": false
+    },
+    {
+     "src": {
+      "src": "../personajes_retrato/src/lena.mp4",
+      "in": 0.4,
+      "foco": [
+       0.5,
+       0.2
+      ],
+      "zoom": 1.0
+     },
+     "t": "alimenta la caldera",
+     "en": 32,
+     "cada": 4,
+     "acento": false
+    },
+    {
+     "src": {
+      "src": "../personajes_retrato/src/ejercito.mp4",
+      "in": 0,
+      "foco": [
+       0.42,
+       0.42
+      ],
+      "zoom": 1.0,
+      "speed": 0.6
+     },
+     "t": "y no ve al ejército de atrás.",
+     "en": 48,
+     "cada": 4,
+     "acento": true
+    }
+   ],
+   "ocupa": 0.74
+  },
+  {
+   "piel": "papel",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_titular",
+   "dur": 114,
+   "planos": [
+    {
+     "src": "../personajes_retrato/src/rayo.mp4",
+     "in": 0,
+     "foco": [
+      0.35,
+      0.55
+     ],
+     "zoom": 1.5
+    },
+    {
+     "src": "../personajes_retrato/src/rayo.mp4",
+     "in": 0.5,
+     "foco": [
+      0.35,
+      0.55
+     ],
+     "zoom": 2.0250000000000004
+    }
+   ],
+   "plantilla": "ventanabaja",
+   "clean": true,
+   "texto": "Nunca fue cobarde. Nadie / se tomó la / =*molestia*= / de decirle por qué no",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37,
+    43,
+    48,
+    54,
+    59,
+    64
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_titular",
+   "dur": 99,
+   "planos": [
+    {
+     "src": "../personajes_retrato/src/mesa.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.4
+     ],
+     "zoom": 1.3
+    },
+    {
+     "src": "../personajes_retrato/src/ojo.mp4",
+     "in": 0,
+     "foco": [
+      0.33,
+      0.5
+     ],
+     "zoom": 1.6
+    },
+    {
+     "src": "../personajes_retrato/src/rayo.mp4",
+     "in": 0,
+     "foco": [
+      0.35,
+      0.55
+     ],
+     "zoom": 1.5
+    }
+   ],
+   "plantilla": "ventanabaja",
+   "clean": true,
+   "texto": "Eso es ser / {valiente:} / hacerlo sin que nadie te / lo pida",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37,
+    43,
+    48,
+    54
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_titular",
+   "dur": 85,
+   "planos": [
+    {
+     "src": "../personajes_retrato/src/solo.mp4",
+     "in": 0.2,
+     "foco": [
+      0.6,
+      0.4
+     ],
+     "zoom": 1.25
+    },
+    {
+     "src": "../personajes_retrato/src/via.mp4",
+     "in": 0.2,
+     "foco": [
+      0.5,
+      0.42
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "centro",
+   "luz": 0.85,
+   "chico": 0.05,
+   "sombra": 0.7,
+   "texto": "+Tú también has hecho algo+ / +enorme que nadie vio+",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37,
+    43
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_firma",
+   "dur": 96,
+   "clean": true,
+   "src": {
+    "src": "../personajes_retrato/src/biela2.mp4",
+    "in": 0,
+    "foco": [
+     0.5,
+     0.42
+    ],
+    "zoom": 1.0,
+    "speed": 0.75
+   },
+   "silencio": 24,
+   "frase": [
+    "yo",
+    "soy",
+    "ese."
+   ],
+   "tiempos": [
+    24,
+    30,
+    36
+   ],
+   "y": 0.62
+  },
+  {
+   "piel": "papel",
+   "acento": "#d9152c",
+   "fuerte": "condensada",
+   "suave": "cursiva",
+   "scene": "pj_posdata",
+   "dur": 120,
+   "clean": true,
+   "ah": "Ah,",
+   "teclea": "antes de que|se me olvide…",
+   "cambio": 40,
+   "red": "Tu canal",
+   "cuenta": [
+    "NOMBRE DE",
+    "LA SERIE"
+   ],
+   "promesa": "MÁS|PERSONAJES",
+   "miniaturas": [
+    {
+     "src": "../personajes_retrato/src/corre.mp4",
+     "in": 0,
+     "foco": [
+      0.45,
+      0.5
+     ],
+     "zoom": 1.15
+    },
+    {
+     "src": "../personajes_retrato/src/novia.mp4",
+     "in": 0.3,
+     "foco": [
+      0.5,
+      0.4
+     ],
+     "zoom": 1.1
+    },
+    {
+     "src": "../personajes_retrato/src/canon.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.42
+     ],
+     "zoom": 1.0
+    }
+   ]
+  }
+ ],
+ "gfx": [
+  {
+   "type": "title",
+   "text": "1 · ensayo-cinematico-titular-gotico · en banda, con gótica",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 0,
+   "dur": 114,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "2 · camara-virtual-y-tarjetas · empuje al detalle",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 114,
+   "dur": 70,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "3 · muros-de-palabra-con-ventanas · noche",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 184,
+   "dur": 114,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "4 · subtitulo-repartido-en-pantalla · banda y texto abajo",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 298,
+   "dur": 62,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "5 · lista-de-cargos-que-rueda · papel",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 360,
+   "dur": 158,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "6 · subtitulo-acumulativo-centrado · línea abajo",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 518,
+   "dur": 48,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "7 · piezas-de-datos · dos tomas",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 566,
+   "dur": 92,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "8 · frase-en-tubo-crt · tubo con titular",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 658,
+   "dur": 47,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "9 · montaje-tarjetas-apiladas · mosaico en un color",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 705,
+   "dur": 85,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "10 · sin skill · a cuadro",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 790,
+   "dur": 96,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "11 · lista-visual-que-crece · con aire",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 886,
+   "dur": 136,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "12 · cuaderno-mapa-mental-dibujado · papel, texto arriba",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 1022,
+   "dur": 114,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "13 · texto-y-escena · video adentro, sobre plano",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 1136,
+   "dur": 99,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "14 · subtitulo-acumulativo-centrado · línea al centro",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 1235,
+   "dur": 85,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "15 · firma-y-posdata-de-serie · con línea, abajo",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 1320,
+   "dur": 96,
+   "over_finish": true
+  },
+  {
+   "type": "title",
+   "text": "16 · firma-y-posdata-de-serie · «Ah,»",
+   "size": 0.021,
+   "weight": "SemiBold",
+   "tracking": 0,
+   "x": 0.5,
+   "y": 0.955,
+   "color": "#8c8c8c",
+   "start": 1416,
+   "dur": 120,
+   "over_finish": true
+  }
+ ]
+}
