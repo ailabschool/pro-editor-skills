@@ -36,9 +36,9 @@ def edl(formato="16:9"):
                   abc="acegmnopqrsuvxyz", antes=e("la palabra más difícil tiene seis letras", "la palabra más difícil|tiene seis letras"), cada_antes=0, alto_antes=e(.048, .056), **SILUETA))
     corta("se_va", 38, dict(ini=0.55)) if not v else corta("v_hablan", 38, dict(ini=0.3))
     corta("barandal", 28, dict(ini=1.9, s=(1.06, 1.09), y=.03)) if not v else corta("barandal", 28, dict(ini=1.9, s=(1.0, 1.03), x=.08))
-    # 2 · las que sí salen, tachadas
+    # 2 · las que sí salen, y se apagan
     a = en()
-    tacha = dict(LETRA, type="te_tachado", start=a, cada_antes=0, alto_antes=e(.048, .052), alto=e(.25, .22), cada=1, prende=0, borra=False, tachada=.5, grosor=.045, **SILUETA)
+    tacha = dict(LETRA, type="te_apagado", start=a, cada_antes=0, alto_antes=e(.048, .052), alto=e(.25, .22), cada=1, prende=0, borra=False, apaga=.5, **SILUETA)
     G.append(dict(tacha, dur=32, texto="te amo", antes="no es", x=e(.44, .5), y=e(.2, .195), raya=14))
     corta("discuten", 32, dict(ini=0.2)) if not v else corta("v_frentes", 32, dict(ini=0.0))
     a = en()
