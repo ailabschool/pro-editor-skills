@@ -195,46 +195,69 @@
    ]
   },
   {
-   "scene": "pj_aviso",
-   "dur": 132,
-   "caida": 6,
-   "barras": 14,
-   "tarjetas": [
-    {
-     "lineas": [
-      [
-       "INTERRUMPIMOS",
-       1.0
-      ],
-      [
-       "SU TRISTEZA",
-       0.9
-      ],
-      [
-       "HABITUAL",
-       1.35
-      ]
-     ],
-     "en": 20,
-     "rotulo": "AVISO"
-    },
-    {
-     "lineas": [
-      [
-       "PARA AVISARLE",
-       0.95
-      ],
-      [
-       "QUE LE ROBARON",
-       0.82
-      ]
-     ],
-     "en": 66,
-     "sello": "EL TREN",
-     "sello_en": 84
-    }
+   "src": "src/tren.mp4",
+   "in": 0,
+   "dur": 78,
+   "foco": [
+    0.52,
+    0.4
    ],
-   "clean": true
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ]
+   },
+   "look": "none",
+   "fx": {
+    "gain": 0.74
+   },
+   "gfx": [
+    {
+     "type": "te_escalera",
+     "start": 6,
+     "dur": 72,
+     "niveles": [
+      "Y un día",
+      "le roban",
+      "EL TREN"
+     ],
+     "fuentes": [
+      "media",
+      "cursiva",
+      "condensada"
+     ],
+     "tamanos": [
+      0.062,
+      0.11,
+      0.3
+     ],
+     "acento": "#d9152c",
+     "tiempos": [
+      0,
+      4,
+      8,
+      20,
+      26,
+      38,
+      40
+     ],
+     "over_finish": true,
+     "y": 0.4
+    }
+   ]
+  },
+  {
+   "src": "src/via.mp4",
+   "in": 0.2,
+   "dur": 54,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ]
+   },
+   "look": "none"
   },
   {
    "scene": "pj_escalera",

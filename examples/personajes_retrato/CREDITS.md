@@ -15,6 +15,8 @@ Los clips vienen completos en `src/`: recortados, sin sonido, a 800 px de ancho.
 | `biela2.mp4` | 642.5 | 4.20 s |
 | `corre.mp4` | 884.8 | 2.40 s |
 | `armon.mp4` | 979.0 | 3.00 s |
+| `tren.mp4` | sin anotar | 3.50 s |
+| `via.mp4` | sin anotar | 3.20 s |
 | `solo.mp4` | 990.8 | 2.80 s |
 | `canon.mp4` | 1206.9 | 2.80 s |
 | `canon2.mp4` | 1267.0 | 2.40 s |

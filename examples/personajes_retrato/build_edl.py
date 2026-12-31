@@ -28,9 +28,10 @@ def planos(vert):
                    "No sonríe nunca", "Ni en su propia foto", "Buen maquinista,|eso sí"], "marca": [8]},
         {"src": S % "biela2", "in": 0, "speed": .75, "dur": 50, "cam": {"s": [1.02, 1.07]}, "look": "none", "fx": {"gain": .74},
          "gfx": [{"type": "te_lista", "start": 4, "dur": 46, "lineas": ["No discute.", "No explica.", "Se sienta."], "tiempos": [0, 10, 20], "alto": .062, "over_finish": True, "y": .70 if vert else .42}]},
-        {"scene": "pj_aviso", "dur": 132, "caida": 6, "barras": 14, "tarjetas": [
-            {"lineas": [["INTERRUMPIMOS", 1.0], ["SU TRISTEZA", .9], ["HABITUAL", 1.35]], "en": 20, "rotulo": "AVISO"},
-            {"lineas": [["PARA AVISARLE", .95], ["QUE LE ROBARON", .82]], "en": 66, "sello": "EL TREN", "sello_en": 84}]},
+        {"src": S % "tren", "in": 0, "dur": 78, "foco": [.52, .4], "cam": {"s": [1.0, 1.06]}, "look": "none", "fx": {"gain": .74},
+         "gfx": [{"type": "te_escalera", "start": 6, "dur": 72, "niveles": ["Y un día", "le roban", "EL TREN"], "fuentes": ["media", "cursiva", "condensada"], "tamanos": [.062, .11, .30],
+                  "acento": "#d9152c", "tiempos": [0, 4, 8, 20, 26, 38, 40], "over_finish": True, "y": .56 if vert else .40}]},
+        {"src": S % "via", "in": .2, "dur": 54, "cam": {"s": [1.0, 1.05]}, "look": "none"},
         {"scene": "pj_escalera", "dur": 112, "items": [
             {"src": v("corre", 0, (.45, .5), 1.15), "t": "CORRE", "en": 0, "t_en": 4}, {"src": v("armon", .4, (.5, .45), 1.3), "t": "EN LO QUE|ENCUENTRE", "en": 20, "t_en": 24},
             {"src": v("canon", 0, (.42, .5)), "t": "Y ROBA|OTRO TREN", "en": 44, "t_en": 48, "voz": "acento"}, {"src": v("solo", .2, (.6, .4), 1.25), "t": "él solo.", "en": 72, "t_en": 78, "voz": "suave", "escala": 1.3}]},

@@ -1,5 +1,5 @@
 {
- "idea": "Banda de jazz para un hombre que nunca se queja. Se calla dos veces: cuando se sienta y cuando se cae la señal; vuelve cuando corre. En «yo soy ese» queda sola la imagen un segundo antes del golpe.",
+ "idea": "Banda de jazz para un hombre que nunca se queja. Se calla dos veces: cuando se sienta y cuando le roban el tren; vuelve cuando corre. En «yo soy ese» queda sola la imagen un segundo antes del golpe.",
  "dur": 49.5,
  "musica": {
   "titulo": "Jazz 1",
@@ -266,43 +266,16 @@
    "que": "cargo 9"
   },
   {
-   "s": 15.667,
-   "url": "https://assets.mixkit.co/active_storage/sfx/2561/2561.wav",
-   "vol": -5,
-   "pico": 0.29,
-   "antes": 0.03,
-   "cola": 0.4,
-   "que": "se cae la señal"
-  },
-  {
-   "s": 15.917,
-   "url": "https://assets.mixkit.co/active_storage/sfx/1457/1457.wav",
-   "vol": -7,
-   "pico": 0.13,
-   "antes": 0,
-   "cola": 0.2,
-   "que": "barras"
-  },
-  {
-   "s": 16.5,
+   "s": 16.75,
    "url": "https://assets.mixkit.co/active_storage/sfx/2942/2942.wav",
-   "vol": -3,
+   "vol": -9,
    "pico": 0.105,
    "antes": 0.03,
    "cola": 0.34,
-   "que": "entra el aviso"
+   "que": "le roban"
   },
   {
-   "s": 18.417,
-   "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav",
-   "vol": -7,
-   "pico": 0.15,
-   "antes": 0.02,
-   "cola": 0.08,
-   "que": "cambia la tarjeta"
-  },
-  {
-   "s": 19.167,
+   "s": 17.25,
    "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
    "vol": 0,
    "pico": 0.17,
