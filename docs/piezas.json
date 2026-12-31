@@ -54,21 +54,11 @@
     "cuadros": 36
    },
    {
-    "id": "garabatos",
-    "nombre": "Garabatos",
-    "hace": "Se llena de escritura a mano",
-    "edl": "examples/transiciones_generales/edl_catalogo",
-    "plano": 6,
-    "corte": true,
-    "antes": 12,
-    "cuadros": 36
-   },
-   {
     "id": "persiana",
     "nombre": "Persiana de líneas",
     "hace": "Líneas verticales cambian la toma",
     "edl": "examples/transiciones_generales/edl_catalogo",
-    "plano": 7,
+    "plano": 6,
     "corte": true,
     "antes": 12,
     "cuadros": 36
@@ -78,7 +68,7 @@
     "nombre": "Explosión radial",
     "hace": "Un estallido de luz desde el centro",
     "edl": "examples/transiciones_generales/edl_catalogo",
-    "plano": 8,
+    "plano": 7,
     "corte": true,
     "antes": 12,
     "cuadros": 36
@@ -88,7 +78,7 @@
     "nombre": "Temblor",
     "hace": "La pantalla se sacude en el corte",
     "edl": "examples/transiciones_generales/edl_catalogo",
-    "plano": 9,
+    "plano": 8,
     "corte": true,
     "antes": 12,
     "cuadros": 36
@@ -98,7 +88,7 @@
     "nombre": "Tapa de lente",
     "hace": "Una tapa pasa frente a la cámara",
     "edl": "examples/transiciones_generales/edl_catalogo",
-    "plano": 10,
+    "plano": 9,
     "corte": true,
     "antes": 12,
     "cuadros": 36
@@ -315,9 +305,9 @@
     ]
    },
    {
-    "id": "tachado",
-    "nombre": "Tachado",
-    "hace": "La frase se propone y se tacha",
+    "id": "apagado",
+    "nombre": "Se apaga",
+    "hace": "La frase se propone y se apaga a gris",
     "edl": "examples/texto_escena/edl_muestrario",
     "plano": 13
    },
@@ -523,9 +513,9 @@
     "plano": 7
    },
    {
-    "id": "lapiz",
-    "nombre": "Lápiz que subraya",
-    "hace": "Marca una palabra en la página",
+    "id": "diccionario",
+    "nombre": "Página de diccionario",
+    "hace": "La cámara recorre la palabra impresa",
     "edl": "examples/insertos_generados/edl",
     "plano": 8
    },
@@ -663,8 +653,8 @@
    },
    {
     "id": "neon",
-    "nombre": "Círculo a mano",
-    "hace": "Trazo de luz sobre alto contraste",
+    "nombre": "Palabra de luz",
+    "hace": "Escrita a mano sobre alto contraste",
     "edl": "examples/hud_diagramas/edl",
     "plano": 3,
     "plano_v": 4
@@ -717,9 +707,9 @@
     "plano": 0
    },
    {
-    "id": "formas",
-    "nombre": "Formas de luz",
-    "hace": "Flechas, coronas y tachones a mano",
+    "id": "tramas",
+    "nombre": "Tramas",
+    "hace": "Líneas, puntos o grano en alto contraste",
     "edl": "examples/hud_diagramas/edl_catalogo",
     "plano": 2
    }
