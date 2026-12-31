@@ -1,16 +1,16 @@
 # PRO EDITOR SKILLS
 
-**115 skills para que un agente edite video por código**, en horizontal y en vertical. Cada estilo sale de medir un video real cuadro por cuadro; cada skill trae su ejemplo para que te salga igual.
+**116 skills para que un agente edite video por código**, en horizontal y en vertical. Cada estilo sale de medir un video real cuadro por cuadro; cada skill trae su ejemplo para que te salga igual.
 
-[Empieza aquí](#empieza-aquí) · [Las 115 skills](#las-115-skills-una-por-una) · [187 piezas en movimiento](#por-dentro-187-piezas-en-movimiento) · [Buscar por reel](#por-reel-de-referencia) · [Arma un video con bloques](#bloques-arma-un-video-con-varias-skills) · [30 ediciones completas](#partituras-la-edición-completa-de-30-videos) · [Uso rápido](#uso-rápido)
+[Empieza aquí](#empieza-aquí) · [Las 116 skills](#las-116-skills-una-por-una) · [187 piezas en movimiento](#por-dentro-187-piezas-en-movimiento) · [Buscar por reel](#por-reel-de-referencia) · [Arma un video con bloques](#bloques-arma-un-video-con-varias-skills) · [30 ediciones completas](#partituras-la-edición-completa-de-30-videos) · [Uso rápido](#uso-rápido)
 
 ## Empieza aquí
 
 | Si quieres… | Haz esto |
 |---|---|
-| **Ver cómo se ve cada skill** | [Las 115, una por una](#las-115-skills-una-por-una) · [187 piezas sueltas en movimiento](#por-dentro-187-piezas-en-movimiento) · [cada una en movimiento, 16:9 y 9:16](docs/FORMATOS.md) · [las 30 ediciones completas, animadas](docs/PARTITURAS.md) |
+| **Ver cómo se ve cada skill** | [Las 116, una por una](#las-116-skills-una-por-una) · [187 piezas sueltas en movimiento](#por-dentro-187-piezas-en-movimiento) · [cada una en movimiento, 16:9 y 9:16](docs/FORMATOS.md) · [las 30 ediciones completas, animadas](docs/PARTITURAS.md) |
 | **Que un agente edite por ti** | Dale este repo y pídele que empiece por [`pro-editor-router`](skills/pro-editor-router): elige la skill según lo que pidas |
-| **Montar el retrato de un personaje de cine o anime** | [Guía de personajes de cine](docs/personajes-de-cine/README.md): flujo de inicio a fin, [mapa de skills](docs/personajes-de-cine/MAPA-DE-SKILLS.md) y revisión en movimiento con marcas |
+| **Montar el retrato de un personaje de cine o anime** | [El flujo en once pasos](docs/personajes-de-cine/FLUJO.md) y la skill que elige por ti, [`director-de-personajes`](skills/director-de-personajes); además, la [guía](docs/personajes-de-cine/README.md), [mapa de skills](docs/personajes-de-cine/MAPA-DE-SKILLS.md) y revisión en movimiento con marcas |
 | **Rehacer una edición completa ya** | `python3 kit/replica.py 12` (video terminado con sonido, sin buscar material) |
 | **Instalar una skill en Claude** | Descarga su `.skill` de [`dist/`](dist). Si viene en partes, júntalas: `cat dist/NOMBRE.skill.part* > NOMBRE.skill` |
 | **Comprobar que tu máquina da lo mismo** | `python3 kit/verificar.py examples/EJEMPLO` debe terminar en «Todo listo» |
@@ -18,7 +18,7 @@
 Necesitas Python 3 y ffmpeg: `pip install opencv-python numpy pillow mediapipe`.
 
 <!-- catalogo -->
-## Las 115 skills, una por una
+## Las 116 skills, una por una
 
 La imagen muestra lo que hace cada una; en las de estilo ves el mismo ejemplo en **16:9 y 9:16**. Tócala para abrir su página, con más ejemplos y la instalación.
 
@@ -35,7 +35,7 @@ La imagen muestra lo que hace cada una; en las de estilo ves el mismo ejemplo en
 | [**Datos, gráficos y pantallas**](#datos-gráficos-y-pantallas): cifras, diagramas e interfaces que se entienden | 5 |
 | [**Unir, abrir y cerrar**](#unir-abrir-y-cerrar): transiciones, ritmo y armado del video completo | 8 |
 | [**Color, sonido y entrega**](#color-sonido-y-entrega): el acabado: que se vea, se oiga y se publique bien | 8 |
-| [**Personajes de cine y anime**](#personajes-de-cine-y-anime): contar a un personaje con su propia identidad visual, de la contradicción a la firma | 6 |
+| [**Personajes de cine y anime**](#personajes-de-cine-y-anime): contar a un personaje con su propia identidad visual, de la contradicción a la firma | 7 |
 
 ### Antes de editar: elige, planea y prepara
 
@@ -158,8 +158,9 @@ El acabado: que se vea, se oiga y se publique bien.
 Contar a un personaje con su propia identidad visual, de la contradicción a la firma.
 
 <table>
-<tr><td align="left" valign="top" width="33%"><a href="skills/retrato-de-personaje"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/retrato-de-personaje-formatos.webp" width="280" alt="retrato-de-personaje"></a><br><b><a href="skills/retrato-de-personaje">retrato-de-personaje</a></b><br>Da la estructura, la identidad visual y la pieza para cada frase, y revisa que todo alcance a leerse.<br><sub><b>Úsala para:</b> planear y montar el retrato narrado de un personaje.</sub></td><td align="left" valign="top" width="33%"><a href="skills/frase-que-rodea-la-imagen"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/frase-que-rodea-la-imagen-formatos.webp" width="280" alt="frase-que-rodea-la-imagen"></a><br><b><a href="skills/frase-que-rodea-la-imagen">frase-que-rodea-la-imagen</a></b><br>La frase da la vuelta a la imagen, un lado por golpe de voz.<br><sub><b>Úsala para:</b> la idea central de un retrato o ensayo.</sub></td><td align="left" valign="top" width="33%"><a href="skills/lista-visual-que-crece"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/lista-visual-que-crece-formatos.webp" width="280" alt="lista-visual-que-crece"></a><br><b><a href="skills/lista-visual-que-crece">lista-visual-que-crece</a></b><br>Zigzag de ventanas, franjas simultáneas o casillas que se vuelven palabra.<br><sub><b>Úsala para:</b> enumerar rasgos, razones o cosas que pasan a la vez.</sub></td></tr>
-<tr><td align="left" valign="top" width="33%"><a href="skills/muros-de-palabra-con-ventanas"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/muros-de-palabra-con-ventanas-formatos.webp" width="280" alt="muros-de-palabra-con-ventanas"></a><br><b><a href="skills/muros-de-palabra-con-ventanas">muros-de-palabra-con-ventanas</a></b><br>Una palabra llena el cuadro y las tomas caen encima.<br><sub><b>Úsala para:</b> insistir, exagerar o contar un trámite.</sub></td><td align="left" valign="top" width="33%"><a href="skills/interrupcion-aviso-y-cargos"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/interrupcion-aviso-y-cargos-formatos.webp" width="280" alt="interrupcion-aviso-y-cargos"></a><br><b><a href="skills/interrupcion-aviso-y-cargos">interrupcion-aviso-y-cargos</a></b><br>Se cae la señal y entra un aviso, o rueda una lista de cargos.<br><sub><b>Úsala para:</b> cambiar de tono a medio video.</sub></td><td align="left" valign="top" width="33%"><a href="skills/firma-y-posdata-de-serie"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/firma-y-posdata-de-serie-formatos.webp" width="280" alt="firma-y-posdata-de-serie"></a><br><b><a href="skills/firma-y-posdata-de-serie">firma-y-posdata-de-serie</a></b><br>Silencio, la frase de la serie y una posdata en papel con el llamado.<br><sub><b>Úsala para:</b> cerrar todos los episodios igual.</sub></td></tr>
+<tr><td align="left" valign="top" width="33%"><a href="skills/director-de-personajes"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/director-de-personajes-formatos.webp" width="280" alt="director-de-personajes"></a><br><b><a href="skills/director-de-personajes">director-de-personajes</a></b><br>Elige qué skill usar en cada tramo del guion, saca varios borradores que se pueden ver y recuerda los episodios anteriores para no repetirse.<br><sub><b>Úsala para:</b> empezar cualquier video de un personaje.</sub></td><td align="left" valign="top" width="33%"><a href="skills/retrato-de-personaje"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/retrato-de-personaje-formatos.webp" width="280" alt="retrato-de-personaje"></a><br><b><a href="skills/retrato-de-personaje">retrato-de-personaje</a></b><br>Da la estructura, la identidad visual y la pieza para cada frase, y revisa que todo alcance a leerse.<br><sub><b>Úsala para:</b> planear y montar el retrato narrado de un personaje.</sub></td><td align="left" valign="top" width="33%"><a href="skills/frase-que-rodea-la-imagen"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/frase-que-rodea-la-imagen-formatos.webp" width="280" alt="frase-que-rodea-la-imagen"></a><br><b><a href="skills/frase-que-rodea-la-imagen">frase-que-rodea-la-imagen</a></b><br>La frase da la vuelta a la imagen, un lado por golpe de voz.<br><sub><b>Úsala para:</b> la idea central de un retrato o ensayo.</sub></td></tr>
+<tr><td align="left" valign="top" width="33%"><a href="skills/lista-visual-que-crece"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/lista-visual-que-crece-formatos.webp" width="280" alt="lista-visual-que-crece"></a><br><b><a href="skills/lista-visual-que-crece">lista-visual-que-crece</a></b><br>Zigzag de ventanas, franjas simultáneas o casillas que se vuelven palabra.<br><sub><b>Úsala para:</b> enumerar rasgos, razones o cosas que pasan a la vez.</sub></td><td align="left" valign="top" width="33%"><a href="skills/muros-de-palabra-con-ventanas"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/muros-de-palabra-con-ventanas-formatos.webp" width="280" alt="muros-de-palabra-con-ventanas"></a><br><b><a href="skills/muros-de-palabra-con-ventanas">muros-de-palabra-con-ventanas</a></b><br>Una palabra llena el cuadro y las tomas caen encima.<br><sub><b>Úsala para:</b> insistir, exagerar o contar un trámite.</sub></td><td align="left" valign="top" width="33%"><a href="skills/lista-de-cargos-que-rueda"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/lista-de-cargos-que-rueda-formatos.webp" width="280" alt="lista-de-cargos-que-rueda"></a><br><b><a href="skills/lista-de-cargos-que-rueda">lista-de-cargos-que-rueda</a></b><br>Lo que se dice del personaje rueda como créditos junto a su retrato; el último renglón cambia el sentido.<br><sub><b>Úsala para:</b> acusaciones, defectos o pretextos sin leerlos uno por uno.</sub></td></tr>
+<tr><td align="left" valign="top" width="33%"><a href="skills/firma-y-posdata-de-serie"><img src="https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/firma-y-posdata-de-serie-formatos.webp" width="280" alt="firma-y-posdata-de-serie"></a><br><b><a href="skills/firma-y-posdata-de-serie">firma-y-posdata-de-serie</a></b><br>Silencio, la frase de la serie y una posdata en papel con el llamado.<br><sub><b>Úsala para:</b> cerrar todos los episodios igual.</sub></td><td width="33%"></td><td width="33%"></td></tr>
 </table>
 
 ## Por dentro: 187 piezas en movimiento
@@ -529,7 +530,7 @@ Con voz, efectos y música; copias a 720p.
 
 ## Encuentra tu skill
 
-¿No sabes cuál cargar? El agente empieza en [`pro-editor-router`](skills/pro-editor-router). Para buscarla tú, mira [el catálogo](#las-115-skills-una-por-una) o busca el reel que quieres imitar. **Todas las skills editan en horizontal (16:9) y en vertical (9:16)**; cada `SKILL.md` tiene su sección «Formatos».
+¿No sabes cuál cargar? El agente empieza en [`pro-editor-router`](skills/pro-editor-router). Para buscarla tú, mira [el catálogo](#las-116-skills-una-por-una) o busca el reel que quieres imitar. **Todas las skills editan en horizontal (16:9) y en vertical (9:16)**; cada `SKILL.md` tiene su sección «Formatos».
 
 ### Por reel de referencia
 
@@ -611,7 +612,7 @@ Cada estilo sale de un reel de Instagram medido cuadro por cuadro. Busca el tuyo
 
 Cada skill sale de medir un reel cuadro por cuadro (HyperFrames + análisis propio) y reconstruirlo con el motor `kit/proedit.py`. El análisis medido de cada referencia está en `references/<id>/`; el plugin de cada estilo, en `kit/fx/`.
 
-El catálogo animado está [al principio de esta página](#las-115-skills-una-por-una).
+El catálogo animado está [al principio de esta página](#las-116-skills-una-por-una).
 
 Salen de la ingeniería inversa de 84 reels motivacionales, agrupados en 9 familias más un anexo de guion. Cada skill trae su plantilla por código (Python + ffmpeg), scripts de render, mezcla a −14 LUFS y QA, además de sus ejemplos visuales en `skills/<skill>/ejemplos/`. Estas skills sí incluyen la receta de sonido y usan sus propias plantillas, no `kit/proedit.py`. El análisis de cada reel (diagnóstico, técnicas con tiempos y EDL) está en [`references/motivacionales/`](references/motivacionales/README.md), y los paquetes listos para instalar, en `dist/`.
 
