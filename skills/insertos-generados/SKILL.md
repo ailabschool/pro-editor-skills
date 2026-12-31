@@ -5,6 +5,8 @@ description: "Úsala cuando la voz de un video dice algo que no se puede filmar 
 
 # Insertos generados
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (en `ig_punta` el lápiz ya no deja raya). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Skill general: 12 escenas, 5 transiciones, un gráfico y un efecto para ilustrar una frase cuando no hay con qué. Se dibujan por código, pero con las reglas de un plano filmado: luz de un solo lado, foco corto, grano y una cámara que apenas se mueve.
 
 ```json
