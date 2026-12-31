@@ -108,7 +108,7 @@ Reglas de montaje que el plan revisa solo:
 4. **Cada cuarto del video abre algo.** El bache suele estar entre el 40 y el 70 %: ahí va el gesto propio.
 5. **Dos golpes seguidos se anulan.** Después de una pieza llena, una vacía.
 6. **Cada corte cambia el fondo o el lugar del texto.** Si los dos siguen igual, el ojo no nota que hubo corte.
-7. **La toma cambia más o menos cada** 0.6 s (pelea), 0.85 s (medio) o 1.7 s (calma), y el corte cae en una palabra. Una toma puede volver una vez, más cerca.
+7. **La toma cambia más o menos cada** 0.6 s (pelea), 0.85 s (medio) o 1.4 s (calma); el gancho corta como ritmo medio aunque el video sea calmado, y nunca sostiene una sola toma, y el corte cae en una palabra. Una toma puede volver una vez, más cerca.
 8. **Las uniones no son todas corte seco.** Hasta tres transiciones fuertes por video, cada una de un tipo (fuga de luz, papel rasgado, quemado, rectángulos, iris a la firma), y una ligera en una de cada dos de las demás. Están en `uniones` de `kit/director.json`.
 9. **La cámara no repite movimiento** en dos tomas seguidas (entra, sale, panea, sube). Nada de golpe de zoom en cada corte.
 10. **El llamado, corto** y después de la firma: 12 s como máximo.
