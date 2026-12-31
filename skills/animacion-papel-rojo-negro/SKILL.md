@@ -129,7 +129,7 @@ Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va b
 
 1. **Lista.** Los pasos escritos con el mismo plumón.
    ```json
-   {"pieza": "lista", "dur": 110, "titulo": "Cómo se *hace*", "puntos": ["Dibuja el problema", "Tacha lo que sobra", "Prueba lo que queda"], "piel": "animacion-papel-rojo-negro"}
+   {"pieza": "lista", "dur": 110, "titulo": "Cómo se *hace*", "puntos": ["Dibuja el problema", "Quita lo que sobra", "Prueba lo que queda"], "piel": "animacion-papel-rojo-negro"}
    ```
 2. **Barras.** Barras pintadas a mano, para que el dato no rompa el dibujo.
    ```json
