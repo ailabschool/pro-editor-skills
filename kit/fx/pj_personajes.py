@@ -9,7 +9,9 @@ SHOT pj_marco      la frase rodea la imagen por sus cuatro lados, un lado por go
      pj_muro       una palabra repetida llena el cuadro; las ventanas caen encima
      pj_corrido    renglones distintos que corren de lado, con ventanas recortadas en zigzag de sastre
      pj_cargos     lista que rueda como créditos junto a un retrato fijo
-     pj_aviso      la señal se cae y entra un aviso institucional por tarjetas
+     pj_titular    tomas que cambian solas y un titular que se arma palabra por palabra, en diez plantillas y once letras
+     pj_pila       fotos con marco que caen una sobre otra
+     pj_mosaico    las caras llenan la pantalla en desorden
      pj_firma      silencio, y la frase de la serie sobre la última toma
      pj_posdata    papel claro: «Ah,» y lo que faltaba decir (cuenta y videos)
 
@@ -19,6 +21,8 @@ Una ventana (`src`) es "clip.mp4", ["clip.mp4", segundo] o {"src", "in", "foco":
 varias y cambia sola cada `cambia` cuadros. Tamaños en fracción del lado corto; el texto se queda en el área segura.
 """
 import os
+import re
+
 import numpy as np, cv2
 
 PE = globals().get("PE")
@@ -245,10 +249,10 @@ def pj_escalera(R, s, i, k):
     I, n, v = s["items"], len(s["items"]), PE.fmt(R.W, R.H) != "h"
     g = int(round(s.get("borde", 0) * u))
     if v:
-        paso = min((y1 - y0) / n, .40 * u)
+        paso = min((y1 - y0) / n, (.47 if s.get("llena") and n < 4 else .40) * u)
         h = paso * .80
         w = min(h * s.get("proporcion", 1.62), .54 * (x1 - x0))
-        top = y0 + max(0, (y1 - y0 - paso * n) * .4)
+        top = y0 + max(0, (y1 - y0 - paso * n) * (.5 if s.get("llena") else .4))
     else:
         paso = (x1 - x0) / n
         w = paso * .92
@@ -293,6 +297,8 @@ def pj_franjas(R, s, i, k):
     I, n, v = s["items"], len(s["items"]), PE.fmt(R.W, R.H) != "h"
     al = s.get("alto", .036 if v else .040) * u
     fu = _fu(s, "fuerte", "negrita")
+    if s.get("fuerte") in ("editorial", "cursiva", "condensada"):         # letra angosta: necesita más cuerpo
+        al *= 1.35
     for q, it in enumerate(I):
         en = it.get("en", 0)
         if v:
@@ -462,17 +468,23 @@ def pj_corrido(R, s, i, k):
     return f
 
 
-# ------------------------------------------------------------------ 4 · interrupciones
+# ------------------------------------------------------------------ 4 · lista que rueda
 def pj_cargos(R, s, i, k):
     """src (retrato fijo), rotulo, lista [..]. La lista rueda completa dentro del plano; `lento` marca cuántos cuadros por renglón."""
     fo, ti, ac = _piel(dict({"piel": "papel", "fondo": "#fbfaf6"}, **s))
     f, W, H, u = _lienzo(R, fo), R.W, R.H, PE.corto(R.W, R.H)
     x0, y0, x1, y1 = _seg(R)
     v = PE.fmt(W, H) != "h"
-    w = s.get("w", .36 * W / u if v else .62) * u
+    w = s.get("w", (.42 if s.get("srcs") else .36) * W / u if v else .62) * u
     h = w / s.get("proporcion", .86)
     X, Y = (x0 * .9, H * .44 - h / 2) if v else (x0 + .06 * W, H * .46 - h / 2)
-    _pon(f, _ventana(R, dict(s, empuje=0), i, w, h), X, Y)
+    P = s.get("srcs")
+    if P:                                              # la foto cambia mientras la lista rueda
+        t = max(1, s["dur"] // len(P))
+        q = min(len(P) - 1, i // t)
+        _pon(f, _ventana(R, dict(P[q], empuje=.03), i, w, h, q * t), X, Y)
+    else:
+        _pon(f, _ventana(R, dict(s, empuje=0), i, w, h), X, Y)
     if s.get("rotulo"):
         _pinta(f, s["rotulo"], X, Y + h + .085 * u, .046 * u, _fu(s, "fuerte", "negrita"), ti, 1, "l", w)
     al = s.get("alto", .036) * u
@@ -497,93 +509,6 @@ def pj_cargos(R, s, i, k):
     return f
 
 
-def _rayas(f, x0, x1, y, al, col):
-    p = al * 1.15
-    n = int((x1 - x0) / p)
-    c = PE.hex2bgr(col)
-    for q in range(n):
-        a = x0 + q * p
-        cv2.fillPoly(f, [np.int32([(a + al * .42, y), (a + al * .95, y), (a + al * .53, y + al), (a, y + al)])], c, cv2.LINE_AA)
-
-
-def pj_aviso(R, s, i, k):
-    """caida (cuadros de barras rotas), barras (cuadros de barras fijas), tarjetas [{"lineas": [[texto, escala]], "en", "sello"}]."""
-    fo, ti, ac = _piel(dict({"fondo": "#0b0c0c", "tinta": "#ffffff", "acento": "#f28c1e"}, **s))
-    f, W, H, u = _lienzo(R, fo), R.W, R.H, PE.corto(R.W, R.H)
-    v = PE.fmt(W, H) != "h"
-    bw = (.74 if v else .62) * W
-    x0, x1 = (W - bw) / 2, (W + bw) / 2
-    ya, yb = (.27 * H, .73 * H) if v else (.20 * H, .80 * H)
-    g = max(5, int(.013 * u))
-    cai, bar = s.get("caida", 6), s.get("barras", 14)
-    rng = np.random.RandomState((PE.hash_estable("aviso%d" % (i // 3)) + s.get("seed", 0)) % (2 ** 31))
-    if i < cai + bar:
-        cols = s.get("carta", ["#d8d6cf", "#dcd06a", "#6cc4c9", "#5faf69", "#c8638f", "#bf4636", "#35407f"])
-        b0, b1 = (0, H) if i < cai else (int(ya + g * 2.2), int(yb - g * 1.2))
-        for q, c in enumerate(cols):
-            f[b0:b1, int(q * W / len(cols)):int((q + 1) * W / len(cols))] = PE.hex2bgr(c)
-        al = .042 * u
-        fu = _fu(s, "dato", "mono")
-        t = s.get("letrero", "SEÑAL INTERRUMPIDA")
-        a, bj, hb = _mide(t, al, fu, 0, bw * .92)
-        m = int(al * .9)
-        cy = H // 2
-        cv2.rectangle(f, (int(W / 2 - a.shape[1] / 2 - m), int(cy - hb / 2 - m)), (int(W / 2 + a.shape[1] / 2 + m), int(cy + hb / 2 + m)), PE.hex2bgr(fo), -1)
-        _pega(f, a, W / 2 - a.shape[1] / 2, cy + hb / 2 + bj - a.shape[0], ti)
-        if i < cai:                                                  # la señal se rompe: bandas corridas y nieve (sin destello)
-            y = 0
-            while y < H:
-                hh = int(rng.randint(3, 34) * H / 900.0) + 1
-                f[y:y + hh] = np.roll(f[y:y + hh], int(rng.randn() * .10 * W), axis=1)
-                if rng.rand() < .55:
-                    f[y:y + hh] = cv2.convertScaleAbs(f[y:y + hh], alpha=.16)
-                y += hh
-            ru = rng.randint(0, 46, (H // 2 + 1, W // 2 + 1), np.uint8)
-            ru = cv2.resize(ru, (W, H), interpolation=cv2.INTER_NEAREST)
-            f[:] = cv2.add(f, cv2.merge([ru] * 3))
-            f[::3] = (f[::3] * .6).astype(np.uint8)
-            return f
-    else:
-        T = [t for t in s["tarjetas"] if i >= t.get("en", 0)]
-        t = T[-1] if T else s["tarjetas"][0]
-        fu = _fu(s, "fuerte", "ancha")
-        L = [(l, 1.0) if isinstance(l, str) else tuple(l) for l in t["lineas"]]
-        als = []
-        for txt, z in L:
-            a, _, hb = _mide(txt, .062 * u * z, fu, 0, bw)
-            als.append(hb)
-        sello = t.get("sello")
-        hs = .15 * u if sello else 0
-        tot = sum(als) + .046 * u * (len(L) - 1) + (hs + .07 * u if sello else 0)
-        y = (ya + yb) / 2 - tot / 2
-        for (txt, z), hb in zip(L, als):
-            _pinta(f, txt, W / 2, y + hb, .062 * u * z, fu, ti, 1, "c", bw)
-            y += hb + .046 * u
-        if t.get("rotulo"):
-            r = " · ".join(["", t["rotulo"], ""]).strip()
-            _pinta(f, r, W / 2, ya + g * 2.2 + .055 * u, .024 * u, _fu(s, "dato", "mono"), ac, 1, "c", tr=.3)
-        if sello:
-            y += .024 * u
-            if i >= t.get("sello_en", t.get("en", 0)):
-                _pinta(f, sello, W / 2, y + hs, hs, _fu(s, "sello_fuente", "condensada"), ac, 1, "c", bw)
-            else:
-                cv2.rectangle(f, (int(W / 2 - .09 * u), int(y + hs / 2)), (int(W / 2 + .09 * u), int(y + hs / 2) + max(1, int(.004 * u))), PE.hex2bgr(ac), -1)
-    _rayas(f, x0, x1, ya, g, ac)
-    _rayas(f, x0, x1, yb, g, ac)
-    q, e, gr = int(.05 * u), .06 * u, max(1, int(.0025 * u))         # esquinas
-    ey0, ey1 = int(.13 * H if v else .07 * H), int(.87 * H if v else .93 * H)
-    c = (92, 92, 92)
-    for X, sx in ((int(e), 1), (int(W - e), -1)):
-        for Y, sy in ((ey0, 1), (ey1, -1)):
-            cv2.line(f, (X, Y), (X + sx * q, Y), c, gr)
-            cv2.line(f, (X, Y), (X, Y + sy * q), c, gr)
-    yb_ = ((i * .011 + .1) % 1.25 - .12) * H                          # banda de barrido, muy baja
-    m = np.exp(-((np.arange(H) - yb_) / (.035 * H)) ** 2)[:, None, None] * 20
-    f = np.clip(f.astype(np.float32) + m, 0, 255)
-    f[::3] *= .88
-    return f.astype(np.uint8)
-
-
 # ------------------------------------------------------------------ 5 · firma y posdata
 def pj_firma(R, s, i, k):
     """silencio (cuadros de toma sin texto), frase [palabras], tiempos, linea (true) o apilada (true)."""
@@ -591,6 +516,8 @@ def pj_firma(R, s, i, k):
     f, W, H, u = _lienzo(R, fo), R.W, R.H, PE.corto(R.W, R.H)
     v = PE.fmt(W, H) != "h"
     if s.get("src"):
+        if sum(PE.hex2bgr(ti)) < 380:
+            ti = s.get("tinta_toma", "#fff9ec")
         im = _ventana(R, s, i, W, H)
         en0 = s.get("silencio", 24)
         o = PE.lerp(1.0, 1 - s.get("oscurece", .45), PE.clamp((i - en0 + 10) / 14.0))
@@ -604,9 +531,12 @@ def pj_firma(R, s, i, k):
     al = s.get("alto", .13 if v else .15) * u
     y = s.get("y", .60 if v else .62) * H
     if s.get("apilada"):
-        aw = (.72 if v else .34) * W
+        aw, mx = (.72 if v else .34) * W, .27 * u
+        al = sum(_a_ancho(p, aw, fu, maxh=mx)[2] * 1.16 for p in P)
+        y = min(y, H * .88 - al) if al < H * .62 else H * .26
+        mx *= min(1, H * .62 / al)
         for q, p in enumerate(P[:n]):
-            a, bj, hb = _a_ancho(p, aw, fu, maxh=.27 * u)
+            a, bj, hb = _a_ancho(p, aw, fu, maxh=mx)
             _pega(f, a, W / 2 - a.shape[1] / 2, y + hb + bj - a.shape[0], ti)
             y += hb * 1.16
     else:
@@ -683,6 +613,432 @@ def pj_posdata(R, s, i, k):
     return f
 
 
+# ------------------------------------------------------------------ 6 · titulares sobre la toma
+TIPO = {"tiza": _fd("CoveredByYourGrace.ttf"), "pincel": _fd("PermanentMarker-Regular.ttf"), "gotica": _fd("mg", "unifrakturcook_UnifrakturCook-Bold.ttf"),
+        "maquina": _fd("gt", "IBMPlexMono-Medium.ttf")}
+_MARCAS = {"*": "fuerte", "~": "tiza", "#": "gotica", "[": "contorno", "{": "relleno", "`": "maquina", "%": "inverso", "+": "media"}
+_CIERRA = {"[": "]", "{": "}"}
+#            toma (x, y, w, h) o None = a sangre · caja del texto · alinea · arriba/centro/abajo · degradado
+PLANT = {"v": {"abajo": (None, (.07, .50, .86, .37), "l", 1, "abajo"), "arriba": (None, (.07, .085, .86, .34), "l", 0, "arriba"),
+               "centro": (None, (.07, .30, .86, .40), "c", .5, "todo"), "detras": (None, (.05, .085, .90, .80), "c", 0, "arriba"),
+               "banda": ((0, .27, 1, .33), (.07, .625, .86, .28), "l", 0, None), "bandabaja": ((0, .47, 1, .35), (.07, .12, .86, .32), "l", 1, None),
+               "ventana": ((.10, .30, .80, .32), (.10, .645, .80, .26), "l", 0, None), "ventanabaja": ((.10, .50, .80, .33), (.10, .13, .80, .34), "l", 1, None),
+               "lomo": ((.27, .20, .66, .40), (.10, .625, .83, .28), "l", 0, None), "estirado": (None, (.03, .07, .94, .86), "c", .5, "todo")},
+         "h": {"abajo": (None, (.055, .40, .62, .50), "l", 1, "abajo"), "arriba": (None, (.055, .09, .62, .50), "l", 0, "arriba"),
+               "centro": (None, (.14, .20, .72, .60), "c", .5, "todo"), "detras": (None, (.05, .07, .90, .86), "c", 0, "arriba"),
+               "banda": ((.40, 0, .60, 1), (.045, .16, .32, .68), "l", .5, None), "bandabaja": ((0, 0, .60, 1), (.635, .16, .32, .68), "l", .5, None),
+               "ventana": ((.43, .13, .52, .74), (.05, .15, .34, .70), "l", .5, None), "ventanabaja": ((.05, .13, .52, .74), (.61, .15, .34, .70), "l", .5, None),
+               "lomo": ((.50, .10, .45, .80), (.05, .15, .34, .70), "l", .5, None), "estirado": (None, (.02, .05, .96, .90), "c", .5, "todo")}}
+_PAP, _TAPA = {}, {}
+
+
+def _papelado(R, col):
+    """Papel con fibra y una luz diagonal muy leve."""
+    k = (R.W, R.H, col)
+    if k not in _PAP:
+        g = np.random.default_rng(7)
+        n = cv2.GaussianBlur(g.normal(0, 1, (R.H, R.W)).astype(np.float32), (0, 0), 1.1) * 4.2
+        n += cv2.resize(cv2.GaussianBlur(g.normal(0, 1, (R.H // 8 + 1, R.W // 8 + 1)).astype(np.float32), (0, 0), 3), (R.W, R.H)) * 12
+        yy, xx = np.mgrid[0:R.H, 0:R.W].astype(np.float32)
+        d = (xx / R.W * .8 + yy / R.H)
+        n += np.interp(d, [.25, .55, .56, .95, .96, 1.8], [0, 0, -7, -7, 0, 0]).astype(np.float32)
+        _PAP[k] = np.clip(np.float32(PE.hex2bgr(col)) + cv2.GaussianBlur(n, (0, 0), 1.0)[..., None], 0, 255).astype(np.uint8)
+    return _PAP[k].copy()
+
+
+def _fondo(R, s, fo):
+    return _papelado(R, fo) if s.get("piel") == "papel" or s.get("textura") else _lienzo(R, fo)
+
+
+def _rebana(t, q=0):
+    """Marcas del texto: *fuerte* ~tiza~ #gótica# [contorno] {relleno} `máquina` %inverso% +media+; _acento_, ^detrás^, =subraya=, -tacha-. Se anidan. `/` baja de renglón."""
+    filas = []
+    for ren in t.split("/"):
+        L, pila, w = [], [], ""
+
+        def suelta():
+            nonlocal w
+            if w:
+                L.append((w, tuple(pila)))
+                w = ""
+        for q, c in enumerate(ren.strip()):
+            fin = next((a for a in reversed(pila) if _CIERRA.get(a, a) == c), None)
+            borde = q == 0 or ren.strip()[q - 1] in " *~#[{`%+_^=-" or q == len(ren.strip()) - 1 or ren.strip()[q + 1] in " *~#]}`%+_^=-.,;:?!"
+            if fin and borde:
+                suelta()
+                pila.remove(fin)
+            elif (c in _MARCAS or c in "_^=-") and borde:
+                suelta()
+                pila.append(c)
+            elif c == " ":
+                suelta()
+            else:
+                w += c
+        suelta()
+        if L:
+            filas.append(L)
+    return filas
+
+
+def _palabras(t):
+    return [w for f in _rebana(t) for w, _ in f]
+
+
+def _brilla(f, a, x, y, col, px, al):
+    """Halo de luz: suma, no tapa."""
+    H, W = f.shape[:2]
+    m = int(px * 3)
+    b = cv2.copyMakeBorder(a, m, m, m, m, cv2.BORDER_CONSTANT, value=0).astype(np.float32) / 255
+    b = cv2.GaussianBlur(b, (0, 0), px) * .75 + cv2.GaussianBlur(b, (0, 0), px * .35) * .5
+    x, y = int(round(x)) - m, int(round(y)) - m
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + b.shape[1]), min(H, y + b.shape[0])
+    if x1 > x0 and y1 > y0:
+        r = f[y0:y1, x0:x1].astype(np.float32)
+        f[y0:y1, x0:x1] = np.clip(r + b[y0 - y:y1 - y, x0 - x:x1 - x, None] * np.float32(PE.hex2bgr(col)) * al, 0, 255).astype(np.uint8)
+
+
+def _aspecto(im, lk, fo, ti, ac):
+    """Looks de la familia: umbral, umbralrojo, duo, noche, tubo. Cualquier otro pasa al motor."""
+    if not lk or lk == "color":
+        return im
+    if lk in ("umbral", "umbralrojo"):
+        g = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (0, 0), 1.6).astype(np.float32)
+        loc = cv2.GaussianBlur(g, (0, 0), im.shape[1] / 14.0)
+        m = np.clip((g - (.55 * loc + .45 * np.percentile(g, 60))) / 5.0 + .5, 0, 1)[..., None]
+        c1, c0 = (np.float32((250, 252, 252)), np.float32((8, 8, 8))) if lk == "umbral" else (np.float32(PE.hex2bgr(ac)), np.float32((8, 6, 6)))
+        return (c0 + (c1 - c0) * m).astype(np.uint8)
+    if lk == "duo":
+        g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+        g = np.clip((g - np.percentile(g, 3)) / max(.15, np.percentile(g, 98) - np.percentile(g, 3)), 0, 1)
+        a = np.float32(PE.hex2bgr(ac))
+        T = np.stack([np.interp(np.arange(256) / 255, [0, .5, 1], [a[q] * .06, a[q] * .8, 255 - (255 - a[q]) * .45]) for q in range(3)], -1)
+        return T[(g * 255).astype(np.uint8)].astype(np.uint8)
+    if lk == "noche":
+        g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)[..., None].astype(np.float32)
+        return np.clip((im * .45 + g * .55) * np.float32([.82, .70, .62]), 0, 255).astype(np.uint8)
+    if lk == "tubo":
+        h, w = im.shape[:2]
+        r = PE.rgb_split(im, max(1, w // 360)).astype(np.float32)
+        r[::3] *= .72
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        d = np.maximum(np.abs(xx / w * 2 - 1) ** 5 + np.abs(yy / h * 2 - 1) ** 7, 0)
+        return (r * np.clip(1.25 - d * 1.35, 0, 1.08)[..., None]).clip(0, 255).astype(np.uint8)
+    return PE.grade(im, lk)
+
+
+def _planos(s, i):
+    """Qué plano toca en el cuadro i, y desde cuándo. Sin `dur`, se reparten el tiempo parejo."""
+    P = s["planos"]
+    D = [p.get("dur") if isinstance(p, dict) else None for p in P]
+    li = s["dur"] - sum(d or 0 for d in D)
+    n0 = sum(d is None for d in D)
+    a = 0
+    for q, d in enumerate(D):
+        d = d or max(1, li // max(1, n0))
+        if i < a + d or q == len(P) - 1:
+            return q, a, _spec(P[q])
+        a += d
+
+
+def _toma(R, s, i, w, h, fo, ti, ac, mascara=False):
+    q, a, e = _planos(s, i)
+    lf = i - a
+    pu = 1 + (.07 * (1 - PE.EASE["out"](PE.clamp((lf + 1) / 6.0))) if q and s.get("punch", True) else 0)   # el corte pega y se asienta
+    it = dict(e, zoom=e.get("zoom", 1.0) * pu, empuje=e.get("empuje", s.get("empuje", .05)))
+    it.pop("look", None)
+    im = _ventana(R, it, i, w, h, a)
+    m = None
+    if mascara and e.get("mascara"):
+        m = _ventana(R, dict(it, src=e["mascara"]), i, w, h, a)[..., 0]
+    lk = e.get("look", s.get("vira"))
+    im = _aspecto(im, lk, fo, ti, ac)
+    b = e.get("luz", s.get("luz", 1.0))
+    return (np.clip(im.astype(np.float32) * b, 0, 255).astype(np.uint8) if b != 1 else im), m
+
+
+def _bloque(R, s, f, i, caja, an, va, col, limpia=None, mask=None):
+    """Arma el texto palabra por palabra dentro de la caja. `limpia` es la toma sin texto (para lo que va detrás)."""
+    ti, ac = col
+    W, H, u = R.W, R.H, PE.corto(R.W, R.H)
+    X, Y, BW, BH = caja[0] * W, caja[1] * H, caja[2] * W, caja[3] * H
+    FI = _rebana(s["texto"])
+    if not FI:
+        return
+    chico = s.get("chico", .036 if W < H else .046) * u
+    grande = s.get("grande", .215 if W < H else .25) * u
+    F_ = {"fuerte": _fu(s, "fuerte", "negrita"), "suave": _fu(s, "suave", "media"), "media": F["media"], "contorno": _fu(s, "fuerte", "negrita"),
+          "relleno": _fu(s, "fuerte", "negrita"), "inverso": _fu(s, "fuerte", "negrita"), **TIPO}
+    if s.get("plantilla") == "estirado" and s.get("fuerte") in ("editorial", "cursiva"):      # una letra fina estirada no se lee
+        F_["fuerte"] = F["condensada"]
+    EST, n = [], 0
+    for L in FI:
+        r = []
+        for w, m in L:
+            v = next((_MARCAS[c] for c in m if c in _MARCAS), "suave")
+            t = w.upper() if v in ("fuerte", "contorno", "relleno", "inverso") and s.get("mayus", True) else w
+            r.append(dict(t=t, v=v, m=m, n=n, k={"suave": 0, "media": 0, "maquina": 0, "tiza": 1.15, "gotica": 1.45}.get(v, 1.0)))
+            n += 1
+        EST.append(r)
+    # alto de cada renglón: los que llevan palabra grande llenan el ancho; los chicos van a tamaño fijo
+    alto = []
+    for r in EST:
+        if any(p["k"] for p in r):
+            an1 = sum((_mide(p["t"], 100, F_[p["v"]])[0].shape[1] * p["k"] if p["k"] else 0) for p in r) + 28 * (sum(1 for p in r if p["k"]) - 1)
+            ch = sum(_mide(p["t"], chico, F_[p["v"]])[0].shape[1] + chico * .5 for p in r if not p["k"])
+            alto.append(min(grande, (BW - ch) / an1 * 100))
+        else:
+            an1 = sum(_mide(p["t"], 100, F_[p["v"]])[0].shape[1] + 45 for p in r)
+            alto.append(min(chico * (1.0 if len(EST) > 1 else 1.35), BW / an1 * 100))
+    gran = [any(p["k"] for p in r) for r in EST]
+    mi = lambda r: any(p["k"] and (p["t"] != p["t"].upper() or p["v"] in ("tiza", "gotica")) and re.search("[gjpqy]", p["t"]) for p in r)
+    ga = [max(chico * .62, .20 * min(a, b)) + (.22 * b if any(p["v"] == "tiza" for p in r2) else .55 * b if any(p["v"] == "gotica" for p in r2) else 0) + (.36 * a if mi(r1) else 0) + (.17 * b if any(p["k"] and re.search("[ÁÉÍÓÚÑ]", p["t"]) for p in r2) else 0) + (.030 * u if any("=" in p["m"] for p in r1) else 0)
+          for a, b, r1, r2 in zip(alto, alto[1:], EST, EST[1:])]
+    tot = sum(alto) + sum(ga)
+    if tot > BH:
+        fi = sum(a for a, g in zip(alto, gran) if not g) + sum(ga)
+        z = max(.35, (BH - fi) / max(1, tot - fi))
+        alto = [a * z if g else a for a, g in zip(alto, gran)]
+        tot = sum(alto) + sum(ga)
+    if s.get("plantilla") == "estirado":
+        z = BH / tot
+        y = Y
+    else:
+        z, y = 1, Y + (BH - tot) * va
+    TE = s.get("tiempos")
+    for q, (r, al) in enumerate(zip(EST, alto)):
+        an_ = []
+        for p in r:
+            al_ = al * p["k"] if p["k"] else (chico if gran[q] else al)
+            p["a"], p["baja"], p["hb"] = _mide(p["t"], al_, F_[p["v"]])
+            if s.get("plantilla") == "estirado" and p["k"]:
+                p["a"] = cv2.resize(p["a"], (int(BW if len(r) == 1 else p["a"].shape[1]), max(2, int(p["a"].shape[0] * z))), interpolation=cv2.INTER_CUBIC)
+                p["baja"], p["hb"] = p["baja"] * z, p["hb"] * z
+            an_.append(p["a"].shape[1])
+        es = al * .28 if all(p["k"] for p in r) else max(chico * .5, al * .16 if gran[q] else al * .45)
+        tw = sum(an_) + es * (len(r) - 1)
+        x = X + (BW - tw) * {"l": 0, "c": .5, "r": 1}[an]
+        if s.get("escalon"):
+            x = X + (BW - tw) * (q / max(1, len(EST) - 1))
+        base = y + al * (z if gran[q] else 1)
+        for p, w in zip(r, an_):
+            en = (TE[p["n"]] if TE and p["n"] < len(TE) else p["n"] * s.get("cada", 5))
+            lf = i - en
+            if lf >= 0:
+                _palabra(R, s, f, p, x, base, lf, i, ti, ac, u, limpia, mask)
+            x += w + es
+        y = base + (ga[q] * (z if s.get("plantilla") == "estirado" else 1) if q < len(ga) else 0)
+
+
+def _tapada(R, s, p, base, x, en):
+    """True si la figura cubriría más de un tercio de la palabra: entonces va por delante, porque detrás no se leería."""
+    k = (id(s), p["n"], R.W, R.H)
+    if k not in _TAPA:
+        A = []
+        for d in (4, 14, 24):
+            m = _toma(R, s, min(s["dur"] - 1, en + d), R.W, R.H, "#000000", "#ffffff", "#ffffff", True)[1]
+            if m is not None:
+                y1, x0 = int(base), int(max(0, x))
+                c = m[max(0, int(y1 - p["hb"])):max(1, y1), x0:x0 + p["a"].shape[1]]
+                A.append(float(c.mean()) / 255 if c.size else 0)
+        _TAPA[k] = bool(A) and max(A) > .36
+    return _TAPA[k]
+
+
+def _palabra(R, s, f, p, x, base, lf, i, ti, ac, u, limpia, mask):
+    a, v = p["a"], p["v"]
+    co = ac if "_" in p["m"] else ti
+    yy, xx, al = base + p["baja"] - a.shape[0], x, 1.0
+    if v in ("tiza",):                                            # se escribe de izquierda a derecha
+        n = max(5, len(p["t"]) * 1.6)
+        c = int(a.shape[1] * PE.clamp((lf + 1) / n))
+        a = a.copy()
+        a[:, c:] = 0
+    elif p["k"]:                                                  # entra grande y se asienta en 4 cuadros
+        z = 1 + .28 * (1 - PE.EASE["out"](PE.clamp((lf + 1) / 4.0)))
+        al = PE.clamp((lf + 1) / 2.0)
+        if z > 1.004:
+            b = cv2.resize(a, None, fx=z, fy=z, interpolation=cv2.INTER_LINEAR)
+            xx, yy, a = xx - (b.shape[1] - a.shape[1]) / 2, yy - (b.shape[0] - a.shape[0]) / 2, b
+    else:
+        al = _sale(i, i - lf, 3)
+    if v == "contorno":
+        g = max(2, int(round(p["hb"] * .028)))
+        a = cv2.copyMakeBorder(a, g, g, g, g, cv2.BORDER_CONSTANT, value=0)
+        a = cv2.subtract(cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * g + 1, 2 * g + 1))), a)
+        xx, yy = xx - g, yy - g
+    br = s.get("brillo", 0) if p["k"] else s.get("brillo", 0) * .4
+    if v == "tiza":
+        br = max(br, .75)
+    if br and v not in ("inverso", "relleno"):
+        _brilla(f, a, xx, yy, co, max(3, p["hb"] * .11), br * al * (.8 if co == ac else .5))
+    if s.get("sombra", 0) and v != "inverso":
+        g = cv2.GaussianBlur(cv2.copyMakeBorder(a, 24, 24, 24, 24, cv2.BORDER_CONSTANT, value=0), (0, 0), max(3, u * .008))
+        _pega(f, g, xx - 24, yy - 24 + u * .003, "#000000", s["sombra"] * al)
+    if v in ("inverso", "relleno"):
+        H, W = f.shape[:2]
+        X0, Y0 = int(round(xx)), int(round(yy))
+        x0, y0, x1, y1 = max(0, X0), max(0, Y0), min(W, X0 + a.shape[1]), min(H, Y0 + a.shape[0])
+        if x1 > x0 and y1 > y0:
+            m = a[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0].astype(np.float32)[..., None] / 255 * al
+            r = f[y0:y1, x0:x1].astype(np.float32)
+            if v == "inverso":
+                l = r.mean(-1, keepdims=True)
+                c = np.where(l > 118, 8.0, 250.0) * np.ones(3, np.float32)
+            else:
+                e = s.get("relleno") or s["planos"][-1]
+                g = _ventana(R, dict(_spec(e), empuje=.10), lf, a.shape[1], a.shape[0], 0).astype(np.float32)
+                c = np.clip(g * s.get("aviva", 1.25) + 14, 0, 255)[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0]
+                l = np.float32(PE.hex2bgr(ti)).mean()
+                c = np.clip(c * .62, 0, 150) if l < 120 else np.clip(c * .8 + 60, 0, 255)      # clara sobre oscuro, oscura sobre papel
+            f[y0:y1, x0:x1] = (r + (c - r) * m).astype(np.uint8)
+            if v == "relleno":
+                g = max(1, int(p["hb"] * .012))
+                o = cv2.subtract(a, cv2.erode(a, np.ones((2 * g + 1, 2 * g + 1), np.uint8)))
+                _pega(f, o, xx, yy, ti, al)
+    else:
+        _pega(f, a, xx, yy, co, al)
+    for c, yl in (("=", base + p["hb"] * .16 + u * .008), ("-", base - p["hb"] * .42)):
+        if c in p["m"]:
+            q = PE.clamp((lf - 5) / 7.0)
+            if q > 0:
+                w = p["a"].shape[1]
+                P = np.float32([(x - .02 * w + 1.04 * w * k / 12 * q, yl + np.sin(k * 1.7 + p["n"]) * u * .0022) for k in range(13)])
+                cv2.polylines(f, [np.int32(P * 8)], False, PE.hex2bgr(ac), max(3, int(u * .0085)), cv2.LINE_AA, 3)
+    if "^" in p["m"] and mask is not None and limpia is not None and not _tapada(R, s, p, base, x, i - lf):   # la persona vuelve encima
+        m = mask.astype(np.float32)[..., None] / 255
+        g = int(p["hb"] * .4)
+        y0, y1 = max(0, int(base - p["hb"] - g)), min(f.shape[0], int(base + g))
+        f[y0:y1] = (f[y0:y1] + (limpia[y0:y1].astype(np.float32) - f[y0:y1]) * m[y0:y1]).astype(np.uint8)
+
+
+def _degrada(f, tipo, q):
+    if not tipo or q <= 0:
+        return f
+    H = f.shape[0]
+    y = np.linspace(0, 1, H, dtype=np.float32)
+    g = {"abajo": np.interp(y, [.30, .85], [0, 1]), "arriba": np.interp(y, [.05, .55], [1, 0]), "todo": np.interp(y, [0, .25, .5, .75, 1], [.30, .50, .56, .50, .30])}[tipo].astype(np.float32)
+    return (f.astype(np.float32) * (1 - q * g)[:, None, None]).astype(np.uint8)
+
+
+def pj_titular(R, s, i, k):
+    """planos (cambian solos) + texto con marcas, en una plantilla: abajo, arriba, centro, detras, banda, bandabaja, ventana, ventanabaja, lomo, estirado."""
+    fo, ti, ac = _piel(s)
+    W, H, u = R.W, R.H, PE.corto(R.W, R.H)
+    v = "v" if PE.fmt(W, H) != "h" else "h"
+    r, caja, an, va, de = PLANT[v][s.get("plantilla", "abajo")]
+    if r is not None and s.get("caja_toma"):
+        r = s["caja_toma"]
+    an, va, caja = s.get("alinea", an), s.get("sube", va), s.get("caja", {}).get(v, caja) if isinstance(s.get("caja"), dict) else caja
+    lim = mk = None
+    if r is None:
+        if sum(PE.hex2bgr(ti)) < 380:                             # tinta oscura sobre la toma no se lee: ahí el texto va en crema
+            ti = s.get("tinta_toma", "#fff9ec")
+        f, mk = _toma(R, s, i, W, H, fo, ti, ac, "^" in s.get("texto", ""))
+        lim = f.copy() if mk is not None else None
+        f = _degrada(f, s.get("degrade", de), s.get("vela", .70))
+    else:
+        f = _fondo(R, s, fo)
+        w, h = r[2] * W, r[3] * H
+        im, _ = _toma(R, s, i, w, h, fo, ti, ac)
+        g = int(round(s.get("borde", 0) * u))
+        gi = s.get("giro", 0)
+        if gi:
+            _foto(f, im, (r[0] + r[2] / 2) * W, (r[1] + r[3] / 2) * H, gi, s.get("borde_color", "#ffffff"), max(g, int(.010 * u)))
+        else:
+            _pon(f, im, r[0] * W, r[1] * H, s.get("borde_color", ti), g)
+        L = s.get("lomo")
+        if L and i >= L.get("en", 0):
+            a, _, _ = _a_ancho(L["t"].upper(), h, _fu(s, "fuerte", "negrita"), maxh=.105 * u)
+            a = cv2.rotate(a, cv2.ROTATE_90_COUNTERCLOCKWISE if v == "v" or L.get("sube") else cv2.ROTATE_90_CLOCKWISE)
+            c = int(a.shape[0] * PE.clamp((i - L.get("en", 0) + 1) / 6.0))
+            a = a.copy()
+            a[:a.shape[0] - c] = 0
+            _pega(f, a, r[0] * W - .022 * u - a.shape[1], r[1] * H + h - a.shape[0], L.get("color", ac))
+    if s.get("texto"):
+        _bloque(R, s, f, i, caja, an, va, (ti, ac), lim, mk)
+    o = s.get("obra")
+    if o:
+        _pinta(f, o, W / 2 if v == "v" else W * .945, H * (.052 if v == "v" else .955), .0135 * u, F["negrita"], ti, .8, "c" if v == "v" else "r", W * .8, .22)
+    return f
+
+
+def _foto(f, im, cx, cy, gi, borde, g, al=1.0):
+    """Foto con marco, girada y con sombra."""
+    im = cv2.copyMakeBorder(im, g, g, g, g, cv2.BORDER_CONSTANT, value=PE.hex2bgr(borde))
+    h, w = im.shape[:2]
+    H, W = f.shape[:2]
+    M = cv2.getRotationMatrix2D((w / 2, h / 2), gi, 1)
+    M[:, 2] += (cx - w / 2, cy - h / 2)
+    A = np.full((h, w), 255, np.uint8)
+    m = cv2.warpAffine(A, M, (W, H), flags=cv2.INTER_LINEAR)
+    p = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR)
+    d = g * 1.6
+    so = cv2.GaussianBlur(cv2.warpAffine(m, np.float32([[1, 0, d * .5], [0, 1, d]]), (W, H)), (0, 0), max(2, d)).astype(np.float32)[..., None] / 255
+    r = f.astype(np.float32) * (1 - .45 * so * al)
+    q = m.astype(np.float32)[..., None] / 255 * al
+    f[:] = (r + (p - r) * q).astype(np.uint8)
+
+
+def pj_pila(R, s, i, k):
+    """fotos: [{"src", "en"}] que caen una sobre otra con marco; debajo, `texto` con marcas."""
+    fo, ti, ac = _piel(s)
+    W, H, u = R.W, R.H, PE.corto(R.W, R.H)
+    v = PE.fmt(W, H) != "h"
+    f = _fondo(R, s, fo)
+    if s.get("tinte") and s.get("piel") != "papel":                # fondo oscuro del color de acento
+        yy = np.linspace(1, .25, H, dtype=np.float32)[:, None, None]
+        f = np.clip(f + np.float32(PE.hex2bgr(ac)) * .26 * yy, 0, 255).astype(np.uint8)
+    P = ([(.36, .17, -5), (.66, .27, 4), (.33, .39, 3), (.66, .50, -4), (.45, .58, 6), (.60, .36, -7), (.38, .27, 8)] if v else
+         [(.16, .27, -5), (.40, .24, 4), (.26, .58, 3), (.50, .55, -4), (.34, .42, 6), (.14, .62, -7), (.50, .34, 8)])
+    w = s.get("ancho", .56 if v else .27) * W
+    g = max(4, int(.011 * u))
+    for q, it in enumerate(s["fotos"]):
+        lf = i - it.get("en", q * 7)
+        if lf < 0:
+            continue
+        x, y, gi = P[q % len(P)]
+        e = PE.EASE["out"](PE.clamp((lf + 1) / 5.0))
+        h = w / it.get("proporcion", 1.55)
+        im = _aspecto(_ventana(R, it, i, w, h, it.get("en", q * 7)), it.get("look", s.get("vira")), fo, ti, ac)
+        if e < 1:
+            z = 1 + .35 * (1 - e)
+            im = cv2.resize(im, None, fx=z, fy=z)
+        _foto(f, im, x * W, y * H, gi * s.get("giro", 1), s.get("borde_color", "#f7f4ec"), g, PE.clamp((lf + 1) / 2.0))
+    if s.get("texto"):
+        _bloque(R, s, f, i, (.07, .74, .86, .17) if v else (.70, .18, .26, .64), "l", 1 if v else .5, (ti, ac))
+    return f
+
+
+def pj_mosaico(R, s, i, k):
+    """Las casillas se llenan en desorden con caras y detalles; una franja central lleva el `texto`."""
+    fo, ti, ac = _piel(s)
+    W, H, u = R.W, R.H, PE.corto(R.W, R.H)
+    v = PE.fmt(W, H) != "h"
+    f = _fondo(R, s, fo)
+    c, r = s.get("reticula", (4, 9) if v else (8, 5))
+    fr = s.get("franja", r // 2) if s.get("texto") else -1
+    C = [(x, y) for y in range(r) for x in range(c) if y != fr]
+    o = np.random.default_rng(s.get("semilla", 3)).permutation(len(C))
+    ll = s.get("llena", int(s["dur"] * .55))
+    w, h = W / c, H / r
+    for q, j in enumerate(o):
+        en = int(ll * q / len(C))
+        if i < en:
+            continue
+        x, y = C[j]
+        it = dict(_spec(s["planos"][q % len(s["planos"])]))
+        it["in"] = it.get("in", 0) + (q // len(s["planos"])) * .22
+        it["zoom"] = it.get("zoom", 1) * (1, 1.35, 1.7)[q % 3]
+        im = _ventana(R, it, i, int(np.ceil(w)), int(np.ceil(h)), en)
+        im = _aspecto(im, s.get("vira"), fo, ti, ac)
+        if i - en < 2:
+            im = cv2.convertScaleAbs(im, alpha=1.0, beta=70)
+        _pon(f, im, x * w, y * h)
+    if s.get("texto"):
+        _bloque(R, dict(s, grande=min(.6 * h / u, .2)), f, i, (.05, fr / r + .012, .90, 1.0 / r - .024), "c", .5, (ti, ac))
+    return f
+
+
 SHOTS = {n: globals()[n] for n in ("pj_marco", "pj_escalera", "pj_franjas", "pj_casillas", "pj_muro", "pj_corrido", "pj_cargos",
-                                   "pj_aviso", "pj_firma", "pj_posdata")}
+                                   "pj_titular", "pj_pila", "pj_mosaico", "pj_firma", "pj_posdata")}
 GFX, TRANS, POST = {}, {}, {}
