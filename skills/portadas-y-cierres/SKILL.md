@@ -5,6 +5,8 @@ description: "Úsala para abrir, presentar o cerrar un video editado por código
 
 # Portadas, carteles y cierres
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (el rótulo que cambia va sin subrayado). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Skill general: 14 escenas y 2 gráficos para el principio, los cambios de tema y el final de una pieza. Parten de **una toma filmada**; el papel, la trama, la luz y la letra se hacen por código con tu texto.
 
 ```json
