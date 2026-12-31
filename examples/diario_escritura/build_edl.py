@@ -79,11 +79,10 @@ plano("reloj", 9, .2, (.595, .42, [.86, .79]), (.60, .42, [1.7, 1.5]), RELOJ, rz
 plano("mirada", 7, 1.0, (.60, .40, [1.7, 1.95]), (.60, .40, [2.3, 2.6]), NOCHE)
 S.append({"src": "black", "color": "#030100", "dur": 2, "post": []})
 plano("reloj", 5, 1.95, (.60, .42, [1.75, 1.7]), (.60, .42, [3.2, 3.1]), RELOJ, rz=4, fx={"gain": [1.8, 1.1]},
-      gfx=[{"type": "jw_garabatos", "gordo": True, "n": 3, "grosor": 3, "opacity": .9, "color": BLANCO, "region": [.3, .3, .7, .7], "seed": 7}])
+      )
 
-# ================================================================== 2 · las doce: la pluma encierra la hora
+# ================================================================== 2 · las doce: la hora y la frase
 plano("reloj", 38, 2.2, (.60, .42, [.60, .66]), (.60, .42, [1.0, 1.08]), RELOJ, fx={"gain": 1.5 if V else 1.2}, post=[BORDE] if V else [], gfx=[
-    trazo("circulo", .5 if V else .56, .5 if V else .44, .8 if V else .42, .16 if V else .42, 3, 12, seed=4, fade_out=4, giro=-6),
     pluma("otra vez.", .5 if V else .5, .335 if V else .84, .074, 13, fade_out=5, seed=2, grosor=1)])
 
 # ================================================================== 3 · la cama desde arriba: el plano más largo, casi quieto
@@ -157,7 +156,7 @@ else:
 S[-1]["gfx"] = [roja((0, "ASÍ QUE"), (13, "DÁSELO"), (25, "AL PAPEL."), y=.42 if V else .24)]
 lampara("renglones", 18, 1.4, (.55, .5, [1.0, 1.06]) if V else (.62, .5, [1.0, 1.06]), [.5, .48, .8, .42] if V else [.6, .5, .5, .7])
 
-# ================================================================== 8 · la lista: se anota y se tacha
+# ================================================================== 8 · la lista: se anota y se desvanece
 lista = negro(54)
 G = lista["gfx"] = []
 ys = [.265, .40, .535, .67] if V else [.19, .40, .61, .82]
@@ -165,14 +164,11 @@ xs = [.42, .53, .46, .58] if V else [.36, .55, .42, .62]
 an = [.54, .80, .70, .50] if V else [.22, .33, .29, .21]
 for j, w in enumerate(["cuentas", "pendientes", "disculpas", "miedos"]):
     G.append(pluma(w, xs[j], ys[j], .092, j * 7, vel=44, garabato=2, seed=11 + j, fade_out=4, grosor=1))
-    G.append(trazo("tacha", xs[j], ys[j], an[j], .045 if V else .08, 33 + j * 4, 5, color=ROJO, grosor=.0038, seed=3 + j, fade_out=4))
-G.append({"type": "jw_garabatos", "start": 2, "dur": 26, "n": 2, "opacity": .3, "color": BLANCO, "region": [.08, .16, .92, .8], "seed": 5})
 
 # ================================================================== 9 · firma: la misma palabra en varias manos, y se cierran los ojos
 negro(40, gfx=[{"type": "jw_firma", "texto": "suéltalo", "fuente": "pluma", "suelto": 1, "seed": 5, "alto": .118, "y": .47, "acento": ROJO, "color": BLANCO,
                 "guion": [["garabato", 4], ["fina", 12], ["fina", 2, "firma", 1.9], ["fina", 2, "mano", 1.15], ["tenue", 2], ["fina", 2, "rapida", 1.5],
-                          ["roja", 2, "firma", 2.6], ["fina", 2, "mano", 1.4], ["fina", 12]]},
-               {"type": "jw_garabatos", "start": 4, "dur": 32, "n": 2, "opacity": .4, "color": BLANCO, "region": [.08, .22, .92, .78], "seed": 9}])
+                          ["roja", 2, "firma", 2.6], ["fina", 2, "mano", 1.4], ["fina", 12]]}])
 S[-1]["post"] = [{"type": "jw_tinta", "start": a, "dur": 2, "papel": "#e0641a" if AILAB else "#d2400f"} for a in (16, 24)]
 plano("cierra", 52, 1.9, (.555, [.5, .62], [1.06, 1.2]), (.53, [.5, .58], [1.06, 1.16]), look(.62, .72, "#ffd9a8", "#c25f24", "#4a1808"), ease="inout",
       tout={"type": "fadeout", "frames": 9, "to": 1.0}, gfx=[
