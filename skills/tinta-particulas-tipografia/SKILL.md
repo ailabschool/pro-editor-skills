@@ -5,6 +5,8 @@ description: "Úsala para editar por código una pieza en blanco y negro a 18 fp
 
 # Tinta, partículas y tipografía
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (`tacha` no hace nada). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Blanco y negro duro, **un solo color** y letra que se comporta como materia. Una persona a contraluz lleva la pieza de principio a fin: de espaldas, en silueta, en contorno, en polvo. Medida cuadro por cuadro en un reel (33.1 s, 1916×1080, **18 fps**). Solo imagen: no cubre voz ni sonido.
 
 El ejemplo, «De mi abuelo recuerdo el sombrero» (450 cuadros, 25 s), cuenta una historia propia con las técnicas del reel. Sirve para poemas, memoria, cartas, aperturas y cierres de capítulo.
