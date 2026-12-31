@@ -84,7 +84,7 @@ def cuadros(base, edl, gs, tmp):
 def ejemplo(base, proedit, rapido, crear):
     nombre = os.path.relpath(base, RAIZ)
     print(f"\nEjemplo {nombre}")
-    edls = sorted(glob.glob(os.path.join(base, "edl*.json")))
+    edls = sorted(glob.glob(os.path.join(base, "edl*.json"))) or sorted(glob.glob(os.path.join(base, "borrador*.json")))
     if not edls:
         nota("no tiene edl*.json: corre primero `python3 build_edl.py` en esa carpeta")
         return

@@ -284,6 +284,5 @@ Diez escenas para retratos narrados. Todas piden `"clean": true` para que papel 
 | escena `pj_muro` | `palabra`, `ventanas` [{`src`, `en`, `x`, `y`, `w`}], `alterna`, `pie` |
 | escena `pj_corrido` | `filas` [{`t`, `en`, `acento`, `src`, `x`, `v_en`}], `vel` |
 | escena `pj_cargos` | `src`, `rotulo`, `lista`, `marca`, `alto`, `reposo` |
-| escena `pj_aviso` | `caida`, `barras`, `letrero`, `tarjetas` [{`lineas`, `en`, `rotulo`, `sello`, `sello_en`}] |
 | escena `pj_firma` | `src`, `silencio`, `frase`, `tiempos`, `apilada`, `linea`, `y` |
 | escena `pj_posdata` | `ah`, `teclea`, `cambio`, `red`, `cuenta`, `enlace`, `promesa`, `miniaturas` |

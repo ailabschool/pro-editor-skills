@@ -8,7 +8,7 @@ antes de leerse, piezas de una sola vez repetidas, dos piezas iguales seguidas, 
 No juzga el guion ni el encuadre: eso se mira en movimiento. Termina con código 1 si hay una FALLA."""
 import json, sys
 
-UNA = {"pj_aviso": 1, "pj_cargos": 1, "pj_corrido": 1, "pj_firma": 1, "pj_posdata": 1, "pj_casillas": 1, "pj_marco": 2, "pj_escalera": 2, "pj_franjas": 2, "pj_muro": 2}
+UNA = {"pj_cargos": 1, "pj_corrido": 1, "pj_firma": 1, "pj_posdata": 1, "pj_casillas": 1, "pj_marco": 2, "pj_escalera": 2, "pj_franjas": 2, "pj_muro": 2}
 LEE = .28                                      # segundos por palabra para leer sin pausar
 np = lambda t: len(str(t).replace("|", " ").split())
 
@@ -32,9 +32,6 @@ def textos(s):
     if n == "pj_firma":
         f = s["frase"] if isinstance(s["frase"], str) else " ".join(s["frase"])
         return [(f, (s.get("tiempos") or [s.get("silencio", 24) + 5 * (np(f) - 1)])[-1])]
-    if n == "pj_aviso":
-        T = s["tarjetas"]
-        return []if not T else [(" ".join(l if isinstance(l, str) else l[0] for l in T[-1]["lineas"]) + " " + T[-1].get("sello", ""), T[-1].get("sello_en", T[-1].get("en", 0)))]
     return []
 
 
