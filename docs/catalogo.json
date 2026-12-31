@@ -609,5 +609,41 @@
     "sirve": "no publicar un video con un clip que no puedes usar"
    }
   ]
+ },
+ {
+  "grupo": "Personajes de cine y anime",
+  "para_que": "Contar a un personaje con su propia identidad visual, de la contradicción a la firma.",
+  "skills": [
+   {
+    "skill": "retrato-de-personaje",
+    "hace": "Da la estructura, la identidad visual y la pieza para cada frase, y revisa que todo alcance a leerse",
+    "sirve": "planear y montar el retrato narrado de un personaje"
+   },
+   {
+    "skill": "frase-que-rodea-la-imagen",
+    "hace": "La frase da la vuelta a la imagen, un lado por golpe de voz",
+    "sirve": "la idea central de un retrato o ensayo"
+   },
+   {
+    "skill": "lista-visual-que-crece",
+    "hace": "Zigzag de ventanas, franjas simultáneas o casillas que se vuelven palabra",
+    "sirve": "enumerar rasgos, razones o cosas que pasan a la vez"
+   },
+   {
+    "skill": "muros-de-palabra-con-ventanas",
+    "hace": "Una palabra llena el cuadro y las tomas caen encima",
+    "sirve": "insistir, exagerar o contar un trámite"
+   },
+   {
+    "skill": "interrupcion-aviso-y-cargos",
+    "hace": "Se cae la señal y entra un aviso, o rueda una lista de cargos",
+    "sirve": "cambiar de tono a medio video"
+   },
+   {
+    "skill": "firma-y-posdata-de-serie",
+    "hace": "Silencio, la frase de la serie y una posdata en papel con el llamado",
+    "sirve": "cerrar todos los episodios igual"
+   }
+  ]
  }
 ]

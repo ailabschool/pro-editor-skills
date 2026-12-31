@@ -108,11 +108,23 @@ Cada vista muestra el ejemplo de la skill en movimiento: horizontal (1920×1080)
 
 [Cuadros fijos](../skills/escenas-hipercorte-catalogo/formatos.jpg) · Ejemplo: [`examples/paridad/d_pantalla_virtual/edl.json`](../examples/paridad/d_pantalla_virtual/edl.json) (16:9) · [`examples/paridad/d_pantalla_virtual/edl_916.json`](../examples/paridad/d_pantalla_virtual/edl_916.json) (9:16)
 
+## [`firma-y-posdata-de-serie`](../skills/firma-y-posdata-de-serie)
+
+![firma-y-posdata-de-serie en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/firma-y-posdata-de-serie-formatos.webp)
+
+[Cuadros fijos](../skills/firma-y-posdata-de-serie/formatos.jpg) · Ejemplo: [`examples/personajes_retrato/edl_169.json`](../examples/personajes_retrato/edl_169.json) (16:9) · [`examples/personajes_retrato/edl_916.json`](../examples/personajes_retrato/edl_916.json) (9:16)
+
 ## [`frase-apilada-tipografias`](../skills/frase-apilada-tipografias)
 
 ![frase-apilada-tipografias en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/frase-apilada-tipografias-formatos.webp)
 
 [Cuadros fijos](../skills/frase-apilada-tipografias/formatos.jpg) · Ejemplo: [`examples/frase_apilada/edl_169.json`](../examples/frase_apilada/edl_169.json) (16:9) · [`examples/frase_apilada/edl.json`](../examples/frase_apilada/edl.json) (9:16)
+
+## [`frase-que-rodea-la-imagen`](../skills/frase-que-rodea-la-imagen)
+
+![frase-que-rodea-la-imagen en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/frase-que-rodea-la-imagen-formatos.webp)
+
+[Cuadros fijos](../skills/frase-que-rodea-la-imagen/formatos.jpg) · Ejemplo: [`examples/personajes_retrato/edl_169.json`](../examples/personajes_retrato/edl_169.json) (16:9) · [`examples/personajes_retrato/edl_916.json`](../examples/personajes_retrato/edl_916.json) (9:16)
 
 ## [`glitch-onirico-terminal`](../skills/glitch-onirico-terminal)
 
@@ -156,11 +168,23 @@ Cada vista muestra el ejemplo de la skill en movimiento: horizontal (1920×1080)
 
 [Cuadros fijos](../skills/interfaz-simulada-recorrido/formatos.jpg) · Ejemplo: [`examples/interfaz_simulada/edl_169.json`](../examples/interfaz_simulada/edl_169.json) (16:9) · [`examples/interfaz_simulada/edl_916.json`](../examples/interfaz_simulada/edl_916.json) (9:16)
 
+## [`interrupcion-aviso-y-cargos`](../skills/interrupcion-aviso-y-cargos)
+
+![interrupcion-aviso-y-cargos en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/interrupcion-aviso-y-cargos-formatos.webp)
+
+[Cuadros fijos](../skills/interrupcion-aviso-y-cargos/formatos.jpg) · Ejemplo: [`examples/personajes_retrato/edl_169.json`](../examples/personajes_retrato/edl_169.json) (16:9) · [`examples/personajes_retrato/edl_916.json`](../examples/personajes_retrato/edl_916.json) (9:16)
+
 ## [`kinetic-typography-video-ensayo`](../skills/kinetic-typography-video-ensayo)
 
 ![kinetic-typography-video-ensayo en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/kinetic-typography-video-ensayo-formatos.webp)
 
 [Cuadros fijos](../skills/kinetic-typography-video-ensayo/formatos.jpg) · Ejemplo: [`examples/tipografia_cinetica/edl.json`](../examples/tipografia_cinetica/edl.json) (16:9) · [`examples/tipografia_cinetica/edl_916.json`](../examples/tipografia_cinetica/edl_916.json) (9:16)
+
+## [`lista-visual-que-crece`](../skills/lista-visual-que-crece)
+
+![lista-visual-que-crece en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/lista-visual-que-crece-formatos.webp)
+
+[Cuadros fijos](../skills/lista-visual-que-crece/formatos.jpg) · Ejemplo: [`examples/personajes_retrato/edl_169.json`](../examples/personajes_retrato/edl_169.json) (16:9) · [`examples/personajes_retrato/edl_916.json`](../examples/personajes_retrato/edl_916.json) (9:16)
 
 ## [`look-duotono-por-plano`](../skills/look-duotono-por-plano)
 
@@ -239,6 +263,12 @@ Cada vista muestra el ejemplo de la skill en movimiento: horizontal (1920×1080)
 ![motion-tipografia-retro-editorial en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/motion-tipografia-retro-editorial-formatos.webp)
 
 [Cuadros fijos](../skills/motion-tipografia-retro-editorial/formatos.jpg) · Ejemplo: [`examples/retro_editorial/edl_169.json`](../examples/retro_editorial/edl_169.json) (16:9) · [`examples/retro_editorial/edl_916.json`](../examples/retro_editorial/edl_916.json) (9:16)
+
+## [`muros-de-palabra-con-ventanas`](../skills/muros-de-palabra-con-ventanas)
+
+![muros-de-palabra-con-ventanas en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/muros-de-palabra-con-ventanas-formatos.webp)
+
+[Cuadros fijos](../skills/muros-de-palabra-con-ventanas/formatos.jpg) · Ejemplo: [`examples/personajes_retrato/edl_169.json`](../examples/personajes_retrato/edl_169.json) (16:9) · [`examples/personajes_retrato/edl_916.json`](../examples/personajes_retrato/edl_916.json) (9:16)
 
 ## [`ojo-pez-texto-curvo`](../skills/ojo-pez-texto-curvo)
 
@@ -319,6 +349,12 @@ Cada vista muestra el ejemplo de la skill en movimiento: horizontal (1920×1080)
 ## [`reel-vida-vivida-montaje`](../skills/reel-vida-vivida-montaje)
 
 ![reel-vida-vivida-montaje en 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/reel-vida-vivida-montaje/formatos.jpg)
+
+## [`retrato-de-personaje`](../skills/retrato-de-personaje)
+
+![retrato-de-personaje en movimiento: 16:9 y 9:16](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/docs/galeria/ligera/retrato-de-personaje-formatos.webp)
+
+[Cuadros fijos](../skills/retrato-de-personaje/formatos.jpg) · Ejemplo: [`examples/personajes_retrato/edl_169.json`](../examples/personajes_retrato/edl_169.json) (16:9) · [`examples/personajes_retrato/edl_916.json`](../examples/personajes_retrato/edl_916.json) (9:16)
 
 ## [`siluetas-alto-contraste`](../skills/siluetas-alto-contraste)
 
