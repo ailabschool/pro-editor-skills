@@ -33,11 +33,12 @@ Hechas a partir de los [ocho episodios medidos](REFERENCIAS.md). Son posteriores
 
 | Si la voz… | Skill | Piezas |
 |---|---|---|
+| todavía no tiene skill asignada | [`director-de-personajes`](../../skills/director-de-personajes/SKILL.md) | `kit/director.py` elige; la tabla completa por intención está en [FLUJO.md](FLUJO.md#paso-3-la-intención-de-cada-frase) |
 | apenas se va a planear | [`retrato-de-personaje`](../../skills/retrato-de-personaje/SKILL.md) | `kit/retrato.py` revisa el montaje |
 | dice la idea completa en cuatro partes | [`frase-que-rodea-la-imagen`](../../skills/frase-que-rodea-la-imagen/SKILL.md) | `pj_marco` |
 | enumera | [`lista-visual-que-crece`](../../skills/lista-visual-que-crece/SKILL.md) | `pj_escalera`, `pj_franjas`, `pj_casillas` |
 | insiste o exagera | [`muros-de-palabra-con-ventanas`](../../skills/muros-de-palabra-con-ventanas/SKILL.md) | `pj_muro`, `pj_corrido` |
-| cambia de tono o da paso a otra voz | [`interrupcion-aviso-y-cargos`](../../skills/interrupcion-aviso-y-cargos/SKILL.md) | `pj_aviso`, `pj_cargos` |
+| acusa o junta defectos | [`lista-de-cargos-que-rueda`](../../skills/lista-de-cargos-que-rueda/SKILL.md) | `pj_cargos` |
 | firma y pide algo | [`firma-y-posdata-de-serie`](../../skills/firma-y-posdata-de-serie/SKILL.md) | `pj_firma`, `pj_posdata` |
 
 ## Arranque de la serie

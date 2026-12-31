@@ -1,6 +1,6 @@
 # Los ocho episodios de «Soy ese», medidos
 
-Ficha de cada episodio: qué idea defiende, cómo se ve, en qué segundo usa cada recurso y qué se puede reutilizar. De aquí salen las seis skills de la familia. Vuelve a la [guía](README.md) o al [mapa de skills](MAPA-DE-SKILLS.md).
+Ficha de cada episodio: qué idea defiende, cómo se ve, en qué segundo usa cada recurso y qué se puede reutilizar. De aquí salen las seis skills de montaje de la familia; [`director-de-personajes`](../../skills/director-de-personajes/SKILL.md) las usa para elegir. Vuelve a la [guía](README.md) o al [mapa de skills](MAPA-DE-SKILLS.md).
 
 ## Cómo se midió
 
@@ -82,7 +82,7 @@ Lo que cambia es la piel: fondo, letra, ritmo y un gesto que solo tiene sentido 
 | 24–26 | Mosaico de caras que se llena | [`montaje-tarjetas-apiladas`](../../skills/montaje-tarjetas-apiladas/SKILL.md) |
 | 38.5–43 | Cuatro pérdidas a la vez, cada una con su frase | [`lista-visual-que-crece`](../../skills/lista-visual-que-crece/SKILL.md) |
 | 72.8–75 | Dos tomas, arriba y abajo | [`piezas-de-datos`](../../skills/piezas-de-datos/SKILL.md) |
-| 83.2–88.7 | Señal interrumpida y aviso | [`interrupcion-aviso-y-cargos`](../../skills/interrupcion-aviso-y-cargos/SKILL.md) |
+| 83.2–88.7 | Señal interrumpida y aviso | No se reutiliza |
 | 89.6–118 | Un diálogo de otra serie responde; «CARGA» se repite y cambia de sentido | |
 | 123–126 | Tres segundos de negro antes de la firma | [`firma-y-posdata-de-serie`](../../skills/firma-y-posdata-de-serie/SKILL.md) |
 
@@ -133,7 +133,7 @@ Lo que cambia es la piel: fondo, letra, ritmo y un gesto que solo tiene sentido 
 |---|---|---|
 | 8.4–10 | «QUIERO SER» con video adentro | [`texto-y-escena`](../../skills/texto-y-escena/SKILL.md) |
 | 13–15 | Dos imágenes y dos rótulos cruzados | [`lista-visual-que-crece`](../../skills/lista-visual-que-crece/SKILL.md) |
-| 22.8–30.2 | Lista de cargos | [`interrupcion-aviso-y-cargos`](../../skills/interrupcion-aviso-y-cargos/SKILL.md) |
+| 22.8–30.2 | Lista de cargos | [`lista-de-cargos-que-rueda`](../../skills/lista-de-cargos-que-rueda/SKILL.md) |
 | 31–33 | El giro: «GRAN PERSONA», con video adentro | [`texto-y-escena`](../../skills/texto-y-escena/SKILL.md) |
 | 37–40.4 | Muro «DOS LIBROS» | [`muros-de-palabra-con-ventanas`](../../skills/muros-de-palabra-con-ventanas/SKILL.md) |
 | 40.8–50 | Aristóteles y Séneca, con su obra | [`historia-con-evidencia`](../../skills/historia-con-evidencia/SKILL.md) |
@@ -169,7 +169,7 @@ Lo que cambia es la piel: fondo, letra, ritmo y un gesto que solo tiene sentido 
 | 12–25 | La misma frase en 1969 y doce años después, como prueba | [`historia-con-evidencia`](../../skills/historia-con-evidencia/SKILL.md) |
 | 40–47 | Un cuadro de la tira aislado; seis segundos de silencio | |
 | 52, 105–107 | Dos palabras marcadas en amarillo que cambian de sitio | [`cuaderno-mapa-mental-dibujado`](../../skills/cuaderno-mapa-mental-dibujado/SKILL.md) |
-| 82–88.5 | Una persona recortada entra a cuadro e interrumpe | [`interrupcion-aviso-y-cargos`](../../skills/interrupcion-aviso-y-cargos/SKILL.md) por función |
+| 82–88.5 | Una persona recortada entra a cuadro e interrumpe | No se reutiliza |
 | 111.5 | La firma se corrige: de «soy» a «quiero ser ese» | [`firma-y-posdata-de-serie`](../../skills/firma-y-posdata-de-serie/SKILL.md) |
 
 **Qué reutilizar:** la calma. 20 cambios por minuto alcanzan si la idea avanza.
@@ -182,7 +182,9 @@ Lo que cambia es la piel: fondo, letra, ritmo y un gesto que solo tiene sentido 
 | [`frase-que-rodea-la-imagen`](../../skills/frase-que-rodea-la-imagen/SKILL.md) | Peter B., Miles, Mob, Thorfinn, Askeladd |
 | [`lista-visual-que-crece`](../../skills/lista-visual-que-crece/SKILL.md) | Miles, Peter B., Pingu, Askeladd, Thor, Mob, Thorfinn |
 | [`muros-de-palabra-con-ventanas`](../../skills/muros-de-palabra-con-ventanas/SKILL.md) | Peter B., Mob |
-| [`interrupcion-aviso-y-cargos`](../../skills/interrupcion-aviso-y-cargos/SKILL.md) | Thor, Mob |
+| [`lista-de-cargos-que-rueda`](../../skills/lista-de-cargos-que-rueda/SKILL.md) | Mob |
 | [`firma-y-posdata-de-serie`](../../skills/firma-y-posdata-de-serie/SKILL.md) | Siete de ocho; Pingu no firma |
+
+**Sin interrupciones.** Thor corta la señal con un aviso y Snoopy mete a una persona a cuadro. Es lo que se ve en esos videos; no es una pieza de esta familia ni la propone el director.
 
 La columna «Skill» de cada ficha es **sugerida**: con qué repetir esa técnica hoy. No dice con qué se hizo el original.
