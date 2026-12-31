@@ -413,13 +413,14 @@ def borrador(f, L, V, base, w, h):
                 for k, (y, e_) in enumerate(zip(R[:2], E)):
                     I[(1, 2)[k]].update(t=y["t"], antes=y.get("antes", ""), en=max(8, e_), acento=k == len(R[:2]) - 1)
                 s["items"] = I
+                s.update(entran=True, deriva=True)
             elif p == "muro":
                 xs, ys = pon.pop("xs"), pon.pop("ys")
                 s.update(palabra=x["palabra"].upper(), ventanas=[dict(src=ciclo(k), en=8 + int((d - 20) * k / 4), x=xs[k] if vert else .24 + .25 * k, y=ys[k] if vert else (.32, .5, .38)[k]) for k in range(min(3, len(TO)))])
             elif p == "corrido":
                 s["filas"] = [dict({"t": y["t"].upper(), "en": en[k]}, **dict({"src": ciclo(k // 2), "x": (.74, .24, .68)[(k // 2) % 3]} if k % 2 == 0 and k // 2 < len(TO) else {}, **({"acento": True} if k == len(pa) - 1 else {}))) for k, y in enumerate(pa[:6])]
             elif p == "cargos":
-                s.update({"srcs": TO} if len(TO) > 1 else {"src": TO[0]}, rotulo=x.get("rotulo", f["personaje"]), lista=[y["t"] for y in pa], marca=[len(pa) - 1])
+                s.update({"srcs": TO} if len(TO) > 1 else {"src": TO[0]}, rotulo=x.get("rotulo", f["personaje"]), lista=[y["t"] for y in pa], marca=[len(pa) - 1], vivo=True, tiempos=[0] + [max(e_, 8 * (k + 1)) for k, e_ in enumerate(en[1:len(pa)])])
             elif p == "firma":
                 fr_ = fr.split() or ["yo", "soy", "ese."]
                 sil = _entradas(x, fr_)[0] if x["_anclas"] and _cuadro(x, x["_anclas"][0][1]) > 12 else min(24, d // 3)
@@ -461,8 +462,10 @@ def borrador(f, L, V, base, w, h):
                 s["planos"] = TO
             S.append(s)
         else:                                         # tomas que cambian solas y un titular en la plantilla de la variante
-            cad = pon.pop("rafaga", None) or max(9, int(ri["toma"] * FPS * (1.0 if q["energia"] > 1 else 1.35)))
-            k = max(1, min(round(d / cad), len(TO) * 2))             # una toma puede volver una vez, más cerca y desde otro segundo
+            cad = pon.pop("rafaga", None) or max(9, int(ri["toma"] * FPS * (1.0 if q["energia"] > 1 else 1.15)))
+            if n == 0:                                # el gancho nunca sostiene una sola toma: corta como ritmo medio aunque el video sea calmado
+                cad = min(cad, int(.85 * FPS))
+            k = max(2 if n == 0 and d >= 36 else 1, min(round(d / cad), len(TO) * 2))             # una toma puede volver una vez, más cerca y desde otro segundo
             ac_ = pon.pop("acerca", 1.0)
             pl = []
             for z in range(k):

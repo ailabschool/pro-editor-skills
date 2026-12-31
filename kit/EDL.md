@@ -287,6 +287,8 @@ Trece escenas para retratos narrados. Todas piden `"clean": true` para que papel
 | escena `pj_titular` | `planos` [{`src`, `in`, `foco`, `zoom`, `dur`, `vira`, `luz`, `mascara`}] que cambian solos, `texto` con marcas, `tiempos` o `cada`, `plantilla` (`abajo` · `arriba` · `centro` · `detras` · `banda` · `bandabaja` · `ventana` · `ventanabaja` · `lomo` · `estirado`), `vira` (`umbral` · `umbralrojo` · `duo` · `noche` · `tubo` o un look del motor), `entra` (`barrido` · `foco` · `sube` · `parpadeo`), `cam` por plano (`entra` · `sale` · `izq` · `der` · `sube` · `quieta`), `brillo`, `sombra`, `luz`, `vela`, `degrade`, `escalon`, `giro`, `borde`, `caja`, `caja_toma`, `lomo` {`t`, `en`}, `relleno`, `obra` |
 | escena `pj_mosaico` | `planos`, `texto` con marcas en la franja, `reticula` [columnas, filas], `franja`, `llena`, `vira` |
 | escena `pj_pila` | `fotos` [{`src`, `en`}], `texto` con marcas, `tinte`, `ancho`, `giro`, `vira` |
+| escena `pj_cargos` | además: `vivo` true (la toma va grande y cambia con cada renglón; el renglón que toca crece y los demás se apagan), `tiempos` [cuadro de cada renglón] |
+| escena `pj_casillas` | además: `entran` true (las casillas suben una por una), `deriva` true (empuje lento de todo el cuadro) |
 | escena `pj_rafaga` | `palabras` [{`t`, `en`, `acento`}] (una enorme por golpe, cada una con otra toma), `planos`, `luz`, `y`, `alto`, `alarga`, `brillo` |
 | escena `pj_firma` | `src`, `silencio`, `frase`, `tiempos`, `apilada`, `y` (sin raya debajo) |
 | escena `pj_posdata` | `ah`, `teclea`, `cambio`, `red`, `cuenta`, `enlace`, `promesa`, `miniaturas` |

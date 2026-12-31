@@ -13,7 +13,7 @@ import glob, json, os, re, sys
 TIPOS = {"te_tachado": "usa te_remate o deja que el color haga la corrección", "tg_garabatos": "usa corte seco u otra transición",
          "jw_garabatos": "quítalo", "tacha": "quítalo", "bt_flecha": "acerca la cámara al detalle", "ig_punta": "usa otro inserto"}
 FORMAS = {"jw_trazo": ("circulo", "tacha", "subraya", "flecha"), "hd_neon": ("marco", "subrayado", "circulo", "flecha", "tache", "corona")}
-CLAVES = ("subraya", "tachar", "tacha", "tachadas", "garabatos", "tachada")
+CLAVES = ("subraya", "tachar", "tacha", "tachadas", "garabatos", "tachada", "oval", "tachado")
 ENFASIS = ("subrayado", "circulo", "tachado")
 
 

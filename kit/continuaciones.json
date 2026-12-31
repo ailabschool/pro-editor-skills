@@ -491,7 +491,7 @@
       "titulo": "Cómo se *hace*",
       "puntos": [
        "Dibuja el problema",
-       "Tacha lo que sobra",
+       "Quita lo que sobra",
        "Prueba lo que queda"
       ]
      }
@@ -1045,7 +1045,7 @@
       "dur": 76,
       "imagen": "src/tu-foto.jpg",
       "titulo": "Primera *hoja*",
-      "pie": "Llena de tachones, como debe ser."
+      "pie": "Con todo y errores, como debe ser."
      }
     }
    ]
