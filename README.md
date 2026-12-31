@@ -10,6 +10,7 @@
 |---|---|
 | **Ver cómo se ve cada skill** | [Las 109, una por una](#las-109-skills-una-por-una) · [187 piezas sueltas en movimiento](#por-dentro-187-piezas-en-movimiento) · [cada una en movimiento, 16:9 y 9:16](docs/FORMATOS.md) · [las 30 ediciones completas, animadas](docs/PARTITURAS.md) |
 | **Que un agente edite por ti** | Dale este repo y pídele que empiece por [`pro-editor-router`](skills/pro-editor-router): elige la skill según lo que pidas |
+| **Montar el retrato de un personaje de cine o anime** | [Guía de personajes de cine](docs/personajes-de-cine/README.md): flujo de inicio a fin, [mapa de skills](docs/personajes-de-cine/MAPA-DE-SKILLS.md) y revisión en movimiento con marcas |
 | **Rehacer una edición completa ya** | `python3 kit/replica.py 12` (video terminado con sonido, sin buscar material) |
 | **Instalar una skill en Claude** | Descarga su `.skill` de [`dist/`](dist). Si viene en partes, júntalas: `cat dist/NOMBRE.skill.part* > NOMBRE.skill` |
 | **Comprobar que tu máquina da lo mismo** | `python3 kit/verificar.py examples/EJEMPLO` debe terminar en «Todo listo» |
