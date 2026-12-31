@@ -12,7 +12,7 @@
   "suave": "cursiva"
  },
  "orden": [
-  "titular",
+  "rafaga",
   "escalera",
   "detras",
   "cargos",
@@ -28,8 +28,8 @@
  ],
  "variantes": [
   [
-   "titular",
-   "arriba, con gótica"
+   "rafaga",
+   "arriba, con resplandor"
   ],
   [
    "escalera",
@@ -65,7 +65,7 @@
   ],
   [
    "cuaderno",
-   "papel, subrayado"
+   "papel"
   ],
   [
    "casillas",
@@ -77,14 +77,14 @@
   ],
   [
    "firma",
-   "arriba, sin línea"
+   "arriba"
   ]
  ],
  "tramos": [
   [
    0.0,
    3.83,
-   "titular"
+   "rafaga"
   ],
   [
    3.83,
