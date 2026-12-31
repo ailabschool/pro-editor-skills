@@ -28,8 +28,8 @@ La misma skill, tres personajes. Cambian la ruta, el ritmo, la letra, el color y
 
 | Caso | Ruta y ritmo | Letra y color | Orden de las piezas |
 |---|---|---|---|
-| [Sintel](../../examples/personajes_sintel/plan.md) · busca al monstruo que se llevó a su amigo | contradicción, pelea | negrita sobre negro, rojo | apilado, repartido, mosaico, tubo, franjas, un color, escena, gigante, señala, tachado, manuscrito, neón |
-| [El conejo](../../examples/personajes_conejo/plan.md) · el más tierno es el que mejor planea | juicio, medio | condensada y gótica sobre papel, magenta | titular gótico, escalera, detrás, cargos, un color, rellena, collage, muro, escena, cuaderno, casillas, repartido |
+| [Sintel](../../examples/personajes_sintel/plan.md) · busca al monstruo que se llevó a su amigo | contradicción, pelea | negrita sobre negro, rojo | apilado, repartido, mosaico, tubo, franjas, un color, escena, gigante, detalle, apagado, manuscrito, neón |
+| [El conejo](../../examples/personajes_conejo/plan.md) · el más tierno es el que mejor planea | juicio, medio | condensada y gótica sobre papel, magenta | ráfaga de palabras, escalera, detrás, cargos, un color, rellena, collage, muro, escena, cuaderno, casillas, repartido |
 | [Spring](../../examples/personajes_spring/plan.md) · ser valiente es ir temblando | pistas, calma | cursiva editorial sobre azul, naranja | neón, compara, línea, siluetas, escena, manuscrito, marco, cuaderno, tubo, limpia, apilado |
 
 Todo sale de la ficha: ningún tramo se montó a mano. Se fijó la pieza en seis de los 38 tramos y se retocó la caja del texto en uno.
@@ -71,6 +71,7 @@ Sin `palabras` el plan estima los tiempos y lo avisa. Sirve para decidir, no par
 Prueba combinaciones completas del video, no tramo por tramo, y se queda con la que mejor cumple:
 
 1. **Sirve para la intención** y cabe en su tiempo, con sus partes y sus tomas.
+2. **Se mueve**: el corte cae en una palabra, la toma cambia cada 0.6 a 1.7 s según el ritmo, la cámara no repite movimiento, cada palabra fuerte entra distinto (barrido, foco, rendija, parpadeo) y las uniones alternan transiciones de [`transiciones-generales-por-codigo`](../transiciones-generales-por-codigo/SKILL.md) y [`transicion-rectangulos-revelado`](../transicion-rectangulos-revelado/SKILL.md) con corte seco.
 2. **Renueva la atención**: nada de 9, 12 o 18 s sin algo nuevo (según el ritmo), ni dos golpes seguidos; cada corte cambia el fondo o el lugar del texto.
 3. **No repite**: ni dentro del video ni contra el historial. Penaliza secuencias iguales, el mismo gancho y las piezas más recientes.
 4. **Respeta choques** entre skills (papel y neón, separados).
@@ -81,6 +82,7 @@ El plan explica cada elección, qué otra pieza servía y cuáles no cupieron.
 
 ## Reglas para quien la usa
 
+- **Prohibido marcar con rayas.** Ni tachado, ni subrayado, ni círculos, ni flechas, ni raya bajo la firma. Lo que pesa va en color, peso o tamaño; lo que se desmiente, se apaga. `python3 kit/sin_rayas.py mi_video/` lo revisa. [Regla completa](../../docs/REGLAS-VISUALES.md).
 - **Nada de interrupciones.** No hay pieza de señal caída, aviso ni corte de transmisión. El cambio de tono se logra con la escena sola, un detalle o una pieza vacía después de una llena.
 - Clasifica por lo que la frase **hace**: «No discute. Se sienta» no narra, duele.
 - Si dos tramos seguidos tienen la misma intención, casi siempre es uno solo o sobra uno.
