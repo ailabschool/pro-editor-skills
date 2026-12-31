@@ -39,7 +39,7 @@ El guion se escribe en tramos de 2 a 7 segundos. A cada uno le toca una sola int
 | Intención | La voz… | Se resuelve con, en orden de preferencia |
 |---|---|---|
 | `contradice` ↻ | junta dos cosas que no deberían ir juntas (el gancho). «Da los mejores consejos y su vida es un desastre» | [apilado](../../skills/frase-apilada-tipografias/SKILL.md) · [detras](../../skills/cinematic-text-behind-character/SKILL.md) · [biografia](../../skills/montaje-biografia-texto-grande/SKILL.md) · [titular](../../skills/ensayo-cinematico-titular-gotico/SKILL.md) · [rellena](../../skills/texto-y-escena/SKILL.md) · [gigante](../../skills/montaje-tipografia-gigante/SKILL.md) · [marco](../../skills/frase-que-rodea-la-imagen/SKILL.md) · [siluetas](../../skills/siluetas-alto-contraste/SKILL.md) |
-| `pregunta` ↻ | abre una duda que el video va a contestar. «¿Por qué no se defiende?» | [titular](../../skills/ensayo-cinematico-titular-gotico/SKILL.md) · [remate](../../skills/texto-y-escena/SKILL.md) · [tubo](../../skills/frase-en-tubo-crt/SKILL.md) · [repartido](../../skills/subtitulo-repartido-en-pantalla/SKILL.md) · [tachado](../../skills/texto-y-escena/SKILL.md) · [neon](../../skills/cinematographic-text/SKILL.md) |
+| `pregunta` ↻ | abre una duda que el video va a contestar. «¿Por qué no se defiende?» | [titular](../../skills/ensayo-cinematico-titular-gotico/SKILL.md) · [remate](../../skills/texto-y-escena/SKILL.md) · [tubo](../../skills/frase-en-tubo-crt/SKILL.md) · [repartido](../../skills/subtitulo-repartido-en-pantalla/SKILL.md) · [apagado](../../skills/texto-y-escena/SKILL.md) · [neon](../../skills/cinematographic-text/SKILL.md) |
 | `presenta` | dice quién es. «Es maquinista. Nadie lo toma en serio» | [detras](../../skills/cinematic-text-behind-character/SKILL.md) · [biografia](../../skills/montaje-biografia-texto-grande/SKILL.md) · [repartido](../../skills/subtitulo-repartido-en-pantalla/SKILL.md) · [camara](../../skills/camara-virtual-y-tarjetas/SKILL.md) · [orbita](../../skills/texto-y-escena/SKILL.md) |
 | `enumera` | suma tres o cuatro rasgos o razones. «Corre, en lo que encuentre, y roba otro tren» | [escalera](../../skills/lista-visual-que-crece/SKILL.md) · [tarjetas](../../skills/montaje-tarjetas-apiladas/SKILL.md) · [corrido](../../skills/muros-de-palabra-con-ventanas/SKILL.md) · [collage](../../skills/montaje-collage-papel/SKILL.md) |
 | `a_la_vez` | cuenta cosas que pasan juntas. «Quita los troncos, acomoda la leña…» | [franjas](../../skills/lista-visual-que-crece/SKILL.md) · [pila](../../skills/pila-de-fotos-que-crece/SKILL.md) · [collage](../../skills/montaje-collage-papel/SKILL.md) · [tarjetas](../../skills/montaje-tarjetas-apiladas/SKILL.md) |
@@ -55,8 +55,8 @@ El guion se escribe en tramos de 2 a 7 segundos. A cada uno le toca una sola int
 | `confiesa` | baja la voz. «La verdad es que tenía miedo» | [manuscrito](../../skills/cinematic-journal-handwriting/SKILL.md) · [remate](../../skills/texto-y-escena/SKILL.md) · [neon](../../skills/cinematographic-text/SKILL.md) · [repartido](../../skills/subtitulo-repartido-en-pantalla/SKILL.md) |
 | `abstracto` | dice algo que no se puede filmar. «Los años pasan» | [insertos](../../skills/insertos-generados/SKILL.md) · [manuscrito](../../skills/cinematic-journal-handwriting/SKILL.md) · [rellena](../../skills/texto-y-escena/SKILL.md) |
 | `detalle` ↻ | señala algo que casi nadie nota. «Fíjate en sus manos» | [camara](../../skills/camara-virtual-y-tarjetas/SKILL.md) · [senala](../../skills/hud-y-diagramas-sobre-la-toma/SKILL.md) · [compara](../../skills/piezas-de-datos/SKILL.md) |
-| `compara` | enfrenta dos cosas o dos momentos. «Antes peleaba; ahora siembra» | [compara](../../skills/piezas-de-datos/SKILL.md) · [cuaderno](../../skills/cuaderno-mapa-mental-dibujado/SKILL.md) · [franjas](../../skills/lista-visual-que-crece/SKILL.md) · [tachado](../../skills/texto-y-escena/SKILL.md) |
-| `corrige` ↻ | se desdice o rompe un mito. «No es cobarde. Es que no lo dejaron» | [tachado](../../skills/texto-y-escena/SKILL.md) · [cuaderno](../../skills/cuaderno-mapa-mental-dibujado/SKILL.md) · [remate](../../skills/texto-y-escena/SKILL.md) · [gigante](../../skills/montaje-tipografia-gigante/SKILL.md) |
+| `compara` | enfrenta dos cosas o dos momentos. «Antes peleaba; ahora siembra» | [compara](../../skills/piezas-de-datos/SKILL.md) · [cuaderno](../../skills/cuaderno-mapa-mental-dibujado/SKILL.md) · [franjas](../../skills/lista-visual-que-crece/SKILL.md) · [apagado](../../skills/texto-y-escena/SKILL.md) |
+| `corrige` ↻ | se desdice o rompe un mito. «No es cobarde. Es que no lo dejaron» | [apagado](../../skills/texto-y-escena/SKILL.md) · [cuaderno](../../skills/cuaderno-mapa-mental-dibujado/SKILL.md) · [remate](../../skills/texto-y-escena/SKILL.md) · [gigante](../../skills/montaje-tipografia-gigante/SKILL.md) |
 | `narra` | cuenta un hecho y ya. «Llega a la estación» | [linea](../../skills/subtitulo-acumulativo-centrado/SKILL.md) · [repartido](../../skills/subtitulo-repartido-en-pantalla/SKILL.md) · [camara](../../skills/camara-virtual-y-tarjetas/SKILL.md) · [duotono](../../skills/look-duotono-por-plano/SKILL.md) |
 | `escena` ↻ | se calla para que hable la obra. Un diálogo o una acción completa | escena |
 | `duele` | llega a lo que duele. «No discute. Se sienta» | [linea](../../skills/subtitulo-acumulativo-centrado/SKILL.md) · limpia · [manuscrito](../../skills/cinematic-journal-handwriting/SKILL.md) |
@@ -94,6 +94,10 @@ Las seis rutas, para que tampoco se repita el orden de la historia:
 | `antes_despues` | La misma imagen vuelve con sentido contrario | compara → recuerda → golpe → narra → define → escena → compara → a_ti → firma |
 | `cuenta_atras` | Di cómo acaba y regresa a explicar cómo llegó ahí | golpe → presenta → insiste → enumera → duele → escena → resume → a_ti → firma |
 
+## Prohibido: rayas para marcar
+
+Nada de tachar, subrayar, encerrar en un círculo, enmarcar a mano ni señalar con flecha. Tampoco la raya bajo la firma. Se ve a plantilla. Lo que importa se marca con **color, peso, tamaño, luz, encuadre o silencio**; lo que se desmiente, se apaga. El motor ya no dibuja esas rayas en ninguna skill, y `python3 kit/sin_rayas.py carpeta/` avisa si un EDL todavía las pide. Regla completa: [REGLAS-VISUALES.md](../REGLAS-VISUALES.md).
+
 ## Que se queden hasta el final
 
 Reglas de montaje que el plan revisa solo:
@@ -104,8 +108,10 @@ Reglas de montaje que el plan revisa solo:
 4. **Cada cuarto del video abre algo.** El bache suele estar entre el 40 y el 70 %: ahí va el gesto propio.
 5. **Dos golpes seguidos se anulan.** Después de una pieza llena, una vacía.
 6. **Cada corte cambia el fondo o el lugar del texto.** Si los dos siguen igual, el ojo no nota que hubo corte.
-7. **La toma cambia más o menos cada** 1 s (pelea), 1.4 s (medio) o 3 s (calma).
-8. **El llamado, corto** y después de la firma: 12 s como máximo.
+7. **La toma cambia más o menos cada** 0.6 s (pelea), 0.85 s (medio) o 1.7 s (calma), y el corte cae en una palabra. Una toma puede volver una vez, más cerca.
+8. **Las uniones no son todas corte seco.** Hasta tres transiciones fuertes por video, cada una de un tipo (fuga de luz, papel rasgado, quemado, rectángulos, iris a la firma), y una ligera en una de cada dos de las demás. Están en `uniones` de `kit/director.json`.
+9. **La cámara no repite movimiento** en dos tomas seguidas (entra, sale, panea, sube). Nada de golpe de zoom en cada corte.
+10. **El llamado, corto** y después de la firma: 12 s como máximo.
 
 De dónde salen: el ritmo de toma viene de los [ocho episodios medidos](REFERENCIAS.md); los demás límites son criterio de esta guía. **No tenemos la curva de retención de esos episodios**, así que ninguna de estas reglas está probada con espectadores todavía. Para eso es el paso 11.
 

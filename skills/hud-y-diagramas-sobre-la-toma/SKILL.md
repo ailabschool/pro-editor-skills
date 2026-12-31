@@ -5,6 +5,8 @@ description: "Úsala para poner datos encima de una toma filmada en un video edi
 
 # HUD y diagramas sobre la toma
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (`hd_neon` solo conserva `texto`). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Skill general: 7 gráficos, 1 escena y 2 efectos para que una toma con acción se pueda **leer**: qué mirar, cuánto mide, qué pasó. Trazo de dos píxeles, letra chica sin placas y un solo color de acento.
 
 ```json

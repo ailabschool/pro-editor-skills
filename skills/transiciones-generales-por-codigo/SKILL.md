@@ -5,6 +5,8 @@ description: "Úsala cuando un video editado por código con Pro Editor necesita
 
 # Transiciones generales por código
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (`tg_garabatos` queda en corte seco). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Skill general (no es un estilo): 10 transiciones que se agregan con un `tin` al plano que **llega**. Se generan por código, sin material.
 
 ```json

@@ -10,9 +10,68 @@
    "suave": "cursiva",
    "fondo": "#f3ecdc",
    "tinta": "#17130f",
-   "scene": "pj_titular",
+   "scene": "pj_rafaga",
    "dur": 92,
+   "palabras": [
+    {
+     "t": "El|más",
+     "en": 0,
+     "acento": false
+    },
+    {
+     "t": "tierno",
+     "en": 11,
+     "acento": false
+    },
+    {
+     "t": "del|bosque",
+     "en": 17,
+     "acento": false
+    },
+    {
+     "t": "es|el",
+     "en": 27,
+     "acento": false
+    },
+    {
+     "t": "que|mejor",
+     "en": 37,
+     "acento": false
+    },
+    {
+     "t": "planea",
+     "en": 48,
+     "acento": true
+    }
+   ],
    "planos": [
+    {
+     "src": "src/sonrisa.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/feliz.mp4",
+     "in": 0,
+     "foco": [
+      0.62,
+      0.35
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/pintura.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.35
+     ],
+     "zoom": 1.0
+    },
     {
      "src": "src/sonrisa.mp4",
      "in": 0,
@@ -41,21 +100,10 @@
      "zoom": 1.0
     }
    ],
-   "plantilla": "arriba",
-   "texto": "El más / #tierno# / del bosque es el que / mejor / _#planea#_",
-   "tiempos": [
-    0,
-    5,
-    11,
-    16,
-    21,
-    27,
-    32,
-    37,
-    43,
-    48
-   ],
-   "obra": "BIG BUCK BUNNY (2008)",
+   "cam0": 0,
+   "luz": 0.45,
+   "y": 0.36,
+   "brillo": 0.6,
    "caja": {
     "v": [
      0.07,
@@ -129,7 +177,11 @@
      "lado": "izq",
      "voz": "acento"
     }
-   ]
+   ],
+   "tin": {
+    "type": "tg_rasgado",
+    "frames": 14
+   }
   },
   {
    "piel": "papel",
@@ -149,7 +201,8 @@
       0.45
      ],
      "zoom": 1.0,
-     "mascara": "src/trio_m.mp4"
+     "mascara": "src/trio_m.mp4",
+     "dur": 16
     },
     {
      "src": "src/rien.mp4",
@@ -158,9 +211,22 @@
       0.38,
       0.45
      ],
-     "zoom": 1.2
+     "zoom": 1.2,
+     "dur": 20
+    },
+    {
+     "src": "src/mirazorro.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.4
+     ],
+     "zoom": 1.0,
+     "dur": 18
     }
    ],
+   "cam0": 6,
+   "entra": "parpadeo",
    "plantilla": "detras",
    "brillo": 0.6,
    "texto": "Hasta que llegan / ^*estos tres*^",
@@ -170,7 +236,11 @@
     11,
     16,
     21
-   ]
+   ],
+   "tin": {
+    "type": "rr_rectangulos",
+    "frames": 10
+   }
   },
   {
    "piel": "papel",
@@ -238,7 +308,14 @@
    ],
    "marca": [
     5
-   ]
+   ],
+   "tin": {
+    "type": "glitch",
+    "frames": 3,
+    "cols": 6,
+    "rows": 10,
+    "shift": 40
+   }
   },
   {
    "piel": "papel",
@@ -257,9 +334,22 @@
       0.55,
       0.4
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 24
+    },
+    {
+     "src": "src/triste.mp4",
+     "in": 0,
+     "foco": [
+      0.52,
+      0.4
+     ],
+     "zoom": 1.3,
+     "dur": 24
     }
    ],
+   "cam0": 12,
+   "entra": "foco",
    "plantilla": "abajo",
    "texto": "Y él / *no grita*",
    "tiempos": [
@@ -268,7 +358,11 @@
     11,
     16
    ],
-   "vira": "duo"
+   "vira": "duo",
+   "tin": {
+    "type": "tg_quemado",
+    "frames": 7
+   }
   },
   {
    "piel": "papel",
@@ -287,15 +381,33 @@
       0.45,
       0.4
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 16
+    },
+    {
+     "src": "src/piensa.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.4
+     ],
+     "zoom": 1.0,
+     "dur": 17
     }
    ],
+   "cam0": 15,
+   "entra": "sube",
    "plantilla": "ventanabaja",
    "clean": true,
    "texto": "_{Piensa}_",
    "tiempos": [
     0
-   ]
+   ],
+   "tin": {
+    "type": "streak",
+    "frames": 1,
+    "px": 160
+   }
   },
   {
    "piel": "papel",
@@ -312,7 +424,8 @@
       0.4,
       0.5
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 21
     },
     {
      "src": "src/lanza.mp4",
@@ -321,9 +434,32 @@
       0.52,
       0.4
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 16
+    },
+    {
+     "src": "src/arco.mp4",
+     "in": 0,
+     "foco": [
+      0.45,
+      0.4
+     ],
+     "zoom": 1.0,
+     "dur": 21
+    },
+    {
+     "src": "src/pintura.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.35
+     ],
+     "zoom": 1.0,
+     "dur": 19
     }
    ],
+   "cam0": 18,
+   "entra": "parpadeo",
    "plantilla": "ventana",
    "giro": -3,
    "borde_color": "#ffffff",
@@ -395,7 +531,11 @@
      "y": 0.62
     }
    ],
-   "alterna": 0.45
+   "alterna": 0.45,
+   "tin": {
+    "type": "mm_latigo",
+    "frames": 6
+   }
   },
   {
    "piel": "papel",
@@ -414,9 +554,22 @@
       0.5,
       0.45
      ],
-     "zoom": 1.15
+     "zoom": 1.15,
+     "dur": 29
+    },
+    {
+     "src": "src/panico.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1.15,
+     "dur": 29
     }
    ],
+   "cam0": 24,
+   "entra": "foco",
    "plantilla": "abajo"
   },
   {
@@ -434,19 +587,36 @@
       0.4,
       0.45
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 28
+    },
+    {
+     "src": "src/cometa.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.45
+     ],
+     "zoom": 1.4,
+     "dur": 27
     }
    ],
+   "cam0": 27,
+   "entra": "sube",
    "plantilla": "ventana",
    "clean": true,
-   "texto": "Podía / =*acabarlo.*= / Lo hizo / _=*cometa*=_",
+   "texto": "Podía / *acabarlo.* / Lo hizo / _*cometa*_",
    "tiempos": [
     0,
     5,
     11,
     16,
     21
-   ]
+   ],
+   "tin": {
+    "type": "blurfade",
+    "frames": 5
+   }
   },
   {
    "piel": "papel",
@@ -531,7 +701,8 @@
       0.36,
       0.45
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 21
     },
     {
      "src": "src/sonrisa.mp4",
@@ -540,9 +711,22 @@
       0.5,
       0.45
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 26
+    },
+    {
+     "src": "src/final.mp4",
+     "in": 0.5,
+     "foco": [
+      0.36,
+      0.45
+     ],
+     "zoom": 1.35,
+     "dur": 23
     }
    ],
+   "cam0": 33,
+   "entra": "barrido",
    "plantilla": "banda",
    "clean": true,
    "texto": "El más callado ya tiene / _*un plan*_",
@@ -554,7 +738,12 @@
     21,
     27,
     32
-   ]
+   ],
+   "tin": {
+    "type": "rgb",
+    "frames": 4,
+    "px": 16
+   }
   },
   {
    "piel": "papel",
@@ -587,7 +776,12 @@
     36
    ],
    "y": 0.3,
-   "linea": false
+   "tin": {
+    "type": "tg_iris",
+    "frames": 8,
+    "color": "#0b0a09",
+    "abre": 0.1
+   }
   }
  ],
  "gfx": []

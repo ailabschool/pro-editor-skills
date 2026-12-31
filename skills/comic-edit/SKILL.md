@@ -5,6 +5,8 @@ description: Úsala para editar por código un video con montaje estilo cómic (
 
 # comic-edit
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (`tacha` no hace nada). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Edita por código (motor **proedit**: EDL JSON → MP4) con el lenguaje de un «edit de cómic». Cubre dos piezas medidas
 cuadro por cuadro de dos reels de referencia (cada una sirve en 16:9 y en 9:16: ver «Formatos: 16:9 y 9:16»):
 

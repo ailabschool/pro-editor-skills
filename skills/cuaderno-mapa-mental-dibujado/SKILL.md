@@ -5,6 +5,8 @@ description: Úsala para editar por código un reel cálido de escritorio y cuad
 
 # Cuaderno + mapa mental dibujado
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (`tachadas` y `garabatos` no hacen nada). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Estilo medido cuadro por cuadro en un reel de referencia (11.4 s, 1916×1078, 30 fps, 342 cuadros) y rehecho completo con
 los mismos tiempos. Solo visual. Sirve para piezas de «¿qué quieres ser / aprender?»: una pregunta, una lluvia de opciones
 escritas a mano que se van tachando y una sola palabra como respuesta.

@@ -5,6 +5,8 @@ description: "Úsala para editar por código un reel tipo «diario cinematográf
 
 # Diario cinematográfico con letra manuscrita
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (`jw_trazo` solo conserva `puntos`; `subraya` y `tachar` no hacen nada). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Estilo medido cuadro por cuadro en un reel de referencia (Instagram DXFPWGTkXUW: 40.6 s, vertical, 37 planos) y puesto en una pieza propia de 25 s: **«Doce en punto»**, sobre no poder dormir. *No te falta sueño. Te sobran cuentas, pendientes, disculpas, miedos. Tu cabeza repite lo que teme olvidar. Así que dáselo al papel.*
 
 **La idea**: alguien solo, de noche, filmado de cerca. Un color manda en todo el material. Encima hay tres voces de texto que nunca se mezclan: **una palabra roja en mayúsculas** que se queda quieta mientras abajo cortan los planos, una **frase blanca en columna** que se arma de arriba abajo, y **la pluma**: letra blanca que se escribe sola, encierra la hora, recorre el perfil de la persona y tacha la lista.

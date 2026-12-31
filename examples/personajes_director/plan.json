@@ -10,15 +10,15 @@
   "suave": "cursiva"
  },
  "orden": [
-  "apilado",
+  "rafaga",
   "repartido",
   "corrido",
   "manuscrito",
   "cargos",
   "linea",
   "senala",
-  "gigante",
-  "collage",
+  "tubo",
+  "tarjetas",
   "escena",
   "pila",
   "cuaderno",
@@ -29,8 +29,8 @@
  ],
  "variantes": [
   [
-   "apilado",
-   "escalonado al centro"
+   "rafaga",
+   "alta y apretada"
   ],
   [
    "repartido",
@@ -57,12 +57,12 @@
    "detalle con tiza"
   ],
   [
-   "gigante",
-   "en vertical sobre la toma"
+   "tubo",
+   "tubo con titular"
   ],
   [
-   "collage",
-   "foto girada sobre papel"
+   "tarjetas",
+   "mosaico en un color"
   ],
   [
    "escena",
@@ -74,7 +74,7 @@
   ],
   [
    "cuaderno",
-   "papel, subrayado"
+   "papel"
   ],
   [
    "casillas",
@@ -86,7 +86,7 @@
   ],
   [
    "firma",
-   "arriba, sin línea"
+   "arriba"
   ],
   [
    "posdata",
@@ -97,7 +97,7 @@
   [
    0.0,
    4.75,
-   "apilado"
+   "rafaga"
   ],
   [
    4.75,
@@ -132,12 +132,12 @@
   [
    27.4,
    1.98,
-   "gigante"
+   "tubo"
   ],
   [
    29.38,
    3.52,
-   "collage"
+   "tarjetas"
   ],
   [
    32.9,

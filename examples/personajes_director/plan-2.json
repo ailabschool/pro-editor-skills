@@ -10,27 +10,27 @@
   "suave": "cursiva"
  },
  "orden": [
-  "titular",
+  "apilado",
   "camara",
   "corrido",
   "repartido",
   "cargos",
   "linea",
   "compara",
-  "tubo",
-  "tarjetas",
+  "gigante",
+  "escalera",
   "escena",
-  "franjas",
+  "collage",
   "cuaderno",
   "rellena",
-  "linea",
+  "neon",
   "firma",
   "posdata"
  ],
  "variantes": [
   [
-   "titular",
-   "en banda, con gótica"
+   "apilado",
+   "escalonado al centro"
   ],
   [
    "camara",
@@ -57,20 +57,20 @@
    "dos tomas"
   ],
   [
-   "tubo",
-   "tubo con titular"
+   "gigante",
+   "en vertical sobre la toma"
   ],
   [
-   "tarjetas",
-   "mosaico en un color"
+   "escalera",
+   "empieza a la izquierda"
   ],
   [
    "escena",
    "a cuadro"
   ],
   [
-   "franjas",
-   "con aire"
+   "collage",
+   "foto girada sobre papel"
   ],
   [
    "cuaderno",
@@ -81,12 +81,12 @@
    "video adentro, sobre plano"
   ],
   [
-   "linea",
-   "línea al centro"
+   "neon",
+   "bloque con resplandor"
   ],
   [
    "firma",
-   "con línea, abajo"
+   "abajo"
   ],
   [
    "posdata",
@@ -97,7 +97,7 @@
   [
    0.0,
    4.75,
-   "titular"
+   "apilado"
   ],
   [
    4.75,
@@ -132,12 +132,12 @@
   [
    27.4,
    1.98,
-   "tubo"
+   "gigante"
   ],
   [
    29.38,
    3.52,
-   "tarjetas"
+   "escalera"
   ],
   [
    32.9,
@@ -147,7 +147,7 @@
   [
    36.9,
    5.67,
-   "franjas"
+   "collage"
   ],
   [
    42.58,
@@ -162,7 +162,7 @@
   [
    51.46,
    3.52,
-   "linea"
+   "neon"
   ],
   [
    54.98,

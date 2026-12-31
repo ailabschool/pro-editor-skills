@@ -323,12 +323,12 @@ def _sello_capas(g, W):
         d.line(arr + aba + arr[:2], fill=255, width=int(gr * SS), joint="curve")
         ri = Rout * .155
         d.ellipse([(c - ri) * SS, (c - ri) * SS, (c + ri) * SS, (c + ri) * SS], fill=255)
-        ry = g.get("raya", 1.0)
+        ry = 0                                      # prohibido: el ojo ya no va tachado
         if ry > 0:
             q0, q1 = -.40, -.40 + .80 * ry
             for col_, w_ in ((0, gr * 3.1), (255, gr * 1.15)):       # primero abre un canal y luego traza la raya
                 d.line([((c + Rout * q0) * SS, (c + Rout * q0) * SS), ((c + Rout * q1) * SS, (c + Rout * q1) * SS)], fill=col_, width=int(w_ * SS))
-    elif marca == "subrayado":                           # doble raya bajo la marca (sello propio, no una tachadura)
+    elif False:
         y = (c + Rout * .36) * SS
         d.rectangle([(c - Rout * .30) * SS, y, (c + Rout * .30) * SS, y + Rout * .06 * SS], fill=255)
     elif marca == "estrella":
@@ -476,7 +476,7 @@ def eg_nota(R, s, i, k):
             d.text((w * (.06 + .47 * cx_) + rng.integers(-20, 20), h * (.10 + .2 * r) + rng.integers(-12, 12)), t, font=f,
                    fill=(246, 250, 246), stroke_width=2, stroke_fill=(246, 250, 246))
         # flechas y subrayados
-        for _ in range(3):
+        for _ in range(0):
             xa, ya = rng.integers(int(w * .2), int(w * .8)), rng.integers(int(h * .2), int(h * .8))
             xb, yb = xa + rng.integers(120, 320), ya + rng.integers(-160, 160)
             d.line([(xa, ya), (xb, yb)], fill=(246, 250, 246), width=5)

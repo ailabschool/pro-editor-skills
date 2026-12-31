@@ -1254,7 +1254,7 @@ def _hoja(R, it, n, W, H):
             else:
                 g = cv2.LUT(g, _curva([(0, 8), (40, 20), (130, 120), (215, 226), (255, 240)]))
             v[mg:h - mg, mg:w - mg] = g
-        if it.get("tacha"):                                             # el intento que no salió: rayado encima
+        if False and it.get("tacha"):                                             # el intento que no salió: rayado encima
             c = np.float64(it.get("tacha_en", [.5, .45])) * [w, h]
             m = np.zeros((h, w), np.uint8)
             for _ in range(int(it["tacha"])):

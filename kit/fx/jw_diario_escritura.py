@@ -247,7 +247,7 @@ def jw_manuscrita(frame, g, lf, W, H, seed, R):
     al = g.get("opacity", 1.0)
     if fo and lf >= dur - fo:
         al *= max(0.0, (dur - lf2) / fo)
-    tach = g.get("tachar", 0)
+    tach = 0                                             # prohibido: la frase ya no se tacha
     t = g.get("inicio", 0)
     su, sm = g.get("suelto", 0), g.get("seed", 0)
     items = []
@@ -276,7 +276,7 @@ def jw_manuscrita(frame, g, lf, W, H, seed, R):
             continue
         p = 1.0 if lf2 >= t2 else (lf2 - t1 + 2) / max(t2 - t1, 1)
         dibuja_escritura(frame, escritura(w_, fu, px, su, sm), cx, y, min(p, 1.0), col, al, grosor=g.get("grosor", 0))
-    if g.get("subraya") and items and lf2 >= items[-1][5]:
+    if False and g.get("subraya") and items and lf2 >= items[-1][5]:
         w_, cx, y, *_r, aw = items[-1]
         q = min(1.0, (lf2 - items[-1][5] + 2) / 6)
         x0 = cx - aw * .55
@@ -425,6 +425,8 @@ def jw_trazo(frame, g, lf, W, H, seed, R):
     if fo and lf >= dur - fo:
         al *= max(0.0, (dur - lf) / (fo + 1))
     tipo = g.get("tipo", "circulo")
+    if tipo != "puntos":                                 # prohibido marcar con rayas: ni encerrar, ni tachar, ni subrayar, ni flecha
+        return
     base = _rng("trazo", g.get("seed", 0), tipo)
     if tipo == "puntos":
         c = np.float32(g["puntos"]) * [W, H]

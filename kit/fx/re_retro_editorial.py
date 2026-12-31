@@ -689,6 +689,8 @@ def re_panel(f, it, i, W, H, face):
     _filo(f, it, q, W, FH)
 
 def re_tacha(f, it, i, W, H, face):
+    return f                                             # prohibido marcar con rayas
+def _re_tacha_antes(f, it, i, W, H, face):
     """Raya de plumón que tacha una palabra: x0,y0 -> x1,y1 en `dur` cuadros; w grosor (de H); color."""
     lf = i - it["at"]
     if lf < 0:

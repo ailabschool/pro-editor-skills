@@ -456,7 +456,7 @@ def _vista(R, s, tinta, W, H, cam=None):
 def cm_hoja(R, s, i, k):
     W, H = R.W, R.H
     hasta = s.get("hasta", len(R.e["cm_mapa"]["nodos"]))
-    tach, garab = sorted(s.get("tachadas", [])), sorted(s.get("garabatos", []))
+    tach, garab = [], []                                   # prohibido marcar con rayas: las ramas ya no se tachan
     parcial = None
     tr = s.get("traza")                                  # [f0, f1]: la línea se traza en la 1.ª mitad y la palabra en la 2.ª
     if tr:
@@ -713,7 +713,7 @@ def cm_arrugado(R, s, i, k):
         if key not in _C:                                # la hoja del mapa completa, vista de frente
             if "cm_mapa" in R.e:
                 n = s.get("hasta", len(R.e["cm_mapa"]["nodos"]))
-                t = _tinta(R, n, sorted(s.get("tachadas", [])), sorted(s.get("garabatos", [])))
+                t = _tinta(R, n, [], [])
                 anc = min(1.0, hoja_w * (PY1 - PY0) / float(hoja_h * (PX1 - PX0)))    # vertical: el papel llena el alto de la hoja
                 hoja = _vista(R, s, t, hoja_w, hoja_h, {"x": .5, "y": .5, "ancho": anc})
             else:

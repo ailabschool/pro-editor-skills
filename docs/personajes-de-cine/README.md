@@ -24,6 +24,7 @@ Archivos de esta carpeta:
 | Archivo | Para qué |
 |---|---|
 | [README.md](README.md) | Esta guía: flujo, referencias y QA |
+| [REGLAS-VISUALES.md](../REGLAS-VISUALES.md) | Lo que no se hace en ningún video: rayas para marcar y golpes de zoom repetidos |
 | [**FLUJO.md**](FLUJO.md) | **El sistema, en once pasos:** de la idea al video publicado, qué skill elegir según lo que hace cada frase, cómo no repetirse y cómo sostener la atención |
 | [historial.json](historial.json) | El orden visual de cada episodio; contra él se compara el siguiente |
 | [MAPA-DE-SKILLS.md](MAPA-DE-SKILLS.md) | Qué skill cargar en cada etapa y en cada momento de las referencias, con enlace a su `SKILL.md`. Incluye el [registro por escena de Askeladd](MAPA-DE-SKILLS.md#registro-del-montaje-de-askeladd-v03c-por-escena) |

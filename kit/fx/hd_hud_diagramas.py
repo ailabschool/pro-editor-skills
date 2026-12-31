@@ -442,6 +442,8 @@ def hd_neon(frame, g, lf, W, H, seed, R):
     cx, cy = g.get("x", .5) * W, g.get("y", .5) * H
     w, h = g.get("ancho", .5) * min(W, (x1 - x0)), g.get("alto", .34) * u
     forma = g.get("forma", "marco")
+    if forma in ("marco", "subrayado", "circulo", "flecha", "tache", "corona"):      # prohibido marcar con rayas; queda la palabra a mano
+        return
     paso = lf // max(1, g.get("hierve", 3))                   # la línea cambia un poco cada 3 cuadros
     r, rf = _rng("neo", seed, forma, paso), _rng("neof", seed, forma)
     e = PE.EASE["inout"](PE.clamp((lf + 1) / float(max(1, g.get("traza", 12)))))
@@ -531,7 +533,7 @@ def hd_neon(frame, g, lf, W, H, seed, R):
         if xb > xa and yb > ya:
             lay[ya:yb, xa:xb] = a[ya - Y:yb - Y, xa - X:xb - X]
         gro = max(gro, px * .05)
-        if g.get("subraya", False):
+        if False:
             t_ = np.linspace(0, 1, 50)
             trazo(np.stack([cx - gw * .46 + t_ * gw * .92, cy + gh * .46 - np.sin(t_ * math.pi) * .012 * u], 1), .8, 1, .9)
     quema = g.get("quema")                                    # cuadro local en que se quema a blanco

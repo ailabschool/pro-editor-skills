@@ -156,7 +156,7 @@
     "escena",
     "gigante",
     "senala",
-    "tachado",
+    "apagado",
     "manuscrito",
     "neon",
     "firma"
@@ -199,8 +199,8 @@
      "detalle con tiza"
     ],
     [
-     "tachado",
-     "abajo"
+     "apagado",
+     "papel"
     ],
     [
      "manuscrito",
@@ -212,7 +212,7 @@
     ],
     [
      "firma",
-     "con línea, abajo"
+     "abajo"
     ]
    ],
    "tramos": [
@@ -264,7 +264,7 @@
     [
      26.14,
      2.6,
-     "tachado"
+     "apagado"
     ],
     [
      28.73,

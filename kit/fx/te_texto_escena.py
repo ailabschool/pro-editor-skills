@@ -1049,7 +1049,8 @@ def te_tachado(frame, g, lf, W, H, seed, R):
     if s > 0:
         limpio = frame.copy()
         p.dibuja(frame, som)
-        _raya(frame, limpio, barras, raya, borra, px, u, W, H, PE.hex2bgr(g.get("acento", g.get("color", "#ffffff"))), g.get("grosor", .055) * px)
+        k_ = .55 * raya * (1 - borra)                         # sin raya: la frase se apaga y, si `borra`, se va
+        frame[:] = cv2.addWeighted(limpio, max(k_, borra), frame, 1 - max(k_, borra), 0)
     else:
         p.dibuja(frame, som)
     if orig is not None:

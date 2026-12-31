@@ -308,7 +308,12 @@ def pj_franjas(R, s, i, k):
             ga = .012 * W
             w = (W - ga * (n - 1)) / n
             h, X, Y = .69 * H, q * (w + ga), .06 * H
-        im = _ventana(R, it, i, w, h, 0)
+        if s.get("entran") and q and i < en:                      # cada franja llega con su frase, de lado
+            continue
+        if s.get("entran") and q and i - en < 6:
+            e_ = 1 - PE.EASE["out"](PE.clamp((i - en + 1) / 6.0))
+            X, Y = (X + (1 if q % 2 else -1) * e_ * W * .3, Y) if v else (X, Y + e_ * H * .25)
+        im = _ventana(R, dict(it, empuje=.10), i, w, h, 0)
         if i < en and s.get("apaga", .45) > 0:                      # la que aún no se nombra va más baja
             im = cv2.convertScaleAbs(im, alpha=1 - s.get("apaga", .45))
         _pon(f, im, X, Y)
@@ -546,9 +551,6 @@ def pj_firma(R, s, i, k):
         x = W / 2 - a.shape[1] / 2
         b, bj, _ = _tinta(" ".join(P[:n]), z, fu, -.02)
         _pega(f, b, x, y + bj - b.shape[0], ti)
-        if s.get("linea", True) and i >= T[-1] + 6:
-            p = PE.EASE["out"](PE.clamp((i - T[-1] - 5) / 10.0))
-            cv2.rectangle(f, (int(x), int(y + .075 * u)), (int(x + a.shape[1] * p), int(y + .075 * u) + max(2, int(.007 * u))), PE.hex2bgr(ac), -1)
     return f
 
 
@@ -630,6 +632,7 @@ PLANT = {"v": {"abajo": (None, (.07, .50, .86, .37), "l", 1, "abajo"), "arriba":
                "ventana": ((.43, .13, .52, .74), (.05, .15, .34, .70), "l", .5, None), "ventanabaja": ((.05, .13, .52, .74), (.61, .15, .34, .70), "l", .5, None),
                "lomo": ((.50, .10, .45, .80), (.05, .15, .34, .70), "l", .5, None), "estirado": (None, (.02, .05, .96, .90), "c", .5, "todo")}}
 _PAP, _TAPA = {}, {}
+CAMARA = ("entra", "der", "sale", "sube", "izq", "entra", "sale", "quieta")
 
 
 def _papelado(R, col):
@@ -736,17 +739,25 @@ def _planos(s, i):
     for q, d in enumerate(D):
         d = d or max(1, li // max(1, n0))
         if i < a + d or q == len(P) - 1:
-            return q, a, _spec(P[q])
+            return q, a, _spec(P[q]), d
         a += d
 
 
 def _toma(R, s, i, w, h, fo, ti, ac, mascara=False):
-    q, a, e = _planos(s, i)
+    q, a, e, d = _planos(s, i)
     lf = i - a
-    pu = 1 + (.07 * (1 - PE.EASE["out"](PE.clamp((lf + 1) / 6.0))) if q and s.get("punch", True) else 0)   # el corte pega y se asienta
-    it = dict(e, zoom=e.get("zoom", 1.0) * pu, empuje=e.get("empuje", s.get("empuje", .05)))
+    t = PE.clamp(lf / float(max(8, d)))
+    mv = e.get("cam") or CAMARA[(q + s.get("cam0", 0)) % len(CAMARA)]      # cada plano se mueve distinto que el anterior
+    fz = s.get("fuerza_cam", 1.0)
+    z, dx, dy = {"entra": (1.03 + .11 * t, 0, 0), "sale": (1.15 - .11 * t, 0, 0), "izq": (1.10, .07 * (.5 - t), 0), "der": (1.10, .07 * (t - .5), 0),
+                 "sube": (1.10, 0, .06 * (.5 - t)), "quieta": (1.0 + .02 * t, 0, 0)}[mv]
+    fo = e.get("foco", s.get("foco", [.5, .42]))
+    it = dict(e, zoom=e.get("zoom", 1.0) * (1 + (z - 1) * fz), empuje=0, foco=[fo[0] + dx * fz, fo[1] + dy * fz])
     it.pop("look", None)
     im = _ventana(R, it, i, w, h, a)
+    if q and lf < 3 and s.get("latigo", True):                    # el corte llega con un barrido de 3 cuadros, no con un salto de zoom
+        kx = int(w * (.07, .035, .014)[lf]) | 1
+        im = cv2.blur(im, (kx, 1))
     m = None
     if mascara and e.get("mascara"):
         m = _ventana(R, dict(it, src=e["mascara"]), i, w, h, a)[..., 0]
@@ -848,17 +859,34 @@ def _palabra(R, s, f, p, x, base, lf, i, ti, ac, u, limpia, mask):
     a, v = p["a"], p["v"]
     co = ac if "_" in p["m"] else ti
     yy, xx, al = base + p["baja"] - a.shape[0], x, 1.0
+    apaga = 1 - .62 * PE.clamp((lf - 7) / 8.0) if "-" in p["m"] else 1.0      # lo que se desmiente se apaga solo; nunca se tacha
     if v in ("tiza",):                                            # se escribe de izquierda a derecha
         n = max(5, len(p["t"]) * 1.6)
         c = int(a.shape[1] * PE.clamp((lf + 1) / n))
         a = a.copy()
         a[:, c:] = 0
-    elif p["k"]:                                                  # entra grande y se asienta en 4 cuadros
-        z = 1 + .28 * (1 - PE.EASE["out"](PE.clamp((lf + 1) / 4.0)))
-        al = PE.clamp((lf + 1) / 2.0)
-        if z > 1.004:
-            b = cv2.resize(a, None, fx=z, fy=z, interpolation=cv2.INTER_LINEAR)
-            xx, yy, a = xx - (b.shape[1] - a.shape[1]) / 2, yy - (b.shape[0] - a.shape[0]) / 2, b
+    elif p["k"]:
+        en = s.get("entra", "barrido")
+        if en == "parpadeo":                                      # prende como tubo: dos fallas y se queda
+            al = (.9, .15, 1, .35, 1, .7)[lf] if lf < 6 else 1.0
+        elif en == "sube":                                        # sale de una rendija, de abajo hacia arriba
+            e = PE.EASE["out"](PE.clamp((lf + 1) / 6.0))
+            if e < 1:
+                c = int(a.shape[0] * e)
+                a = np.vstack([a[a.shape[0] - c:], np.zeros((a.shape[0] - c, a.shape[1]), np.uint8)]) if c else a * 0
+        elif en == "foco":                                        # llega desenfocada y cae en foco
+            e = 1 - PE.EASE["out"](PE.clamp((lf + 1) / 6.0))
+            al = PE.clamp((lf + 1) / 3.0)
+            if e > .02:
+                a = cv2.GaussianBlur(cv2.copyMakeBorder(a, 0, 0, 40, 40, cv2.BORDER_CONSTANT), (0, 0), max(.6, e * p["hb"] * .16))
+                xx -= 40
+        else:                                                     # barrido: entra de lado con estela y frena
+            e = 1 - PE.EASE["out"](PE.clamp((lf + 1) / 5.0))
+            al = PE.clamp((lf + 1) / 2.0)
+            if e > .02:
+                kx = int(e * p["hb"] * 1.6) | 1
+                a = cv2.blur(cv2.copyMakeBorder(a, 0, 0, kx, kx, cv2.BORDER_CONSTANT), (kx, 1))
+                xx -= kx + e * p["hb"] * .5
     else:
         al = _sale(i, i - lf, 3)
     if v == "contorno":
@@ -896,14 +924,7 @@ def _palabra(R, s, f, p, x, base, lf, i, ti, ac, u, limpia, mask):
                 o = cv2.subtract(a, cv2.erode(a, np.ones((2 * g + 1, 2 * g + 1), np.uint8)))
                 _pega(f, o, xx, yy, ti, al)
     else:
-        _pega(f, a, xx, yy, co, al)
-    for c, yl in (("=", base + p["hb"] * .16 + u * .008), ("-", base - p["hb"] * .42)):
-        if c in p["m"]:
-            q = PE.clamp((lf - 5) / 7.0)
-            if q > 0:
-                w = p["a"].shape[1]
-                P = np.float32([(x - .02 * w + 1.04 * w * k / 12 * q, yl + np.sin(k * 1.7 + p["n"]) * u * .0022) for k in range(13)])
-                cv2.polylines(f, [np.int32(P * 8)], False, PE.hex2bgr(ac), max(3, int(u * .0085)), cv2.LINE_AA, 3)
+        _pega(f, a, xx, yy, co, al * apaga)
     if "^" in p["m"] and mask is not None and limpia is not None and not _tapada(R, s, p, base, x, i - lf):   # la persona vuelve encima
         m = mask.astype(np.float32)[..., None] / 255
         g = int(p["hb"] * .4)
@@ -959,6 +980,44 @@ def pj_titular(R, s, i, k):
     o = s.get("obra")
     if o:
         _pinta(f, o, W / 2 if v == "v" else W * .945, H * (.052 if v == "v" else .955), .0135 * u, F["negrita"], ti, .8, "c" if v == "v" else "r", W * .8, .22)
+    return f
+
+
+def pj_rafaga(R, s, i, k):
+    """palabras [{"t", "en", "acento"}] + planos: una palabra enorme por golpe de voz y, con cada una, otra toma. Al final queda la última."""
+    fo, ti, ac = _piel(s)
+    W, H, u = R.W, R.H, PE.corto(R.W, R.H)
+    v = PE.fmt(W, H) != "h"
+    if sum(PE.hex2bgr(ti)) < 380:
+        ti = s.get("tinta_toma", "#fff9ec")
+    P = s["palabras"]
+    n = max(0, sum(1 for p in P if i >= p["en"]) - 1)
+    p, lf = P[n], i - P[n]["en"]
+    S = dict(s, planos=[dict(_spec(s["planos"][q % len(s["planos"])]), dur=(P[q + 1]["en"] if q + 1 < len(P) else s["dur"]) - (P[q]["en"] if q else 0)) for q in range(len(P))])
+    f, _ = _toma(R, S, i, W, H, fo, ti, ac)
+    f = cv2.convertScaleAbs(f, alpha=s.get("luz", .5))
+    if i < P[0]["en"]:
+        return f
+    fu = _fu(s, "fuerte", "condensada") if s.get("fuerte") not in ("editorial", "cursiva") else F["condensada"]
+    bw, bh = W * (.92 if v else .80), H * (s.get("alto", .34) if v else .62)
+    R_ = [r for r in p["t"].upper().split("|")]
+    al = min(bh / (len(R_) * 1.12), min(bw / max(1, _mide(r, 100, fu)[0].shape[1]) * 100 for r in R_))
+    y = H * s.get("y", .5) - al * 1.12 * len(R_) / 2 + al
+    e = 1 - PE.EASE["out"](PE.clamp((lf + 1) / 4.0))
+    for r in R_:
+        a, bj, hb = _mide(r, al, fu)
+        if s.get("alarga", 1.0) != 1.0:                           # letra alta y apretada, como cartel
+            a = cv2.resize(a, None, fx=1, fy=s["alarga"], interpolation=cv2.INTER_CUBIC)
+        x = W / 2 - a.shape[1] / 2
+        if e > .02:
+            kx = int(e * al * 1.2) | 1
+            a = cv2.blur(cv2.copyMakeBorder(a, 0, 0, kx, kx, cv2.BORDER_CONSTANT), (kx, 1))
+            x -= kx
+        co = ac if p.get("acento") else ti
+        if s.get("brillo"):
+            _brilla(f, a, x, y + bj - a.shape[0], co, max(3, hb * .10), s["brillo"] * .7)
+        _pega(f, a, x, y + bj - a.shape[0], co, PE.clamp((lf + 1) / 2.0))
+        y += al * 1.12
     return f
 
 
@@ -1040,5 +1099,5 @@ def pj_mosaico(R, s, i, k):
 
 
 SHOTS = {n: globals()[n] for n in ("pj_marco", "pj_escalera", "pj_franjas", "pj_casillas", "pj_muro", "pj_corrido", "pj_cargos",
-                                   "pj_titular", "pj_pila", "pj_mosaico", "pj_firma", "pj_posdata")}
+                                   "pj_titular", "pj_pila", "pj_mosaico", "pj_rafaga", "pj_firma", "pj_posdata")}
 GFX, TRANS, POST = {}, {}, {}

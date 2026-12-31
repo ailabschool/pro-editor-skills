@@ -42,15 +42,6 @@
  },
  "efectos": [
   {
-   "s": 0.458,
-   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
-   "vol": -2,
-   "pico": 0.065,
-   "antes": 0.04,
-   "cola": 0.6,
-   "que": "palabra que pesa"
-  },
-  {
    "s": 3.833,
    "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
    "vol": -9,

@@ -5,6 +5,8 @@ description: "Úsala para meter una cifra, una comparación, barras o una línea
 
 # Piezas de datos
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (`te_tachado` apaga la frase). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Van **entre** los planos de una skill de estilo, cuando la voz dice un número. En un buen documental la cifra no vive en una lámina: entra **encima de la toma** de lo que cuenta. La imagen se ve nítida unos cuadros, sale de foco, baja la luz y le cede el cuadro al número.
 
 ```json

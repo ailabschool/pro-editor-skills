@@ -742,7 +742,8 @@ def _dibuja(M, t, r, fijo, W, H, K, mask, esc, med, v, n):
         for k_ in range(t.get("pasadas", 1)):
             for a, b in zip(e, e[1:] + e[:1]):
                 mano(M, [a + j(), a * .67 + b * .33 + j(), a * .33 + b * .67 + j(), b + j()], w * 1.2, r)
-    elif nom == "tacha":                                       # tapa una zona a rayones apretados
+    elif nom == "tacha":                                       # prohibido: ya no se tapa nada a rayones
+        return
         x0, y0, x1, y1 = _v(t, "zona", v, [0, 0, .3, .3])
         k_ = t.get("n", 26)
         pts = [U(x0 + (x1 - x0) * (j / k_) + r.normal(0, .008), (y0 if j % 2 else y1) + r.normal(0, .02)) for j in range(k_)]

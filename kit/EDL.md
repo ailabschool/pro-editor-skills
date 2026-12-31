@@ -273,7 +273,7 @@ Armadas en `examples/rotoscopia_garabato/build_edl.py` y `examples/pila_fotos/bu
 
 ## Retratos de personaje (`pj_personajes`)
 
-Doce escenas para retratos narrados. Todas piden `"clean": true` para que papel y negro salgan planos, y aceptan `piel` (`noche`, `papel`, `hielo`, `sol`) o `fondo`, `tinta` y `acento`. Guía: skill `retrato-de-personaje`; revisión de lectura: `python3 kit/retrato.py edl.json`.
+Trece escenas para retratos narrados. Todas piden `"clean": true` para que papel y negro salgan planos, y aceptan `piel` (`noche`, `papel`, `hielo`, `sol`) o `fondo`, `tinta` y `acento`. Guía: skill `retrato-de-personaje`; revisión de lectura: `python3 kit/retrato.py edl.json`.
 
 | Dónde | Claves |
 |---|---|
@@ -284,10 +284,11 @@ Doce escenas para retratos narrados. Todas piden `"clean": true` para que papel 
 | escena `pj_muro` | `palabra`, `ventanas` [{`src`, `en`, `x`, `y`, `w`}], `alterna`, `pie` |
 | escena `pj_corrido` | `filas` [{`t`, `en`, `acento`, `src`, `x`, `v_en`}], `vel` |
 | escena `pj_cargos` | `src` o `srcs` (la foto cambia mientras rueda), `rotulo`, `lista`, `marca`, `alto`, `reposo` |
-| escena `pj_titular` | `planos` [{`src`, `in`, `foco`, `zoom`, `dur`, `vira`, `luz`, `mascara`}] que cambian solos, `texto` con marcas, `tiempos` o `cada`, `plantilla` (`abajo` · `arriba` · `centro` · `detras` · `banda` · `bandabaja` · `ventana` · `ventanabaja` · `lomo` · `estirado`), `vira` (`umbral` · `umbralrojo` · `duo` · `noche` · `tubo` o un look del motor), `brillo`, `sombra`, `luz`, `vela`, `degrade`, `escalon`, `giro`, `borde`, `caja`, `caja_toma`, `lomo` {`t`, `en`}, `relleno`, `obra` |
+| escena `pj_titular` | `planos` [{`src`, `in`, `foco`, `zoom`, `dur`, `vira`, `luz`, `mascara`}] que cambian solos, `texto` con marcas, `tiempos` o `cada`, `plantilla` (`abajo` · `arriba` · `centro` · `detras` · `banda` · `bandabaja` · `ventana` · `ventanabaja` · `lomo` · `estirado`), `vira` (`umbral` · `umbralrojo` · `duo` · `noche` · `tubo` o un look del motor), `entra` (`barrido` · `foco` · `sube` · `parpadeo`), `cam` por plano (`entra` · `sale` · `izq` · `der` · `sube` · `quieta`), `brillo`, `sombra`, `luz`, `vela`, `degrade`, `escalon`, `giro`, `borde`, `caja`, `caja_toma`, `lomo` {`t`, `en`}, `relleno`, `obra` |
 | escena `pj_mosaico` | `planos`, `texto` con marcas en la franja, `reticula` [columnas, filas], `franja`, `llena`, `vira` |
 | escena `pj_pila` | `fotos` [{`src`, `en`}], `texto` con marcas, `tinte`, `ancho`, `giro`, `vira` |
-| escena `pj_firma` | `src`, `silencio`, `frase`, `tiempos`, `apilada`, `linea`, `y` |
+| escena `pj_rafaga` | `palabras` [{`t`, `en`, `acento`}] (una enorme por golpe, cada una con otra toma), `planos`, `luz`, `y`, `alto`, `alarga`, `brillo` |
+| escena `pj_firma` | `src`, `silencio`, `frase`, `tiempos`, `apilada`, `y` (sin raya debajo) |
 | escena `pj_posdata` | `ah`, `teclea`, `cambio`, `red`, `cuenta`, `enlace`, `promesa`, `miniaturas` |
 
 **Marcas del `texto`** (en `pj_titular`, `pj_mosaico` y `pj_pila`). `/` baja de renglón; cada palabra entra en su cuadro de `tiempos`.
@@ -296,9 +297,11 @@ Doce escenas para retratos narrados. Todas piden `"clean": true` para que papel 
 |---|---|---|---|
 | `*palabra*` | letra fuerte del personaje, llena el ancho | `_palabra_` | en color de acento (se combina: `_*palabra*_`) |
 | `~palabra~` | tiza, se escribe sola | `^palabra^` | detrás de la figura; el plano necesita `mascara` |
-| `#palabra#` | gótica | `=palabra=` | subrayada a mano |
-| `[palabra]` | solo contorno | `-palabra-` | tachada |
+| `#palabra#` | gótica | `-palabra-` | se apaga a gris (lo que se desmiente); nunca se tacha |
+| `[palabra]` | solo contorno | | |
 | `{palabra}` | rellena con una toma | `%palabra%` | cambia de claro a oscuro según lo que tiene detrás |
 | `+palabra+` | chica y firme | `` `palabra` `` | máquina |
+
+**Prohibido marcar con rayas** (ver `docs/REGLAS-VISUALES.md`): no hay subrayado ni tachado, y `python3 kit/sin_rayas.py` lo revisa.
 
 Si la figura taparía más de un tercio de una palabra con `^`, la palabra pasa al frente sola, porque detrás no se leería.

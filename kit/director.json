@@ -2,19 +2,19 @@
  "_nota": "Datos de kit/director.py. energia 0 a 3; min y max en segundos; candidatos en orden de preferencia. Los límites son criterio de esta guía apoyado en ocho episodios medidos.",
  "ritmos": {
   "pelea": {
-   "toma": 1.0,
+   "toma": 0.6,
    "evento": 9,
    "vistosos": 0.55,
    "ej": "Thor, Thorfinn"
   },
   "medio": {
-   "toma": 1.4,
+   "toma": 0.85,
    "evento": 12,
    "vistosos": 0.45,
    "ej": "Mob, Askeladd, Miles"
   },
   "calma": {
-   "toma": 3.0,
+   "toma": 1.7,
    "evento": 18,
    "vistosos": 0.3,
    "ej": "Snoopy, Pingu"
@@ -108,6 +108,7 @@
    "ejemplo": "«Da los mejores consejos y su vida es un desastre»",
    "candidatos": [
     "apilado",
+    "rafaga",
     "detras",
     "biografia",
     "titular",
@@ -126,7 +127,7 @@
     "remate",
     "tubo",
     "repartido",
-    "tachado",
+    "apagado",
     "neon"
    ],
    "renueva": true
@@ -192,6 +193,7 @@
    "ejemplo": "«Insiste. Insiste. Insiste»",
    "candidatos": [
     "muro",
+    "rafaga",
     "corrido",
     "gigante"
    ],
@@ -300,7 +302,7 @@
     "compara",
     "cuaderno",
     "franjas",
-    "tachado"
+    "apagado"
    ],
    "renueva": false
   },
@@ -308,7 +310,8 @@
    "cuando": "se desdice o rompe un mito",
    "ejemplo": "«No es cobarde. Es que no lo dejaron»",
    "candidatos": [
-    "tachado",
+    "apagado",
+    "rafaga",
     "cuaderno",
     "remate",
     "gigante"
@@ -349,6 +352,7 @@
    "ejemplo": "«Tú también te has quedado callado»",
    "candidatos": [
     "neon",
+    "rafaga",
     "repartido",
     "remate",
     "apilado",
@@ -665,7 +669,7 @@
    "que": "silencio y la frase de la serie",
    "variantes": [
     {
-     "n": "con línea, abajo",
+     "n": "abajo",
      "pon": {
       "y": 0.62
      }
@@ -677,10 +681,9 @@
      }
     },
     {
-     "n": "arriba, sin línea",
+     "n": "arriba",
      "pon": {
-      "y": 0.3,
-      "linea": false
+      "y": 0.3
      }
     }
    ]
@@ -940,9 +943,9 @@
    ],
    "letra": "{"
   },
-  "tachado": {
+  "apagado": {
    "skill": "texto-y-escena",
-   "pieza": "te_tachado",
+   "pieza": "lo falso se apaga",
    "energia": 2,
    "fondo": "toma",
    "lugar": "abajo",
@@ -950,7 +953,7 @@
    "max": 4,
    "necesita": {},
    "borrador": "titular",
-   "que": "la frase se tacha a pluma",
+   "que": "la creencia se apaga sola y entra la corrección en color; sin rayas",
    "variantes": [
     {
      "n": "abajo",
@@ -1133,7 +1136,7 @@
    "que": "subraya, tacha y reordena una frase",
    "variantes": [
     {
-     "n": "papel, subrayado",
+     "n": "papel",
      "pon": {
       "plantilla": "ventana",
       "piel": "papel"
@@ -1147,7 +1150,7 @@
      }
     }
    ],
-   "letra": "=*"
+   "letra": "*"
   },
   "evidencia": {
    "skill": "historia-con-evidencia",
@@ -1465,7 +1468,7 @@
   },
   "senala": {
    "skill": "hud-y-diagramas-sobre-la-toma",
-   "pieza": "círculo a mano",
+   "pieza": "detalle de cerca",
    "energia": 1,
    "fondo": "toma",
    "lugar": "lado",
@@ -1699,6 +1702,137 @@
     }
    ],
    "letra": null
+  },
+  "rafaga": {
+   "skill": "montaje-tipografia-gigante",
+   "pieza": "pj_rafaga",
+   "energia": 3,
+   "fondo": "toma",
+   "lugar": "todo",
+   "min": 1.2,
+   "max": 4.5,
+   "necesita": {
+    "tomas": 2
+   },
+   "borrador": "rafaga",
+   "que": "una palabra enorme por golpe de voz, cada una con otra toma",
+   "variantes": [
+    {
+     "n": "al centro",
+     "pon": {
+      "luz": 0.5
+     }
+    },
+    {
+     "n": "arriba, con resplandor",
+     "pon": {
+      "luz": 0.45,
+      "y": 0.36,
+      "brillo": 0.6
+     }
+    },
+    {
+     "n": "alta y apretada",
+     "pon": {
+      "luz": 0.5,
+      "alarga": 1.5,
+      "alto": 0.24
+     }
+    }
+   ]
   }
+ },
+ "uniones": {
+  "_nota": "Transición de entrada según a qué pieza se llega. Las fuertes salen una vez por video; las ligeras, en una de cada dos uniones que quedan. El resto es corte seco.",
+  "fuertes": [
+   {
+    "a": [
+     "escena"
+    ],
+    "tin": {
+     "type": "tg_fuga",
+     "frames": 10
+    }
+   },
+   {
+    "a": [
+     "cuaderno",
+     "collage",
+     "casillas",
+     "escalera",
+     "cargos",
+     "pila"
+    ],
+    "tin": {
+     "type": "tg_rasgado",
+     "frames": 14
+    }
+   },
+   {
+    "a": [
+     "duotono",
+     "siluetas",
+     "tubo"
+    ],
+    "tin": {
+     "type": "tg_quemado",
+     "frames": 7
+    }
+   },
+   {
+    "a": [
+     "detras",
+     "senala",
+     "manuscrito"
+    ],
+    "tin": {
+     "type": "rr_rectangulos",
+     "frames": 10
+    }
+   },
+   {
+    "a": [
+     "firma"
+    ],
+    "tin": {
+     "type": "tg_iris",
+     "frames": 8,
+     "color": "#0b0a09",
+     "abre": 0.1
+    }
+   }
+  ],
+  "ligeras": [
+   {
+    "type": "mm_latigo",
+    "frames": 6
+   },
+   {
+    "type": "blurfade",
+    "frames": 5
+   },
+   {
+    "type": "rgb",
+    "frames": 4,
+    "px": 16
+   },
+   {
+    "type": "slide",
+    "frames": 7,
+    "px": 150
+   },
+   {
+    "type": "glitch",
+    "frames": 3,
+    "cols": 6,
+    "rows": 10,
+    "shift": 40
+   },
+   {
+    "type": "streak",
+    "frames": 1,
+    "px": 160
+   }
+  ]
  }
 }

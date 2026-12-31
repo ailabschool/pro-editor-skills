@@ -22,9 +22,12 @@
       0.4
      ],
      "zoom": 1.0,
-     "luz": 1.5
+     "luz": 1.5,
+     "dur": 55
     }
    ],
+   "cam0": 0,
+   "entra": "sube",
    "plantilla": "abajo",
    "brillo": 1.0,
    "texto": "¿Cómo se ve alguien / *valiente?*",
@@ -80,6 +83,7 @@
      "acento": false
     }
    ],
+   "entran": true,
    "ocupa": 0.86,
    "alto": 0.05
   },
@@ -102,9 +106,23 @@
       0.5
      ],
      "zoom": 1.2,
-     "luz": 1.7
+     "luz": 1.7,
+     "dur": 43
+    },
+    {
+     "src": "src/juega.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.45
+     ],
+     "zoom": 1.0,
+     "luz": 1.8,
+     "dur": 41
     }
    ],
+   "cam0": 6,
+   "entra": "barrido",
    "plantilla": "centro",
    "luz": 0.85,
    "chico": 0.05,
@@ -140,9 +158,22 @@
       0.45,
       0.4
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 27
+    },
+    {
+     "src": "src/costillas.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "dur": 36
     }
    ],
+   "cam0": 9,
+   "entra": "foco",
    "plantilla": "abajo",
    "vela": 0.35,
    "texto": "Y arriba la espera algo / %enorme%",
@@ -154,7 +185,11 @@
     21,
     27
    ],
-   "vira": "umbralrojo"
+   "vira": "umbralrojo",
+   "tin": {
+    "type": "tg_quemado",
+    "frames": 7
+   }
   },
   {
    "piel": "noche",
@@ -174,9 +209,12 @@
       0.55,
       0.5
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 57
     }
    ],
+   "cam0": 12,
+   "entra": "sube",
    "plantilla": "banda",
    "clean": true,
    "caja_toma": [
@@ -184,7 +222,11 @@
     0.11,
     1,
     0.78
-   ]
+   ],
+   "tin": {
+    "type": "tg_fuga",
+    "frames": 10
+   }
   },
   {
    "piel": "noche",
@@ -204,9 +246,12 @@
       0.64,
       0.45
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 70
     }
    ],
+   "cam0": 15,
+   "entra": "parpadeo",
    "plantilla": "banda",
    "clean": true,
    "texto": "Cierra los ojos y / ~aprieta~ / el bastón",
@@ -218,7 +263,11 @@
     21,
     27,
     32
-   ]
+   ],
+   "tin": {
+    "type": "rr_rectangulos",
+    "frames": 10
+   }
   },
   {
    "piel": "noche",
@@ -281,6 +330,10 @@
    "remate": {
     "t": "y avanza.",
     "en": 16
+   },
+   "tin": {
+    "type": "mm_latigo",
+    "frames": 6
    }
   },
   {
@@ -299,12 +352,25 @@
       0.42,
       0.5
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 43
+    },
+    {
+     "src": "src/anochece.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.4
+     ],
+     "zoom": 1.0,
+     "dur": 42
     }
    ],
+   "cam0": 21,
+   "entra": "foco",
    "plantilla": "ventanabaja",
    "clean": true,
-   "texto": "El miedo no se le quita. / =*Camina con*= / =*él*=",
+   "texto": "El miedo no se le quita. / *Camina con* / *él*",
    "tiempos": [
     0,
     5,
@@ -335,16 +401,33 @@
       0.4,
       0.5
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 31
+    },
+    {
+     "src": "src/nubes.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "dur": 31
     }
    ],
+   "cam0": 24,
+   "entra": "sube",
    "plantilla": "abajo",
    "texto": "Y / _*amanece*_",
    "tiempos": [
     0,
     5
    ],
-   "vira": "tubo"
+   "vira": "tubo",
+   "tin": {
+    "type": "blurfade",
+    "frames": 5
+   }
   },
   {
    "piel": "noche",
@@ -364,9 +447,12 @@
       0.5,
       0.45
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 48
     }
    ],
+   "cam0": 27,
+   "entra": "parpadeo",
    "plantilla": "abajo"
   },
   {
@@ -387,9 +473,22 @@
       0.5,
       0.42
      ],
-     "zoom": 1.0
+     "zoom": 1.0,
+     "dur": 48
+    },
+    {
+     "src": "src/abre.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.45
+     ],
+     "zoom": 1.0,
+     "dur": 44
     }
    ],
+   "cam0": 30,
+   "entra": "barrido",
    "plantilla": "arriba",
    "brillo": 0.5,
    "texto": "Valiente no es quien no / tiembla. Es quien / *va* / *temblando*",
@@ -404,7 +503,12 @@
     37,
     43,
     48
-   ]
+   ],
+   "tin": {
+    "type": "slide",
+    "frames": 7,
+    "px": 150
+   }
   },
   {
    "piel": "noche",
@@ -437,7 +541,13 @@
     30,
     36
    ],
-   "apilada": true
+   "apilada": true,
+   "tin": {
+    "type": "tg_iris",
+    "frames": 8,
+    "color": "#0b0a09",
+    "abre": 0.1
+   }
   }
  ],
  "gfx": []

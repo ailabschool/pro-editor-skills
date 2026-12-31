@@ -1247,8 +1247,7 @@ def texto(f, B, x, y, lf, P, golpes=None, cada=2.0, col=None, col_enf=None, a=1.
         _entra(f, q, x + p["x"], y + p["y"], c, l2, tj, seed + j * 13, u, P, a)
     for n, g in enumerate(grupos):                                   # lo que va encima
         l2 = lf - G[g[-1]] - 4
-        if l2 < 0 or te not in ("subrayado", "circulo", "tachado"):
-            continue
+        continue                                                     # prohibido marcar con rayas: el énfasis va en color, peso o tamaño
         x0, y0, x1, y1 = zona(g); h = y1 - y0; w = x1 - x0
         gr = max(2.0, h * E.get("grosor", .07))
         sd = 70 + n + (i // (P["paso"] * 2) % 3 if P["paso"] > 1 else 0)
