@@ -26,7 +26,6 @@
   {"s": 11.19, "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav", "vol": -3, "pico": 0.17, "antes": 0.1, "cola": 0.9, "baja": 2, "que": "el olfato entra directo"},
   {"s": 13.93, "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav", "vol": -12, "pan": 0.3, "pico": 0.11, "antes": 0.08, "cola": 0.3, "que": "doble exposición"},
   {"s": 15.27, "url": "https://assets.mixkit.co/active_storage/sfx/3108/3108.wav", "vol": -9, "vel": 0.944, "pan": -0.1, "pico": 0.225, "antes": 0.1, "cola": 1.2, "que": "regresas"},
-  {"s": 17.2, "url": "https://assets.mixkit.co/active_storage/sfx/3194/3194.wav", "vol": -5, "pan": -0.15, "pico": 1.1, "antes": 0.7, "cola": 0.3, "que": "el lápiz subraya"},
   {"s": 19.0, "url": "https://assets.mixkit.co/active_storage/sfx/1329/1329.wav", "vol": -7, "pan": 0.1, "pico": 1.285, "antes": 0.25, "cola": 1.45, "graves": 300, "que": "se quema la página"},
   {"s": 21.15, "url": "https://assets.mixkit.co/active_storage/sfx/2590/2590.wav", "vol": -5, "pico": 0.145, "antes": 0.04, "cola": 0.7, "que": "se vuelven a encender"}
  ],

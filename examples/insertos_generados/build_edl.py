@@ -3,7 +3,7 @@
     python3 build_edl.py [--formato 16:9|9:16]   →  edl.json / edl_169.json y edl_916.json
 
 Un olor no se puede filmar, y ahí entran los insertos del plugin ig_insertos: humo, dibujo de crayón, película de casa, nervios
-que se encienden, aro de luz, doble exposición, lápiz que subraya y papel que se quema. Cada uno dura de 1.5 a 3 s y sale donde lo pide la frase.
+que se encienden, aro de luz, doble exposición, página de diccionario y papel que se quema. Cada uno dura de 1.5 a 3 s y sale donde lo pide la frase.
 Las tomas son de Mixkit y no vienen en el repo: python3 ../../kit/material.py . las baja y las corta.
 """
 import json, os, sys
@@ -53,7 +53,7 @@ def edl(formato="16:9"):
         {"scene": "ig_doble", "dur": 58, "src": C("perfil"), "in": .3, "foco": e([.5, .5], [.462, .5]), "origen": e([.552, .400], [.815, .415]), "hilo": e([.86, 1.02], [.98, .92]), "relleno": C("pastel"), "in_relleno": .1,
          "relleno_en": e([.325, .405], [.325, .400]), "zoom_relleno": e(.80, .60), "relleno_hasta": e(.545, .525), "relleno_luz": .92, "entra": 25, "look": look(.36), "gfx": [frase("Por eso no lo recuerdas:|*regresas.*", e(.93, .5), e(.30, .74), e("r", "c"), tiempos=[8, 11, 14, 17, 20, 32])]},
         # 8. la palabra existe
-        {"scene": "ig_punta", "dur": 58, "texto": "efecto Proust", "look": "none"},
+        {"scene": "ig_diccionario", "dur": 58, "texto": "efecto Proust", "look": "none"},
         # 9. la página se quema y ella abre los ojos
         dict(toma("ojos", 44, .3, (1.0, 1.05), x=e(0, .16)), tin={"type": "ig_quema", "frames": 27, "origen": e([.66, .60], [.62, .56])}),
         # 10. al revés: las velas se vuelven a encender y el video empata con su primer cuadro
