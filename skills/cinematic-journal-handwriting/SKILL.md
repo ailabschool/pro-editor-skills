@@ -1,6 +1,6 @@
 ---
 name: cinematic-journal-handwriting
-description: "Úsala para editar por código un reel tipo «diario cinematográfico» (9:16 o 16:9) con tomas filmadas: etalonaje de un solo color, una palabra roja contenida por idea, frase en columna sobre una silueta, letra manuscrita que se escribe, pluma que encierra, tacha o recorre el perfil de la persona, y tomas de día vueltas noche bajo una lámpara. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala para editar por código un reel tipo «diario cinematográfico» (9:16 o 16:9) con tomas filmadas: etalonaje de un solo color, una palabra roja contenida por idea, frase en columna sobre una silueta, letra manuscrita que se escribe, pluma que recorre el perfil de la persona, y tomas de día vueltas noche bajo una lámpara. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Diario cinematográfico con letra manuscrita
@@ -53,15 +53,15 @@ python3 ../../kit/proedit.py edl.json salida.mp4
 
 | Seg. | Qué se ve | Texto | Claves |
 |---|---|---|---|
-| 0–0.9 | Gancho: 11:59, ojos, negro, 12:00 (9, 7, 2, 5 cuadros) | — | `fx.zblur`, `jw_garabatos` `gordo` |
-| 1–2.5 | El reloj solo en lo negro; la pluma encierra la hora | *otra vez.* | `jw_trazo` `circulo`, `jw_manuscrita`, POST `jw_vineta` |
+| 0–0.9 | Gancho: 11:59, ojos, negro, 12:00 (9, 7, 2, 5 cuadros) | — | `fx.zblur` |
+| 1–2.5 | El reloj solo en lo negro | *otra vez.* | `jw_manuscrita`, POST `jw_vineta` |
 | 2.5–4.4 | La cama desde arriba, casi quieta | NO TE FALTA SUEÑO. | `jw_palabra` `"modo": "acumula"` |
 | 4.4–9.7 | Dos planos por palabra: la palabra no se mueve, abajo se corta | TE SOBRAN · CUENTAS · PENDIENTES · DISCULPAS · MIEDOS | `palabra()` en `build_edl.py` |
 | 9.7–10.4 | Eco: los mismos planos más cerca, 3 cuadros cada uno, y negro | se repiten | `fx.zblur` creciente |
 | 10.4–12.3 | Deja el celular; la lámpara parpadea dos veces y prende; la sala | — | `fx.gain` por tramos |
 | 12.3–15.5 | La pluma recorre el perfil a contraluz y se recoge; entra la columna | TU / CABEZA / REPITE / LO QUE / TEME / OLVIDAR | `jw_trazo` `puntos`, `jw_columna` |
 | 15.5–18.9 | Látigo de cuadernos; la mano escribe bajo la lámpara | ASÍ QUE · DÁSELO · AL PAPEL. | escena `jw_bajo_lampara` |
-| 18.9–21.2 | La lista se anota y se tacha en rojo | *cuentas, pendientes, disculpas, miedos* | `jw_manuscrita` + `jw_trazo` `tacha` |
+| 18.9–21.2 | La lista se anota y se desvanece | *cuentas, pendientes, disculpas, miedos* | `jw_manuscrita` con `fade_out` |
 | 21.2–22.8 | La misma palabra en varias manos, con dos destellos rojos | *suéltalo* | `jw_firma` con `guion`, POST `jw_tinta` |
 | 22.8–25 | Se le cierran los ojos; funde a negro | *buenas noches.* | `tout.fadeout` |
 
@@ -73,7 +73,7 @@ python3 ../../kit/proedit.py edl.json salida.mp4
 4. **La palabra se queda y el plano cambia**: dos planos de 10–16 cuadros por palabra. Así se alcanza a leer y a la vez no se detiene.
 5. **Columna**: una palabra por renglón, alto 0.0208 H, renglones muy separados (0.128 H en vertical, 0.152 en horizontal), sobre la parte **oscura** de la silueta.
 6. **Pluma a doses**: letra, trazos y garabatos cambian cada 2 cuadros. `"suelto": 1` dibuja letra por letra, con giro, tamaño y presión apenas distintos: dos «a» seguidas no salen iguales.
-7. **La pluma toca lo filmado**: encierra algo que está en la toma, sigue un contorno, tacha una palabra. Un garabato que flota sin motivo sobra.
+7. **La pluma toca lo filmado**: sigue el contorno de la persona (`puntos`). No encierra, no tacha ni subraya.
 8. **Ritmo**: ráfaga de 4 planos en menos de un segundo, luego el plano más largo; ráfaga de 3 cuadros y un negro antes del giro; al final se calma.
 
 ## Técnicas → EDL
@@ -82,12 +82,12 @@ python3 ../../kit/proedit.py edl.json salida.mp4
 |---|---|---|
 | Palabra roja | GFX `jw_palabra` `{"palabras": [[0, "DUDAS"]]}` | `color`, `cap`, `y`, `halo`; `"modo": "acumula"` para la frase blanca |
 | Columna | GFX `jw_columna` `{"palabras", "entradas", "y0", "paso", "x"}` | entradas en cuadros |
-| Letra que se escribe | GFX `jw_manuscrita` `{"texto", "fuente": "pluma", "suelto": 1, "alto", "vel", "garabato"}` | `modo: "reemplaza"`, `subraya`, `tachar`, `fade_out`, `grosor` |
-| **Trazo de pluma** | GFX `jw_trazo` `{"tipo": "circulo"\|"tacha"\|"subraya"\|"flecha"\|"puntos", "x", "y", "w", "h", "frames"}` | `puntos`: camino propio; `borra`: se recoge por donde empezó; `giro`, `grosor`, `color` |
+| Letra que se escribe | GFX `jw_manuscrita` `{"texto", "fuente": "pluma", "suelto": 1, "alto", "vel", "garabato"}` | `modo: "reemplaza"`, `fade_out`, `grosor` |
+| **Trazo de pluma** | GFX `jw_trazo` `{"tipo": "puntos", "puntos": [...], "frames"}` (los demás tipos ya no se dibujan) | `puntos`: camino propio; `borra`: se recoge por donde empezó; `giro`, `grosor`, `color` |
 | **Noche americana** | escena `jw_bajo_lampara` `{"src", "in", "encuadre": {cámara}, "poza": [x, y, rx, ry]}` | la poza de luz va antes del etalonaje; `fuerza` 1.35, `resto` 0.05 |
 | **Destello de color** | POST `jw_tinta` `{"start", "dur": 2, "papel", "tinta"}` | negativo a dos tintas |
 | Firma en varias manos | GFX `jw_firma` `{"guion": [["fina", 12], ["fina", 2, "firma", 1.9], ["roja", 2, "firma", 2.6]]}` | `[variante, cuadros, fuente, escala]` |
-| Garabatos, chispas | GFX `jw_garabatos`, `jw_chispas` | poca opacidad: 0.3–0.4 |
+| Chispas | GFX `jw_chispas` | poca opacidad: 0.3–0.4 |
 | Halación, viñeta, falla | POST `jw_halacion`, `jw_vineta`, `jw_falla` | `pre: true` para no teñir el texto |
 | Dibujados por código | escenas `jw_cuaderno`, `jw_hojas`, `jw_velocimetro`, `jw_barras`; GFX `jw_residuo` | siguen en el plugin; úsalos solo si no tienes la toma real |
 

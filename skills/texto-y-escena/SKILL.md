@@ -14,7 +14,7 @@ El ejemplo es una pieza completa, «La palabra más difícil tiene seis letras»
 | Segundo | Lo que dice | Técnica | Por qué esa |
 |---|---|---|---|
 | 0–2.7 | La palabra más difícil tiene seis letras | `te_descifra` detrás de los dos, sigue igual en el corte | La palabra existe, pero nadie la dice: no se resuelve |
-| 2.7–5.5 | No es «te amo». Tampoco «adiós» | `te_tachado` con la raya que se queda | Se propone y se descarta |
+| 2.7–5.5 | No es «te amo». Tampoco «adiós» | `te_apagado`: la frase se queda y baja a gris | Se propone y se descarta |
 | 5.5–9.8 | «No fue para tanto», «tú también», «luego hablamos» | `te_lista` sobre la espalda, a lo largo de tres planos | Las excusas se acumulan |
 | 9.8–13 | La escribes, la borras | `te_orbita` en anillo | Le da vueltas en la cabeza |
 | 13–15 | Crece el orgullo | `te_hueca` | Llena donde hay ciudad, hueca donde los cruza |
@@ -74,7 +74,7 @@ Medidas en fracción del lado corto del cuadro. Las de la columna «Se ve bien»
 | `te_descifra` con `fuente` | Una palabra ya en su letra: cada lugar cambia de letra hasta que se resuelve | `alto` .38–.46, `cambia` 3–4, `resuelve` 12, `desde` = cuadro en que se empieza a leer (sin él, nunca se lee) | Letras altas en `abc` si llevas renglón arriba: chocan. Más de 3 s sin resolver ni cortar |
 | `te_detras` | Palabra que la figura tapa | Que cubra 1–2 letras; 60–85 % del ancho | Taparla a la mitad: ya no se lee |
 | `te_hueca` | Llena fuera de la figura, contorno donde la cruza | `alto` .34–.50, `grosor` .002 (1–2 px), 20–50 cuadros, `crece` .09–.16 | Contorno grueso; una sola figura chica al centro |
-| `te_tachado` | Frase que se propone y se tacha a pluma | `alto` .22–.25, `borra` false, `raya` 14–16, `grosor` .045 | Tachar antes de que se alcance a leer (deja 12 cuadros o más) |
+| `te_apagado` | Frase que se propone y se apaga a gris (sin raya) | `alto` .22–.25, `borra` false, `raya` 14–16 (cuadro en que se apaga), `apaga` .5 | Apagarla antes de que se alcance a leer (deja 12 cuadros o más) |
 | `te_lista` | Renglones que se suman y se quedan | `alto` .052–.062, `centro` sobre una zona limpia, un renglón por golpe de voz | Más de 4 renglones; viñetas, números o barras |
 | `te_orbita` `"modo": "anillo"` | La frase rodea la cabeza: pasa por atrás y por adelante | `radio` 1.2 veces el de la cabeza, `alto` .052–.072, `gira` 46 | Frases de más de 3 palabras; girar tan rápido que no se lea |
 | `te_orbita` | Palabras sueltas alrededor de una cara | 5–7 palabras, `radio` .36 | Una palabra sobre los ojos |
@@ -91,7 +91,7 @@ Escena completa: `{"scene": "te_barrido", "src": "…", "texto": "empieza|tú", 
 
 **Comunes a todas**: `velo` (0–1, oscurece suave detrás de la letra), `sombra` (0–1; de fábrica .3), `fade_out`, `integra`, `color`.
 
-**Renglón que abre la frase**: `"antes": "no es"` pone una línea chica a plomo con la palabra grande en `te_descifra`, `te_detras`, `te_hueca` y `te_tachado`. `alto_antes` .046–.056, `cada_antes` 0 la muestra completa desde el primer cuadro (útil en el arranque, que también es la miniatura); `|` la parte en dos renglones.
+**Renglón que abre la frase**: `"antes": "no es"` pone una línea chica a plomo con la palabra grande en `te_descifra`, `te_detras`, `te_hueca` y `te_apagado`. `alto_antes` .046–.056, `cada_antes` 0 la muestra completa desde el primer cuadro (útil en el arranque, que también es la miniatura); `|` la parte en dos renglones.
 
 **Tiempo de las palabras**: `cada` (cuadros por palabra desde `inicio`) o `tiempos` (lista de cuadros locales). Con voz, sácalos de `palabras.json`: `cuadro = segundo × fps − cuadro de arranque`.
 
@@ -139,6 +139,6 @@ Escena completa: `{"scene": "te_barrido", "src": "…", "texto": "empieza|tú", 
 - `scripts/examples/texto_escena/`: la pieza (`edl_169.json`, `edl_916.json`), el catálogo (`edl_catalogo_169.json`, `edl_catalogo_916.json`), `material.json`, su huella (`esperado.json`) y `CREDITS.md`.
 - `references/mina-referencias.md`: de qué reel salió cada técnica y en qué segundo. `references/EDL.md`: todo lo que acepta un EDL.
 
-**Qué cambió en esta versión**: el ejemplo dejó de ser una muestra de 17 técnicas y ahora es una pieza filmada; `te_descifra`, `te_orbita`, `te_tachado` y `te_lista` se reescribieron (letra final desde el principio, anillo que rodea la cabeza, raya de pluma, renglones que cruzan cortes); se quitaron de fábrica el rojo, el amarillo, el verde neón y las sombras duras; nuevos `antes`, `integra`, `sigue`, `piso` y `suave`. Un EDL anterior sigue corriendo, pero se verá más sobrio; para el aspecto viejo pon `acento`, `fuente` y `sombra` a mano.
+**Qué cambió en esta versión**: el ejemplo dejó de ser una muestra de 17 técnicas y ahora es una pieza filmada; `te_descifra`, `te_orbita`, `te_apagado` (antes `te_tachado`) y `te_lista` se reescribieron (letra final desde el principio, anillo que rodea la cabeza, frase que se apaga sin raya, renglones que cruzan cortes); se quitaron de fábrica el rojo, el amarillo, el verde neón y las sombras duras; nuevos `antes`, `integra`, `sigue`, `piso` y `suave`. Un EDL anterior sigue corriendo, pero se verá más sobrio; para el aspecto viejo pon `acento`, `fuente` y `sombra` a mano.
 
 **Nivel de paridad**: son técnicas generales inspiradas en lo que hacen los reels de referencia, revisadas a ojo contra ellos con hojas de cuadros; no son una reconstrucción medida cuadro por cuadro.

@@ -332,6 +332,15 @@
    "marca": [
     5
    ],
+   "vivo": true,
+   "tiempos": [
+    0,
+    32,
+    42,
+    54,
+    84,
+    105
+   ],
    "fondo": "#0a0c0d",
    "tinta": "#f6f1e6",
    "tin": {
@@ -400,7 +409,7 @@
       0.5
      ],
      "zoom": 2.16,
-     "dur": 32
+     "dur": 21
     },
     {
      "src": "../personajes_retrato/src/mesa.mp4",
@@ -410,7 +419,7 @@
       0.4
      ],
      "zoom": 1.7550000000000001,
-     "dur": 29
+     "dur": 27
     },
     {
      "src": "../personajes_retrato/src/ojo.mp4",
@@ -420,7 +429,17 @@
       0.5
      ],
      "zoom": 2.9160000000000004,
-     "dur": 31
+     "dur": 21
+    },
+    {
+     "src": "../personajes_retrato/src/mesa.mp4",
+     "in": 0.5,
+     "foco": [
+      0.42,
+      0.4
+     ],
+     "zoom": 2.3692500000000005,
+     "dur": 23
     }
    ],
    "cam0": 18,
@@ -808,6 +827,8 @@
      }
     }
    ],
+   "entran": true,
+   "deriva": true,
    "tin": {
     "type": "mm_latigo",
     "frames": 6

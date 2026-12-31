@@ -13,7 +13,7 @@ Registros:
          bt_cierre           cierre negro con texto pequeño centrado que cambia por corte
   GFX    bt_bloque           bloque de 1–4 renglones alineado a la izquierda: "fade" (medido: 16 cuadros, de gris a blanco),
                              "palabras" (una palabra cada 5–7 cuadros, en seco) o "karaoke" (gris → blanco palabra por palabra)
-         bt_flecha           flecha blanca a mano (curva, punta abierta) que se traza en N cuadros + etiqueta o número en círculo
+         bt_etiqueta         nombre o dato en sans negrita junto al sujeto (antes bt_flecha; la flecha y el círculo ya no se dibujan)
          bt_cursor           cursor (flecha o mano) que recorre puntos y hace clic
 
 Números medidos en references/DfnpMzdP3nC/analisis.md. Todo uint8 + OpenCV.
@@ -1100,31 +1100,13 @@ def bt_flecha(frame, g, lf, W, H, seed, R):
     gr = max(int(g.get("grosor", 0.021) * U), 2)
     rnd = random.Random(seed + 11)
     tem = [(x + rnd.uniform(-1, 1) * gr * .06, y + rnd.uniform(-1, 1) * gr * .06) for x, y in pts]      # temblor de mano
-    capa = np.zeros((H, W), np.uint8)
-    P = np.array(tem[:nseg], np.float32)
-    cv2.polylines(capa, [np.round(P * 4).astype(np.int32)], False, 255, gr, cv2.LINE_AA, shift=2)
-    for a in (P[0], P[-1]):
-        cv2.circle(capa, (int(a[0]), int(a[1])), gr // 2, 255, -1, cv2.LINE_AA)
-    if q >= 1.0:                                  # cabeza abierta: dos trazos desde la punta
-        ax, ay = P[-1]; bx, by = P[-6]
-        ang = math.atan2(ay - by, ax - bx)
-        L = g.get("cabeza", 0.055) * U
-        for da in (2.45, -2.45):
-            ex, ey = ax + L * math.cos(ang + da), ay + L * math.sin(ang + da)
-            cv2.line(capa, (int(ax), int(ay)), (int(ex), int(ey)), 255, gr, cv2.LINE_AA)
-            cv2.circle(capa, (int(ex), int(ey)), gr // 2, 255, -1, cv2.LINE_AA)
+    capa = np.zeros((H, W), np.uint8)                # prohibido señalar con flecha: solo queda la etiqueta
     et = g.get("etiqueta")
     if et and lf >= g.get("et_f", 0):
         px = g.get("size", 0.092) * U
         im = _texto(et, px, g.get("peso"), g.get("et_color", g.get("color", "#ffffff")), g.get("tracking", TRACK))
         x0, y0, x1, y1 = _tinta(im)
         ex = g.get("et_x", g["de"][0] - 0.05) * W; ey = g.get("et_y", g["de"][1] + 0.085) * H
-        if g.get("circulo"):
-            cxm, cym = ex + (x1 - x0) / 2, ey - (y1 - y0) / 2
-            rx, ry = (x1 - x0) * .5 + px * .32, (y1 - y0) * .5 + px * .30
-            cc = [(cxm + rx * math.cos(a) * (1 + .04 * math.sin(3 * a)), cym + ry * math.sin(a) * (1 + .05 * math.cos(2 * a)))
-                  for a in np.linspace(-1.9, -1.9 + 2 * math.pi * 1.06 * q, 50)]
-            cv2.polylines(capa, [np.round(np.array(cc) * 4).astype(np.int32)], False, 255, max(gr // 2, 2), cv2.LINE_AA, shift=2)
         frame[:] = _mix(np.full_like(frame, col), frame, capa)
         _pon(frame, im, ex - x0, ey - y1)
         return
@@ -1132,6 +1114,6 @@ def bt_flecha(frame, g, lf, W, H, seed, R):
 
 SHOTS = {"bt_palabra_gigante": bt_palabra_gigante, "bt_recorte": bt_recorte, "bt_detras": bt_detras, "bt_foto": bt_foto, "bt_carga": bt_carga,
          "bt_sitio": bt_sitio, "bt_logo": bt_logo, "bt_croma": bt_croma, "bt_boton": bt_boton, "bt_cierre": bt_cierre}
-GFX = {"bt_bloque": bt_bloque, "bt_flecha": bt_flecha, "bt_cursor": bt_cursor}
+GFX = {"bt_bloque": bt_bloque, "bt_flecha": bt_flecha, "bt_etiqueta": bt_flecha, "bt_cursor": bt_cursor}
 TRANS = {}
 POST = {}

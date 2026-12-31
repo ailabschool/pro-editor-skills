@@ -1,5 +1,5 @@
 {
- "idea": "Piano de noche sobre la ciudad. Lo que se escribe suena a lápiz y lo que se tacha, a raya. Con «orgullo» pesa el grave; cuando se acercan las manos todo se calla y el piano vuelve con «perdón».",
+ "idea": "Piano de noche sobre la ciudad. Lo que se escribe suena a lápiz y lo que se descarta se apaga en silencio. Con «orgullo» pesa el grave; cuando se acercan las manos todo se calla y el piano vuelve con «perdón».",
  "dur": 20.833,
  "musica": {
   "titulo": "Classical 7", "autor": "Jonny S.", "url": "https://assets.mixkit.co/music/714/714.mp3",
@@ -12,8 +12,6 @@
  "efectos": [
   {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/2678/2678.wav", "vol": -15, "pico": 15.0, "antes": 0.04, "cola": 13.0, "sale": 0.4, "que": "la ciudad, abajo"},
   {"s": 1.6, "url": "https://assets.mixkit.co/active_storage/sfx/2605/2605.wav", "vol": -15, "pan": 0.3, "pico": 0.225, "antes": 0.15, "cola": 0.3, "que": "corte"},
-  {"s": 3.35, "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998.wav", "vol": -9, "pan": -0.1, "pico": 0.045, "antes": 0.02, "cola": 0.35, "agudos": 5000, "que": "se tacha «te amo»"},
-  {"s": 4.77, "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998.wav", "vol": -9, "pan": 0.1, "vel": 0.93, "pico": 0.045, "antes": 0.02, "cola": 0.35, "agudos": 5000, "que": "se tacha «adiós»"},
   {"s": 6.68, "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav", "vol": -11, "pan": 0.15, "pico": 0.265, "antes": 0.1, "cola": 0.3, "que": "«no fue para tanto»"},
   {"s": 7.85, "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav", "vol": -11, "pan": 0.2, "vel": 0.96, "pico": 0.265, "antes": 0.1, "cola": 0.3, "que": "«tú también»"},
   {"s": 8.76, "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav", "vol": -10, "pan": 0.25, "vel": 0.92, "pico": 0.265, "antes": 0.1, "cola": 0.3, "que": "«luego hablamos»"},

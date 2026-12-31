@@ -65,11 +65,10 @@ def montar(V, marca):
         T(X, h(.555, .315), CL, [("FRUTA", 18)], color=ORO),
     ], guides={"h": [h(.418, .272)], "v": []}))
 
-    # 2 · negro: esquinas opuestas y tachón
+    # 2 · negro: esquinas opuestas
     s.append(tarjeta(42, NEGRO, [
         T(X, h(.215, .2), CH, [("NO", 0), ("ES", 4)], [("UN", 9)]),
         T(1 - X, h(.63, .57), CL, [("GRANO", 13)], al="r", color=ORO),
-        {"type": "tacha", "at": 23, "dur": 5, "x0": h(.512, .125), "y0": h(.712, .617), "x1": h(.965, .95), "y1": h(.676, .595), "w": h(.013, .0068), "color": TROJO if not marca else "#ffffff"},
     ], guides=G))
 
     # 3 · blanco: dos pares chicos al centro, unidos por una línea
@@ -116,7 +115,7 @@ def montar(V, marca):
          "zoom": [1.0, 1.08], "foco": [h(.36, .3), .5], "filo": "#e9e2cf"},
         T(X, h(.215, .17), CH, [("AGUA", 0)], [("CALIENTE", 5)], color=TROJO, grain=0),
         linea(11, X, h(.418, .272), h(.36, .6), dur=5),
-        T(h(.08, .115), h(.575, .335), h(.088, .056), {"words": [("Y", 15), ("LISTO", 19)], "oval": {"dur": 7, "at": 21, "w": h(.0038, .0022)}}, color=TROJO, grain=.1),
+        T(h(.08, .115), h(.575, .335), h(.088, .056), {"words": [("Y", 15), ("LISTO", 19)]}, color=TROJO, grain=.1),
     ], tex="aerosol", tin={"type": "re_iris", "frames": 6, "color": ROJO, "x": h(.7, .5), "y": h(.5, .7), "r": .24}))
 
     # 8 · panel verde en diagonal con el mismo objeto impreso en grande; la taza cambia de variante

@@ -312,6 +312,15 @@
    "marca": [
     5
    ],
+   "vivo": true,
+   "tiempos": [
+    0,
+    16,
+    37,
+    49,
+    66,
+    82
+   ],
    "tin": {
     "type": "glitch",
     "frames": 3,
@@ -558,7 +567,7 @@
       0.45
      ],
      "zoom": 1.15,
-     "dur": 29
+     "dur": 19
     },
     {
      "src": "src/panico.mp4",
@@ -568,7 +577,17 @@
       0.45
      ],
      "zoom": 1.15,
-     "dur": 29
+     "dur": 20
+    },
+    {
+     "src": "src/cae.mp4",
+     "in": 0,
+     "foco": [
+      0.55,
+      0.5
+     ],
+     "zoom": 1.0,
+     "dur": 19
     }
    ],
    "cam0": 24,
@@ -685,7 +704,9 @@
       "zoom": 1.0
      }
     }
-   ]
+   ],
+   "entran": true,
+   "deriva": true
   },
   {
    "piel": "papel",

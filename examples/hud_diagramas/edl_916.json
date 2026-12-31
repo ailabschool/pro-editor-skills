@@ -511,17 +511,6 @@
    "gfx": [
     {
      "type": "hd_neon",
-     "start": 0,
-     "forma": "circulo",
-     "x": 0.5,
-     "y": 0.45,
-     "ancho": 0.72,
-     "alto": 1.06,
-     "color": "#ffb27a",
-     "traza": 6
-    },
-    {
-     "type": "hd_neon",
      "start": 2,
      "forma": "texto",
      "texto": "gol",

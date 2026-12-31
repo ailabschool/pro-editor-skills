@@ -69,7 +69,7 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 | `hd_vigilancia` | Esquinas finas que siguen algo, guías a la orilla, nombre, dato y estela | Señalar quién o qué | `pistas` [{`claves`, `nombre`, `dato`, `estela`, `principal`, `guias`, `arriba`}] o `auto` / `puntos` |
 | `hd_rastreo` | Puntos unidos por líneas, con coordenadas | Análisis, cálculo | `auto`, `separa`, `traza`, `recortes` (0 = sin losetas en negativo) |
 | `hd_diagrama` | Líneas, arcos, zonas, cotas y textos que se trazan en orden | Medidas, ángulos, comparaciones | `trazos`, `sobre` (`"toma"` pega el dibujo a la imagen) o `figuras` |
-| `hd_neon` | Trazo a mano con lápiz de luz que hierve | Un golpe | `forma` (`marco`, `subrayado`, `flecha`, `circulo`, `tache`, `corona`, `texto`), `texto`, `espejo` |
+| `hd_neon` | Palabra a mano con lápiz de luz que hierve | Un golpe | `forma` `texto` (las demás formas, de marco a flecha, ya no se dibujan), `texto`, `espejo` |
 | `hd_cintillo` | Línea que se abre, fuente en chico y cifra que cuenta | Un dato con su origen | `cifra`, `sufijo`, `texto`, `seccion`, `fecha` |
 | `hd_testigo` | Segundo video que se abre desde una línea | Otro ángulo, mientras tanto | `src`, `in`, `velocidad`, `foco`, `x`, `y`, `ancho`, `rotulo` |
 | `hd_frase` | Frase chica, palabra por palabra | La voz | `texto`, `x`, `y`, `an`, `tiempos`, `franja` |

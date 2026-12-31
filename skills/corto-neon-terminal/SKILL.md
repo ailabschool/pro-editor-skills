@@ -59,7 +59,7 @@ Si eres un agente, no te saltes ningún paso.
 | `neon(t, fin, ["90", "AÑOS"])` | El dato que se queda | Se traza, falla dos veces y prende |
 | `casillas(t, fin, "clave")` | Algo que se teclea | `tapa=t` lo vuelve puntos |
 | `combinaciones(t, fin, "208", "MIL MILLONES")` | Cantidad que no cabe en la cabeza | `letras`, `largo` |
-| `ciclo(t, fin, "No la hagas", "RARA", t)` | Una palabra inquieta | `rompe=t` la tacha en rojo |
+| `ciclo(t, fin, "No la hagas", "RARA", t)` | Una palabra inquieta | `rompe=t` la congela (sin raya) |
 | `estira(t, fin, "Hazla", "LARGA", t)` | Una palabra que crece | A lo alto en 9:16, a lo ancho en 16:9 |
 | `clip(t, toma, segundo, look)` | Toma con subtítulo | `alt=[(toma, segundo, look)]` la alterna cada `paso` cuadros |
 | `rafaga(t, fin, [tomas])` · `relampago(t, [tomas])` | Velocidad; antes de un golpe | `paso` en cuadros, `looks` |

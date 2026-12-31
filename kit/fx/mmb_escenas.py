@@ -658,7 +658,7 @@ def tira_ojos(R, s, i, k):
         x += d*(1-e)*W*(.9 if p.get("cruza", True) else 0); o = U*.012
         if t.get("sombra", True): cv2.fillPoly(f, [np.int32([(x-w/2+o*d, y-h/2+o), (x+w/2+o*d, y-h/2+o), (x+w/2+o*d, y+h/2+o), (x-w/2+o*d, y+h/2+o)])], hx(p.get("color", "#74b0b1")))
         im = cv2.copyMakeBorder(im, bo, bo, bo, bo, cv2.BORDER_CONSTANT, value=hx(t.get("bcol", "#ffffff"))); PE.blit(f, np.dstack([im, np.full(im.shape[:2], 255, np.uint8)]), x, y)
-        if p.get("tachado"):
+        if False and p.get("tachado"):      # prohibido: nada de equis ni rayas sobre la toma
             for c, sg in enumerate((-1, 1)):
                 a = (g-p.get("t_tacha", .3)*R.fps-c*4)/5
                 if a > 0:

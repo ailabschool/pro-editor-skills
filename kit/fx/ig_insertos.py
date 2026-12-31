@@ -2040,6 +2040,11 @@ def _pagina_dic(K, clave, entradas, papel, tinta, cw=1640):
     return [_color(p, g, tinta), np.float32(caja)]
 
 
+def ig_diccionario(R, s, i, k):
+    """La cámara recorre de cerca una palabra impresa en una página de diccionario y al final se aleja. Sin lápiz ni raya. Mismos parámetros que ig_punta."""
+    return ig_punta(R, dict(s, lapiz=s.get("lapiz", False)), i, k)
+
+
 def ig_punta(R, s, i, k):
     """La cámara va pegada a la punta de un lápiz que subraya una palabra impresa; al terminar se aleja y se alcanza a leer lo demás.
     texto: la palabra o frase que se subraya. entradas: [[palabra, abreviatura, definición], …] para la página; sin ellas usa la del kit."""
@@ -2230,7 +2235,7 @@ def _llama(a, fase=0.0):
 
 
 SHOTS = {"ig_humo": ig_humo, "ig_simbolico": ig_simbolico, "ig_pelicula": ig_pelicula, "ig_rostro": ig_rostro, "ig_materia": ig_materia, "ig_grano": ig_grano,
-         "ig_doble": ig_doble, "ig_aro": ig_aro, "ig_metamorfosis": ig_metamorfosis, "ig_pintura": ig_pintura, "ig_fichas": ig_fichas, "ig_punta": ig_punta}
+         "ig_doble": ig_doble, "ig_aro": ig_aro, "ig_metamorfosis": ig_metamorfosis, "ig_pintura": ig_pintura, "ig_fichas": ig_fichas, "ig_punta": ig_punta, "ig_diccionario": ig_diccionario}
 GFX = {"ig_frase": ig_frase}
 TRANS = {"ig_quema": ig_quema, "ig_astillas": ig_astillas, "ig_remolino": ig_remolino, "ig_motas": ig_motas, "ig_adelantado": ig_adelantado}
 POST = {"ig_estrobo": ig_estrobo}

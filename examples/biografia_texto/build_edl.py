@@ -2,11 +2,11 @@
 Usa las técnicas medidas en el reel DfnpMzdP3nC con tema, texto y material propios (ver CREDITS.md).
 
   A   palabra gigante por golpe; las tiras son la foto en azul                             bt_palabra_gigante
-  B   foto a pantalla, flecha + nombre y edad                                              bt_foto + bt_flecha
+  B   foto a pantalla, nombre y edad junto al sujeto                                              bt_foto + bt_etiqueta
   C   dos fotos en marco sobre negro con bloque                                            bt_foto + bt_bloque
   D   cuatro recortes entran uno por palabra, con el texto enorme detrás y una franja azul bt_recorte
   E   película de 1956 a color: el bloque cruza el corte                                   bt_foto (video) + bt_bloque
-  F   marco que entra deslizando + flecha + edad                                           bt_foto + bt_flecha
+  F   marco que entra deslizando + edad                                           bt_foto + bt_etiqueta
   G   película del Apolo + bloque gris → blanco; corte y texto detrás del astronauta       bt_foto (video), bt_detras
   H   barra de carga y sitio antiguo                                                       bt_carga, bt_sitio
   I   tres tomas filmadas de hoy; el bloque se arma palabra por palabra y cruza cortes   bt_foto (video) + bt_bloque (raíz)
@@ -88,7 +88,7 @@ shots.append(base(scene="bt_palabra_gigante", dur=40, peso=PESO, tracking=TR, fo
 # ---- B: la protagonista a pantalla; la flecha y el nombre aparecen con el corte
 shots.append(base(scene="bt_foto", dur=30, src="src/eniac.jpg", pantalla=True, look_foto=ARCHIVO,
     recorte=F([0.5, 0.42, 1.0], [0.36, 0.5, 1.0]), empuje=[1.0, 1.10], foco={"x": F(0.45, 0.5), "w": F(0.46, 0.62), "blur": 9}, velo={"lado": "abajo", "hasta": 0.5, "fuerza": 0.55},
-    gfx=[{"type": "bt_flecha", "start": 0, "dur": 30, "de": F([0.31, 0.735], [0.36, 0.68]), "a": F([0.40, 0.47], [0.50, 0.50]), "comba": 0.30, "trazo": 2,
+    gfx=[{"type": "bt_etiqueta", "start": 0, "dur": 30, "de": F([0.31, 0.735], [0.36, 0.68]), "a": F([0.40, 0.47], [0.50, 0.50]), "comba": 0.30, "trazo": 2,
           "etiqueta": "ENIAC, 0 años", "size": EM * K, "et_x": F(0.14, 0.10), "et_y": F(0.84, 0.745), "peso": PESO, "tracking": TRB, "et_color": ACENTO}]))
 # ---- C: dos detalles en marco sobre negro (corte seco) con su bloque
 shots.append(base(scene="bt_foto", dur=24, src="src/eniac.jpg", look_foto=ARCHIVO, caja=F([0.32, 0.10, 0.60, 0.80], MARCO), rz=-0.6,
@@ -112,7 +112,7 @@ shots.append(video("sala_radar.mp4", 30, 0.4, F((0.5, 0.50, 1.02), (0.36, 0.5, 1
 shots.append(base(scene="bt_foto", dur=30, src="src/control.jpg", look_foto=ARCHIVO, caja=F([0.20, 0.059, 0.60, 0.88], [0.06, 0.15, 0.88, 0.50]), rz=1.0,
     recorte=F([0.5, 0.5, 1.0], [0.62, 0.6, 1.15]), empuje=[1.0, 1.07], velo={"lado": "abajo", "hasta": 0.45, "fuerza": 0.7},
     entra={"tipo": "desliza", "dx": F(-0.80, -0.95), "cuadros": 15, "curva": "linear"},
-    gfx=[{"type": "bt_flecha", "start": 13, "dur": 17, "de": F([0.335, 0.75], [0.28, 0.655]), "a": F([0.47, 0.60], [0.50, 0.52]), "comba": 0.30, "trazo": 2,
+    gfx=[{"type": "bt_etiqueta", "start": 13, "dur": 17, "de": F([0.335, 0.75], [0.28, 0.655]), "a": F([0.47, 0.60], [0.50, 0.52]), "comba": 0.30, "trazo": 2,
           "etiqueta": "23 años", "size": EM * K, "et_x": F(0.255, 0.12), "et_y": F(0.86, 0.735), "peso": PESO, "tracking": TRB, "et_color": ACENTO}]))
 # ---- G: el astronauta en película a color; bloque que funde de gris a blanco. Corte a la foto con el texto detrás del casco
 shots.append(video("astronauta.mp4", 38, 0.2, F((0.5, 0.42, 1.0), (0.27, 0.5, 1.0)), look={"contraste": 1.1, "pivote": 90, "sat": .6}, velo={"lado": "abajo", "hasta": 0.62, "fuerza": 0.72},

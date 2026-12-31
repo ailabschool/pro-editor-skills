@@ -15,11 +15,13 @@ No se tacha, no se subraya, no se encierra en un círculo, no se enmarca a mano 
 
 **Cómo se cumple**
 
-- El motor ya no las dibuja: `te_tachado` apaga la frase en vez de cruzarla; `jw_trazo` solo conserva `puntos` (el contorno de una persona); `hd_neon` solo conserva la palabra a mano; `tg_garabatos` queda en corte seco; el énfasis `subrayado`, `circulo` y `tachado` de las pieles no traza nada; el cuaderno no tacha ramas; el sello gótico no lleva raya; en `pj_titular` la marca `=…=` no hace nada y `-…-` apaga.
+- El motor ya no las dibuja: `te_apagado` (antes `te_tachado`) apaga la frase en vez de cruzarla; `bt_etiqueta` (antes `bt_flecha`) deja solo el nombre; `ig_diccionario` recorre la palabra sin lápiz; el óvalo y el tachón de las tarjetas retro no se trazan; `jw_trazo` solo conserva `puntos` (el contorno de una persona); `hd_neon` solo conserva la palabra a mano; `tg_garabatos` queda en corte seco; el énfasis `subrayado`, `circulo` y `tachado` de las pieles no traza nada; el cuaderno no tacha ramas; el sello gótico no lleva raya; en `pj_titular` la marca `=…=` no hace nada y `-…-` apaga.
 - `python3 kit/sin_rayas.py carpeta/` revisa un EDL o una carpeta y termina con FALLA si alguno todavía las pide.
 
-**Pendiente.** Los EDL de ejemplo, las imágenes y los videos de muestra de estas skills se hicieron antes de la regla y todavía enseñan rayas: `texto-y-escena`, `cinematic-journal-handwriting`, `hud-y-diagramas-sobre-la-toma`, `cuaderno-mapa-mental-dibujado`, `motion-tipografia-retro-editorial`, `tinta-particulas-tipografia`, `transiciones-generales-por-codigo`, `insertos-generados`, `ensayo-cinematico-titular-gotico`, `portadas-y-cierres` y `corto-neon-terminal`. Si renderizas hoy sus ejemplos, ya salen sin rayas.
+**Estado de las muestras.** Los ejemplos, imágenes, videos y piezas de `texto-y-escena`, `cinematic-journal-handwriting`, `hud-y-diagramas-sobre-la-toma`, `cuaderno-mapa-mental-dibujado`, `motion-tipografia-retro-editorial`, `tinta-particulas-tipografia`, `transiciones-generales-por-codigo`, `insertos-generados`, `ensayo-cinematico-titular-gotico`, `portadas-y-cierres` y `montaje-biografia-texto-grande` ya se rehicieron sin rayas, y `python3 kit/sin_rayas.py examples` pasa limpio.
 
-## 2. Sin golpe de zoom en cada corte
+**Pendiente.** El video y las imágenes de `corto-neon-terminal` todavía muestran un segundo de palabra tachada: su ejemplo necesita una voz y una biblioteca de tomas que no vienen en el repo. Los paquetes `dist/` de `cinematic-journal-handwriting`, `cuaderno-mapa-mental-dibujado`, `montaje-biografia-texto-grande`, `montaje-collage-papel` y `corto-neon-terminal` son anteriores a la regla; el código de `kit/` de este repo es el vigente.
 
-El corte llega con un barrido corto o con una transición, y la cámara cambia de movimiento de una toma a la siguiente. Un salto de zoom repetido cansa.
+## 2. Sin golpe de zoom en cada corte, y nada quieto más de dos segundos
+
+El corte llega con un barrido corto o con una transición, y la cámara cambia de movimiento de una toma a la siguiente. Un salto de zoom repetido cansa. Una lista o un mosaico sobre papel también se mueven: la toma cambia con cada renglón, las casillas entran una por una y todo el cuadro empuja despacio.

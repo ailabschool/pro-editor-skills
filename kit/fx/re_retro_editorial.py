@@ -281,7 +281,7 @@ def re_block(f, it, i, W, H, face):
             x += wpx + space
         boxes.append((x0, y, x0 + tw, y + cap))
         first = min(wd[1] for wd in ln["words"])
-        if ln.get("oval") is not None:                       # óvalo a mano ajustado a la línea
+        if False and ln.get("oval") is not None:             # prohibido encerrar una palabra: el énfasis va en color                       # óvalo a mano ajustado a la línea
             o = dict(ln["oval"]) if isinstance(ln["oval"], dict) else {}
             o.setdefault("at", first); o.setdefault("color", col)
             o.update({"x": (x0 + tw / 2) / W, "y": (y + cap * 0.5) / H, "rx": o.get("rx", (tw / 2 + cap * 0.55) / W), "ry": o.get("ry", cap * 0.82 / H)})
@@ -307,6 +307,7 @@ def re_link(f, it, i, W, H, face):
 def re_oval(f, it, i, W, H, face):
     """Óvalo dibujado a mano alrededor de una palabra: centro (x,y), radios rx (de W) y ry (de H), trazo en `dur`
     cuadros (6 medido), con vuelta y cuarto para que los extremos se crucen."""
+    return                                               # prohibido encerrar a mano
     p = min(1.0, max(0.0, (i - it["at"] + 1) / max(1, it.get("dur", 6))))
     if p <= 0:
         return

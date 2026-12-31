@@ -66,11 +66,11 @@ def edl(formato="16:9"):
     # 5 · ésta la rompió él
     a = en(); foto(5, a, 34); dice("ésta la rompió él", a + 2, 34)
     toma("perfil", 30, 0.6)
-    # 6–11 · otras seis: tachadas con lápiz graso y cada vez más rápido
+    # 6–11 · otras seis: veladas, y cada vez más rápido
     toma("pinta", 30, 0.3, tin={"type": "tg_rasgado", "frames": 20, "semilla": 3})
     foto(6, a + 44, 16); dice("otras seis, y nada", a + 46, 50)
-    toma("cocina", 13, 0.4, tin={"type": "tg_garabatos", "frames": 8}); foto(7, en() - 13, 13)
-    toma("reflejo", 13, 0.5, tin={"type": "tg_garabatos", "frames": 8}); foto(8, en() - 13, 13)
+    toma("cocina", 13, 0.4, tin={"type": "tg_quemado", "frames": 8, "negativo": 2}); foto(7, en() - 13, 13)
+    toma("reflejo", 13, 0.5, tin={"type": "tg_persiana", "frames": 8}); foto(8, en() - 13, 13)
     for n, c, i in ((9, "cafe", .4), (10, "piensa", .4), (11, "saluda", 2.6)):
         toma(c, 8, i); foto(n, en() - 8, 8)
     # 12 · la que sirvió: el iris es el diafragma que abre
@@ -92,7 +92,7 @@ def catalogo(formato="16:9"):
     FILA = [("cam_capucha", .2, None, ""), ("cara", 2.0, dict(type="tg_iris", frames=9, color="#0b0a09", abre=.10, centro=[.5, .46] if v else [.60, .46]), "iris"),
             ("ventana", .4, dict(type="tg_fuga", frames=12, color="#ff7a3c", color2="#ffd9a0"), "fuga de luz"), ("cam_perilla", .5, dict(type="tg_quemado", frames=8, negativo=2), "quemado y negativo"),
             ("perfil", .8, dict(type="tg_mancha", frames=22, espuma=False, color="#efe2cc", desde="izq"), "revelador"), ("dibuja", .6, dict(type="tg_rasgado", frames=20, semilla=3), "papel rasgado"),
-            ("cocina", .4, dict(type="tg_garabatos", frames=8), "lápiz graso"), ("balcon", .4, dict(type="tg_persiana", frames=10), "persiana"),
+            ("balcon", .4, dict(type="tg_persiana", frames=10), "persiana"),
             ("saluda", .6, dict(type="tg_radial", frames=9, centro=[.5, .4]), "golpe de flash"), ("pinta", .4, dict(type="tg_temblor", frames=20, escala=.30, giro=4.0, espejo=0), "temblor"),
             ("cam_dedo", .4, dict(type="tg_tapa", frames=16, cubre=.72), "tapa de lente")]
     P, G, f = [], [], 0

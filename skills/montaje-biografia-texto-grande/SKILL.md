@@ -1,9 +1,11 @@
 ---
 name: montaje-biografia-texto-grande
-description: "Úsala para editar por código una mini-biografía (16:9 o 9:16) con texto sans negrita enorme y apretado: palabras gigantes con tu foto en azul, recortes que entran uno por palabra, texto detrás del sujeto, fotos en marco sobre negro, flecha con nombre, bloques gris→blanco, barra de carga retro, sitio web antiguo, tomas filmadas de hoy con rótulo centrado, mano con celular en croma, cursor y cierre negro. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
+description: "Úsala para editar por código una mini-biografía (16:9 o 9:16) con texto sans negrita enorme y apretado: palabras gigantes con tu foto en azul, recortes que entran uno por palabra, texto detrás del sujeto, fotos en marco sobre negro, nombre junto al sujeto, bloques gris→blanco, barra de carga retro, sitio web antiguo, tomas filmadas de hoy con rótulo centrado, mano con celular en croma, cursor y cierre negro. Necesita Python (OpenCV, Pillow, NumPy, MediaPipe) y ffmpeg; trae ejemplo reproducible y verificador."
 ---
 
 # Montaje «biografía con texto grande»
+
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: `bt_flecha` ya solo pone la etiqueta (usa `bt_etiqueta`). Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
 
 Referencia medida: Instagram DfnpMzdP3nC (54.1 s, 16:9, 24 fps). Mediciones en `references/analisis.md`, una ficha por técnica
 en `references/escenas.md`, motor en `references/EDL.md`.
@@ -45,7 +47,7 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 - **Palabra por palabra:** en seco, una cada **5–7 cuadros** (≈ 4.3 palabras/s); el bloque puede cruzar un corte sin moverse.
 - **Fotos:** marco 0.63 × 0.75 del cuadro sobre negro #020001, giro ±1°, esquinas de 10 px, estático. Si entra deslizando:
   24 cuadros, **lineal**, 55 px por cuadro, se detiene en seco.
-- **Flecha:** blanca, grosor 0.02, curva de un cuarto de arco, punta abierta; aparece en 1–2 cuadros con su etiqueta (em 0.092).
+- **Nombre junto al sujeto:** etiqueta en sans negrita (em 0.092) que aparece con el corte. El reel medido la acompañaba con una flecha a mano; aquí no se dibuja (regla de la casa: sin rayas para marcar).
 - **Texto detrás del sujeto:** 3 palabras (una por renglón) que entran en los cuadros 4, 8 y 16; el sujeto a la derecha.
 - **Barra de carga:** +10.8 % cada 2 cuadros, 18 cuadros en total; corta antes de llegar a 100.
 - **Un color que regresa:** el azul #0d37f6 llena el cuadro solo 6 cuadros, en el gancho; después es una franja de 7 a 30 % del ancho (`franja` en `bt_recorte`) y el botón. Lo demás es archivo cálido, noche azul, negro o blanco.
@@ -64,7 +66,7 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 | Marco que entra deslizando | `bt_foto` + `"entra":{"tipo":"desliza","dx":-0.692,"cuadros":24,"curva":"linear"}` (o `"tipo":"escala"`) |
 | Foto a pantalla con lados desenfocados | `bt_foto` + `"pantalla":true,"foco":{"x":.5,"w":.22,"blur":12}` |
 | Sombra en degradado para que se lea el texto | `bt_foto` + `"velo":{"lado":"abajo"|"arriba"|"izq"|"der","hasta":.55,"fuerza":.7}` |
-| Flecha a mano + nombre / número en círculo | GFX `{"type":"bt_flecha","de":[x,y],"a":[x,y],"etiqueta":"..","et_x":..,"et_y":..,"trazo":2,"circulo":false}` |
+| Nombre o dato junto al sujeto | GFX `{"type":"bt_etiqueta","de":[x,y],"a":[x,y],"etiqueta":"..","et_x":..,"et_y":..}` (`de` y `a` solo sitúan la etiqueta si no das `et_x`, `et_y`) |
 | Bloque gris → blanco (fundido medido) | GFX `{"type":"bt_bloque","modo":"fade","cuadros":16,"lineas":[..],"x":.081,"y":.612,"size":.112,"paso":.10}` |
 | Bloque palabra por palabra | GFX `bt_bloque` `"modo":"palabras","cuadros_palabra":[3,8,15,..]` (o `"ritmo":6`; `"ritmo":0` = todo con el corte) |
 | Karaoke real gris → blanco por palabra (variante) | GFX `bt_bloque` `"modo":"karaoke","ritmo":6,"sube":3,"gris":.45` |
@@ -82,7 +84,7 @@ Todo plano lleva `"look":"none"` y `"finish":LIMPIO` (si no, el motor aplica `te
 `"gfx"` de la raíz con `start` en cuadros del video.
 
 ## Receta
-1. Guion → 10–14 golpes de biografía: dato gigante, quién es (flecha + nombre y edad), de dónde viene (2 fotos en marco), frase de
+1. Guion → 10–14 golpes de biografía: dato gigante, quién es (nombre y edad junto al sujeto), de dónde viene (2 fotos en marco), frase de
    4 palabras con recortes, espera (barra de carga), giro (marco deslizando + edad), logro (bloque + palabras detrás del sujeto), su época
    (sitios web), cambio (palabra por palabra en dos planos), hoy (objeto sobre blanco), acción (botón), cierre con pregunta.
    Un truco que funciona: el objeto del final trae adentro la foto del principio.
@@ -101,7 +103,7 @@ Todo plano lleva `"look":"none"` y `"finish":LIMPIO` (si no, el motor aplica `te
 - Palabra gigante: una sola palabra visible, entre x 0.07 y 0.93; tira azul distinta en cada estado.
 - `bt_recorte`: cada palabra llega en el mismo cuadro que su recorte; el último recorte cabe completo en el cuadro.
 - `bt_detras`: se leen las tres palabras aunque el sujeto las tape en parte (mínimo la mitad de cada una visible).
-- Marco deslizando: avanza lo mismo en cada cuadro y no rebota; la flecha aparece antes de que se detenga.
+- Marco deslizando: avanza lo mismo en cada cuadro y no rebota; la etiqueta aparece antes de que se detenga.
 - Bloque `fade`: en el cuadro 4 se ve gris translúcido, en el 16 blanco pleno.
 - `npx hyperframes measure cuts` del resultado: ningún fundido entre planos; `measure look --compare` contra la referencia.
 - Nada de personas reales reconocibles, marcas ni capturas de sitios ajenos.
@@ -120,7 +122,7 @@ Todo plano lleva `"look":"none"` y `"finish":LIMPIO` (si no, el motor aplica `te
 - El original usa una grotesca comercial más estrecha; con Inter/Montserrat el plugin condensa la cifra gigante para que quepa.
 - Las fotos de 1946–69 son en blanco y negro (teñidas en cálido); el reel usa fotos familiares a color de una sola persona. Con las tuyas a color pon `look_foto` en `none`.
 - Sitios y cielo son ilustración por código, menos ricos que las capturas reales del original.
-- La flecha del original aparece casi de golpe; `trazo` mayor que 2 es una variante, no lo medido.
+- La flecha del original no se reproduce: va solo la etiqueta.
 
 ## Formatos: 16:9 y 9:16
 
@@ -137,7 +139,7 @@ Arriba, seis momentos del ejemplo en 16:9; abajo, seis en 9:16. Si tu material e
   - fotos en marco apaisado arriba, `caja` [0.06, 0.15, 0.88, 0.36]; el bloque va DEBAJO del marco (x 0.06, y 0.60), no encima; la foto que desliza entra con `dx` −0.95;
   - recortes a cuadro lleno: las cuatro palabras en columna arriba a la izquierda, la franja azul a la derecha y el grupo abajo;
   - texto detrás del astronauta: se encuadra a la persona en la mitad DERECHA y la frase queda arriba a la izquierda (x 0.07, y0 0.215);
-  - flecha + nombre: `de` [0.36, 0.68] → `a` [0.50, 0.50]; flecha + edad bajo el marco: `de` [0.30, 0.655] → `a` [0.50, 0.52];
+  - etiqueta de nombre: `de` [0.36, 0.68] → `a` [0.50, 0.50]; etiqueta de edad bajo el marco: `de` [0.30, 0.655] → `a` [0.50, 0.52];
   - barra de carga de 0.10 a 0.90 del ancho centrada en y 0.45 (`"y"` la mueve), misma celda de 24 px;
   - sitio a pantalla con `zoom_pagina` 2.0 (una columna, sin menú); ventanas [0.06, 0.15, 0.88, 0.42] con la frase debajo (y 0.675);
   - mano sobre blanco: texto arriba (y 0.235) y el celular abajo, `alto` 1.05 en (0.56, 0.705); botón apaisado con el cursor llegando a (0.80, 0.435).

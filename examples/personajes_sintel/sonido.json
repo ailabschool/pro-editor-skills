@@ -195,6 +195,15 @@
    "que": "palabra que pesa"
   },
   {
+   "s": 26.125,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra la ventana"
+  },
+  {
    "s": 26.792,
    "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
    "vol": -4,

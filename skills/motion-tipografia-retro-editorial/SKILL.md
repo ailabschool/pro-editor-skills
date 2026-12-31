@@ -40,7 +40,7 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 | Cuadros | Tarjeta | Piezas |
 |---|---|---|
 | 0–47 | Gancho | `panel` despintado (`oxido`) con orilla en picos, `cutout` y estrella; la frase, en el negro. El cuadro 0 ya funciona de portada |
-| 48–89 | Negro, esquinas opuestas | apoyo arriba a la izquierda, clave abajo a la derecha y `tacha` |
+| 48–89 | Negro, esquinas opuestas | apoyo arriba a la izquierda, clave abajo a la derecha |
 | 90–141 | Blanco, dos pares chicos al centro | `block` + `link` + rojo en cursiva |
 | 142–191 | Rojo rociado (`aerosol`) | `pop_image` que sube y cambia de foto cada 9 cuadros |
 | 192–239 | Media pantalla | `toma` + `panel` ámbar con rayos apenas visibles; las palabras se apilan al centro |
@@ -63,7 +63,7 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 4. **Todo se mueve un poco**: la tarjeta crece cerca de 3 % de principio a fin, los recortes crecen un poco más que el fondo y se balancean cada 4–6 cuadros.
 5. **Color**: negro rayado una de cada dos tarjetas; las demás, rojo, crema, blanco, verde u ocre, siempre apagados y con textura. Nunca dos de color seguidas de más de tres.
 6. **Dorado `#f0c04a` para la clave; rojo `#b8221f`** solo sobre blanco o crema. Sobre rojo, la clave va en blanco y cursiva.
-7. **Una sola marca por tarjeta**: óvalo, corchetes, tachón o línea. Sin destellos ni calcomanías de relleno.
+7. **Una sola marca por tarjeta**: corchetes o línea de unión. Nada de óvalos ni tachones (ya no se dibujan). Sin destellos ni calcomanías de relleno.
 8. La foto ilustra la palabra que se lee en ese momento; si no la ilustra, no va.
 
 ## Piezas de `re_card`
@@ -77,7 +77,7 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 | `pop_image` | foto impresa con sombra de color desfasada | `srcs`, `every`, `swap_from`, `w`, `h`, `rz`, `rise`, `shadow`, `impresa`, `look` |
 | `circle` | recorte circular | `srcs`, `every`, `r`, `spin`, `gira`, `ring` |
 | `dots_image` | foto con marco de puntos | `srcs`, `every`, `x0..y1`, `color`, `dot`, `b` |
-| `tacha` · `link` · `oval` · `brackets` | marcas a mano | `x0`, `y0`, `x1`, `y1`, `dur`, `w`, `color` |
+| `link` · `brackets` | línea de unión y corchetes (`tacha` y `oval` ya no se dibujan) | `x0`, `y0`, `x1`, `y1`, `dur`, `w`, `color` |
 | `sparkle` · `sticker` · `icons` · `pop_tile` · `parens` · `disc` · `brand` | adornos y cierre | ver `references/escenas.md` |
 
 Toda pieza lleva `at` (cuadro en que entra) y acepta `hasta` (cuadro en que se quita). En el plano: `bg`, `tex` (`vhs`, `aerosol`, `paint`, `paper`, `none`), `guides`, `push`, `tinta` (0–1), `ancho` (1.13 = letra 13 % más ancha), `plata` (brillo del blanco), `face` (`Sora`, `Fredoka`, `Montserrat-ExtraBold`). Transición: `"tin": {"type": "re_iris", "frames": 6, "color": "#c9191a", "x": .77, "y": .52, "r": .26}`.
@@ -97,7 +97,7 @@ Toda pieza lleva `at` (cuadro en que entra) y acepta `hasta` (cuadro en que se q
 5. Cambia `build_edl.py`; cada `h(a, b)` es horizontal y vertical. Revisa el último cuadro de cada tarjeta: ahí el empuje es máximo.
 6. Renderiza una vez: `python3 scripts/kit/proedit.py edl_169.json salida.mp4`.
 
-**Antes de entregar**: ningún texto toca la orilla en el último cuadro; el tachón, el óvalo y los corchetes dejan leer la palabra; el nombre de la variante coincide con el objeto; crédito a cada foto.
+**Antes de entregar**: ningún texto toca la orilla en el último cuadro; los corchetes dejan leer la palabra; el nombre de la variante coincide con el objeto; crédito a cada foto.
 
 ## Formatos: 16:9 y 9:16
 `python3 build_edl.py --formato 16:9` o `--formato 9:16` (sin la opción, los dos): `edl_169.json` y `edl_916.json`, más `edl_ailab_169.json` y `edl_ailab_916.json`.
@@ -114,7 +114,7 @@ Toda pieza lleva `at` (cuadro en que entra) y acepta `hasta` (cuadro en que se q
 - Composición corregida contra el reel: la letra bajó casi a la mitad, volvió el aire y se fueron el azul puro, las orillas blancas y los destellos.
 - Letra más ancha, con tinta irregular y arranque plateado, más cercana a la de la referencia.
 - Texturas nuevas: lámina despintada (`oxido`), rociado de granito (`aerosol`), orilla en picos con segunda hoja y objeto fantasma en el panel.
-- Ejemplo con fotos a color y objetos recortados, media pantalla con rayos, panel diagonal con variantes, iris de color y tachón.
+- Ejemplo con fotos a color y objetos recortados, media pantalla con rayos, panel diagonal con variantes, iris de color.
 
 **Nivel de paridad**: comparada a ojo, tarjeta contra tarjeta, con el reel. Lo que sigue por debajo: la referencia tiene personas filmadas en sus medias pantallas y aquí hay manos y objetos; sus ilustraciones a mano y su cartel de producto armado por piezas no están.
 

@@ -421,7 +421,7 @@
    },
    "gfx": [
     {
-     "type": "te_tachado",
+     "type": "te_apagado",
      "start": 0,
      "dur": 54,
      "texto": "nadie te lo va a explicar",

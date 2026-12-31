@@ -124,7 +124,7 @@ ros = dict(src=S + "rostro.mp4", ax=.5, ay=.44, z=1.0)
 def hoja(x, y, w, rot, **kw):
     return dict(x=x, y=y, w=w, rot=rot, **kw)
 a = [hoja(F(.615, .36), F(.50, .40), F(.40, .56), -3, src=S + "vaquero_acomoda.mp4", **{"in": 2.1}, ax=.70, ay=.32, z=1.9, modo="foto", ar=1.2, margen=.07, seed=4),
-     hoja(F(.765, .62), F(.62, .56), F(.48, .66), 4, **ros, **{"in": .4}, tacha=2, tacha_en=[.5, .44], ar=1.08, margen=.10, seed=5)]
+     hoja(F(.765, .62), F(.62, .56), F(.48, .66), 4, **ros, **{"in": .4}, ar=1.08, margen=.10, seed=5)]
 reja = {"text": TEXTO["reja"], "x": F(.655, .30), "y": F(.095, .115), "cols": 2, "rows": 5, "size": F(.085, .105), "color": ACENTO, "font": SA}
 shots.append({"scene": "tp_papel", "dur": 1, "fondo": "#000000", "hojas": a, "rejilla": reja})
 shots.append({"scene": "tp_papel", "dur": 1, "fondo": "#fdf9fc", "hojas": a})
@@ -132,10 +132,10 @@ shots.append({"scene": "tp_papel", "dur": 2, "fondo": "#000000", "hojas": [
     hoja(F(.47, .50), F(.50, .45), F(.66, .84), -2, **ros, **{"in": 1.2}, ar=1.12, margen=.08, seed=6),
     hoja(F(.60, .68), F(.70, .60), F(.25, .34), 7, src=S + "camino.mp4", **{"in": .5}, ax=.68, ay=.62, z=2.4, modo="foto", ar=1.15, margen=.08, seed=7)]})
 shots.append({"scene": "tp_papel", "dur": 2, "fondo": "#000000", "hojas": [
-    hoja(F(.355, .30), F(.46, .34), F(.46, .58), -5, **ros, **{"in": 2.0}, tacha=3, tacha_en=[.48, .42], ar=1.1, margen=.09, seed=8),
+    hoja(F(.355, .30), F(.46, .34), F(.46, .58), -5, **ros, **{"in": 2.0}, ar=1.1, margen=.09, seed=8),
     hoja(F(.63, .70), F(.42, .40), F(.42, .54), 4, src=S + "sien.mp4", **{"in": .5}, ax=.55, ay=.42, z=1.25, ar=1.05, margen=.09, seed=9),
     hoja(F(.525, .44), F(.70, .60), F(.44, .58), 1, src=S + "vaquero_saluda.mp4", **{"in": .5}, ax=.68, ay=.34, z=1.9, modo="foto", ar=.92, margen=.07, seed=10),
-    hoja(F(.50, .55), F(.40, .46), F(.27, .36), -2, **ros, **{"in": 2.8}, tacha=1, tacha_en=[.5, .42], ar=1.1, margen=.05, seed=11)]})
+    hoja(F(.50, .55), F(.40, .46), F(.27, .36), -2, **ros, **{"in": 2.8}, ar=1.1, margen=.05, seed=11)]})
 
 # 7 · 179–195 · negro: la tiza lo dibuja de un solo trazo (es el borde real del plano 9)
 TARDE = {"src": S + "vaquero_saluda.mp4", "in": .50, "enc": F({"w": 1.0, "ax": .5, "ay": .5, "x": .5, "y": .5}, {"w": 1.95, "ax": .67, "ay": 1.0, "x": .52, "y": .97})}

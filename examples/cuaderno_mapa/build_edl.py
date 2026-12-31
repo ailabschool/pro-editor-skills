@@ -3,7 +3,7 @@
   0-68    gancho: escritorio con mano; frase serif MUY espaciada, una palabra por corte (9-6-6-12-5-5-23 cuadros),
           metida entre capas (detrás del lápiz y de lo que está cerca; delante del resto).
   69-180  mapa mental: 17 "fotos" fijas de la misma hoja, cada una con una palabra más y otro encuadre
-          (6-6-9-6-5-7-7-5-9-6-6-6-9-6-6-8-5 cuadros); desde la 12.ª aparecen tachados y al final garabatos.
+          (6-6-9-6-5-7-7-5-9-6-6-6-9-6-6-8-5 cuadros); sin tachados ni garabatos (regla de la casa).
   181-220 dibujo a lápiz en cámara rápida (vista rasante).
   221-239 macro de ojo cerrado que se abre en el cuadro 10 del plano.
   240-341 cuaderno cenital: la hoja se hace bola (22 cuadros), sale lanzada y revela el dibujo; palabra final de color
@@ -63,7 +63,7 @@ for j, d in enumerate(DUR):
     cam = {"x": x + random.uniform(-.035, .035), "y": y + random.uniform(-.03, .03), "ancho": ANCHO[j] * (.68 if V916 else 1), "rz": random.uniform(-7, 7)}
     if j == 16:
         cam.update(x=.5, y=.52, rz=-4)
-    sh = {"scene": "cm_hoja", "dur": d, "look": "none", "hasta": j + 1, "tachadas": TACH.get(j, []), "garabatos": GARAB.get(j, []),
+    sh = {"scene": "cm_hoja", "dur": d, "look": "none", "hasta": j + 1,
           "vista": cam, "luz": {"ang": random.choice([-150, -135, -120, -160]), "lo": random.uniform(.42, .56),
                               "hi": random.uniform(1.12, 1.2), "vig": .22}}
     if TRAZA:
@@ -91,7 +91,7 @@ if AILAB:
     if V916:  # CTA dentro del área segura de Reels
         gfx[1].update(y=.73, alto=.03, ancho_max=.84, tracking=.08)
 shots.append({"scene": "cm_arrugado", "dur": 102, "look": "none", "dibujo": "src/manos_cma_2009_120%s.jpg" % ("_v" if V916 else ""), "dib_limpio": True, "dib_w": .92, "dib_h": .94,
-              "hasta": 17, "tachadas": TACH[16], "garabatos": GARAB[16], "arruga": [0, 22], "sale": [24, 48],
+              "hasta": 17, "arruga": [0, 22], "sale": [24, 48],
               "mesa": "#d9966a", "papel": "#cf9d8d", "dib_fuerza": 1.35, "luz": {"ang": 170, "lo": .55, "hi": 1.12, "vig": .55}, "gfx": gfx})
 
 edl = {"w": 1080 if V916 else 1920, "h": 1920 if V916 else 1080, "fps": 30,

@@ -2,7 +2,7 @@
 
 **Idea:** parece valiente, pero tiene miedo todo el camino; por eso a ti te deja temblar y seguir.
 
-**37 s** · 12 tramos · ruta «pistas» · ritmo calma: cambia de toma cada 1.7 s más o menos · tiempos ESTIMADOS
+**37 s** · 12 tramos · ruta «pistas» · ritmo calma: cambia de toma cada 1.4 s más o menos · tiempos ESTIMADOS
 
 | # | Seg. | Dura | La voz | Qué hace | Se muestra con | Composición | Skill |
 |---|---|---|---|---|---|---|---|
