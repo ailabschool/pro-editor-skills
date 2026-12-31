@@ -2,7 +2,7 @@
 
 **Idea:** parece valiente, pero tiene miedo todo el camino; por eso a ti te deja temblar y seguir.
 
-**37 s** · 12 tramos · ruta «pistas» · ritmo calma: cambia de toma cada 3 s más o menos · tiempos ESTIMADOS
+**37 s** · 12 tramos · ruta «pistas» · ritmo calma: cambia de toma cada 1.7 s más o menos · tiempos ESTIMADOS
 
 | # | Seg. | Dura | La voz | Qué hace | Se muestra con | Composición | Skill |
 |---|---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@
 - **4 · siluetas.** También sirve: duotono, iris, tubo.
 - **6 · manuscrito.** También sirve: remate, neon, repartido.
 - **7 · marco.** También sirve: neon, repartido, collage.
-- **8 · cuaderno.** También sirve: tachado, remate, gigante.
+- **8 · cuaderno.** También sirve: apagado, rafaga, remate.
 
 ## Atención
 

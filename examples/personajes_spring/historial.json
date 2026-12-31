@@ -156,7 +156,7 @@
     "escena",
     "gigante",
     "senala",
-    "tachado",
+    "apagado",
     "manuscrito",
     "neon",
     "firma"
@@ -199,8 +199,8 @@
      "detalle con tiza"
     ],
     [
-     "tachado",
-     "abajo"
+     "apagado",
+     "papel"
     ],
     [
      "manuscrito",
@@ -212,7 +212,7 @@
     ],
     [
      "firma",
-     "con línea, abajo"
+     "abajo"
     ]
    ],
    "tramos": [
@@ -264,7 +264,7 @@
     [
      26.14,
      2.6,
-     "tachado"
+     "apagado"
     ],
     [
      28.73,
@@ -297,7 +297,7 @@
     "suave": "cursiva"
    },
    "orden": [
-    "titular",
+    "rafaga",
     "escalera",
     "detras",
     "cargos",
@@ -313,8 +313,8 @@
    ],
    "variantes": [
     [
-     "titular",
-     "arriba, con gótica"
+     "rafaga",
+     "arriba, con resplandor"
     ],
     [
      "escalera",
@@ -350,7 +350,7 @@
     ],
     [
      "cuaderno",
-     "papel, subrayado"
+     "papel"
     ],
     [
      "casillas",
@@ -362,14 +362,14 @@
     ],
     [
      "firma",
-     "arriba, sin línea"
+     "arriba"
     ]
    ],
    "tramos": [
     [
      0.0,
      3.83,
-     "titular"
+     "rafaga"
     ],
     [
      3.83,
