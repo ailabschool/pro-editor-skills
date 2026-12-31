@@ -498,6 +498,7 @@ def _escritura(W, H, seed, estado, dens):
 
 
 def tg_garabatos(A, B, i, n, p, seed):
+    return B                                             # prohibido tachar con rayones: queda en corte seco
     H, W = B.shape[:2]
     u = min(W, H)
     dens = max(.3, p.get("trazos", 46) / 46.0)

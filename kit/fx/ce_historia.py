@@ -643,7 +643,7 @@ def _carta(R, c, i, tick):
         _sol(art, .5, .42, 12, i * .012, "#ff9a47")
         spr = _heroe(tick, "jarras", 22 + 10 * math.sin(i * .05), -10, 2.5, "blanco", (760, 640), 1.42, 1.0, tick / 12.0)
         B.pega(art, spr[0], spr[1], aw / 2 - 380, ah - 640 + 6)
-    tc = c.get("tacha")
+    tc = None                                            # prohibido tachar
     if tc is not None and i >= tc:
         u = B.ease((i - tc) / 4.0, "out")
         for (a_, b_) in (((.08, .10), (.92, .90)), ((.92, .10), (.08, .90))):

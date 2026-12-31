@@ -1096,7 +1096,7 @@ def pc_matchcut(R, s, i, k):
         e = PE.EASE["out"](PE.clamp((lo + 1) / 6.0))
         _tx(f, rb[len(com):], xx + w, y + (1 - e) * .022 * u, pt, CURS, s.get("acento", "#b3341d"), -.01, a=PE.clamp((lo + 2) / 4.0))
         wb = _anc(rb[len(com):], pt, CURS, -.01)              # subrayado que se traza bajo lo que cambió
-        _caja(f, xx + w, y + pt * .52, xx + w + wb * _e(i, corte + 3, 12, "inout"), y + pt * .52 + max(2, .0035 * u), 0, s.get("acento", "#b3341d"))
+        # sin subrayado: lo que cambió ya va en color de acento
     return f
 
 

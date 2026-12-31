@@ -2064,7 +2064,7 @@ def ig_punta(R, s, i, k):
     a, b = np.maximum(0, ln.min(0) - cap * .5).astype(int), np.minimum([pag.shape[1], pag.shape[0]], ln.max(0) + cap * .5).astype(int)
     roi = pag[a[1]:b[1], a[0]:b[0]]
     guarda = roi.copy()
-    if i >= ini:
+    if False:                                                 # prohibido subrayar: el lápiz recorre la palabra sin dejar raya
         m = np.zeros(roi.shape[:2], np.uint8)
         cv2.polylines(m, [np.int32(np.round((ln[:n] - a) * 16))], False, 255, max(1, int(cap * s.get("grueso", .13))), cv2.LINE_AA, 4)
         di = _memo(("dl", roi.shape[:2]), lambda: np.clip(105 + cv2.GaussianBlur(_rng("dl").normal(0, 1, roi.shape[:2]).astype(np.float32), (0, 0), max(.6, 1.4 * K)) * 190, 0, 255).astype(np.uint8))
