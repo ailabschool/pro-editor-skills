@@ -1,0 +1,141 @@
+{
+ "episodio": "Spring",
+ "ruta": "pistas",
+ "ritmo": "calma",
+ "identidad": {
+  "ritmo": "calma",
+  "piel": "noche",
+  "fondo": "#06171d",
+  "tinta": "#eef2ea",
+  "acento": "#ff9238",
+  "fuerte": "editorial",
+  "suave": "media",
+  "mayus": false
+ },
+ "orden": [
+  "neon",
+  "compara",
+  "linea",
+  "siluetas",
+  "escena",
+  "manuscrito",
+  "marco",
+  "cuaderno",
+  "tubo",
+  "limpia",
+  "apilado",
+  "firma"
+ ],
+ "variantes": [
+  [
+   "neon",
+   "resplandor abajo"
+  ],
+  [
+   "compara",
+   "dos tomas"
+  ],
+  [
+   "linea",
+   "línea al centro"
+  ],
+  [
+   "siluetas",
+   "negro y acento, a sangre"
+  ],
+  [
+   "escena",
+   "en banda"
+  ],
+  [
+   "manuscrito",
+   "tiza en banda"
+  ],
+  [
+   "marco",
+   "reloj desde arriba"
+  ],
+  [
+   "cuaderno",
+   "papel, texto arriba"
+  ],
+  [
+   "tubo",
+   "tubo con titular"
+  ],
+  [
+   "limpia",
+   "sola"
+  ],
+  [
+   "apilado",
+   "arriba, con aire"
+  ],
+  [
+   "firma",
+   "apilada a todo el ancho"
+  ]
+ ],
+ "tramos": [
+  [
+   0.0,
+   2.29,
+   "neon"
+  ],
+  [
+   2.29,
+   3.21,
+   "compara"
+  ],
+  [
+   5.5,
+   3.52,
+   "linea"
+  ],
+  [
+   9.02,
+   2.6,
+   "siluetas"
+  ],
+  [
+   11.62,
+   2.4,
+   "escena"
+  ],
+  [
+   14.02,
+   2.9,
+   "manuscrito"
+  ],
+  [
+   16.92,
+   4.0,
+   "marco"
+  ],
+  [
+   20.92,
+   3.52,
+   "cuaderno"
+  ],
+  [
+   24.44,
+   2.6,
+   "tubo"
+  ],
+  [
+   27.04,
+   2.0,
+   "limpia"
+  ],
+  [
+   29.04,
+   3.83,
+   "apilado"
+  ],
+  [
+   32.87,
+   4.0,
+   "firma"
+  ]
+ ]
+}

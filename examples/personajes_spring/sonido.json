@@ -1,0 +1,172 @@
+{
+ "idea": "Cuerda suave que respira con ella. Baja cuando cierra los ojos y se abre cuando amanece.",
+ "dur": 36.875,
+ "musica": {
+  "titulo": "Mountains",
+  "autor": "Andrew Ev",
+  "url": "https://assets.mixkit.co/music/187/187.mp3",
+  "tramos": [
+   {
+    "de": 0.0,
+    "a": 13.88,
+    "vol": -1,
+    "sale": 0.08,
+    "que": "desde el primer cuadro"
+   },
+   {
+    "de": 14.0,
+    "a": 16.817,
+    "vol": -13,
+    "agudos": 1100,
+    "entra": 0.2,
+    "sale": 0.1,
+    "que": "se queda lejos: aquí duele"
+   },
+   {
+    "de": 16.917,
+    "a": 32.825,
+    "vol": -1,
+    "entra": 0.02,
+    "sale": 0.25,
+    "que": "vuelve"
+   },
+   {
+    "de": 33.875,
+    "a": 36.875,
+    "vol": -4,
+    "entra": 0.05,
+    "sale": 1.2,
+    "que": "firma"
+   }
+  ]
+ },
+ "efectos": [
+  {
+   "s": 0.875,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -2,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 2.292,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra Fíjate en ella: tiene"
+  },
+  {
+   "s": 3.167,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra miedo todo el tiempo"
+  },
+  {
+   "s": 10.125,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 14.0,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra la ventana"
+  },
+  {
+   "s": 14.875,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 16.917,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav",
+   "vol": -11,
+   "pico": 0.11,
+   "antes": 0.08,
+   "cola": 0.3,
+   "que": "TIEMBLA"
+  },
+  {
+   "s": 17.125,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav",
+   "vol": -11,
+   "pico": 0.11,
+   "antes": 0.08,
+   "cola": 0.3,
+   "que": "DUDA"
+  },
+  {
+   "s": 17.375,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav",
+   "vol": -11,
+   "pico": 0.11,
+   "antes": 0.08,
+   "cola": 0.3,
+   "que": "ENCIENDE"
+  },
+  {
+   "s": 20.917,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra la ventana"
+  },
+  {
+   "s": 22.458,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 24.458,
+   "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
+   "vol": -2,
+   "pico": 0.17,
+   "antes": 0.08,
+   "cola": 1.1,
+   "que": "golpe: Y  _amanece_"
+  },
+  {
+   "s": 30.833,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 33.875,
+   "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
+   "vol": -5,
+   "pico": 0.17,
+   "antes": 0.08,
+   "cola": 1.1,
+   "que": "yo soy ese"
+  }
+ ],
+ "sale": 1.0
+}

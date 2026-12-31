@@ -1,0 +1,397 @@
+{
+ "personaje": "Spring",
+ "obra": "Spring (2019)",
+ "ruta": "pistas",
+ "idea": {
+  "parece": "valiente",
+  "en_realidad": "tiene miedo todo el camino",
+  "por_eso_a_ti": "te deja temblar y seguir"
+ },
+ "identidad": {
+  "ritmo": "calma",
+  "piel": "noche",
+  "fondo": "#06171d",
+  "tinta": "#eef2ea",
+  "acento": "#ff9238",
+  "fuerte": "editorial",
+  "suave": "media",
+  "mayus": false
+ },
+ "pregunta": {
+  "abre": 1,
+  "cierra": 10
+ },
+ "material": {
+  "abre": {
+   "src": "src/abre.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "anochece": {
+   "src": "src/anochece.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "aprieta": {
+   "src": "src/aprieta.mp4",
+   "in": 0,
+   "foco": [
+    0.64,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "baston": {
+   "src": "src/baston.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "brilla": {
+   "src": "src/brilla.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.42
+   ],
+   "zoom": 1.0
+  },
+  "calor": {
+   "src": "src/calor.mp4",
+   "in": 0,
+   "foco": [
+    0.45,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "camina": {
+   "src": "src/camina.mp4",
+   "in": 0,
+   "foco": [
+    0.55,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "chica": {
+   "src": "src/chica.mp4",
+   "in": 0,
+   "foco": [
+    0.55,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "costillas": {
+   "src": "src/costillas.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "duda": {
+   "src": "src/duda.mp4",
+   "in": 0,
+   "foco": [
+    0.52,
+    0.4
+   ],
+   "zoom": 1.0,
+   "luz": 1.4
+  },
+  "enorme": {
+   "src": "src/enorme.mp4",
+   "in": 0,
+   "foco": [
+    0.45,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "flor": {
+   "src": "src/flor.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "frente": {
+   "src": "src/frente.mp4",
+   "in": 0,
+   "foco": [
+    0.28,
+    0.5
+   ],
+   "zoom": 1.15,
+   "luz": 2.2
+  },
+  "fuego": {
+   "src": "src/fuego.mp4",
+   "in": 0,
+   "foco": [
+    0.55,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "hielo": {
+   "src": "src/hielo.mp4",
+   "in": 0,
+   "foco": [
+    0.4,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "humo": {
+   "src": "src/humo.mp4",
+   "in": 0,
+   "foco": [
+    0.55,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "juega": {
+   "src": "src/juega.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.45
+   ],
+   "zoom": 1.0,
+   "luz": 1.8
+  },
+  "levanta": {
+   "src": "src/levanta.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "mira": {
+   "src": "src/mira.mp4",
+   "in": 0,
+   "foco": [
+    0.52,
+    0.4
+   ],
+   "zoom": 1.0,
+   "luz": 1.5
+  },
+  "nubes": {
+   "src": "src/nubes.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "ojos": {
+   "src": "src/ojos.mp4",
+   "in": 0,
+   "foco": [
+    0.38,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "pata": {
+   "src": "src/pata.mp4",
+   "in": 0,
+   "foco": [
+    0.4,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "perro": {
+   "src": "src/perro.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.2,
+   "luz": 1.7
+  },
+  "sol": {
+   "src": "src/sol.mp4",
+   "in": 0,
+   "foco": [
+    0.4,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "susto": {
+   "src": "src/susto.mp4",
+   "in": 0,
+   "foco": [
+    0.34,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "traga": {
+   "src": "src/traga.mp4",
+   "in": 0,
+   "foco": [
+    0.44,
+    0.4
+   ],
+   "zoom": 1.0
+  }
+ },
+ "tramos": [
+  {
+   "intencion": "pregunta",
+   "frase": "¿Cómo se ve alguien *valiente*?",
+   "tomas": [
+    "mira",
+    "duda"
+   ],
+   "fija": "neon"
+  },
+  {
+   "intencion": "detalle",
+   "frase": "Fíjate en ella: tiene *miedo* todo el tiempo",
+   "tomas": [
+    "susto",
+    "ojos"
+   ]
+  },
+  {
+   "intencion": "narra",
+   "frase": "Sube sola, con su perro, a despertar la _primavera_",
+   "tomas": [
+    "perro",
+    "juega",
+    "frente"
+   ]
+  },
+  {
+   "intencion": "teme",
+   "frase": "Y arriba la espera algo *enorme*",
+   "tomas": [
+    "enorme",
+    "costillas",
+    "pata"
+   ]
+  },
+  {
+   "intencion": "escena",
+   "frase": "",
+   "tomas": [
+    "chica",
+    "baston",
+    "traga"
+   ],
+   "segundos": 2.4
+  },
+  {
+   "intencion": "confiesa",
+   "frase": "Cierra los ojos y *aprieta* el bastón",
+   "tomas": [
+    "aprieta",
+    "traga"
+   ]
+  },
+  {
+   "intencion": "resume",
+   "frase": "Tiembla, duda, enciende y avanza",
+   "tomas": [
+    "fuego",
+    "calor",
+    "camina"
+   ],
+   "partes": [
+    "Tiembla",
+    {
+     "t": "Duda",
+     "dice": "duda"
+    },
+    {
+     "t": "Enciende",
+     "dice": "enciende"
+    },
+    {
+     "t": "y avanza.",
+     "dice": "y"
+    }
+   ],
+   "remate": true,
+   "gesto": true,
+   "segundos": 4
+  },
+  {
+   "intencion": "corrige",
+   "frase": "El miedo no se le quita. *Camina con él*",
+   "tomas": [
+    "levanta",
+    "anochece"
+   ]
+  },
+  {
+   "intencion": "golpe",
+   "frase": "Y _amanece_",
+   "tomas": [
+    "sol",
+    "nubes",
+    "humo"
+   ],
+   "fija": "tubo",
+   "palabra": "amanece",
+   "segundos": 2.6
+  },
+  {
+   "intencion": "respira",
+   "frase": "",
+   "tomas": [
+    "flor",
+    "hielo"
+   ],
+   "segundos": 2
+  },
+  {
+   "intencion": "a_ti",
+   "frase": "Valiente no es quien no tiembla. Es quien *va temblando*",
+   "tomas": [
+    "brilla",
+    "abre"
+   ],
+   "fija": "apilado"
+  },
+  {
+   "intencion": "firma",
+   "frase": "Yo soy ese",
+   "tomas": [
+    "abre"
+   ],
+   "segundos": 4,
+   "texto": "yo soy ese."
+  }
+ ],
+ "palabras": null,
+ "etiquetas": false,
+ "historial": "historial.json"
+}
