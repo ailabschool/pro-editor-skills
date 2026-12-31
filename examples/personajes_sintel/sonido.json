@@ -1,0 +1,235 @@
+{
+ "idea": "Tambores que empujan la búsqueda. Se callan cuando lo mata y no vuelven hasta que entiende a quién mató.",
+ "dur": 38.458,
+ "musica": {
+  "titulo": "Epical Drums 04",
+  "autor": "Grigoriy Nuzhny",
+  "url": "https://assets.mixkit.co/music/679/679.mp3",
+  "tramos": [
+   {
+    "de": 0.0,
+    "a": 24.047,
+    "vol": -1,
+    "sale": 0.08,
+    "que": "desde el primer cuadro"
+   },
+   {
+    "de": 24.167,
+    "a": 30.607999999999997,
+    "vol": -13,
+    "agudos": 1100,
+    "entra": 0.2,
+    "sale": 0.1,
+    "que": "se queda lejos: aquí duele"
+   },
+   {
+    "de": 30.708,
+    "a": 34.783,
+    "vol": -1,
+    "entra": 0.02,
+    "sale": 0.25,
+    "que": "vuelve"
+   },
+   {
+    "de": 35.833,
+    "a": 38.458,
+    "vol": -4,
+    "entra": 0.05,
+    "sale": 1.2,
+    "que": "firma"
+   }
+  ]
+ },
+ "efectos": [
+  {
+   "s": 2.0,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -2,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 4.125,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 4.125,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra la ventana"
+  },
+  {
+   "s": 6.75,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav",
+   "vol": -11,
+   "pico": 0.12,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "casillas"
+  },
+  {
+   "s": 7.044,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav",
+   "vol": -11,
+   "pico": 0.12,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "casillas"
+  },
+  {
+   "s": 7.338,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav",
+   "vol": -11,
+   "pico": 0.12,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "casillas"
+  },
+  {
+   "s": 7.632,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav",
+   "vol": -11,
+   "pico": 0.12,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "casillas"
+  },
+  {
+   "s": 7.926,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav",
+   "vol": -11,
+   "pico": 0.12,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "casillas"
+  },
+  {
+   "s": 8.22,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav",
+   "vol": -11,
+   "pico": 0.12,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "casillas"
+  },
+  {
+   "s": 10.833,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 12.25,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra Lo busca en la nieve,"
+  },
+  {
+   "s": 12.708,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra en el desierto,"
+  },
+  {
+   "s": 13.375,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra en la selva,"
+  },
+  {
+   "s": 14.708,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra años."
+  },
+  {
+   "s": 17.333,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 22.958,
+   "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
+   "vol": -2,
+   "pico": 0.17,
+   "antes": 0.08,
+   "cola": 1.1,
+   "que": "golpe: _MATA_"
+  },
+  {
+   "s": 24.833,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 26.792,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 29.417,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 31.833,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 35.833,
+   "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
+   "vol": -5,
+   "pico": 0.17,
+   "antes": 0.08,
+   "cola": 1.1,
+   "que": "yo soy ese"
+  }
+ ],
+ "sale": 1.0
+}
