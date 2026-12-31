@@ -1,0 +1,444 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "shots": [
+  {
+   "piel": "noche",
+   "acento": "#ff9238",
+   "fuerte": "editorial",
+   "suave": "media",
+   "fondo": "#06171d",
+   "tinta": "#eef2ea",
+   "mayus": false,
+   "scene": "pj_titular",
+   "dur": 55,
+   "planos": [
+    {
+     "src": "src/mira.mp4",
+     "in": 0,
+     "foco": [
+      0.52,
+      0.4
+     ],
+     "zoom": 1.0,
+     "luz": 1.5
+    }
+   ],
+   "plantilla": "abajo",
+   "brillo": 1.0,
+   "texto": "¿Cómo se ve alguien / *valiente?*",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21
+   ],
+   "obra": "SPRING (2019)"
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff9238",
+   "fuerte": "editorial",
+   "suave": "media",
+   "fondo": "#06171d",
+   "tinta": "#eef2ea",
+   "mayus": false,
+   "scene": "pj_franjas",
+   "dur": 77,
+   "clean": true,
+   "items": [
+    {
+     "src": {
+      "src": "src/susto.mp4",
+      "in": 0,
+      "foco": [
+       0.34,
+       0.4
+      ],
+      "zoom": 1.0
+     },
+     "t": "Fíjate en ella: tiene",
+     "en": 0,
+     "cada": 4,
+     "acento": false
+    },
+    {
+     "src": {
+      "src": "src/ojos.mp4",
+      "in": 0,
+      "foco": [
+       0.38,
+       0.4
+      ],
+      "zoom": 1.0
+     },
+     "t": "miedo todo el tiempo",
+     "en": 21,
+     "cada": 4,
+     "acento": false
+    }
+   ],
+   "ocupa": 0.86,
+   "alto": 0.05
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff9238",
+   "fuerte": "editorial",
+   "suave": "media",
+   "fondo": "#06171d",
+   "tinta": "#eef2ea",
+   "mayus": false,
+   "scene": "pj_titular",
+   "dur": 84,
+   "planos": [
+    {
+     "src": "src/perro.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.2,
+     "luz": 1.7
+    }
+   ],
+   "plantilla": "centro",
+   "luz": 0.85,
+   "chico": 0.05,
+   "sombra": 0.7,
+   "texto": "+Sube sola, con su perro,+ / +a despertar la primavera+",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37,
+    43
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff9238",
+   "fuerte": "editorial",
+   "suave": "media",
+   "fondo": "#06171d",
+   "tinta": "#eef2ea",
+   "mayus": false,
+   "scene": "pj_titular",
+   "dur": 63,
+   "planos": [
+    {
+     "src": "src/enorme.mp4",
+     "in": 0,
+     "foco": [
+      0.45,
+      0.4
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "abajo",
+   "vela": 0.35,
+   "texto": "Y arriba la espera algo / %enorme%",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27
+   ],
+   "vira": "umbralrojo"
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff9238",
+   "fuerte": "editorial",
+   "suave": "media",
+   "fondo": "#06171d",
+   "tinta": "#eef2ea",
+   "mayus": false,
+   "scene": "pj_titular",
+   "dur": 57,
+   "planos": [
+    {
+     "src": "src/chica.mp4",
+     "in": 0,
+     "foco": [
+      0.55,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "banda",
+   "clean": true,
+   "caja_toma": [
+    0,
+    0.11,
+    1,
+    0.78
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff9238",
+   "fuerte": "editorial",
+   "suave": "media",
+   "fondo": "#06171d",
+   "tinta": "#eef2ea",
+   "mayus": false,
+   "scene": "pj_titular",
+   "dur": 70,
+   "planos": [
+    {
+     "src": "src/aprieta.mp4",
+     "in": 0,
+     "foco": [
+      0.64,
+      0.45
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "banda",
+   "clean": true,
+   "texto": "Cierra los ojos y / ~aprieta~ / el bastón",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff9238",
+   "fuerte": "editorial",
+   "suave": "media",
+   "fondo": "#06171d",
+   "tinta": "#eef2ea",
+   "mayus": false,
+   "scene": "pj_marco",
+   "dur": 96,
+   "clean": true,
+   "srcs": [
+    {
+     "src": "src/fuego.mp4",
+     "in": 0,
+     "foco": [
+      0.55,
+      0.45
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/calor.mp4",
+     "in": 0,
+     "foco": [
+      0.45,
+      0.45
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/camina.mp4",
+     "in": 0,
+     "foco": [
+      0.55,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "cambia": 32,
+   "lados": [
+    {
+     "lado": "arriba",
+     "t": "TIEMBLA",
+     "en": 0
+    },
+    {
+     "lado": "derecha",
+     "t": "DUDA",
+     "en": 5
+    },
+    {
+     "lado": "abajo",
+     "t": "ENCIENDE",
+     "en": 11
+    }
+   ],
+   "remate": {
+    "t": "y avanza.",
+    "en": 16
+   }
+  },
+  {
+   "piel": "papel",
+   "acento": "#ff9238",
+   "fuerte": "editorial",
+   "suave": "media",
+   "mayus": false,
+   "scene": "pj_titular",
+   "dur": 85,
+   "planos": [
+    {
+     "src": "src/levanta.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "ventanabaja",
+   "clean": true,
+   "texto": "El miedo no se le quita. / =*Camina con*= / =*él*=",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37,
+    43
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff9238",
+   "fuerte": "editorial",
+   "suave": "media",
+   "fondo": "#06171d",
+   "tinta": "#eef2ea",
+   "mayus": false,
+   "scene": "pj_titular",
+   "dur": 62,
+   "planos": [
+    {
+     "src": "src/sol.mp4",
+     "in": 0,
+     "foco": [
+      0.4,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "abajo",
+   "texto": "Y / _*amanece*_",
+   "tiempos": [
+    0,
+    5
+   ],
+   "vira": "tubo"
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff9238",
+   "fuerte": "editorial",
+   "suave": "media",
+   "fondo": "#06171d",
+   "tinta": "#eef2ea",
+   "mayus": false,
+   "scene": "pj_titular",
+   "dur": 48,
+   "planos": [
+    {
+     "src": "src/flor.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "abajo"
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff9238",
+   "fuerte": "editorial",
+   "suave": "media",
+   "fondo": "#06171d",
+   "tinta": "#eef2ea",
+   "mayus": false,
+   "scene": "pj_titular",
+   "dur": 92,
+   "planos": [
+    {
+     "src": "src/brilla.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.42
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "arriba",
+   "brillo": 0.5,
+   "texto": "Valiente no es quien no / tiembla. Es quien / *va* / *temblando*",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37,
+    43,
+    48
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff9238",
+   "fuerte": "editorial",
+   "suave": "media",
+   "fondo": "#06171d",
+   "tinta": "#eef2ea",
+   "mayus": false,
+   "scene": "pj_firma",
+   "dur": 96,
+   "clean": true,
+   "src": {
+    "src": "src/abre.mp4",
+    "in": 0,
+    "foco": [
+     0.42,
+     0.45
+    ],
+    "zoom": 1.0
+   },
+   "silencio": 24,
+   "frase": [
+    "yo",
+    "soy",
+    "ese."
+   ],
+   "tiempos": [
+    24,
+    30,
+    36
+   ],
+   "apilada": true
+  }
+ ],
+ "gfx": []
+}

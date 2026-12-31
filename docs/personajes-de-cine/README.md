@@ -1,29 +1,53 @@
 # Videos de personajes de cine y anime · serie «Soy ese»
 
+> **¿Vas a hacer un video?** Abre [FLUJO.md](FLUJO.md) o pídele al agente que use [`director-de-personajes`](../../skills/director-de-personajes/SKILL.md). Esta página es el detalle de las referencias y del QA.
+
 Guía práctica para montar el retrato de un personaje de principio a fin con las skills de este repo: qué se hace en cada paso, qué skill cargar y cómo revisar el corte **en movimiento**, con marcas de tiempo.
 
 Actualizado: 30 de diciembre de 2026.
 
 ## Índice
 
-1. [Cómo leer esta guía: aplicado y recomendación](#cómo-leer-esta-guía-aplicado-y-recomendación)
-2. [Flujo de inicio a fin](#flujo-de-inicio-a-fin)
-3. [Skills](#skills)
-4. [Voz, música, efectos y mapeo de palabras](#voz-música-efectos-y-mapeo-de-palabras)
-5. [Referencias](#referencias)
+1. [Skills propias de esta familia](#skills-propias-de-esta-familia)
+2. [Cómo leer esta guía: aplicado y recomendación](#cómo-leer-esta-guía-aplicado-y-recomendación)
+3. [Flujo de inicio a fin](#flujo-de-inicio-a-fin)
+4. [Skills](#skills)
+5. [Voz, música, efectos y mapeo de palabras](#voz-música-efectos-y-mapeo-de-palabras)
+6. [Referencias](#referencias)
    - [Thorfinn (aprobado, referencia prioritaria)](#thorfinn-aprobado-referencia-prioritaria)
    - [Askeladd](#askeladd)
-6. [QA en movimiento con marcas](#qa-en-movimiento-con-marcas)
-7. [Qué no cubre esta guía](#qué-no-cubre-esta-guía)
+7. [QA en movimiento con marcas](#qa-en-movimiento-con-marcas)
+8. [Qué no cubre esta guía](#qué-no-cubre-esta-guía)
 
 Archivos de esta carpeta:
 
 | Archivo | Para qué |
 |---|---|
 | [README.md](README.md) | Esta guía: flujo, referencias y QA |
+| [**FLUJO.md**](FLUJO.md) | **El sistema, en once pasos:** de la idea al video publicado, qué skill elegir según lo que hace cada frase, cómo no repetirse y cómo sostener la atención |
+| [historial.json](historial.json) | El orden visual de cada episodio; contra él se compara el siguiente |
 | [MAPA-DE-SKILLS.md](MAPA-DE-SKILLS.md) | Qué skill cargar en cada etapa y en cada momento de las referencias, con enlace a su `SKILL.md`. Incluye el [registro por escena de Askeladd](MAPA-DE-SKILLS.md#registro-del-montaje-de-askeladd-v03c-por-escena) |
+| [REFERENCIAS.md](REFERENCIAS.md) | Los ocho episodios de la serie medidos: idea, identidad visual, recursos por segundo y qué reutilizar de cada uno |
 
 Volver al [README del repo](../../README.md).
+
+## Skills propias de esta familia
+
+Salen de medir ocho episodios de la serie. Todas comparten motor (`kit/fx/pj_personajes.py`) y cuatro ejemplos completos: [Johnnie Gray](../../examples/personajes_retrato), en dominio público, y [Sintel](../../examples/personajes_sintel), [el conejo](../../examples/personajes_conejo) y [Spring](../../examples/personajes_spring), con películas abiertas de la Blender Foundation.
+
+![Tres personajes, tres videos distintos](../galeria/ligera/director-de-personajes-formatos.webp)
+
+| Skill | Para qué |
+|---|---|
+| [`director-de-personajes`](../../skills/director-de-personajes/SKILL.md) | **Empieza aquí.** Elige la skill de cada tramo, da opciones que se ven y evita repetir episodios |
+| [`retrato-de-personaje`](../../skills/retrato-de-personaje/SKILL.md) | Estructura, hoja de identidad, qué pieza para cada frase y comprobador de lectura |
+| [`frase-que-rodea-la-imagen`](../../skills/frase-que-rodea-la-imagen/SKILL.md) | La frase clave por los cuatro lados de la imagen |
+| [`lista-visual-que-crece`](../../skills/lista-visual-que-crece/SKILL.md) | Enumerar con imágenes vivas: zigzag, franjas o casillas |
+| [`muros-de-palabra-con-ventanas`](../../skills/muros-de-palabra-con-ventanas/SKILL.md) | Una palabra que llena el cuadro y ventanas que caen encima |
+| [`lista-de-cargos-que-rueda`](../../skills/lista-de-cargos-que-rueda/SKILL.md) | Lo que se dice de él, rodando junto a su retrato |
+| [`firma-y-posdata-de-serie`](../../skills/firma-y-posdata-de-serie/SKILL.md) | Cerrar con la frase de la serie y el llamado aparte |
+
+![Muestra del ejemplo en 16:9 y 9:16](../galeria/ligera/retrato-de-personaje-formatos.webp)
 
 ## Cómo leer esta guía: aplicado y recomendación
 
@@ -43,7 +67,7 @@ Tres límites para no leer de más:
 
 ## Flujo de inicio a fin
 
-Orden de trabajo **recomendado**. La columna «Visto en las referencias» dice qué parte de cada paso está **aplicada**.
+El orden que se usa hoy, con comandos y condiciones para avanzar, está en [FLUJO.md](FLUJO.md). La tabla de abajo es la que salió de Thorfinn y Askeladd, y se conserva porque dice qué parte está comprobada. La columna «Visto en las referencias» dice qué parte de cada paso está **aplicada**.
 
 | Paso | Qué haces | Skill | Visto en las referencias |
 |---|---|---|---|

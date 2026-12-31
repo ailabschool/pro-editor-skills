@@ -1,0 +1,429 @@
+{
+ "personaje": "Sintel",
+ "obra": "Sintel (2010)",
+ "ruta": "contradiccion",
+ "idea": {
+  "parece": "una cazadora de monstruos",
+  "en_realidad": "buscaba a su mejor amigo",
+  "por_eso_a_ti": "te pregunta a quién dejaste de reconocer"
+ },
+ "identidad": {
+  "ritmo": "pelea",
+  "piel": "noche",
+  "fondo": "#07090b",
+  "tinta": "#f7f3ea",
+  "acento": "#ff3a24",
+  "fuerte": "negrita",
+  "suave": "media"
+ },
+ "pregunta": {
+  "abre": 1,
+  "cierra": 10
+ },
+ "material": {
+  "abrazo": {
+   "src": "src/abrazo.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "ala": {
+   "src": "src/ala.mp4",
+   "in": 0,
+   "foco": [
+    0.55,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "atardecer": {
+   "src": "src/atardecer.mp4",
+   "in": 0,
+   "foco": [
+    0.45,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "bambu": {
+   "src": "src/bambu.mp4",
+   "in": 0,
+   "foco": [
+    0.4,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "canas": {
+   "src": "src/canas.mp4",
+   "in": 0,
+   "foco": [
+    0.66,
+    0.4
+   ],
+   "zoom": 1.0,
+   "luz": 1.3
+  },
+  "cicatriz": {
+   "src": "src/cicatriz.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.6
+   ],
+   "zoom": 1.0,
+   "luz": 1.8
+  },
+  "cria": {
+   "src": "src/cria.mp4",
+   "in": 0,
+   "foco": [
+    0.66,
+    0.55
+   ],
+   "zoom": 1.0
+  },
+  "cueva": {
+   "src": "src/cueva.mp4",
+   "in": 0,
+   "foco": [
+    0.55,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "desierto": {
+   "src": "src/desierto.mp4",
+   "in": 0,
+   "foco": [
+    0.25,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "dragoncara": {
+   "src": "src/dragoncara.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "dragonmuere": {
+   "src": "src/dragonmuere.mp4",
+   "in": 0,
+   "foco": [
+    0.36,
+    0.5
+   ],
+   "zoom": 1.0,
+   "luz": 1.4
+  },
+  "flores": {
+   "src": "src/flores.mp4",
+   "in": 0,
+   "foco": [
+    0.45,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "fuego": {
+   "src": "src/fuego.mp4",
+   "in": 0,
+   "foco": [
+    0.4,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "grita": {
+   "src": "src/grita.mp4",
+   "in": 0,
+   "foco": [
+    0.24,
+    0.45
+   ],
+   "zoom": 1.0,
+   "luz": 1.4
+  },
+  "lanza": {
+   "src": "src/lanza.mp4",
+   "in": 0,
+   "foco": [
+    0.62,
+    0.6
+   ],
+   "zoom": 1.0,
+   "luz": 1.9
+  },
+  "llamas": {
+   "src": "src/llamas.mp4",
+   "in": 0,
+   "foco": [
+    0.35,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "mira": {
+   "src": "src/mira.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "nieve": {
+   "src": "src/nieve.mp4",
+   "in": 0,
+   "foco": [
+    0.52,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "ojosfuria": {
+   "src": "src/ojosfuria.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.4
+   ],
+   "zoom": 1.05
+  },
+  "pelea": {
+   "src": "src/pelea.mp4",
+   "in": 0,
+   "foco": [
+    0.55,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "raiz": {
+   "src": "src/raiz.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.4
+   ],
+   "zoom": 1.0,
+   "luz": 1.3
+  },
+  "rapto": {
+   "src": "src/rapto.mp4",
+   "in": 0,
+   "foco": [
+    0.55,
+    0.5
+   ],
+   "zoom": 1.0,
+   "luz": 1.5
+  },
+  "reconoce": {
+   "src": "src/reconoce.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "rostro": {
+   "src": "src/rostro.mp4",
+   "in": 0,
+   "foco": [
+    0.44,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "sola": {
+   "src": "src/sola.mp4",
+   "in": 0,
+   "foco": [
+    0.74,
+    0.6
+   ],
+   "zoom": 1.0
+  },
+  "sonrie": {
+   "src": "src/sonrie.mp4",
+   "in": 0,
+   "foco": [
+    0.64,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "tormenta": {
+   "src": "src/tormenta.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.3
+   ],
+   "zoom": 1.0
+  }
+ },
+ "tramos": [
+  {
+   "intencion": "contradice",
+   "frase": "La persona que *más lo amaba* es la que _lo mató_",
+   "tomas": [
+    "sonrie",
+    "abrazo",
+    "lanza",
+    "reconoce"
+   ]
+  },
+  {
+   "intencion": "presenta",
+   "frase": "*Sintel* se encuentra un dragón _herido_",
+   "tomas": [
+    "mira",
+    "cria"
+   ],
+   "palabra": "Sintel"
+  },
+  {
+   "intencion": "enumera",
+   "frase": "Lo cura, lo cuida y *lo ve volar*",
+   "tomas": [
+    "cria",
+    "abrazo",
+    "atardecer",
+    "ala",
+    "sonrie",
+    "flores"
+   ],
+   "partes": [
+    "Lo cura",
+    {
+     "t": "Lo cuida",
+     "dice": "lo"
+    },
+    {
+     "t": "Lo ve|volar",
+     "dice": "y",
+     "acento": true
+    }
+   ]
+  },
+  {
+   "intencion": "golpe",
+   "frase": "Hasta que se lo _quitan_",
+   "tomas": [
+    "rapto",
+    "grita"
+   ],
+   "palabra": "quitan"
+  },
+  {
+   "intencion": "a_la_vez",
+   "frase": "Lo busca en la nieve, en el desierto, en la selva, años",
+   "tomas": [
+    "nieve",
+    "desierto",
+    "bambu",
+    "tormenta"
+   ],
+   "partes": [
+    "Lo busca en la nieve,",
+    {
+     "t": "en el desierto,",
+     "dice": "en"
+    },
+    {
+     "t": "en la selva,",
+     "dice": "en"
+    },
+    {
+     "t": "años.",
+     "dice": "anos",
+     "acento": true
+    }
+   ]
+  },
+  {
+   "intencion": "teme",
+   "frase": "Pensando en el *monstruo* que se lo llevó",
+   "tomas": [
+    "dragoncara",
+    "ojosfuria",
+    "cueva"
+   ]
+  },
+  {
+   "intencion": "escena",
+   "frase": "",
+   "tomas": [
+    "fuego",
+    "llamas",
+    "pelea"
+   ],
+   "segundos": 2.6
+  },
+  {
+   "intencion": "golpe",
+   "frase": "Y lo _mata_",
+   "tomas": [
+    "lanza"
+   ],
+   "palabra": "mata"
+  },
+  {
+   "intencion": "detalle",
+   "frase": "Entonces ve la _cicatriz_",
+   "tomas": [
+    "cicatriz",
+    "ala",
+    "reconoce"
+   ],
+   "gesto": true
+  },
+  {
+   "intencion": "corrige",
+   "frase": "No era *el monstruo*. Era _él_",
+   "tomas": [
+    "dragonmuere",
+    "cria"
+   ]
+  },
+  {
+   "intencion": "duele",
+   "frase": "Había crecido. Ella *también*",
+   "tomas": [
+    "canas",
+    "rostro"
+   ],
+   "fija": "manuscrito"
+  },
+  {
+   "intencion": "a_ti",
+   "frase": "A veces buscas tanto *a alguien* que ya no lo _reconoces_",
+   "tomas": [
+    "raiz",
+    "sola"
+   ]
+  },
+  {
+   "intencion": "firma",
+   "frase": "Yo soy ese",
+   "tomas": [
+    "sola"
+   ],
+   "segundos": 3.6,
+   "texto": "yo soy ese."
+  }
+ ],
+ "palabras": null,
+ "etiquetas": false,
+ "historial": "historial.json"
+}

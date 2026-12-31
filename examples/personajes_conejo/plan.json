@@ -1,0 +1,150 @@
+{
+ "episodio": "El conejo",
+ "ruta": "juicio",
+ "ritmo": "medio",
+ "identidad": {
+  "ritmo": "medio",
+  "piel": "papel",
+  "tinta": "#17130f",
+  "fondo": "#f3ecdc",
+  "acento": "#d81e78",
+  "fuerte": "condensada",
+  "suave": "cursiva"
+ },
+ "orden": [
+  "titular",
+  "escalera",
+  "detras",
+  "cargos",
+  "duotono",
+  "rellena",
+  "collage",
+  "muro",
+  "escena",
+  "cuaderno",
+  "casillas",
+  "repartido",
+  "firma"
+ ],
+ "variantes": [
+  [
+   "titular",
+   "arriba, con gótica"
+  ],
+  [
+   "escalera",
+   "empieza a la izquierda"
+  ],
+  [
+   "detras",
+   "detrás, con brillo"
+  ],
+  [
+   "cargos",
+   "papel"
+  ],
+  [
+   "duotono",
+   "un color, abajo"
+  ],
+  [
+   "rellena",
+   "video adentro, sobre plano"
+  ],
+  [
+   "collage",
+   "foto girada sobre papel"
+  ],
+  [
+   "muro",
+   "ventanas en torre"
+  ],
+  [
+   "escena",
+   "a cuadro"
+  ],
+  [
+   "cuaderno",
+   "papel, subrayado"
+  ],
+  [
+   "casillas",
+   "noche"
+  ],
+  [
+   "repartido",
+   "banda y texto abajo"
+  ],
+  [
+   "firma",
+   "arriba, sin línea"
+  ]
+ ],
+ "tramos": [
+  [
+   0.0,
+   3.83,
+   "titular"
+  ],
+  [
+   3.83,
+   2.9,
+   "escalera"
+  ],
+  [
+   6.73,
+   2.29,
+   "detras"
+  ],
+  [
+   9.02,
+   5.2,
+   "cargos"
+  ],
+  [
+   14.22,
+   1.98,
+   "duotono"
+  ],
+  [
+   16.2,
+   1.4,
+   "rellena"
+  ],
+  [
+   17.6,
+   3.21,
+   "collage"
+  ],
+  [
+   20.81,
+   2.4,
+   "muro"
+  ],
+  [
+   23.21,
+   2.4,
+   "escena"
+  ],
+  [
+   25.61,
+   2.29,
+   "cuaderno"
+  ],
+  [
+   27.9,
+   2.6,
+   "casillas"
+  ],
+  [
+   30.5,
+   2.9,
+   "repartido"
+  ],
+  [
+   33.4,
+   3.4,
+   "firma"
+  ]
+ ]
+}

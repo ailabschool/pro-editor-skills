@@ -1,0 +1,614 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 24,
+ "shots": [
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "negrita",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_titular",
+   "dur": 99,
+   "planos": [
+    {
+     "src": "src/sonrie.mp4",
+     "in": 0,
+     "foco": [
+      0.64,
+      0.4
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/abrazo.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.45
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/lanza.mp4",
+     "in": 0,
+     "foco": [
+      0.62,
+      0.6
+     ],
+     "zoom": 1.0,
+     "luz": 1.9
+    },
+    {
+     "src": "src/reconoce.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "abajo",
+   "brillo": 0.5,
+   "texto": "La persona que / *más lo* / *amaba* / es la que / _*lo mató*_",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37,
+    43,
+    48,
+    54
+   ],
+   "obra": "SINTEL (2010)"
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "negrita",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_titular",
+   "dur": 63,
+   "planos": [
+    {
+     "src": "src/mira.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.4
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/cria.mp4",
+     "in": 0,
+     "foco": [
+      0.66,
+      0.55
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "bandabaja",
+   "clean": true,
+   "texto": "*Sintel* / se encuentra un dragón / _*herido*_",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "negrita",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_mosaico",
+   "dur": 77,
+   "clean": true,
+   "texto": "Lo cura, lo cuida y / *lo ve volar*",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37
+   ],
+   "planos": [
+    {
+     "src": "src/cria.mp4",
+     "in": 0,
+     "foco": [
+      0.66,
+      0.55
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/abrazo.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.45
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/atardecer.mp4",
+     "in": 0,
+     "foco": [
+      0.45,
+      0.5
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/ala.mp4",
+     "in": 0,
+     "foco": [
+      0.55,
+      0.5
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/sonrie.mp4",
+     "in": 0,
+     "foco": [
+      0.64,
+      0.4
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/flores.mp4",
+     "in": 0,
+     "foco": [
+      0.45,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "media",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_titular",
+   "dur": 55,
+   "planos": [
+    {
+     "src": "src/rapto.mp4",
+     "in": 0,
+     "foco": [
+      0.55,
+      0.5
+     ],
+     "zoom": 1.0,
+     "luz": 1.5
+    },
+    {
+     "src": "src/grita.mp4",
+     "in": 0,
+     "foco": [
+      0.24,
+      0.45
+     ],
+     "zoom": 1.0,
+     "luz": 1.4
+    }
+   ],
+   "plantilla": "centro",
+   "mayus": false,
+   "luz": 0.55,
+   "brillo": 0.5,
+   "texto": "Hasta que se lo / _*quitan*_",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21
+   ],
+   "vira": "tubo"
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "negrita",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_franjas",
+   "dur": 106,
+   "clean": true,
+   "items": [
+    {
+     "src": {
+      "src": "src/nieve.mp4",
+      "in": 0,
+      "foco": [
+       0.52,
+       0.4
+      ],
+      "zoom": 1.0
+     },
+     "t": "Lo busca en la nieve,",
+     "en": 0,
+     "cada": 4,
+     "acento": false
+    },
+    {
+     "src": {
+      "src": "src/desierto.mp4",
+      "in": 0,
+      "foco": [
+       0.25,
+       0.5
+      ],
+      "zoom": 1.0
+     },
+     "t": "en el desierto,",
+     "en": 11,
+     "cada": 4,
+     "acento": false
+    },
+    {
+     "src": {
+      "src": "src/bambu.mp4",
+      "in": 0,
+      "foco": [
+       0.4,
+       0.5
+      ],
+      "zoom": 1.0
+     },
+     "t": "en la selva,",
+     "en": 27,
+     "cada": 4,
+     "acento": false
+    },
+    {
+     "src": {
+      "src": "src/tormenta.mp4",
+      "in": 0,
+      "foco": [
+       0.42,
+       0.3
+      ],
+      "zoom": 1.0
+     },
+     "t": "años.",
+     "en": 59,
+     "cada": 4,
+     "acento": true
+    }
+   ],
+   "ocupa": 0.9,
+   "apaga": 0.6
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "negrita",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_titular",
+   "dur": 77,
+   "planos": [
+    {
+     "src": "src/dragoncara.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.5
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/ojosfuria.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.4
+     ],
+     "zoom": 1.05
+    }
+   ],
+   "plantilla": "arriba",
+   "texto": "Pensando en el / *monstruo* / que se lo llevó",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37
+   ],
+   "vira": "duo"
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "negrita",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_titular",
+   "dur": 63,
+   "planos": [
+    {
+     "src": "src/fuego.mp4",
+     "in": 0,
+     "foco": [
+      0.4,
+      0.5
+     ],
+     "zoom": 1.0
+    },
+    {
+     "src": "src/llamas.mp4",
+     "in": 0,
+     "foco": [
+      0.35,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "banda",
+   "clean": true,
+   "caja_toma": [
+    0,
+    0.2,
+    1,
+    0.52
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "negrita",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_titular",
+   "dur": 40,
+   "planos": [
+    {
+     "src": "src/lanza.mp4",
+     "in": 0,
+     "foco": [
+      0.62,
+      0.6
+     ],
+     "zoom": 1.0,
+     "luz": 1.9
+    },
+    {
+     "src": "src/lanza.mp4",
+     "in": 0.5,
+     "foco": [
+      0.62,
+      0.6
+     ],
+     "zoom": 1.35,
+     "luz": 1.9
+    }
+   ],
+   "plantilla": "estirado",
+   "luz": 0.45,
+   "texto": "_*MATA*_",
+   "tiempos": [
+    11
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "negrita",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_titular",
+   "dur": 47,
+   "planos": [
+    {
+     "src": "src/cicatriz.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.6
+     ],
+     "zoom": 1.35,
+     "luz": 1.8
+    }
+   ],
+   "plantilla": "arriba",
+   "empuje": 0.12,
+   "texto": "Entonces ve la / _~cicatriz~_",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "negrita",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_titular",
+   "dur": 63,
+   "planos": [
+    {
+     "src": "src/dragonmuere.mp4",
+     "in": 0,
+     "foco": [
+      0.36,
+      0.5
+     ],
+     "zoom": 1.0,
+     "luz": 1.4
+    },
+    {
+     "src": "src/cria.mp4",
+     "in": 0,
+     "foco": [
+      0.66,
+      0.55
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "abajo",
+   "texto": "No era / -*el monstruo.*- / Era / _*él*_",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "negrita",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_titular",
+   "dur": 47,
+   "planos": [
+    {
+     "src": "src/canas.mp4",
+     "in": 0,
+     "foco": [
+      0.66,
+      0.4
+     ],
+     "zoom": 1.0,
+     "luz": 1.3
+    }
+   ],
+   "plantilla": "abajo",
+   "texto": "Había crecido. Ella / ~también~",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "negrita",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_titular",
+   "dur": 99,
+   "planos": [
+    {
+     "src": "src/raiz.mp4",
+     "in": 0,
+     "foco": [
+      0.42,
+      0.4
+     ],
+     "zoom": 1.0,
+     "luz": 1.3
+    },
+    {
+     "src": "src/sola.mp4",
+     "in": 0,
+     "foco": [
+      0.74,
+      0.6
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "plantilla": "centro",
+   "brillo": 1.0,
+   "luz": 0.5,
+   "texto": "A veces buscas tanto / *a alguien* / que ya no lo / _*reconoces*_",
+   "tiempos": [
+    0,
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37,
+    43,
+    48,
+    54
+   ]
+  },
+  {
+   "piel": "noche",
+   "acento": "#ff3a24",
+   "fuerte": "negrita",
+   "suave": "media",
+   "fondo": "#07090b",
+   "tinta": "#f7f3ea",
+   "scene": "pj_firma",
+   "dur": 87,
+   "clean": true,
+   "src": {
+    "src": "src/sola.mp4",
+    "in": 0,
+    "foco": [
+     0.74,
+     0.6
+    ],
+    "zoom": 1.0
+   },
+   "silencio": 24,
+   "frase": [
+    "yo",
+    "soy",
+    "ese."
+   ],
+   "tiempos": [
+    24,
+    30,
+    36
+   ],
+   "y": 0.62
+  }
+ ],
+ "gfx": []
+}

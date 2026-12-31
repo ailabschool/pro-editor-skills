@@ -1,0 +1,479 @@
+{
+ "personaje": "El conejo",
+ "obra": "Big Buck Bunny (2008)",
+ "ruta": "juicio",
+ "idea": {
+  "parece": "el más tierno del bosque",
+  "en_realidad": "es el que mejor planea",
+  "por_eso_a_ti": "te enseña a contestar con calma"
+ },
+ "identidad": {
+  "ritmo": "medio",
+  "piel": "papel",
+  "tinta": "#17130f",
+  "fondo": "#f3ecdc",
+  "acento": "#d81e78",
+  "fuerte": "condensada",
+  "suave": "cursiva"
+ },
+ "pregunta": {
+  "abre": 1,
+  "cierra": 10
+ },
+ "material": {
+  "aplasta": {
+   "src": "src/aplasta.mp4",
+   "in": 0,
+   "foco": [
+    0.45,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "arco": {
+   "src": "src/arco.mp4",
+   "in": 0,
+   "foco": [
+    0.45,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "arco2": {
+   "src": "src/arco2.mp4",
+   "in": 0,
+   "foco": [
+    0.4,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "ardilla": {
+   "src": "src/ardilla.mp4",
+   "in": 0,
+   "foco": [
+    0.35,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "atrapa": {
+   "src": "src/atrapa.mp4",
+   "in": 0,
+   "foco": [
+    0.4,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "cae": {
+   "src": "src/cae.mp4",
+   "in": 0,
+   "foco": [
+    0.55,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "cambia": {
+   "src": "src/cambia.mp4",
+   "in": 0,
+   "foco": [
+    0.45,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "cometa": {
+   "src": "src/cometa.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.45
+   ],
+   "zoom": 1.4
+  },
+  "estacas": {
+   "src": "src/estacas.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "feliz": {
+   "src": "src/feliz.mp4",
+   "in": 0,
+   "foco": [
+    0.62,
+    0.35
+   ],
+   "zoom": 1.0
+  },
+  "final": {
+   "src": "src/final.mp4",
+   "in": 0,
+   "foco": [
+    0.36,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "hoja": {
+   "src": "src/hoja.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "horror": {
+   "src": "src/horror.mp4",
+   "in": 0,
+   "foco": [
+    0.55,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "huele": {
+   "src": "src/huele.mp4",
+   "in": 0,
+   "foco": [
+    0.62,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "lanza": {
+   "src": "src/lanza.mp4",
+   "in": 0,
+   "foco": [
+    0.52,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "manzana": {
+   "src": "src/manzana.mp4",
+   "in": 0,
+   "foco": [
+    0.4,
+    0.5
+   ],
+   "zoom": 1.3
+  },
+  "mariposa": {
+   "src": "src/mariposa.mp4",
+   "in": 0,
+   "foco": [
+    0.6,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "mariposa2": {
+   "src": "src/mariposa2.mp4",
+   "in": 0,
+   "foco": [
+    0.4,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "mirazorro": {
+   "src": "src/mirazorro.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "panico": {
+   "src": "src/panico.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "zoom": 1.15
+  },
+  "piensa": {
+   "src": "src/piensa.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "pintura": {
+   "src": "src/pintura.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.35
+   ],
+   "zoom": 1.0
+  },
+  "rama": {
+   "src": "src/rama.mp4",
+   "in": 0,
+   "foco": [
+    0.4,
+    0.5
+   ],
+   "zoom": 1.0
+  },
+  "rien": {
+   "src": "src/rien.mp4",
+   "in": 0,
+   "foco": [
+    0.38,
+    0.45
+   ],
+   "zoom": 1.2
+  },
+  "sonrisa": {
+   "src": "src/sonrisa.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "zoom": 1.0
+  },
+  "trio": {
+   "src": "src/trio.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "zoom": 1.0,
+   "mascara": "src/trio_m.mp4"
+  },
+  "triste": {
+   "src": "src/triste.mp4",
+   "in": 0,
+   "foco": [
+    0.52,
+    0.4
+   ],
+   "zoom": 1.3
+  },
+  "vuela": {
+   "src": "src/vuela.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "zoom": 1.15
+  }
+ },
+ "tramos": [
+  {
+   "intencion": "contradice",
+   "frase": "El más *tierno* del bosque es el que mejor _planea_",
+   "tomas": [
+    "sonrisa",
+    "feliz",
+    "pintura"
+   ],
+   "ajusta": {
+    "caja": {
+     "v": [
+      0.07,
+      0.085,
+      0.86,
+      0.46
+     ],
+     "h": [
+      0.055,
+      0.09,
+      0.62,
+      0.74
+     ]
+    },
+    "16:9": {
+     "degrade": "todo",
+     "vela": 0.95,
+     "sombra": 0.8
+    }
+   }
+  },
+  {
+   "intencion": "enumera",
+   "frase": "Huele flores, junta manzanas y saluda mariposas",
+   "tomas": [
+    "huele",
+    "manzana",
+    "mariposa"
+   ],
+   "partes": [
+    "Huele flores",
+    {
+     "t": "Junta|manzanas",
+     "dice": "junta"
+    },
+    {
+     "t": "Saluda|mariposas",
+     "dice": "saluda",
+     "acento": true
+    }
+   ]
+  },
+  {
+   "intencion": "presenta",
+   "frase": "Hasta que llegan *estos tres*",
+   "tomas": [
+    "trio",
+    "rien",
+    "mirazorro"
+   ],
+   "palabra": "tres",
+   "figura": true,
+   "fija": "detras"
+  },
+  {
+   "intencion": "acusa",
+   "frase": "Le avientan cosas, se ríen, y le aplastan una mariposa enfrente",
+   "tomas": [
+    "mirazorro",
+    "rien",
+    "aplasta",
+    "ardilla",
+    "mariposa2"
+   ],
+   "rotulo": "los tres",
+   "segundos": 5.2,
+   "partes": [
+    "Le avientan nueces",
+    "Se ríen",
+    "Aplastan una mariposa",
+    "Luego la otra",
+    "Se ponen las alas",
+    "Muy simpáticos,|eso sí"
+   ]
+  },
+  {
+   "intencion": "duele",
+   "frase": "Y él *no grita*",
+   "tomas": [
+    "horror",
+    "triste"
+   ],
+   "fija": "duotono"
+  },
+  {
+   "intencion": "golpe",
+   "frase": "_Piensa_",
+   "tomas": [
+    "cambia",
+    "piensa"
+   ],
+   "palabra": "piensa"
+  },
+  {
+   "intencion": "a_la_vez",
+   "frase": "Corta, afila, tensa y _se pinta la cara_",
+   "tomas": [
+    "rama",
+    "lanza",
+    "arco",
+    "pintura"
+   ],
+   "partes": [
+    "Corta",
+    {
+     "t": "afila",
+     "dice": "afila"
+    },
+    {
+     "t": "tensa",
+     "dice": "tensa"
+    },
+    {
+     "t": "y se pinta la cara",
+     "dice": "y",
+     "acento": true
+    }
+   ]
+  },
+  {
+   "intencion": "insiste",
+   "frase": "Venganza",
+   "tomas": [
+    "hoja",
+    "estacas",
+    "arco2"
+   ],
+   "palabra": "venganza",
+   "segundos": 2.4,
+   "gesto": true
+  },
+  {
+   "intencion": "escena",
+   "frase": "",
+   "tomas": [
+    "vuela",
+    "panico",
+    "cae"
+   ],
+   "segundos": 2.4
+  },
+  {
+   "intencion": "corrige",
+   "frase": "Podía *acabarlo*. Lo hizo _cometa_",
+   "tomas": [
+    "atrapa",
+    "cometa"
+   ]
+  },
+  {
+   "intencion": "define",
+   "frase": "Paciencia es enojo con buena puntería",
+   "tomas": [
+    "hoja",
+    "arco",
+    "lanza",
+    "final"
+   ],
+   "palabra": "paciencia",
+   "partes": [
+    {
+     "t": "enojo",
+     "antes": "es"
+    },
+    {
+     "t": "puntería",
+     "antes": "con buena"
+    }
+   ]
+  },
+  {
+   "intencion": "a_ti",
+   "frase": "El más callado ya tiene _un plan_",
+   "tomas": [
+    "final",
+    "sonrisa"
+   ]
+  },
+  {
+   "intencion": "firma",
+   "frase": "Yo soy ese",
+   "tomas": [
+    "final"
+   ],
+   "segundos": 3.4,
+   "texto": "yo soy ese."
+  }
+ ],
+ "palabras": null,
+ "etiquetas": false,
+ "historial": "historial.json"
+}

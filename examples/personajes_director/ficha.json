@@ -1,0 +1,443 @@
+{
+ "personaje": "Johnnie Gray",
+ "obra": "The General (1926)",
+ "idea": {
+  "parece": "un cobarde",
+  "en_realidad": "es el único que nunca se rinde",
+  "por_eso_a_ti": "te enseña a no esperar permiso"
+ },
+ "ruta": "contradiccion",
+ "identidad": {
+  "ritmo": "medio",
+  "piel": "noche",
+  "acento": "#d9152c",
+  "fuerte": "condensada",
+  "suave": "cursiva"
+ },
+ "palabras": null,
+ "pregunta": {
+  "abre": 1,
+  "cierra": 12
+ },
+ "material": {
+  "retrato": {
+   "src": "../personajes_retrato/src/retrato.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.6
+   ],
+   "zoom": 1.5
+  },
+  "novia": {
+   "src": "../personajes_retrato/src/novia.mp4",
+   "in": 0.3,
+   "foco": [
+    0.5,
+    0.4
+   ],
+   "zoom": 1.1
+  },
+  "biela": {
+   "src": "../personajes_retrato/src/biela.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.42
+   ],
+   "zoom": 1.0
+  },
+  "sentado": {
+   "src": "../personajes_retrato/src/biela2.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.42
+   ],
+   "zoom": 1.0,
+   "speed": 0.75
+  },
+  "cabina": {
+   "src": "../personajes_retrato/src/cabina.mp4",
+   "in": 0.2,
+   "foco": [
+    0.5,
+    0.42
+   ],
+   "zoom": 1.0
+  },
+  "canon": {
+   "src": "../personajes_retrato/src/canon.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.42
+   ],
+   "zoom": 1.0
+  },
+  "canon2": {
+   "src": "../personajes_retrato/src/canon2.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.42
+   ],
+   "zoom": 1.0
+  },
+  "corre": {
+   "src": "../personajes_retrato/src/corre.mp4",
+   "in": 0,
+   "foco": [
+    0.45,
+    0.5
+   ],
+   "zoom": 1.15
+  },
+  "durmiente": {
+   "src": "../personajes_retrato/src/durmiente.mp4",
+   "in": 0.5,
+   "foco": [
+    0.5,
+    0.55
+   ],
+   "zoom": 1.2
+  },
+  "ejercito": {
+   "src": "../personajes_retrato/src/ejercito.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.42
+   ],
+   "zoom": 1.0,
+   "speed": 0.6
+  },
+  "empleado": {
+   "src": "../personajes_retrato/src/empleado.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.4
+   ],
+   "zoom": 1.1,
+   "speed": 0.75
+  },
+  "fila": {
+   "src": "../personajes_retrato/src/fila.mp4",
+   "in": 0,
+   "foco": [
+    0.5,
+    0.42
+   ],
+   "zoom": 1.0,
+   "speed": 0.38
+  },
+  "lena": {
+   "src": "../personajes_retrato/src/lena.mp4",
+   "in": 0.4,
+   "foco": [
+    0.5,
+    0.2
+   ],
+   "zoom": 1.0
+  },
+  "mesa": {
+   "src": "../personajes_retrato/src/mesa.mp4",
+   "in": 0,
+   "foco": [
+    0.42,
+    0.4
+   ],
+   "zoom": 1.3
+  },
+  "ojo": {
+   "src": "../personajes_retrato/src/ojo.mp4",
+   "in": 0,
+   "foco": [
+    0.33,
+    0.5
+   ],
+   "zoom": 1.6
+  },
+  "pareja": {
+   "src": "../personajes_retrato/src/pareja.mp4",
+   "in": 0,
+   "foco": [
+    0.55,
+    0.45
+   ],
+   "zoom": 1.2
+  },
+  "rayo": {
+   "src": "../personajes_retrato/src/rayo.mp4",
+   "in": 0,
+   "foco": [
+    0.35,
+    0.55
+   ],
+   "zoom": 1.5
+  },
+  "rechazado": {
+   "src": "../personajes_retrato/src/rechazado.mp4",
+   "in": 0,
+   "foco": [
+    0.78,
+    0.45
+   ],
+   "zoom": 1.5
+  },
+  "solo": {
+   "src": "../personajes_retrato/src/solo.mp4",
+   "in": 0.2,
+   "foco": [
+    0.6,
+    0.4
+   ],
+   "zoom": 1.25
+  },
+  "armon": {
+   "src": "../personajes_retrato/src/armon.mp4",
+   "in": 0.4,
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "zoom": 1.3
+  },
+  "tren": {
+   "src": "../personajes_retrato/src/tren.mp4",
+   "in": 0,
+   "foco": [
+    0.52,
+    0.4
+   ],
+   "zoom": 1.0
+  },
+  "via": {
+   "src": "../personajes_retrato/src/via.mp4",
+   "in": 0.2,
+   "foco": [
+    0.5,
+    0.42
+   ],
+   "zoom": 1.0
+  }
+ },
+ "tramos": [
+  {
+   "intencion": "contradice",
+   "frase": "Todos creen que es un cobarde y él solo persigue a un ejército",
+   "tomas": [
+    "rechazado",
+    "ejercito",
+    "corre"
+   ],
+   "partes": [
+    "Todos creen",
+    {
+     "t": "que es un cobarde",
+     "dice": "que"
+    },
+    {
+     "t": "y él solo persigue",
+     "dice": "y"
+    },
+    {
+     "t": "a un ejército",
+     "dice": "a"
+    }
+   ],
+   "palabra": "cobarde"
+  },
+  {
+   "intencion": "presenta",
+   "frase": "Se llama Johnnie y maneja una locomotora",
+   "tomas": [
+    "retrato",
+    "cabina"
+   ],
+   "palabra": "Johnnie"
+  },
+  {
+   "intencion": "tramite",
+   "frase": "Se forma para la guerra, da su nombre, dice su oficio, lo rechazan",
+   "tomas": [
+    "fila",
+    "empleado",
+    "rechazado"
+   ],
+   "partes": [
+    "Se forma",
+    {
+     "t": "Da su nombre",
+     "dice": "da"
+    },
+    {
+     "t": "Dice su oficio",
+     "dice": "dice"
+    },
+    {
+     "t": "Lo rechazan",
+     "dice": "lo"
+    }
+   ]
+  },
+  {
+   "intencion": "confiesa",
+   "frase": "y nadie le dice por qué",
+   "tomas": [
+    "rechazado"
+   ]
+  },
+  {
+   "intencion": "acusa",
+   "frase": "Entonces empieza la lista: que si no quiso, que si le dio miedo, que si prefiere a su tren",
+   "tomas": [
+    "retrato"
+   ],
+   "rotulo": "acusado",
+   "partes": [
+    "Cobarde",
+    "No se formó",
+    "Ni lo intentó",
+    "Le mintió a la novia",
+    "Avergüenza a la familia",
+    "Buen maquinista,|eso sí"
+   ]
+  },
+  {
+   "intencion": "duele",
+   "frase": "No discute. Se sienta.",
+   "tomas": [
+    "sentado"
+   ]
+  },
+  {
+   "intencion": "detalle",
+   "frase": "Fíjate en lo que hace después: no convence a nadie",
+   "tomas": [
+    "ojo",
+    "mesa"
+   ]
+  },
+  {
+   "intencion": "golpe",
+   "frase": "Le roban el tren",
+   "tomas": [
+    "tren"
+   ],
+   "palabra": "tren"
+  },
+  {
+   "intencion": "enumera",
+   "frase": "Corre, en lo que encuentre, y roba otro tren",
+   "tomas": [
+    "corre",
+    "armon",
+    "canon"
+   ],
+   "partes": [
+    "Corre",
+    {
+     "t": "En lo que|encuentre",
+     "dice": "en"
+    },
+    {
+     "t": "Y roba|otro tren",
+     "dice": "y",
+     "acento": true
+    }
+   ],
+   "gesto": true
+  },
+  {
+   "intencion": "escena",
+   "frase": "",
+   "segundos": 4,
+   "tomas": [
+    "canon2"
+   ]
+  },
+  {
+   "intencion": "a_la_vez",
+   "frase": "Quita los troncos, acomoda la leña, alimenta la caldera y no ve al ejército de atrás",
+   "tomas": [
+    "durmiente",
+    "cabina",
+    "lena",
+    "ejercito"
+   ],
+   "partes": [
+    "Quita los troncos,",
+    {
+     "t": "acomoda la leña,",
+     "dice": "acomoda"
+    },
+    {
+     "t": "alimenta la caldera",
+     "dice": "alimenta"
+    },
+    {
+     "t": "y no ve al ejército de atrás.",
+     "dice": "y",
+     "acento": true
+    }
+   ]
+  },
+  {
+   "intencion": "corrige",
+   "frase": "Nunca fue cobarde. Nadie se tomó la molestia de decirle por qué no",
+   "tomas": [
+    "rayo"
+   ]
+  },
+  {
+   "intencion": "define",
+   "frase": "Eso es ser valiente: hacerlo sin que nadie te lo pida",
+   "tomas": [
+    "mesa",
+    "ojo",
+    "rayo",
+    "pareja"
+   ],
+   "palabra": "valiente",
+   "partes": [
+    {
+     "t": "nadie",
+     "antes": "sin que"
+    },
+    {
+     "t": "te lo pida",
+     "antes": ""
+    }
+   ]
+  },
+  {
+   "intencion": "a_ti",
+   "frase": "Tú también has hecho algo enorme que nadie vio",
+   "tomas": [
+    "solo",
+    "via"
+   ]
+  },
+  {
+   "intencion": "firma",
+   "frase": "Yo soy ese",
+   "segundos": 4,
+   "tomas": [
+    "sentado"
+   ],
+   "texto": "yo soy ese."
+  },
+  {
+   "intencion": "llamado",
+   "frase": "Sígueme para el siguiente personaje",
+   "segundos": 5,
+   "tomas": [
+    "corre",
+    "novia",
+    "canon"
+   ]
+  }
+ ]
+}

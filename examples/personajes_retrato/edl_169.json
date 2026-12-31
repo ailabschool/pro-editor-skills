@@ -1,0 +1,575 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "shots": [
+  {
+   "scene": "pj_marco",
+   "dur": 114,
+   "srcs": [
+    {
+     "src": "src/retrato.mp4",
+     "in": 0,
+     "foco": [
+      0.5,
+      0.62
+     ],
+     "zoom": 1.55
+    },
+    {
+     "src": "src/novia.mp4",
+     "in": 0.3,
+     "foco": [
+      0.5,
+      0.4
+     ],
+     "zoom": 1.1
+    },
+    {
+     "src": "src/biela.mp4",
+     "in": 0.1,
+     "foco": [
+      0.27,
+      0.45
+     ],
+     "zoom": 1.15
+    }
+   ],
+   "cambia": 34,
+   "lados": [
+    {
+     "lado": "arriba",
+     "t": "TENÍA DOS AMORES",
+     "en": 0
+    },
+    {
+     "lado": "derecha",
+     "t": "SU LOCOMOTORA",
+     "en": 20
+    },
+    {
+     "lado": "abajo",
+     "t": "Y UNA MUJER",
+     "en": 40
+    },
+    {
+     "lado": "izquierda",
+     "t": "PERDIÓ A LAS DOS",
+     "en": 62,
+     "acento": true
+    }
+   ],
+   "remate": {
+    "t": "sin entender por qué.",
+    "en": 80
+   },
+   "clean": true
+  },
+  {
+   "scene": "pj_corrido",
+   "dur": 94,
+   "filas": [
+    {
+     "t": "SE FORMA",
+     "en": 0,
+     "src": {
+      "src": "src/fila.mp4",
+      "in": 0.0,
+      "foco": [
+       0.5,
+       0.42
+      ],
+      "zoom": 1.0,
+      "speed": 0.38
+     },
+     "x": 0.76
+    },
+    {
+     "t": "DA SU NOMBRE",
+     "en": 12
+    },
+    {
+     "t": "DICE SU OFICIO",
+     "en": 24,
+     "src": {
+      "src": "src/empleado.mp4",
+      "in": 0,
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "zoom": 1.1,
+      "speed": 0.75
+     },
+     "x": 0.22
+    },
+    {
+     "t": "LO RECHAZAN",
+     "en": 38
+    },
+    {
+     "t": "Y NADIE",
+     "en": 52,
+     "src": {
+      "src": "src/rechazado.mp4",
+      "in": 0,
+      "foco": [
+       0.78,
+       0.45
+      ],
+      "zoom": 1.5
+     },
+     "x": 0.7
+    },
+    {
+     "t": "LE DICE POR QUÉ",
+     "en": 62,
+     "acento": true
+    }
+   ],
+   "clean": true
+  },
+  {
+   "scene": "pj_cargos",
+   "dur": 118,
+   "src": {
+    "src": "src/retrato.mp4",
+    "in": 0,
+    "foco": [
+     0.5,
+     0.575
+    ],
+    "zoom": 3.4
+   },
+   "rotulo": "acusado",
+   "lista": [
+    "Cobarde",
+    "No se formó",
+    "Ni lo intentó",
+    "Prefiere a su locomotora",
+    "Le mintió a la novia",
+    "Avergüenza a la familia",
+    "No sonríe nunca",
+    "Ni en su propia foto",
+    "Buen maquinista,|eso sí"
+   ],
+   "marca": [
+    8
+   ],
+   "clean": true
+  },
+  {
+   "src": "src/biela2.mp4",
+   "in": 0,
+   "speed": 0.75,
+   "dur": 50,
+   "cam": {
+    "s": [
+     1.02,
+     1.07
+    ]
+   },
+   "look": "none",
+   "fx": {
+    "gain": 0.74
+   },
+   "gfx": [
+    {
+     "type": "te_lista",
+     "start": 4,
+     "dur": 46,
+     "lineas": [
+      "No discute.",
+      "No explica.",
+      "Se sienta."
+     ],
+     "tiempos": [
+      0,
+      10,
+      20
+     ],
+     "alto": 0.062,
+     "over_finish": true,
+     "y": 0.42
+    }
+   ]
+  },
+  {
+   "src": "src/tren.mp4",
+   "in": 0,
+   "dur": 78,
+   "foco": [
+    0.52,
+    0.4
+   ],
+   "cam": {
+    "s": [
+     1.0,
+     1.06
+    ]
+   },
+   "look": "none",
+   "fx": {
+    "gain": 0.74
+   },
+   "gfx": [
+    {
+     "type": "te_escalera",
+     "start": 6,
+     "dur": 72,
+     "niveles": [
+      "Y un día",
+      "le roban",
+      "EL TREN"
+     ],
+     "fuentes": [
+      "media",
+      "cursiva",
+      "condensada"
+     ],
+     "tamanos": [
+      0.062,
+      0.11,
+      0.3
+     ],
+     "acento": "#d9152c",
+     "tiempos": [
+      0,
+      4,
+      8,
+      20,
+      26,
+      38,
+      40
+     ],
+     "over_finish": true,
+     "y": 0.4
+    }
+   ]
+  },
+  {
+   "src": "src/via.mp4",
+   "in": 0.2,
+   "dur": 54,
+   "cam": {
+    "s": [
+     1.0,
+     1.05
+    ]
+   },
+   "look": "none"
+  },
+  {
+   "scene": "pj_escalera",
+   "dur": 112,
+   "items": [
+    {
+     "src": {
+      "src": "src/corre.mp4",
+      "in": 0,
+      "foco": [
+       0.45,
+       0.5
+      ],
+      "zoom": 1.15
+     },
+     "t": "CORRE",
+     "en": 0,
+     "t_en": 4
+    },
+    {
+     "src": {
+      "src": "src/armon.mp4",
+      "in": 0.4,
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "zoom": 1.3
+     },
+     "t": "EN LO QUE|ENCUENTRE",
+     "en": 20,
+     "t_en": 24
+    },
+    {
+     "src": {
+      "src": "src/canon.mp4",
+      "in": 0,
+      "foco": [
+       0.42,
+       0.5
+      ],
+      "zoom": 1.0
+     },
+     "t": "Y ROBA|OTRO TREN",
+     "en": 44,
+     "t_en": 48,
+     "voz": "acento"
+    },
+    {
+     "src": {
+      "src": "src/solo.mp4",
+      "in": 0.2,
+      "foco": [
+       0.6,
+       0.4
+      ],
+      "zoom": 1.25
+     },
+     "t": "él solo.",
+     "en": 72,
+     "t_en": 78,
+     "voz": "suave",
+     "escala": 1.3
+    }
+   ],
+   "clean": true
+  },
+  {
+   "scene": "pj_muro",
+   "dur": 92,
+   "palabra": "INSISTE",
+   "alterna": 0.45,
+   "ventanas": [
+    {
+     "src": {
+      "src": "src/durmiente.mp4",
+      "in": 0.5,
+      "foco": [
+       0.5,
+       0.55
+      ],
+      "zoom": 1.2
+     },
+     "en": 8,
+     "x": 0.24,
+     "y": 0.3
+    },
+    {
+     "src": {
+      "src": "src/cabina.mp4",
+      "in": 0.2,
+      "foco": [
+       0.5,
+       0.5
+      ],
+      "zoom": 1.1
+     },
+     "en": 22,
+     "x": 0.74,
+     "y": 0.38
+    },
+    {
+     "src": {
+      "src": "src/canon2.mp4",
+      "in": 0,
+      "foco": [
+       0.45,
+       0.4
+      ],
+      "zoom": 1.05
+     },
+     "en": 36,
+     "x": 0.46,
+     "y": 0.6
+    }
+   ],
+   "pie": {
+    "t": "Un hombre contra un tren completo",
+    "en": 50
+   },
+   "clean": true
+  },
+  {
+   "scene": "pj_franjas",
+   "dur": 156,
+   "items": [
+    {
+     "src": {
+      "src": "src/durmiente.mp4",
+      "in": 1.2,
+      "foco": [
+       0.5,
+       0.6
+      ],
+      "zoom": 1.15
+     },
+     "t": "Quita los troncos,",
+     "en": 0
+    },
+    {
+     "src": {
+      "src": "src/cabina.mp4",
+      "in": 0.6,
+      "foco": [
+       0.6,
+       0.33
+      ],
+      "zoom": 1.0
+     },
+     "t": "acomoda la leña,",
+     "en": 26
+    },
+    {
+     "src": {
+      "src": "src/lena.mp4",
+      "in": 0.4,
+      "foco": [
+       0.5,
+       0.06
+      ],
+      "zoom": 1.0
+     },
+     "t": "alimenta la caldera",
+     "en": 50
+    },
+    {
+     "src": {
+      "src": "src/ejercito.mp4",
+      "in": 0,
+      "foco": [
+       0.42,
+       0.42
+      ],
+      "zoom": 1.05,
+      "speed": 0.6
+     },
+     "t": "y no ve el ejército de atrás.",
+     "en": 76,
+     "cada": 5,
+     "acento": true
+    }
+   ],
+   "clean": true
+  },
+  {
+   "scene": "pj_casillas",
+   "dur": 104,
+   "titulo": "VALIENTE",
+   "items": [
+    {
+     "src": {
+      "src": "src/mesa.mp4",
+      "in": 0,
+      "foco": [
+       0.42,
+       0.4
+      ],
+      "zoom": 1.3
+     }
+    },
+    {
+     "src": {
+      "src": "src/ojo.mp4",
+      "in": 0,
+      "foco": [
+       0.33,
+       0.5
+      ],
+      "zoom": 1.6
+     },
+     "antes": "sin que",
+     "t": "nadie",
+     "en": 34
+    },
+    {
+     "src": {
+      "src": "src/rayo.mp4",
+      "in": 0,
+      "foco": [
+       0.35,
+       0.55
+      ],
+      "zoom": 1.5
+     },
+     "antes": "se lo",
+     "t": "pidiera",
+     "en": 54,
+     "acento": true
+    },
+    {
+     "src": {
+      "src": "src/pareja.mp4",
+      "in": 0,
+      "foco": [
+       0.55,
+       0.45
+      ],
+      "zoom": 1.2
+     }
+    }
+   ],
+   "clean": true
+  },
+  {
+   "scene": "pj_firma",
+   "dur": 92,
+   "src": {
+    "src": "src/biela2.mp4",
+    "in": 1.75,
+    "foco": [
+     0.62,
+     0.55
+    ],
+    "zoom": 1.0
+   },
+   "y": 0.3,
+   "silencio": 30,
+   "frase": [
+    "yo",
+    "soy",
+    "ese."
+   ],
+   "tiempos": [
+    30,
+    36,
+    42
+   ],
+   "clean": true
+  },
+  {
+   "scene": "pj_posdata",
+   "dur": 124,
+   "ah": "Ah,",
+   "teclea": "antes de que|se me olvide…",
+   "cambio": 46,
+   "red": "Tu canal",
+   "cuenta": [
+    "NOMBRE DE",
+    "LA SERIE"
+   ],
+   "enlace": "tucanal.com/laserie",
+   "promesa": "MÁS|PERSONAJES",
+   "miniaturas": [
+    {
+     "src": "src/corre.mp4",
+     "in": 1.2,
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.2
+    },
+    {
+     "src": "src/novia.mp4",
+     "in": 0.6,
+     "foco": [
+      0.5,
+      0.4
+     ],
+     "zoom": 1.2
+    },
+    {
+     "src": "src/canon.mp4",
+     "in": 0.6,
+     "foco": [
+      0.4,
+      0.4
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "clean": true
+  }
+ ]
+}

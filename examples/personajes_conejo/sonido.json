@@ -1,0 +1,235 @@
+{
+ "idea": "Swing de caricatura mientras es bueno. Se corta cuando no grita y vuelve con el plan.",
+ "dur": 36.792,
+ "musica": {
+  "titulo": "Swing is the Answer",
+  "autor": "Diego Nava",
+  "url": "https://assets.mixkit.co/music/526/526.mp3",
+  "tramos": [
+   {
+    "de": 0.0,
+    "a": 14.088000000000001,
+    "vol": -1,
+    "sale": 0.08,
+    "que": "desde el primer cuadro"
+   },
+   {
+    "de": 14.208,
+    "a": 16.107999999999997,
+    "vol": -13,
+    "agudos": 1100,
+    "entra": 0.2,
+    "sale": 0.1,
+    "que": "se queda lejos: aquí duele"
+   },
+   {
+    "de": 16.208,
+    "a": 33.367,
+    "vol": -1,
+    "entra": 0.02,
+    "sale": 0.25,
+    "que": "vuelve"
+   },
+   {
+    "de": 34.417,
+    "a": 36.792,
+    "vol": -4,
+    "entra": 0.05,
+    "sale": 1.2,
+    "que": "firma"
+   }
+  ]
+ },
+ "efectos": [
+  {
+   "s": 0.458,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -2,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 3.833,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra Huele flores"
+  },
+  {
+   "s": 4.125,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra Junta manzanas"
+  },
+  {
+   "s": 4.792,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra Saluda mariposas"
+  },
+  {
+   "s": 7.417,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 9.0,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "lista"
+  },
+  {
+   "s": 14.667,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 16.208,
+   "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
+   "vol": -2,
+   "pico": 0.17,
+   "antes": 0.08,
+   "cola": 1.1,
+   "que": "golpe: _Piensa_"
+  },
+  {
+   "s": 17.583,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra la ventana"
+  },
+  {
+   "s": 18.917,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 20.792,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -3,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "muro"
+  },
+  {
+   "s": 21.125,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "ventana"
+  },
+  {
+   "s": 21.5,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "ventana"
+  },
+  {
+   "s": 21.917,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "ventana"
+  },
+  {
+   "s": 25.625,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra la ventana"
+  },
+  {
+   "s": 25.833,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 28.375,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav",
+   "vol": -11,
+   "pico": 0.11,
+   "antes": 0.08,
+   "cola": 0.3,
+   "que": "enojo"
+  },
+  {
+   "s": 29.042,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav",
+   "vol": -11,
+   "pico": 0.11,
+   "antes": 0.08,
+   "cola": 0.3,
+   "que": "puntería"
+  },
+  {
+   "s": 30.5,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -9,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.14,
+   "que": "entra la ventana"
+  },
+  {
+   "s": 31.625,
+   "url": "https://assets.mixkit.co/active_storage/sfx/562/562.wav",
+   "vol": -4,
+   "pico": 0.065,
+   "antes": 0.04,
+   "cola": 0.6,
+   "que": "palabra que pesa"
+  },
+  {
+   "s": 34.417,
+   "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
+   "vol": -5,
+   "pico": 0.17,
+   "antes": 0.08,
+   "cola": 1.1,
+   "que": "yo soy ese"
+  }
+ ],
+ "sale": 1.0
+}

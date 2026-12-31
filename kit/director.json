@@ -1,0 +1,1704 @@
+{
+ "_nota": "Datos de kit/director.py. energia 0 a 3; min y max en segundos; candidatos en orden de preferencia. Los límites son criterio de esta guía apoyado en ocho episodios medidos.",
+ "ritmos": {
+  "pelea": {
+   "toma": 1.0,
+   "evento": 9,
+   "vistosos": 0.55,
+   "ej": "Thor, Thorfinn"
+  },
+  "medio": {
+   "toma": 1.4,
+   "evento": 12,
+   "vistosos": 0.45,
+   "ej": "Mob, Askeladd, Miles"
+  },
+  "calma": {
+   "toma": 3.0,
+   "evento": 18,
+   "vistosos": 0.3,
+   "ej": "Snoopy, Pingu"
+  }
+ },
+ "rutas": {
+  "contradiccion": {
+   "orden": [
+    "contradice",
+    "presenta",
+    "enumera",
+    "detalle",
+    "cita",
+    "escena",
+    "a_ti",
+    "firma"
+   ],
+   "que": "abre con lo que no cuadra y lo resuelve al final"
+  },
+  "escena_primero": {
+   "orden": [
+    "escena",
+    "contradice",
+    "presenta",
+    "detalle",
+    "corrige",
+    "cita",
+    "a_ti",
+    "firma"
+   ],
+   "que": "los primeros segundos son de la obra; la voz entra después"
+  },
+  "pistas": {
+   "orden": [
+    "pregunta",
+    "detalle",
+    "narra",
+    "detalle",
+    "corrige",
+    "escena",
+    "a_ti",
+    "firma"
+   ],
+   "que": "una duda y tres pistas; la respuesta llega pasado el 60 %"
+  },
+  "juicio": {
+   "orden": [
+    "acusa",
+    "golpe",
+    "corrige",
+    "enumera",
+    "cita",
+    "escena",
+    "a_ti",
+    "firma"
+   ],
+   "que": "primero la acusación, después la defensa"
+  },
+  "antes_despues": {
+   "orden": [
+    "compara",
+    "recuerda",
+    "golpe",
+    "narra",
+    "define",
+    "escena",
+    "compara",
+    "a_ti",
+    "firma"
+   ],
+   "que": "la misma imagen vuelve con sentido contrario"
+  },
+  "cuenta_atras": {
+   "orden": [
+    "golpe",
+    "presenta",
+    "insiste",
+    "enumera",
+    "duele",
+    "escena",
+    "resume",
+    "a_ti",
+    "firma"
+   ],
+   "que": "di cómo acaba y regresa a explicar cómo llegó ahí"
+  }
+ },
+ "intenciones": {
+  "contradice": {
+   "cuando": "junta dos cosas que no deberían ir juntas (el gancho)",
+   "ejemplo": "«Da los mejores consejos y su vida es un desastre»",
+   "candidatos": [
+    "apilado",
+    "detras",
+    "biografia",
+    "titular",
+    "rellena",
+    "gigante",
+    "marco",
+    "siluetas"
+   ],
+   "renueva": true
+  },
+  "pregunta": {
+   "cuando": "abre una duda que el video va a contestar",
+   "ejemplo": "«¿Por qué no se defiende?»",
+   "candidatos": [
+    "titular",
+    "remate",
+    "tubo",
+    "repartido",
+    "tachado",
+    "neon"
+   ],
+   "renueva": true
+  },
+  "presenta": {
+   "cuando": "dice quién es",
+   "ejemplo": "«Es maquinista. Nadie lo toma en serio»",
+   "candidatos": [
+    "detras",
+    "biografia",
+    "repartido",
+    "camara",
+    "orbita"
+   ],
+   "renueva": false
+  },
+  "enumera": {
+   "cuando": "suma tres o cuatro rasgos o razones",
+   "ejemplo": "«Corre, en lo que encuentre, y roba otro tren»",
+   "candidatos": [
+    "escalera",
+    "tarjetas",
+    "corrido",
+    "collage"
+   ],
+   "renueva": false
+  },
+  "a_la_vez": {
+   "cuando": "cuenta cosas que pasan juntas",
+   "ejemplo": "«Quita los troncos, acomoda la leña…»",
+   "candidatos": [
+    "franjas",
+    "pila",
+    "collage",
+    "tarjetas"
+   ],
+   "renueva": false
+  },
+  "define": {
+   "cuando": "da una palabra y luego la explica",
+   "ejemplo": "«Valiente: sin que nadie se lo pidiera»",
+   "candidatos": [
+    "casillas",
+    "rellena",
+    "cuaderno",
+    "orbita"
+   ],
+   "renueva": false
+  },
+  "resume": {
+   "cuando": "dice la idea completa en tres o cuatro partes",
+   "ejemplo": "«Tenía dos amores y perdió a los dos»",
+   "candidatos": [
+    "marco",
+    "neon",
+    "repartido",
+    "collage"
+   ],
+   "renueva": false
+  },
+  "insiste": {
+   "cuando": "repite, exagera o cuenta una multitud",
+   "ejemplo": "«Insiste. Insiste. Insiste»",
+   "candidatos": [
+    "muro",
+    "corrido",
+    "gigante"
+   ],
+   "renueva": false
+  },
+  "tramite": {
+   "cuando": "encadena pasos",
+   "ejemplo": "«Se forma, da su nombre, lo rechazan»",
+   "candidatos": [
+    "corrido",
+    "escalera",
+    "franjas"
+   ],
+   "renueva": false
+  },
+  "acusa": {
+   "cuando": "junta defectos en broma o en serio",
+   "ejemplo": "«Cobarde, no se formó, le mintió»",
+   "candidatos": [
+    "cargos",
+    "tarjetas",
+    "escalera"
+   ],
+   "renueva": true
+  },
+  "golpe": {
+   "cuando": "suelta una palabra que pega sola",
+   "ejemplo": "«Arruinó»",
+   "candidatos": [
+    "gigante",
+    "rellena",
+    "tubo",
+    "neon",
+    "siluetas"
+   ],
+   "renueva": true
+  },
+  "cita": {
+   "cuando": "trae a un autor",
+   "ejemplo": "«Hannah Arendt decía…»",
+   "candidatos": [
+    "evidencia",
+    "archivo",
+    "grabado"
+   ],
+   "renueva": true
+  },
+  "recuerda": {
+   "cuando": "va al pasado",
+   "ejemplo": "«De niño vio morir a su padre»",
+   "candidatos": [
+    "pantalla",
+    "duotono",
+    "collage",
+    "insertos",
+    "iris"
+   ],
+   "renueva": false
+  },
+  "teme": {
+   "cuando": "habla de miedo, culpa o pesadilla",
+   "ejemplo": "«Todas las noches los vuelve a ver»",
+   "candidatos": [
+    "siluetas",
+    "duotono",
+    "iris",
+    "tubo"
+   ],
+   "renueva": true
+  },
+  "confiesa": {
+   "cuando": "baja la voz",
+   "ejemplo": "«La verdad es que tenía miedo»",
+   "candidatos": [
+    "manuscrito",
+    "remate",
+    "neon",
+    "repartido"
+   ],
+   "renueva": false
+  },
+  "abstracto": {
+   "cuando": "dice algo que no se puede filmar",
+   "ejemplo": "«Los años pasan»",
+   "candidatos": [
+    "insertos",
+    "manuscrito",
+    "rellena"
+   ],
+   "renueva": false
+  },
+  "detalle": {
+   "cuando": "señala algo que casi nadie nota",
+   "ejemplo": "«Fíjate en sus manos»",
+   "candidatos": [
+    "camara",
+    "senala",
+    "compara"
+   ],
+   "renueva": true
+  },
+  "compara": {
+   "cuando": "enfrenta dos cosas o dos momentos",
+   "ejemplo": "«Antes peleaba; ahora siembra»",
+   "candidatos": [
+    "compara",
+    "cuaderno",
+    "franjas",
+    "tachado"
+   ],
+   "renueva": false
+  },
+  "corrige": {
+   "cuando": "se desdice o rompe un mito",
+   "ejemplo": "«No es cobarde. Es que no lo dejaron»",
+   "candidatos": [
+    "tachado",
+    "cuaderno",
+    "remate",
+    "gigante"
+   ],
+   "renueva": true
+  },
+  "narra": {
+   "cuando": "cuenta un hecho y ya",
+   "ejemplo": "«Llega a la estación»",
+   "candidatos": [
+    "linea",
+    "repartido",
+    "camara",
+    "duotono"
+   ],
+   "renueva": false
+  },
+  "escena": {
+   "cuando": "se calla para que hable la obra",
+   "ejemplo": "un diálogo o una acción completa",
+   "candidatos": [
+    "escena"
+   ],
+   "renueva": true
+  },
+  "duele": {
+   "cuando": "llega a lo que duele",
+   "ejemplo": "«No discute. Se sienta»",
+   "candidatos": [
+    "linea",
+    "limpia",
+    "manuscrito"
+   ],
+   "renueva": false
+  },
+  "a_ti": {
+   "cuando": "pasa del personaje a quien mira",
+   "ejemplo": "«Tú también te has quedado callado»",
+   "candidatos": [
+    "neon",
+    "repartido",
+    "remate",
+    "apilado",
+    "linea"
+   ],
+   "renueva": true
+  },
+  "respira": {
+   "cuando": "no dice nada",
+   "ejemplo": "un segundo de imagen sola",
+   "candidatos": [
+    "limpia"
+   ],
+   "renueva": false
+  },
+  "firma": {
+   "cuando": "dice la frase fija de la serie",
+   "ejemplo": "«Yo soy ese»",
+   "candidatos": [
+    "firma"
+   ],
+   "renueva": false
+  },
+  "llamado": {
+   "cuando": "pide algo",
+   "ejemplo": "«Sígueme para el siguiente»",
+   "candidatos": [
+    "posdata"
+   ],
+   "renueva": false
+  }
+ },
+ "patrones": {
+  "marco": {
+   "skill": "frase-que-rodea-la-imagen",
+   "pieza": "pj_marco",
+   "energia": 2,
+   "fondo": "plano",
+   "lugar": "alrededor",
+   "min": 3,
+   "max": 6,
+   "necesita": {
+    "partes": 3,
+    "tomas": 1
+   },
+   "borrador": "pj_marco",
+   "que": "la frase da la vuelta a la imagen",
+   "variantes": [
+    {
+     "n": "reloj desde arriba",
+     "pon": {
+      "orden": [
+       "arriba",
+       "derecha",
+       "abajo",
+       "izquierda"
+      ]
+     }
+    },
+    {
+     "n": "sube desde abajo",
+     "pon": {
+      "orden": [
+       "abajo",
+       "izquierda",
+       "arriba",
+       "derecha"
+      ]
+     }
+    },
+    {
+     "n": "lados primero, en papel",
+     "pon": {
+      "orden": [
+       "izquierda",
+       "derecha",
+       "arriba",
+       "abajo"
+      ],
+      "piel": "papel"
+     }
+    }
+   ]
+  },
+  "escalera": {
+   "skill": "lista-visual-que-crece",
+   "pieza": "pj_escalera",
+   "energia": 2,
+   "fondo": "plano",
+   "lugar": "zigzag",
+   "min": 3,
+   "max": 8,
+   "necesita": {
+    "partes": 3,
+    "tomas": 3
+   },
+   "borrador": "pj_escalera",
+   "que": "ventanas y rótulos que se suman",
+   "variantes": [
+    {
+     "n": "empieza a la izquierda",
+     "pon": {
+      "primero": "izq"
+     }
+    },
+    {
+     "n": "empieza a la derecha, con marco fino",
+     "pon": {
+      "primero": "der",
+      "borde": 0.005
+     }
+    },
+    {
+     "n": "en papel",
+     "pon": {
+      "primero": "izq",
+      "piel": "papel"
+     }
+    }
+   ]
+  },
+  "franjas": {
+   "skill": "lista-visual-que-crece",
+   "pieza": "pj_franjas",
+   "energia": 2,
+   "fondo": "toma",
+   "lugar": "bandas",
+   "min": 3.5,
+   "max": 8,
+   "necesita": {
+    "partes": 3,
+    "tomas": 3
+   },
+   "borrador": "pj_franjas",
+   "que": "tomas que corren a la vez y reciben su frase",
+   "variantes": [
+    {
+     "n": "con aire",
+     "pon": {
+      "ocupa": 0.74
+     }
+    },
+    {
+     "n": "casi a sangre",
+     "pon": {
+      "ocupa": 0.9,
+      "apaga": 0.6
+     }
+    }
+   ]
+  },
+  "casillas": {
+   "skill": "lista-visual-que-crece",
+   "pieza": "pj_casillas",
+   "energia": 2,
+   "fondo": "plano",
+   "lugar": "retícula",
+   "min": 3,
+   "max": 6,
+   "necesita": {
+    "partes": 2,
+    "tomas": 4
+   },
+   "borrador": "pj_casillas",
+   "que": "una casilla se barre y deja la palabra",
+   "variantes": [
+    {
+     "n": "noche",
+     "pon": {}
+    },
+    {
+     "n": "papel",
+     "pon": {
+      "piel": "papel"
+     }
+    }
+   ]
+  },
+  "muro": {
+   "skill": "muros-de-palabra-con-ventanas",
+   "pieza": "pj_muro",
+   "energia": 3,
+   "fondo": "plano",
+   "lugar": "todo",
+   "min": 1.5,
+   "max": 4,
+   "necesita": {
+    "palabra": 1,
+    "tomas": 2
+   },
+   "borrador": "pj_muro",
+   "que": "la palabra repetida llena el cuadro",
+   "variantes": [
+    {
+     "n": "ventanas en diagonal",
+     "pon": {
+      "xs": [
+       0.38,
+       0.6,
+       0.44
+      ],
+      "ys": [
+       0.2,
+       0.38,
+       0.56
+      ]
+     }
+    },
+    {
+     "n": "ventanas en torre",
+     "pon": {
+      "xs": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "ys": [
+       0.2,
+       0.41,
+       0.62
+      ],
+      "alterna": 0.45
+     }
+    },
+    {
+     "n": "esquinas",
+     "pon": {
+      "xs": [
+       0.36,
+       0.64,
+       0.36
+      ],
+      "ys": [
+       0.18,
+       0.42,
+       0.66
+      ],
+      "piel": "papel"
+     }
+    }
+   ]
+  },
+  "corrido": {
+   "skill": "muros-de-palabra-con-ventanas",
+   "pieza": "pj_corrido",
+   "energia": 3,
+   "fondo": "plano",
+   "lugar": "todo",
+   "min": 2.5,
+   "max": 5,
+   "necesita": {
+    "partes": 4,
+    "tomas": 2
+   },
+   "borrador": "pj_corrido",
+   "que": "renglones que corren con ventanas dentadas",
+   "variantes": [
+    {
+     "n": "papel",
+     "pon": {
+      "piel": "papel"
+     }
+    },
+    {
+     "n": "noche",
+     "pon": {
+      "piel": "noche"
+     }
+    }
+   ]
+  },
+  "cargos": {
+   "skill": "lista-de-cargos-que-rueda",
+   "pieza": "pj_cargos",
+   "energia": 2,
+   "fondo": "plano",
+   "lugar": "lado",
+   "min": 4,
+   "max": 8,
+   "necesita": {
+    "partes": 6,
+    "tomas": 1
+   },
+   "borrador": "pj_cargos",
+   "que": "lista que rueda junto al retrato",
+   "variantes": [
+    {
+     "n": "papel",
+     "pon": {
+      "piel": "papel"
+     }
+    },
+    {
+     "n": "noche",
+     "pon": {
+      "fondo": "#0a0c0d",
+      "tinta": "#f6f1e6"
+     }
+    }
+   ]
+  },
+  "firma": {
+   "skill": "firma-y-posdata-de-serie",
+   "pieza": "pj_firma",
+   "energia": 1,
+   "fondo": "toma",
+   "lugar": "centro",
+   "min": 2.5,
+   "max": 6,
+   "necesita": {
+    "tomas": 1
+   },
+   "borrador": "pj_firma",
+   "que": "silencio y la frase de la serie",
+   "variantes": [
+    {
+     "n": "con línea, abajo",
+     "pon": {
+      "y": 0.62
+     }
+    },
+    {
+     "n": "apilada a todo el ancho",
+     "pon": {
+      "apilada": true
+     }
+    },
+    {
+     "n": "arriba, sin línea",
+     "pon": {
+      "y": 0.3,
+      "linea": false
+     }
+    }
+   ]
+  },
+  "posdata": {
+   "skill": "firma-y-posdata-de-serie",
+   "pieza": "pj_posdata",
+   "energia": 1,
+   "fondo": "papel",
+   "lugar": "todo",
+   "min": 3.5,
+   "max": 12,
+   "necesita": {},
+   "borrador": "pj_posdata",
+   "que": "papel claro con el llamado",
+   "variantes": [
+    {
+     "n": "«Ah,»",
+     "pon": {}
+    }
+   ]
+  },
+  "apilado": {
+   "skill": "frase-apilada-tipografias",
+   "pieza": "bloque apilado",
+   "energia": 3,
+   "fondo": "toma",
+   "lugar": "centro",
+   "min": 1.5,
+   "max": 5,
+   "necesita": {},
+   "borrador": "titular",
+   "que": "la frase se arma en tres tamaños",
+   "variantes": [
+    {
+     "n": "abajo, llena el ancho",
+     "pon": {
+      "plantilla": "abajo",
+      "brillo": 0.5
+     }
+    },
+    {
+     "n": "arriba, con aire",
+     "pon": {
+      "plantilla": "arriba",
+      "brillo": 0.5
+     }
+    },
+    {
+     "n": "escalonado al centro",
+     "pon": {
+      "plantilla": "centro",
+      "escalon": true,
+      "alinea": "l"
+     }
+    }
+   ],
+   "letra": null
+  },
+  "detras": {
+   "skill": "cinematic-text-behind-character",
+   "pieza": "palabra detrás",
+   "energia": 3,
+   "fondo": "toma",
+   "lugar": "detrás",
+   "min": 1.2,
+   "max": 4,
+   "necesita": {
+    "tomas": 1,
+    "figura": 1
+   },
+   "borrador": "titular",
+   "que": "palabra enorme tapada por el personaje",
+   "variantes": [
+    {
+     "n": "detrás de la cabeza",
+     "pon": {
+      "plantilla": "detras"
+     }
+    },
+    {
+     "n": "detrás, con brillo",
+     "pon": {
+      "plantilla": "detras",
+      "brillo": 0.6
+     }
+    }
+   ],
+   "letra": "^"
+  },
+  "biografia": {
+   "skill": "montaje-biografia-texto-grande",
+   "pieza": "palabras gigantes",
+   "energia": 3,
+   "fondo": "plano",
+   "lugar": "todo",
+   "min": 1.5,
+   "max": 5,
+   "necesita": {
+    "tomas": 1
+   },
+   "borrador": "titular",
+   "que": "texto enorme con recortes que entran por palabra",
+   "variantes": [
+    {
+     "n": "ventana y texto enorme",
+     "pon": {
+      "plantilla": "ventana"
+     }
+    },
+    {
+     "n": "texto enorme y ventana",
+     "pon": {
+      "plantilla": "ventanabaja"
+     }
+    },
+    {
+     "n": "nombre en vertical",
+     "pon": {
+      "plantilla": "lomo",
+      "lomo": true
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "titular": {
+   "skill": "ensayo-cinematico-titular-gotico",
+   "pieza": "titular apilado",
+   "energia": 3,
+   "fondo": "toma",
+   "lugar": "todo",
+   "min": 1.5,
+   "max": 5,
+   "necesita": {},
+   "borrador": "titular",
+   "que": "sans gastada y una palabra gótica roja",
+   "variantes": [
+    {
+     "n": "arriba, con gótica",
+     "pon": {
+      "plantilla": "arriba"
+     }
+    },
+    {
+     "n": "abajo, con gótica",
+     "pon": {
+      "plantilla": "abajo",
+      "brillo": 0.4
+     }
+    },
+    {
+     "n": "en banda, con gótica",
+     "pon": {
+      "plantilla": "banda"
+     }
+    }
+   ],
+   "letra": "#"
+  },
+  "gigante": {
+   "skill": "montaje-tipografia-gigante",
+   "pieza": "palabra roja a cuadro",
+   "energia": 3,
+   "fondo": "toma",
+   "lugar": "todo",
+   "min": 0.6,
+   "max": 2.5,
+   "necesita": {},
+   "borrador": "titular",
+   "que": "una palabra roja llena el cuadro",
+   "variantes": [
+    {
+     "n": "estirada a cuadro",
+     "pon": {
+      "plantilla": "estirado",
+      "solo": "palabra",
+      "todo": "_*",
+      "luz": 0.45
+     }
+    },
+    {
+     "n": "en vertical sobre la toma",
+     "pon": {
+      "plantilla": "estirado",
+      "solo": "palabra",
+      "todo": "_*",
+      "luz": 0.6,
+      "degrade": null
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "orbita": {
+   "skill": "texto-y-escena",
+   "pieza": "te_orbita",
+   "energia": 2,
+   "fondo": "toma",
+   "lugar": "alrededor",
+   "min": 2,
+   "max": 5,
+   "necesita": {
+    "tomas": 1
+   },
+   "borrador": "orbita",
+   "que": "la frase gira alrededor de la cabeza",
+   "variantes": [
+    {
+     "n": "anillo",
+     "pon": {
+      "radio": 0.3
+     }
+    },
+    {
+     "n": "anillo abierto",
+     "pon": {
+      "radio": 0.36
+     }
+    }
+   ]
+  },
+  "rellena": {
+   "skill": "texto-y-escena",
+   "pieza": "te_rellena",
+   "energia": 3,
+   "fondo": "plano",
+   "lugar": "centro",
+   "min": 1.5,
+   "max": 4,
+   "necesita": {
+    "tomas": 1
+   },
+   "borrador": "titular",
+   "que": "video dentro de las letras",
+   "variantes": [
+    {
+     "n": "video adentro, al centro",
+     "pon": {
+      "plantilla": "centro",
+      "luz": 0.35
+     }
+    },
+    {
+     "n": "video adentro, sobre plano",
+     "pon": {
+      "plantilla": "ventanabaja"
+     }
+    },
+    {
+     "n": "video adentro, arriba",
+     "pon": {
+      "plantilla": "arriba",
+      "luz": 0.4
+     }
+    }
+   ],
+   "letra": "{"
+  },
+  "tachado": {
+   "skill": "texto-y-escena",
+   "pieza": "te_tachado",
+   "energia": 2,
+   "fondo": "toma",
+   "lugar": "abajo",
+   "min": 1.8,
+   "max": 4,
+   "necesita": {},
+   "borrador": "titular",
+   "que": "la frase se tacha a pluma",
+   "variantes": [
+    {
+     "n": "abajo",
+     "pon": {
+      "plantilla": "abajo"
+     }
+    },
+    {
+     "n": "papel",
+     "pon": {
+      "plantilla": "ventana",
+      "piel": "papel"
+     }
+    }
+   ],
+   "letra": "-*"
+  },
+  "remate": {
+   "skill": "texto-y-escena",
+   "pieza": "te_remate",
+   "energia": 2,
+   "fondo": "toma",
+   "lugar": "centro",
+   "min": 1.5,
+   "max": 4,
+   "necesita": {},
+   "borrador": "titular",
+   "que": "la última frase al doble en cursiva",
+   "variantes": [
+    {
+     "n": "centro, cursiva con luz",
+     "pon": {
+      "plantilla": "centro",
+      "fuerte": "cursiva",
+      "mayus": false,
+      "brillo": 0.8,
+      "luz": 0.55
+     }
+    },
+    {
+     "n": "en banda, cursiva",
+     "pon": {
+      "plantilla": "banda",
+      "fuerte": "cursiva",
+      "mayus": false
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "tarjetas": {
+   "skill": "montaje-tarjetas-apiladas",
+   "pieza": "pj_mosaico",
+   "energia": 3,
+   "fondo": "plano",
+   "lugar": "retícula",
+   "min": 1.8,
+   "max": 5,
+   "necesita": {
+    "tomas": 4
+   },
+   "borrador": "mosaico",
+   "que": "tomas que se apilan con la cara alineada",
+   "variantes": [
+    {
+     "n": "mosaico de caras",
+     "pon": {}
+    },
+    {
+     "n": "mosaico en un color",
+     "pon": {
+      "look": "duo"
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "pila": {
+   "skill": "pila-de-fotos-que-crece",
+   "pieza": "pj_pila",
+   "energia": 3,
+   "fondo": "plano",
+   "lugar": "lado",
+   "min": 2,
+   "max": 6,
+   "necesita": {
+    "tomas": 4
+   },
+   "borrador": "pila",
+   "que": "recortes que caen hasta dejar uno",
+   "variantes": [
+    {
+     "n": "fotos sobre el color",
+     "pon": {
+      "tinte": true
+     }
+    },
+    {
+     "n": "fotos sobre papel",
+     "pon": {
+      "piel": "papel"
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "neon": {
+   "skill": "cinematographic-text",
+   "pieza": "bloque con resplandor",
+   "energia": 2,
+   "fondo": "toma",
+   "lugar": "centro",
+   "min": 1.5,
+   "max": 5,
+   "necesita": {},
+   "borrador": "titular",
+   "que": "serif cursiva chica y palabra grande que brilla",
+   "variantes": [
+    {
+     "n": "bloque con resplandor",
+     "pon": {
+      "plantilla": "centro",
+      "brillo": 1.0,
+      "luz": 0.5
+     }
+    },
+    {
+     "n": "resplandor abajo",
+     "pon": {
+      "plantilla": "abajo",
+      "brillo": 1.0
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "manuscrito": {
+   "skill": "cinematic-journal-handwriting",
+   "pieza": "letra a mano",
+   "energia": 1,
+   "fondo": "toma",
+   "lugar": "lado",
+   "min": 1.5,
+   "max": 5,
+   "necesita": {},
+   "borrador": "titular",
+   "que": "la frase se escribe a mano sobre la toma",
+   "variantes": [
+    {
+     "n": "tiza abajo",
+     "pon": {
+      "plantilla": "abajo"
+     }
+    },
+    {
+     "n": "tiza arriba",
+     "pon": {
+      "plantilla": "arriba"
+     }
+    },
+    {
+     "n": "tiza en banda",
+     "pon": {
+      "plantilla": "banda"
+     }
+    }
+   ],
+   "letra": "~"
+  },
+  "cuaderno": {
+   "skill": "cuaderno-mapa-mental-dibujado",
+   "pieza": "cuaderno",
+   "energia": 1,
+   "fondo": "papel",
+   "lugar": "centro",
+   "min": 2,
+   "max": 7,
+   "necesita": {},
+   "borrador": "titular",
+   "que": "subraya, tacha y reordena una frase",
+   "variantes": [
+    {
+     "n": "papel, subrayado",
+     "pon": {
+      "plantilla": "ventana",
+      "piel": "papel"
+     }
+    },
+    {
+     "n": "papel, texto arriba",
+     "pon": {
+      "plantilla": "ventanabaja",
+      "piel": "papel"
+     }
+    }
+   ],
+   "letra": "=*"
+  },
+  "evidencia": {
+   "skill": "historia-con-evidencia",
+   "pieza": "documento y crédito",
+   "energia": 1,
+   "fondo": "papel",
+   "lugar": "lado",
+   "min": 3,
+   "max": 9,
+   "necesita": {
+    "autor": 1
+   },
+   "borrador": "titular",
+   "que": "retrato, nombre, obra y cita",
+   "variantes": [
+    {
+     "n": "papel y nombre en vertical",
+     "pon": {
+      "plantilla": "lomo",
+      "piel": "papel",
+      "lomo": "autor"
+     }
+    },
+    {
+     "n": "noche y foto",
+     "pon": {
+      "plantilla": "ventana",
+      "lomo": null
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "archivo": {
+   "skill": "montaje-documental-archivo-tipografico",
+   "pieza": "archivo virado",
+   "energia": 2,
+   "fondo": "toma",
+   "lugar": "centro",
+   "min": 2,
+   "max": 8,
+   "necesita": {
+    "autor": 1
+   },
+   "borrador": "titular",
+   "que": "foto de archivo separada en capas",
+   "variantes": [
+    {
+     "n": "virado en banda",
+     "pon": {
+      "plantilla": "banda",
+      "look": "duo"
+     }
+    },
+    {
+     "n": "virado a sangre",
+     "pon": {
+      "plantilla": "abajo",
+      "look": "duo"
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "grabado": {
+   "skill": "documental-filosofia-grabado",
+   "pieza": "grabado",
+   "energia": 2,
+   "fondo": "papel",
+   "lugar": "centro",
+   "min": 2.5,
+   "max": 8,
+   "necesita": {
+    "autor": 1
+   },
+   "borrador": "titular",
+   "que": "el autor convertido en grabado",
+   "variantes": [
+    {
+     "n": "umbral sobre papel",
+     "pon": {
+      "plantilla": "ventana",
+      "piel": "papel",
+      "look": "umbral"
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "tubo": {
+   "skill": "frase-en-tubo-crt",
+   "pieza": "frase en tubo",
+   "energia": 2,
+   "fondo": "plano",
+   "lugar": "centro",
+   "min": 1.2,
+   "max": 4,
+   "necesita": {},
+   "borrador": "titular",
+   "que": "la frase vive en una tele vieja",
+   "variantes": [
+    {
+     "n": "frase en tubo",
+     "pon": {
+      "plantilla": "centro",
+      "look": "tubo",
+      "fuerte": "media",
+      "mayus": false,
+      "luz": 0.55,
+      "brillo": 0.5
+     }
+    },
+    {
+     "n": "tubo con titular",
+     "pon": {
+      "plantilla": "abajo",
+      "look": "tubo"
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "pantalla": {
+   "skill": "pantalla-analogica-tubo-vhs-codigo",
+   "pieza": "tubo o cinta",
+   "energia": 2,
+   "fondo": "toma",
+   "lugar": "ninguno",
+   "min": 1,
+   "max": 4,
+   "necesita": {
+    "tomas": 1
+   },
+   "borrador": "titular",
+   "que": "la toma se ve en tubo o en VHS",
+   "variantes": [
+    {
+     "n": "todo en tubo",
+     "pon": {
+      "plantilla": "abajo",
+      "look": "tubo"
+     }
+    },
+    {
+     "n": "tubo, texto arriba",
+     "pon": {
+      "plantilla": "arriba",
+      "look": "tubo"
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "duotono": {
+   "skill": "look-duotono-por-plano",
+   "pieza": "un color",
+   "energia": 1,
+   "fondo": "toma",
+   "lugar": "abajo",
+   "min": 2,
+   "max": 10,
+   "necesita": {
+    "tomas": 1
+   },
+   "borrador": "titular",
+   "que": "toda la secuencia en un solo color",
+   "variantes": [
+    {
+     "n": "un color, abajo",
+     "pon": {
+      "plantilla": "abajo",
+      "look": "duo"
+     }
+    },
+    {
+     "n": "un color, arriba",
+     "pon": {
+      "plantilla": "arriba",
+      "look": "duo"
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "siluetas": {
+   "skill": "siluetas-alto-contraste",
+   "pieza": "umbral",
+   "energia": 3,
+   "fondo": "plano",
+   "lugar": "abajo",
+   "min": 1.2,
+   "max": 5,
+   "necesita": {
+    "tomas": 2
+   },
+   "borrador": "titular",
+   "que": "blanco y negro de un bit",
+   "variantes": [
+    {
+     "n": "blanco y negro, en banda",
+     "pon": {
+      "plantilla": "banda",
+      "look": "umbral",
+      "letra": "*"
+     }
+    },
+    {
+     "n": "negro y acento, a sangre",
+     "pon": {
+      "plantilla": "abajo",
+      "look": "umbralrojo",
+      "vela": 0.35
+     }
+    },
+    {
+     "n": "blanco y negro, letra invertida",
+     "pon": {
+      "plantilla": "centro",
+      "look": "umbral",
+      "degrade": null
+     }
+    }
+   ],
+   "letra": "%"
+  },
+  "collage": {
+   "skill": "montaje-collage-papel",
+   "pieza": "collage",
+   "energia": 2,
+   "fondo": "papel",
+   "lugar": "lado",
+   "min": 3,
+   "max": 10,
+   "necesita": {
+    "tomas": 2
+   },
+   "borrador": "titular",
+   "que": "marcos y recortes sobre papel",
+   "variantes": [
+    {
+     "n": "foto girada sobre papel",
+     "pon": {
+      "plantilla": "ventana",
+      "piel": "papel",
+      "giro": -3,
+      "borde_color": "#ffffff"
+     }
+    },
+    {
+     "n": "foto girada, texto arriba",
+     "pon": {
+      "plantilla": "ventanabaja",
+      "piel": "papel",
+      "giro": 3,
+      "borde_color": "#ffffff"
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "insertos": {
+   "skill": "insertos-generados",
+   "pieza": "inserto",
+   "energia": 2,
+   "fondo": "toma",
+   "lugar": "ninguno",
+   "min": 1,
+   "max": 3,
+   "necesita": {},
+   "borrador": "titular",
+   "que": "un plano dibujado para lo que no se puede filmar",
+   "variantes": [
+    {
+     "n": "detalle y línea",
+     "pon": {
+      "plantilla": "abajo",
+      "acerca": 1.6
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "camara": {
+   "skill": "camara-virtual-y-tarjetas",
+   "pieza": "empuje a un detalle",
+   "energia": 1,
+   "fondo": "toma",
+   "lugar": "abajo",
+   "min": 1.5,
+   "max": 6,
+   "necesita": {
+    "tomas": 1
+   },
+   "borrador": "titular",
+   "que": "la cámara va al detalle y se queda",
+   "variantes": [
+    {
+     "n": "empuje al detalle",
+     "pon": {
+      "plantilla": "abajo",
+      "acerca": 1.45,
+      "empuje": 0.16
+     }
+    },
+    {
+     "n": "detalle, texto arriba",
+     "pon": {
+      "plantilla": "arriba",
+      "acerca": 1.45,
+      "empuje": 0.16
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "senala": {
+   "skill": "hud-y-diagramas-sobre-la-toma",
+   "pieza": "círculo a mano",
+   "energia": 1,
+   "fondo": "toma",
+   "lugar": "lado",
+   "min": 1.5,
+   "max": 5,
+   "necesita": {
+    "tomas": 1
+   },
+   "borrador": "titular",
+   "que": "un círculo a lápiz de luz señala el detalle",
+   "variantes": [
+    {
+     "n": "detalle con tiza",
+     "pon": {
+      "plantilla": "arriba",
+      "acerca": 1.35,
+      "empuje": 0.12
+     }
+    },
+    {
+     "n": "detalle con tiza, abajo",
+     "pon": {
+      "plantilla": "abajo",
+      "acerca": 1.35,
+      "empuje": 0.12
+     }
+    }
+   ],
+   "letra": "~"
+  },
+  "compara": {
+   "skill": "piezas-de-datos",
+   "pieza": "dos tomas",
+   "energia": 1,
+   "fondo": "toma",
+   "lugar": "bandas",
+   "min": 2,
+   "max": 6,
+   "necesita": {
+    "tomas": 2
+   },
+   "borrador": "pj_franjas",
+   "que": "dos tomas enfrentadas con su rótulo",
+   "variantes": [
+    {
+     "n": "dos tomas",
+     "pon": {
+      "ocupa": 0.86,
+      "alto": 0.05
+     }
+    }
+   ]
+  },
+  "iris": {
+   "skill": "portal-iris-zoom",
+   "pieza": "entrar por el ojo",
+   "energia": 3,
+   "fondo": "toma",
+   "lugar": "ninguno",
+   "min": 1.5,
+   "max": 4,
+   "necesita": {
+    "tomas": 2
+   },
+   "borrador": "titular",
+   "que": "la pupila se abre a otra escena",
+   "variantes": [
+    {
+     "n": "entra",
+     "pon": {
+      "plantilla": "abajo",
+      "mudo": true,
+      "rafaga": 8,
+      "acerca": 1.5
+     }
+    }
+   ],
+   "letra": null
+  },
+  "rectangulos": {
+   "skill": "transicion-rectangulos-revelado",
+   "pieza": "rectángulos",
+   "energia": 3,
+   "fondo": "toma",
+   "lugar": "ninguno",
+   "min": 1,
+   "max": 3,
+   "necesita": {
+    "tomas": 2
+   },
+   "borrador": "titular",
+   "que": "ventanas que revelan el plano siguiente",
+   "variantes": [
+    {
+     "n": "ráfaga",
+     "pon": {
+      "plantilla": "abajo",
+      "mudo": true,
+      "rafaga": 6
+     }
+    }
+   ],
+   "letra": null
+  },
+  "repartido": {
+   "skill": "subtitulo-repartido-en-pantalla",
+   "pieza": "bloque en el hueco",
+   "energia": 1,
+   "fondo": "toma",
+   "lugar": "repartido",
+   "min": 1.5,
+   "max": 7,
+   "necesita": {},
+   "borrador": "titular",
+   "que": "la frase cae en el hueco que deja la toma",
+   "variantes": [
+    {
+     "n": "banda y texto abajo",
+     "pon": {
+      "plantilla": "banda"
+     }
+    },
+    {
+     "n": "texto arriba y banda",
+     "pon": {
+      "plantilla": "bandabaja"
+     }
+    }
+   ],
+   "letra": "*"
+  },
+  "linea": {
+   "skill": "subtitulo-acumulativo-centrado",
+   "pieza": "línea chica",
+   "energia": 0,
+   "fondo": "toma",
+   "lugar": "abajo",
+   "min": 0.8,
+   "max": 9,
+   "necesita": {},
+   "borrador": "titular",
+   "que": "una línea chica y la toma manda",
+   "variantes": [
+    {
+     "n": "línea abajo",
+     "pon": {
+      "plantilla": "abajo",
+      "chico": 0.05,
+      "sombra": 0.7
+     }
+    },
+    {
+     "n": "línea al centro",
+     "pon": {
+      "plantilla": "centro",
+      "luz": 0.85,
+      "chico": 0.05,
+      "sombra": 0.7
+     }
+    }
+   ],
+   "letra": "+"
+  },
+  "limpia": {
+   "skill": "",
+   "pieza": "toma sola",
+   "energia": 0,
+   "fondo": "toma",
+   "lugar": "ninguno",
+   "min": 0.8,
+   "max": 6,
+   "necesita": {
+    "tomas": 1
+   },
+   "borrador": "titular",
+   "que": "sin letras",
+   "variantes": [
+    {
+     "n": "sola",
+     "pon": {
+      "plantilla": "abajo",
+      "mudo": true
+     }
+    }
+   ],
+   "letra": null
+  },
+  "escena": {
+   "skill": "",
+   "pieza": "habla la obra",
+   "energia": 0,
+   "fondo": "toma",
+   "lugar": "ninguno",
+   "min": 2,
+   "max": 9,
+   "necesita": {
+    "tomas": 1
+   },
+   "borrador": "titular",
+   "que": "se calla la voz y habla la escena",
+   "variantes": [
+    {
+     "n": "a cuadro",
+     "pon": {
+      "plantilla": "abajo",
+      "mudo": true
+     }
+    },
+    {
+     "n": "en banda",
+     "pon": {
+      "plantilla": "banda",
+      "mudo": true,
+      "9:16": {
+       "caja_toma": [
+        0,
+        0.2,
+        1,
+        0.52
+       ]
+      },
+      "16:9": {
+       "caja_toma": [
+        0,
+        0.11,
+        1,
+        0.78
+       ]
+      }
+     }
+    }
+   ],
+   "letra": null
+  }
+ }
+}

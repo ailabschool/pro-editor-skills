@@ -1,0 +1,603 @@
+{
+ "idea": "Banda de jazz para un hombre que nunca se queja. Se calla dos veces: cuando se sienta y cuando le roban el tren; vuelve cuando corre. En «yo soy ese» queda sola la imagen un segundo antes del golpe.",
+ "dur": 49.5,
+ "musica": {
+  "titulo": "Jazz 1",
+  "autor": "Mixkit",
+  "url": "https://assets.mixkit.co/music/639/639.mp3",
+  "tramos": [
+   {
+    "de": 0.0,
+    "a": 13.583,
+    "vol": -2,
+    "que": "desde el primer cuadro"
+   },
+   {
+    "de": 13.583,
+    "a": 15.583,
+    "vol": -9,
+    "agudos": 900,
+    "sale": 0.1,
+    "que": "se sienta: la banda queda lejos"
+   },
+   {
+    "de": 21.167,
+    "a": 40.416,
+    "vol": 0,
+    "entra": 0.01,
+    "que": "corre: vuelve la banda"
+   },
+   {
+    "de": 40.583,
+    "a": 44.25,
+    "vol": -10,
+    "agudos": 1200,
+    "sale": 0.2,
+    "que": "la última toma casi sin música"
+   },
+   {
+    "de": 44.333,
+    "a": 49.5,
+    "vol": -3,
+    "sale": 1.2,
+    "que": "posdata"
+   }
+  ]
+ },
+ "efectos": [
+  {
+   "s": 0.042,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -5,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "primer lado"
+  },
+  {
+   "s": 0.833,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -6,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "segundo lado",
+   "pan": 0.4
+  },
+  {
+   "s": 1.667,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -6,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "tercer lado",
+   "vel": 0.94
+  },
+  {
+   "s": 2.583,
+   "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
+   "vol": -3,
+   "pico": 0.17,
+   "antes": 0.04,
+   "cola": 1.0,
+   "que": "perdió a las dos",
+   "vel": 1.05
+  },
+  {
+   "s": 4.75,
+   "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav",
+   "vol": -9,
+   "pico": 0.265,
+   "antes": 0.05,
+   "cola": 0.4,
+   "que": "cae el renglón 1",
+   "pan": -0.3,
+   "vel": 1.0
+  },
+  {
+   "s": 5.167,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav",
+   "vol": -10,
+   "pico": 0.12,
+   "antes": 0.03,
+   "cola": 0.2,
+   "que": "ventana cosida"
+  },
+  {
+   "s": 5.25,
+   "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav",
+   "vol": -9,
+   "pico": 0.265,
+   "antes": 0.05,
+   "cola": 0.4,
+   "que": "cae el renglón 2",
+   "pan": 0.3,
+   "vel": 1.03
+  },
+  {
+   "s": 5.75,
+   "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav",
+   "vol": -9,
+   "pico": 0.265,
+   "antes": 0.05,
+   "cola": 0.4,
+   "que": "cae el renglón 3",
+   "pan": -0.3,
+   "vel": 1.06
+  },
+  {
+   "s": 6.167,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav",
+   "vol": -10,
+   "pico": 0.12,
+   "antes": 0.03,
+   "cola": 0.2,
+   "que": "ventana cosida"
+  },
+  {
+   "s": 6.334,
+   "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav",
+   "vol": -9,
+   "pico": 0.265,
+   "antes": 0.05,
+   "cola": 0.4,
+   "que": "cae el renglón 4",
+   "pan": 0.3,
+   "vel": 1.09
+  },
+  {
+   "s": 6.917,
+   "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav",
+   "vol": -9,
+   "pico": 0.265,
+   "antes": 0.05,
+   "cola": 0.4,
+   "que": "cae el renglón 5",
+   "pan": -0.3,
+   "vel": 1.12
+  },
+  {
+   "s": 7.334,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav",
+   "vol": -10,
+   "pico": 0.12,
+   "antes": 0.03,
+   "cola": 0.2,
+   "que": "ventana cosida"
+  },
+  {
+   "s": 7.334,
+   "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
+   "vol": -4,
+   "pico": 0.17,
+   "antes": 0.04,
+   "cola": 1.0,
+   "que": "le dice por qué"
+  },
+  {
+   "s": 8.75,
+   "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav",
+   "vol": -8,
+   "pico": 0.325,
+   "antes": 0.05,
+   "cola": 0.3,
+   "que": "la hoja de cargos"
+  },
+  {
+   "s": 9.0,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav",
+   "vol": -12,
+   "pico": 0.15,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "cargo 1"
+  },
+  {
+   "s": 9.417,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav",
+   "vol": -12,
+   "pico": 0.115,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "cargo 2"
+  },
+  {
+   "s": 9.833,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav",
+   "vol": -12,
+   "pico": 0.15,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "cargo 3"
+  },
+  {
+   "s": 10.25,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav",
+   "vol": -12,
+   "pico": 0.115,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "cargo 4"
+  },
+  {
+   "s": 10.667,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav",
+   "vol": -12,
+   "pico": 0.15,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "cargo 5"
+  },
+  {
+   "s": 11.083,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav",
+   "vol": -12,
+   "pico": 0.115,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "cargo 6"
+  },
+  {
+   "s": 11.5,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav",
+   "vol": -12,
+   "pico": 0.15,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "cargo 7"
+  },
+  {
+   "s": 11.917,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav",
+   "vol": -12,
+   "pico": 0.115,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "cargo 8"
+  },
+  {
+   "s": 12.333,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav",
+   "vol": -12,
+   "pico": 0.15,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "cargo 9"
+  },
+  {
+   "s": 16.75,
+   "url": "https://assets.mixkit.co/active_storage/sfx/2942/2942.wav",
+   "vol": -9,
+   "pico": 0.105,
+   "antes": 0.03,
+   "cola": 0.34,
+   "que": "le roban"
+  },
+  {
+   "s": 17.25,
+   "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
+   "vol": 0,
+   "pico": 0.17,
+   "antes": 0.04,
+   "cola": 1.0,
+   "que": "el tren",
+   "vel": 0.92
+  },
+  {
+   "s": 21.167,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -5,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "ventana 1",
+   "pan": -0.4,
+   "vel": 1.0
+  },
+  {
+   "s": 22.0,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -5,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "ventana 2",
+   "pan": 0.4,
+   "vel": 1.04
+  },
+  {
+   "s": 23.0,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -5,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "ventana 3",
+   "pan": -0.4,
+   "vel": 1.08
+  },
+  {
+   "s": 24.167,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -5,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "ventana 4",
+   "pan": 0.4,
+   "vel": 1.12
+  },
+  {
+   "s": 25.834,
+   "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
+   "vol": -3,
+   "pico": 0.17,
+   "antes": 0.04,
+   "cola": 1.0,
+   "que": "insiste"
+  },
+  {
+   "s": 26.167,
+   "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav",
+   "vol": -6,
+   "pico": 0.265,
+   "antes": 0.05,
+   "cola": 0.4,
+   "que": "cae la ventana 1",
+   "pan": -0.3
+  },
+  {
+   "s": 26.75,
+   "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav",
+   "vol": -6,
+   "pico": 0.265,
+   "antes": 0.05,
+   "cola": 0.4,
+   "que": "cae la ventana 2",
+   "pan": 0.3
+  },
+  {
+   "s": 27.334,
+   "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav",
+   "vol": -6,
+   "pico": 0.265,
+   "antes": 0.05,
+   "cola": 0.4,
+   "que": "cae la ventana 3",
+   "pan": 0
+  },
+  {
+   "s": 29.667,
+   "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav",
+   "vol": -10,
+   "pico": 0.015,
+   "antes": 0.01,
+   "cola": 0.6,
+   "que": "franja 1"
+  },
+  {
+   "s": 30.75,
+   "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav",
+   "vol": -10,
+   "pico": 0.015,
+   "antes": 0.01,
+   "cola": 0.6,
+   "que": "franja 2"
+  },
+  {
+   "s": 31.75,
+   "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav",
+   "vol": -10,
+   "pico": 0.015,
+   "antes": 0.01,
+   "cola": 0.6,
+   "que": "franja 3"
+  },
+  {
+   "s": 32.834,
+   "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
+   "vol": -5,
+   "pico": 0.17,
+   "antes": 0.04,
+   "cola": 1.0,
+   "que": "el ejército",
+   "vel": 0.9
+  },
+  {
+   "s": 37.583,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1097/1097.wav",
+   "vol": -7,
+   "pico": 0.975,
+   "antes": 0.1,
+   "cola": 0.4,
+   "que": "se barre la casilla",
+   "pan": 0.3
+  },
+  {
+   "s": 38.416,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1097/1097.wav",
+   "vol": -7,
+   "pico": 0.975,
+   "antes": 0.1,
+   "cola": 0.4,
+   "que": "se barre la casilla",
+   "pan": -0.3,
+   "vel": 1.06
+  },
+  {
+   "s": 41.75,
+   "url": "https://assets.mixkit.co/active_storage/sfx/563/563.wav",
+   "vol": -4,
+   "pico": 0.17,
+   "antes": 0.04,
+   "cola": 1.0,
+   "que": "yo soy ese",
+   "vel": 0.88
+  },
+  {
+   "s": 44.333,
+   "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav",
+   "vol": -9,
+   "pico": 0.325,
+   "antes": 0.05,
+   "cola": 0.3,
+   "que": "papel"
+  },
+  {
+   "s": 44.916,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav",
+   "vol": -13,
+   "pico": 0.15,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "teclea"
+  },
+  {
+   "s": 45.0,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav",
+   "vol": -13,
+   "pico": 0.115,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "teclea"
+  },
+  {
+   "s": 45.083,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav",
+   "vol": -13,
+   "pico": 0.15,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "teclea"
+  },
+  {
+   "s": 45.166,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav",
+   "vol": -13,
+   "pico": 0.115,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "teclea"
+  },
+  {
+   "s": 45.25,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav",
+   "vol": -13,
+   "pico": 0.15,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "teclea"
+  },
+  {
+   "s": 45.333,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav",
+   "vol": -13,
+   "pico": 0.115,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "teclea"
+  },
+  {
+   "s": 45.416,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav",
+   "vol": -13,
+   "pico": 0.15,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "teclea"
+  },
+  {
+   "s": 45.5,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav",
+   "vol": -13,
+   "pico": 0.115,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "teclea"
+  },
+  {
+   "s": 45.583,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav",
+   "vol": -13,
+   "pico": 0.15,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "teclea"
+  },
+  {
+   "s": 45.666,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1125/1125.wav",
+   "vol": -13,
+   "pico": 0.115,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "teclea"
+  },
+  {
+   "s": 45.75,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1119/1119.wav",
+   "vol": -13,
+   "pico": 0.15,
+   "antes": 0.02,
+   "cola": 0.08,
+   "que": "teclea"
+  },
+  {
+   "s": 46.583,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -8,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "cuenta"
+  },
+  {
+   "s": 46.916,
+   "url": "https://assets.mixkit.co/active_storage/sfx/386/386.wav",
+   "vol": -8,
+   "pico": 0.2,
+   "antes": 0.03,
+   "cola": 0.12,
+   "que": "cuenta",
+   "vel": 1.05
+  },
+  {
+   "s": 47.916,
+   "url": "https://assets.mixkit.co/active_storage/sfx/3095/3095.wav",
+   "vol": -7,
+   "pico": 0.265,
+   "antes": 0.05,
+   "cola": 0.4,
+   "que": "más personajes"
+  },
+  {
+   "s": 48.25,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav",
+   "vol": -11,
+   "pico": 0.12,
+   "antes": 0.03,
+   "cola": 0.2,
+   "que": "miniatura 1"
+  },
+  {
+   "s": 48.458,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav",
+   "vol": -11,
+   "pico": 0.12,
+   "antes": 0.03,
+   "cola": 0.2,
+   "que": "miniatura 2"
+  },
+  {
+   "s": 48.666,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav",
+   "vol": -11,
+   "pico": 0.12,
+   "antes": 0.03,
+   "cola": 0.2,
+   "que": "miniatura 3"
+  }
+ ],
+ "sale": 1.0
+}

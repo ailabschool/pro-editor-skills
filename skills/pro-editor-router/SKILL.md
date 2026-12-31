@@ -67,6 +67,13 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | comercial deportivo gráfico en blanco y negro puros, con un solo objeto rojo que se enciende | `deporte-monocromo-un-acento` |
 | varias personas en mundos de un solo color, cruzadas por gesto y dirección, sin texto | `mundos-de-color` |
 | un corto o reel completo desde una voz, estilo Matrix/neón: letra que se escribe, persona recortada, cifras, monitores y cierre con llamado | `corto-neon-terminal` |
+| empezar un video de un personaje de cine, serie o anime: qué skill va en cada tramo, con opciones que se ven y sin repetir episodios anteriores | `director-de-personajes` |
+| el retrato narrado de un personaje de cine, serie o anime: estructura, identidad visual y qué pieza usar para cada frase | `retrato-de-personaje` |
+| una frase que rodea la imagen por sus cuatro lados, un lado por golpe de voz | `frase-que-rodea-la-imagen` |
+| enumerar con imágenes vivas: zigzag con rótulos, franjas a la vez con su frase o casillas que se vuelven palabra | `lista-visual-que-crece` |
+| una palabra repetida que llena el cuadro, o renglones que corren, con ventanas de video encima | `muros-de-palabra-con-ventanas` |
+| una lista larga que rueda como créditos junto a un retrato fijo: acusaciones, defectos, pretextos | `lista-de-cargos-que-rueda` |
+| cerrar un episodio de una serie: silencio, frase que firma y posdata «Ah, antes de que se me olvide» | `firma-y-posdata-de-serie` |
 | texto como código: lluvia de símbolos que forma una palabra, frase que se descifra, persona hecha de código, transición por código | `texto-hecho-de-codigo` |
 | una palabra que cambia de tipografía en cada golpe sobre negro, con pixel, guiones, destello en negativo y remate gigante | `palabra-ciclo-tipografias-neon` |
 | una idea que no se puede filmar (crece, se atora, se reparte, se desvía) dibujada en neón: 24 escenas | `escenas-neon-de-datos` |

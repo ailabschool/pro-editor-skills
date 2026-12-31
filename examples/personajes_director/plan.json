@@ -1,0 +1,178 @@
+{
+ "episodio": "Johnnie Gray",
+ "ruta": "contradiccion",
+ "ritmo": "medio",
+ "identidad": {
+  "ritmo": "medio",
+  "piel": "noche",
+  "acento": "#d9152c",
+  "fuerte": "condensada",
+  "suave": "cursiva"
+ },
+ "orden": [
+  "apilado",
+  "repartido",
+  "corrido",
+  "manuscrito",
+  "cargos",
+  "linea",
+  "senala",
+  "gigante",
+  "collage",
+  "escena",
+  "pila",
+  "cuaderno",
+  "casillas",
+  "neon",
+  "firma",
+  "posdata"
+ ],
+ "variantes": [
+  [
+   "apilado",
+   "escalonado al centro"
+  ],
+  [
+   "repartido",
+   "texto arriba y banda"
+  ],
+  [
+   "corrido",
+   "papel"
+  ],
+  [
+   "manuscrito",
+   "tiza en banda"
+  ],
+  [
+   "cargos",
+   "noche"
+  ],
+  [
+   "linea",
+   "línea al centro"
+  ],
+  [
+   "senala",
+   "detalle con tiza"
+  ],
+  [
+   "gigante",
+   "en vertical sobre la toma"
+  ],
+  [
+   "collage",
+   "foto girada sobre papel"
+  ],
+  [
+   "escena",
+   "en banda"
+  ],
+  [
+   "pila",
+   "fotos sobre papel"
+  ],
+  [
+   "cuaderno",
+   "papel, subrayado"
+  ],
+  [
+   "casillas",
+   "noche"
+  ],
+  [
+   "neon",
+   "resplandor abajo"
+  ],
+  [
+   "firma",
+   "arriba, sin línea"
+  ],
+  [
+   "posdata",
+   "«Ah,»"
+  ]
+ ],
+ "tramos": [
+  [
+   0.0,
+   4.75,
+   "apilado"
+  ],
+  [
+   4.75,
+   2.9,
+   "repartido"
+  ],
+  [
+   7.65,
+   4.75,
+   "corrido"
+  ],
+  [
+   12.4,
+   2.6,
+   "manuscrito"
+  ],
+  [
+   15.0,
+   6.6,
+   "cargos"
+  ],
+  [
+   21.6,
+   1.98,
+   "linea"
+  ],
+  [
+   23.58,
+   3.83,
+   "senala"
+  ],
+  [
+   27.4,
+   1.98,
+   "gigante"
+  ],
+  [
+   29.38,
+   3.52,
+   "collage"
+  ],
+  [
+   32.9,
+   4.0,
+   "escena"
+  ],
+  [
+   36.9,
+   5.67,
+   "pila"
+  ],
+  [
+   42.58,
+   4.75,
+   "cuaderno"
+  ],
+  [
+   47.33,
+   4.13,
+   "casillas"
+  ],
+  [
+   51.46,
+   3.52,
+   "neon"
+  ],
+  [
+   54.98,
+   4.0,
+   "firma"
+  ],
+  [
+   58.98,
+   5.0,
+   "posdata"
+  ]
+ ]
+}
