@@ -25,7 +25,7 @@ El ejemplo cuenta por qué un olor te regresa a la infancia (22.5 s). Un olor no
 | 8.8 | cuatro señales esperan, la quinta enciende la red (`ig_simbolico`, `ramas`) | Los otros sentidos hacen fila. / El olfato entra *directo* |
 | 11.9 | el aro no se mueve, cambian las tomas (`ig_aro`) | a donde guardas lo que *sentiste.* |
 | 13.9 | el pastel se revela dentro de ella (`ig_doble`) | Por eso no lo recuerdas: *regresas.* |
-| 16.3 | un lápiz subraya «efecto Proust» en un diccionario (`ig_punta`) | (la página) |
+| 16.3 | la cámara recorre «efecto Proust» en un diccionario (`ig_diccionario`) | (la página) |
 | 18.8 | la página se quema y ella abre los ojos (`ig_quema`) | Dura lo que dura el humo. |
 | 20.6 | la primera toma al revés: las velas se encienden y el video empata con su inicio | *Otra vez.* |
 
@@ -74,7 +74,7 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 | `ig_pelicula` | Con `src`, proyector de casa: ventanilla redonda, rayas, empalmes. Sin `src`, película rayada | pasó el tiempo, recuerdo | `src`, `empalmes`, `dano`, `fuga` |
 | `ig_aro` | Un aro fijo; dentro, la imagen se acerca como en una lupa | lo que no cambia, el centro del asunto | `srcs` [{`src`, `in`, `foco`}], `cada` |
 | `ig_doble` | Otra toma se revela en la sombra de una persona | lo que alguien lleva dentro | `src`, `relleno`, `origen`, `relleno_en`, `hilo` |
-| `ig_punta` | Un lápiz subraya una palabra impresa y la cámara se aleja | definición, prueba, nombre | `texto`, `entradas` [[palabra, abreviatura, definición], …] |
+| `ig_diccionario` | La cámara recorre de cerca una palabra impresa y se aleja (sin lápiz ni raya; `ig_punta` es el nombre viejo, con lápiz) | definición, prueba, nombre | `texto`, `entradas` [[palabra, abreviatura, definición], …] |
 | `ig_rostro` | Retrato en positivo y negativo, luego franjas de los ojos | conflicto, encierro | `src`, `cara`, `rebanadas_en` |
 | `ig_materia` | Papel rasgado, brochazos, fuego y tinta | cambio, emoción | `cada`, `paleta`, `orden` (0 papel, 1 brochazos, 2 fuego, 3 un brochazo, 4 tinta) |
 | `ig_grano` | Campo de trazos que fluye, con o sin frase | pausa, respiro | `texto`, `colores` |
@@ -100,11 +100,11 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 | `ig_pelicula` | `cuadros_s` (16), `margen`, `fuga_x`, `color_fuga` |
 | `ig_aro` | `x`, `y`, `radio`, `oscurece` (.46 afuera), `aumento` (.17 dentro), `traza`, `pulso`, `repite` |
 | `ig_doble` | `entra`, `zoom_relleno`, `relleno_luz`, `relleno_hasta`, `deshace`, `fondo_luz`, `negro`, `afuera` |
-| `ig_punta` | `acaba`, `cerca`, `lejos`, `columna`, `color`, `grueso`, `lapiz` (false = sin lápiz), `inclina` |
+| `ig_diccionario` | `acaba`, `cerca`, `lejos`, `columna`, `color`, `grueso`, `lapiz` (false = sin lápiz), `inclina` |
 | `ig_quema` | `origen`, `otros` [[x, y, retraso]], `chispas`, `color` |
 | `ig_rostro` | `lineas`, `trazos` (garabatos de tiza, 0 de fábrica), `cambia_cada`, `llena`, `palabra` |
 
-- **`ig_punta` sin `entradas` usa un diccionario inventado** con «efecto Proust»: para otra palabra manda las tuyas, y que la definición sea cierta.
+- **`ig_diccionario` sin `entradas` usa un diccionario inventado** con «efecto Proust»: para otra palabra manda las tuyas, y que la definición sea cierta.
 - `dibujo` con otra escena propia: copia `_casita` del plugin y cambia los trazos.
 
 ## Reglas
@@ -115,7 +115,7 @@ Si eres un agente, no te saltes ningún paso ni entregues con una FALLA abierta.
 
 ## Con qué embona
 - Va **encima de la voz**, entre dos planos de quien habla o de tu material. Antes: la cara. Después: la cara otra vez o una toma real.
-- `dibujo`, `ig_punta`, `ig_quema` e `ig_materia` pegan con los estilos de papel; `ig_humo`, `ig_pelicula`, `ig_doble`, `ig_aro` y `ramas`, con los de película.
+- `dibujo`, `ig_diccionario`, `ig_quema` e `ig_materia` pegan con los estilos de papel; `ig_humo`, `ig_pelicula`, `ig_doble`, `ig_aro` y `ramas`, con los de película.
 - Para una idea que sí tiene número o cita, mejor `piezas-de-datos` o `piezas-de-voz`.
 
 ## Formatos: 16:9 y 9:16
