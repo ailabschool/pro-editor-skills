@@ -14,7 +14,7 @@ El mismo ejemplo en horizontal (16:9) y en vertical (9:16).
 
 ## Úsala
 
-- **Instalarla en Claude:** Descarga las partes ([1](../../dist/retrato-de-personaje.skill.part00) · [2](../../dist/retrato-de-personaje.skill.part01) · [3](../../dist/retrato-de-personaje.skill.part02)) y júntalas: `cat retrato-de-personaje.skill.part* > retrato-de-personaje.skill`.
+- **Instalarla en Claude:** Descarga las partes ([1](../../dist/retrato-de-personaje.skill.part00) · [2](../../dist/retrato-de-personaje.skill.part01) · [3](../../dist/retrato-de-personaje.skill.part02) · [4](../../dist/retrato-de-personaje.skill.part03)) y júntalas: `cat retrato-de-personaje.skill.part* > retrato-de-personaje.skill`.
 - **Guía completa:** [`SKILL.md`](SKILL.md).
 - **Ejemplo editable:** [`edl_169.json`](../../examples/personajes_retrato/edl_169.json) (16:9) · [`edl_916.json`](../../examples/personajes_retrato/edl_916.json) (9:16)
 - **Necesita:** Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.

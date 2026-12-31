@@ -7,6 +7,8 @@ description: "Úsala para planear y montar por código el retrato narrado de un 
 
 Un retrato no resume la obra: defiende **una idea sobre el personaje** y la usa para hablarle a quien mira. Esta skill dice en qué orden contarla, cómo decidir la identidad visual de cada episodio y qué pieza le toca a cada frase. Sale de medir ocho episodios de la serie «Soy ese» ([fichas de los ocho](../../docs/personajes-de-cine/REFERENCIAS.md)).
 
+**¿No sabes qué skill va en cada parte?** Empieza por [`director-de-personajes`](../director-de-personajes/SKILL.md): elige por ti, da opciones y evita que el episodio se parezca a los anteriores. El recorrido completo está en [`FLUJO.md`](../../docs/personajes-de-cine/FLUJO.md).
+
 ## La estructura
 | Parte | Cuándo | Qué hace | Visto en |
 |---|---|---|---|
@@ -19,7 +21,7 @@ Un retrato no resume la obra: defiende **una idea sobre el personaje** y la usa 
 | 7. Firma | 85–95 % | La frase fija de la serie | [`firma-y-posdata-de-serie`](../firma-y-posdata-de-serie/SKILL.md) |
 | 8. Llamado | final | Comentar y seguir, fuera de la emoción | Igual |
 
-Los porcentajes son lo que se ve en estos ocho, no una fórmula. Snoopy y Pingu se saltan partes y funcionan.
+Los porcentajes son lo que se ve en estos ocho, no una fórmula. Snoopy y Pingu se saltan partes y funcionan. **No uses este orden en todos los episodios:** hay seis rutas en [`FLUJO.md`](../../docs/personajes-de-cine/FLUJO.md#que-no-se-vean-iguales).
 
 ## La hoja de identidad
 Antes de montar, decide esto en seis renglones. Es lo que hace que cada episodio se vea **del personaje** y no de una plantilla.
@@ -27,11 +29,11 @@ Antes de montar, decide esto en seis renglones. Es lo que hace que cada episodio
 | Decisión | Pregunta | Ejemplos medidos |
 |---|---|---|
 | Fondo dominante | ¿Su mundo es claro u oscuro? | Snoopy: papel y amarillo (80 % de cuadros claros). Miles: casi todo negro (78 % oscuros) |
-| Acento | ¿Qué color ya es suyo? | Amarillo en Snoopy, vino en Mob, rojo en Miles, naranja del aviso en Thor |
+| Acento | ¿Qué color ya es suyo? | Amarillo en Snoopy, vino en Mob, rojo en Miles |
 | Letra que grita | ¿Cómo suena cuando se enoja? | Condensada pesada en Peter B.; Montserrat ancha en Thorfinn y Pingu |
 | Letra que susurra | ¿Y cuando piensa? | Cursiva con remates en Pingu, Peter B., Miles y Snoopy |
 | Ventana o a sangre | ¿Lo miras de lejos o lo tienes enfrente? | A sangre casi siempre en Thor; en ventana en Pingu y Peter B. |
-| Un gesto propio | ¿Qué recurso solo puede ser de este episodio? | La tira cómica que se subraya (Snoopy), la señal interrumpida (Thor), la lista de crímenes (Mob) |
+| Un gesto propio | ¿Qué recurso solo puede ser de este episodio? | La tira cómica que se subraya (Snoopy), la lista de crímenes (Mob) |
 
 `piel` y las claves `fuerte`, `suave` y `acento` de las piezas `pj_` llevan esa hoja a todo el video: ponlas igual en cada plano.
 
@@ -43,8 +45,7 @@ Antes de montar, decide esto en seis renglones. Es lo que hace que cada episodio
 | cuenta varias cosas a la vez | `pj_franjas` | misma |
 | da una palabra y luego la explica | `pj_casillas` | misma |
 | insiste, repite, exagera | `pj_muro`, `pj_corrido` | [`muros-de-palabra-con-ventanas`](../muros-de-palabra-con-ventanas/SKILL.md) |
-| acusa o hace un chiste largo | `pj_cargos` | [`interrupcion-aviso-y-cargos`](../interrupcion-aviso-y-cargos/SKILL.md) |
-| da paso a otra voz | `pj_aviso` | misma |
+| acusa o hace un chiste largo | `pj_cargos` | [`lista-de-cargos-que-rueda`](../lista-de-cargos-que-rueda/SKILL.md) |
 | suelta una palabra que pega sola | palabra roja a cuadro | [`montaje-tipografia-gigante`](../montaje-tipografia-gigante/SKILL.md) |
 | nombra al personaje | palabra detrás de él | [`cinematic-text-behind-character`](../cinematic-text-behind-character/SKILL.md) |
 | cita a un autor | retrato, nombre y obra | [`historia-con-evidencia`](../historia-con-evidencia/SKILL.md) |
@@ -71,7 +72,7 @@ El ritmo sigue al personaje: el que pelea corta el triple que el que escribe en 
 1. **Idea** en una línea: «_personaje_ parece _A_, pero en realidad _B_, y por eso a ti _C_».
 2. **Guion** hablado y **voz** final. Palabras con tiempo: [`voz-a-palabras-json`](../voz-a-palabras-json/SKILL.md).
 3. **Hoja de identidad** (arriba).
-4. **Tabla de tramos**: segundo, frase, pieza, toma, qué se debe entender. Una pieza por idea.
+4. **Tabla de tramos**: la saca `python3 kit/director.py plan ficha.json --opciones 3`. Una pieza por idea.
 5. **EDL** a partir de `examples/personajes_retrato/build_edl.py`; los `en` salen de los tiempos de la voz.
 6. `python3 kit/retrato.py edl.json` y corrige las FALLA. Luego hoja de cuadros en el formato final.
 7. Render de prueba, revisión **en movimiento** ([QA con marcas](../../docs/personajes-de-cine/README.md#qa-en-movimiento-con-marcas)), sonido y máster.
