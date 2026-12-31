@@ -1,6 +1,6 @@
 ---
 name: cuaderno-mapa-mental-dibujado
-description: Úsala para editar por código un reel cálido de escritorio y cuaderno (16:9 o 9:16), con frase serif muy espaciada palabra por palabra detrás del lápiz, mapa mental manuscrito que crece en fotos fijas con tachados, dibujo rápido, ojo que se abre y hoja hecha bola que revela un dibujo y una palabra final. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
+description: Úsala para editar por código un reel cálido de escritorio y cuaderno (16:9 o 9:16), con frase serif muy espaciada palabra por palabra detrás del lápiz, mapa mental manuscrito que crece en fotos fijas, dibujo rápido, ojo que se abre y hoja hecha bola que revela un dibujo y una palabra final. Necesita Python (OpenCV, Pillow, NumPy) y ffmpeg; trae ejemplo reproducible y verificador.
 ---
 
 # Cuaderno + mapa mental dibujado
@@ -9,14 +9,14 @@ description: Úsala para editar por código un reel cálido de escritorio y cuad
 
 Estilo medido cuadro por cuadro en un reel de referencia (11.4 s, 1916×1078, 30 fps, 342 cuadros) y rehecho completo con
 los mismos tiempos. Solo visual. Sirve para piezas de «¿qué quieres ser / aprender?»: una pregunta, una lluvia de opciones
-escritas a mano que se van tachando y una sola palabra como respuesta.
+escritas a mano y una sola palabra como respuesta.
 
 **La idea**: todo son cortes secos. Nada se anima con suavidad: las palabras del gancho cambian por corte, el mapa crece
 como stop-motion de fotos (cada foto trae una palabra más y otro encuadre) y la respuesta final aparece y desaparece por
 corte. La calidez viene de una sola luz rasante naranja sobre papel con grano.
 
 **Qué trae el ejemplo:** «¿Qué vas a aprender este año con tus manos?», 11.4 s. Todo lo que tiene manos o cara está **filmado**: la mano que escribe,
-la que dibuja vista desde arriba y el ojo que se abre. La respuesta («dibujar») ya estaba escrita al centro del mapa y es la única que nadie tacha.
+la que dibuja vista desde arriba y el ojo que se abre. La respuesta («dibujar») ya estaba escrita al centro del mapa y es la que se queda.
 Una mano dibujada por código se nota al primer vistazo: si no tienes toma, graba la tuya con el celular desde arriba.
 
 ## Antes de usarla: para que te salga igual
@@ -54,7 +54,7 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 | Capas | la palabra va delante de la mano y **detrás de la pluma**; así se lee completa y se siente metida en la toma |
 | Mapa | 17 fotos fijas de 6, 6, 9, 6, 5, 7, 7, 5, 9, 6, 6, 6, 9, 6, 6, 8, 5 cuadros; una palabra nueva por foto |
 | Encuadre del mapa | palabra nueva al centro; alto de mayúscula ≈ 0.065 del alto; giro ±8°; las 3 últimas abren el plano |
-| Tachados | empiezan en la foto 12; 1–2 rayas; garabato encima en las 2 últimas |
+| Tachados | el reel medido tachaba desde la foto 12; aquí no se dibujan (regla de la casa) |
 | Papel y luz | papel #c9a088 con grano en relieve; luz desde arriba-izquierda: claro #f0d0b0, oscuro #5a3c34 |
 | Dibujo rápido | 40 cuadros; toma cenital real acelerada 6 veces |
 | Ojo | 19 cuadros de un ojo filmado que se abre solo |
@@ -66,11 +66,11 @@ Esta skill se midió sobre un ejemplo concreto. Para que tu resultado sea el de 
 | Técnica | Escena | Claves |
 |---|---|---|
 | Frase espaciada entre capas | `cm_gancho` | `placa`, `tinte`, `palabras [[cuadro, "TXT", tracking?]]`, `texto`, `frente {"tipo": "mano", "tono": [h0, h1], "piel": null o [Cr, brillo mín., brillo máx.], "zona", "min"}` (`tono` = color de la pluma en OpenCV; con `piel` también la mano tapa) |
-| Mapa mental en fotos | `cm_hoja` + raíz `cm_mapa` | `hasta`, `tachadas`, `garabatos`, `vista {x, y, ancho, rz}`, `luz` |
+| Mapa mental en fotos | `cm_hoja` + raíz `cm_mapa` | `hasta`, `vista {x, y, ancho, rz}`, `luz` |
 | Línea y palabra que se dibujan solas (variante) | `cm_hoja` | `traza [f0, f1]`, `vista_a` |
 | Dibujo en cámara rápida | `cm_dibujo` | `avance`, `quad`, `seed` |
 | Ojo que se abre | `cm_ojo` | `placa`, `ojo {cx, cy, rx, ry, piel}`, `abre`, `abre_n`, `sombra_izq` |
-| Hoja que se hace bola | `cm_arrugado` | `dibujo`, `arruga`, `sale`, `tachadas`, `garabatos` |
+| Hoja que se hace bola | `cm_arrugado` | `dibujo`, `arruga`, `sale` |
 | Palabra final | gráfico `cm_palabra` | `t`, `start`, `dur`, `alto`, `tracking`, `color`, `over_finish` |
 
 Trampa del motor: en una escena de plugin la clave `cam` la usa el motor (mueve el cuadro ya dibujado). Por eso aquí el
@@ -80,7 +80,7 @@ encuadre del mapa se llama `vista` y la toma de fondo va dentro de `placa`. Pon 
 
 1. Escribe la pregunta en 6–7 golpes de 1–2 palabras cortas (≤ 9 letras) y la respuesta en UNA palabra.
 2. Lista 12–17 opciones para el mapa y colócalas en `N` (x, y en fracción del papel, separadas ≥ 0.15) y sus uniones en `L`.
-3. Copia `scripts/examples/cuaderno_mapa/build_edl.py`, cambia textos, `TACH`/`GARAB` y el material de `src/`.
+3. Copia `scripts/examples/cuaderno_mapa/build_edl.py`, cambia textos y el material de `src/`.
    Para tu propia toma de escritorio ajusta `frente.zona` al objeto que debe tapar el texto (o usa solo `lapiz`).
 4. `python3 build_edl.py && python3 ../../kit/proedit.py edl.json --still 50 a.png` (prueba 6, 50, 84, 178, 200, 231, 262, 300).
 5. Render: `nice python3 ../../kit/proedit.py edl.json salida.mp4`. Vertical: `python3 build_edl.py --formato 9:16` (ver «Formatos: 16:9 y 9:16»).
@@ -116,7 +116,7 @@ final con `alto` 0.13, `tracking` 0.14, `ancho_max` 0.86; CTA en y 0.73 (dentro 
 
 - Cada palabra del gancho se lee completa: lo que tapa el objeto de adelante es menos de una letra.
 - En cada foto del mapa la palabra nueva está entera dentro del cuadro y ninguna línea cruza una palabra.
-- Las palabras tachadas siguen siendo legibles bajo la raya (salvo las de garabato).
+- Ninguna palabra del mapa va tachada.
 - La palabra final entra y sale por corte y el último segundo queda sin texto.
 - Sin fundidos, zooms ni deslizamientos añadidos.
 
@@ -149,7 +149,7 @@ Esta skill es un **bloque**: se junta con otras en un mismo video. Antes le va b
    ```
 3. **Tarjeta.** La hoja pegada en el cuaderno.
    ```json
-   {"pieza": "tarjeta", "dur": 76, "imagen": "src/tu-foto.jpg", "titulo": "Primera *hoja*", "pie": "Llena de tachones, como debe ser.", "piel": "cuaderno-mapa-mental-dibujado"}
+   {"pieza": "tarjeta", "dur": 76, "imagen": "src/tu-foto.jpg", "titulo": "Primera *hoja*", "pie": "Con todo y errores, como debe ser.", "piel": "cuaderno-mapa-mental-dibujado"}
    ```
 
 Los textos y números son de relleno: pon los tuyos, con su fuente. Para armar el video, junta tus planos y estas piezas en un `montaje.json` y deja que el ensamblador elija las uniones y avise si algo no cuadra:
