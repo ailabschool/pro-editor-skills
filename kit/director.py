@@ -352,8 +352,11 @@ def _letrero(x, q, v):
                 ren.append("")
             ren[-1] = (ren[-1] + " " + w).strip()
         F += [[r, g] for r in ren if r]
-    la, ca = ("*", "*") if "-" in le else (le, ce)      # lo que se tacha es lo importante; el acento es la corrección
+    la, ca = ("*", "*") if "-" in le else (le, ce)      # lo que se desmiente se apaga; el acento es la corrección
     return " / ".join(r if not g else (f"_{la}{r}{ca}_" if g == "_" else f"{le}{r}{ce}") for r, g in F), te
+
+
+ENTRA = ("barrido", "foco", "sube", "parpadeo")
 
 
 def borrador(f, L, V, base, w, h):
@@ -400,7 +403,8 @@ def borrador(f, L, V, base, w, h):
                 if len(pa) < 2:
                     pa = [{"t": z} for z in _parte(fr, 2)]
                     en = _entradas(x, [y["t"] for y in pa])
-                s["items"] = [dict(src=ciclo(k), t=y["t"], en=en[k], cada=4, acento=bool(y.get("acento"))) for k, y in enumerate(pa[:4])]
+                s["items"] = [dict(src=ciclo(k), t=y["t"], en=en[k] if k else 0, cada=4, acento=bool(y.get("acento"))) for k, y in enumerate(pa[:4])]
+                s["entran"] = True
             elif p == "casillas":
                 s["titulo"] = (x.get("palabra") or pa[0]["t"]).upper()
                 R = pa if x.get("palabra") else pa[1:]
@@ -429,6 +433,22 @@ def borrador(f, L, V, base, w, h):
                 for k_ in ("fondo", "tinta"):
                     s.pop(k_, None)
             S.append(s)
+        elif b == "rafaga":                            # una palabra por golpe; los monosílabos se pegan a la que sigue
+            ws, A_ = [], [_cuadro(x, a_[1]) for a_ in x["_anclas"]]
+            for q_, m_ in enumerate(re.finditer(r"\S+", x.get("frase", ""))):
+                w_ = m_.group(0)
+                t_ = w_.strip("*_.,;:¿?¡!")
+                e_ = A_[q_] if q_ < len(A_) else (A_[-1] + 6 if A_ else q_ * 8)
+                if ws and len(llano(ws[-1]["t"].split("|")[-1])[0] if llano(ws[-1]["t"].split("|")[-1]) else "") <= 3 and "|" not in ws[-1]["t"]:
+                    ws[-1]["t"] += "|" + t_
+                    ws[-1]["acento"] = ws[-1]["acento"] or "_" in w_
+                else:
+                    ws.append({"t": t_, "en": e_, "acento": "_" in w_})
+            ws[0]["en"] = min(ws[0]["en"], 3)
+            for q_ in range(1, len(ws)):
+                ws[q_]["en"] = max(ws[q_]["en"], ws[q_ - 1]["en"] + 6)
+            s = dict(piel, **{"scene": "pj_rafaga", "dur": d, "palabras": ws, "planos": [ciclo(z) for z in range(len(ws))], "cam0": n, **pon})
+            S.append(s)
         elif b in ("mosaico", "pila"):
             tx, te = _letrero(x, q, v)
             s = dict(piel, **{"scene": "pj_" + b, "dur": d, "clean": True, "texto": tx, "tiempos": te, **pon})
@@ -442,7 +462,7 @@ def borrador(f, L, V, base, w, h):
             S.append(s)
         else:                                         # tomas que cambian solas y un titular en la plantilla de la variante
             cad = pon.pop("rafaga", None) or max(9, int(ri["toma"] * FPS * (1.0 if q["energia"] > 1 else 1.35)))
-            k = max(1, min(round(d / cad), max(len(TO), 2 if len(TO) == 1 and d > cad * 1.6 else 1)))
+            k = max(1, min(round(d / cad), len(TO) * 2))             # una toma puede volver una vez, más cerca y desde otro segundo
             ac_ = pon.pop("acerca", 1.0)
             pl = []
             for z in range(k):
@@ -450,6 +470,13 @@ def borrador(f, L, V, base, w, h):
                 m["zoom"] = m.get("zoom", 1.0) * ac_ * (1.0 if z < len(TO) else 1.35)
                 m["in"] = m["in"] + (.5 if z >= len(TO) else 0)
                 pl.append(m)
+            cor = [int(round(d * z / k)) for z in range(k + 1)]         # los cortes buscan la palabra más cercana
+            for z in range(1, k):
+                c_ = min((_cuadro(x, a_[1]) for a_ in x["_anclas"]), key=lambda v_: abs(v_ - cor[z]), default=cor[z])
+                if abs(c_ - cor[z]) <= 5 and cor[z - 1] + 8 <= c_ <= d - 8:
+                    cor[z] = c_
+            for z in range(k):
+                pl[z]["dur"] = max(6, cor[z + 1] - cor[z])
             mudo, solo, todo, lomo = pon.pop("mudo", False), pon.pop("solo", None), pon.pop("todo", None), pon.pop("lomo", None)
             le = pon.pop("letra", q.get("letra"))
             tx, te = _letrero(x, dict(q, letra=le), v)
@@ -460,7 +487,7 @@ def borrador(f, L, V, base, w, h):
             if b == "orbita":
                 mudo = True
                 G.append({"type": "te_orbita", "texto": fr, "acento": ac, "radio": pon.pop("radio", .3), "start": t0, "dur": d, "over_finish": True})
-            s = dict({k_: v_ for k_, v_ in piel.items() if not (pon.get("piel") and k_ in ("fondo", "tinta"))}, **{"scene": "pj_titular", "dur": d, "planos": pl, **pon})
+            s = dict({k_: v_ for k_, v_ in piel.items() if not (pon.get("piel") and k_ in ("fondo", "tinta"))}, **{"scene": "pj_titular", "dur": d, "planos": pl, "cam0": n * 3, "entra": ENTRA[(n + len(f["personaje"])) % len(ENTRA)], **pon})
             if s.get("plantilla") in PLANOS:
                 s["clean"] = True
             if lomo:
@@ -486,6 +513,19 @@ def borrador(f, L, V, base, w, h):
         if f.get("etiquetas", True):
             G.append({"type": "title", "text": f"{n + 1} · {q['skill'] or 'sin skill'} · {v['n']}", "size": .012 if vert else .021, "weight": "SemiBold", "tracking": 0, "x": .5, "y": .965 if vert else .955, "color": "#8c8c8c", "start": t0, "dur": d, "over_finish": True})
         t0 += d
+    U, usadas, lig = D.get("uniones", {}), set(), len(f["personaje"])
+    for n in range(1, len(S)):                         # uniones: una fuerte por tipo, ligeras salteadas, y lo demás a corte
+        if "tin" in S[n] or f.get("uniones") is False:
+            continue
+        for u_ in U.get("fuertes", []):
+            if L[n] in u_["a"] and u_["tin"]["type"] not in usadas and (len(usadas) < 3 or L[n] == "firma") and S[n - 1]["dur"] >= 24:
+                usadas.add(u_["tin"]["type"])
+                S[n]["tin"] = dict(u_["tin"])
+                break
+        else:
+            if n % 2 == lig % 2 and U.get("ligeras") and PT[L[n]]["energia"] > 0 and L[n] != "firma":
+                lg = [t_ for t_ in U["ligeras"] if idn.get("ritmo") != "calma" or t_["type"] in ("blurfade", "slide", "mm_latigo")]
+                S[n]["tin"] = dict(lg[(lig + n // 2) % len(lg)])
     return {"w": w, "h": h, "fps": FPS, "shots": S, "gfx": G}
 
 
