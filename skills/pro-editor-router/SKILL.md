@@ -5,6 +5,8 @@ description: Úsala al empezar cualquier edición de video por código que deba 
 
 # Pro Editor: por dónde empezar
 
+> **Regla para cualquier skill que elijas: sin rayas.** Prohibido tachar, subrayar, encerrar en un círculo o señalar con flecha para marcar algo. El énfasis va en color, peso, tamaño, luz o encuadre. Antes de renderizar: `python3 kit/sin_rayas.py carpeta/`. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 1. **¿Hay un video de referencia nuevo?** Carga `ingenieria-inversa-video-a-skill` y conviértelo en skills antes de editar.
 2. **¿El pedido se parece a un estilo ya medido?** Carga la skill de estilo; ella dice qué técnicas usar.
 3. **¿Solo falta una técnica?** Carga la skill de técnica.
