@@ -564,8 +564,9 @@
     "ease": "linear"
    },
    "tin": {
-    "type": "tg_garabatos",
-    "frames": 8
+    "type": "tg_quemado",
+    "frames": 8,
+    "negativo": 2
    }
   },
   {
@@ -614,7 +615,7 @@
     "ease": "linear"
    },
    "tin": {
-    "type": "tg_garabatos",
+    "type": "tg_persiana",
     "frames": 8
    }
   },

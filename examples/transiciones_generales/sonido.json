@@ -23,8 +23,6 @@
   {"s": 11.0, "url": "https://assets.mixkit.co/active_storage/sfx/558/558.wav", "vol": -1, "pico": 0.015, "antes": 0.01, "cola": 0.5, "que": "la tapa"},
   {"s": 12.02, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": -3, "antes": 0.04, "cola": 0.3, "que": "cinco"},
   {"s": 13.45, "url": "https://assets.mixkit.co/active_storage/sfx/2382/2382.wav", "vol": -3, "pan": 0.1, "pico": 0.34, "antes": 0.25, "cola": 0.75, "que": "la rompió él"},
-  {"s": 14.6, "url": "https://assets.mixkit.co/active_storage/sfx/2370/2370.wav", "vol": -6, "pan": -0.2, "pico": 0.03, "antes": 0.02, "cola": 0.4, "agudos": 5000, "que": "garabato"},
-  {"s": 15.12, "url": "https://assets.mixkit.co/active_storage/sfx/2370/2370.wav", "vol": -6, "pan": 0.2, "vel": 1.05, "pico": 0.03, "antes": 0.02, "cola": 0.4, "agudos": 5000, "que": "garabato"},
   {"s": 15.6, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": -3, "pan": -0.3, "antes": 0.03, "cola": 0.25, "que": "nueve"},
   {"s": 15.94, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": -3, "vel": 1.03, "antes": 0.03, "cola": 0.25, "que": "diez"},
   {"s": 16.27, "url": "https://assets.mixkit.co/active_storage/sfx/1137/1137.wav", "vol": -3, "pan": 0.3, "vel": 0.97, "antes": 0.03, "cola": 0.25, "que": "once"},

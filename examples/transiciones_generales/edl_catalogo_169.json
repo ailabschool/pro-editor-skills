@@ -305,56 +305,6 @@
    }
   },
   {
-   "src": "src/cocina.mp4",
-   "in": 0.4,
-   "dur": 38,
-   "look": {
-    "stops": [
-     [
-      0,
-      "#060505"
-     ],
-     [
-      0.1,
-      "#15110e"
-     ],
-     [
-      0.34,
-      "#73675a"
-     ],
-     [
-      0.62,
-      "#dccdb4"
-     ],
-     [
-      1,
-      "#fffaf0"
-     ]
-    ],
-    "mix": 0.62,
-    "gamma": 0.94
-   },
-   "cam": {
-    "s": [
-     1.0,
-     1.04
-    ],
-    "x": [
-     0.0,
-     0.0
-    ],
-    "y": [
-     0.0,
-     0.0
-    ],
-    "ease": "linear"
-   },
-   "tin": {
-    "type": "tg_garabatos",
-    "frames": 8
-   }
-  },
-  {
    "src": "src/balcon.mp4",
    "in": 0.4,
    "dur": 38,
@@ -649,7 +599,7 @@
   },
   {
    "type": "title",
-   "text": "lápiz graso",
+   "text": "persiana",
    "start": 216,
    "dur": 38,
    "anchor": "l",
@@ -667,7 +617,7 @@
   },
   {
    "type": "title",
-   "text": "persiana",
+   "text": "golpe de flash",
    "start": 254,
    "dur": 38,
    "anchor": "l",
@@ -685,7 +635,7 @@
   },
   {
    "type": "title",
-   "text": "golpe de flash",
+   "text": "temblor",
    "start": 292,
    "dur": 38,
    "anchor": "l",
@@ -703,26 +653,8 @@
   },
   {
    "type": "title",
-   "text": "temblor",
-   "start": 330,
-   "dur": 38,
-   "anchor": "l",
-   "x": 0.055,
-   "y": 0.86,
-   "size": 0.056,
-   "weight": "Inter-SemiBold",
-   "tracking": -0.03,
-   "color": "#fff6e6",
-   "glow": 0.14,
-   "glow_color": "#14100c",
-   "fade_in": 3,
-   "fade_out": 3,
-   "max_w": 0.86
-  },
-  {
-   "type": "title",
    "text": "tapa de lente",
-   "start": 368,
+   "start": 330,
    "dur": 38,
    "anchor": "l",
    "x": 0.055,
