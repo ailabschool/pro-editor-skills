@@ -11,7 +11,6 @@
  },
  "efectos": [
   {"s": 0.05, "url": "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav", "vol": -7, "pan": 0.3, "pico": 0.325, "antes": 0.04, "cola": 0.3, "que": "recorte"},
-  {"s": 2.25, "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998.wav", "vol": -10, "pan": 0.2, "pico": 0.045, "antes": 0.02, "cola": 0.35, "agudos": 5000, "que": "se tacha «grano»"},
   {"s": 3.02, "url": "https://assets.mixkit.co/active_storage/sfx/1438/1438.wav", "vol": -9, "pico": 0.12, "antes": 0.03, "cola": 0.2, "que": "por fuera"},
   {"s": 4.75, "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530.wav", "vol": -9, "pan": -0.2, "pico": 0.35, "antes": 0.15, "cola": 0.3, "que": "se corta"},
   {"s": 6.42, "url": "https://assets.mixkit.co/active_storage/sfx/2388/2388.wav", "vol": -10, "pan": -0.3, "antes": 0.2, "cola": 1.0, "sale": 0.4, "que": "los granos al sol"},
