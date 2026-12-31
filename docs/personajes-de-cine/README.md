@@ -6,15 +6,16 @@ Actualizado: 30 de diciembre de 2026.
 
 ## Índice
 
-1. [Cómo leer esta guía: aplicado y recomendación](#cómo-leer-esta-guía-aplicado-y-recomendación)
-2. [Flujo de inicio a fin](#flujo-de-inicio-a-fin)
-3. [Skills](#skills)
-4. [Voz, música, efectos y mapeo de palabras](#voz-música-efectos-y-mapeo-de-palabras)
-5. [Referencias](#referencias)
+1. [Skills propias de esta familia](#skills-propias-de-esta-familia)
+2. [Cómo leer esta guía: aplicado y recomendación](#cómo-leer-esta-guía-aplicado-y-recomendación)
+3. [Flujo de inicio a fin](#flujo-de-inicio-a-fin)
+4. [Skills](#skills)
+5. [Voz, música, efectos y mapeo de palabras](#voz-música-efectos-y-mapeo-de-palabras)
+6. [Referencias](#referencias)
    - [Thorfinn (aprobado, referencia prioritaria)](#thorfinn-aprobado-referencia-prioritaria)
    - [Askeladd](#askeladd)
-6. [QA en movimiento con marcas](#qa-en-movimiento-con-marcas)
-7. [Qué no cubre esta guía](#qué-no-cubre-esta-guía)
+7. [QA en movimiento con marcas](#qa-en-movimiento-con-marcas)
+8. [Qué no cubre esta guía](#qué-no-cubre-esta-guía)
 
 Archivos de esta carpeta:
 
@@ -22,8 +23,24 @@ Archivos de esta carpeta:
 |---|---|
 | [README.md](README.md) | Esta guía: flujo, referencias y QA |
 | [MAPA-DE-SKILLS.md](MAPA-DE-SKILLS.md) | Qué skill cargar en cada etapa y en cada momento de las referencias, con enlace a su `SKILL.md`. Incluye el [registro por escena de Askeladd](MAPA-DE-SKILLS.md#registro-del-montaje-de-askeladd-v03c-por-escena) |
+| [REFERENCIAS.md](REFERENCIAS.md) | Los ocho episodios de la serie medidos: idea, identidad visual, recursos por segundo y qué reutilizar de cada uno |
 
 Volver al [README del repo](../../README.md).
+
+## Skills propias de esta familia
+
+Salen de medir ocho episodios de la serie. Todas comparten motor (`kit/fx/pj_personajes.py`) y un [ejemplo con cine de dominio público](../../examples/personajes_retrato).
+
+| Skill | Para qué |
+|---|---|
+| [`retrato-de-personaje`](../../skills/retrato-de-personaje/SKILL.md) | **Empieza aquí.** Estructura, hoja de identidad, qué pieza para cada frase y comprobador de lectura |
+| [`frase-que-rodea-la-imagen`](../../skills/frase-que-rodea-la-imagen/SKILL.md) | La frase clave por los cuatro lados de la imagen |
+| [`lista-visual-que-crece`](../../skills/lista-visual-que-crece/SKILL.md) | Enumerar con imágenes vivas: zigzag, franjas o casillas |
+| [`muros-de-palabra-con-ventanas`](../../skills/muros-de-palabra-con-ventanas/SKILL.md) | Una palabra que llena el cuadro y ventanas que caen encima |
+| [`interrupcion-aviso-y-cargos`](../../skills/interrupcion-aviso-y-cargos/SKILL.md) | Romper el tono: señal interrumpida o lista que rueda |
+| [`firma-y-posdata-de-serie`](../../skills/firma-y-posdata-de-serie/SKILL.md) | Cerrar con la frase de la serie y el llamado aparte |
+
+![Muestra del ejemplo en 16:9 y 9:16](../galeria/ligera/retrato-de-personaje-formatos.webp)
 
 ## Cómo leer esta guía: aplicado y recomendación
 

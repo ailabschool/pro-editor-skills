@@ -5,14 +5,15 @@ Qué skill cargar en cada etapa y en cada momento de las referencias. Todos los 
 ## Índice
 
 1. [Cómo leer la columna «Estado»](#cómo-leer-la-columna-estado)
-2. [Arranque de la serie](#arranque-de-la-serie)
-3. [Por etapa del flujo](#por-etapa-del-flujo)
-4. [Gancho: los primeros tres segundos](#gancho-los-primeros-tres-segundos)
-5. [Thorfinn, momento por momento](#thorfinn-momento-por-momento)
-6. [Askeladd, momento por momento](#askeladd-momento-por-momento)
-7. [Combinaciones que cuidar](#combinaciones-que-cuidar)
-8. [Otras skills útiles para un retrato](#otras-skills-útiles-para-un-retrato)
-9. [Registro del montaje de Askeladd V03c por escena](#registro-del-montaje-de-askeladd-v03c-por-escena)
+2. [Skills de la familia](#skills-de-la-familia)
+3. [Arranque de la serie](#arranque-de-la-serie)
+4. [Por etapa del flujo](#por-etapa-del-flujo)
+5. [Gancho: los primeros tres segundos](#gancho-los-primeros-tres-segundos)
+6. [Thorfinn, momento por momento](#thorfinn-momento-por-momento)
+7. [Askeladd, momento por momento](#askeladd-momento-por-momento)
+8. [Combinaciones que cuidar](#combinaciones-que-cuidar)
+9. [Otras skills útiles para un retrato](#otras-skills-útiles-para-un-retrato)
+10. [Registro del montaje de Askeladd V03c por escena](#registro-del-montaje-de-askeladd-v03c-por-escena)
 
 ## Cómo leer la columna «Estado»
 
@@ -25,6 +26,19 @@ Qué skill cargar en cada etapa y en cada momento de las referencias. Todos los 
 | **Descartada** | Se probó en ese tramo y se rechazó. Aplicado. |
 
 Antes de usar una skill sugerida, lee su `SKILL.md` y mira su ejemplo: confirma que la técnica es la que necesitas.
+
+## Skills de la familia
+
+Hechas a partir de los [ocho episodios medidos](REFERENCIAS.md). Son posteriores a Thorfinn y Askeladd: en esos montajes no se usaron.
+
+| Si la voz… | Skill | Piezas |
+|---|---|---|
+| apenas se va a planear | [`retrato-de-personaje`](../../skills/retrato-de-personaje/SKILL.md) | `kit/retrato.py` revisa el montaje |
+| dice la idea completa en cuatro partes | [`frase-que-rodea-la-imagen`](../../skills/frase-que-rodea-la-imagen/SKILL.md) | `pj_marco` |
+| enumera | [`lista-visual-que-crece`](../../skills/lista-visual-que-crece/SKILL.md) | `pj_escalera`, `pj_franjas`, `pj_casillas` |
+| insiste o exagera | [`muros-de-palabra-con-ventanas`](../../skills/muros-de-palabra-con-ventanas/SKILL.md) | `pj_muro`, `pj_corrido` |
+| cambia de tono o da paso a otra voz | [`interrupcion-aviso-y-cargos`](../../skills/interrupcion-aviso-y-cargos/SKILL.md) | `pj_aviso`, `pj_cargos` |
+| firma y pide algo | [`firma-y-posdata-de-serie`](../../skills/firma-y-posdata-de-serie/SKILL.md) | `pj_firma`, `pj_posdata` |
 
 ## Arranque de la serie
 
