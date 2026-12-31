@@ -5,6 +5,8 @@ description: "Úsala para editar por código un ensayo cinematográfico oscuro c
 
 # Ensayo cinematográfico con titular gótico
 
+> **Sin rayas.** En este repo está prohibido tachar, subrayar, encerrar o señalar con flecha para marcar algo: el motor ya no dibuja esas líneas aunque el EDL las pida (el sello va sin raya ni subrayado). Las imágenes de esta página son anteriores a la regla. Ver [REGLAS-VISUALES.md](../../docs/REGLAS-VISUALES.md).
+
 Estilo medido cuadro por cuadro en un reel de referencia (DgXVKKvx6mW, 78.9 s, 1080×1920, 29.97 fps) y llevado a una pieza propia de 25 s:
 «Y que te vean», sobre el miedo a que te vean fallar, con un bailarín solo bajo un reflector, un teatro con máscaras y trenes de noche.
 Medido con la misma vara contra el reel:
