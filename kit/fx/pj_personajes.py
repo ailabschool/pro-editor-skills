@@ -324,6 +324,18 @@ def pj_franjas(R, s, i, k):
     return f
 
 
+def _deriva(f, s, i, k=.045):
+    """Empuje lento de todo el cuadro: de 1 a 1+k a lo largo del plano, hacia `deriva_a` [x, y]. Para que una pieza de papel no se quede quieta."""
+    d = s.get("deriva", 0)
+    if not d:
+        return f
+    H, W = f.shape[:2]
+    z = 1 + (k if d is True else d) * PE.clamp(i / float(max(1, s["dur"] - 1)))
+    cx, cy = s.get("deriva_a", [.5, .5])
+    M = np.float32([[z, 0, (1 - z) * cx * W], [0, z, (1 - z) * cy * H]])
+    return cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
 def pj_casillas(R, s, i, k):
     """titulo + 4 `items` [{"src", "t", "antes", "en"}]: en `en` la casilla se barre y queda la palabra. Sin `en` sigue video."""
     fo, ti, ac = _piel(dict({"piel": "papel"}, **s))
@@ -350,8 +362,15 @@ def pj_casillas(R, s, i, k):
         X, Y = gx + (q % 2) * (lw + ga), gy + (q // 2) * (lh + ga)
         en = it.get("en")
         p = 0 if en is None or i < en else PE.EASE["inout"](PE.clamp((i - en + 1) / float(s.get("barre", 6))))
+        ll = i - q * s.get("cada_casilla", 4) if s.get("entran") else 99
+        if ll < 0:
+            continue
+        ee = PE.EASE["out"](PE.clamp((ll + 1) / 6.0))          # cada casilla sube a su lugar, una tras otra
+        Y += (1 - ee) * lh * .22
         if p < 1:
-            im = _ventana(R, it, i, lw, lh)
+            im = _ventana(R, dict(it, empuje=it.get("empuje", .10 if s.get("entran") else .035)), i, lw, lh)
+            if ee < 1:
+                im = cv2.addWeighted(im, ee, np.full_like(im, 235), 1 - ee, 0)
             c = int(im.shape[1] * (1 - p))
             if c > 1:
                 _pon(f, im[:, :c], X, Y)
@@ -365,7 +384,7 @@ def pj_casillas(R, s, i, k):
                 _pinta(m, it["antes"], X + lw * .06, by - hb2 - .032 * u, .036 * u, su, ti)
             xa = int(round(X + lw * (1 - p)))
             f[int(Y):int(Y + lh), xa:int(X + lw)] = m[int(Y):int(Y + lh), xa:int(X + lw)]
-    return f
+    return _deriva(f, s, i)
 
 
 # ------------------------------------------------------------------ 3 · muros
@@ -475,7 +494,10 @@ def pj_corrido(R, s, i, k):
 
 # ------------------------------------------------------------------ 4 · lista que rueda
 def pj_cargos(R, s, i, k):
-    """src (retrato fijo), rotulo, lista [..]. La lista rueda completa dentro del plano; `lento` marca cuántos cuadros por renglón."""
+    """src (retrato fijo), rotulo, lista [..]. La lista rueda completa dentro del plano; `lento` marca cuántos cuadros por renglón.
+    "vivo": true → la toma va grande y cambia con cada renglón (corte con barrido), el renglón que toca crece y los demás se apagan."""
+    if s.get("vivo"):
+        return _cargos_vivos(R, s, i)
     fo, ti, ac = _piel(dict({"piel": "papel", "fondo": "#fbfaf6"}, **s))
     f, W, H, u = _lienzo(R, fo), R.W, R.H, PE.corto(R.W, R.H)
     x0, y0, x1, y1 = _seg(R)
@@ -512,6 +534,60 @@ def pj_cargos(R, s, i, k):
             if b > 0:
                 _pinta(f, t, cx, yy + al, al, fu, ac if q in s.get("marca", []) else ti, PE.clamp(b), "c")
     return f
+
+
+def _cargos_vivos(R, s, i):
+    fo, ti, ac = _piel(dict({"piel": "papel", "fondo": "#fbfaf6"}, **s))
+    f, W, H, u = _lienzo(R, fo), R.W, R.H, PE.corto(R.W, R.H)
+    x0, y0, x1, y1 = _seg(R)
+    v = PE.fmt(W, H) != "h"
+    if v:
+        w, h = x1 - x0, H * .44
+        X, Y = x0, y0 + .01 * H
+        cx, aw, lt, lb = W / 2.0, (x1 - x0) * .94, Y + h + .13 * u, min(H * .93, Y + h + .13 * u + H * .26)
+    else:
+        h = H * .70; w = h * 1.0
+        X, Y = x0 + .01 * W, (H - h) / 2
+        cx, aw, lt, lb = (X + w + x1) / 2.0, x1 - X - w - .06 * W, H * .08, H * .92
+    al = s.get("alto", .050 if v else .040) * u
+    fu, ff = _fu(s, "dato", "media"), _fu(s, "fuerte", "negrita")
+    bl, tot = [], 0
+    for t in s["lista"]:
+        r = _corta(t.replace("|", " "), aw, al * 1.3, ff)
+        bl.append((r, tot, al * 1.3 * 1.25 * len(r)))
+        tot += al * 1.3 * 1.25 * len(r) + al * 1.1
+    N = len(bl); Fy = (lt + lb) / 2.0
+    cen = [d + hh / 2.0 for _, d, hh in bl]
+    T = max(1, s["dur"] - 1 - s.get("reposo", 8))
+    pasos = s.get("tiempos") or [int(round(T * q / float(N))) for q in range(N)]      # cuadro en que entra cada renglón
+    q = max(0, sum(1 for t in pasos if i >= t) - 1)
+    lf = i - pasos[q]
+    e = PE.EASE["out"](PE.clamp((lf + 1) / 7.0))
+    c0 = cen[q - 1] if q else cen[0] - al * 3
+    y = Fy - PE.lerp(c0, cen[q], e)                              # la lista sube a saltos: el renglón que toca queda al centro
+    P = s.get("srcs") or [s]                                     # la toma cambia con cada renglón
+    sp = P[q % len(P)]
+    sp = dict(sp if isinstance(sp, dict) else {"src": sp}, empuje=.10)
+    im = _ventana(R, sp, i, w, h, pasos[q] - (0 if q < len(P) else 12))
+    if lf < 3 and q:                                             # barrido de tres cuadros en el corte
+        im = cv2.blur(im, (int(w * (.10, .05, .02)[lf]) | 1, 1))
+    _pon(f, im, X, Y)
+    if s.get("rotulo"):
+        _pinta(f, s["rotulo"], X, Y + h + .062 * u, .040 * u, ff, ti, .8, "l", w)
+    _pinta(f, "%d / %d" % (q + 1, N), X + w, Y + h + .062 * u, .034 * u, fu, ti, .55, "r", w)
+    for n, (r, d, hh) in enumerate(bl):
+        if n > q:
+            continue
+        act = n == q
+        esc = PE.lerp(1.0, 1.3, e) if act else (PE.lerp(1.3, 1.0, e) if n == q - 1 else 1.0)
+        for q2, t in enumerate(r):
+            yy = y + d + al * 1.3 * 1.25 * q2 + al * 1.3
+            if yy < lt - al or yy > lb + al:
+                continue
+            b = min((yy - lt + al) / (al * 2.0), (lb + al - yy) / (al * 2.0))
+            op = PE.clamp(b) * (1.0 if act else PE.lerp(1.0, .34, e) if n == q - 1 else .34)
+            _pinta(f, t, cx, yy, al * esc, ff if act or n == q - 1 else fu, ac if (act and n in s.get("marca", [])) else ti, op, "c")
+    return _deriva(f, dict(s, deriva=s.get("deriva", .03)), i)
 
 
 # ------------------------------------------------------------------ 5 · firma y posdata

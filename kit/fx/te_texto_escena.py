@@ -14,7 +14,7 @@ GFX  te_hueca      palabra enorme: rellena fuera del sujeto, en contorno donde l
      te_escalera   tres niveles (chico, artículo, gigante en color), palabra por palabra
      te_lista      enumeración escalonada que suma una línea por golpe y persiste
      te_enumera    un nombre en color de acento al centro por golpe
-     te_tachado    frase que se revela con la última palabra en gris y sale tachada por una barra
+     te_apagado    frase que se propone y se apaga a gris (sin raya; te_tachado es su nombre viejo y hace lo mismo)
      te_descifra   letras al azar con cursor que se resuelven y cambian de fuente
      te_recortes   palabra armada con letras de recorte (papel, caja, color y giro por letra)
      te_fichas     palabra clave delante de 2–3 fichas con icono que cambian, y sublínea
@@ -1026,7 +1026,7 @@ def te_tachado(frame, g, lf, W, H, seed, R):
     _velo(frame, cx, top + alto / 2, max(sum(a) for a in av) * .66, alto * .5 + px * 1.2, g.get("velo", .3) * _entra(_visto(g, lf, 0), 8) * (1 - borra))
     p = _Pila(W, H)
     gris, blanco = np.array(PE.hex2bgr(g.get("gris", "#9a9a9a")), np.float32), np.array(PE.hex2bgr(g.get("color", "#ffffff")), np.float32)
-    apaga = 1 - (1 - g.get("tachada", .55)) * raya if not g.get("borra", True) else 1.0      # ya tachada, la frase baja de luz
+    apaga = 1 - (1 - g.get("apaga", g.get("tachada", .55))) * raya if not g.get("borra", True) else 1.0      # ya tachada, la frase baja de luz
     q = 0
     ent = _visto(g, lf, total - 1)                            # la última palabra se queda gris un momento y al final prende
     barras = []
@@ -1793,7 +1793,7 @@ def _con_salida(fn):
 SHOTS = {"te_barrido": te_barrido}
 GFX = {n: _con_salida(f) for n, f in {
     "te_hueca": te_hueca, "te_detras": te_detras, "te_orbita": te_orbita, "te_rellena": te_rellena, "te_cruza": te_cruza,
-    "te_escalera": te_escalera, "te_lista": te_lista, "te_enumera": te_enumera, "te_tachado": te_tachado, "te_descifra": te_descifra,
+    "te_escalera": te_escalera, "te_lista": te_lista, "te_enumera": te_enumera, "te_tachado": te_tachado, "te_apagado": te_tachado, "te_descifra": te_descifra,
     "te_recortes": te_recortes, "te_fichas": te_fichas, "te_remate": te_remate, "te_cielo": te_cielo}.items()}
 TRANS = {}
 POST = {}
