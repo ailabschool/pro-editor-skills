@@ -488,6 +488,14 @@ No tienen un «look» propio: preparan, ordenan, dan sonido o revisan. Esto es l
 
 ![revision-pronunciacion-voz: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/revision-pronunciacion-voz/ejemplo.jpg)
 
+### [`montaje-cuadro-a-cuadro`](../skills/montaje-cuadro-a-cuadro)
+
+![montaje-cuadro-a-cuadro: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/montaje-cuadro-a-cuadro/ejemplo.jpg)
+
+### [`segundo-video-misma-voz`](../skills/segundo-video-misma-voz)
+
+![segundo-video-misma-voz: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/segundo-video-misma-voz/ejemplo.jpg)
+
 ### [`granja-render-por-tramos`](../skills/granja-render-por-tramos)
 
 ![granja-render-por-tramos: ejemplo](https://raw.githubusercontent.com/ailabschool/pro-editor-skills/main/skills/granja-render-por-tramos/ejemplo.jpg)

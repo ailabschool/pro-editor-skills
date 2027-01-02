@@ -24,13 +24,30 @@ flowchart LR
 | 4 | Voz | guion aprobado | [`revision-pronunciacion-voz`](../../skills/revision-pronunciacion-voz/SKILL.md), [`voz-a-palabras-json`](../../skills/voz-a-palabras-json/SKILL.md) | voz final y `palabras.json` | un nombre propio suena mal |
 | 5 | Plan | ficha y palabras | `python3 kit/director.py plan carpeta/ficha.json --opciones 3` | tres planes y tres borradores | queda una FALLA |
 | 6 | Elección | los borradores | `python3 kit/proedit.py carpeta/borrador_916.json ver.mp4 --escala .4` | un plan elegido **viéndolo** con la voz | te aburres en algún momento: ahí se va la gente |
-| 7 | Material | lista «Tomas por conseguir» del plan | [`preparar-material-propio`](../../skills/preparar-material-propio/SKILL.md) | clips encuadrados, en el formato final | falta la toma del gesto propio |
-| 8 | Montaje | plan y clips | las skills que nombra el plan, en su orden; las une [`montaje-por-bloques`](../../skills/montaje-por-bloques/SKILL.md) | el video mudo | queda un tramo que nadie ha visto en movimiento |
-| 9 | Revisión | EDL y video | `kit/retrato.py`, `kit/destellos.py` y el [QA en movimiento](README.md#qa-en-movimiento-con-marcas) | tramos aprobados | un texto no se alcanza a leer |
-| 10 | Sonido y máster | video aprobado | [`diseno-sonoro-partitura`](../../skills/diseno-sonoro-partitura/SKILL.md), [`revision-y-exportacion-final`](../../skills/revision-y-exportacion-final/SKILL.md) | archivo final | la música tapa la voz |
+| 7 | Material | lista «Tomas por conseguir» del plan | [`preparar-material-propio`](../../skills/preparar-material-propio/SKILL.md) | clips encuadrados, en el formato final | falta la toma del gesto propio, o más del 20 % son fotos fijas |
+| 8 | Montaje | plan y clips | las skills que nombra el plan, en su orden; las une [`montaje-por-bloques`](../../skills/montaje-por-bloques/SKILL.md). Si cada frase lleva escena propia, [`montaje-cuadro-a-cuadro`](../../skills/montaje-cuadro-a-cuadro/SKILL.md) | el video mudo | queda un tramo que nadie ha visto en movimiento |
+| 9 | Revisión | EDL y video | `kit/retrato.py`, `kit/destellos.py` y el [QA en movimiento](README.md#qa-en-movimiento-con-marcas) | tramos aprobados | un texto no se alcanza a leer, o una escena [se puede entender mal](../REGLAS-VISUALES.md#5-revisa-qué-se-puede-entender-mal) |
+| 10 | Sonido y máster | video aprobado | [`diseno-sonoro-partitura`](../../skills/diseno-sonoro-partitura/SKILL.md), [`revision-y-exportacion-final`](../../skills/revision-y-exportacion-final/SKILL.md) | archivo final, sin metadatos | la música tapa la voz |
 | 11 | Memoria | video publicado | `director.py cierra` y, con la curva, `director.py retencion` | historial al día | — |
 
 El borrador del paso 6 ya trae la letra, el color, el fondo y los cambios de toma de este personaje: tú marcas en la frase qué palabra pesa (`*así*`) y cuál va en color (`_así_`), y el director pone lo demás según la pieza. El paso 8 lo afina; donde quieras el acabado completo de una técnica, monta ese tramo con su skill. Tres videos salidos así, sin montar nada a mano: [Sintel](../../examples/personajes_sintel/plan.md), [el conejo](../../examples/personajes_conejo/plan.md) y [Spring](../../examples/personajes_spring/plan.md).
+
+## Dos maneras de montar (paso 8)
+
+| | Desde la ficha | Cuadro a cuadro |
+|---|---|---|
+| Qué es | El director llena un EDL y tú ajustas | Cada bloque es un módulo de Python con su propia escena por frase |
+| Conviene | series frecuentes, entrega rápida, decidir con borradores | el episodio que quieres que destaque |
+| Corregir | se cambia el EDL y se renderiza | se rehacen solo los cuadros que fallan |
+| Skill | [`director-de-personajes`](../../skills/director-de-personajes/SKILL.md) | [`montaje-cuadro-a-cuadro`](../../skills/montaje-cuadro-a-cuadro/SKILL.md) |
+
+Se combinan: el plan del director dice qué técnica le toca a cada frase y el módulo la construye con tu material. En los dos casos, toda toma lleva el [empuje continuo de 0.20](../REGLAS-VISUALES.md#3-empuje-continuo-de-020).
+
+**Enseña una hoja de cuadros antes del render final.** Es donde sale barato cambiar de idea.
+
+## Un episodio, dos videos
+
+Cuando la voz trae una segunda frase fuerte, sale otro video sin generar voz: [`segundo-video-misma-voz`](../../skills/segundo-video-misma-voz/SKILL.md). Cambia el gancho, la imagen de cada frase, la música, el título y la portada. Reordenar el mismo montaje no cuenta como otro video.
 
 ## Paso 3: la intención de cada frase
 

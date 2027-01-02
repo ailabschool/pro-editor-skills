@@ -39,6 +39,11 @@
         "sirve": "cualquier subtítulo que siga la voz"
       },
       {
+        "skill": "segundo-video-misma-voz",
+        "hace": "Pasa al inicio la frase más fuerte de una voz ya hecha y recalcula el tiempo de cada palabra",
+        "sirve": "sacar otro video sin volver a generar la voz"
+      },
+      {
         "skill": "guion-reels-motivacionales",
         "hace": "Escribe el guion: gancho, reenganche y cierre que se comparte",
         "sirve": "tener el texto antes de editar un reel"
@@ -526,6 +531,11 @@
         "skill": "montaje-por-bloques",
         "hace": "Une partes de varios estilos y avisa si algo no cuadra",
         "sirve": "armar un video completo"
+      },
+      {
+        "skill": "montaje-cuadro-a-cuadro",
+        "hace": "Cada bloque es un módulo de Python: tomas en empuje continuo, letra con peso y uniones con motivo; corrige solo los cuadros que fallan",
+        "sirve": "un corto con acabado de cine que no se vea a plantilla"
       },
       {
         "skill": "piezas-de-union",

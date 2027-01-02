@@ -60,15 +60,17 @@ Todas **sugeridas**, salvo las de arranque y las dos de «Uniones», que el regi
 | Material | [`preparar-material-propio`](../../skills/preparar-material-propio/SKILL.md) | Vertical nativo y mate de la figura |
 | Voz | [`revision-pronunciacion-voz`](../../skills/revision-pronunciacion-voz/SKILL.md) | Nombres propios y sílabas repetidas en voz sintética |
 | Mapeo de palabras | [`voz-a-palabras-json`](../../skills/voz-a-palabras-json/SKILL.md) | El segundo en que se dice cada palabra |
+| Otro gancho | [`segundo-video-misma-voz`](../../skills/segundo-video-misma-voz/SKILL.md) | Un segundo video con la misma voz, sin generarla de nuevo |
 | Plan de tramos | [`como-encajar-bloques`](../../skills/como-encajar-bloques/SKILL.md) | Qué va antes y después, cuánto dura y cómo se une |
 | Armado | [`montaje-por-bloques`](../../skills/montaje-por-bloques/SKILL.md) | Une tramos de varias skills y avisa si algo no cuadra |
+| Montaje a mano | [`montaje-cuadro-a-cuadro`](../../skills/montaje-cuadro-a-cuadro/SKILL.md) | Una escena propia por frase, con acabado de cine |
 | Ritmo | [`recetas-de-ritmo-por-edl`](../../skills/recetas-de-ritmo-por-edl/SKILL.md) | Ráfagas, ecos y pausas sobre un montaje ya armado |
 | Uniones | [`transiciones-generales-por-codigo`](../../skills/transiciones-generales-por-codigo/SKILL.md), [`transiciones-de-impacto`](../../skills/transiciones-de-impacto/SKILL.md) | Transición cuando el corte seco no alcanza |
 | Color | [`look-duotono-por-plano`](../../skills/look-duotono-por-plano/SKILL.md) | Que planos de distinto origen peguen |
 | Render | [`granja-render-por-tramos`](../../skills/granja-render-por-tramos/SKILL.md) | Rehacer solo los segundos corregidos |
 | Música | [`musica-original-ace-step`](../../skills/musica-original-ace-step/SKILL.md) | Música propia con la caída en la palabra clave |
 | Efectos y mezcla | [`diseno-sonoro-partitura`](../../skills/diseno-sonoro-partitura/SKILL.md), [`diseno-sonoro-por-cortes`](../../skills/diseno-sonoro-por-cortes/SKILL.md) | Qué suena, cuándo, dónde callar; efectos en los cortes |
-| Revisión final | [`revision-y-exportacion-final`](../../skills/revision-y-exportacion-final/SKILL.md) | Orillas, letra, sonido y zonas que tapa la app |
+| Revisión final | [`revision-y-exportacion-final`](../../skills/revision-y-exportacion-final/SKILL.md) | Orillas, letra, sonido, zonas que tapa la app y entrega sin metadatos |
 
 ## Gancho: los primeros tres segundos
 

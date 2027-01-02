@@ -31,7 +31,7 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | 7c | Si el montaje se siente parejo: recetas de ritmo sobre el EDL; si una unión pide transición: `tin` general | `recetas-de-ritmo-por-edl` · `transiciones-generales-por-codigo` |
 | 7b | Opcional: look analógico sobre el MP4 ya renderizado (antes del sonido y de los subtítulos chicos) | `vhs-filtros-analogicos` |
 | 8 | Poner sonido que sigue los cortes; mezclar voz y música | `diseno-sonoro-por-cortes` |
-| 9 | Revisar el archivo final y exportar para redes | `revision-y-exportacion-final` |
+| 9 | Revisar el archivo final y exportar para redes, sin metadatos | `revision-y-exportacion-final` |
 
 | Si piden… | Carga |
 |---|---|
@@ -53,7 +53,9 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | darle ritmo a un montaje ya armado: ráfaga, parpadeo de dos planos, insertos relámpago, segunda vuelta, cierre que repite el gancho, un corte por frase | `recetas-de-ritmo-por-edl` |
 | pieza de pura tipografía que se teclea, con matriz de puntos, capturas de sitios, llamas, cohete | `tecleo-matriz-de-puntos` |
 | poner efectos de sonido en los cortes, mezclar voz y música, dejar el volumen para redes | `diseno-sonoro-por-cortes` |
-| revisar el MP4 final (negro, congelado, texto cortado, zonas de la app, volumen) y exportarlo | `revision-y-exportacion-final` |
+| revisar el MP4 final (negro, congelado, texto cortado, zonas de la app, volumen), exportarlo y quitarle los metadatos | `revision-y-exportacion-final` |
+| un corto con acabado de cine donde cada frase tiene su escena, montado como módulos de Python; rehacer solo unos cuadros | `montaje-cuadro-a-cuadro` |
+| otro video con una voz que ya existe, con otro gancho y sin generarla de nuevo | `segundo-video-misma-voz` |
 | darle a un video ya montado look de tele de tubo, VHS, monitor ámbar, glitch en los cortes, grano o fugas de luz (looks `als-…` de Ai Lab School; filtros de VHS Productions, MIT) | `vhs-filtros-analogicos` |
 | osciloscopio filmado en un cuarto oscuro donde un haz cian dibuja figuras y un mensaje | `osciloscopio-mensaje` |
 | dilemas, escenarios hipotéticos, datos y alertas en una pantalla de tubo ámbar, sola o dentro de un pupitre retrofuturista; también presenta o proyecta un video tuyo (solo 16:9) | `curso-pupitre-dilema` |

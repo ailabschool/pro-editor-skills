@@ -500,3 +500,5 @@ _cache_*/
 /examples/rotoscopia_garabato/src/*.mp4
 /examples/osciloscopio/src/*.mp4
 /examples/pila_fotos/src/*.mp4
+# lo que renderiza kit/une_modulos.py
+/examples/*/render_*/

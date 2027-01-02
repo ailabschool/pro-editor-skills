@@ -16,7 +16,7 @@ El recorrido completo, de la idea a la publicación: [`FLUJO.md`](../../docs/per
 3. **Pide opciones.** `python3 kit/director.py plan mi_video/ficha.json --opciones 3`. Escribe `plan.md`, `plan-2.md`, `plan-3.md` y un borrador de cada uno en los dos formatos.
 4. **Corrige las FALLA** cambiando el guion o la intención, no la regla.
 5. **Enseña los borradores y deja escoger.** `python3 kit/proedit.py mi_video/borrador_916.json ver.mp4 --escala .4`, con la voz encima. No pases a montar sin que alguien haya elegido.
-6. **Lleva el elegido a su nivel final.** El borrador ya trae letra, color y cambios de toma: ajusta encuadre (`foco`, `zoom`, `luz` en `material`) y retoca con `ajusta`. Donde quieras el acabado completo de una técnica, carga la skill que nombra el plan y monta ese tramo con ella.
+6. **Lleva el elegido a su nivel final.** El borrador ya trae letra, color y cambios de toma: ajusta encuadre (`foco`, `zoom`, `luz` en `material`) y retoca con `ajusta`. Donde quieras el acabado completo de una técnica, carga la skill que nombra el plan y monta ese tramo con ella. Si quieres una escena propia por frase, toma el plan como guía y monta con [`montaje-cuadro-a-cuadro`](https://github.com/ailabschool/pro-editor-skills/blob/main/skills/montaje-cuadro-a-cuadro/SKILL.md).
 7. **Al aprobar el video**, `python3 kit/director.py cierra mi_video/ficha.json` (`--opcion 2` si se montó la segunda). Sin este paso el siguiente se puede repetir.
 8. **Con la curva publicada**, `python3 kit/director.py retencion mi_video/ficha.json curva.csv`.
 
@@ -89,6 +89,11 @@ El plan explica cada elección, qué otra pieza servía y cuáles no cupieron.
 - **Una palabra marcada por frase, dos como máximo.** Si todo pesa, nada pesa.
 - Dale de dos a cuatro `tomas` a cada tramo: la imagen cambia sola mientras el texto se queda.
 - Un tramo de más de 7 s trae dos ideas: pártelo.
+- **Video antes que fotos.** Más de 20 % de fotos fijas se ve generado, aunque la letra sea buena. Consigue las tomas antes de montar.
+- **Empuje continuo de 0.20** en toda toma: de 1.00 a 1.20, suave, sin golpes y sin cortar la letra.
+- **Mira cada escena sin sonido** y busca qué se puede entender mal. Nada de pasar a una persona de claro a oscuro para decir que se corrompe: que pierda el color de acento.
+- Entrega **sin metadatos**: `python3 kit/sin_metadatos.py final.mp4 listo.mp4`.
+- Si la voz trae otra frase fuerte, hay un segundo video: [`segundo-video-misma-voz`](https://github.com/ailabschool/pro-editor-skills/blob/main/skills/segundo-video-misma-voz/SKILL.md).
 - Lo que duele va sin pieza. El director ya lo hace; no lo adornes después.
 - Si el plan no te convence, cambia una intención antes de fijar una pieza.
 

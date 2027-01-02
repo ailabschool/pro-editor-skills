@@ -3,7 +3,7 @@
 
   python3 kit/revisar.py final.mp4                         # revisa y escribe final.revision.md + final.revision.jpg
   python3 kit/revisar.py final.mp4 --edl edl.json          # además compara tamaño, fps y duración con el EDL
-  python3 kit/revisar.py final.mp4 --exportar listo.mp4    # si no hay FALLA, escribe la versión para subir
+  python3 kit/revisar.py final.mp4 --exportar listo.mp4    # si no hay FALLA, escribe la versión para subir, sin metadatos
 
 Mira el archivo cuadro por cuadro y el audio, y reporta: OK, AVISO (míralo tú) o FALLA (no lo publiques así).
 Lo que una máquina no puede juzgar sola (texto cortado en un borde, texto debajo de los botones de la app) lo deja
@@ -179,8 +179,11 @@ def exportar(p, sal, info):
            "-pix_fmt", "yuv420p", "-r", f"{info['fps']:.3f}", "-vsync", "cfr", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
     if info["audio"] is not None:
         cmd += ["-map", "0:a:0", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k"]
-    subprocess.run(cmd + ["-movflags", "+faststart", sal], check=True)
-    print(f"\nExportado: {sal} ({os.path.getsize(sal) / 1e6:.1f} MB), H.264 yuv420p" + (", audio a −14 LUFS" if info["audio"] is not None else ", sin audio"))
+    con = sal + ".tmp.mp4"; subprocess.run(cmd + ["-movflags", "+faststart", con], check=True)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from sin_metadatos import limpia                       # la entrega sale siempre sin metadatos
+    r = limpia(con, sal, 192); os.remove(con)
+    print(f"\nExportado: {sal} ({os.path.getsize(sal) / 1e6:.1f} MB), H.264 yuv420p" + (", audio a −14 LUFS" if info["audio"] is not None else ", sin audio") + (", sin metadatos" if not r else "\nAVISO: quedan rastros: " + "; ".join(r)))
 
 
 def main():

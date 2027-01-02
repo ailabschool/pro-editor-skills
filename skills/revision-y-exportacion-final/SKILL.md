@@ -1,6 +1,6 @@
 ---
 name: revision-y-exportacion-final
-description: Úsala al terminar cualquier video hecho por código (Pro Editor, motivacionales o cualquier MP4) y antes de entregarlo o publicarlo, para revisarlo cuadro por cuadro y por audio (negro, congelado, texto pegado a la orilla, zonas de la interfaz en vertical, coincidencia con el EDL, volumen y picos) y exportar la versión para redes. Necesita Python (OpenCV, NumPy) y ffmpeg.
+description: Úsala al terminar cualquier video hecho por código (Pro Editor, motivacionales o cualquier MP4) y antes de entregarlo o publicarlo, para revisarlo cuadro por cuadro y por audio (negro, congelado, texto pegado a la orilla, zonas de la interfaz en vertical, coincidencia con el EDL, volumen y picos) y exportar la versión para redes, siempre sin metadatos. Necesita Python (OpenCV, NumPy) y ffmpeg.
 ---
 
 # Revisión y exportación final
@@ -29,8 +29,11 @@ Un render que «terminó sin errores» no es un video listo. Esta skill abre el 
 3. **Abre `final.revision.jpg`**. Trae los cuadros sospechosos y, en vertical, tres cuadros con las zonas donde las apps ponen nombre, descripción y botones marcadas en rojo. Nada importante dentro de lo rojo. Las medidas son aproximadas: cada app usa las suyas y las cambia.
 4. **Exporta cuando no queden FALLAS**:
    `python3 scripts/kit/revisar.py final.mp4 --edl edl.json --exportar listo.mp4`
-   Escribe H.264 perfil alto, yuv420p, ritmo constante, color marcado como BT.709, audio AAC a −14 LUFS con picos en −1.5 dB y el índice al inicio para que empiece a reproducir de inmediato. Si hay FALLAS no exporta (se puede forzar con `--forzar`, no lo hagas para entregar).
-5. **Entrega con el reporte**: `final.revision.md` lista fallas, avisos y lo que está bien. Dile a quien recibe qué avisos quedaron y por qué.
+   Escribe H.264 perfil alto, yuv420p, ritmo constante, color marcado como BT.709, audio AAC a −14 LUFS con picos en −1.5 dB y el índice al inicio para que empiece a reproducir de inmediato. La copia sale **sin metadatos**. Si hay FALLAS no exporta (se puede forzar con `--forzar`, no lo hagas para entregar).
+5. **Si ya tienes el máster y no quieres recomprimirlo**, límpialo sin tocar el video:
+   `python3 scripts/kit/sin_metadatos.py final.mp4 listo.mp4` · para comprobar cualquier archivo: `--revisa`.
+   `-map_metadata -1` de ffmpeg no alcanza: deja la firma de x264 dentro del video, la de Lavc dentro del audio y la caja `udta`. Este comando quita las tres, cuenta los cuadros y lee el archivo completo. Solo vuelve a codificar el audio, a 256 kbps.
+6. **Entrega con el reporte**: `final.revision.md` lista fallas, avisos y lo que está bien. Dile a quien recibe qué avisos quedaron y por qué.
 
 ## Lo que esta revisión no hace
 
@@ -43,4 +46,5 @@ Un render que «terminó sin errores» no es un video listo. Esta skill abre el 
 
 - Revisa el archivo final, no un borrador a menor tamaño.
 - No escales el MP4 para llegar a 1080: cambia `w`/`h` en el EDL (o `build_edl.py --formato`) y renderiza.
+- La entrega va siempre sin metadatos. Las apps pueden agregar los suyos al subirlo; eso ya no depende del archivo.
 - Exporta una sola vez, desde el render original: cada recodificación pierde detalle.
