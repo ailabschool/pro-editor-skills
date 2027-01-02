@@ -45,7 +45,7 @@ def _mez(f,a,col,x,y):
     H,W=f.shape[:2]; h,w=a.shape[:2]; x0,y0,x1,y1=max(0,x),max(0,y),min(W,x+w),min(H,y+h)
     if x1<=x0 or y1<=y0: return
     a=a[y0-y:y1-y,x0-x:x1-x,None]; c=col if col.ndim==1 else col[y0-y:y1-y,x0-x:x1-x]; f[y0:y1,x0:x1]=(f[y0:y1,x0:x1]*(1-a)+c*a).astype(np.uint8)
-OPTICA={'foto','full','rejilla','panel','muro','fila','fila_morada','rafaga_caras','tiles','tri'}      # escenas de metraje a cuadro completo: llevan óptica de lente
+OPTICA={'foto','full','rejilla','panel','muro','fila','fila_morada','rafaga_caras','tiles','tri','letras','rafaga'}      # escenas de metraje a cuadro completo: llevan óptica de lente
 OPTICA_PLACA={'sellos','estado','turno'}      # evidencia: solo cuando va sobre una placa fotografiada (q['placa'] / q['mano']); 'turno' apaga q['optica'] solo al llegar a la tarjeta de cierre
 ESCENAS={}      # nombre -> fn(s,q,g,n) -> cuadro BGR uint8 de s.H x s.W   (ver MOTOR.md)
 TEXTOS={}       # tipo   -> fn(s,f,x,F) dibuja sobre f (en sitio)
@@ -190,7 +190,7 @@ class Filme:
                 X+=l[2]+esp
             y+=sep[nr]; nr+=1
     def crudo(s,i,g):
-        q=s.G['S'][i]; s.act=i; e=q['ev'] if s.V and q.get('ev') else q['e']; return (ESCENAS[e](s,q,g,q['n']) if e in ESCENAS else getattr(s,e)(q,g,q['n']))
+        q=s.G['S'][i]; s.act=i; s.actg=g; e=q['ev'] if s.V and q.get('ev') else q['e']; return (ESCENAS[e](s,q,g,q['n']) if e in ESCENAS else getattr(s,e)(q,g,q['n']))
     def limpio(s,F):
         """escena + texto, sin transición ni acabado"""
         S=s.G['S']; i=max(j for j in range(len(S)) if S[j]['s']<=F); q=S[i]; s.mate=None; f=cv2.LUT(s.crudo(i,F-q['s']),s.curva) if not q.get('sin_curva') else s.crudo(i,F-q['s']).copy()
@@ -214,7 +214,7 @@ class Filme:
     def final(s,f,F,q=None):
         """halo en las luces, óptica (orillas suaves, solo en tomas), suavidad y grano. Medido en la referencia: el centro queda limpio y la
         esquina pierde nitidez (esquina/centro ≈ .35); tarjeta negra = 0 sin grano; en tarjeta blanca el ruido es ≈ .6."""
-        p=cv2.resize(f,(s.W//4,s.H//4),interpolation=cv2.INTER_AREA); m=float(p.mean()); t=cl((m-105)/75)
+        p=cv2.resize(f,(s.W//4,s.H//4),interpolation=cv2.INTER_AREA); m=float(p.mean()); t=1. if (q or {}).get('_papel') else cl((m-105)/75)      # _papel: fondo claro de compo.py
         h=cv2.GaussianBlur(cv2.subtract(p,np.full_like(p,150)),(0,0),s.U*.014/4); h=cv2.resize(h,(s.W,s.H)); k=np.float32([.16,.22,.34])*(1-t)+np.float32([.07,.07,.07])*t
         h=(h*k).astype(np.uint8); f=cv2.add(f,h)
         op=(q or {}).get('optica', (q or {}).get('e') in OPTICA or ((q or {}).get('e') in OPTICA_PLACA and bool(q.get('placa') or q.get('mano'))))

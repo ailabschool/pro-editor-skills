@@ -2,9 +2,10 @@
 Idea: 1) la trayectoria COMPLETA del plano se calcula una vez (trayecto) y es la que se mide; 2) la imagen se separa en 2–4 capas por SILUETA
 (donde la profundidad salta), cada una con su campo de profundidad suave y el fondo rellenado detrás; 3) cada cuadro remuestrea las capas de
 lejos a cerca con una cámara estenopeica (desplazamiento y escala según profundidad)."""
-import cv2, os, json, zlib, collections, numpy as np
+import cv2, math, os, json, zlib, collections, numpy as np
 import filme, tintes, profundidad as prof
 B = filme.P; suave = tintes.suave; AVISOS = set()
+VIVO = dict(zk=1.45, vel=.042, frena=1.15, mano=1.7)      # la foto sigue moviéndose hasta el corte (empuje casi parejo + deriva constante)
 PAR = {'expertos_mesa': .4, 'telefono_morado': 0}       # imágenes que aguantan menos paralaje (aquí, una coronilla clara contra pared clara; pulgares contra la pantalla encendida → 2D con curva)
 def avisa(t):
     if t not in AVISOS: AVISOS.add(t); print('[foto] '+t, flush=True)
@@ -41,24 +42,26 @@ def trayecto(s, q, n, piv):
     """arreglos por cuadro: z zoom, T desplazamiento del plano de foco (px), P paralaje (px por unidad de profundidad), K escala extra por profundidad, th giro°, fo foco 0..1"""
     W, H, U = s.W, s.H, s.U; M = set(str(q.get('mov', 'empuje')).replace(' ', '').split('+')); t = np.arange(n)/max(1, n-1); corto = n <= 8
     par = q.get('par', 0 if str(q['img']).startswith('placa_') else PAR.get(q['img'], 1)); sem = q.get('sem', zlib.crc32(f"{q['img']}|{q.get('s', 0)}".encode()) % 99991)
-    z = np.ones(n); T = np.zeros((n, 2)); k = q.get('frena', 2.6)
-    def frac(k): u = _asienta(t, k); return .88+.12*u if corto else u
-    if 'empuje' in M: a, b = q.get('z', (1.0, 1.09)); z = a+(b-a)*frac(k)
-    elif 'retro' in M: a, b = q.get('z', (1.0, 1.09)); a, b = max(a, b), min(a, b); z = a+(b-a)*frac(k)
-    elif 'golpe' in M: a, b = q.get('z', (1.0, 1.20)); m = int(np.clip(q.get('dura_golpe', 7), 4, 12)); z = a+(b-a)*(_golpe(n, q.get('en', 0), m)*.95+.05*frac(1.2))
+    z = np.ones(n); T = np.zeros((n, 2)); k = q.get('frena', VIVO['frena']); zk = q.get('zk', VIVO['zk'])
+    def frac(k): u = _asienta(t, k); return .45+.55*u if corto else u
+    if 'empuje' in M: a, b = q.get('z', (1.0, 1.09)); b = a+(b-a)*zk; z = a+(b-a)*frac(k)
+    elif 'retro' in M: a, b = q.get('z', (1.0, 1.09)); a, b = max(a, b), min(a, b); a = b+(a-b)*zk; z = a+(b-a)*frac(k)
+    elif 'golpe' in M: a, b = q.get('z', (1.0, 1.20)); m = int(np.clip(q.get('dura_golpe', 7), 4, 12)); z = a+(b-a)*(_golpe(n, q.get('en', 0), m)*.50+.50*t)*1.15
     elif q.get('z'): z = np.full(n, float(np.max(q['z'])))
     if 'deriva' in M: u = frac(q.get('frena_d', 1.3))-.5; T += u[:, None]*np.float64([q.get('dx', .022)*W, q.get('dy', 0)*H])
     if 'sube' in M: T[:, 1] += (frac(q.get('frena_d', 1.7))-.5)*abs(q.get('dy', .035))*H           # la cámara sube: la imagen baja
     if 'baja' in M: T[:, 1] -= (frac(q.get('frena_d', 1.7))-.5)*abs(q.get('dy', .035))*H
-    P = T*1.2; mano = q.get('mano', 1); th = np.zeros(n)
+    ve = q.get('vel', VIVO['vel'])
+    if ve and 'deriva' not in M and n > 5: T[:, 0] += (1 if sem % 2 else -1)*ve*W*(np.arange(n)-(n-1)/2)/24      # deriva constante hasta el corte
+    P = T*1.2; mano = q.get('mano', 1)*VIVO['mano']; th = np.zeros(n)
     if mano:                                                                                       # cámara en mano: ruido lento, sin periodo
-        R = np.stack([_ruido(sem+j, n, 17)*.84+_ruido(sem+7+j, n, 6.5)*.16 for j in range(2)], 1); R *= min(1, 2.0/max(np.abs(R).max(), 1e-6))*.00115*mano*U*(1.15 if s.V else 1)
+        R = np.stack([_ruido(sem+j, n, 14)*.70+_ruido(sem+7+j, n, 5)*.30 for j in range(2)], 1); R *= min(1, 2.0/max(np.abs(R).max(), 1e-6))*.00115*mano*U*(1.15 if s.V else 1)
         T = T+R; P = P+R*1.3; th = np.clip(_ruido(sem+20, n, 21), -2, 2)*.045*mano; z = z*(1+np.clip(_ruido(sem+31, n, 26), -2, 2)*.0006*mano)
     ven = q.get('ventanilla', 1) if q.get('vida', 1) else 0
     if ven: T = T+np.stack([_ruido(sem+40+j, n, .9) for j in range(2)], 1)*.13*ven*U/1080
     K = .9*(z/((z.max()+z.min())/2)-1); fo = np.ones(n)
     if 'foco' in M or q.get('foco'): fo = suave((np.arange(n)+1-q.get('foco_ini', 0))/max(1, q.get('foco_dura', 11)))**.8; z = z*(1+.010*(1-fo))      # el lente «respira» al enfocar
-    alc = float(np.hypot(*np.ptp(P, 0)))+float(np.ptp(K))*float(np.hypot(W, H))*.5+1e-6; g = min(1, .025*W/alc)*par             # tope: lo cercano ≤ 2.5 % del ancho más que el fondo
+    alc = float(np.hypot(*np.ptp(P, 0)))+float(np.ptp(K))*float(np.hypot(W, H))*.5+1e-6; g = min(1, .038*W/alc)*par             # tope: lo cercano ≤ 2.5 % del ancho más que el fondo
     return Tray(z, T, P*g, K*g, th, fo, piv)
 def _muestra(tr, g, ox, oy, e, k0):
     """de pantalla (px desde el centro) a imagen (px de la fuente desde el centro del encuadre). k0 = px de pantalla por px de fuente a zoom 1"""
@@ -259,10 +262,11 @@ def foto(s, q, g, n):
         L = o['dL']
     f, ma, mt = _compone(s, o, g, L); f = _barrido(s, f, tr, g, n)
     if not pf and fo < .995: f = bokeh(f, A*o['k0']*(1-fo))
+    f = revela(s, f, q)
     f = tintes.aplica(s, f, q, g, ma)
     if q.get('exp', 1) != 1: f = cv2.convertScaleAbs(f, alpha=q['exp'])
     if o['v'] is not None: f = vida(s, q, f, g, o['v'], q.get('vida', 1))
-    vn = q.get('vin', .45)
+    vn = q.get('vin', .42)
     if vn: f = cv2.multiply(f, s.memo(('foto_vin', vn), lambda: cv2.convertScaleAbs(s.vi3, alpha=vn, beta=255*(1-vn))), scale=1/255)
     if q.get('mate') and mt is not None: h_ = cv2.morphologyEx(cv2.resize(mt, (s.W//4, s.H//4), interpolation=cv2.INTER_AREA), cv2.MORPH_CLOSE, _el(5*s.U/1080), borderType=cv2.BORDER_REPLICATE); s.mate = cv2.max(mt, cv2.resize(cv2.erode(h_, _el(1)), (s.W, s.H), interpolation=cv2.INTER_LINEAR)).astype(np.float32)/255       # cierra el hilo entre el protagonista y quien lo tapa
     return f
@@ -287,3 +291,19 @@ def mate(i, fuerza=False):
     a = cv2.ximgproc.guidedFilter(g, np.clip(a, 0, 1).astype(np.float32), 9, 2e-4); a = (np.clip((a-.18)/.64, 0, 1)*255).astype(np.uint8); os.makedirs(B+'/gen/mate', exist_ok=True); t = o[:-4]+f'.{os.getpid()}.png'; cv2.imwrite(t, a); os.replace(t, o); return a
 
 ESCENAS = {'foto': foto}
+
+
+def revela(s, f, q):
+    """v5 · revelado más abierto: sube medios hacia una media `luzo` (def. 92), quita verde de las sombras, calienta un poco y baja saturación.
+    rev=0 lo apaga. La curva se calcula con el primer cuadro del plano y se queda fija."""
+    if q.get('rev', 1) == 0: return f
+    def lut():
+        p = cv2.resize(f, (s.W//8, s.H//8), interpolation=cv2.INTER_AREA); m = max(8., float(cv2.cvtColor(p, cv2.COLOR_BGR2GRAY).mean()))
+        ga = float(np.clip(math.log(q.get('luzo', 80)/255)/math.log(m/255), .58, 1.0)); x = np.arange(256, dtype=np.float32)/255
+        y = x**ga; y = y*(1-.04)+.04*x                                   # medios arriba, negros casi en su sitio
+        sm = np.clip(1-x/.45, 0, 1)                                      # peso de sombras
+        b = y-.012*sm; gch = y-.030*sm; r = y+.010*sm+.012*np.sin(np.pi*x)   # menos verde abajo, piel algo más cálida
+        return np.clip(np.stack([b, gch, r], 1)*255+.5, 0, 255).astype(np.uint8).reshape(256, 1, 3)
+    L = s.memo(('revela', id(q)), lut); f = cv2.LUT(f, L); k = q.get('satk', .78)
+    if k != 1: f = cv2.addWeighted(f, k, cv2.cvtColor(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR), 1-k, 0)
+    return f

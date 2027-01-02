@@ -4,8 +4,9 @@ En tu proyecto:  from montaje import *   (ver ejemplo/montaje_demo.py)
   L(i, [planos])       planos de la línea i; en='palabra' hace que un plano entre 2 cuadros antes de esa palabra
   bloque(i, 'palabra', renglones)   cifra o remate grande: cada palabra entra cuando la voz la dice
   FU(a, b, texto)      crédito de la fuente del dato
-  corre(G)             línea de comandos: info | hoja salida.jpg cols [v] | rinde salida.mp4 [v]"""
-import sys, json, os
+  corre(G)             línea de comandos: info | hoja salida.jpg cols [v] | rinde salida.mp4 [v] | entrega salida.mp4 [v]
+                       entrega = render + voz/mezcla.wav si existe + copia final sin metadatos"""
+import sys, json, os, subprocess
 import filme, voz
 from filme import *
 
@@ -53,7 +54,7 @@ def L(ii, planos, sub=True, **tk):
         if x is None:
             k = next(m for m in range(j, len(st)) if st[m] is not None); p0 = st[j-1]
             for m in range(j, k): st[m] = round(p0+(st[k]-p0)*(m-j+1)/(k-j+1))
-    assert all(st[j+1] > st[j] for j in range(len(planos))), (ii, st)
+    assert all(st[j+1] > st[j] for j in range(len(planos))), f'línea {ii}: dos planos caen en el mismo cuadro o van en desorden {st}; quita uno o cambia su en=…'
     for q, x, y in zip(planos, st, st[1:]): q['d'] = y-x
     g.p((b-a)/12, None, planos)
     if sub:
@@ -81,7 +82,7 @@ def bloque(i, desde, r, hasta=None, **k):
 def FU(a, b, t, **k): g.X.append({'s': a, 'e': b, 'tipo': 'fuente', 't': t, **k})
 
 def etiqueta(texto='RECREACIÓN CON IA', cuales=None):
-    """rótulo discreto sobre los planos hechos con imágenes generadas (cuales = ids; None = todas las fotos)"""
+    """OPCIONAL: solo si quieres el aviso en pantalla. Rótulo discreto sobre los planos hechos con imágenes generadas (cuales = ids; None = todas las fotos)"""
     ev = False
     for q in g.S:
         rec = (q['e'] == 'foto' and (cuales is None or q.get('img') in cuales)) or bool(q.get('placa')) or bool(q.get('mano'))
@@ -89,18 +90,43 @@ def etiqueta(texto='RECREACIÓN CON IA', cuales=None):
         ev = rec
 
 
+def usadas(q):
+    """ids de fotos y tomas de un plano, también las de paneles, mosaicos y collages"""
+    o = [q[k] for k in ('c', 'img', 'placa', 'mano', 'obj') if q.get(k)]
+    for k in ('imgs', 'imgsv', 'fotos', 'fotosv'): o += [x for x in (q.get(k) or []) if x]
+    return {str(x) for z in o for x in (z if isinstance(z, (list, tuple)) else [z])}
+
+
 def licencias(G):
     """todo lo que sale en pantalla debe estar en fuentes.json con "comercial": true"""
     p = f'{filme.P}/fuentes.json'; T = json.load(open(p)) if os.path.exists(p) else {}
-    U = {str(q[k]) for q in G['S'] for k in ('c', 'img', 'placa', 'mano') if q.get(k)}
-    return sorted(u for u in U if T.get(u, {}).get('comercial') is not True)
+    return sorted(u for u in set().union(*map(usadas, G['S'])) if T.get(u, {}).get('comercial') is not True)
+
+
+def avisos(G):
+    """lo que se nota en pantalla y conviene corregir antes de renderizar"""
+    S = G['S']; o = []; cta = {}
+    for q in S:
+        n = q['n']; nom = ', '.join(sorted(usadas(q))[:2]) or q['e']
+        if n < 7 and q['e'] != 'nada': o.append(f"cuadro {q['s']}: «{nom}» dura {n} cuadros; no se alcanza a ver")
+        if n > 72 and q['e'] != 'turno': o.append(f"cuadro {q['s']}: «{nom}» dura {n/24:.1f} s; cambia de imagen o de encuadre")
+        if q.get('img') or q.get('c'): k = str(q.get('img') or q.get('c')); cta[k] = cta.get(k, 0)+1
+    o += [f'«{k}» sale {v} veces; máximo 2, 3 para la imagen que sostiene la historia' for k, v in cta.items() if v > 3]
+    r = len(S)/(G['N']/24)*60
+    if r < 75: o.append(f'{r:.0f} planos por minuto: el estilo pide de 75 a 115')
+    return o
 
 
 def corre(G):
     m = sys.argv[1] if len(sys.argv) > 1 else 'info'; W, H = (1080, 1920) if V else (1920, 1080); mal = licencias(G)
     print(G['N'], 'cuadros ·', round(G['N']/24, 1), 's ·', len(G['S']), 'planos'); print('LICENCIAS:', 'todo confirmado' if not mal else f'faltan en fuentes.json {mal}')
     if m == 'info':
-        for q in G['S']: print(f"{q['s']:5d} {q['n']:4d} {q['e']:8s} {q.get('img', q.get('c', '')):22s} {q.get('mov', '')} {q.get('tr', '') or ''}")
-    elif m == 'hoja': filme.hoja(G, [q['s']+int(q['n']*r) for q in G['S'] for r in (.45, .92)], sys.argv[2], W, H, int(sys.argv[3]), 220 if V else 420)
-    elif m == 'rinde':
-        assert not mal, 'falta confirmar licencias'; filme.rinde(G, sys.argv[2], W, H, 0, G['N'])
+        for q in G['S']: print(f"{q['s']:5d} {q['n']:4d} {q['e']:8s} {', '.join(sorted(usadas(q)))[:44]:44s} {q.get('mov', '') if isinstance(q.get('mov', ''), str) else '+'.join(q['mov'])} {q.get('tr', '') or ''}")
+        for a in avisos(G): print('AVISO', a)
+    elif m == 'hoja': filme.hoja(G, [q['s']+int(q['n']*r) for q in G['S'] for r in ((.35, .9) if q['n'] >= 30 else (.6,))], sys.argv[2], W, H, int(sys.argv[3]), 220 if V else 420)
+    elif m in ('rinde', 'entrega'):
+        assert not mal, 'falta confirmar licencias'; fin = sys.argv[2]; cru = fin if m == 'rinde' else fin[:-4]+'.crudo.mp4'; filme.rinde(G, cru, W, H, 0, G['N'])
+        if m == 'entrega':
+            mz = f'{filme.P}/voz/mezcla.wav'; med = fin[:-4]+'.union.mp4'
+            subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', cru]+(['-i', mz, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '256k'] if os.path.exists(mz) else [])+['-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '7M', '-bufsize', '14M', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', med], check=True)
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sin_metadatos.py'), med, fin], check=True); os.remove(cru); os.remove(med); print('listo:', fin, '' if os.path.exists(mz) else '(sin sonido: no hay voz/mezcla.wav)')

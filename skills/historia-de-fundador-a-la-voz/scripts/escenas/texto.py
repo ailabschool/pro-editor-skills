@@ -1,4 +1,4 @@
-"""texto.py · tipografía de: capas 'sub', 'big', 'lados', 'recre' y 'chica' (esta la usa 'fuente' de coord.py).
+"""texto.py · tipografía: capas 'sub', 'big', 'lados', 'recre' y 'chica' (esta la usa 'fuente' de coord.py).
 Familia única: Inter variable (tamaño óptico 14 para lo chico, 32 para el bloque). Montserrat solo queda en el cierre de marca (objetos.py).
 Todo está medido en la referencia (cuadros 1276x718; «x» = altura de la x). Resumen: x del subtítulo 2.9–3.0 % del alto, trazo/x .25–.28,
 interlínea del bloque 1.51 x, hueco entre palabras .45–.51 x. El subtítulo aparece ENTERO en un solo cuadro; el bloque nace con opacidad + desenfoque + una subida corta.
@@ -26,7 +26,7 @@ from functools import lru_cache
 import filme
 from filme import cl
 
-BLANCO, GRIS, NARANJA = (246, 249, 250), (46, 44, 46), (0, 138, 255)          # BGR: blanco apenas cálido
+BLANCO, GRIS, NEGRO, NARANJA = (246, 249, 250), (46, 44, 46), (20, 18, 20), (0, 138, 255)          # BGR: blanco apenas cálido
 PESO, PESO_SUB, TR, TR_SUB = 660, 680, -.037, -.042                           # peso y tracking (em)
 OP, OP_SUB = 32, 14                                                           # tamaño óptico
 AIRE, AIRE_SUB, INTER = .195, .190, .775                                      # hueco entre palabras (em, de tinta a tinta, más parte del margen de las letras) e interlineado (em)
@@ -134,12 +134,26 @@ def _alfa(s, p, bl):
 
 def _paso(x, a, b): t = np.clip((x-a)/(b-a), 0, 1); return t*t*(3-2*t)
 
+def _activo(s):
+    """el plano que se está dibujando ({} si no hay). claro=1 en el plano: texto negro sin resplandor; _vent: tamaño de la ventana que flanquea 'lados'"""
+    G, i = getattr(s, 'G', None), getattr(s, 'act', None); return G['S'][i] if G and i is not None else {}
+
 def _pinta(s, f, x, P, vis, esc=1., cen=(0, 0)):
     """vis: [(palabra, opacidad, dx, dy, desenfoque)]. Primero la luz (sombra difusa donde hay claro, resplandor donde hay oscuro) y luego la tinta."""
     if not vis: return
-    H, W = f.shape[:2]; osc = x.get('osc'); det = x.get('detras'); mate = s.mate if det and s.mate is not None and not (det == 'h' and s.V) else None; G = []
+    H, W = f.shape[:2]; cla = bool(_activo(s).get('claro')); osc = x['osc'] if x.get('osc') is not None else cla; det = x.get('detras'); mate = s.mate if det and s.mate is not None and not (det == 'h' and s.V) else None; G = []
     for p, op, dx, dy, bl in vis:
         al = _alfa(s, p, bl); X = cen[0]+(p['X']+dx-cen[0])*esc-p['s'][1]*esc; Y = cen[1]+(p['Y']+dy-cen[1])*esc-p['s'][2]*esc; G.append((p, op, al, X, Y))
+    if x.get('osc') is None and not x.get('col') and not det and x.get('auto', 1):        # v5b: el color del texto lo decide la luz que tiene detrás (con histéresis, para que no parpadee)
+        bx0 = max(0, int(min(p['X'] for p in P))); bx1 = min(W, int(max(p['X']+p['s'][4] for p in P))); by0 = max(0, int(min(p['Y']-p['px']*.75 for p in P))); by1 = min(H, int(max(p['Y']+p['px']*.2 for p in P)))
+        if bx1-bx0 > 4 and by1-by0 > 4:
+            z_ = cv2.cvtColor(cv2.resize(f[by0:by1, bx0:bx1], (32, 12), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY).astype(np.float32)/255; lm = float(.6*z_.mean()+.4*np.percentile(z_, 75))
+            E_ = s.__dict__.setdefault('_txauto', {}); k_ = (P[0]['id'][0], getattr(s, 'act', None)); fl_ = _activo(s).get('tr') in ('flash', 'quema', 'sol', 'neg3', 'parp', 'neg') and getattr(s, 'actg', 9) < 4      # durante un destello no se decide nada
+            if k_ in E_: osc = E_[k_]                                             # un solo color por plano
+            else:
+                osc = lm > (.56 if cla else .63)
+                if fl_: osc = bool(cla)
+                else: E_[k_] = osc
     if not osc and (x.get('halo', 1) or x.get('brillo', 1)):
         em = max(p['px'] for p in P); D = 4 if em > 90 else 2; mg = int(em*.8)+8; bx0 = max(0, int(min(X for *_, X, Y in G))-mg)//D*D; by0 = max(0, int(min(Y for *_, X, Y in G))-mg)//D*D
         bx1 = min(W, int(max(X+al.shape[1]*esc for _, _, al, X, _ in G))+mg); by1 = min(H, int(max(Y+al.shape[0]*esc for _, _, al, _, Y in G))+mg); w4, h4 = (bx1-bx0)//D, (by1-by0)//D
@@ -152,7 +166,7 @@ def _pinta(s, f, x, P, vis, esc=1., cen=(0, 0)):
             up = lambda a: cv2.resize(a, (w4*D, h4*D), interpolation=cv2.INTER_LINEAR); no = 1-mate[by0:by0+h4*D, bx0:bx0+w4*D] if mate is not None else 1
             c = _paso(lum, .20, .85)*x.get('halo', 1); o = q
             if c.max() > .01:                                                   # sombra: pegada (sigma .075 em, corrida .03 em) + una muy ancha; nada sobre oscuro
-                o = cv2.warpAffine(q, np.float32([[1, 0, .02*em/D], [0, 1, .035*em/D]]), (w4, h4)); a = 1-(1-np.clip(g(o, .075)*SOM[0]*c, 0, .8))*(1-np.clip(g(o, .30)*SOM[1]*c, 0, .6)); a = up(a.astype(np.float32))*no
+                o = cv2.warpAffine(q, np.float32([[1, 0, .02*em/D], [0, 1, .035*em/D]]), (w4, h4)); a = 1-(1-np.clip(g(o, .075)*SOM[0]*c, 0, .8))*(1-np.clip(g(o, .30)*SOM[1]*c, 0, .6))*(1-np.clip(g(q, .55)*3.2, 0, 1)*.46*_paso(lum, .30, .58)*(x.get('halo', 1) > 0)); a = up(a.astype(np.float32))*no
                 roi[:] = np.rint(roi*(1-a[..., None])).astype(np.uint8)
             b = x.get('brillo', 1)*(1-_paso(lum, .25, .75))
             if b.max() > .01:                                                   # resplandor: casi nada al centro del cuadro y claro hacia las orillas, como el lente de la referencia
@@ -167,7 +181,7 @@ def _pinta(s, f, x, P, vis, esc=1., cen=(0, 0)):
         A = s.memo(('txfin', p['id'], round(X, 2), round(Y, 2)), capa) if op >= 1 and esc == 1 and not x.get('corre') else capa()
         A = A[b0-y0:b1-y0, a0-x0:a1-x0].astype(np.float32)*(op*(.42 if p['e']['at'] else 1)/255)
         if mate is not None: A *= 1-mate[b0:b1, a0:a1, None]
-        col = np.float32(NARANJA if p['e']['ac'] else x['col'] if x.get('col') else GRIS if osc else BLANCO)
+        col = np.float32(NARANJA if p['e']['ac'] else x['col'] if x.get('col') else (NEGRO if cla else GRIS) if osc else BLANCO)
         if not osc and not p['e']['ac'] and not x.get('t'): col = col*np.clip(s.vi[(b0+b1)//2, a0:a1, None], .6, 1)**2         # la viñeta de la toma también toca la letra (referencia: 246 al centro, 227 en la orilla)
         r = f[b0:b1, a0:a1]; r[:] = np.rint(r*(1-A)+col*A).astype(np.uint8)
 
@@ -268,16 +282,16 @@ def sub(s, f, x, F):
     _pinta(s, f, x, P, [(p, so, dx, 0, 0) for p in vis])
 
 def lados(s, f, x, F):
-    K = _llave(s, x); y_ = {**x, 'osc': 0 if x.get('cla') else 1}
+    K = _llave(s, x); y_ = {**x, 'osc': 0 if x.get('cla') else 1}; vw, vh = _activo(s).get('_vent', (.36, .28))
     def arma():
         px = int(s.U*(x.get('pxv', .072) if s.V else x.get('pxh', .055))); P = []; pe = x.get('peso', PESO_SUB); pe = pe if isinstance(pe, int) else PESO_SUB
         for j, w in enumerate(x['lados']):
             if not w: continue
-            lim = .86*s.W if s.V else (.5-x.get('vw', .36)/2-.030-.04)*s.W if not x.get('xx') else 2*min(x['xx'][j], 1-x['xx'][j])*s.W*.90; q = px
+            lim = .86*s.W if s.V else (.5-x.get('vw', vw)/2-.030-.04)*s.W if not x.get('xx') else 2*min(x['xx'][j], 1-x['xx'][j])*s.W*.90; q = px
             while _linea(w, q, pe, TR_SUB, AIRE_SUB, op=OP_SUB)[1] > lim: q = int(q*.96)
             L, an = _linea(w, q, pe, TR_SUB, AIRE_SUB, op=OP_SUB)
-            if s.V: X = s.W/2-an/2; Y = s.H*x['yy'][j]+q*XS/2 if x.get('yy') else s.H*.5+(-1, 1)[j]*(s.H*x.get('vh', .28)/2+q*.62)+(0, q*.70)[j]; Y = min(max(Y, .13*s.H+.76*q), .76*s.H-.22*q)
-            else: X = s.W*x['xx'][j]-an/2 if x.get('xx') else s.W*(.5+(-1, 1)[j]*(x.get('vw', .36)/2+.030))-(an, 0)[j]; Y = s.H*.5+q*XS/2
+            if s.V: X = s.W/2-an/2; Y = s.H*x['yy'][j]+q*XS/2 if x.get('yy') else s.H*.5+(-1, 1)[j]*(s.H*x.get('vh', vh)/2+q*.62)+(0, q*.70)[j]; Y = min(max(Y, .13*s.H+.76*q), .76*s.H-.22*q)
+            else: X = s.W*x['xx'][j]-an/2 if x.get('xx') else s.W*(.5+(-1, 1)[j]*(x.get('vw', vw)/2+.030))-(an, 0)[j]; Y = s.H*.5+q*XS/2
             for p in L: P.append({**p, 'X': p['x']+X, 'Y': round(Y), 'n': len(P), 'j': j})
         return _ids(P, K)
     P = s.memo(K, arma); g = F-x['s']; so = _sale(s, x, F); ent = _tiempos(x, 2, 5) if x.get('kf') is not None else x.get('entra', (2, 7))
@@ -296,7 +310,7 @@ def chica(s, f, x, F):
     def luz():
         """se decide una vez por capa (para que no parpadee): sobre claro la línea va en gris oscuro"""
         q = P[0]['px']; r = f[max(0, P[0]['Y']-q):P[0]['Y']+q//3, max(0, int(P[0]['X'])):int(P[-1]['X']+P[-1]['s'][4])]; return float(cv2.cvtColor(r, cv2.COLOR_BGR2GRAY).mean())/255 if r.size else 0.
-    if x.get('osc') is None and not x.get('col') and s.memo(('txluz', K, x['s']), luz) > .52: x = {**x, 'osc': 1}; op = max(op, .75)
+    if x.get('osc') is None and not x.get('col'): x = {**x, 'auto': 1}; op = max(op, .82)
     op *= cl((a+1)/x.get('dur', 5))*_sale(s, x, F); _pinta(s, f, {'brillo': .5, 'halo': 2, **x}, P, [(p, op, 0, 0, 0) for p in P])
 
 def recre(s, f, x, F):

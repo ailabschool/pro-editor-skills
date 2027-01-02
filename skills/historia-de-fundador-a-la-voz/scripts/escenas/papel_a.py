@@ -1,4 +1,4 @@
-"""papel_a.py · evidencia en papel: 'sellos' (solicitud que recibe sellos de tinta) y 'estado' (fatura con marcatextos).
+"""papel_a.py · evidencia en papel: 'sellos' (solicitud que recibe sellos de tinta) y 'estado' (estado de cuenta con el renglón de la tasa encendido).
 La hoja es una superficie 3D de verdad (dobleces y esquinas levantadas) vista con cámara de perspectiva; la profundidad de campo sale de la distancia real de cada punto."""
 import cv2, math, os, re, sys, numpy as np
 B = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(B); IMG = B+'/img'
@@ -304,11 +304,9 @@ def _sellos_placa(s, q, g, n):
     am = .52**ult if k else 0.; sg = (1, -1, 1, 1, -1)[(k-1) % 5]; bx, by = evid.pulso(g, .0011*o.w); sac = .0052*U
     f = o.camara(N, cx=W2+tx+bx, cy=H2+ty+by, z=z*(1+.010*am), rot=.20*sg*am+.35*evid.pulso(g+40)[0]*.4, cab=q.get('cab', 4.), lad=q.get('lad', -2.), sx=.5+sg*sac*.6*am/s.W, sy=.5+sac*am/s.H)
     return evid.foco(s, f, 'sol', .5, .5, .50, .72, q.get('foco', .0052), .22)
-def _marca2(o):
-    """trazo de marcatextos en el lienzo: densidad con vetas y orillas irregulares, entra de izquierda a derecha"""
-    k = o.w/1000; h, w = int((FY2[1]-FY2[0]+36)*k), int((FX2[1]-FX2[0]+60)*k); y, x = np.mgrid[0:h, 0:w].astype(np.float32); m = 30*k; r1, r2 = _ruido(1, w, 70*k, 71)*2.2*k, _ruido(1, w, 70*k, 72)*2.2*k; inc = (x/w-.5)*7*k; ar, ab = y-(24*k)-r1-inc, (h-24*k)+r2-inc*-1-y
-    a = np.clip(ar/(1.4*k)+.5, 0, 1)*np.clip(ab/(1.4*k)+.5, 0, 1); vt = cv2.GaussianBlur(np.random.default_rng(73).normal(0, 1, (h, w)).astype(np.float32), (0, 0), sigmaX=90*k, sigmaY=1.5*k); vt /= vt.std(); bo = np.exp(-np.minimum(np.abs(ar), np.abs(ab))/(2.6*k)); un = 1+.12*np.exp(-((y-h*.52)/(3*k))**2)          # dos pasadas que se enciman
-    return a*np.clip((.86+.05*vt+.10*bo+.03*_ruido(h, w, 5*k, 74))*un, 0, 1), x, y, k
+def _luz_renglon2(o, ladeo):
+    """máscara 0..1 del renglón de la tasa sobre el lienzo de la mesa, con orilla suave"""
+    P = np.float32([o.punto(x/1000, y/1000) for x, y in ((FX2[0]-8, FY2[0]+1), (FX2[1]+8, FY2[0]+1), (FX2[1]+8, FY2[1]-1), (FX2[0]-8, FY2[1]-1))]); m = np.zeros((o.ch, o.cw), np.float32); cv2.fillConvexPoly(m, np.int32(P), 1., cv2.LINE_AA); return cv2.GaussianBlur(m, (0, 0), .016*o.w)
 def _estado_placa(s, q, g, n):
     tasa = str(q.get('tasa', '300')); pid = q['placa']; W, H, U, V = s.W, s.H, s.U, s.V; an = q.get('anchov', .80) if V else q.get('ancho', .47); fin = q.get('finv', 1.40) if V else q.get('fin', .86); zf = fin/an; dob = (1/3, 2/3); r0 = q.get('resalta', 14); dur = q.get('barrido', 8)
     def fn():
@@ -318,10 +316,10 @@ def _estado_placa(s, q, g, n):
     av = cl((g-r0+1)/dur); av = av*.5+sua(av)*.5; N = o.N
     if av > 0:
         def pinta(av):
-            a, x, y, k = s.memo(('evid_marca', id(o)), lambda: _marca2(o)); h, w = a.shape; x0, x1 = 24*k, w-22*k; pt = x0+(x1-x0)*av; ink = (y-h/2)*.20; rr = lambda z: _ruido(h, 1, 7*k, z)*1.2*k; m = a*np.clip((pt-x-ink+rr(77))/(1.6*k)+.5, 0, 1)*np.clip((x-x0+ink+rr(78))/(1.6*k)+.5, 0, 1); m = cv2.GaussianBlur(m, (0, 0), .7*k)
-            cx, cy = o.punto((FX2[0]+FX2[1])/2000, (FY2[0]+FY2[1])/2000); M = cv2.getRotationMatrix2D((w/2, h/2), -o.giro+q.get('ladeo', .5), 1.); M[0, 2] += cx-w/2; M[1, 2] += cy-h/2; c = np.abs(M[:, :2])@np.float32([w, h])/2+3; X0, Y0, X1, Y1 = int(cx-c[0]), int(cy-c[1]), int(cx+c[0]), int(cy+c[1]); X0, Y0, X1, Y1 = max(0, X0), max(0, Y0), min(o.cw, X1), min(o.ch, Y1); M[0, 2] -= X0; M[1, 2] -= Y0; m = cv2.warpAffine(m, M, (X1-X0, Y1-Y0)); C = o.C.copy(); Z = C[Y0:Y1, X0:X1].astype(np.float32); T_ = Z*(1-m[..., None]*(1-np.float32([.10, .93, 1.0]))); T_ = T_+m[..., None]*np.float32([0, .10, .10])*Z.max(2, keepdims=True); C[Y0:Y1, X0:X1] = np.clip(T_, 0, 255).astype(np.uint8); return o.niveles(C, (X0, Y0, X1, Y1), o.N[1])       # multiplica y además brilla un poco: tinta fluorescente
+            L_ = s.memo(('evid_luz', id(o)), lambda: _luz_renglon2(o, 0)); k = 1-av*.42*(1-np.minimum(1, L_*1.35)); C = np.clip(o.C*k[..., None]*(1+.10*av*L_[..., None]), 0, 255).astype(np.uint8)      # se señala con luz: baja todo menos el renglón
+            return o.niveles(C, (0, 0, o.cw, o.ch), o.N[1])
         N = s.memo(('evid_fat_ya', id(o)), lambda: pinta(1.)) if av >= 1 else pinta(av)
-    # cámara: sale quieta, empuja hacia el renglón y se asienta poco después de que pasa el marcatextos
+    # cámara: sale quieta, empuja hacia el renglón y se asienta poco después de que se enciende
     fx, fy = q.get('focov', (.5, .40)) if V else q.get('focoh', (.5, .46)); px, py = o.punto(.5, (FY2[0]+FY2[1])/2000); W2, H2 = o.cw/2, o.ch/2
     def pose(g):
         t = cl((g+1)/(r0+dur+8)); e = t*t*t*(t*(6*t-15)+10); e = .72*e+.28*sua(t**.8); z = math.exp(math.log(zf)*e)*(1+.030*(1-math.exp(-max(0, g-(r0+dur))/40))); ez = min(1, (1-1/z)/(1-1/zf)) if zf > 1.001 else e; bx, by = evid.pulso(g, .0008*o.w); return dict(cx=W2+(px-W2)*ez+bx, cy=H2+(py-H2)*ez+by, z=z, rot=(-.55*o.giro)*e+.12*evid.pulso(g+30)[1], cab=q.get('cab', 5.)*(1-.3*e), lad=q.get('lad', 2.5), sx=.5+(fx-.5)*ez, sy=.5+(fy-.5)*ez), e
@@ -355,17 +353,16 @@ def sellos(s, q, g, n):
             cuerpo = cv2.GaussianBlur(cap(0, .95, np.ones_like(den)), (0, 0), (.012+.05*alt)*U/q4)*so
             tin = cv2.GaussianBlur(cap(alt, 1.10+.15*(t-1), den), (0, 0), bl*U/q4)*op; m = np.dstack([(1-tin*(1-ROJO[i]))*(1-cuerpo) for i in range(3)]); f = cv2.multiply(f, cv2.resize((m*255).astype(np.uint8), (W, H), interpolation=cv2.INTER_LINEAR), scale=1/255)
     return _sal(s, o.foco(f, c, q.get('foco', .085), .5, .52+.46*sua(cl((g-6)/max(1, (G[-1] if G else n)-6)))), q)
-def _marca(tw):
-    """trazo de marcatextos en la textura: densidad con vetas de fieltro y orillas irregulares"""
-    x0, x1, y0, y1 = [v*tw/1000 for v in (FILA_X[0]-6, FILA_X[1]+6, FILA_Y[0]+7, FILA_Y[1]-6)]; X0, Y0, w, h = int(x0-20), int(y0-20), int(x1-x0+40), int(y1-y0+40); y, x = np.mgrid[0:h, 0:w].astype(np.float32); r1, r2 = _ruido(1, w, 60, 71)*2.0, _ruido(1, w, 60, 72)*2.0; inc = (x/w-.5)*5
-    a = np.clip(y-20-r1-inc, 0, 1.6)/1.6*np.clip(h-20+r2+inc-y, 0, 1.6)/1.6; veta = cv2.GaussianBlur(np.random.default_rng(73).normal(0, 1, (h, w)).astype(np.float32), (0, 0), sigmaX=90, sigmaY=1.3); veta /= veta.std(); bor = np.exp(-np.minimum(np.abs(y-20-r1-inc), np.abs(h-20+r2+inc-y))/2.5); return X0, Y0, a*np.clip(.90+.045*veta+.08*bor+.02*_ruido(h, w, 5, 74), 0, 1), x, y
+def _luz_renglon(tw, th):
+    """máscara 0..1 del renglón de la tasa, con orilla suave"""
+    x0, x1, y0, y1 = [int(v*tw/1000) for v in (FILA_X[0]-10, FILA_X[1]+10, FILA_Y[0]+2, FILA_Y[1]-2)]; m = np.zeros((th, tw), np.float32); m[y0:y1, x0:x1] = 1; return cv2.GaussianBlur(m, (0, 0), 16*tw/1000)
 def estado(s, q, g, n):
     if q.get('placa'): return _estado_placa(s, q, g, n)
     tasa = str(q.get('tasa', '300')); W, H, U, V = s.W, s.H, s.U, s.V; r0 = q.get('resalta', 14); dur = q.get('barrido', 8); tw = 2000
     o = s.memo('papel_a_hoja', lambda: Hoja(W, H)); base = s.memo(('papel_a_fat', tasa), lambda: _papel(cv2.resize(_png('fatura_'+''.join(x for x in tasa if x.isalnum()), _html_fatura(tasa)), (tw, int(tw*ASP)), interpolation=cv2.INTER_AREA), 2, .65))
     av = cl((g-r0+1)/dur); av = av*.55+sua(av)*.45
-    if av > 0:
-        X0, Y0, a, x, y = s.memo('papel_a_marca', lambda: _marca(tw)); h, w = a.shape; fin = 20+(w-40)*av; punta = np.clip((fin-x-(y-h/2)*.16+.8*_ruido(h, 1, 5, 77))/2, 0, 1)*np.clip((x-20+(y-h/2)*.16+.8*_ruido(h, 1, 5, 78))/2, 0, 1); a = (a*punta)[..., None]; tex = base.copy(); z = tex[Y0:Y0+h, X0:X0+w]; z[:] = (z*(1-a*(1-np.float32([.30, .885, .985])))).astype(np.uint8)
+    if av > 0:      # el dato se señala con LUZ: la hoja baja y el renglón se queda encendido (nunca con rayas ni marcatextos)
+        L_ = s.memo(('papel_a_luz', tw), lambda: _luz_renglon(tw, base.shape[0])); k = 1-av*.40*(1-np.minimum(1, L_*1.35)); tex = np.clip(base*k[..., None]*(1+.06*av*L_[..., None]), 0, 255).astype(np.uint8)
     else: tex = base
     u = g/max(1, n-1); e = sua(cl((g+1)/(r0+dur+6))); e = .35*expo((g+1)/(r0+dur+6))+.65*e; m = lambda a, b: a+(b-a)*e; p = 1+.045*u
     c = dict(pi=m(38, 24), ya=m(-13, 1.8), ro=m(-10, -4.5), tx=.5, ty=m(.47, .673), D=m(2.3, 1.9), esc=(m(.76*W, 1.20*W) if V else m(.68*U, 1.52*U))*p, cx=W*.5, cy=(H*m(.40, .40) if V else H*m(.50, .42)))

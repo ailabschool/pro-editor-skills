@@ -109,24 +109,9 @@ TEXTOS = {'celdas': celdas}
 def fuente(s, f, x, F):
     """Crédito chico de un dato, abajo y discreto (Inter, por la capa 'chica' de texto.py). x['t'] = texto. Campos: de, px, op, osc, yv, yh (centro del renglón), sombra."""
     import filme
-    px = x.get('px', .026 if s.V else .021); y = (x.get('yv', .735) if s.V else x.get('yh', .925))+px*.36*s.U/s.H
+    px = x.get('px', .028 if s.V else .0245); y = (x.get('yv', .735) if s.V else x.get('yh', .925))+px*.36*s.U/s.H
     d = {'tipo': 'fuente', 's': x['s'], 'e': x['e'], 't': x['t'], 'de': x.get('de', 6), 'px': px, 'op': x.get('op', .72 if not x.get('osc') else .85), 'osc': x.get('osc'), 'peso': 500, 'tr': 0, 'x': x.get('xv' if s.V else 'xh', .5), 'y': y, 'halo': 4*x.get('sombra', .5)}
     filme.TEXTOS['chica'](s, f, d, F)
 
 
 TEXTOS['fuente'] = fuente
-
-
-def fila_morada(s, q, g, n):
-    """La misma fila, ahora teñida de morado (duotono): «la fila ahora era para entrar». Envuelve la escena 'fila' de otro agente."""
-    import filme
-    im = filme.ESCENAS['fila'](s, {**q, 'modo': q.get('modo', 'gris')}, g, n)
-    def lut():
-        x = np.linspace(0, 1, 256); a, b, c = np.float32([10, 0, 12]), np.float32([196, 10, 142]), np.float32([255, 236, 250])     # BGR: sombra casi negra, medio (#8a05be), luz casi blanca
-        t = x[:, None]; o = np.where(t < .5, a+(b-a)*(t/.5), b+(c-b)*((t-.5)/.5)); return np.clip(o, 0, 255).astype(np.uint8)
-    L = s.memo('lut_morado2', lut); gr = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY); gr = cv2.convertScaleAbs(gr, alpha=1.45, beta=-38)
-    duo = L[gr]; k = cl((g-q.get('ini', 2))/q.get('dura', 9)); k = k*k*(3-2*k)
-    return im if k <= 0 else cv2.addWeighted(duo, k*q.get('fuerza', .86), im, 1-k*q.get('fuerza', .86), 0)
-
-
-ESCENAS['fila_morada'] = fila_morada
