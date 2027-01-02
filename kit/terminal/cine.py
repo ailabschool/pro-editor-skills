@@ -5,7 +5,7 @@ import cv2, numpy as np, subprocess, os, hashlib, json, math
 import sys as _y, os as _o; _y.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); from rutas import ROOT, KIT, fuente
 from PIL import Image, ImageDraw, ImageFont
 W, H, FPS = (1920, 1080, 24) if os.environ.get("FORMATO", "").replace(":", "") == "169" else (1080, 1920, 24)      # FORMATO=16:9 solo lo componen las escenas de datos.py
-OUT = f"{ROOT}/cine"; VERS = 8
+OUT = f"{ROOT}/cine"; VERS = 9
 ESTILO = {"tinte": (7, 9, 13), "punto": (10, 10, 12), "trama": "tech", "empuje": .03}      # fondo de cada video (ver estilo())
 DIFERIR = False; COLA = []; MUESTRA = None; IMS = []
 HU = (246, 245, 240); NA = (255, 122, 26); GR = (139, 141, 147); OS = (7, 8, 11)
@@ -163,8 +163,7 @@ def _falla(im, i, f=.6):
     r = np.random.default_rng(i + 7); im = im.copy()
     for _ in range(int(9 * f)):
         y = r.integers(0, H - 90); h = r.integers(6, 80); im[y:y + h] = np.roll(im[y:y + h], int(r.integers(-160, 160) * f), 1)
-    for _ in range(int(14 * f)): x, y = r.integers(0, W - 80), r.integers(0, H - 14); im[y:y + 10, x:x + r.integers(16, 80)] = HU
-    return im
+    return im          # sin guiones blancos sueltos: cuando caían sobre la palabra se leían como tachado (docs/REGLAS-VISUALES.md)
 def render(nombre, dur, draw, par, fps_n=None):
     os.makedirs(OUT, exist_ok=True); h = hashlib.md5(json.dumps([nombre, round(dur, 3), par, VERS if H > W else f"{VERS}h", ESTILO], sort_keys=True, default=str).encode()).hexdigest()[:10]; out = f"{OUT}/{nombre}_{h}.mp4"
     if os.path.exists(out): return out

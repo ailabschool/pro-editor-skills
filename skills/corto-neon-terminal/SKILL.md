@@ -103,4 +103,6 @@ Si junto a `toma.mp4` hay `toma_matte.mp4` (silueta blanca sobre negro), se usa 
 ## Formatos: 9:16 y 16:9
 El mismo guion sirve para los dos, y cada escena compone distinto: en horizontal la persona va a la derecha con la palabra cruzando todo el ancho, las casillas en una fila, la pregunta a la izquierda y el comentario a la derecha. Usa `V` (verdadero en vertical) para lo que quieras cambiar: `cols=2 if V else 4`. De las escenas heredadas, en 16:9 se probaron `consola` y `muro`; `tele`, `dialogo`, `podio`, `casete` y las láminas están compuestas para vertical.
 
+**Una cuenta completa hecha con esta skill**: [flujo, montajes y plantilla de Erick Artificial](https://github.com/ailabschool/pro-editor-skills/tree/main/docs/erick-artificial).
+
 **Nivel de paridad**: estilo propio; no reproduce un reel medido.

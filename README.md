@@ -12,6 +12,7 @@
 | **Que un agente edite por ti** | Dale este repo y pídele que empiece por [`pro-editor-router`](skills/pro-editor-router): elige la skill según lo que pidas |
 | **Saber qué está prohibido en cualquier video** | [Reglas visuales de la casa](docs/REGLAS-VISUALES.md): nada de tachar, subrayar, encerrar o señalar con rayas |
 | **Montar el retrato de un personaje de cine o anime** | [El flujo en once pasos](docs/personajes-de-cine/FLUJO.md) y la skill que elige por ti, [`director-de-personajes`](skills/director-de-personajes); además, la [guía](docs/personajes-de-cine/README.md), [mapa de skills](docs/personajes-de-cine/MAPA-DE-SKILLS.md) y revisión en movimiento con marcas |
+| **Hacer un corto de Erick Artificial** | [La carpeta del flujo](docs/erick-artificial/README.md): [diez pasos](docs/erick-artificial/FLUJO.md), [cinco montajes](docs/erick-artificial/MONTAJES.md), [qué skill usar para cada frase](docs/erick-artificial/MAPA-DE-SKILLS.md), [revisión](docs/erick-artificial/REVISION.md) y una [plantilla que corre](docs/erick-artificial/plantilla) |
 | **Rehacer una edición completa ya** | `python3 kit/replica.py 12` (video terminado con sonido, sin buscar material) |
 | **Instalar una skill en Claude** | Descarga su `.skill` de [`dist/`](dist). Si viene en partes, júntalas: `cat dist/NOMBRE.skill.part* > NOMBRE.skill` |
 | **Comprobar que tu máquina da lo mismo** | `python3 kit/verificar.py examples/EJEMPLO` debe terminar en «Todo listo» |

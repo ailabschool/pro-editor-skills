@@ -70,6 +70,7 @@ Las skills de estilo solo hacen la imagen. Para que alguien que llega con su gui
 | paisaje luminoso que se arma a corte seco con figura recortada, franjas y ventanas | `franjas-que-arman-la-toma` |
 | comercial deportivo gráfico en blanco y negro puros, con un solo objeto rojo que se enciende | `deporte-monocromo-un-acento` |
 | varias personas en mundos de un solo color, cruzadas por gesto y dirección, sin texto | `mundos-de-color` |
+| un video de Erick Artificial, de principio a fin | la guía [`docs/erick-artificial`](../../docs/erick-artificial/README.md) (flujo, montajes, mapa de skills y plantilla), sobre `corto-neon-terminal` |
 | un corto o reel completo desde una voz, estilo Matrix/neón: letra que se escribe, persona recortada, cifras, monitores y cierre con llamado | `corto-neon-terminal` |
 | empezar un video de un personaje de cine, serie o anime: qué skill va en cada tramo, con opciones que se ven y sin repetir episodios anteriores | `director-de-personajes` |
 | el retrato narrado de un personaje de cine, serie o anime: estructura, identidad visual y qué pieza usar para cada frase | `retrato-de-personaje` |
